@@ -51,7 +51,7 @@ npm run dogrula
 
 ## Kaynaklar ve lisans
 
-© 2026 Mert Ocak. Platformun kendi içeriği (kart metinleri, quiz, arayüz, veri ve kod) için tüm haklar saklıdır; platform kişisel çalışma için ücretsiz kullanılabilir.
+© 2026 Mert Ocak. Platformun kendi içeriği (kart metinleri, Türkçe adlar, quiz içeriği, görseller ve içerik verisi) için tüm haklar saklıdır; platform kişisel çalışma için ücretsiz kullanılabilir. Kod CC BY-SA 4.0 ile paylaşılır.
 
 3B modeller Z-Anatomy ve BodyParts3D'den türetilir ve CC BY-SA 4.0 ile paylaşılır. Latince ve İngilizce terimler Terminologia Anatomica 2'ye dayanır. Her parçanın lisansı ve istenen atıf [LISANSLAR.md](LISANSLAR.md) dosyasındadır.
 
@@ -63,4 +63,4 @@ Doç. Dr. Mert Ocak · [mertocak.com](https://mertocak.com) · ORCID [0000-0001-
 
 ## English
 
-**Anatomia Turcica** is a free, interactive 3D atlas of whole-body human anatomy in Turkish, with every term shown in Latin (Terminologia Anatomica), Turkish and English. It is in development and not yet published. Original content (texts, quizzes, interface, data and code) is © 2026 Mert Ocak, all rights reserved; the platform is free for personal study. The 3D models are derived from Z-Anatomy and BodyParts3D and shared under CC BY-SA 4.0; sources, licences and required attributions are listed in [LISANSLAR.md](LISANSLAR.md). For education only; not for diagnosis or treatment.
+**Anatomia Turcica** is a free, interactive 3D atlas of whole-body human anatomy in Turkish, with every term shown in Latin (Terminologia Anatomica), Turkish and English. It is in development and not yet published. Original content (texts, Turkish terms, quizzes, images and content data) is © 2026 Mert Ocak, all rights reserved; the platform is free for personal study. The code is shared under CC BY-SA 4.0. The 3D models are derived from Z-Anatomy and BodyParts3D and shared under CC BY-SA 4.0; sources, licences and required attributions are listed in [LISANSLAR.md](LISANSLAR.md). For education only; not for diagnosis or treatment.

@@ -19,7 +19,7 @@ Hedef, `HEDEF-OZELLIKLER.md` içindeki listenin tamamıdır. Fazlar aşağıdaki
 
 Sıra, her adımın sonunda sayfada görülür bir yenilik olacak biçimdedir:
 
-1. **Yeni kararların uygulanması** (`KARARLAR.md`, 36-50): veri dosyalarının ayrılması, adların Z-Anatomy tablosundan alınması ve FIPAT belgesiyle doğrulanması, onay kuralının daralması, sternumun üç bölüme ayrılması. Bu adımın sonunda iskelet Latince ve İngilizce adlarıyla seçilebilir.
+1. **Yeni kararların uygulanması** (`KARARLAR.md`, 36-57): veri dosyalarının ayrılması, adların Z-Anatomy tablosundan alınması ve FIPAT belgesiyle doğrulanması, onay kuralının daralması, sternumun üç bölüme ayrılması, sayfadaki lisans metninin yenilenmesi. Bu adımın sonunda iskelet Latince ve İngilizce adlarıyla seçilebilir.
 2. **Sistemler tek tek eklenir:** kaslar; eklemler ve bağlar; arterler ve venler; sinirler; lenfatikler; solunum, sindirim, ürogenital, endokrin ve duyu organları. Katman paneli ikinci sistemle birlikte gelir. Her sistem eklendiğinde sayfa gösterilir.
 3. **Keşif araçları:** sistem ve bölge sahneleri, aramadan yapı ekleme, karşılaştırma, sahnedeki yapıların listesi, sahne quizi, açık ve koyu görünüm, hata bildirme.
 

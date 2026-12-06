@@ -1,20 +1,22 @@
 # Lisanslar ve atıflar
 
-Anatomia Turcica, lisansları farklı parçalardan oluşan bir derlemedir. Platformun kendi içeriği korunur; üçüncü taraf kaynaklardan türetilen dosyalar o kaynakların lisansını taşır. Bu dosya her parçanın lisansını ve istenen atfı tutar. Depoya yeni bir kaynak girmeden önce buraya yazılır.
+Anatomia Turcica, lisansları farklı parçalardan oluşan bir derlemedir. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; üçüncü taraf kaynaklardan türetilen dosyalar o kaynakların lisansını taşır. Bu dosya her parçanın lisansını ve istenen atfı tutar. Depoya yeni bir kaynak girmeden önce buraya yazılır.
 
 **Durum (6 Aralık 2026):** Depoya giren üçüncü taraf kaynakları: Z-Anatomy'den türetilen iskelet modeli (3. bölüm), TA2'den okunarak geçirilen terim tablosu ile Z-Anatomy tablosundan türetilen eşleme tablosu (4. bölüm), three.js (5. bölüm). İndirilen sürümler ve dosya özetleri `veri-hatti/KAYNAK-SURUM.md` dosyasındadır. Öbür satırlar planlanan kaynaklar içindir; her biri kullanıldığı anda "Değişiklikler" notuyla güncellenir.
 
-## 1. Kendi içeriğimiz
+## 1. Kendi içeriğimiz ve kodumuz
 
-© 2026 Mert Ocak. Tüm hakları saklıdır.
+© 2026 Mert Ocak.
 
-Kart metinleri, Türkçe adlar, quiz içeriği, arayüz metinleri, görseller, veri dosyaları, belgeler ve sayfanın kodu yazılı izin olmadan çoğaltılamaz, yeniden yayımlanamaz; başka bir uygulamada, kitapta, soru bankasında ya da yapay zekâ eğitim verisinde kullanılamaz. Platform kişisel çalışma için ücretsiz kullanılabilir.
+**İçerik: tüm hakları saklıdır.** Kart metinleri, Türkçe adlar, quiz içeriği, görseller, içerik veri dosyaları ve belgeler yazılı izin olmadan çoğaltılamaz, yeniden yayımlanamaz; başka bir uygulamada, kitapta, soru bankasında ya da yapay zekâ eğitim verisinde kullanılamaz. Platform kişisel çalışma için ücretsiz kullanılabilir.
 
-Bu koruma, aşağıda lisansı ayrıca belirtilen üçüncü taraf kaynaklı dosyaları kapsamaz.
+**Kod: CC BY-SA 4.0.** Sayfanın kodu (HTML, CSS, JavaScript ve içindeki arayüz metinleri), veri şemaları, sınamalar ve veri hattı betikleri [Creative Commons Atıf-AynıLisanslaPaylaş 4.0 Uluslararası](https://creativecommons.org/licenses/by-sa/4.0/) lisansıyla paylaşılır. Kaynak gösterilerek kullanılabilir ve değiştirilebilir; değiştirilmiş hâli aynı lisansla paylaşılır. İstenen atıf: "Anatomia Turcica, Mert Ocak, CC BY-SA 4.0" ve bu depoya bağlantı. Kodun lisansı içeriği kapsamaz; korumalı içerik kod dosyalarına yazılmaz, veri dosyalarında durur.
+
+Bu bölüm, aşağıda lisansı ayrıca belirtilen üçüncü taraf kaynaklı dosyaları kapsamaz.
 
 ## 2. Hangi dosya hangi lisansla
 
-Lisans sınırı dosya sınırıdır: CC BY-SA kaynaklı veri ile kendi içeriğimiz aynı dosyada karıştırılmaz.
+Lisans sınırı dosya sınırıdır: CC BY-SA lisanslı veri ya da kod ile korumalı içeriğimiz aynı dosyada karıştırılmaz.
 
 | Dosyalar | Lisans |
 |---|---|
@@ -22,7 +24,8 @@ Lisans sınırı dosya sınırıdır: CC BY-SA kaynaklı veri ile kendi içeriğ
 | `veri-hatti/` altında, Z-Anatomy'nin TA2 tablosundan türetilen eşleme tabloları (`veri-hatti/esleme/`) | CC BY-SA 4.0 |
 | `veri-hatti/terimler/ta2-fipat.csv`: FIPAT'ın TA2 belgesinden okunarak geçirilen terimler | Tek tek terimler kamu malıdır; atıf 4. bölümdedir |
 | `site/kitaplik/`: three.js | MIT |
-| Geri kalan her şey: `site/` içindeki kod, arayüz ve `site/veri/`; `sema/`; `belgeler/`; `veri-hatti/` içindeki betikler | © Tüm hakları saklıdır |
+| Kodumuz: `site/index.html`, `site/css/`, `site/js/`, `sema/`, `sinama/`, `veri-hatti/` içindeki betikler, `package.json` ve yapılandırma dosyaları | CC BY-SA 4.0 (1. bölüm) |
+| İçeriğimiz: `site/veri/` (Türkçe adlar, kart metinleri, quiz içeriği), `site/gorsel/`, `belgeler/` ve kökteki belgeler | © Tüm hakları saklıdır |
 
 ## 3. 3B modeller
 
