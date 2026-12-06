@@ -12,12 +12,17 @@ Projenin karar günlüğü. Yeni karar en alta, tarihiyle eklenir. Bir karar de�
 4. **Terimler.** Her yapı üç dilde adlandırılır: Latince (TA2), Türkçe, İngilizce.
 5. **İçerik.** Metinler özgün yazılır ve kaynak gösterilir; başka bir kaynaktan çeviri ya da aktarma yapılmaz. Yalnız sahibinin onayladığı kayıtlar yayına girer.
 6. **Sahiplik ve depo.** Sistem sahibine aittir. Kaynak kodu kişisel GitHub hesabındaki bu depoda (`mertuil/Anatomia-Turcica`) durur.
-7. **Yayın adresi.** `https://mertocak.com/araclar/3BAtlas/`.
+7. **Yayın adresi.** `https://mertocak.com/araclar/3BAtlas/`. *Değişti: bkz. 9 ve 10.*
 8. **Geliştirme düzeni.** Kod yerelde, bu depo üzerinde geliştirilir. Planlama ve içerik kararları buraya işlenir.
+9. **Yayın biçimi.** Platform bu depodan, GitHub Pages ile bir alt alan adında yayınlanır; Baş-Boyun Anatomi Atlası'ndaki düzen budur. Dosyaları site deposuna kopyalama seçeneği, model dosyaları o depoyu büyüteceği için bırakıldı.
+10. **Sitedeki yol.** `mertocak.com/araclar/3b-atlas/`, sitedeki öbür araçlar gibi küçük harfli. Bu adres alt alan adına yönlendirir; ana sayfadaki araç kartı da oraya bağlanır.
+11. **Lisans.** Kendi içeriğimizin tamamı korunur: © Mert Ocak, tüm hakları saklıdır. Kart metinleri, quiz içeriği, arayüz metinleri, görseller, veri dosyaları ve kod yazılı izin olmadan çoğaltılamaz ve yeniden yayımlanamaz; platform kişisel çalışma için ücretsiz kullanılır. Z-Anatomy'den türetilen modeller, lisansları gereği CC BY-SA 4.0 ile paylaşılır. Tam metin `LISANSLAR.md` dosyasındadır.
+12. **Lisans sınırı dosya sınırıdır.** CC BY-SA kaynaklı veri ile kendi içeriğimiz aynı dosyada karıştırılmaz. Latince ve İngilizce adların kaynağı FIPAT'ın TA2 belgeleridir (tek tek terimler kamu malıdır). Z-Anatomy'nin TA2 tablosu yalnız model nesnelerini eşlemek ve karşılaştırma yapmak için kullanılır.
+13. **Önceki veri hattı.** Baş-Boyun Anatomi Atlası'nın model hattındaki betikler sahibinin bilgisayarındadır; ilk oturumda bulunur ve buraya uyarlanır.
 
-## Varsayılan teknik seçimler (sahibinin onayını bekliyor)
+## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
-Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir. İlk oturumda birlikte gözden geçirilir.
+Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
 
 | Konu | Öneri | Gerekçe |
 |---|---|---|
@@ -25,17 +30,15 @@ Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak
 | 3B | three.js, GLB modeller, meshopt sıkıştırma | Baş-boyun atlasında denenmiş yol |
 | Kitaplıklar | Depoda tutulur, dış istek yok | Sitedeki araçların kuralı; gizlilik ve kesintisiz çalışma |
 | Veri | `site/veri/*.json`, alan adları Türkçe (`dogrulandi`, `ad.la`) | Kas simülatöründeki veriyle aynı dil; kayıtlar elle okunup düzeltilebilir |
-| Kimlikler | Latince temelli, küçük harf, alt çizgi (`levator_scapulae`) | Kas simülatöründeki kimliklerle aynı; veriler birbirine bağlanabilir |
+| Kimlikler | Latince temelli, küçük harf, alt çizgi (`levator_scapulae`) | Kas simülatöründeki kimliklerle aynı düzen; veriler birbirine bağlanabilir |
 | Dil | Arayüz Türkçe, `?dil=en` İngilizce; terim dili ayrı seçilir | Mevcut araçlardaki düzen |
 | İlerleme | `localStorage`, hesap yok | Mevcut araçlardaki düzen; kişisel veri toplanmaz |
 | Onay | Kayıt için `dogrulandi`, kart metni için ayrı onay | Adlar erken, kart metinleri onaylandıkça yayınlanabilsin |
 
 ## Açık kararlar
 
-1. **Yayın yolunun yazımı.** Sitedeki öbür araçların yolları küçük harflidir (`gorme-yolu`, `soru-kartlari`, `kaslar`). GitHub Pages büyük-küçük harfe duyarlıdır; `3BAtlas` yerine `3batlas` yazan kişi sayfayı bulamaz. Öneri: `3b-atlas`.
-2. **Yayın biçimi.** (A) `site/` içeriği site deposunda `araclar/<yol>/` altına kopyalanır; öbür araçlardaki düzen budur. (B) Bu depo kendi GitHub Pages'inden bir alt alan adıyla yayınlanır; baş-boyun atlasındaki düzen budur. Ayrıntı: `YAYIN.md`.
-3. **Kendi içeriğimizin lisansı.** Baş-boyun atlasındaki düzen (kart metinleri ve türetilen modeller CC BY-SA 4.0, kod MIT) ya da araçlardaki düzen (tüm hakları saklıdır, ticari olmayan eğitim kullanımı serbest). Türetilen modeller her durumda CC BY-SA 4.0 olmak zorundadır. Quiz içeriği ayrı tutulabilir.
-4. **Başvuru kaynakları.** Kart metinlerinin dayanacağı ana kaynaklar ve karşılaştırma kitabı.
-5. **İlk kart seti.** İlk dilimde kartı yazılacak kemiklerin listesi (öneri `ILK-DILIM.md` dosyasında).
-6. **Hedef kitle etiketleri.** Kas simülatöründeki `kitle` alanı (`tip`, `dis`, `fzt`) burada da kullanılacak mı, başka kitle eklenecek mi.
-7. **Birden çok Latince biçim.** TA2'de iki biçimi olan terimlerde (örneğin Femur ve Os femoris) hangisinin öne çıkacağı.
+1. **Alt alan adı.** Öneri: `turcica.mertocak.com`.
+2. **Başvuru kaynakları.** Kart metinlerinin dayanacağı ana kaynaklar ve karşılaştırma kitabı.
+3. **İlk kart seti.** İlk dilimde kartı yazılacak kemiklerin listesi (öneri `ILK-DILIM.md` dosyasında).
+4. **Hedef kitle etiketleri.** Kas simülatöründeki `kitle` alanı (`tip`, `dis`, `fzt`) burada da kullanılacak mı, başka kitle eklenecek mi.
+5. **TA2 terimi ile yerleşik kullanım ayrıştığında.** Hangisi öne çıkacak? Örnek: TA2'de kemiğin adı Os femoris'tir (1360); Femur ise TA2'de uyluk bölgesinin Latince adıdır (160).

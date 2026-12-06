@@ -17,6 +17,7 @@ Model ve terim verisinin ham kaynaktan yayınlanan dosyalara nasıl dönüştü�
 - Dosyanın biçimi alışılmadık: başında BOM ve boş bir satır bulunur, her satır baştan sona tırnak içindedir, ayırıcı noktalı virgüldür. 16 satır tümüyle boştur. 7.192 satırın kimliği sayıdır (en büyüğü 7228). 105 satır dişler için `906*11` biçiminde, TA2'de bulunmayan ek kimlikler taşır.
 - Sayısal kimlikler, denenen beş örnekte FIPAT'ın TA2 numaralarıyla örtüşmüştür (374, 444, 3874, 5626, 7017).
 - Blender dosyasındaki nesne adlarının düzeni henüz incelenmedi.
+- Baş-Boyun Anatomi Atlası'nın model hattındaki betikler sahibinin bilgisayarındadır. İlk oturumda bulunur; yapı seçme, sıkıştırma ve etiket hacmi adımları buraya uyarlanır.
 
 ## Model hattı
 
@@ -30,11 +31,15 @@ Model ve terim verisinin ham kaynaktan yayınlanan dosyalara nasıl dönüştü�
 
 ## Terim hattı
 
-1. `TA2.csv` yukarıdaki biçim özellikleri dikkate alınarak ayrıştırılır; `TA2ID`, Latince ve İngilizce sütunları alınır.
-2. Tablo, FIPAT'ın TA2 belgeleriyle örnekleme yoluyla karşılaştırılır; farklar kaydedilir.
-3. Türkçe sütun eklenir. Türkçe adlar önce taslak olarak yazılır, sonra sahibinin onayına tek bir tablo hâlinde sunulur. Onaylanmayan ad yayınlanmaz.
+Latince ve İngilizce adların kaynağı FIPAT'ın TA2 belgeleridir; tek tek terimler kamu malı olduğu için bu adlar kendi veri dosyalarımıza girebilir. Z-Anatomy'nin `TA2.csv` tablosu CC BY-SA lisanslıdır ve yalnız iki iş için kullanılır: model nesnelerini TA2 kimliklerine eşlemek ve FIPAT'tan çıkarılan tabloyu karşılaştırmak.
+
+1. FIPAT'ın TA2 belgelerinden (PDF) kimlik, Latince terim ve İngilizce karşılık çıkarılır. Belgedeki sütunlar: Latince terim, Latince eş anlamlı, İngiliz ve Amerikan İngilizcesi, İngilizce eş anlamlı, öbür adlar.
+2. Çıkarılan tablo `TA2.csv` ile karşılaştırılır; farklar kaydedilir ve elle karara bağlanır.
+3. Türkçe adlar önce taslak olarak yazılır, sonra sahibinin onayına tek bir tablo hâlinde sunulur. Onaylanmayan ad yayınlanmaz.
 4. Çıktı `site/veri/` altına yazılır ve şemaya karşı doğrulanır.
 
-## Türetilen dosyaların lisansı
+6 Aralık 2026'da dört örnek kayıt FIPAT belgesiyle karşılaştırıldı (835, 1129, 1360, 1390) ve kimlikler örtüştü. 1360 için TA2'nin Latince terimi Os femoris'tir.
 
-Z-Anatomy modellerinden ve TA2 tablosundan türetilen her dosya CC BY-SA 4.0 ile paylaşılır. Yapılan değişiklikler `LISANSLAR.md` dosyasına yazılır.
+## Dosyaların lisansı
+
+Z-Anatomy modellerinden türetilen dosyalar ve `TA2.csv` tablosundan türetilen eşleme tabloları CC BY-SA 4.0 ile paylaşılır ve kendi içeriğimizle aynı dosyada bulunmaz. Ayrıntı ve yapılan değişiklikler `LISANSLAR.md` dosyasındadır.

@@ -17,5 +17,5 @@ Sıra kolaydan zora doğrudur ve her fazın sonunda yayınlanabilir bir sürüm 
 
 - **Kas verisi hazır.** Sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'nde (`mertocak.com/araclar/kaslar/`) üst ve alt ekstremite kaslarının origo, insersiyo, sinir ve hareket kayıtları vardır. Bu depodaki kimlikler aynı düzeni izlediği için 2. fazda bu kayıtlar kas kartlarına bağlanabilir. Kullanılıp kullanılmayacağı ve lisansı sahibinin kararıdır.
 - **Görüntüleme deneyimi var.** Baş-Boyun Anatomi Atlası'nda modele kayıtlı MR kesitleri ve etiket plakaları üretilmiştir. 6. fazda aynı yöntem bütün vücut için değerlendirilir.
-- **Atıf ve arşiv.** İlk kararlı sürümde, baş-boyun atlasındaki gibi `CITATION.cff` ve Zenodo kaydı hazırlanır.
+- **Atıf ve arşiv.** İlk kararlı sürümde atıf biçimi belirlenir. Atıf dosyası ve arşiv kaydı sahibinin kararına bağlıdır.
 - **Boyut bütçesi.** Her fazda model ve veri boyutu ölçülür. Sınırlar ve taşıma seçeneği `YAYIN.md` dosyasındadır.

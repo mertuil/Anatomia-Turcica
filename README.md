@@ -2,7 +2,7 @@
 
 Tüm vücudu kapsayan, ücretsiz, Türkçe etkileşimli 3B anatomi platformu. Her yapının adı üç dilde gösterilir: Latince (Terminologia Anatomica), Türkçe ve İngilizce. Tıp, diş hekimliği, fizyoterapi ve sağlık bilimleri öğrencileri için hazırlanıyor.
 
-**Durum:** Geliştirme aşamasında, henüz yayında değil. Yayın adresi: https://mertocak.com/araclar/3BAtlas/
+**Durum:** Geliştirme aşamasında, henüz yayında değil.
 
 ## Hedeflenen içerik
 
@@ -28,7 +28,9 @@ Başlamak için sırayla: [belgeler/KARARLAR.md](belgeler/KARARLAR.md), [belgele
 
 ## Kaynaklar ve lisans
 
-3B modeller Z-Anatomy ve BodyParts3D'den türetilecek, Latince ve İngilizce terimler Terminologia Anatomica 2'ye dayanacaktır. Her kaynağın lisansı ve istenen atıf [LISANSLAR.md](LISANSLAR.md) dosyasındadır. Platformun kendi içeriğinin lisansı ilk yayından önce belirlenecektir.
+© 2026 Mert Ocak. Platformun kendi içeriği (kart metinleri, quiz, arayüz, veri ve kod) için tüm haklar saklıdır; platform kişisel çalışma için ücretsiz kullanılabilir.
+
+3B modeller Z-Anatomy ve BodyParts3D'den türetilecek ve CC BY-SA 4.0 ile paylaşılacaktır. Latince ve İngilizce terimler Terminologia Anatomica 2'ye dayanır. Her parçanın lisansı ve istenen atıf [LISANSLAR.md](LISANSLAR.md) dosyasındadır.
 
 ## Hazırlayan
 
@@ -38,4 +40,4 @@ Doç. Dr. Mert Ocak · [mertocak.com](https://mertocak.com) · ORCID [0000-0001-
 
 ## English
 
-**Anatomia Turcica** is a free, interactive 3D atlas of whole-body human anatomy in Turkish, with every term shown in Latin (Terminologia Anatomica), Turkish and English. It is in development and not yet published. The 3D model will be derived from Z-Anatomy and BodyParts3D; sources, licences and required attributions are listed in [LISANSLAR.md](LISANSLAR.md). For education only; not for diagnosis or treatment.
+**Anatomia Turcica** is a free, interactive 3D atlas of whole-body human anatomy in Turkish, with every term shown in Latin (Terminologia Anatomica), Turkish and English. It is in development and not yet published. Original content (texts, quizzes, interface, data and code) is © 2026 Mert Ocak, all rights reserved; the platform is free for personal study. The 3D model will be derived from Z-Anatomy and BodyParts3D and shared under CC BY-SA 4.0; sources, licences and required attributions are listed in [LISANSLAR.md](LISANSLAR.md). For education only; not for diagnosis or treatment.

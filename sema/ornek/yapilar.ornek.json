@@ -10,8 +10,8 @@
       "altBolge": "uyluk",
       "ust": null,
       "taraf": "cift",
-      "ad": { "la": "Femur", "kisa": "", "tr": "Uyluk kemiği", "en": "Femur" },
-      "esanlam": { "la": ["Os femoris"], "tr": [], "en": ["Thigh bone"] },
+      "ad": { "la": "Os femoris", "kisa": "", "tr": "Uyluk kemiği", "en": "Femur" },
+      "esanlam": { "la": ["Femur"], "tr": [], "en": ["Thigh bone"] },
       "model": { "dosya": "iskelet", "aglar": ["femur_sag", "femur_sol"] },
       "kart": {
         "kisaca": {
@@ -22,7 +22,7 @@
       "kitle": ["tip", "dis", "fzt"],
       "kaynak": [],
       "dogrulandi": false,
-      "not": "Örnek kayıt. TA2 kimliği Z-Anatomy TA2 tablosundan alındı. Türkçe ad ve kart metni taslaktır, onay bekler."
+      "not": "Örnek kayıt. TA2 kimliği ve Latince ad FIPAT'ın TA2 belgesiyle karşılaştırıldı: TA2'de kemiğin adı Os femoris'tir; yerleşik kullanımdaki Femur eş anlamlı olarak tutuldu. Hangisinin öne çıkacağı açık karardır. Türkçe ad ve kart metni taslaktır, onay bekler."
     },
     {
       "id": "patella",
@@ -45,7 +45,7 @@
       "kitle": ["tip", "dis", "fzt"],
       "kaynak": [],
       "dogrulandi": false,
-      "not": "Örnek kayıt. Türkçe ad ve kart metni taslaktır, onay bekler."
+      "not": "Örnek kayıt. TA2 kimliği ve Latince ad FIPAT'ın TA2 belgesiyle karşılaştırıldı. Türkçe ad ve kart metni taslaktır, onay bekler."
     },
     {
       "id": "sternum",
@@ -68,7 +68,7 @@
       "kitle": ["tip", "dis", "fzt"],
       "kaynak": [],
       "dogrulandi": false,
-      "not": "Örnek kayıt. Türkçe ad ve kart metni taslaktır, onay bekler."
+      "not": "Örnek kayıt. TA2 kimliği ve Latince ad FIPAT'ın TA2 belgesiyle karşılaştırıldı. Türkçe ad ve kart metni taslaktır, onay bekler."
     },
     {
       "id": "mandibula",
@@ -91,7 +91,7 @@
       "kitle": ["tip", "dis", "fzt"],
       "kaynak": [],
       "dogrulandi": false,
-      "not": "Örnek kayıt. Türkçe ad ve kart metni taslaktır, onay bekler."
+      "not": "Örnek kayıt. TA2 kimliği ve Latince ad FIPAT'ın TA2 belgesiyle karşılaştırıldı. Türkçe ad ve kart metni taslaktır, onay bekler."
     }
   ]
 }

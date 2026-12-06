@@ -6,7 +6,8 @@ Bu dosya her oturumun başında okunur. Ayrıntılar `belgeler/` altındadır. B
 
 - Tüm vücudu kapsayan, ücretsiz, tarayıcıda çalışan Türkçe 3B anatomi platformu. Terimler üç dilde: Latince (TA2), Türkçe, İngilizce.
 - Sahibi Doç. Dr. Mert Ocak (anatomi). Onunla Türkçe ve yalın bir dille konuş; teknik seçimleri kısa gerekçesiyle anlat, teknik terimleri açıkla.
-- Yayın adresi: `https://mertocak.com/araclar/3BAtlas/`. Site ayrı bir depodadır (`mertuil/mertocak.com`).
+- Yayın: bu depodan, GitHub Pages ile bir alt alan adında (adı `belgeler/KARARLAR.md` içinde). Sitedeki `mertocak.com/araclar/3b-atlas/` adresi oraya yönlendirir; site ayrı bir depodadır (`mertuil/mertocak.com`).
+- Proje kişisel bir çalışmadır. Sahibi istemedikçe belgelere ve sayfaya kurum adı yazılmaz.
 - Baş-Boyun Anatomi Atlası (`atlas.mertocak.com`) ayrı bir projedir ve bu depo ondan bağımsızdır. Aynı sahibin çalışması olduğu için oradaki teknik çözümlerden yararlanılabilir.
 
 ## Değişmez kurallar
@@ -16,7 +17,7 @@ Bu dosya her oturumun başında okunur. Ayrıntılar `belgeler/` altındadır. B
 3. **Kaynak göster.** Kart metni yazarken dayandığın kaynağı ve sayfayı kayda ekle.
 4. **Terimler TA2'ye göredir.** Latince ad ve TA2 kimliği kayıtta tutulur. Türkçe adlar ancak sahibinin onayıyla kesinleşir.
 5. **Dış istek yok.** Yayınlanan sayfa hiçbir dış sunucuya (CDN, yazı tipi servisi, analitik) istek atmaz. Kitaplıklar ve yazı tipleri depoda tutulur.
-6. **Lisans önce gelir.** Yeni bir kaynak (model, veri seti, görüntü, kitaplık) depoya girmeden önce lisansı ve istenen atıf `LISANSLAR.md` dosyasına yazılır. Lisansı belirsiz ya da yeniden dağıtıma izin vermeyen kaynak depoya alınmaz. Ticari olmayan (NC) lisanslı parçalar ayrıca işaretlenir.
+6. **Lisans önce gelir.** Yeni bir kaynak (model, veri seti, görüntü, kitaplık) depoya girmeden önce lisansı ve istenen atıf `LISANSLAR.md` dosyasına yazılır. Lisansı belirsiz ya da yeniden dağıtıma izin vermeyen kaynak depoya alınmaz. Ticari olmayan (NC) lisanslı parçalar ayrıca işaretlenir. Kendi içeriğimiz korunur (tüm hakları saklıdır) ve lisans sınırı dosya sınırıdır: CC BY-SA kaynaklı veri ile kendi içeriğimiz aynı dosyada karıştırılmaz. Latince ve İngilizce adlar FIPAT'ın TA2 belgelerinden alınır.
 7. **Sahibinin onayı olmadan** site deposuna yazılmaz, yayın yapılmaz, lisans metni değiştirilmez, `dogrulandi` bayrağı çevrilmez.
 8. **Yapay zekâ kullanımıyla ilgili ifadeler** (belgelerde, sayfada, kartlarda) sahibinin kararıdır. Sormadan ekleme, sormadan çıkarma.
 
@@ -25,7 +26,7 @@ Bu dosya her oturumun başında okunur. Ayrıntılar `belgeler/` altındadır. B
 Bunlar varsayılanlardır. Değiştirmek gerekirse önce sahibine gerekçesini anlat, sonra `belgeler/KARARLAR.md` dosyasına tarihle yaz.
 
 - **Derleme adımı yok.** `site/` klasörü olduğu gibi yayınlanır. Sade JavaScript (ES modülleri) ve import map; three.js `site/kitaplik/` altında depoda durur.
-- **Alt klasörde çalışır.** Bütün adresler görelidir. Sayfa içi gezinme `?` ve `#` ile yapılır; sunucu kuralına dayanılmaz. `site/` içinde alt çizgi ya da noktayla başlayan dosya ve klasör adı kullanılmaz (GitHub Pages bunları yayınlamaz).
+- **Alt klasörde çalışır.** Bütün adresler görelidir. Sayfa içi gezinme `?` ve `#` ile yapılır; sunucu kuralına dayanılmaz. `site/` içinde alt çizgi ya da noktayla başlayan dosya ve klasör adı kullanılmaz (bazı yayın yöntemleri bunları atlar).
 - **Veri ayrı durur.** Yapılar ve terimler `site/veri/*.json` içinde, şemaları `sema/` altındadır. Modeller `site/modeller/*.glb`. Varlıkların taban adresi tek bir yerden ayarlanır ki ileride modeller başka bir sunucuya taşınabilsin.
 - **Adlandırma.** Veri alan adları ve kod tanımlayıcıları, sahibinin öbür araçlarındaki gibi Türkçe ve ASCII'dir: `dogrulandi`, `ad.la`, `bolge`. Yapı kimlikleri küçük harf, Latince temelli ve alt çizgilidir: `femur`, `levator_scapulae`.
 - **Dil.** Arayüz Türkçedir; `?dil=en` İngilizce arayüzü açar. Terim dili (la, tr, en) kullanıcının seçimidir ve tarayıcıda saklanır.

@@ -2,6 +2,8 @@
 
 Yapı kayıtlarının biçimi. Makinece okunan tanım `sema/yapilar.schema.json`, örnek kayıtlar `sema/ornek/yapilar.ornek.json` dosyasındadır. Alan adları, sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'ndeki veriyle aynı dildedir; iki veri kümesi kimlikler üzerinden birbirine bağlanabilir.
 
+Yapı dosyaları kendi içeriğimizdir (tüm hakları saklıdır). CC BY-SA kaynaklı veri bu dosyalara karıştırılmaz; Latince ve İngilizce adlar FIPAT'ın TA2 belgelerinden alınır.
+
 ## Dosya
 
 ```json
@@ -50,7 +52,7 @@ Bölümler Baş-Boyun Anatomi Atlası'ndaki kartlarla aynıdır. Her bölüm `tr
 - `kart.dogrulandi: true` olan kayıtta en az bir `kaynak` bulunur.
 - `taraf: "cift"` olan kayıtta `model.aglar` içinde `_sag` ve `_sol` ile biten en az birer ağ bulunur.
 - Kimlik bir kez verildikten sonra değişmez; ilerleme kayıtları ve bağlantılar kimliğe dayanır.
-- TA2'de iki Latince biçimi olan terimlerde biri `ad.la`, öbürü `esanlam.la` içinde tutulur. Hangisinin öne çıkacağı açık karardır.
+- `ad.la` TA2'nin terimidir. Yerleşik kullanım farklıysa `esanlam.la` içinde tutulur (örnek: `ad.la` Os femoris, `esanlam.la` Femur). Hangisinin öne çıkacağı açık karardır.
 
 ## Doğrulama
 
