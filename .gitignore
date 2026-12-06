@@ -1,0 +1,14 @@
+# Ham indirmeler ve Blender calisma dosyalari depoya girmez (bkz. belgeler/VERI-HATTI.md)
+ham/
+*.blend1
+
+# Gelistirme araclari
+node_modules/
+.venv/
+__pycache__/
+
+# Isletim sistemi ve duzenleyici dosyalari
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

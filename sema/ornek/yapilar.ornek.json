@@ -1,0 +1,97 @@
+{
+  "surum": 1,
+  "yapilar": [
+    {
+      "id": "femur",
+      "ta2": 1360,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "uyluk",
+      "ust": null,
+      "taraf": "cift",
+      "ad": { "la": "Femur", "kisa": "", "tr": "Uyluk kemiği", "en": "Femur" },
+      "esanlam": { "la": ["Os femoris"], "tr": [], "en": ["Thigh bone"] },
+      "model": { "dosya": "iskelet", "aglar": ["femur_sag", "femur_sol"] },
+      "kart": {
+        "kisaca": {
+          "tr": "Uyluğun tek kemiği; vücudun en uzun ve en güçlü kemiğidir. Üstte caput femoris ile acetabulum'a oturarak kalça eklemini, altta kondilleriyle tibia ve patella ile birlikte diz eklemini yapar."
+        },
+        "dogrulandi": false
+      },
+      "kitle": ["tip", "dis", "fzt"],
+      "kaynak": [],
+      "dogrulandi": false,
+      "not": "Örnek kayıt. TA2 kimliği Z-Anatomy TA2 tablosundan alındı. Türkçe ad ve kart metni taslaktır, onay bekler."
+    },
+    {
+      "id": "patella",
+      "ta2": 1390,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "diz",
+      "ust": null,
+      "taraf": "cift",
+      "ad": { "la": "Patella", "kisa": "", "tr": "Diz kapağı kemiği", "en": "Patella" },
+      "esanlam": { "la": [], "tr": [], "en": ["Kneecap"] },
+      "model": { "dosya": "iskelet", "aglar": ["patella_sag", "patella_sol"] },
+      "kart": {
+        "kisaca": {
+          "tr": "Vücudun en büyük sesamoid kemiği. Musculus quadriceps femoris'in tendonu içinde yer alır ve arka yüzüyle femur ile eklem yapar."
+        },
+        "dogrulandi": false
+      },
+      "kitle": ["tip", "dis", "fzt"],
+      "kaynak": [],
+      "dogrulandi": false,
+      "not": "Örnek kayıt. Türkçe ad ve kart metni taslaktır, onay bekler."
+    },
+    {
+      "id": "sternum",
+      "ta2": 1129,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": null,
+      "taraf": "tek",
+      "ad": { "la": "Sternum", "kisa": "", "tr": "Göğüs kemiği", "en": "Sternum" },
+      "esanlam": { "la": [], "tr": [], "en": ["Breastbone"] },
+      "model": { "dosya": "iskelet", "aglar": ["sternum"] },
+      "kart": {
+        "kisaca": {
+          "tr": "Göğüs kafesinin ön duvarında, orta hatta yer alan yassı kemik. Manubrium sterni, corpus sterni ve processus xiphoideus olmak üzere üç bölümden oluşur."
+        },
+        "dogrulandi": false
+      },
+      "kitle": ["tip", "dis", "fzt"],
+      "kaynak": [],
+      "dogrulandi": false,
+      "not": "Örnek kayıt. Türkçe ad ve kart metni taslaktır, onay bekler."
+    },
+    {
+      "id": "mandibula",
+      "ta2": 835,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "yuz-iskeleti",
+      "ust": null,
+      "taraf": "tek",
+      "ad": { "la": "Mandibula", "kisa": "", "tr": "Alt çene kemiği", "en": "Mandible" },
+      "esanlam": { "la": [], "tr": [], "en": ["Lower jaw"] },
+      "model": { "dosya": "iskelet", "aglar": ["mandibula"] },
+      "kart": {
+        "kisaca": {
+          "tr": "Alt çeneyi oluşturan kemik. Corpus mandibulae ve iki ramus mandibulae'den oluşur, alt dişleri taşır ve os temporale ile temporomandibular eklemi yapar."
+        },
+        "dogrulandi": false
+      },
+      "kitle": ["tip", "dis", "fzt"],
+      "kaynak": [],
+      "dogrulandi": false,
+      "not": "Örnek kayıt. Türkçe ad ve kart metni taslaktır, onay bekler."
+    }
+  ]
+}

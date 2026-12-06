@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mertuil/Anatomia-Turcica/blob/main/sema/yapilar.schema.json",
+  "title": "Anatomia Turcica yapı dosyası",
+  "description": "Yapı kayıtlarının biçimi. Açıklaması belgeler/VERI-SEMASI.md dosyasındadır.",
+  "type": "object",
+  "required": ["surum", "yapilar"],
+  "additionalProperties": false,
+  "properties": {
+    "surum": { "type": "integer", "minimum": 1 },
+    "yapilar": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/yapi" }
+    }
+  },
+  "$defs": {
+    "kimlik": {
+      "description": "Küçük harf, rakam ve alt çizgi; Latince ada dayanır; taraf içermez.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "bolgeAdi": {
+      "description": "Küçük harf, rakam ve kısa çizgi.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "ikiDil": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tr": { "type": "string" },
+        "en": { "type": "string" }
+      }
+    },
+    "adListesi": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "yapi": {
+      "type": "object",
+      "required": ["id", "tur", "sistem", "taraf", "ad", "dogrulandi"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/kimlik" },
+        "ta2": {
+          "description": "Terminologia Anatomica 2 kimliği. Karşılığı yoksa null.",
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "tur": {
+          "enum": [
+            "kemik", "kemik-bolumu", "eklem", "bag", "kas", "arter", "ven",
+            "sinir", "lenf", "organ", "bez", "bolge", "diger"
+          ]
+        },
+        "sistem": {
+          "enum": [
+            "iskelet", "eklem", "kas", "dolasim", "sinir", "solunum",
+            "sindirim", "urogenital", "endokrin", "lenf", "duyu", "deri"
+          ]
+        },
+        "bolge": { "$ref": "#/$defs/bolgeAdi" },
+        "altBolge": { "$ref": "#/$defs/bolgeAdi" },
+        "ust": {
+          "description": "Üst yapının kimliği ya da null.",
+          "oneOf": [{ "$ref": "#/$defs/kimlik" }, { "type": "null" }]
+        },
+        "taraf": {
+          "description": "cift: sağ ve sol ayrı ağ. tek: tek yapı.",
+          "enum": ["cift", "tek"]
+        },
+        "ad": {
+          "type": "object",
+          "required": ["la"],
+          "additionalProperties": false,
+          "properties": {
+            "la": { "type": "string", "minLength": 1 },
+            "kisa": { "type": "string" },
+            "tr": { "type": "string" },
+            "en": { "type": "string" }
+          }
+        },
+        "esanlam": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "la": { "$ref": "#/$defs/adListesi" },
+            "tr": { "$ref": "#/$defs/adListesi" },
+            "en": { "$ref": "#/$defs/adListesi" }
+          }
+        },
+        "model": {
+          "type": "object",
+          "required": ["dosya", "aglar"],
+          "additionalProperties": false,
+          "properties": {
+            "dosya": { "type": "string", "minLength": 1 },
+            "aglar": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/kimlik" }
+            }
+          }
+        },
+        "kart": {
+          "type": "object",
+          "required": ["dogrulandi"],
+          "additionalProperties": false,
+          "properties": {
+            "kisaca": { "$ref": "#/$defs/ikiDil" },
+            "konum": { "$ref": "#/$defs/ikiDil" },
+            "komsuluk": { "$ref": "#/$defs/ikiDil" },
+            "sinirDamar": { "$ref": "#/$defs/ikiDil" },
+            "gorev": { "$ref": "#/$defs/ikiDil" },
+            "kesitte": { "$ref": "#/$defs/ikiDil" },
+            "klinik": { "$ref": "#/$defs/ikiDil" },
+            "dogrulandi": { "type": "boolean" }
+          }
+        },
+        "kitle": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z]+$" }
+        },
+        "kaynak": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["eser"],
+            "additionalProperties": false,
+            "properties": {
+              "eser": { "type": "string", "minLength": 1 },
+              "sayfa": { "type": "string" }
+            }
+          }
+        },
+        "dogrulandi": { "type": "boolean" },
+        "not": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "description": "Çift yapıda sağ ve sol ağ birlikte bulunur.",
+          "if": {
+            "properties": { "taraf": { "const": "cift" } },
+            "required": ["taraf", "model"]
+          },
+          "then": {
+            "properties": {
+              "model": {
+                "properties": {
+                  "aglar": {
+                    "allOf": [
+                      { "contains": { "pattern": "_sag$" } },
+                      { "contains": { "pattern": "_sol$" } }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "Onaylı kart en az bir kaynak taşır.",
+          "if": {
+            "properties": {
+              "kart": {
+                "properties": { "dogrulandi": { "const": true } },
+                "required": ["dogrulandi"]
+              }
+            },
+            "required": ["kart"]
+          },
+          "then": {
+            "required": ["kaynak"],
+            "properties": { "kaynak": { "minItems": 1 } }
+          }
+        }
+      ]
+    }
+  }
+}
