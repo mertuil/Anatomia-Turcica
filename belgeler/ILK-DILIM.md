@@ -15,7 +15,7 @@ Amaç küçük ama baştan sona çalışan bir sürüm çıkarmaktır: kullanıc
 9. **Telefon.** Dokunma hareketleri, dar ekran düzeni, hafif modelle açılış.
 10. **Kaynaklar sayfası.** `LISANSLAR.md` içindeki atıflar sayfada görünür.
 11. **Yayın provası.** Sayfa `http://localhost:8000/site/` adresinde, yani bir alt klasörde eksiksiz çalışır.
-12. **İlk yayın.** `YAYIN.md` içindeki kurulum yapılır. Alt alan adı kararına bağlıdır.
+12. **İlk yayın.** `YAYIN.md` içindeki kurulum yapılır; adres `turcica.mertocak.com`.
 
 ## Kabul ölçütleri
 
@@ -40,4 +40,4 @@ clavicula, scapula, humerus, radius, ulna, sternum, os coxae, femur, patella, ti
 
 - Baş-Boyun Anatomi Atlası'nın model hattındaki betikler (Z-Anatomy'den yapı seçme, sıkıştırma, etiket hacmi üretme) sahibinin bilgisayarında duruyor. Hangi klasörde olduklarını sor, bul ve neyin buraya uyarlanabileceğini çıkar.
 - Bilgisayarda Blender kurulu mu, hangi sürüm?
-- `KARARLAR.md` içindeki açık kararlar; önce alt alan adı.
+- `KARARLAR.md` içindeki açık kararlar.

@@ -2,7 +2,7 @@
 
 Tüm vücudu kapsayan, ücretsiz, Türkçe etkileşimli 3B anatomi platformu. Her yapının adı üç dilde gösterilir: Latince (Terminologia Anatomica), Türkçe ve İngilizce. Tıp, diş hekimliği, fizyoterapi ve sağlık bilimleri öğrencileri için hazırlanıyor.
 
-**Durum:** Geliştirme aşamasında, henüz yayında değil.
+**Durum:** Geliştirme aşamasında, henüz yayında değil. Yayın adresi https://turcica.mertocak.com olacak.
 
 ## Hedeflenen içerik
 

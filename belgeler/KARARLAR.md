@@ -19,6 +19,7 @@ Projenin karar günlüğü. Yeni karar en alta, tarihiyle eklenir. Bir karar de�
 11. **Lisans.** Kendi içeriğimizin tamamı korunur: © Mert Ocak, tüm hakları saklıdır. Kart metinleri, quiz içeriği, arayüz metinleri, görseller, veri dosyaları ve kod yazılı izin olmadan çoğaltılamaz ve yeniden yayımlanamaz; platform kişisel çalışma için ücretsiz kullanılır. Z-Anatomy'den türetilen modeller, lisansları gereği CC BY-SA 4.0 ile paylaşılır. Tam metin `LISANSLAR.md` dosyasındadır.
 12. **Lisans sınırı dosya sınırıdır.** CC BY-SA kaynaklı veri ile kendi içeriğimiz aynı dosyada karıştırılmaz. Latince ve İngilizce adların kaynağı FIPAT'ın TA2 belgeleridir (tek tek terimler kamu malıdır). Z-Anatomy'nin TA2 tablosu yalnız model nesnelerini eşlemek ve karşılaştırma yapmak için kullanılır.
 13. **Önceki veri hattı.** Baş-Boyun Anatomi Atlası'nın model hattındaki betikler sahibinin bilgisayarındadır; ilk oturumda bulunur ve buraya uyarlanır.
+14. **Alt alan adı.** Platform `https://turcica.mertocak.com` adresinde yayınlanır.
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
@@ -37,8 +38,7 @@ Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak
 
 ## Açık kararlar
 
-1. **Alt alan adı.** Öneri: `turcica.mertocak.com`.
-2. **Başvuru kaynakları.** Kart metinlerinin dayanacağı ana kaynaklar ve karşılaştırma kitabı.
-3. **İlk kart seti.** İlk dilimde kartı yazılacak kemiklerin listesi (öneri `ILK-DILIM.md` dosyasında).
-4. **Hedef kitle etiketleri.** Kas simülatöründeki `kitle` alanı (`tip`, `dis`, `fzt`) burada da kullanılacak mı, başka kitle eklenecek mi.
-5. **TA2 terimi ile yerleşik kullanım ayrıştığında.** Hangisi öne çıkacak? Örnek: TA2'de kemiğin adı Os femoris'tir (1360); Femur ise TA2'de uyluk bölgesinin Latince adıdır (160).
+1. **Başvuru kaynakları.** Kart metinlerinin dayanacağı ana kaynaklar ve karşılaştırma kitabı.
+2. **İlk kart seti.** İlk dilimde kartı yazılacak kemiklerin listesi (öneri `ILK-DILIM.md` dosyasında).
+3. **Hedef kitle etiketleri.** Kas simülatöründeki `kitle` alanı (`tip`, `dis`, `fzt`) burada da kullanılacak mı, başka kitle eklenecek mi.
+4. **TA2 terimi ile yerleşik kullanım ayrıştığında.** Hangisi öne çıkacak? Örnek: TA2'de kemiğin adı Os femoris'tir (1360); Femur ise TA2'de uyluk bölgesinin Latince adıdır (160).

@@ -2,7 +2,7 @@
 
 ## Karar
 
-Platform bu depodan, GitHub Pages ile bir alt alan adında yayınlanır. Alt alan adı henüz belirlenmedi; öneri `KARARLAR.md` dosyasındadır. Sitedeki `mertocak.com/araclar/3b-atlas/` adresi alt alan adına yönlendirir.
+Platform bu depodan, GitHub Pages ile `https://turcica.mertocak.com` adresinde yayınlanır. Sitedeki `mertocak.com/araclar/3b-atlas/` adresi oraya yönlendirir.
 
 Baş-Boyun Anatomi Atlası aynı yöntemle `atlas.mertocak.com` adresinde yayınlanıyor. Bir fark var: o depoda sayfa depo kökündedir, burada `site/` klasöründedir. Bu yüzden yayın bir iş akışıyla (GitHub Actions) yapılır; depodaki belgeler ve betikler yayına çıkmaz.
 
@@ -10,7 +10,7 @@ Baş-Boyun Anatomi Atlası aynı yöntemle `atlas.mertocak.com` adresinde yayın
 
 1. **İş akışı.** `.github/workflows/` altına, `site/` klasörünü GitHub Pages'e yükleyen bir iş akışı eklenir. Her işlemede değil, elle ya da sürüm etiketiyle çalışır; böylece yarım kalmış iş yanlışlıkla yayına çıkmaz.
 2. **Pages ayarı.** Deponun ayarlarında Pages kaynağı olarak "GitHub Actions" seçilir. Bunu sahibi yapar.
-3. **Alan adı.** Alan adının DNS panelinde, alt alan adı için `mertuil.github.io` adresini gösteren bir CNAME kaydı açılır. Deponun Pages ayarına özel alan adı yazılır ve HTTPS zorunlu kılınır. Bunu sahibi yapar; `atlas.mertocak.com` için yapılanın aynısıdır.
+3. **Alan adı.** Alan adının DNS panelinde, `turcica` alt alan adı için `mertuil.github.io` adresini gösteren bir CNAME kaydı açılır. Deponun Pages ayarına özel alan adı olarak `turcica.mertocak.com` yazılır ve HTTPS zorunlu kılınır. Bunu sahibi yapar; `atlas.mertocak.com` için yapılanın aynısıdır.
 4. **Yönlendirme ve araç kartı.** Site deposunda (`mertuil/mertocak.com`) `araclar/3b-atlas/index.html` adlı küçük bir sayfa alt alan adına yönlendirir. Ana sayfadaki `TOOLS` dizisine kart, `sitemap.xml` dosyasına satır eklenir. Site deposundaki her değişiklik sahibinin onayıyla yapılır.
 
 ## Her yayında

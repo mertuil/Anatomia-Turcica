@@ -6,7 +6,7 @@ Bu dosya her oturumun başında okunur. Ayrıntılar `belgeler/` altındadır. B
 
 - Tüm vücudu kapsayan, ücretsiz, tarayıcıda çalışan Türkçe 3B anatomi platformu. Terimler üç dilde: Latince (TA2), Türkçe, İngilizce.
 - Sahibi Doç. Dr. Mert Ocak (anatomi). Onunla Türkçe ve yalın bir dille konuş; teknik seçimleri kısa gerekçesiyle anlat, teknik terimleri açıkla.
-- Yayın: bu depodan, GitHub Pages ile bir alt alan adında (adı `belgeler/KARARLAR.md` içinde). Sitedeki `mertocak.com/araclar/3b-atlas/` adresi oraya yönlendirir; site ayrı bir depodadır (`mertuil/mertocak.com`).
+- Yayın adresi: `https://turcica.mertocak.com` (bu depodan, GitHub Pages ile). Sitedeki `mertocak.com/araclar/3b-atlas/` adresi oraya yönlendirir; site ayrı bir depodadır (`mertuil/mertocak.com`).
 - Proje kişisel bir çalışmadır. Sahibi istemedikçe belgelere ve sayfaya kurum adı yazılmaz.
 - Baş-Boyun Anatomi Atlası (`atlas.mertocak.com`) ayrı bir projedir ve bu depo ondan bağımsızdır. Aynı sahibin çalışması olduğu için oradaki teknik çözümlerden yararlanılabilir.
 
