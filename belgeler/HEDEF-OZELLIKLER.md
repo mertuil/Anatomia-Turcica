@@ -75,7 +75,9 @@ Z-Anatomy envanterinden (`VERI-HATTI.md`):
 - Etiketler ve işaret çizgileri: `.t`, `.s`, `.j`, `.i` sonekli nesneler. Kemik işaretleri için başlangıç verisi olabilir; incelenecek.
 - Biyomekanik dosyası: The-blend deposundaki `Z-Biomechanics.7z`. Hareket aşaması için incelenecek.
 
-## Önerilen sıra
+## Sıra
+
+Fazların ayrıntısı ve bitiş ölçütleri `YOL-HARITASI.md` dosyasındadır.
 
 1. İskelet dilimi (bitti).
 2. Bütün sistemler ve keşif araçları: 1. bölümün tamamı, kesit görünümü dışında.
@@ -87,10 +89,14 @@ Z-Anatomy envanterinden (`VERI-HATTI.md`):
 
 İçerik işi (Türkçe adların onayı, kart metinleri) bu sıraya koşut yürür.
 
-## Ölçek için önerilen iki kural değişikliği (sahibinin onayını bekler)
+## Ölçek için iki kural değişikliği (sahibi 6 Aralık 2026'da onayladı)
+
+Kararlar `KARARLAR.md` içinde 36 ve 37 numaradadır; nasıl uygulanacakları 46-49. kararlardadır. Aşağıdaki metin onaylanan önerinin kendisidir.
 
 İskelet diliminde 114 terim FIPAT belgesinden okunarak elle geçirildi ve 172 kaydın hiçbiri henüz onaylanmadığı için yayın görünümünde hiçbir yapı seçilemiyor. Bütün vücutta binlerce yapı olacağı için bu iki kural işi kilitler.
 
-**A. Adların kaynağı ve dosya ayrımı.** Latince ve İngilizce adlar ile TA2 kimlikleri, Z-Anatomy'nin TA2 tablosundan ve nesne adlarından otomatik alınır. Bunlar, yapının iskelet bilgisiyle birlikte (kimlik, tür, sistem, bölge, taraf, model eşlemesi) CC BY-SA 4.0 lisanslı ayrı bir veri dosyasında tutulur. Kendi içeriğimiz (Türkçe adlar, kart metinleri, quiz içeriği) ayrı dosyalarda, tüm hakları saklı olarak kalır ve yapı kimliğiyle bağlanır. "Lisans sınırı dosya sınırıdır" kuralı korunur; değişen yalnız Latince ve İngilizce adların kaynağıdır (12. ve 23. kararlar). FIPAT belgesiyle karşılaştırma örnekleme yoluyla sürer.
+**A. Adların kaynağı ve dosya ayrımı.** Latince ve İngilizce adlar ile TA2 kimlikleri, Z-Anatomy'nin TA2 tablosundan ve nesne adlarından otomatik alınır. Bunlar, yapının temel bilgisiyle birlikte (kimlik, tür, sistem, bölge, taraf, model eşlemesi) CC BY-SA 4.0 lisanslı ayrı bir veri dosyasında tutulur. Kendi içeriğimiz (Türkçe adlar, kart metinleri, quiz içeriği) ayrı dosyalarda, tüm hakları saklı olarak kalır ve yapı kimliğiyle bağlanır. "Lisans sınırı dosya sınırıdır" kuralı korunur; değişen yalnız Latince ve İngilizce adların kaynağıdır (12. ve 23. kararlar). FIPAT belgesiyle karşılaştırma örnekleme yoluyla sürer.
 
 **B. Onayın kapsamı.** Latince ve İngilizce adlar ile model eşlemesi kaynak tablodan geldiği için onay beklemeden yayınlanır. Türkçe adlar ve kart metinleri yalnız sahibi onayladıkça görünür (2. kural ile 28. karar buna göre daralır). Yanlış eşleşmeler için sayfada hata bildirme yolu bulunur.
+
+**Onaydan sonra eklenen güvence.** Z-Anatomy'nin tablosu denetlendi ve içinde yazım hataları bulundu (örnek: "Muculi capitis", "Arteria lympanica inferior", 50 satırda aksanlı Latince). Bu yüzden A'daki "örnekleme yoluyla karşılaştırma" yeterli değildir: her sistemin adları yayına girmeden önce FIPAT belgesiyle terim terim karşılaştırılır. Denetimi geliştirme oturumu yapar; sahibinin vaktini almaz (`KARARLAR.md`, 46. karar). Z-Anatomy'nin kendi eklediği adlar (tek tek kaburga, omur, diş, parmak kemiği) alınmaz; bu yapıların adları TA2 kalıbına göre kurulur ve sahibinin kalıp onayını bekler (47. karar).

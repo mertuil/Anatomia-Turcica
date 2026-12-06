@@ -13,17 +13,17 @@ Bu dosya her oturumun başında okunur. Ayrıntılar `belgeler/` altındadır. B
 ## Değişmez kurallar
 
 1. **İçerik özgündür.** Başka bir platformdan (EasyAnat, Complete Anatomy, Kenhub ve benzerleri), atlastan ya da ders kitabından metin, soru, görsel ya da veri dosyası alınmaz, çevrilmez, cümle cümle yeniden yazılarak aktarılmaz. Bilgi standart kaynaklardan öğrenilir, cümleler bizimdir. Başka platformların özellik fikirleri örnek alınabilir; arayüz tasarımları kopyalanmaz.
-2. **Uydurma yok.** Emin olmadığın anatomik bilgiyi yazma. Yazdığın her kayıt `dogrulandi: false` ile başlar; yalnız sahibinin onayladığı kayıtlar `dogrulandi: true` olur ve yayına girer. Onay bayrağını sen çevirmezsin.
+2. **Uydurma yok.** Emin olmadığın anatomik bilgiyi yazma. Latince ve İngilizce adlar kaynak tablodan alınır, FIPAT'ın TA2 belgesiyle karşılaştırılarak doğrulanır ve sahibinin onayını beklemeden yayınlanır. Türkçe adlar, kalıpla kurulmuş adlar ve kart metinleri taslak başlar; yalnız sahibinin onayladıkları yayına girer. Sahibinin onay bayraklarını sen çevirmezsin; onay listesi verirse bayrak onun adına çevrilir.
 3. **Kaynak göster.** Kart metni yazarken dayandığın kaynağı ve sayfayı kayda ekle.
 4. **Terimler TA2'ye göredir.** Latince ad ve TA2 kimliği kayıtta tutulur. Türkçe adlar ancak sahibinin onayıyla kesinleşir.
 5. **Dış istek yok.** Yayınlanan sayfa hiçbir dış sunucuya (CDN, yazı tipi servisi, analitik) istek atmaz. Kitaplıklar ve yazı tipleri depoda tutulur.
-6. **Lisans önce gelir.** Yeni bir kaynak (model, veri seti, görüntü, kitaplık) depoya girmeden önce lisansı ve istenen atıf `LISANSLAR.md` dosyasına yazılır. Lisansı belirsiz ya da yeniden dağıtıma izin vermeyen kaynak depoya alınmaz. Ticari olmayan (NC) lisanslı parçalar ayrıca işaretlenir. Kendi içeriğimiz korunur (tüm hakları saklıdır) ve lisans sınırı dosya sınırıdır: CC BY-SA kaynaklı veri ile kendi içeriğimiz aynı dosyada karıştırılmaz. Latince ve İngilizce adlar FIPAT'ın TA2 belgelerinden alınır.
-7. **Sahibinin onayı olmadan** site deposuna yazılmaz, yayın yapılmaz, lisans metni değiştirilmez, `dogrulandi` bayrağı çevrilmez.
+6. **Lisans önce gelir.** Yeni bir kaynak (model, veri seti, görüntü, kitaplık) depoya girmeden önce lisansı ve istenen atıf `LISANSLAR.md` dosyasına yazılır. Lisansı belirsiz ya da yeniden dağıtıma izin vermeyen kaynak depoya alınmaz. Ticari olmayan (NC) lisanslı parçalar ayrıca işaretlenir. Kendi içeriğimiz korunur (tüm hakları saklıdır) ve lisans sınırı dosya sınırıdır: CC BY-SA kaynaklı veri ile kendi içeriğimiz aynı dosyada karıştırılmaz. Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan alınır ve yapının temel bilgisiyle birlikte CC BY-SA 4.0 lisanslı ayrı veri dosyasında tutulur; yazımda FIPAT'ın TA2 belgesi esastır. Türkçe adlar, kart metinleri ve quiz içeriği kendi dosyalarımızda kalır.
+7. **Sahibinin onayı olmadan** site deposuna yazılmaz, yayın yapılmaz, lisans metni değiştirilmez, onay bayrağı çevrilmez.
 8. **Yapay zekâ kullanımıyla ilgili ifadeler** (belgelerde, sayfada, kartlarda) sahibinin kararıdır. Sormadan ekleme, sormadan çıkarma.
 
 ## Teknik çerçeve
 
-Bunlar varsayılanlardır. Değiştirmek gerekirse önce sahibine gerekçesini anlat, sonra `belgeler/KARARLAR.md` dosyasına tarihle yaz.
+Bunlar varsayılanlardır. Küçük teknik kararları kendin ver ve `belgeler/KARARLAR.md` dosyasına tarihle yaz. Bu çerçevenin kendisini değiştirmek gerekirse önce sahibine gerekçesini anlat.
 
 - **Derleme adımı yok.** `site/` klasörü olduğu gibi yayınlanır. Sade JavaScript (ES modülleri) ve import map; three.js `site/kitaplik/` altında depoda durur.
 - **Alt klasörde çalışır.** Bütün adresler görelidir. Sayfa içi gezinme `?` ve `#` ile yapılır; sunucu kuralına dayanılmaz. `site/` içinde alt çizgi ya da noktayla başlayan dosya ve klasör adı kullanılmaz (bazı yayın yöntemleri bunları atlar).
@@ -32,11 +32,13 @@ Bunlar varsayılanlardır. Değiştirmek gerekirse önce sahibine gerekçesini a
 - **Dil.** Arayüz Türkçedir; `?dil=en` İngilizce arayüzü açar. Terim dili (la, tr, en) kullanıcının seçimidir ve tarayıcıda saklanır.
 - **Hesap yok.** İlerleme `localStorage` içinde tutulur.
 - **Telefon önceliklidir.** İlk açılışta hafif model yüklenir; ayrıntılı model isteğe bağlı gelir.
-- **Denetim.** Tip denetimi için JSDoc ve `// @ts-check`; saf mantık (quiz, veri doğrulama) için `node --test`. Veri dosyaları şemaya karşı doğrulanır.
+- **Denetim.** Tip denetimi için JSDoc ve `// @ts-check`; saf mantık (quiz, veri doğrulama) için `node --test`. Veri dosyaları şemaya karşı doğrulanır. Komut satırından toplu tip denetimi için TypeScript yalnız geliştirme aracıdır; yayına girmez.
 
 ## Çalışma biçimi
 
-- Oturuma başlarken `belgeler/KARARLAR.md` ile üzerinde çalışılan fazın belgesini oku.
+- Oturuma başlarken `belgeler/KARARLAR.md`, `belgeler/HEDEF-OZELLIKLER.md` ve `belgeler/YOL-HARITASI.md` dosyalarını oku. Hedef o listenin tamamıdır; fazlar yol haritasındaki sırayla kurulur.
+- Sahibine yalnız içerik, lisans ve yayınla ilgili konuları sor. Bir soru bir parçayı kilitliyorsa o parçayı atla, geri kalanla ilerle; soruları faz sonundaki özetle birlikte sor.
+- Her fazın sonunda sayfayı yerelde göster ve kısa özet ver; sonra sıradaki faza geç.
 - Küçük ve çalışır adımlarla ilerle. Her adımdan sonra sayfayı yerelde aç ve gözünle doğrula: depo kökünde `python3 -m http.server 8000`, sonra `http://localhost:8000/site/`.
 - Yeni bir karar çıktığında `belgeler/KARARLAR.md` dosyasına tarihle ekle.
 - Ham indirmeler ve Blender dosyaları `ham/` altında durur ve depoya girmez. Nasıl üretildikleri `belgeler/VERI-HATTI.md` dosyasında yazar; hat yeniden kurulabilir olmalıdır.

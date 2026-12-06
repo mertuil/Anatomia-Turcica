@@ -1,21 +1,42 @@
 # Yol haritası
 
-Sıra kolaydan zora doğrudur ve her fazın sonunda yayınlanabilir bir sürüm kalır. Fazların içeriği sahibinin önceliklerine göre değişebilir; değişiklik `KARARLAR.md` dosyasına yazılır.
+Hedef, `HEDEF-OZELLIKLER.md` içindeki listenin tamamıdır. Fazlar aşağıdaki sırayla kurulur ve her fazın sonunda yayınlanabilir bir sürüm kalır. Sıra 6 Aralık 2026'da yenilendi (`KARARLAR.md`, 35. karar). Fazların içeriği sahibinin önceliklerine göre değişebilir; değişiklik `KARARLAR.md` dosyasına yazılır.
 
 | Faz | İçerik | Bitti sayılır |
 |---|---|---|
-| 0. Kurulum | `site/` iskeleti, depoda three.js, yerel sunucu, boş sahne, veri doğrulama | Sayfa yerelde ve bir alt klasörden açılıyor |
-| 1. İskelet (ilk dilim) | Kemikler ayrı ağlar olarak; seçme, vurgulama, izole etme; üç dilli ad ve kart; arama; "Göster" quizi | `ILK-DILIM.md` içindeki ölçütler sağlanıyor; beta olarak yayında |
-| 2. Kaslar | Kas modelleri; origo, insersiyo, sinir ve hareket alanlı kartlar; bölge sahneleri; kemik saydamlığı | Üst ve alt ekstremite kasları kartlarıyla yayında |
-| 3. Damar, sinir, organ | Arterler, venler, sinirler, lenfatikler, organ sistemleri; katman paneli; sahneye yapı ekleme; iki yapıyı karşılaştırma | Bütün sistemler katman olarak açılıp kapanıyor |
-| 4. Kesit ve ayrıntı | Üç düzlemde kesit görünümü; kemik işaretleri; kas yapışma alanları | Bir kemikte işaretler ve yapışma alanları görülebiliyor |
-| 5. Quiz yolu | Ünitelere bölünmüş yol, süreli ve serbest mod, günlük quiz, ilerleme göstergeleri | Yol baştan sona oynanabiliyor |
-| 6. Görüntüleme | Etiketli BT ve MR kesitleri; gerçek kesitler | En az bir bölge için etiketli kesit seti yayında |
-| 7. Hareket | Eklem hareketleri ve katılan kaslar | En az bir eklem için hareket sahnesi yayında |
+| 0. Kurulum | `site/` iskeleti, depoda three.js, yerel sunucu, boş sahne, veri doğrulama | Bitti |
+| 1. İskelet (ilk dilim) | Kemikler ayrı ağlar olarak; seçme, vurgulama, izole etme; üç dilli ad kartı; arama; "Göster" quizi | Bitti (6 Aralık 2026); yayın bekliyor |
+| 2. Bütün sistemler ve keşif araçları | Kaslar, eklemler ve bağlar, arterler, venler, sinirler, lenfatikler, organ sistemleri; katman paneli ve saydamlık; sistem ve bölge sahneleri; aramadan yapı ekleme; iki yapıyı karşılaştırma; sahnedeki yapıların listesi; sahne quizi; açık ve koyu görünüm; hata bildirme | Aşağıdaki ölçütler sağlanıyor |
+| 3. Kartlar ve kas ayrıntısı | Kemik, kas, damar, sinir, organ ve diş kartları; kas yapışma haritaları; kemik işaretleri | Üst ve alt ekstremite kasları kartlarıyla, en az bir kemik işaretleri ve yapışma alanlarıyla görülebiliyor |
+| 4. Quiz | Ünitelere bölünmüş yol, serbest ve süreli mod, günlük quiz, puan, günlük hedef ve seri | Yol baştan sona oynanabiliyor |
+| 5. Kesit ve hareket | Üç düzlemde kesit görünümü; eklem hareketleri ve katılan kaslar | Model üç düzlemde kesilebiliyor; en az bir eklem için hareket sahnesi var |
+| 6. Görüntüleme | Etiketli BT ve MR; etiketsiz normal incelemeler; gerçek kesitler; görüntüleme quizleri | En az bir bölge için etiketli kesit seti var |
+| 7. Levhalar ve voksel | 2B levhalar (keşfet, adlandır, bul); voksel görünümü | En az bir bölgenin levhaları oynanabiliyor |
+
+İçerik işi (Türkçe adların onayı, kart metinleri) bu sıraya koşut yürür.
+
+## 2. fazın iç sırası ve bitiş ölçütleri
+
+Sıra, her adımın sonunda sayfada görülür bir yenilik olacak biçimdedir:
+
+1. **Yeni kararların uygulanması** (`KARARLAR.md`, 36-50): veri dosyalarının ayrılması, adların Z-Anatomy tablosundan alınması ve FIPAT belgesiyle doğrulanması, onay kuralının daralması, sternumun üç bölüme ayrılması. Bu adımın sonunda iskelet Latince ve İngilizce adlarıyla seçilebilir.
+2. **Sistemler tek tek eklenir:** kaslar; eklemler ve bağlar; arterler ve venler; sinirler; lenfatikler; solunum, sindirim, ürogenital, endokrin ve duyu organları. Katman paneli ikinci sistemle birlikte gelir. Her sistem eklendiğinde sayfa gösterilir.
+3. **Keşif araçları:** sistem ve bölge sahneleri, aramadan yapı ekleme, karşılaştırma, sahnedeki yapıların listesi, sahne quizi, açık ve koyu görünüm, hata bildirme.
+
+Faz şu durumda bitmiş sayılır:
+
+- İskelet dahil bütün sistemlerin yapıları sahnede; her yapı Latince ve İngilizce adıyla seçilebiliyor, aranabiliyor ve quizde sorulabiliyor.
+- Katman paneliyle sistemler ve alt katmanlar açılıp kapanıyor, saydamlıkları ayarlanıyor.
+- Telefonda ilk açılış 5 MB sınırının altında kalıyor; öbür sistemler istendiğinde yükleniyor. `YAYIN.md` içindeki boyut bütçesi aşılıyorsa seçenekleriyle sahibine bildirilmiş.
+- Her sistemin adları FIPAT belgesiyle karşılaştırılmış; farklar düzeltme tablosunda (46. karar).
+- Kaynağı ya da lisansı ayrı olan parçalar `LISANSLAR.md` 3. bölüme göre ele alınmış: beyin ve beyaz cevher parçaları lisansı doğrulanmadan alınmamış, ticari olmayan lisanslı parçalar (iç kulak, böbrek) için sahibine sorulmuş (açık karar 17).
+- Sınamalar ve veri doğrulaması geçiyor.
 
 ## Fazlar arası notlar
 
-- **Kas verisi hazır.** Sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'nde (`mertocak.com/araclar/kaslar/`) üst ve alt ekstremite kaslarının origo, insersiyo, sinir ve hareket kayıtları vardır. Bu depodaki kimlikler aynı düzeni izlediği için 2. fazda bu kayıtlar kas kartlarına bağlanabilir. Kullanılıp kullanılmayacağı ve lisansı sahibinin kararıdır.
+- **Kas verisi hazır.** Sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'nde (`mertocak.com/araclar/kaslar/`) üst ve alt ekstremite kaslarının origo, insersiyo, sinir ve hareket kayıtları vardır. Bu depodaki kimlikler aynı düzeni izlediği için 3. fazda bu kayıtlar kas kartlarına bağlanabilir. Kullanılıp kullanılmayacağı ve lisansı sahibinin kararıdır.
+- **Kaynak modelde hazır veriler.** Kas yapışma alanları, etiketler, işaret çizgileri ve biyomekanik dosyası için `HEDEF-OZELLIKLER.md` içindeki "Kaynak modelde hazır bulunan veriler" bölümüne bakılır.
+- **Beyin modeli.** Z-Anatomy'deki beyin ve beyaz cevher parçalarının lisansı belirsiz kalırsa, beyin için BodyParts3D'nin kendi verisi (CC BY 4.0) bir seçenek olarak incelenir.
 - **Görüntüleme deneyimi var.** Baş-Boyun Anatomi Atlası'nda modele kayıtlı MR kesitleri ve etiket plakaları üretilmiştir. 6. fazda aynı yöntem bütün vücut için değerlendirilir.
 - **Atıf ve arşiv.** İlk kararlı sürümde atıf biçimi belirlenir. Atıf dosyası ve arşiv kaydı sahibinin kararına bağlıdır.
 - **Boyut bütçesi.** Her fazda model ve veri boyutu ölçülür. Sınırlar ve taşıma seçeneği `YAYIN.md` dosyasındadır.
