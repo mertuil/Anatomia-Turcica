@@ -14,18 +14,24 @@ export const AYAR = Object.freeze({
   /** Ayrıntı düzeyleri: her model dosyası "<ad>-<düzey>.glb" adıyla durur. */
   duzeyler: Object.freeze(['hafif', 'ayrintili']),
   /**
-   * Model dosyalarının boyutu (bayt). Menüde, ayrıntılı modeli indirmeden önce
-   * gösterilir. Modeller yeniden üretilince güncellenir; veri-hatti/dogrula.mjs
-   * dosyalarla karşılaştırır.
+   * Model dosyaları (sistem başına bir dosya) ve boyutları (bayt). Boyut, katman
+   * panelinde ve menüde, dosya indirilmeden önce gösterilir. Modeller yeniden
+   * üretilince güncellenir; veri-hatti/dogrula.mjs dosyalarla karşılaştırır.
    */
-  modelBoyutu: Object.freeze({ iskelet: Object.freeze({ hafif: 1040548, ayrintili: 1848904 }) }),
+  modelBoyutu: Object.freeze({
+    iskelet: Object.freeze({ hafif: 1040548, ayrintili: 1848904 }),
+    kas: Object.freeze({ hafif: 2216156, ayrintili: 5778760 }),
+  }),
   /** İlk açılışta yüklenen modeller. Öbür modeller kullanıcı istediğinde (katman panelinden) yüklenir. */
   ilkModeller: Object.freeze(['iskelet']),
   /** Bir quiz turundaki soru sayısı. */
   quizSoruSayisi: 10,
   /**
-   * "Göster" quizinde sorulmayan yapılar: başka yapıların içinde kaldığı için
-   * model üzerinde tıklanamayanlar (orta kulak kemikçikleri).
+   * "Göster" quizinde hiç sorulmayan yapılar. Quiz, o an sahnede görünen ve
+   * dışarıdan tıklanabilen yapılardan sorar (ölçüm: gorunum.js, erisilebilirler);
+   * bu liste ölçümün üstüne elle eklenen dışlamalardır: yanlarındaki kemikler
+   * gizlenince görünür olsalar da parmakla seçilemeyecek kadar küçük kalan
+   * orta kulak kemikçikleri.
    */
   quizDisi: Object.freeze(['malleus', 'incus', 'stapes']),
   /** Tarayıcıda saklanan anahtarların öneki. */

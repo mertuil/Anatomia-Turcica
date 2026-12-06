@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   agTarafi, cocukDizini, dizinKur, esanlamlar, gorunurYapilar, kapsananAglar, kapsananYapilar, kartGorunur,
-  ustZinciri, yapiAdi, yapiAglari, yapilariBirlestir, yayinAdlari, yayinGorunumu, yayinKartlari, yayinYapilari,
+  quizAdaylari, ustZinciri, yapiAdi, yapiAglari, yapilariBirlestir, yayinAdlari, yayinGorunumu, yayinKartlari, yayinYapilari,
 } from '../site/js/veri.js';
 import { ornekYapilar, yapi } from './ornekler.mjs';
 
@@ -238,6 +238,38 @@ test('iç içe gruplar ve döngü: kapsananYapilar sonlanır, yapıyı bir kez s
   const cocuklar = cocukDizini(y);
   assert.deepEqual(kapsananYapilar(y[0], cocuklar).map((k) => k.id), ['alt']);
   assert.deepEqual(kapsananAglar(y[1], cocuklar), ['alt']);
+});
+
+test('yapilariBirlestir: her bireyde bulunmayan yapı işareti (degisken) kayda taşınır', () => {
+  const { temel } = dosyalar();
+  bul(temel, 'femur').degisken = true;
+  const b = yapilariBirlestir(temel);
+  assert.equal(bul(b, 'femur').degisken, true);
+  assert.equal('degisken' in bul(b, 'costa_1'), false);
+  assert.equal(yayinGorunumu(bul(b, 'femur')).degisken, true, 'yayın görünümünde de kalır');
+});
+
+test('quizAdaylari: yalnız sahnede tıklanabilen yapılar; başlık sorulmaz, bölümlü yapı bölümüyle aday olur', () => {
+  const yapilar = [
+    yapi('musculi', { la: 'Musculi' }, { tur: 'grup', taraf: 'tek', ust: null, sistem: 'kas' }),
+    // Modeli olmayan, bölümleri ayrı modellenmiş kas
+    { ...yapi('biceps', { la: 'Musculus biceps brachii' }, { tur: 'kas', sistem: 'kas', ust: 'musculi' }), model: undefined },
+    yapi('caput_longum', { la: 'Caput longum' }, { tur: 'kas-bolumu', sistem: 'kas', ust: 'biceps' }),
+    yapi('caput_breve', { la: 'Caput breve' }, { tur: 'kas-bolumu', sistem: 'kas', ust: 'biceps' }),
+    yapi('deltoideus', { la: 'Musculus deltoideus' }, { tur: 'kas', sistem: 'kas', ust: 'musculi' }),
+    yapi('humerus', { la: 'Humerus' }),
+    yapi('stapes', { la: 'Stapes' }),
+  ];
+  for (const y of yapilar) if (y.model === undefined) delete y.model;
+  const cocuklar = cocukDizini(yapilar);
+  const kimlikler = (/** @type {string[]} */ aglar, /** @type {string[]} */ disarida = []) =>
+    quizAdaylari(yapilar, cocuklar, new Set(aglar), new Set(disarida)).map((y) => y.id);
+
+  assert.deepEqual(kimlikler([]), [], 'tıklanabilen ağ yoksa aday yok');
+  assert.deepEqual(kimlikler(['humerus_sol']), ['humerus'], 'çift yapıda tek taraf yeter');
+  assert.deepEqual(kimlikler(['caput_longum_sag']), ['biceps', 'caput_longum'], 'baş tıklanabiliyorsa kasın bütünü de sorulabilir');
+  assert.deepEqual(kimlikler(['deltoideus_sag', 'caput_breve_sol', 'humerus_sag']), ['biceps', 'caput_breve', 'deltoideus', 'humerus'], 'başlık (grup) sorulmaz');
+  assert.deepEqual(kimlikler(['stapes_sag', 'humerus_sag'], ['stapes']), ['humerus'], 'quiz dışı yapı sorulmaz');
 });
 
 test('ustZinciri: en yakından en uzağa; görünmeyen başlıkta ve döngüde durur', () => {

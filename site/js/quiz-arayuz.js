@@ -1,8 +1,10 @@
 // @ts-check
 // "Göster" quizinin ekranı: ad verilir, kullanıcı yapıyı model üzerinde tıklar.
 // Kurallar quiz.js içindedir; burada panel, renkli geri bildirim ve saklama var.
-// İlerleme her cevaptan sonra tarayıcıya yazılır; yarım kalan tur sayfa
-// yenilenince kaldığı yerden sürer.
+// Sorular quize girildiği anda sahnede duran ve tıklanabilen yapılardan seçilir
+// (sahneye özel quiz): kapalı katmandaki, gizlenmiş ya da başka yapıların altında
+// kalmış yapı sorulmaz. İlerleme her cevaptan sonra tarayıcıya yazılır; yarım
+// kalan tur, sahne aynıysa sayfa yenilenince kaldığı yerden sürer.
 import { AYAR } from './ayar.js';
 import { depoOku, depoSil, depoYaz } from './depo.js';
 import { doldur, el } from './dom.js';
@@ -29,12 +31,18 @@ export class QuizArayuz {
    *   kap: HTMLElement, t: Ceviri,
    *   gorunum: import('./gorunum.js').Gorunum, sahne: import('./sahne.js').Sahne,
    *   agdan: Map<string, { yapi: Yapi, taraf: Taraf }>, kimlikten: Map<string, Yapi>,
-   *   adaylar: Yapi[], terimDili: () => TerimDili, cik: () => void, degisti: () => void
+   *   adaylar: () => Yapi[], kapsanan: (yapi: Yapi) => string[], gizliVar: () => boolean,
+   *   tumunuGoster: () => void, terimDili: () => TerimDili, cik: () => void, degisti: () => void
    * }} g
-   *   adaylar: sorulabilecek yapılar; degisti: panelin boyu değişince çağrılır
+   *   adaylar: o an sahnede sorulabilecek yapılar (quize girerken bir kez sorulur);
+   *   kapsanan: yapının modeldeki ağları (bölümleri ayrı modellenmiş yapıda bölümlerinin ağları);
+   *   gizliVar: kullanıcının gizlediği yapı var mı; tumunuGoster: gizlenenleri gösterir;
+   *   degisti: panelin boyu değişince çağrılır
    */
   constructor(g) {
     this.g = g;
+    /** Bu quiz oturumunda sorulabilecek yapılar @type {Yapi[]} */
+    this.adaylar = [];
     this.ilerleme = ilerlemeOku(null);
     /** @type {Tur | null} */
     this.tur = null;
@@ -48,11 +56,21 @@ export class QuizArayuz {
   }
 
   get kimlikler() {
-    return this.g.adaylar.map((y) => y.id);
+    return this.adaylar.map((y) => y.id);
   }
 
-  /** Quize girer: yarım tur varsa onu sürdürür, yoksa yenisini başlatır. */
+  /** Kamerayı sahnede çizilen yapıların tamamına, önden bakacak biçimde yerleştirir. */
+  sahneyeBak() {
+    this.g.sahne.ondenBak(this.g.gorunum.kutu(this.g.gorunum.gorunenler()));
+  }
+
+  /**
+   * Quize girer: sahnedeki adayları belirler; yarım tur varsa ve soruları hâlâ
+   * adaysa onu sürdürür, yoksa yenisini başlatır.
+   */
   baslat() {
+    this.g.gorunum.isaretle(new Map(), false);
+    this.adaylar = this.g.adaylar();
     this.ilerleme = ilerlemeOku(depoOku(DEPO_ILERLEME, null));
     this.bitenTur = null;
     this.tiklanan = null;
@@ -65,9 +83,10 @@ export class QuizArayuz {
     this.tur = turOku(depoOku(DEPO_TUR, null), new Set(this.kimlikler));
     if (this.tur) {
       this.devam = true;
-      this.g.sahne.ondenBak(this.g.gorunum.kutu());
-      if (this.cevaplandi()) this.isaretle(false);
+      // Önce panel çizilir: kamera, panelin kapattığı alanı hesaba katarak yerleşir.
       this.ciz();
+      this.sahneyeBak();
+      if (this.cevaplandi()) this.isaretle(false);
     } else {
       this.yeniTur();
     }
@@ -87,8 +106,14 @@ export class QuizArayuz {
     this.oncekiPoz = null;
     depoYaz(DEPO_TUR, this.tur);
     this.g.gorunum.isaretle(new Map(), false);
-    this.g.sahne.ondenBak(this.g.gorunum.kutu());
     this.ciz();
+    this.sahneyeBak();
+  }
+
+  /** Gizlenmiş yapıları gösterir ve quizi yeni sahneyle yeniden kurar. */
+  tumunuGoster() {
+    this.g.tumunuGoster();
+    this.baslat();
   }
 
   /** Sıradaki soru cevaplanmış mı (cevap gösteriliyor mu). */
@@ -109,8 +134,14 @@ export class QuizArayuz {
   tikla(ag) {
     if (!this.tur || !this.cevapBekliyor()) return;
     const kayit = this.g.agdan.get(ag);
-    if (!kayit) return;
-    const sonuc = cevapla(this.tur, kayit.yapi.id);
+    const soru = gecerliSoru(this.tur);
+    if (!kayit || !soru) return;
+    // Sorulan yapının kapsadığı her ağ doğru sayılır: bölümleri ayrı modellenmiş bir
+    // kas sorulduğunda (Musculus biceps brachii) başlarından herhangi birine tıklamak
+    // doğrudur. Yanlışta cevap, tıklanan ağın kendi yapısıdır.
+    const sorulan = this.g.kimlikten.get(soru.yapiId);
+    const dogruAg = !!sorulan && this.g.kapsanan(sorulan).includes(ag);
+    const sonuc = cevapla(this.tur, dogruAg ? soru.yapiId : kayit.yapi.id);
     if (!sonuc) return;
     this.tur = sonuc.tur;
     this.ilerleme = cevabiIsle(this.ilerleme, sonuc.beklenen, sonuc.dogru, Date.now());
@@ -133,17 +164,19 @@ export class QuizArayuz {
     /** @type {Map<string, 'dogru' | 'yanlis'>} */
     const isaret = new Map();
     const dogruYapi = this.g.kimlikten.get(soru.yapiId);
-    const dogruAglar = dogruYapi ? yapiAglari(dogruYapi) : [];
+    const dogruAglar = dogruYapi ? this.g.kapsanan(dogruYapi) : [];
     if (!soru.dogru) {
       const yanlisYapi = this.g.kimlikten.get(soru.cevap);
-      for (const a of this.tiklanan ?? (yanlisYapi ? yapiAglari(yanlisYapi) : [])) isaret.set(a, 'yanlis');
+      for (const a of this.tiklanan ?? (yanlisYapi ? this.g.kapsanan(yanlisYapi) : [])) isaret.set(a, 'yanlis');
     }
     for (const a of dogruAglar) isaret.set(a, 'dogru');
     this.g.gorunum.uzerindeYap([]);
     this.g.gorunum.isaretle(isaret, true);
-    if (kamera && !soru.dogru && dogruAglar.length) {
+    const cizilen = new Set(this.g.gorunum.gorunenler());
+    const gidilecek = dogruAglar.filter((a) => cizilen.has(a));
+    if (kamera && !soru.dogru && gidilecek.length) {
       this.oncekiPoz = this.g.sahne.pozAl();
-      this.g.sahne.sigdir(this.g.gorunum.kutu(dogruAglar), { pay: 2.4 });
+      this.g.sahne.sigdir(this.g.gorunum.kutu(gidilecek), { pay: 2.4 });
     }
   }
 
@@ -191,10 +224,21 @@ export class QuizArayuz {
   ciz() {
     const { t, kap } = this.g;
     const cikDugmesi = el('button', { type: 'button', sinif: 'dugme', onclick: () => this.g.cik() }, t('quiz.cik'));
+    const gizliVar = this.g.gizliVar();
+    const gosterDugmesi = () => el('button', { type: 'button', sinif: 'dugme', onclick: () => this.tumunuGoster() }, t('quiz.tumunuGoster'));
 
     // Sorulacak yapı yok
     if (!this.kimlikler.length) {
-      doldur(kap, el('div', { sinif: 'quiz' }, el('p', { sinif: 'quizEtiket' }, t('menu.quiz')), el('p', {}, t('quiz.yok')), el('div', { sinif: 'quizEylem' }, cikDugmesi)));
+      doldur(
+        kap,
+        el(
+          'div',
+          { sinif: 'quiz' },
+          el('p', { sinif: 'quizEtiket' }, t('menu.quiz')),
+          el('p', {}, t('quiz.yok')),
+          el('div', { sinif: 'quizEylem' }, gizliVar ? gosterDugmesi() : null, cikDugmesi),
+        ),
+      );
       this.g.degisti();
       return;
     }
@@ -250,7 +294,8 @@ export class QuizArayuz {
     let odak = null;
     if (soru.cevap === null) {
       govde.append(el('p', { sinif: 'soluk kucuk' }, this.devam ? `${t('quiz.devam')} ${t('quiz.ipucu')}` : t('quiz.ipucu')));
-      govde.append(el('div', { sinif: 'quizEylem' }, cikDugmesi));
+      if (gizliVar) govde.append(el('p', { sinif: 'soluk kucuk' }, t('quiz.gizliNot')));
+      govde.append(el('div', { sinif: 'quizEylem' }, gizliVar ? gosterDugmesi() : null, cikDugmesi));
     } else {
       const sonuc = el('p', { sinif: soru.dogru ? 'quizSonuc dogru' : 'quizSonuc yanlis', role: 'status' }, soru.dogru ? t('quiz.dogru') : t('quiz.yanlis'));
       govde.append(sonuc);

@@ -73,7 +73,8 @@ export function aramaKur({ kutu, liste, t, bul, terimDili, sec }) {
           // Eşleşen ad görünen addan farklıysa (başka dil ya da eş anlamlı) altında gösterilir.
           const ek = el('span', { sinif: 'aramaEk' });
           if (s.eslesen !== ad && s.eslesen !== s.yapi.ad.kisa) ek.append(el('span', { sinif: 'dilEtiketi' }, s.dil.toUpperCase()), terimOgesi('span', s.eslesen, s.dil));
-          if (!s.yapi.model) ek.append(el('span', { sinif: 'rozet' }, t('tur.grup')));
+          // Başlıklar işaretlenir; bölümleri ayrı modellenmiş bütün yapı (Musculus biceps brachii) başlık değildir.
+          if (s.yapi.tur === 'grup') ek.append(el('span', { sinif: 'rozet' }, t('tur.grup')));
           if (ek.childNodes.length) satir.append(ek);
           // mousedown: kutu odağını yitirmeden seçim yapılsın
           satir.addEventListener('mousedown', (e) => e.preventDefault());

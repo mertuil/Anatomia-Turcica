@@ -86,3 +86,447 @@ ta2,la,en
 1502,Os quintum metatarsi,Fifth metatarsal bone
 1504,Phalanges pedis,Phalanges of foot
 1514,Ossa sesamoidea pedis,Sesamoid bones of foot
+1974,Systema musculare,Muscular system
+2015,Fasciae,Fasciae
+2039,Pars cranialis systematis muscularis,Cranial part of muscular system
+2040,Muculi capitis,Muscles of head
+2041,Musculi externi bulbi oculi,Extra-ocular muscles
+2042,Musculus rectus superior,Superior rectus muscle
+2043,Musculus rectus inferior,Inferior rectus muscle
+2044,Musculus rectus medialis,Medial rectus muscle
+2045,Musculus rectus lateralis bulbi oculi,Lateral rectus muscle
+2047,Anulus tendineus communis,Common tendinous ring
+2048,Musculus obliquus superior bulbi oculi,Superior oblique muscle
+2049,Trochlea musculi obliqui superioris,Trochlea of superior oblique muscle
+2051,Musculus obliquus inferior bulbi oculi,Inferior oblique muscle
+2052,Levator palpebrae superioris,Levator palpebrae superioris
+2053,Musculi superficiales capitis,Superficial muscles of head
+2054,Musculus epicranius,Epicranius muscle
+2056,Musculus frontalis,Frontalis muscle
+2057,Musculus occipitalis,Occipitalis muscle
+2058,Musculus temporoparietalis,Temporoparietalis muscle
+2059,Galea aponeurotica,Epicranial aponeurosis
+2060,Musculi faciales,Facial muscles
+2061,Musculus procerus,Procerus muscle
+2062,Musculus nasalis,Nasalis muscle
+2065,Depressor septi nasi,Depressor septi nasi
+2066,Musculus orbicularis oculi,Orbicularis oculi muscle
+2067,Pars palpebralis musculi orbicularis oculi,Palpebral part of orbicularis oculi
+2070,Pars orbitalis musculi orbicularis oculi,Orbital part of orbicularis oculi
+2071,Musculus corrugator supercilii,Corrugator supercilii
+2073,Musculus orbicularis oris,Orbicularis oris muscle
+2076,Depressor anguli oris,Depressor anguli oris
+2078,Musculus risorius,Risorius muscle
+2079,Musculus zygomaticus major,Zygomaticus major muscle
+2080,Musculus zygomaticus minor,Zygomaticus minor muscle
+2081,Levator labii superioris,Levator labii superioris
+2082,Levator nasolabialis,Levator nasolabialis
+2083,Depressor labii inferioris,Depressor labii inferioris
+2084,Levator anguli oris,Levator anguli oris
+2086,Bucinator,Bucinator
+2087,Musculus mentalis,Mentalis muscle
+2104,Musculi masticatorii,Masticatory muscles
+2105,Masseter,Masseter
+2106,Pars superficialis masseteris,Superficial part of masseter
+2107,Pars profunda masseteris,Deep part of masseter
+2108,Musculus temporalis,Temporalis muscle
+2109,Musculus pterygoideus lateralis,Lateral pterygoid muscle
+2110,Caput superius musculi pterygoidei lateralis,Superior head of lateral pterygoid muscle
+2111,Caput inferius musculi pterygoidei lateralis,Inferior head of lateral pterygoid muscle
+2113,Musculus pterygoideus medialis,Medial pterygoid muscle
+2116,Musculi linguae,Muscles of tongue
+2117,Musculus genioglossus,Genioglossus muscle
+2118,Musculus hyoglossus,Hyoglossus muscle
+2126,Musculi palati mollis (part of muscular system),Muscles of soft palate (part of muscular system)
+2132,Musculus palatopharyngeus,Palatopharyngeus muscle
+2135,Fasciae capitis,Fasciae of head
+2136,Fascia masseterica,Masseteric fascia
+2139,Lamina superficialis fasciae temporalis,Superficial layer of temporal fascia
+2145,Pars cervicalis systematis muscularis,Cervical part of muscular system
+2146,Musculi colli,Muscles of neck
+2147,Platysma,Platysma
+2148,Musculus longus colli,Longus colli muscle
+2149,Musculus longus capitis,Longus capitis muscle
+2150,Musculus rectus anterior capitis,Rectus anterior capitis muscle
+2151,Musculus rectus lateralis capitis,Rectus lateralis capitis muscle
+2152,Musculus scalenus anterior,Scalenus anterior muscle
+2153,Musculus scalenus medius,Scalenus medius muscle
+2154,Musculus scalenus posterior,Scalenus posterior muscle
+2156,Musculus sternocleidomastoideus,Sternocleidomastoid muscle
+2159,Musculi suprahyoidei,Suprahyoid muscles
+2160,Musculus digastricus,Digastric muscle
+2161,Venter anterior musculi digastrici,Anterior belly of digastric muscle
+2162,Tendo intermedius musculi digastrici,Intermediate tendon of digastric muscle
+2163,Venter posterior musculi digastrici,Posterior belly of digastric muscle
+2164,Musculus stylohyoideus,Stylohyoid muscle
+2165,Musculus mylohyoideus,Mylohyoid muscle
+2166,Musculus geniohyoideus,Geniohyoid muscle
+2167,Musculi infrahyoidei,Infrahyoid muscles
+2168,Musculus sternohyoideus,Sternohyoid muscle
+2169,Musculus omohyoideus,Omohyoid muscle
+2173,Musculus sternothyreoideus,Sternothyroid muscle
+2174,Musculus thyreohyoideus,Thyrohyoid muscle
+2176,Musculi pharyngis,Pharyngeal muscles
+2179,Constrictor superior pharyngis,Superior pharyngeal constrictor
+2184,Constrictor medius pharyngis,Middle pharyngeal constrictor
+2187,Constrictor inferior pharyngis,Inferior pharyngeal constrictor
+2190,Musculus stylopharyngeus,Stylopharyngeus muscle
+2192,Musculi laryngis,Laryngeal muscles
+2193,Musculus cricothyreoideus,Cricothyroid muscle
+2194,Pars recta musculi cricothyreoidei,Straight part of cricothyroid muscle
+2195,Pars obliqua musculi cricothyreoidei,Oblique part of cricothyroid muscle
+2196,Musculus cricoarytenoideus posterior,Posterior crico-arytenoid muscle
+2198,Musculus cricoarytendoideus lateralis,Lateral crico-arytenoid muscle
+2199,Musculus thyreoarytenoideus,Thyro-arytenoid muscle
+2200,Pars externa musculi thyreoarytenoidei,External part of thyro-arytenoid muscle
+2201,Pars thyreoepiglottica musculi thyreoarytenoidei,Thyro-epiglottic part of thyro-arytenoid muscle
+2204,Pars aryepiglottica musculi arytenoidei obliqui,Ary-epiglottic part of oblique arytenoid muscle
+2205,Musculus arytenoideus transversus,Transverse arytenoid muscle
+2206,Fasciae cervicales,Cervical fasciae
+2207,Fascia investiens superficialis colli lamina,Superficial investing cervical fascia
+2224,Pars dorsalis systematis muscularis,Dorsal part of muscular system
+2225,Musculi hypaxiales dorsi,Hypaxial muscles of back
+2226,Musculus trapezius,Trapezius muscle
+2227,Pars descendens musculi trapezii,Descending part of trapezius muscle
+2228,Pars transversa musculi trapezii,Transverse part of trapezius muscle
+2229,Pars ascendens musculi trapezii,Ascending part of trapezius muscle
+2231,Musculus latissimus dorsi,Latissimus dorsi muscle
+2232,Musculus rhomboideus major,Rhomboid major muscle
+2233,Musculus rhomboideus minor,Rhomboid minor muscle
+2234,Levator scapulae,Levator scapulae
+2235,Musculus serratus posterior inferior,Serratus posterior inferior muscle
+2236,Musculus serratus posterior superior,Serratus posterior superior muscle
+2240,Partes dors. musculorum intertransversariorum lat. lumborum,Dorsal parts of lateral intertransversarii lumborum muscles
+2241,Partes vent. musculorum intertransversariorum lat. lumborum,Ventral parts of lateral intertransversarii lumborum muscles
+2242,Fascia thoracolumbalis,Thoracolumbar fascia
+2243,Lamina posterior fasciae thoracolumbaris,Posterior layer of thoracolumbar fascia
+2245,Lamina media fasciae thoracolumbaris,Middle layer of thoracolumbar fascia
+2246,Lamina anterior fasciae thoracolumbaris,Anterior layer of thoracolumbar fascia
+2247,Musculi epaxiales,Epaxial muscles
+2248,Musculi suboccipitales,Suboccipital muscles
+2249,Musculus rectus posterior major capitis,Rectus posterior major capitis muscle
+2250,Musculus rectus posterior minor capitis,Rectus posterior minor capitis muscle
+2251,Musculus obliquus superior capitis,Obliquus superior capitis muscle
+2252,Musculus obliquus inferior capitis,Obliquus inferior capitis muscle
+2254,Erector spinae,Erector spinae
+2257,Musculi iliocostales,Iliocostalis muscles
+2258,Musculus iliocostalis lumborum,Iliocostalis lumborum muscle
+2260,Musculus iliocostalis thoracis,Iliocostalis thoracis muscle
+2261,Musculus iliocostalis colli,Iliocostalis colli muscle
+2262,Musculi longissimi,Longissimus muscles
+2263,Musculus longissimus thoracis,Longissimus thoracis muscle
+2265,Musculus longissimus colli,Longissimus colli muscle
+2266,Musculus longissimus capitis,Longissimus capitis muscle
+2267,Musculi spinales,Spinalis muscles
+2268,Musculus spinalis thoracis,Spinalis thoracis muscle
+2269,Musculus spinalis colli,Spinalis colli muscle
+2270,Musculus spinalis capitis,Spinalis capitis muscle
+2271,Musculi spinotransversales,Spinotransversales muscles
+2272,Musculi splenii,Splenius muscles
+2273,Musculus splenius capitis,Splenius capitis muscle
+2274,Musculus splenius colli,Splenius colli muscle
+2275,Musculi transversospinales,Transversospinal muscles
+2276,Musculi multifidi,Multifidus muscles
+2277,Musculus multifidus lumborum,Multifidus lumborum muscle
+2278,Musculus multifidus thoracis,Multifidus thoracis muscle
+2279,Musculus multifidus colli,Multifidus colli muscle
+2280,Musculus semispinalis,Semispinalis muscles
+2281,Musculus semispinalis thoracis,Semispinalis thoracis muscle
+2282,Musculus semispinalis colli,Semispinalis colli muscle
+2284,Rotatores,Rotatores
+2290,Musculi interspinales,Interspinales muscles
+2291,Musculi interspinales lumborum,Interspinales lumborum muscles
+2292,Musculi interspinales thoracis,Interspinales thoracis muscles
+2293,Musculi interspinales colli,Interspinales colli muscles
+2298,Pars thoracica systematis muscularis,Thoracic part of muscular system
+2299,Musculi thoracis,Muscles of thorax
+2301,Musculus pectoralis major,Pectoralis major muscle
+2302,Pars clavicularis musculi pectoralis majoris,Clavicular head of pectoralis major muscle
+2303,Pars sternocostalis musculi pectoralis majoris,Sternocostal head of pectoralis major muscle
+2304,(Pars abdominalis musculi pectoralis majoris),(Abdominal part of pectoralis major muscle)
+2305,Musculus pectoralis minor,Pectoralis minor muscle
+2306,Musculus subclavius,Subclavius muscle
+2307,Musculus serratus anterior,Serratus anterior muscle
+2308,Levatores costarum,Levatores costarum
+2309,Levatores longi costarum,Levatores longi costarum
+2310,Levatores breves costarum,Levatores breves costarum
+2311,Musculi intercostales externi,External intercostal muscles
+2312,Musculi intercostales interni,Internal intercostal muscles
+2313,Musculi intercostales intimi,Innermost intercostal muscles
+2315,Musculus transversus thoracis,Transversus thoracis muscle
+2316,Fasciae thoracis,Fasciae of thorax
+2317,Fascia pectoralis,Pectoral fascia
+2318,Fascia clavipectoralis,Clavipectoral fascia
+2327,Diaphragma,Diaphragm
+2355,Pars abdominalis systematis muscularis,Abdominal part of muscular system
+2356,Musculi abdominis,Muscles of abdomen
+2357,Musculus rectus abdominis,Rectus abdominis muscle
+2363,Musculus pyramidalis,Pyramidalis muscle
+2364,Musculus obliquus externus abdominis,External abdominal oblique muscle
+2365,Ligamentum inguinale,Inguinal ligament
+2373,Musculus obliquus internus abdominis,Internal abdominal oblique muscle
+2375,Musculus transversus abdominis,Transversus abdominis muscle
+2377,Linea alba,Linea alba
+2382,Musculus quadratus lumborum,Quadratus lumborum muscle
+2383,Fasciae abdominis,Fasciae of abdomen
+2384,Fascia investiens abdominis,Investing abdominal fascia
+2385,Fascia endoabdominalis,Endo-abdominal fascia
+2386,Fascia iliopsoae,Iliopsoas fascia
+2389,Fascia transversalis,Transversalis fascia
+2394,Fascia diaphragmatica,Diaphragmatic fascia
+2396,Pars pelvica systematis muscularis,Pelvic part of muscular system
+2397,Musculi pelvis,Muscles of pelvis
+2402,Diaphragma pelvis,Pelvic diaphragm
+2403,Musculus levator ani,Levator ani
+2404,Musculus iliococcygeus,Iliococcygeus muscle
+2405,Musculus pubococcygeus,Pubococcygeus muscle
+2406,Musculus puboanalis,Pubo-analis muscle
+2412,Musculus coccygeus,Coccygeus muscle
+2413,Musculi perinei,Perineal muscles
+2426,Sphincter externus ani,External anal sphincter
+2434,Arcus tendineus levatoris ani,Tendinous arch of levator ani
+2437,Fascia musculi piriformis,Piriformis fascia
+2449,Systema musculare membri superioris,Muscular system of upper limb
+2450,Musculi membri superiori,Muscles of upper limb
+2451,Musculi scapulohumerales,Scapulohumeral muscles
+2452,Musculus deltoideus,Deltoid muscle
+2453,Pars clavicularis musculi deltoidei,Clavicular part of deltoid muscle
+2454,Pars acromialis musculi deltoidei,Acromial part of deltoid muscle
+2455,Pars spinalis scapularis musculi deltoidei,Scapular spinal part of deltoid muscle
+2456,Musculi cuffiae musculotendineae,Rotator cuff muscles
+2457,Musculus supraspinatus,Supraspinatus muscle
+2458,Musculus infraspinatus,Infraspinatus muscle
+2459,Musculus teres minor,Teres minor muscle
+2460,Musculus subscapularis,Subscapularis muscle
+2462,Musculus teres major,Teres major muscle
+2463,Compartimentum anterius brachii,Anterior compartment of arm
+2464,Musculus biceps brachii,Biceps brachii muscle
+2465,Caput longum musculi bicipitis brachii,Long head of biceps brachii
+2466,Caput breve musculi bicipitis brachii,Short head of biceps brachii
+2468,Musculus coracobrachialis,Coracobrachialis muscle
+2469,Musculus brachialis,Brachialis muscle
+2470,Compartimentum posterius brachii,Posterior compartment of arm
+2471,Musculus triceps brachii,Triceps brachii muscle
+2472,Caput longum musculi tricipitis brachii,Long head of triceps brachii
+2473,Caput laterale musculi tricipitis brachii,Lateral head of triceps brachii
+2474,Caput mediale musculi tricipitis caput brachii,Medial head of triceps brachii
+2476,Compartimentum anterius antebrachii,Anterior compartment of forearm
+2477,Pars superficialis compartimenti anterioris antebrachii,Superficial part of anterior compartment of forearm
+2478,Pronator teres,Pronator teres
+2479,Caput superficiale pronatoris teretis,Superficial head of pronator teres
+2480,Caput profundum pronatoris teretis,Deep head of pronator teres
+2481,Flexor radialis carpi,Flexor carpi radialis
+2482,Musculus palmaris longus,Palmaris longus muscle
+2483,Flexor ulnaris carpi,Flexor carpi ulnaris
+2484,Caput humerale flexoris ulnaris carpi,Humeral head of flexor carpi ulnaris
+2485,Caput ulnare flexoris ulnaris carpi,Ulnar head of flexor carpi ulnaris
+2486,Flexor superficialis digitorum superficialis,Flexor digitorum superficialis
+2487,Caput humeroulnare flexoris superficialis digitorum,Humero-ulnar head of flexor digitorum superficialis
+2488,Caput radiale flexoris superficialis digitorum,Radial head of flexor digitorum superficialis
+2490,Pars profunda compartimenti anterioris antebrachii,Deep part of anterior compartment of forearm
+2491,Flexor profundus digitorum,Flexor digitorum profundus
+2492,Flexor longus pollicis,Flexor pollicis longus
+2493,Pronator quadratus,Pronator quadratus
+2494,Compartimentum posterius antebrachii,Posterior compartment of forearm
+2495,Pars superficialis compartimenti posterioris antebrachii,Superficial part of posterior compartment of forearm
+2496,Musculus brachioradialis,Brachioradialis muscle
+2497,Extensor radialis longus carpi,Extensor carpi radialis longus
+2499,Extensor radialis brevis carpi,Extensor carpi radialis brevis
+2500,Extensor digitorum,Extensor digitorum
+2506,Extensor digiti minimi,Extensor digiti minimi
+2507,Extensor ulnaris carpi,Extensor carpi ulnaris
+2508,Caput humerale extensoris ulnaris carpi,Humeral head of extensor carpi ulnaris
+2509,Caput ulnare extensoris ulnaris carpi,Ulnar head of extensor carpi ulnaris
+2510,Musculus anconeus,Anconeus muscle
+2511,Pars profunda compartimenti posterioris antebrachii,Deep part of posterior compartment of forearm
+2512,Supinator,Supinator
+2515,Extensor indicis,Extensor indicis
+2516,Extensor longus pollicis,Extensor pollicis longus
+2517,Abductor longus pollicis,Abductor pollicis longus
+2518,Extensor brevis pollicis,Extensor pollicis brevis
+2519,Musculi manus,Muscles of hand
+2521,Abductor brevis pollicis,Abductor pollicis brevis
+2522,Flexor brevis pollicis,Flexor pollicis brevis
+2523,Caput superficiale flexoris brevis pollicis,Superficial head of flexor pollicis brevis
+2524,Caput profundum flexoris brevis pollicis,Deep head of flexor pollicis brevis
+2525,Musculus opponens pollicis,Opponens pollicis muscle
+2526,Adductor pollicis,Adductor pollicis
+2527,Caput obliquum adductoris pollicis,Oblique head of adductor pollicis
+2528,Caput transversum adductoris pollicis,Transverse head of adductor pollicis
+2529,Abductor digiti minimi manus,Abductor digiti minimi of hand
+2530,Flexor digiti minimi manus,Flexor digiti minimi of hand
+2531,Musculus opponens digiti minimi manus,Opponens digiti minimi muscle of hand
+2532,Musculi lumbricales manus,Lumbrical muscles of hand
+2533,Musculi interossei dorsales manus,Dorsal interossei muscles of hand
+2534,Musculi interossei palmares,Palmar interossei muscles
+2536,Fasciae membri superiori,Fasciae of upper limb
+2540,Fascia deltoidea,Deltoid fascia
+2541,Fascia brachii,Brachial fascia
+2542,Septum intermusculare mediale brachii,Medial intermuscular septum of arm
+2543,Septum intermusculare laterale brachii,Lateral intermuscular septum of arm
+2544,Fascia antebrachii,Antebrachial fascia
+2546,Retinaculum extensorium carpi,Extensor retinaculum of wrist
+2547,Fascia dorsalis manus,Dorsal fascia of hand
+2548,Ligamentum metacarpeum transversum superficiale,Superficial transverse metacarpal ligament
+2549,Aponeurosis palmaris,Palmar aponeurosis
+2550,Retinaculum flexorium carpi,Flexor retinaculum of wrist
+2554,Bursae membri superiori,Bursae of upper limb
+2555,Bursa subtendinea musculi trapezii,Subtendinous bursa of trapezius muscle
+2556,(Bursa subcutanea acromialis),(Subcutaneous acromial bursa)
+2557,Bursa subacromialis,Subacromial bursa
+2558,Bursa subdeltoidea,Subdeltoid bursa
+2559,(Bursa musculi coracobrachialis),(Coracobrachial bursa)
+2560,Bursa subtendinea musculi infraspinati,Subtendinous bursa of infraspinatus muscle
+2562,Bursa subtendinea musculi teretis majoris,Subtendinous bursa of teres major muscle
+2566,Bursa subtendinea musculi tricipitis,Subtendinous bursa of triceps brachii muscle
+2567,Bursa bicipitoradialis,Bicipitoradial bursa
+2569,Vaginae tendinum membri superioris,Tendon sheaths of upper limb
+2571,Vaginae carpeae tendinum,Carpal tendon sheaths
+2572,Vaginae carpeae palmares tendinum,Palmar carpal tendon sheaths
+2575,Vagina communis tendinum flexorum,Common flexor tendon sheath
+2576,Vaginae carpeae dorsales tendinum,Dorsal carpal tendon sheaths
+2577,Vagina tendinum abd. longi et extensoris brevis pollicis,Tendon sheath - abd. pollicis longus - ext. pollicis brevis
+2578,Vagina tendinum extensorum radialium carpi,Tendon sheath of extensor carpi radialis
+2580,Vagina tendinis musculi extensoris pollicis longi,Tendon sheath of extensor pollicis longus
+2583,Vaginae tendinum digitorum,Tendon sheaths of digits of hand
+2586,Pars cruciformis vaginae fibrosae digiti manus,Cruciform part of fibrous sheath
+2587,Vaginae synoviales digitorum,Synovial sheaths of digits of hand
+2591,Systema musculare membri inferioris,Muscular system of lower limb
+2592,Musculi membri inferioris,Muscles of lower limb
+2593,Iliopsoas,Iliopsoas muscle
+2594,Musculus iliacus,Iliacus muscle
+2595,Psoas major,Psoas major
+2597,Musculi glutei superficiales,Superficial gluteal muscles
+2598,Musculus gluteus maximus,Gluteus maximus muscle
+2599,Musculus gluteus medius,Gluteus medius muscle
+2600,Musculus gluteus minimus,Gluteus minimus muscle
+2602,Tensor fasciae latae,Tensor fasciae latae
+2603,Musculi glutei profundi,Deep gluteal muscles
+2604,Musculus piriformis,Piriformis muscle
+2605,Obturator internus,Obturator internus
+2606,Musculus gemellus superior,Superior gemellus muscle
+2607,Musculus gemellus inferior,Inferior gemellus muscle
+2608,Musculus quadratus femoris,Quadratus femoris muscle
+2609,Compartimentum anterius femoris,Anterior compartment of thigh
+2610,Musculus sartorius,Sartorius muscle
+2613,Musculus quadriceps femoris,Quadriceps femoris muscle
+2614,Musculus rectus femoris,Rectus femoris muscle
+2618,Musculus vastus lateralis,Vastus lateralis muscle
+2619,Musculus vastus intermedius,Vastus intermedius muscle
+2620,Musculus vastus medialis,Vastus medialis muscle
+2623,Retinaculum mediale patellae,Medial patellar retinaculum
+2624,Retinaculum laterale patellae,Lateral patellar retinaculum
+2626,Compartimentum mediale muscle,Medial compartment of thigh
+2627,Musculus pectineus,Pectineus muscle
+2628,Adductor longus,Adductor longus
+2629,Adductor brevis,Adductor brevis
+2630,Adductor magnus,Adductor magnus
+2632,(Adductor minimus),(Adductor minimus)
+2635,Musculus gracilis,Gracilis muscle
+2636,Obturator externus,Obturator externus
+2637,Compartimentum posterius femoris,Posterior compartment of thigh
+2638,Musculus biceps femoris,Biceps femoris muscle
+2639,Caput longum musculi bicipitis femoris,Long head of biceps femoris
+2640,Caput breve musculi bicipitis femoris,Short head of biceps femoris
+2641,Musculus semitendinosus,Semitendinosus muscle
+2642,Musculus semimembranosus,Semimembranosus muscle
+2643,Compartimentum anterius cruris,Anterior compartment of leg
+2644,Musculus tibialis anterior,Tibialis anterior muscle
+2645,Extensor longus digitorum,Extensor digitorum longus
+2649,Musculus fibularis tertius,Fibularis tertius muscle
+2650,Extensor longus hallucis,Extensor hallucis longus
+2651,Compartimentum laterale cruris,Lateral compartment of leg
+2652,Musculus fibularis longus,Fibularis longus muscle
+2653,Musculus fibularis brevis,Fibularis brevis muscle
+2654,Compartimentum posterius cruris,Posterior compartment of leg
+2655,Pars superficialis compartimenti posterioris cruris,Superficial part of posterior compartment of leg
+2656,Musculus triceps surae,Triceps surae muscle
+2657,Musculus gastrocnemius,Gastrocnemius muscle
+2658,Caput laterale musculi gastrocnemii,Lateral head of gastrocnemius
+2659,Caput mediale musculi gastrocnemii,Medial head of gastrocnemius
+2660,Musculus soleus,Soleus muscle
+2662,Tendo calcaneus,Calcaneal tendon
+2663,Musculus plantaris,Plantaris muscle
+2664,Pars profunda compartimenti posterioris cruris,Deep part of posterior compartment of leg
+2665,Musculus popliteus,Popliteus muscle
+2666,Musculus tibialis posterior,Tibialis posterior muscle
+2667,Musculus flexor digitorum longus,Flexor digitorum longus
+2668,Flexor longus hallucis,Flexor hallucis longus
+2669,Musculi pedis,Muscles of foot
+2670,Extensor brevis hallucis,Extensor hallucis brevis
+2671,Extensor brevis digitorum,Extensor digitorum brevis
+2672,Abductor hallucis,Abductor hallucis
+2673,Flexor brevis hallucis,Flexor hallucis brevis
+2674,Caput mediale flexoris brevis hallucis,Medial head of flexor hallucis brevis
+2675,Caput laterale flexoris brevis hallucis,Lateral head of flexor hallucis brevis
+2676,Adductor hallucis,Adductor hallucis
+2677,Caput obliquum adductoris hallucis,Oblique head of adductor hallucis
+2678,Caput transversum adductoris hallucis,Transverse head of adductor hallucis
+2679,Abductor digiti minimi pedis,Abductor digiti minimi of foot
+2681,(Musculus opponens digiti minimi pedis),(Opponens digiti minimi muscle of foot)
+2682,Flexor digiti minimi pedis pedis,Flexor digiti minimi of foot
+2683,Flexor brevis digitorum,Flexor digitorum brevis
+2684,Musculus quadratus plantae,Quadratus plantae muscle
+2685,Musculi lumbricales pedis,Lumbrical muscles of foot
+2686,Musculi interossei dorsales pedis,Dorsal interossei muscles of foot
+2687,Musculi interossei plantares,Plantar interossei muscles
+2688,Fasciae membri inferiori,Fasciae of lower limb
+2689,Fascia lata,Fascia lata
+2690,Tractus iliotibialis,Iliotibial tract
+2691,Septum intermusculare laterale femoris,Lateral femoral intermuscular septum
+2692,Septum intermusculare mediale femoris,Medial femoral intermuscular septum
+2695,Arcus iliopectineus,Iliopectineal arch
+2707,Fascia poplitea,Popliteal fascia
+2708,Fascia cruris,Crural fascia
+2709,Septum intermusculare anterius cruris,Anterior intermuscular septum of leg
+2710,Septum intermusculare posterius cruris,Posterior intermuscular septum of leg
+2711,Septum intermusculare transversum cruris,Transverse intermuscular septum of leg
+2712,Retinaculum extensorium superius tali,Superior extensor retinaculum of ankle
+2713,Retinaculum extensorium inferius tali,Inferior extensor retinaculum of ankle
+2714,Retinaculum flexorium tali,Flexor retinaculum of ankle
+2715,Retinaculum fibulare superius,Superior fibular retinaculum
+2716,Retinaculum fibulare inferius,Inferior fibular retinaculum
+2718,Aponeurosis plantaris,Plantar aponeurosis
+2721,Ligamentum metatarseum transversum superficiale,Superficial transverse metatarsal ligament
+2722,Bursae membri inferiori,Bursae of lower limb
+2723,Bursa subcutanea trochanterica,Subcutaneous trochanteric bursa
+2724,Bursa trochanterica musculi glutei maximi,Trochanteric bursa of gluteus maximus muscle
+2725,Bursae trochantericae musculi glutei medii,Trochanteric bursae of gluteus medius muscle
+2726,Bursa trochanterica musculi glutei minimi,Trochanteric bursa of gluteus minimus muscle
+2727,Bursa musculi piriformis,Bursa of piriformis muscle
+2728,Bursa ischiadica obturatoris interni,Sciatic bursa of obturator internus
+2729,Bursa subtendinea obturatoris interni,Subtendinous bursa of obturator internus
+2730,Bursae intermusculares gluteae,Intermuscular gluteal bursae
+2731,Bursa ischiadica musculi glutei maximi,Sciatic bursa of gluteus maximus muscle
+2732,(Bursa iliopectinea),(Iliopectineal bursa)
+2733,Bursa subtendinea iliaca,Subtendinous bursa of iliacus muscle
+2734,Bursa superior musculi bicipitis femoris,Superior bursa of biceps femoris muscle
+2735,Bursa subcutanea prepatellaris,Subcutaneous prepatellar bursa
+2736,(Bursa subfascialis prepatellaris),Subfascial prepatellar bursa
+2737,(Bursa subtendinea prepatellaris),Subtendinous prepatellar bursa
+2738,Bursa suprapatellaris,Suprapatellar bursa
+2739,Bursa subcutanea infrapatellaris,Subcutaneous infrapatellar bursa
+2740,Bursa infrapatellaris profunda,Deep infrapatellar bursa
+2741,Bursa subcutanea tuberositatis tibiae,Subcutaneous bursa of tuberosity of tibia
+2742,Bursa subtendinea musculi sartorii,Subtendinous bursa of sartorius muscle
+2743,Bursa anserina,Anserine bursa
+2744,Bursa subtendinea inferior musculi bicipitis femoris,Inferior subtendinous bursa of biceps femoris muscle
+2746,Bursa subtendinea lateralis musculi gastrocnemii,Lateral subtendinous bursa of gastrocnemius muscle
+2747,Bursa subtendinea medialis musculi gastrocnemii,Medial subtendinous bursa of gastrocnemius muscle
+2748,Bursa musculi semimembranosi,Semimembranosus bursa
+2749,Bursa subcutanea malleoli lateralis,Subcutaneous bursa of lateral malleolus
+2750,Bursa subcutanea malleoli,Subcutaneous bursa of medial malleolus
+2751,Bursa subtendinea musculi tibialis anterioris,Subtendinous bursa of tibialis anterior
+2752,Bursa subcutanea calcanea,Subcutaneous calcaneal bursa
+2753,Bursa subtendinea calcanea,Subtendinous calcaneal bursa
+2754,Vaginae tendinum membri inferioris,Tendon sheaths of lower limb
+2755,Vaginae tarseae anteriores tendinum,Anterior tarsal tendon sheaths
+2756,Vagina tendinis musculi tibialis anterioris,Tendon sheath of tibialis anterior muscle
+2758,Vagina tendinum extensoris longi digitorum,Tendon sheath of extensor digitorum longus
+2759,Vaginae tarseae tibiales tendinum,Tibial tarsal tendon sheaths
+2760,Vagina tendinis flexoris digitorum longus,Tendon sheath of flexor digitorum longus
+2761,Vagina tendinis musculi tibialis posterioris,Tendon sheath of tibialis posterior muscle
+2762,Vagina tendinis flexoris longi hallucis,Tendon sheath of flexor hallucis longus
+2763,Vaginae tarseae fibulares tendinum,Fibular tarsal tendon sheaths
+2764,Vagina communis tendinum musculorum fibularium,Common tendon sheath of fibularis muscles
+2765,Vagina plantaris tendinis musculi fibularis longi,Plantar tendon sheath of fibularis longus muscle

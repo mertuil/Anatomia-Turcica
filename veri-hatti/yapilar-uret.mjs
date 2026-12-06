@@ -7,7 +7,8 @@
 //   veri-hatti/yapilar/*.csv            Yapı tabloları (sistem başına bir dosya): kimlik, TA2 kimliği, tür,
 //                                       sistem, bölge, üst başlık, taraf, model dosyası
 //   veri-hatti/terimler/ta2-fipat.csv   FIPAT'ın TA2 belgesinden okunarak doğrulanmış terimler (ta2, la,
-//                                       la_esanlam, en, en_us, en_esanlam, diger, sayfa)
+//                                       la_esanlam, en, en_us, en_esanlam, diger, bolum, sayfa)
+//   veri-hatti/terimler/ta2-dizgi.csv   Belgedeki açık dizgi hataları ve yayına giren biçimleri
 //   veri-hatti/terimler/ta2-zanatomy.csv  Z-Anatomy'nin TA2 tablosundan alınan, henüz doğrulanmamış terimler
 //
 // Kural (belgeler/KARARLAR.md, 36, 46 ve 47): TA2 kimliği olan yapının Latince ve İngilizce adı,
@@ -29,9 +30,11 @@ export const YAPI_DOSYASI = 'site/veri/yapilar.json';
 export const YAPI_TABLOLARI = 'veri-hatti/yapilar';
 export const FIPAT_TABLOSU = 'veri-hatti/terimler/ta2-fipat.csv';
 export const ZANATOMY_TABLOSU = 'veri-hatti/terimler/ta2-zanatomy.csv';
+export const DIZGI_TABLOSU = 'veri-hatti/terimler/ta2-dizgi.csv';
+const DIZGI_ALANLARI = ['la', 'la_esanlam', 'en', 'en_us', 'en_esanlam'];
 
 /** Tabloların dosyadaki sırası; listede olmayanlar sona, abece sırasıyla eklenir. */
-const SIRA = ['iskelet', 'eklem', 'kas', 'arter', 'ven', 'sinir', 'lenf', 'organ', 'duyu'];
+const SIRA = ['iskelet', 'eklem', 'kas', 'dolasim', 'lenf', 'sinir', 'solunum', 'sindirim', 'urogenital', 'endokrin', 'duyu', 'deri'];
 
 export const LISANS = 'CC BY-SA 4.0';
 export const ATIF = 'Yapı listesi, TA2 kimlikleri, Latince ve İngilizce adlar ve model eşlemesi Z-Anatomy\'den türetilmiştir: '
@@ -39,12 +42,65 @@ export const ATIF = 'Yapı listesi, TA2 kimlikleri, Latince ve İngilizce adlar 
   + '"BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan". '
   + 'Adların yazımı FIPAT\'ın Terminologia Anatomica (2. baskı, 2019) belgesiyle karşılaştırılmıştır.';
 
+/** TA2'nin son kimliği. Z-Anatomy'nin tablosundaki daha büyük kimlikler kendi eklediği satırlardır. */
+export const TA2_SON_KIMLIK = 7112;
+
 /**
- * Z-Anatomy tablosundaki adı sadeleştirir: Z-Anatomy'nin eklediği parantezi atar.
+ * Z-Anatomy tablosundaki adı sadeleştirir: Z-Anatomy'nin ada eklediği parantezi
+ * ("Atlas (C1)") atar. Adın tamamı parantez içindeyse (TA2 değişken yapıları
+ * böyle gösterir) yalnız parantezler kalkar.
  * @param {string} ad
  */
 export function zAnatomyAdi(ad) {
-  return ad.replace(/\s*\([^)]*\)\s*$/u, '').replace(/\s+/gu, ' ').trim();
+  const t = ad.replace(/\s+/gu, ' ').trim();
+  const tam = /^\(([^()]*)\)$/u.exec(t);
+  if (tam) return tam[1].trim();
+  return t.replace(/\s*\([^)]*\)\s*$/u, '').trim();
+}
+
+/**
+ * Adın tamamı parantez içindeyse parantezleri atar. TA2 her bireyde bulunmayan
+ * (değişken) yapıların terimini parantez içinde verir (Front Matter, User Guide).
+ * @param {string} ad
+ */
+export function parantezsiz(ad) {
+  const m = /^\(([^()]*)\)$/u.exec(ad.trim());
+  return m ? m[1].trim() : ad;
+}
+
+/**
+ * Doğrulanmış terimler tablosunu yayına girecek biçimiyle okur:
+ *   - ta2-dizgi.csv içindeki dizgi düzeltmeleri uygulanır (yayinda boşsa terim atılır);
+ *   - değişken yapıların parantezi kaldırılır ve satır "degisken" olarak işaretlenir.
+ * ta2-fipat.csv belgede basılanı tutar; fark bu işlevde oluşur.
+ * @returns {{ tablo: Map<number, Record<string, string> & { degisken?: string }>, hatalar: string[] }}
+ */
+export function fipatTablosu() {
+  /** @type {string[]} */
+  const hatalar = [];
+  /** @type {Map<number, Record<string, string>>} */
+  const tablo = new Map(csvOku(readFileSync(path.join(kok, FIPAT_TABLOSU), 'utf8')).map((t) => [Number(t.ta2), { ...t }]));
+  const dizgiYolu = path.join(kok, DIZGI_TABLOSU);
+  for (const d of existsSync(dizgiYolu) ? csvOku(readFileSync(dizgiYolu, 'utf8')) : []) {
+    const yer = `${DIZGI_TABLOSU}: ${d.ta2} ${d.alan}`;
+    const t = tablo.get(Number(d.ta2));
+    if (!t) hatalar.push(`${yer}: bu kimlik terim tablosunda yok`);
+    else if (!DIZGI_ALANLARI.includes(d.alan)) hatalar.push(`${yer}: alan ${DIZGI_ALANLARI.join(', ')} sütunlarından biri olmalı`);
+    else {
+      const liste = listeAyir(t[d.alan]);
+      const i = liste.indexOf(d.belgede);
+      if (i < 0) hatalar.push(`${yer}: "${d.belgede}" terim tablosunda yok`);
+      else if (d.yayinda) liste[i] = d.yayinda;
+      else liste.splice(i, 1);
+      t[d.alan] = liste.join('; ');
+    }
+  }
+  for (const t of tablo.values()) {
+    if (parantezsiz(t.la) !== t.la) t.degisken = 'evet';
+    for (const alan of ['la', 'en', 'en_us']) t[alan] = parantezsiz(t[alan] ?? '');
+    for (const alan of ['la_esanlam', 'en_esanlam']) t[alan] = listeAyir(t[alan]).map(parantezsiz).join('; ');
+  }
+  return { tablo, hatalar };
 }
 
 /** @returns {string[]} Yapı tablolarının adları (uzantısız), dosyadaki sırayla */
@@ -71,7 +127,8 @@ export function tablolariOku() {
 export function yapilariUret() {
   /** @type {string[]} */
   const hatalar = [];
-  const fipat = new Map(csvOku(readFileSync(path.join(kok, FIPAT_TABLOSU), 'utf8')).map((t) => [Number(t.ta2), t]));
+  const { tablo: fipat, hatalar: fipatHatalari } = fipatTablosu();
+  hatalar.push(...fipatHatalari);
   const zYolu = path.join(kok, ZANATOMY_TABLOSU);
   const zanatomy = new Map(existsSync(zYolu) ? csvOku(readFileSync(zYolu, 'utf8')).map((t) => [Number(t.ta2), t]) : []);
 
@@ -100,6 +157,7 @@ export function yapilariUret() {
         // farklıysa eş anlamlıların başına eklenir (en_us sütunu yalnız farklı olduğunda doludur).
         const en = [...new Set([...listeAyir(f.en_us), ...listeAyir(f.en_esanlam)])].filter((ad) => ad !== f.en);
         if (la.length || en.length) y.esanlam = { ...(la.length ? { la } : {}), ...(en.length ? { en } : {}) };
+        if (f.degisken) y.degisken = true;
       } else if (z) {
         y.ad = { la: zAnatomyAdi(z.la), en: zAnatomyAdi(z.en) };
       } else {

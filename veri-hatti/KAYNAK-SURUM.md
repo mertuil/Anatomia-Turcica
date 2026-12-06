@@ -51,9 +51,17 @@ Model, zip içindeki `Z-Anatomy/Startup.blend` dosyasıdır.
 
 | Dosya | Boyut (bayt) | sha256 |
 |---|---|---|
-| `ham/z-anatomy/disa-aktarim/iskelet.glb` | 9.572.632 | `b8a66fd9c68c1fdbb4e3b6402db9768debad964f757d18bb1c8abefbf940a9b3` |
+| `ham/z-anatomy/disa-aktarim/iskelet.glb` | 9.573.072 | `dafd7bcb2db96abcf5b0f16997fa04dd7589b310417086ef8d82f74c86a7deda` |
+| `ham/z-anatomy/disa-aktarim/kas.glb` | 30.369.624 | `993d3bcebd5b5ec829b7d06ec8334b8808e326d3bb89c1ff02a44597a6ce30e6` |
 
-Dışa aktarım raporu: 147 yapı, 258 ağ, 678.359 üçgen (paylaşılan ağlar bir kez sayılınca 413.461); 110 çift tek ağdan aynalanır.
+Dışa aktarım raporları:
+
+| Model | Yapı | Ağ | Üçgen | Paylaşılan ağlar bir kez sayılınca | Tek ağdan aynalanan çift |
+|---|---|---|---|---|---|
+| iskelet | 147 | 258 | 678.359 | 413.461 | 110 |
+| kas | 334 | 658 | 2.309.803 | 1.218.270 | 322 |
+
+İskelet, dışa aktarım betiği genelleştirildikten sonra (6 Aralık 2026) yeniden üretildi: ara dosyanın ikili bölümü ve yayınlanan iki dosya öncekiyle bayt bayt aynıdır; ara dosyanın özeti yalnız içindeki ağ verisi adları değiştiği için farklıdır.
 
 ## Yayınlanan çıktılar
 
@@ -61,5 +69,7 @@ Dışa aktarım raporu: 147 yapı, 258 ağ, 678.359 üçgen (paylaşılan ağlar
 |---|---|---|
 | `site/modeller/iskelet-hafif.glb` | 1.040.548 | `39e4c2e058266bb6daea58f3df0bac5c92622c743a682517c99de74f19d6d155` |
 | `site/modeller/iskelet-ayrintili.glb` | 1.848.904 | `4e251ce96da812b2360562b70e9be61ce5ef95de3036d160a69e4a2f05e3f8d0` |
+| `site/modeller/kas-hafif.glb` | 2.215.632 | `faae86bfd7bef8decfbfef442e412e3b1ca5af8726c7c74688d1619abe3a4b0d` |
+| `site/modeller/kas-ayrintili.glb` | 5.778.288 | `922170c6a8cd9a689b12e7fedcb6b344faa68ac641e623df0f54417951f98d0b` |
 
 Model boyutları `site/js/ayar.js` içindeki `modelBoyutu` ile aynı olmalıdır; `npm run dogrula` denetler.

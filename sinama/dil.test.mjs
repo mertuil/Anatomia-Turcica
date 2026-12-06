@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { METINLER, arayuzDiliOku, boyutYaz, ceviriOlustur } from '../site/js/dil.js';
+import { ALT_KATMANLAR, OBUR_ALT, SISTEM_SIRASI, katmanlariKur } from '../site/js/katman.js';
 import { KART_BOLUMLERI, TERIM_DILLERI } from '../site/js/veri.js';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,7 +41,7 @@ test('kodda geçen her arayüz anahtarı tanımlı, tanımlı her anahtar kullan
   }
   const tanimli = new Set(Object.keys(METINLER.tr));
   // Adı çalışma anında kurulan anahtarlar: t(`tur.${yapi.tur}`) gibi
-  const kurulan = /^(tur|bolge|taraf|dil|bolum)\./;
+  const kurulan = /^(tur|bolge|taraf|dil|bolum|sistem|altKatman)\./;
   // t(...) çağrısının içinde anahtar olmayan dizgiler de geçebilir; yalnız noktalı adlar anahtar sayılır.
   const eksik = [...kullanilan].filter((k) => k.includes('.') && !tanimli.has(k));
   assert.deepEqual(eksik, [], 'kodda kullanılan ama dil.js içinde olmayan anahtarlar');
@@ -65,6 +66,21 @@ test('veride geçen her tür, bölge ve alt bölgenin arayüz adı var', () => {
     if (y.altBolge) gereken.add(`bolge.${y.altBolge}`);
   }
   assert.deepEqual([...gereken].filter((k) => !tanimli.has(k)), []);
+});
+
+test('her sistemin ve alt katmanın arayüz adı var', () => {
+  const tanimli = new Set(Object.keys(METINLER.tr));
+  for (const sistem of SISTEM_SIRASI) assert.ok(tanimli.has(`sistem.${sistem}`), `sistem.${sistem}`);
+  for (const [sistem, altlar] of Object.entries(ALT_KATMANLAR)) {
+    for (const alt of altlar) assert.ok(tanimli.has(`altKatman.${sistem}/${alt.id}`), `altKatman.${sistem}/${alt.id}`);
+  }
+  assert.ok(tanimli.has(`altKatman.${OBUR_ALT}`));
+  // Verideki katmanlar: tanımda sayılmayan türler "diğer" alt katmanına düşer; onun adı ortaktır.
+  const { yapilar } = JSON.parse(readFileSync(path.join(kok, 'site/veri/yapilar.json'), 'utf8'));
+  for (const katman of katmanlariKur(yapilar)) {
+    assert.ok(tanimli.has(`sistem.${katman.sistem}`), `sistem.${katman.sistem}`);
+    for (const alt of katman.altlar) assert.ok(alt.alt === OBUR_ALT || tanimli.has(`altKatman.${alt.id}`), `altKatman.${alt.id}`);
+  }
 });
 
 test('arayuzDiliOku: yalnız ?dil=en İngilizce arayüzü açar', () => {

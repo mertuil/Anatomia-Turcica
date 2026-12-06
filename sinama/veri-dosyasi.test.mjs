@@ -10,7 +10,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
 import { ara, aramaDizini } from '../site/js/arama.js';
-import { dizinKur, yapiAdi, yapilariBirlestir } from '../site/js/veri.js';
+import { ALT_KATMAN_AYRIKSILARI, agKatmanlari, gerekenModeller, ilkDurum, katmanlariKur } from '../site/js/katman.js';
+import { dizinKur, kapsananAglar, quizAdaylari, yapiAdi, yapilariBirlestir } from '../site/js/veri.js';
 import { ILK_YUKLEME_SINIRI, dosyaListesi, ilkYukleme, tumDenetimler, veriOku } from '../veri-hatti/dogrula.mjs';
 import { semaDogrula } from '../veri-hatti/sema-dogrula.mjs';
 import { SUZULEN_DOSYALAR, yayinKopyasi } from '../veri-hatti/yayin-verisi.mjs';
@@ -119,11 +120,59 @@ test('her yapı görünen adıyla bulunur (yayın görünümünde Latince ve İn
   }
 });
 
-test('quiz adayları: tıklanamayan yapılar dışarıda, geri kalan her yapı aday', () => {
+test('kaslar Latince ve İngilizce adlarıyla yayında; bölümleri ayrı modellenmiş kas bölümlerini kapsar', () => {
   const d = dizinKur(yapilar, false);
-  const adaylar = d.secilebilir.map((y) => y.id).filter((id) => !AYAR.quizDisi.includes(id));
-  assert.equal(adaylar.length, d.secilebilir.length - AYAR.quizDisi.length);
-  assert.ok(adaylar.length >= AYAR.quizSoruSayisi);
+  const kaslar = temel.filter((y) => y.sistem === 'kas');
+  assert.ok(kaslar.filter((y) => y.model).length >= 300);
+  for (const y of kaslar) {
+    assert.ok(d.kimlikten.has(y.id), `${y.id} yayın görünümünde yok`);
+    assert.equal(y.model?.dosya ?? 'kas', 'kas', y.id);
+    for (const ag of y.model?.aglar ?? []) assert.equal(d.agdan.get(ag)?.yapi.id, y.id, ag);
+  }
+  // Modeli olmayan, başlık da olmayan kayıt en az bir ağ kapsar (yoksa seçildiğinde sahnede bir şey göstermez).
+  for (const y of d.gorunur) {
+    if (y.model || y.tur === 'grup') continue;
+    assert.ok(kapsananAglar(y, d.cocuklar).length > 0, `${y.id}: kapsadığı ağ yok`);
+  }
+  const biceps = d.gorunur.find((y) => y.ad.la === 'Musculus biceps brachii');
+  assert.ok(biceps && !biceps.model, 'iki başı ayrı modellenmiştir');
+  assert.equal(kapsananAglar(/** @type {any} */ (biceps), d.cocuklar).length, 4, 'iki baş, sağ ve sol');
+});
+
+test('katmanlar: her ağ tek bir alt katmandadır; ilk açılışta yalnız ilk modeller gerekir', () => {
+  const katmanlar = katmanlariKur(temel);
+  assert.deepEqual(katmanlar.map((k) => k.sistem), ['iskelet', 'kas']);
+  const aglar = katmanlar.flatMap((k) => k.altlar.flatMap((a) => a.aglar));
+  assert.equal(new Set(aglar).size, aglar.length, 'bir ağ iki alt katmanda olamaz');
+  assert.equal(aglar.length, temel.reduce((t, y) => t + (y.model?.aglar.length ?? 0), 0));
+  assert.equal(agKatmanlari(katmanlar).size, aglar.length);
+  for (const k of katmanlar) {
+    for (const m of k.modeller) assert.ok(m in AYAR.modelBoyutu, `${m}: boyutu ayarlarda yok`);
+  }
+  const ilk = ilkDurum(katmanlar, AYAR.ilkModeller);
+  assert.deepEqual([...ilk.acik], ['iskelet']);
+  assert.deepEqual(gerekenModeller(katmanlar, ilk).sort(), [...AYAR.ilkModeller].sort());
+  // Fasyalar kasları örter, bursalar altlarında kalır: kas katmanı açıldığında ikisi kapalı gelir.
+  assert.deepEqual([...ilk.altKapali].sort(), ['kas/bursa', 'kas/fasya']);
+  for (const [id, alt] of Object.entries(ALT_KATMAN_AYRIKSILARI)) {
+    const y = temel.find((k) => k.id === id);
+    assert.ok(y?.model, `${id}: ayrıksı listesindeki yapı veride yok ya da modeli yok`);
+    assert.ok(katmanlar.some((k) => k.altlar.some((a) => a.id === alt)), `${id}: ${alt} diye bir alt katman yok`);
+  }
+});
+
+test('quiz adayları: sahnedeki her ağ tıklanabiliyorsa başlıklar ve quiz dışı yapılar dışında her yapı aday', () => {
+  const d = dizinKur(yapilar, false);
+  const hepsi = new Set(d.agdan.keys());
+  const disarida = new Set(AYAR.quizDisi);
+  for (const id of disarida) assert.ok(d.kimlikten.get(id)?.model, `${id}: quiz dışı listesindeki yapı modelde yok`);
+  const adaylar = quizAdaylari(d.gorunur, d.cocuklar, hepsi, disarida);
+  assert.equal(adaylar.length, d.gorunur.filter((y) => y.tur !== 'grup').length - disarida.size);
+  // Yalnız iskelet açıkken (ilk açılış) kaslar sorulmaz.
+  const iskeletAglari = new Set(d.secilebilir.filter((y) => y.model?.dosya === 'iskelet').flatMap((y) => y.model?.aglar ?? []));
+  const iskeletAdaylari = quizAdaylari(d.gorunur, d.cocuklar, iskeletAglari, disarida);
+  assert.ok(iskeletAdaylari.length >= AYAR.quizSoruSayisi);
+  assert.ok(iskeletAdaylari.every((y) => y.sistem === 'iskelet'));
 });
 
 test('yayın kopyası: taslaklar çıkar; öbür dosyalar site/ ile aynı', () => {

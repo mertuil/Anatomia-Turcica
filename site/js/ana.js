@@ -1,6 +1,8 @@
 // @ts-check
-// Sayfanın başlangıç modülü: ayarları ve dili okur, veriyi ve modeli yükler,
-// arayüz parçalarını (üst çubuk, sahne, kart, quiz, kaynaklar) birbirine bağlar.
+// Sayfanın başlangıç modülü: ayarları ve dili okur, veriyi ve modelleri yükler,
+// arayüz parçalarını (üst çubuk, sahne, katman paneli, kart, quiz, kaynaklar)
+// birbirine bağlar. Sahne sistem başına bir model dosyasından oluşur; ilk açılışta
+// yalnız AYAR.ilkModeller yüklenir, öbürleri kullanıcı istediğinde gelir.
 import { AYAR, modelDosyaAdi, varlikAdresi } from './ayar.js';
 import { ara, aramaDizini } from './arama.js';
 import { aramaKur } from './arama-arayuz.js';
@@ -9,11 +11,15 @@ import { arayuzDiliOku, boyutYaz, ceviriOlustur } from './dil.js';
 import { bul, doldur, el, simge } from './dom.js';
 import { Gorunum } from './gorunum.js';
 import { kartOlustur } from './kart.js';
+import {
+  agKatmanlari, altAyarla, gerekenModeller, ilkDurum, kapaliAglar, katmanlariKur, modelBoyutu, modelsizKapat, opaklikAyarla, sistemAyarla,
+} from './katman.js';
+import { katmanPaneliKur } from './katman-arayuz.js';
 import { kaynaklarSayfasi } from './kaynaklar.js';
-import { modelleriYukle } from './model.js';
+import { modelYukle } from './model.js';
 import { QuizArayuz } from './quiz-arayuz.js';
 import { Sahne } from './sahne.js';
-import { TERIM_DILLERI, dizinKur, kapsananAglar, kapsananYapilar, veriYukle, yapiAdi, yapiAglari } from './veri.js';
+import { TERIM_DILLERI, dizinKur, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
 
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
@@ -28,9 +34,6 @@ const taslak = sorgu.get('taslak') === '1';
 const t = ceviriOlustur(arayuzDili);
 document.documentElement.lang = arayuzDili;
 
-/** Sahneyi oluşturan model dosyaları. */
-const MODELLER = Object.keys(AYAR.modelBoyutu);
-
 /** Önbelleğe takılmasın diye dosya adresine sürüm eklenir. @param {string} adres */
 const surumlu = (adres) => `${adres}?v=${encodeURIComponent(AYAR.surum)}`;
 
@@ -43,6 +46,7 @@ const araclar = bul('araclar');
 const balon = bul('balon');
 const ilkIpucu = bul('ilkIpucu');
 const bildirim = bul('bildirim');
+const katmanKabi = bul('katmanPaneli');
 const panel = bul('panel');
 const yukleme = bul('yukleme');
 const yuklemeMetin = bul('yuklemeMetin');
@@ -85,6 +89,7 @@ function yuklemeHata(metin) {
 async function basla() {
   yuklemeGoster(t('yukleme.veri'));
   tuval.setAttribute('aria-label', t('tuval.aciklama'));
+  katmanKabi.setAttribute('aria-label', t('katman.baslik'));
 
   /** @type {TerimDili} */
   let terimDili = (() => {
@@ -96,9 +101,10 @@ async function basla() {
   /** Seçili kayıt; taraf null ise iki taraf birden. @type {{ yapi: Yapi, taraf: 'sag' | 'sol' | null } | null} */
   let secim = null;
   let kartDaraltilmis = false;
-  /** @type {string} */
+  /** Yeni yüklenen modellerin ayrıntı düzeyi. @type {string} */
   let duzey = AYAR.ilkDuzey;
-  let modelYukleniyor = false;
+  /** Süren model yüklemelerinin sayısı (ayrıntı düzeyi düğmesi bu sırada kapalıdır). */
+  let yuklemeSayisi = 0;
 
   /**
    * Arayüzün tuvalin üstünü kapattığı kenarlar: kamera yapıyı görünür alana
@@ -111,6 +117,12 @@ async function basla() {
       const p = panel.getBoundingClientRect();
       if (p.width >= k.width * 0.9) pay.alt = Math.max(0, k.bottom - p.top);
       else pay.sag = Math.max(0, k.right - p.left);
+    }
+    if (!katmanKabi.hidden) {
+      // Katman paneli dar ekranda alttan açılır (kartın üstünü örter), geniş ekranda solda durur.
+      const p = katmanKabi.getBoundingClientRect();
+      if (p.width >= k.width * 0.9) pay.alt = Math.max(pay.alt, k.bottom - p.top);
+      else pay.sol = Math.max(0, p.right - k.left);
     }
     return pay;
   };
@@ -127,11 +139,25 @@ async function basla() {
   const gorunum = new Gorunum(sahne);
 
   const veriAdresi = (/** @type {string} */ dosya) => surumlu(varlikAdresi(AYAR.veriTabani, dosya));
-  const yapilar = await veriYukle({ yapilar: veriAdresi('yapilar.json'), adlar: veriAdresi('adlar.json'), kartlar: veriAdresi('kartlar.json') });
+  const { temel, yapilar } = await veriYukle({ yapilar: veriAdresi('yapilar.json'), adlar: veriAdresi('adlar.json'), kartlar: veriAdresi('kartlar.json') });
   const dizin = dizinKur(yapilar, taslak);
   const aramaVerisi = aramaDizini(dizin.gorunur);
   const quizDisi = new Set(AYAR.quizDisi);
-  const quizAdaylari = dizin.secilebilir.filter((y) => !quizDisi.has(y.id));
+
+  // Katmanlar: sistemler ve alt katmanları. Adı yayınlanmayan yapıların ağları da
+  // katmanındadır (bağlam olarak çizilir), bu yüzden yapı dosyasının ham kayıtlarından kurulur.
+  const katmanlar = katmanlariKur(temel);
+  const agKatmani = agKatmanlari(katmanlar);
+  let katmanDurumu = ilkDurum(katmanlar, AYAR.ilkModeller);
+  /**
+   * Katmanı kapalıyken tek tek sahneye eklenmiş ağlar (aramadan, adresten ya da karttaki
+   * bağlantıdan seçilen yapı). Katmanı açılıp kapatılınca listeden düşer.
+   * @type {Set<string>}
+   */
+  let ekli = new Set();
+  gorunum.secilebilir = new Set(dizin.agdan.keys());
+  gorunum.agSistemi = new Map([...agKatmani].map(([ag, k]) => [ag, k.sistem]));
+  gorunum.kapaliYap(kapaliAglar(katmanlar, katmanDurumu, ekli));
 
   // -------------------------------------------------------------------------
   // Üst çubuk: marka, arama, terim dili, menü
@@ -192,7 +218,8 @@ async function basla() {
   }
 
   function menuCiz() {
-    const ayrintiliBoyut = MODELLER.reduce((toplam, ad) => toplam + (AYAR.modelBoyutu[/** @type {keyof typeof AYAR.modelBoyutu} */ (ad)]?.ayrintili ?? 0), 0);
+    // Ayrıntılı düzeye geçilirse indirilecek boyut: yüklü modellerin ayrıntılı dosyaları
+    const ayrintiliBoyut = modelBoyutu([...gorunum.modeller.keys()].filter((ad) => modelDuzeyi.get(ad) !== 'ayrintili'), AYAR.modelBoyutu, 'ayrintili');
     const p = new URLSearchParams(location.search);
     if (arayuzDili === 'tr') p.set('dil', 'en');
     else p.delete('dil');
@@ -204,8 +231,8 @@ async function basla() {
         : el('a', { href: '#/quiz' }, simge('quiz'), el('span', {}, t('menu.quiz'))),
       el(
         'button',
-        { type: 'button', disabled: modelYukleniyor, onclick: () => { menuAc(false); duzeyDegistir(duzey === 'hafif' ? 'ayrintili' : 'hafif'); } },
-        simge('katman'),
+        { type: 'button', disabled: yuklemeSayisi > 0, onclick: () => { menuAc(false); duzeyDegistir(duzey === 'hafif' ? 'ayrintili' : 'hafif'); } },
+        simge('ayrinti'),
         el('span', {}, duzey === 'hafif' ? t('menu.ayrintili', { boyut: boyutYaz(ayrintiliBoyut, arayuzDili) }) : t('menu.hafif')),
       ),
       el('a', { href: '#/kaynaklar' }, simge('bilgi'), el('span', {}, t('menu.kaynaklar'))),
@@ -240,13 +267,18 @@ async function basla() {
    * @param {() => void} tikla
    */
   const aracDugmesi = (simgeAdi, ad, tikla) => el('button', { type: 'button', sinif: 'simgeDugme', 'aria-label': ad, title: ad, onclick: tikla }, simge(simgeAdi));
+  const dugmeKatman = aracDugmesi('katman', t('katman.baslik'), () => katmanPaneliAc(!katmanPaneli.acik()));
+  dugmeKatman.id = 'katmanDugme';
+  dugmeKatman.setAttribute('aria-controls', 'katmanPaneli');
+  dugmeKatman.setAttribute('aria-expanded', 'false');
   const dugmeOn = aracDugmesi('on', t('arac.onGorunum'), () => sahne.ondenBak(gorunum.kutu(gorunum.gorunenler())));
   const dugmeTumu = /** @type {HTMLButtonElement} */ (aracDugmesi('goster', t('arac.tumu'), () => { gorunum.tumunuGoster(); gorunurlukDegisti(); }));
   const dugmeGeri = /** @type {HTMLButtonElement} */ (aracDugmesi('geri', t('arac.geriAl'), () => { gorunum.geriAl(); gorunurlukDegisti(); }));
-  doldur(araclar, dugmeOn, dugmeTumu, dugmeGeri);
+  doldur(araclar, dugmeKatman, dugmeOn, dugmeTumu, dugmeGeri);
 
   function araclariGuncelle() {
     const quizde = kip === 'quiz';
+    dugmeKatman.hidden = quizde;
     dugmeTumu.hidden = quizde;
     dugmeGeri.hidden = quizde;
     dugmeTumu.disabled = gorunum.gizli.size === 0;
@@ -259,10 +291,243 @@ async function basla() {
   }
 
   // -------------------------------------------------------------------------
+  // Modeller: sırayla yüklenir (aynı anda tek indirme)
+  // -------------------------------------------------------------------------
+
+  /** Yüklü modellerin ayrıntı düzeyi. @type {Map<string, string>} */
+  const modelDuzeyi = new Map();
+  /** Yüklenmekte olan modeller. @type {Map<string, Promise<void>>} */
+  const bekleyenModeller = new Map();
+  /** @type {Promise<unknown>} */
+  let sira = Promise.resolve();
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let bildirimSayaci;
+
+  /**
+   * İşi sıraya koyar; öncekiler bitince çalışır (biri başarısız olsa da).
+   * @template T
+   * @param {() => Promise<T>} is
+   * @returns {Promise<T>}
+   */
+  function siraya(is) {
+    const sonuc = sira.then(is, is);
+    sira = sonuc.catch(() => {});
+    return sonuc;
+  }
+
+  /** @param {string} ad @param {string} hangiDuzey */
+  const modelAdresi = (ad, hangiDuzey) => surumlu(varlikAdresi(AYAR.modelTabani, modelDosyaAdi(ad, hangiDuzey)));
+
+  /**
+   * Sahnenin üstündeki kısa bildirim. sure verilirse o kadar sonra kendiliğinden kapanır.
+   * @param {string | null} metin null ise bildirim kapanır
+   * @param {number} [sure] Milisaniye
+   */
+  function bildir(metin, sure = 0) {
+    clearTimeout(bildirimSayaci);
+    bildirim.hidden = metin === null;
+    bildirim.textContent = metin ?? '';
+    if (metin !== null && sure > 0) bildirimSayaci = setTimeout(() => { bildirim.hidden = true; }, sure);
+  }
+
+  /** İndirme ilerlemesini bildirir. @param {number} alinan @param {number} beklenen Bayt */
+  function ilerlemeBildir(alinan, beklenen) {
+    bildir(beklenen > 0 ? `${t('yukleme.model')} · %${Math.min(100, Math.round((alinan / beklenen) * 100))}` : t('yukleme.model'));
+  }
+
+  /** @param {number} fark */
+  function yuklemeSay(fark) {
+    yuklemeSayisi += fark;
+    if (!menu.hidden) menuCiz();
+  }
+
+  /**
+   * Model dosyasını (yüklü değilse) yükler ve sahneye ekler.
+   * @param {string} ad
+   * @returns {Promise<void>}
+   */
+  function modelGetir(ad) {
+    if (gorunum.modelVar(ad)) return Promise.resolve();
+    let bekleyen = bekleyenModeller.get(ad);
+    if (!bekleyen) {
+      yuklemeSay(1);
+      bekleyen = siraya(async () => {
+        const hedef = duzey;
+        const beklenen = modelBoyutu([ad], AYAR.modelBoyutu, hedef);
+        ilerlemeBildir(0, beklenen);
+        const m = await modelYukle(modelAdresi(ad, hedef), (alinan) => ilerlemeBildir(alinan, beklenen));
+        gorunum.modelEkle(ad, m.kok, m.aglar);
+        modelDuzeyi.set(ad, hedef);
+      }).finally(() => {
+        bekleyenModeller.delete(ad);
+        yuklemeSay(-1);
+      });
+      bekleyenModeller.set(ad, bekleyen);
+    }
+    return bekleyen;
+  }
+
+  /**
+   * Birkaç model dosyasını getirir. Yüklenemeyen olursa bildirir ve hatayı yeniden atar.
+   * @param {string[]} adlar
+   */
+  async function modelleriGetir(adlar) {
+    try {
+      await Promise.all(adlar.map(modelGetir));
+      if (!bekleyenModeller.size) bildir(null);
+    } catch (hata) {
+      console.error(hata);
+      bildir(t('yukleme.modelHata'), 4000);
+      throw hata;
+    }
+  }
+
+  /**
+   * Ayrıntı düzeyini değiştirir; seçim, gizleme, katman ve quiz durumu korunur.
+   * Modeller tek tek değiştirilir (iki düzey aynı anda bellekte yalnız bir model için durur).
+   * @param {string} yeni
+   */
+  async function duzeyDegistir(yeni) {
+    if (yuklemeSayisi > 0 || yeni === duzey) return;
+    yuklemeSay(1);
+    try {
+      await siraya(async () => {
+        const degisecek = [...gorunum.modeller.keys()].filter((ad) => modelDuzeyi.get(ad) !== yeni);
+        const toplam = modelBoyutu(degisecek, AYAR.modelBoyutu, yeni);
+        let onceki = 0;
+        ilerlemeBildir(0, toplam);
+        for (const ad of degisecek) {
+          const m = await modelYukle(modelAdresi(ad, yeni), (alinan) => ilerlemeBildir(onceki + alinan, toplam));
+          gorunum.modelEkle(ad, m.kok, m.aglar);
+          modelDuzeyi.set(ad, yeni);
+          onceki += modelBoyutu([ad], AYAR.modelBoyutu, yeni);
+        }
+        duzey = yeni;
+      });
+      bildir(null);
+    } catch (hata) {
+      console.error(hata);
+      bildir(t('yukleme.modelHata'), 4000);
+    } finally {
+      yuklemeSay(-1);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Katmanlar
+  // -------------------------------------------------------------------------
+
+  /** Ağın katmanı açık mı (katmanı bilinmeyen ağ açık sayılır). @param {string} ag */
+  function katmanAcik(ag) {
+    const k = agKatmani.get(ag);
+    return !k || (katmanDurumu.acik.has(k.sistem) && !katmanDurumu.altKapali.has(k.alt));
+  }
+
+  /** Katman durumunu sahneye ve panele yansıtır. */
+  function katmanUygula() {
+    const kapali = kapaliAglar(katmanlar, katmanDurumu, ekli);
+    gorunum.kapaliYap(kapali);
+    // Seçili yapının hiçbir ağı çizilmiyorsa (katmanı kapatıldı) seçim kalkar.
+    if (secim && kip === 'gezinti') {
+      const aglar = kapsananAglar(secim.yapi, dizin.cocuklar, secim.taraf);
+      if (aglar.length && aglar.every((a) => kapali.has(a))) secimiKaldir();
+    }
+    katmanPaneli.ciz();
+    araclariGuncelle();
+  }
+
+  /** Açık katmanların gerektirdiği, henüz yüklenmemiş modelleri getirir; gelmezse o katmanları kapatır. */
+  async function katmanModelleriniGetir() {
+    const eksik = gerekenModeller(katmanlar, katmanDurumu).filter((m) => !gorunum.modelVar(m));
+    if (!eksik.length) return;
+    try {
+      await modelleriGetir(eksik);
+    } catch {
+      katmanDurumu = modelsizKapat(katmanlar, katmanDurumu, new Set(eksik.filter((m) => !gorunum.modelVar(m))));
+    }
+    katmanUygula();
+    if (kip === 'quiz') quiz.baslat(); // sahne değişti: adaylar yeniden belirlenir
+    else if (secim) panelCiz();
+  }
+
+  /** Tek tek eklenmiş ağlardan, verilen koşula uyanları listeden çıkarır. @param {(k: { sistem: string, alt: string }) => boolean} kosul */
+  function ekliBirak(kosul) {
+    ekli = new Set([...ekli].filter((ag) => {
+      const k = agKatmani.get(ag);
+      return !k || !kosul(k);
+    }));
+  }
+
+  /** @param {string} sistem @param {boolean} acik */
+  function sistemDegistir(sistem, acik) {
+    katmanDurumu = sistemAyarla(katmanDurumu, sistem, acik, katmanlar);
+    ekliBirak((k) => k.sistem === sistem);
+    katmanUygula();
+    katmanModelleriniGetir();
+  }
+
+  /** @param {string} alt @param {boolean} acik */
+  function altDegistir(alt, acik) {
+    katmanDurumu = altAyarla(katmanlar, katmanDurumu, alt, acik);
+    ekliBirak((k) => k.alt === alt);
+    katmanUygula();
+    katmanModelleriniGetir();
+  }
+
+  /**
+   * Verilen ağları sahnede görünür kılar: katmanı kapalı olanlar tek tek eklenir,
+   * gizlenmiş olanlar gösterilir. Aramadan seçilen yapı böyle sahneye gelir.
+   * @param {string[]} aglar
+   */
+  function gorunurYap(aglar) {
+    const eklenecek = aglar.filter((a) => !katmanAcik(a) && !ekli.has(a));
+    if (eklenecek.length) {
+      ekli = new Set([...ekli, ...eklenecek]);
+      katmanUygula();
+    }
+    if (gorunum.gizli.size) {
+      gorunum.goster(aglar);
+      araclariGuncelle();
+    }
+  }
+
+  const katmanPaneli = katmanPaneliKur({
+    kap: katmanKabi,
+    t,
+    arayuzDili,
+    katmanlar,
+    durum: () => katmanDurumu,
+    indirilecek: (modeller) => modelBoyutu(modeller.filter((m) => !gorunum.modelVar(m)), AYAR.modelBoyutu, duzey),
+    ekliSayisi: () => new Set([...ekli].map((ag) => dizin.agdan.get(ag)?.yapi.id ?? ag)).size,
+    olay: {
+      sistem: sistemDegistir,
+      alt: altDegistir,
+      opaklik: (sistem, deger) => {
+        katmanDurumu = opaklikAyarla(katmanDurumu, sistem, deger);
+        gorunum.opaklikYap(katmanDurumu.opaklik);
+      },
+      ekliKaldir: () => {
+        ekli = new Set();
+        katmanUygula();
+      },
+      kapat: () => {
+        katmanPaneliAc(false);
+        dugmeKatman.focus({ preventScroll: true });
+      },
+    },
+  });
+
+  /** @param {boolean} ac */
+  function katmanPaneliAc(ac) {
+    katmanPaneli.ac(ac);
+    dugmeKatman.setAttribute('aria-expanded', String(ac));
+  }
+
+  // -------------------------------------------------------------------------
   // Seçim ve kart
   // -------------------------------------------------------------------------
 
-  /** Seçili kaydın modeldeki ağları (grup ise üyelerinin ağları). */
+  /** Seçili kaydın yüklü modellerdeki ağları (başlıkta üyelerinin, bölümlü yapıda bölümlerinin ağları). */
   function secimAglari() {
     if (!secim) return [];
     return kapsananAglar(secim.yapi, dizin.cocuklar, secim.taraf).filter((a) => gorunum.aglar.has(a));
@@ -333,24 +598,39 @@ async function basla() {
   }
 
   /**
+   * Yapıyı seçer. odakla: yapı model üzerinde tıklanarak değil, aramadan, adresten ya da
+   * karttaki bağlantıdan seçildi; o zaman yapı sahnede değilse sahneye eklenir (katmanı
+   * kapalıysa tek başına, modeli yüklü değilse model indirilerek) ve kamera ona gider.
    * @param {Yapi} yapi
    * @param {'sag' | 'sol' | null} taraf
    * @param {{ odakla?: boolean }} [secenek]
    */
   function sec(yapi, taraf, { odakla = false } = {}) {
-    secim = { yapi, taraf: yapi.taraf === 'cift' ? taraf : null };
-    const aglar = secimAglari();
-    if (odakla && gorunum.gizli.size) {
-      gorunum.goster(aglar);
-      araclariGuncelle();
-    }
-    gorunum.seciliYap(aglar);
+    const yeni = { yapi, taraf: yapi.taraf === 'cift' ? taraf : null };
+    secim = yeni;
+    const hepsi = kapsananAglar(yapi, dizin.cocuklar, yeni.taraf);
+    if (odakla) gorunurYap(hepsi);
+    gorunum.seciliYap(hepsi);
     panelCiz();
     ilkIpucu.hidden = true; // kart açıldı; ipucu altında kalmasın (görüldü sayılmaz, bir sonraki açılışta yine çıkar)
     adresYaz();
-    if (!aglar.length) return;
-    if (odakla) sahne.sigdir(gorunum.kutu(aglar), { pay: 1.9 });
-    else sahne.gorunurKil(gorunum.kutu(aglar)); // tıklanan yapı açılan kartın altında kalmasın
+    const aglar = secimAglari();
+    if (aglar.length) {
+      if (odakla) sahne.sigdir(gorunum.kutu(aglar), { pay: 1.9 });
+      else sahne.gorunurKil(gorunum.kutu(aglar)); // tıklanan yapı açılan kartın altında kalmasın
+    }
+    if (!odakla) return;
+    const eksik = [...new Set(kapsananYapilar(yapi, dizin.cocuklar).map((y) => y.model?.dosya ?? ''))].filter((m) => m && !gorunum.modelVar(m));
+    if (!eksik.length) return;
+    modelleriGetir(eksik).then(
+      () => {
+        if (secim !== yeni || kip !== 'gezinti') return;
+        panelCiz();
+        const gelen = secimAglari();
+        if (gelen.length) sahne.sigdir(gorunum.kutu(gelen), { pay: 1.9 });
+      },
+      () => {}, // hata bildirildi; kart açık kalır
+    );
   }
 
   function secimiKaldir() {
@@ -384,7 +664,13 @@ async function basla() {
     sahne,
     agdan: dizin.agdan,
     kimlikten: dizin.kimlikten,
-    adaylar: quizAdaylari,
+    adaylar: () => quizAdaylari(dizin.gorunur, dizin.cocuklar, gorunum.erisilebilirler(), quizDisi),
+    kapsanan: (yapi) => kapsananAglar(yapi, dizin.cocuklar),
+    gizliVar: () => gorunum.gizli.size > 0,
+    tumunuGoster: () => {
+      gorunum.gorunurluguSifirla();
+      araclariGuncelle();
+    },
     terimDili: () => terimDili,
     cik: () => {
       location.hash = '#/';
@@ -412,9 +698,10 @@ async function basla() {
     }
     kip = yeni;
     if (kip === 'quiz') {
+      // Quiz sahnede o an duran yapılardan sorar; katmanlar ve gizlenenler olduğu gibi kalır.
       secim = null;
       gorunum.seciliYap([]);
-      gorunum.gorunurluguSifirla();
+      katmanPaneliAc(false);
       panel.classList.add('quizPaneli');
       panel.hidden = false;
       quiz.baslat();
@@ -554,67 +841,57 @@ async function basla() {
     uzerindeTemizle();
   });
 
+  // Klavye: Esc kapatır, "/" aramaya gider, "K" katman panelini açıp kapatır,
+  // rakamlar sistemleri paneldeki sırayla açıp kapatır (1-9, onuncu sistem 0).
   document.addEventListener('keydown', (e) => {
     const hedef = /** @type {HTMLElement} */ (e.target);
-    const yaziyor = hedef.tagName === 'INPUT' || hedef.tagName === 'TEXTAREA' || hedef.isContentEditable;
+    const kutuTuru = hedef.tagName === 'INPUT' ? /** @type {HTMLInputElement} */ (hedef).type : '';
+    const yaziyor = (hedef.tagName === 'INPUT' && !['checkbox', 'range', 'radio', 'button'].includes(kutuTuru)) || hedef.tagName === 'TEXTAREA' || hedef.isContentEditable;
+    const degistirici = e.ctrlKey || e.metaKey || e.altKey;
     if (e.key === 'Escape') {
       if (!menu.hidden) menuAc(false);
-      else if (kip === 'gezinti' && !yaziyor) secimiKaldir();
-    } else if (e.key === '/' && !yaziyor && !aramaKutusu.disabled && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      else if (katmanPaneli.acik() && (katmanKabi.contains(hedef) || !secim)) {
+        katmanPaneliAc(false);
+        if (katmanKabi.contains(hedef) || hedef === document.body) dugmeKatman.focus({ preventScroll: true });
+      } else if (kip === 'gezinti' && !yaziyor) secimiKaldir();
+    } else if (yaziyor || degistirici) {
+      // yazı yazılırken ve tarayıcı kısayollarında karışılmaz
+    } else if (e.key === '/' && !aramaKutusu.disabled) {
       e.preventDefault();
       aramaKutusu.focus();
+    } else if (kip === 'gezinti' && (e.key === 'k' || e.key === 'K')) {
+      katmanPaneliAc(!katmanPaneli.acik());
+    } else if (kip === 'gezinti' && /^[0-9]$/.test(e.key)) {
+      const katman = katmanlar[e.key === '0' ? 9 : Number(e.key) - 1];
+      if (katman) sistemDegistir(katman.sistem, !katmanDurumu.acik.has(katman.sistem));
     }
   });
 
   // -------------------------------------------------------------------------
-  // Model
+  // Açılış: ilk modeller
   // -------------------------------------------------------------------------
 
-  /**
-   * @param {string} hangiDuzey
-   * @param {(oran: number | null) => void} ilerleme
-   */
-  const modelYukle = (hangiDuzey, ilerleme) =>
-    modelleriYukle(MODELLER.map((ad) => surumlu(varlikAdresi(AYAR.modelTabani, modelDosyaAdi(ad, hangiDuzey)))), ilerleme);
-
-  /**
-   * Ayrıntı düzeyini değiştirir; seçim, gizleme ve quiz durumu korunur.
-   * @param {string} yeni
-   */
-  async function duzeyDegistir(yeni) {
-    if (modelYukleniyor || yeni === duzey) return;
-    modelYukleniyor = true;
-    bildirim.hidden = false;
-    bildirim.textContent = t('yukleme.model');
-    try {
-      const m = await modelYukle(yeni, (oran) => {
-        bildirim.textContent = oran === null ? t('yukleme.model') : `${t('yukleme.model')} · %${Math.round(oran * 100)}`;
-      });
-      gorunum.modelBagla(m.kok, m.aglar);
-      duzey = yeni;
-      bildirim.hidden = true;
-    } catch (hata) {
-      console.error(hata);
-      bildirim.textContent = t('yukleme.modelHata');
-      setTimeout(() => {
-        bildirim.hidden = true;
-      }, 4000);
-    } finally {
-      modelYukleniyor = false;
+  yuklemeGoster(t('yukleme.model'), 0);
+  {
+    const ilkler = [...AYAR.ilkModeller];
+    const toplam = modelBoyutu(ilkler, AYAR.modelBoyutu, duzey);
+    let onceki = 0;
+    for (const ad of ilkler) {
+      const m = await modelYukle(modelAdresi(ad, duzey), (alinan) => yuklemeOran(toplam > 0 ? (onceki + alinan) / toplam : null));
+      gorunum.modelEkle(ad, m.kok, m.aglar);
+      modelDuzeyi.set(ad, duzey);
+      onceki += modelBoyutu([ad], AYAR.modelBoyutu, duzey);
     }
   }
-
-  yuklemeGoster(t('yukleme.model'), 0);
-  const model = await modelYukle(duzey, yuklemeOran);
-  gorunum.secilebilir = new Set(dizin.agdan.keys());
-  gorunum.modelBagla(model.kok, model.aglar);
-  sahne.ondenBak(gorunum.kutu(), 0);
+  sahne.ondenBak(gorunum.kutu(gorunum.gorunenler()), 0);
 
   for (const [d, dugme] of dilDugmeleri) dugme.setAttribute('aria-pressed', String(d === terimDili));
   aramaDurumu();
   araclariGuncelle();
   yonlendir();
   yukleme.hidden = true;
+  // Geliştirme: "?gelistirme=1" ile sahne ve görünüm tarayıcı konsolundan (window.AT) incelenebilir.
+  if (sorgu.get('gelistirme') === '1') /** @type {any} */ (window).AT = { gorunum, sahne, dizin, quizDisi };
 
   if (dizin.secilebilir.length && !depoOku('ipucuGoruldu', false)) {
     const dokunmatik = window.matchMedia?.('(pointer: coarse)').matches === true;

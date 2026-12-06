@@ -8,7 +8,8 @@
 //  1. site/veri/ altındaki üç dosya (yapilar, adlar, kartlar) ve sema/ornek/
 //     altındaki örnekleri şemalarına uyuyor mu
 //  2. yapilar.json, yapı tablolarından üretilen çıktıyla aynı mı (elle düzenlenmemiş mi)
-//  3. Kimlikler tekil mi; "ust" bağlantıları var mı, döngü yok mu
+//  3. Kimlikler tekil mi; "ust" bağlantıları var mı, döngü yok mu; modeli olmayan
+//     her kaydın (başlık ya da bölümleri ayrı modellenmiş yapı) altında modelli kayıt var mı
 //  4. Ağ adları kurala uyuyor mu (femur_sag, femur_sol, sternum) ve tekil mi
 //  5. TA2 kimliği olan kayıtların adı var mı; denetlenmiş kayıtların Latince ve
 //     İngilizce adı terim tablosuyla (veri-hatti/terimler/ta2-fipat.csv) aynı mı
@@ -29,7 +30,7 @@ import { yapilariBirlestir } from '../site/js/veri.js';
 import { csvOku, glbJson } from './ortak.mjs';
 import { semaDogrula } from './sema-dogrula.mjs';
 import { DUZELTME_TABLOSU, duzeltmeTablosu } from './terim-karsilastir.mjs';
-import { FIPAT_TABLOSU, YAPI_DOSYASI, ZANATOMY_TABLOSU, tablolariOku, yapilariUret } from './yapilar-uret.mjs';
+import { FIPAT_TABLOSU, YAPI_DOSYASI, ZANATOMY_TABLOSU, fipatTablosu, tablolariOku, yapilariUret } from './yapilar-uret.mjs';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const oku = (/** @type {string} */ yol) => JSON.parse(readFileSync(path.join(kok, yol), 'utf8'));
@@ -98,6 +99,7 @@ export function ilkYukleme() {
 
 /**
  * Bir GLB'deki yapı ağlarının adlarını döndürür (ek bilgisinde yapı kimliği olan düğümler).
+ * Ağın adı düğümün adıdır; Blender'ın kırptığı uzun adlarda tam ad ek bilgide ("ag") durur.
  * @param {string} yol
  * @returns {Map<string, { yapi: string, taraf: string }>}
  */
@@ -105,7 +107,7 @@ export function glbAglari(yol) {
   const g = glbJson(readFileSync(yol));
   const aglar = new Map();
   for (const d of g.nodes ?? []) {
-    if (d.extras?.yapi) aglar.set(d.name, { yapi: d.extras.yapi, taraf: d.extras.taraf });
+    if (d.extras?.yapi) aglar.set(d.extras.ag ?? d.name, { yapi: d.extras.yapi, taraf: d.extras.taraf });
   }
   return aglar;
 }
@@ -179,6 +181,17 @@ export function tumDenetimler() {
     }
     if (y.tur === 'grup' && y.model) hatalar.push(`${y.id}: grup kaydında model olmaz`);
   }
+  {
+    // Modeli olmayan kayıt (başlık ya da bölümleri ayrı modellenmiş yapı) boş kalmamalı.
+    const modelliAlt = new Set();
+    for (const y of yapilar) {
+      if (!y.model) continue;
+      for (let u = y.ust, n = 0; u != null && kayit.has(u) && n < 100; u = kayit.get(u).ust, n++) modelliAlt.add(u);
+    }
+    for (const y of yapilar) {
+      if (!y.model && !modelliAlt.has(y.id)) hatalar.push(`${y.id}: modeli yok ve altında modelli kayıt yok`);
+    }
+  }
 
   // 4. Ağ adları
   const agSahibi = new Map();
@@ -195,7 +208,8 @@ export function tumDenetimler() {
   }
 
   // 5. TA2 kimlikleri ve terim tablosu
-  const terimler = new Map(csvOku(readFileSync(path.join(kok, FIPAT_TABLOSU), 'utf8')).map((t) => [Number(t.ta2), t]));
+  // Terim tablosu yayına giren biçimiyle okunur (dizgi düzeltmeleri, değişken yapıların parantezi).
+  const terimler = fipatTablosu().tablo;
   const ta2Sahibi = new Map();
   for (const y of yapilar) {
     if (y.ta2 == null) {
@@ -211,6 +225,7 @@ export function tumDenetimler() {
       else {
         if (y.ad?.la !== t.la) hatalar.push(`${y.id}: ad.la "${y.ad?.la}", TA2 ${y.ta2} terimi "${t.la}"`);
         if (y.ad?.en !== t.en) hatalar.push(`${y.id}: ad.en "${y.ad?.en}", TA2 ${y.ta2} İngilizcesi "${t.en}"`);
+        if ((y.degisken === true) !== Boolean(t.degisken)) hatalar.push(`${y.id}: "degisken" alanı terim tablosuyla uyuşmuyor`);
       }
     } else if (t) {
       hatalar.push(`${y.id}: TA2 ${y.ta2} terim tablosunda var ama kayıt denetlenmemiş görünüyor`);

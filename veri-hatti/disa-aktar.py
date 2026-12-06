@@ -2,21 +2,32 @@
 """
 Model dışa aktarımı (VERI-HATTI.md, model hattı 5. adım).
 
-Eşleme tablosundaki (veri-hatti/esleme/iskelet-esleme.csv) "al" ve "birlestir"
-satırlarını Z-Anatomy'nin Blender dosyasından okur ve her yapıyı ayrı bir ağ
-olarak tek bir GLB'ye yazar. Kaynak dosyayı değiştirmez (kaydetmez).
+Bir eşleme tablosundaki (veri-hatti/esleme/<model>-esleme.csv) "al" ve
+"birlestir" satırlarını Z-Anatomy'nin Blender dosyasından okur ve her yapıyı
+ayrı bir ağ olarak tek bir GLB'ye yazar. Kaynak dosyayı değiştirmez (kaydetmez).
 
 Yaptıkları:
 - Değiştiriciler (Subdivision, Boolean, Mirror) uygulanır; dünya dönüşümü ağın
   içine işlenir. Böylece ağlar sahnede olduğu yerde, dönüşümsüz durur.
+- Eğri nesneler (damarlar, sinirler, bronşlar) ağa çevrilir. Kaynaktaki eğri
+  çözünürlüğü çok yüksektir; çevirmeden önce nesnenin bir kopyasında düşürülür
+  (--egri-cozunurluk, --egri-kesit).
 - Ağ adı yapı kimliği ile taraftan oluşur: femur_sag, femur_sol, corpus_sterni.
+  Düğümün ek bilgisine (glTF extras) yapı kimliği ve taraf yazılır. Blender
+  nesne adını 63 bayta kırptığı için daha uzun ağ adı ek bilgiye de ("ag")
+  yazılır; ağın adı varsa odur, yoksa düğümün adıdır.
 - Sağ ve sol aynı ağ verisini paylaşıyorsa (Z-Anatomy'de çoğu çift böyledir)
   sol taraf, sağın ağını orta düzleme göre aynalayan bir düğüm olarak yazılır.
   Dosya boyutu böylece yarıya yakın küçülür.
-- Malzemeler tek bir malzemeye indirilir; kemik, eklem kıkırdağı, diş tacı ve
-  diş kökü ayrımı köşe rengi (COLOR_0) olarak saklanır. Sayfa kendi malzemesini
-  kullanır, renk ayrımını bu köşe renginden alır.
+- Malzemeler tek bir malzemeye indirilir; doku ayrımı (kemik, kıkırdak, kas,
+  tendon, bağ, arter, ven, sinir ...) köşe rengi (COLOR_0) olarak saklanır.
+  Renkler bizim paletimizdir; sayfa kendi malzemesini kullanır, renk ayrımını
+  bu köşe renginden alır.
 - "birlestir" satırları (aynı kimliği taşıyan nesneler) tek ağda toplanır.
+- Yan sonekleri: sağ nesne ".r", sol nesne ".l" ile biter. Kaynakta birkaç
+  nesnenin soneki eksiktir; çift yapıda soneksiz nesne eksik olan yanı doldurur.
+  Tablodaki taraf "tek" ise yapının bütün nesneleri (iki yarım dahil) tek ağda
+  toplanır.
 
 Blender arka planda çalıştırır (depo kökünde):
 
@@ -26,6 +37,11 @@ Blender arka planda çalıştırır (depo kökünde):
       --python veri-hatti/disa-aktar.py -- \
       --esleme veri-hatti/esleme/iskelet-esleme.csv \
       --cikti ham/z-anatomy/disa-aktarim/iskelet.glb
+
+Seçenekler:
+  --varsayilan <sınıf>      Adı tabloda olmayan malzemenin doku sınıfı (varsayılan: kemik)
+  --egri-cozunurluk <n>     Eğri boyunca ara nokta sayısı (varsayılan 3; kaynakta 12)
+  --egri-kesit <n>          Eğri kesitinin çözünürlüğü (varsayılan 1; kaynakta 4)
 
 Çıktı ham/ altındadır ve depoya girmez; yayınlanan dosyalar bu GLB'den
 veri-hatti/sikistir.sh ile üretilir.
@@ -59,29 +75,91 @@ def dogrusal(srgb):
     return tuple(kanal(c) for c in srgb) + (1.0,)
 
 
-# Malzeme sınıfı -> ekranda görünecek renk (sRGB). Sayfadaki vurgu renkleri bu
-# rengin üzerine biner; burada yalnız doku ayrımı tutulur.
-SINIF_RENGI = {
-    "kemik": dogrusal((232, 222, 200)),
-    "kikirdak": dogrusal((170, 198, 214)),
-    "dis": dogrusal((246, 244, 236)),
-    "dis-koku": dogrusal((226, 208, 166)),
-    "dentin": dogrusal((228, 204, 156)),
-}
+# Doku sınıfı -> ekranda görünecek renk (sRGB). Palet bizimdir. Sayfadaki vurgu
+# renkleri bu rengin üzerine biner; burada yalnız doku ayrımı tutulur.
+SINIF_RENGI = {ad: dogrusal(renk) for ad, renk in {
+    "kemik": (232, 222, 200),
+    "kikirdak": (170, 198, 214),
+    "dis": (246, 244, 236),
+    "dis-koku": (226, 208, 166),
+    "dentin": (228, 204, 156),
+    "kas": (168, 70, 62),
+    "tendon": (218, 224, 228),  # kemikten ayrılsın diye soğuk beyaz (kemik sıcak krem)
+    "bag": (206, 218, 214),
+    "fasya": (176, 196, 204),
+    "bursa": (84, 164, 180),
+    "kapsul": (164, 150, 204),
+    "arter": (196, 52, 48),
+    "ven": (58, 88, 182),
+    "pulmoner-arter": (88, 110, 190),
+    "pulmoner-ven": (204, 84, 84),
+    "kalp": (172, 62, 56),
+    "sinir": (226, 196, 84),
+    "lenf": (124, 174, 112),
+    "beyin": (222, 178, 162),
+    "beyin-ic": (230, 198, 176),
+    "beyaz-cevher": (238, 234, 224),
+    "beyincik": (204, 152, 132),
+    "cekirdek": (188, 122, 92),
+    "bos": (132, 198, 212),
+    "akciger": (218, 152, 150),
+    "bronz": (204, 196, 186),
+    "organ": (176, 98, 86),
+    "bez": (212, 160, 96),
+    "bagirsak": (212, 150, 140),
+    "mukoza": (202, 112, 122),
+    "safra": (112, 142, 76),
+    "periton": (228, 190, 152),
+    "yag": (234, 204, 124),
+    "kanal": (212, 212, 202),
+    "goz": (236, 236, 230),
+    "kornea": (198, 218, 228),
+    "iris": (92, 72, 52),
+    "siyah": (24, 24, 24),
+    "deri": (224, 174, 152),
+    "tirnak": (240, 212, 202),
+}.items()}
+
+# Z-Anatomy malzeme adı (ya da adın başı) -> doku sınıfı. İlk uyan geçerlidir.
+MALZEME_SINIFI = [
+    ("cartilage", "kikirdak"), ("teeth-roots", "dis-koku"), ("teeth", "dis"), ("dentine", "dentin"),
+    ("bone", "kemik"), ("suture", "kemik"),
+    ("tendon", "tendon"), ("ligament", "bag"), ("fascia", "fasya"), ("bursa", "bursa"),
+    ("articular capsule", "kapsul"),
+    ("pulmonary artery", "pulmoner-arter"), ("pulmonary vein", "pulmoner-ven"),
+    ("artery", "arter"), ("vein", "ven"), ("heart", "kalp"),
+    ("nerve", "sinir"), ("lymph", "lenf"),
+    ("brain-inner", "beyin-ic"), ("brain", "beyin"), ("white matter", "beyaz-cevher"),
+    ("cerebellum", "beyincik"), ("nucleus", "cekirdek"), ("lcr", "bos"),
+    ("frontal lobe", "beyin"), ("parietal lobe", "beyin"), ("occipital lobe", "beyin"),
+    ("temporal lobe", "beyin"), ("limbic lobe", "beyin"), ("insula", "beyin"), ("interlobar sulci", "beyin"),
+    ("lung", "akciger"), ("bronchi", "bronz"),
+    ("mucosa", "mukoza"), ("intestine", "bagirsak"), ("gland", "bez"),
+    ("biliary", "safra"), ("gallbladder", "safra"), ("peritoneum", "periton"), ("fat", "yag"),
+    ("ductus", "kanal"), ("eye", "goz"), ("cornea", "kornea"), ("iris", "iris"), ("black", "siyah"),
+    ("skin", "deri"), ("nail", "tirnak"), ("organ", "organ"),
+    # Kas malzemeleri hareket türüne göre adlandırılmıştır.
+    ("abductor", "kas"), ("adductor", "kas"), ("biarticular", "kas"), ("depressor", "kas"),
+    ("diaphragm", "kas"), ("extension", "kas"), ("extensor", "kas"), ("external rotation", "kas"),
+    ("flexion", "kas"), ("ingestion", "kas"), ("internal rotator", "kas"), ("levator", "kas"),
+    ("masticator", "kas"), ("orbicularis", "kas"), ("phonation", "kas"), ("superficial", "kas"),
+    ("trapezius", "kas"), ("muscular", "kas"),
+]
+VARSAYILAN_SINIF = secenek("--varsayilan", "kemik")
+if VARSAYILAN_SINIF not in SINIF_RENGI:
+    raise SystemExit(f"--varsayilan: bilinmeyen doku sınıfı {VARSAYILAN_SINIF}")
+TANINMAYAN = set()
 
 
 def malzeme_sinifi(ad):
     """Z-Anatomy malzeme adını doku sınıfına çevirir."""
     a = (ad or "").lower()
-    if a.startswith("cartilage"):
-        return "kikirdak"
-    if a.startswith("teeth-roots"):
-        return "dis-koku"
-    if a.startswith("teeth"):
-        return "dis"
-    if a.startswith("dentine"):
-        return "dentin"
-    return "kemik"  # Bone, Bone-1..8, Suture-N ve adsız yuvalar
+    for bas, sinif in MALZEME_SINIFI:
+        if a.startswith(bas):
+            return sinif
+    if a:
+        TANINMAYAN.add(ad)
+    return VARSAYILAN_SINIF  # adsız yuvalar ve tabloda olmayan malzemeler
 
 
 def pisir(nesne, kopya, dg, malzeme, ad):
@@ -92,8 +170,8 @@ def pisir(nesne, kopya, dg, malzeme, ad):
     ag.name = ad
 
     # Köşe renkleri: her yüzün malzeme yuvasından doku sınıfı.
-    yuva_rengi = [SINIF_RENGI[malzeme_sinifi(m.name if m else None)] for m in ag.materials] or [SINIF_RENGI["kemik"]]
-    siniflar = sorted({malzeme_sinifi(m.name if m else None) for m in ag.materials} or {"kemik"})
+    yuva_rengi = [SINIF_RENGI[malzeme_sinifi(m.name if m else None)] for m in ag.materials] or [SINIF_RENGI[VARSAYILAN_SINIF]]
+    siniflar = sorted({malzeme_sinifi(m.name if m else None) for m in ag.materials} or {VARSAYILAN_SINIF})
     yuz_sayisi = len(ag.polygons)
     yuva = np.zeros(yuz_sayisi, dtype=np.int32)
     kose_sayisi = np.zeros(yuz_sayisi, dtype=np.int32)
@@ -170,15 +248,21 @@ def main():
     cikti = secenek("--cikti")
     if not esleme_yolu or not cikti:
         raise SystemExit("--esleme <csv> ve --cikti <glb> gerekli")
+    egri_cozunurluk = int(secenek("--egri-cozunurluk", "3"))
+    egri_kesit = int(secenek("--egri-kesit", "1"))
     os.makedirs(os.path.dirname(os.path.abspath(cikti)), exist_ok=True)
 
     with open(esleme_yolu, encoding="utf-8", newline="") as f:
         satirlar = [s for s in csv.DictReader(f) if s["islem"] in ("al", "birlestir")]
 
-    # yapı kimliği -> Z-Anatomy adları (birleştirilenler aynı kimlikte toplanır)
-    yapilar = {}
+    # yapı kimliği -> Z-Anatomy adları (birleştirilenler aynı kimlikte toplanır) ve taraf
+    yapilar, taraflar = {}, {}
     for s in satirlar:
         yapilar.setdefault(s["yapi_id"], []).append(s["z_anatomy_adi"])
+        taraflar.setdefault(s["yapi_id"], set()).add(s["taraf"])
+    for yid, t in taraflar.items():
+        if len(t) != 1 or next(iter(t)) not in ("cift", "tek"):
+            raise SystemExit(f"{yid}: eşleme tablosunda taraf tutarsız: {sorted(t)}")
 
     sahne = bpy.context.scene
     gecici = bpy.data.collections.new("AT_gecici")
@@ -186,21 +270,39 @@ def main():
     sahne.collection.children.link(gecici)
     sahne.collection.children.link(hedef)
 
-    malzeme = bpy.data.materials.new("iskelet")
+    model_adi = os.path.splitext(os.path.basename(cikti))[0]
+    malzeme = bpy.data.materials.new(model_adi)
     malzeme.use_nodes = True
 
+    def dolu(nesne):
+        if nesne is None:
+            return False
+        if nesne.type == "MESH":
+            return len(nesne.data.polygons) > 0
+        if nesne.type == "CURVE":
+            return len(nesne.data.splines) > 0
+        return False
+
     # 1) Kaynak nesnelerin görünür kopyaları: gizli ya da katman dışı nesnelerin
-    #    değiştiricileri de böylece hesaplanır.
+    #    değiştiricileri de böylece hesaplanır. Eğrilerin verisi de kopyalanır ve
+    #    çözünürlüğü kopyada düşürülür; kaynak veri değişmez.
     kaynak = {}  # (z adı, yan) -> (asıl nesne, kopya)
+    gecici_veri = []
     eksik = []
     for yid, adlar in yapilar.items():
         for z in adlar:
             bulundu = False
             for yan in ("", ".r", ".l"):
                 nesne = bpy.data.objects.get(z + yan)
-                if nesne is None or nesne.type != "MESH" or len(nesne.data.polygons) == 0:
+                if not dolu(nesne):
                     continue
                 kopya = nesne.copy()
+                if nesne.type == "CURVE":
+                    kopya.data = nesne.data.copy()
+                    kopya.data.resolution_u = min(nesne.data.resolution_u, egri_cozunurluk)
+                    kopya.data.render_resolution_u = 0
+                    kopya.data.bevel_resolution = min(nesne.data.bevel_resolution, egri_kesit)
+                    gecici_veri.append(kopya.data)
                 kopya.hide_viewport = False
                 kopya.hide_render = False
                 gecici.objects.link(kopya)
@@ -217,6 +319,8 @@ def main():
 
     ayna = Matrix.Scale(-1.0, 4, (1.0, 0.0, 0.0))
     rapor = []
+    uyarilar = []
+    uzun_adlar = []
 
     def nesne_ekle(ad, ag, yid, taraf, donusum=None, paylasimli=False, siniflar=()):
         o = bpy.data.objects.new(ad, ag)
@@ -224,55 +328,81 @@ def main():
             o.matrix_world = donusum
         o["yapi"] = yid
         o["taraf"] = taraf
+        # Blender nesne adını 63 bayta kırpar, aynı ad varsa sonuna ".001" ekler. Ad
+        # değiştiyse ağın tam adı ek bilgiye yazılır; sayfa ve denetim önce buna bakar.
+        if o.name != ad:
+            o["ag"] = ad
+            uzun_adlar.append(ad)
         hedef.objects.link(o)
         en_kucuk, en_buyuk = kutu(ag)
+        if donusum is not None:
+            en_kucuk, en_buyuk = [-en_buyuk[0], en_kucuk[1], en_kucuk[2]], [-en_kucuk[0], en_buyuk[1], en_buyuk[2]]
         rapor.append({
             "ag": ad, "yapi": yid, "taraf": taraf, "ucgen": ucgen_say(ag),
             "paylasimli": paylasimli, "siniflar": list(siniflar),
             "kutu_min": en_kucuk, "kutu_max": en_buyuk,
         })
+        # Blender'da +X hastanın soludur: sağ ağ eksi tarafta, sol ağ artı tarafta olmalı.
+        orta = (en_kucuk[0] + en_buyuk[0]) / 2
+        if (taraf == "sag" and orta > 0.002) or (taraf == "sol" and orta < -0.002):
+            uyarilar.append(f"{ad}: taraf {taraf} ama ağın ortası x={orta:.4f}")
         return o
+
+    def topla(parcalar_kaynagi, ad):
+        """(nesne, kopya) listesini tek ağda toplar."""
+        parcalar, siniflar = [], set()
+        for nesne, kopya in parcalar_kaynagi:
+            ag, s = pisir(nesne, kopya, dg, malzeme, ad)
+            parcalar.append(ag)
+            siniflar.update(s)
+        ag = parcalar[0] if len(parcalar) == 1 else birlestir(parcalar, ad)
+        ag.name = ad
+        return ag, sorted(siniflar)
 
     for yid in sorted(yapilar):
         adlar = yapilar[yid]
-        cift = all((z, ".r") in kaynak and (z, ".l") in kaynak for z in adlar)
-        tek = all((z, "") in kaynak for z in adlar)
-        if not cift and not tek:
-            raise SystemExit(f"{yid}: sağ ve sol ya da tek nesne beklenirdi: {adlar}")
-
-        if tek:
-            parcalar, siniflar = [], set()
-            for z in adlar:
-                nesne, kopya = kaynak[(z, "")]
-                ag, s = pisir(nesne, kopya, dg, malzeme, yid)
-                parcalar.append(ag)
-                siniflar.update(s)
-            ag = parcalar[0] if len(parcalar) == 1 else birlestir(parcalar, yid)
-            ag.name = yid
-            nesne_ekle(yid, ag, yid, "tek", siniflar=sorted(siniflar))
+        if next(iter(taraflar[yid])) == "tek":
+            hepsi = [kaynak[(z, yan)] for z in adlar for yan in ("", ".r", ".l") if (z, yan) in kaynak]
+            ag, siniflar = topla(hepsi, yid)
+            nesne_ekle(yid, ag, yid, "tek", siniflar=siniflar)
             continue
 
-        if len(adlar) != 1:
-            raise SystemExit(f"{yid}: çift yapıda birleştirme desteklenmiyor")
-        z = adlar[0]
-        sag, sag_kopya = kaynak[(z, ".r")]
-        sol, sol_kopya = kaynak[(z, ".l")]
-        ag_sag, siniflar = pisir(sag, sag_kopya, dg, malzeme, yid)
-        fark = sol.matrix_world @ sag.matrix_world.inverted()
-        ayni_veri = sag.data == sol.data and [m.type for m in sag.modifiers] == [m.type for m in sol.modifiers]
-        aynali = all(abs(fark[i][j] - ayna[i][j]) < 1e-4 for i in range(4) for j in range(4))
-        if ayni_veri and aynali:
-            nesne_ekle(f"{yid}_sag", ag_sag, yid, "sag", paylasimli=True, siniflar=siniflar)
-            nesne_ekle(f"{yid}_sol", ag_sag, yid, "sol", donusum=ayna, paylasimli=True, siniflar=siniflar)
-        else:
-            ag_sag.name = f"{yid}_sag"
-            ag_sol, siniflar_sol = pisir(sol, sol_kopya, dg, malzeme, f"{yid}_sol")
-            nesne_ekle(f"{yid}_sag", ag_sag, yid, "sag", siniflar=siniflar)
-            nesne_ekle(f"{yid}_sol", ag_sol, yid, "sol", siniflar=siniflar_sol)
+        # Çift yapı: her adın sağ ve sol nesnesi. Soneksiz nesne eksik yanı doldurur.
+        saglar, sollar = [], []
+        for z in adlar:
+            sag = (z, ".r") if (z, ".r") in kaynak else None
+            sol = (z, ".l") if (z, ".l") in kaynak else None
+            if (z, "") in kaynak:
+                if sag is None and sol is not None:
+                    sag = (z, "")
+                elif sol is None and sag is not None:
+                    sol = (z, "")
+            if sag is None or sol is None:
+                raise SystemExit(f"{yid}: çift yapıda sağ ve sol nesne beklenirdi: {z}")
+            saglar.append(kaynak[sag])
+            sollar.append(kaynak[sol])
+
+        if len(adlar) == 1:
+            sag, sag_kopya = saglar[0]
+            sol, sol_kopya = sollar[0]
+            fark = sol.matrix_world @ sag.matrix_world.inverted()
+            ayni_veri = sag.data == sol.data and [m.type for m in sag.modifiers] == [m.type for m in sol.modifiers]
+            aynali = all(abs(fark[i][j] - ayna[i][j]) < 1e-4 for i in range(4) for j in range(4))
+            if ayni_veri and aynali:
+                ag_sag, siniflar = topla(saglar, f"{yid}_sag")
+                nesne_ekle(f"{yid}_sag", ag_sag, yid, "sag", paylasimli=True, siniflar=siniflar)
+                nesne_ekle(f"{yid}_sol", ag_sag, yid, "sol", donusum=ayna, paylasimli=True, siniflar=siniflar)
+                continue
+        ag_sag, siniflar_sag = topla(saglar, f"{yid}_sag")
+        ag_sol, siniflar_sol = topla(sollar, f"{yid}_sol")
+        nesne_ekle(f"{yid}_sag", ag_sag, yid, "sag", siniflar=siniflar_sag)
+        nesne_ekle(f"{yid}_sol", ag_sol, yid, "sol", siniflar=siniflar_sol)
 
     # 2) Kopyaları kaldır, yalnız yeni nesneleri seç.
     for _, kopya in kaynak.values():
         bpy.data.objects.remove(kopya)
+    for veri in gecici_veri:
+        bpy.data.curves.remove(veri)
     bpy.context.view_layer.update()
     for o in bpy.context.view_layer.objects:
         try:
@@ -297,6 +427,10 @@ def main():
     bpy.ops.export_scene.gltf(**{k: v for k, v in istenen.items() if k in gecerli})
 
     rapor_yolu = os.path.splitext(cikti)[0] + "-rapor.json"
+    sinif_sayimi = {}
+    for r in rapor:
+        for sinif in r["siniflar"]:
+            sinif_sayimi[sinif] = sinif_sayimi.get(sinif, 0) + 1
     ozet = {
         "blender": bpy.app.version_string,
         "kaynak": bpy.data.filepath,
@@ -305,6 +439,10 @@ def main():
         "ucgen_toplami": sum(r["ucgen"] for r in rapor),
         "tekil_ucgen": sum(r["ucgen"] for r in rapor if not (r["paylasimli"] and r["taraf"] == "sol")),
         "paylasimli_cift": sum(1 for r in rapor if r["paylasimli"] and r["taraf"] == "sag"),
+        "doku_siniflari": dict(sorted(sinif_sayimi.items())),
+        "taninmayan_malzemeler": sorted(TANINMAYAN),
+        "adi_ek_bilgide": sorted(uzun_adlar),
+        "uyarilar": uyarilar,
         "atlanan_secenekler": atlanan,
     }
     with open(rapor_yolu, "w", encoding="utf-8") as f:

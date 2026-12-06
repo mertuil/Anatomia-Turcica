@@ -28,6 +28,25 @@ export function hamKlasoru() {
 }
 
 /**
+ * Latince addan yapı kimliği üretir: küçük harf, ASCII, alt çizgi. Tekil kas
+ * adlarında baştaki "Musculus" atılır (levator_scapulae); TA2'nin değişken
+ * yapılar için kullandığı parantez kimliğe girmez.
+ * @param {string} la
+ * @returns {string}
+ */
+export function kimlikUret(la) {
+  return la
+    .replace(/[()]/gu, ' ')
+    .trim()
+    .replace(/^Musculus\s+/u, '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/gu, '_')
+    .replace(/^_+|_+$/gu, '');
+}
+
+/**
  * Basit CSV okuyucu: virgülle ayrılmış, ilk satırı başlık olan dosyalar için.
  * Çift tırnaklı alanları ve tırnak içindeki virgülü tanır.
  * @param {string} metin

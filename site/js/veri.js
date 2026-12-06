@@ -24,8 +24,11 @@
  * @typedef {{
  *   id: string, ta2: number | null, tur: string, sistem: string, bolge?: string, altBolge?: string,
  *   ust?: string | null, taraf: 'cift' | 'tek', ad?: { la: string, en: string },
- *   esanlam?: { la?: string[], en?: string[] }, model?: ModelEslemesi, denetlendi: boolean
+ *   esanlam?: { la?: string[], en?: string[] }, degisken?: boolean, model?: ModelEslemesi, denetlendi: boolean
  * }} TemelYapi
+ *   degisken: TA2'nin her bireyde bulunmayan yapı olarak işaretlediği terim (belgede parantez içinde).
+ *   Modeli olmayan kayıt ya bir başlıktır (tur: grup) ya da bölümleri ayrı modellenmiş bir yapıdır
+ *   (Musculus biceps brachii: iki başı ayrı ağdır); ikisi de altındaki kayıtların ağlarını kapsar.
  */
 
 /**
@@ -53,7 +56,7 @@
  *   ust?: string | null, taraf: 'cift' | 'tek',
  *   ad: { la: string, kisa?: string, tr?: string, en?: string },
  *   esanlam?: { la?: string[], tr?: string[], en?: string[] },
- *   model?: ModelEslemesi, kart?: Kart, kalip?: string, yakinTa2?: number,
+ *   model?: ModelEslemesi, kart?: Kart, kalip?: string, yakinTa2?: number, degisken?: boolean,
  *   adYayinda: boolean, trOnayli: boolean, kitle?: string[], not?: string
  * }} Yapi
  */
@@ -152,6 +155,7 @@ export function yapilariBirlestir(temel, adDosyasi = null, kartlar = null) {
     y.ust = t.ust ?? null;
     if (Object.keys(esanlam).length) y.esanlam = esanlam;
     if (t.model) y.model = { dosya: t.model.dosya, aglar: t.model.aglar.slice() };
+    if (t.degisken === true) y.degisken = true;
     if (kurulmus) {
       y.kalip = a?.kalip;
       if (a?.yakinTa2) y.yakinTa2 = a.yakinTa2;
@@ -292,6 +296,20 @@ export function kapsananAglar(yapi, cocuklar, taraf = null) {
 }
 
 /**
+ * "Göster" quizinde sorulabilecek yapılar: başlık olmayan ve sahnede en az bir ağı
+ * tıklanabilen kayıtlar. Bölümleri ayrı modellenmiş yapı (Musculus biceps brachii)
+ * bölümlerinden biri tıklanabiliyorsa adaydır; başlıklar (tur: grup) sorulmaz.
+ * @param {Yapi[]} gorunur Yayın süzgecinden geçmiş kayıtlar
+ * @param {Map<string, Yapi[]>} cocuklar
+ * @param {ReadonlySet<string>} tiklanabilir Sahnede tıklanabilen ağların adları
+ * @param {ReadonlySet<string>} [disarida] Hiç sorulmayacak yapıların kimlikleri
+ * @returns {Yapi[]}
+ */
+export function quizAdaylari(gorunur, cocuklar, tiklanabilir, disarida = new Set()) {
+  return gorunur.filter((y) => y.tur !== 'grup' && !disarida.has(y.id) && kapsananAglar(y, cocuklar).some((a) => tiklanabilir.has(a)));
+}
+
+/**
  * Yayına çıkacak yapı dosyası kayıtları: FIPAT belgesiyle denetlenmemiş ad
  * yayınlanmaz (kayıt ve model eşlemesi kalır; ağ bağlam olarak çizilir).
  * @param {TemelYapi[]} temel
@@ -404,7 +422,8 @@ async function jsonIndir(adres) {
 /**
  * Üç veri dosyasını indirir ve birleştirir.
  * @param {{ yapilar: string, adlar: string, kartlar: string }} adresler
- * @returns {Promise<Yapi[]>}
+ * @returns {Promise<{ temel: TemelYapi[], yapilar: Yapi[] }>} temel: yapı dosyasındaki kayıtlar (adı
+ *   yayınlanmayanlar dahil; katmanlar bunlardan kurulur); yapilar: birleştirilmiş kayıtlar
  */
 export async function veriYukle(adresler) {
   const [yapiDosyasi, adDosyasi, kartDosyasi] = await Promise.all([
@@ -413,5 +432,5 @@ export async function veriYukle(adresler) {
   if (!yapiDosyasi || !Array.isArray(yapiDosyasi.yapilar)) throw new Error('Yapı dosyası beklenen biçimde değil');
   if (!adDosyasi || !Array.isArray(adDosyasi.adlar) || !Array.isArray(adDosyasi.kaliplar)) throw new Error('Ad dosyası beklenen biçimde değil');
   if (!kartDosyasi || !Array.isArray(kartDosyasi.kartlar)) throw new Error('Kart dosyası beklenen biçimde değil');
-  return yapilariBirlestir(yapiDosyasi.yapilar, adDosyasi, kartDosyasi.kartlar);
+  return { temel: yapiDosyasi.yapilar, yapilar: yapilariBirlestir(yapiDosyasi.yapilar, adDosyasi, kartDosyasi.kartlar) };
 }

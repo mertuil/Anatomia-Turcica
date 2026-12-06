@@ -2,6 +2,9 @@
 // Yapı kartı: seçili terim dilindeki ad büyük, öbür iki dil altında; bölge,
 // TA2 kimliği, üst başlıklar, (onaylıysa) kart metni ve kartın kaynakları.
 // Kart metni onaylı değilse yalnız adlar ve künye görünür.
+//
+// Modeli olmayan kayıt iki türlüdür: başlık (tur: grup; "Ossa carpi") üyelerini,
+// bölümleri ayrı modellenmiş yapı ("Musculus biceps brachii") bölümlerini kapsar.
 import { el, simge } from './dom.js';
 import { KART_BOLUMLERI, TERIM_DILLERI, esanlamlar, kartGorunur, ustZinciri, yapiAdi } from './veri.js';
 
@@ -45,14 +48,15 @@ function eylemDugmesi(simgeAdi, metin, tikla) {
  */
 export function kartOlustur(g) {
   const { yapi, t, terimDili } = g;
-  const grup = !yapi.model;
+  const grup = yapi.tur === 'grup';
 
-  // Üst satır: tür, taraf, taslak
+  // Üst satır: tür, üye ya da bölüm sayısı, taraf, taslak
   const ustSatir = el('p', { sinif: 'kartUst' }, el('span', {}, t(`tur.${yapi.tur}`)));
-  if (grup) ustSatir.append(el('span', {}, t('grup.uye', { n: g.uyeSayisi })));
-  else if (yapi.taraf === 'cift') {
+  if (!yapi.model) ustSatir.append(el('span', {}, t(grup ? 'grup.uye' : 'grup.bolum', { n: g.uyeSayisi })));
+  if (!grup && yapi.taraf === 'cift') {
     ustSatir.append(el('span', { sinif: 'rozet' }, g.taraf ? t(`taraf.${g.taraf}`) : t('taraf.ikisi')));
   }
+  if (yapi.degisken) ustSatir.append(el('span', { sinif: 'rozet rozetSoluk' }, t('kart.degisken')));
   // Taslak görünümünde: adı henüz yayınlanamayan (denetlenmemiş ya da kalıbı onaylanmamış) yapı
   // ve Türkçe adı onaylanmamış yapı işaretlenir. Yayın görünümünde bu kayıtlar zaten süzülmüştür.
   if (!yapi.adYayinda) ustSatir.append(el('span', { sinif: 'rozet rozetTaslak' }, t('kart.adTaslak')));

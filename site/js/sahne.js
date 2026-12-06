@@ -30,12 +30,30 @@ export class Sahne {
 
     // Işık: yumuşak bir gök ışığı ve kamerayla birlikte dönen bir ön ışık.
     // Ön ışık bakılan yüzü her açıdan aydınlatır; kabartılar gölgeyle okunur.
-    this.sahne.add(new THREE.HemisphereLight(0xffffff, 0x8f8a80, 1.25));
+    const gokIsigi = new THREE.HemisphereLight(0xffffff, 0x8f8a80, 1.25);
+    this.sahne.add(gokIsigi);
     const onIsik = new THREE.DirectionalLight(0xffffff, 2.1);
     onIsik.position.set(0.5, 0.7, 1);
     this.kamera.add(onIsik);
     this.kamera.add(onIsik.target);
     onIsik.target.position.set(0, 0, -1);
+    // Saydam sistemler ayrı çizim katmanlarında çizilir (aşağıda cizHepsi); ışıklar hepsinde yanar.
+    gokIsigi.layers.enableAll();
+    onIsik.layers.enableAll();
+
+    /**
+     * Saydam çizilen sistemlerin çizim katmanları, derinden yüzeye doğru (gorunum.js doldurur).
+     * @type {number[]}
+     */
+    this.saydamKatmanlar = [];
+    /**
+     * Saydam sistemin en öndeki yüzeyini bulmak için: yalnız derinlik yazar, renk yazmaz.
+     * Derinlik çok az geriye kaydırılır ki ardından gelen renk geçişi, iki gölgelendiricinin
+     * hesabı son basamakta ayrışsa da en öndeki yüzeyde kesin çizilsin.
+     */
+    this.derinlikMalzemesi = new THREE.MeshBasicMaterial({
+      colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: 4,
+    });
 
     this.kontrol = new OrbitControls(this.kamera, tuval);
     this.kontrol.enableDamping = true;
@@ -51,6 +69,7 @@ export class Sahne {
     });
 
     this.isin = new THREE.Raycaster();
+    this.isin.layers.enableAll();
     this.kirli = true;
     /** @type {null | { t0: number, sure: number, p0: THREE.Vector3, p1: THREE.Vector3, h0: THREE.Vector3, h1: THREE.Vector3 }} */
     this.gecis = null;
@@ -89,9 +108,114 @@ export class Sahne {
     }
     const degisti = this.kontrol.update();
     if (degisti || this.kirli) {
-      this.cizici.render(this.sahne, this.kamera);
+      this.cizHepsi();
       this.kirli = false;
     }
+  }
+
+  /**
+   * Sahneyi çizer. Saydam sistem yoksa tek geçiştir. Varsa önce opak her şey çizilir;
+   * sonra her saydam sistem iki adımda eklenir: ilk adım sistemin yalnız derinliğini
+   * yazar, ikinci adım rengini yalnız en öndeki yüzeyde karıştırır. Böylece saydam bir
+   * kasın içinden arkasındaki kaslar üst üste binerek değil, altındaki kemik tek kat
+   * olarak görünür; çizim sırasına bağlı titreme de olmaz.
+   */
+  cizHepsi() {
+    const c = this.cizici;
+    this.kamera.layers.set(0);
+    if (!this.saydamKatmanlar.length) {
+      c.autoClear = true;
+      c.render(this.sahne, this.kamera);
+      return;
+    }
+    c.autoClear = false;
+    c.clear();
+    c.render(this.sahne, this.kamera);
+    for (const katman of this.saydamKatmanlar) {
+      this.kamera.layers.set(katman);
+      this.sahne.overrideMaterial = this.derinlikMalzemesi;
+      c.render(this.sahne, this.kamera);
+      this.sahne.overrideMaterial = null;
+      c.render(this.sahne, this.kamera);
+    }
+    this.kamera.layers.set(0);
+    c.autoClear = true;
+  }
+
+  /**
+   * Sahneyi verilen yönlerden, dik izdüşümle küçük bir tampona çizer ve her çizimde
+   * renklerin kaç piksel kapladığını sayar. Ağlar önceden kimlik rengiyle boyanmış
+   * ve 0. çizim katmanına alınmış olmalıdır (gorunum.js, erisilebilirler); renk 0
+   * boş zemindir.
+   * @param {THREE.Box3} kutu Çizilecek ağların sınır kutusu
+   * @param {THREE.Vector3[]} yonler Hedeften kameraya doğru yönler
+   * @param {number} [enBuyukKenar] Tamponun uzun kenarı (piksel)
+   * @returns {{ sayim: Map<number, number>, pikselAlani: number }[]} Her yön için: renk -> piksel sayısı; bir pikselin alanı (m²)
+   */
+  kimlikSay(kutu, yonler, enBuyukKenar = 1024) {
+    /** @type {{ sayim: Map<number, number>, pikselAlani: number }[]} */
+    const sonuc = [];
+    if (kutu.isEmpty()) return sonuc;
+    const c = this.cizici;
+    const merkez = kutu.getCenter(new THREE.Vector3());
+    const yaricap = Math.max(0.01, kutu.getSize(new THREE.Vector3()).length() / 2);
+    const kamera = new THREE.OrthographicCamera();
+    const hedef = new THREE.WebGLRenderTarget(8, 8, { depthBuffer: true });
+    const eskiHedef = c.getRenderTarget();
+    const eskiRenk = c.getClearColor(new THREE.Color());
+    const eskiAlfa = c.getClearAlpha();
+    const kose = new THREE.Vector3();
+    try {
+      for (const yon of yonler) {
+        const bakis = yon.clone().normalize();
+        kamera.up.set(0, 1, 0);
+        if (Math.abs(bakis.y) > 0.99) kamera.up.set(0, 0, -1);
+        kamera.position.copy(merkez).addScaledVector(bakis, yaricap * 2);
+        kamera.lookAt(merkez);
+        kamera.updateMatrixWorld(true);
+        const sag = new THREE.Vector3().setFromMatrixColumn(kamera.matrixWorld, 0);
+        const ust = new THREE.Vector3().setFromMatrixColumn(kamera.matrixWorld, 1);
+        let ex = 0;
+        let ey = 0;
+        for (let i = 0; i < 8; i++) {
+          kose.set(i & 1 ? kutu.max.x : kutu.min.x, i & 2 ? kutu.max.y : kutu.min.y, i & 4 ? kutu.max.z : kutu.min.z).sub(merkez);
+          ex = Math.max(ex, Math.abs(kose.dot(sag)));
+          ey = Math.max(ey, Math.abs(kose.dot(ust)));
+        }
+        ex = Math.max(ex, 0.005) * 1.02;
+        ey = Math.max(ey, 0.005) * 1.02;
+        const olcek = enBuyukKenar / (2 * Math.max(ex, ey)); // metre başına piksel
+        const w = Math.max(8, Math.ceil(2 * ex * olcek));
+        const h = Math.max(8, Math.ceil(2 * ey * olcek));
+        kamera.left = -ex;
+        kamera.right = ex;
+        kamera.top = ey;
+        kamera.bottom = -ey;
+        kamera.near = 0.001;
+        kamera.far = yaricap * 4 + 0.01;
+        kamera.updateProjectionMatrix();
+        hedef.setSize(w, h);
+        c.setRenderTarget(hedef);
+        c.setClearColor(0x000000, 1);
+        c.clear();
+        c.render(this.sahne, kamera);
+        const tampon = new Uint8Array(w * h * 4);
+        c.readRenderTargetPixels(hedef, 0, 0, w, h, tampon);
+        /** @type {Map<number, number>} */
+        const sayim = new Map();
+        for (let i = 0; i < tampon.length; i += 4) {
+          const renk = tampon[i] | (tampon[i + 1] << 8) | (tampon[i + 2] << 16);
+          if (renk) sayim.set(renk, (sayim.get(renk) ?? 0) + 1);
+        }
+        sonuc.push({ sayim, pikselAlani: 1 / (olcek * olcek) });
+      }
+    } finally {
+      c.setRenderTarget(eskiHedef);
+      c.setClearColor(eskiRenk, eskiAlfa);
+      hedef.dispose();
+      this.kirli = true;
+    }
+    return sonuc;
   }
 
   /**

@@ -46,6 +46,7 @@
         "tur": {
           "enum": [
             "kemik", "kemik-bolumu", "kikirdak", "dis", "eklem", "bag", "kas",
+            "kas-bolumu", "tendon", "fasya", "bursa", "tendon-kilifi",
             "arter", "ven", "sinir", "lenf", "organ", "bez", "bolge", "grup",
             "diger"
           ]
@@ -84,6 +85,10 @@
             "la": { "$ref": "#/$defs/adListesi" },
             "en": { "$ref": "#/$defs/adListesi" }
           }
+        },
+        "degisken": {
+          "description": "TA2 terimi parantez içinde verir: yapı her bireyde bulunmaz. Yalnız doğruysa yazılır.",
+          "const": true
         },
         "model": {
           "type": "object",

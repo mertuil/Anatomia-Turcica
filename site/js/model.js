@@ -58,9 +58,10 @@ export async function modelCoz(tampon) {
 
 /**
  * Sahnedeki yapı ağlarını toplar. Ağın adı ve yapı kimliği, dışa aktarımda
- * düğüme yazılan ek bilgiden (glTF extras: yapi, taraf) okunur; sıkıştırma
+ * düğüme yazılan ek bilgiden (glTF extras: yapi, taraf, ag) okunur; sıkıştırma
  * aracı ağı adlı düğümün altına adsız bir çocuk olarak koyduğu için ağdan
- * yukarı doğru çıkılır.
+ * yukarı doğru çıkılır. Ağın adı düğümün adıdır; Blender 63 bayttan uzun adı
+ * kırptığı için uzun adlar ek bilgide ("ag") durur ve oradan okunur.
  * @param {THREE.Object3D} kok
  * @returns {Map<string, THREE.Mesh>}
  */
@@ -74,35 +75,24 @@ export function aglariTopla(kok) {
     let dugum = ag;
     while (dugum && !dugum.userData?.yapi) dugum = dugum.parent;
     if (!dugum) return;
-    ag.userData.ag = dugum.name;
+    const ad = typeof dugum.userData.ag === 'string' ? dugum.userData.ag : dugum.name;
     ag.userData.yapi = dugum.userData.yapi;
     ag.userData.taraf = dugum.userData.taraf;
-    aglar.set(dugum.name, ag);
+    ag.userData.ag = ad;
+    aglar.set(ad, ag);
   });
   return aglar;
 }
 
 /**
- * Verilen model dosyalarını sırayla indirir, çözer ve tek bir kökte toplar.
- * @param {string[]} adresler
- * @param {(oran: number | null) => void} [ilerleme] 0-1 arası oran; boyut bilinmiyorsa null
+ * Bir model dosyasını indirir ve çözer.
+ * @param {string} adres
+ * @param {(alinan: number, toplam: number) => void} [ilerleme] İndirilen bayt; toplam bilinmiyorsa 0
  * @returns {Promise<{ kok: THREE.Group, aglar: Map<string, THREE.Mesh> }>}
  */
-export async function modelleriYukle(adresler, ilerleme) {
-  const kok = new THREE.Group();
-  /** @type {Map<string, THREE.Mesh>} */
-  const aglar = new Map();
-  for (let i = 0; i < adresler.length; i++) {
-    const tampon = await modelIndir(adresler[i], (alinan, toplam) => {
-      ilerleme?.(toplam > 0 ? (i + Math.min(1, alinan / toplam)) / adresler.length : null);
-    });
-    const sahne = await modelCoz(tampon);
-    kok.add(sahne);
-    for (const [ad, ag] of aglariTopla(sahne)) aglar.set(ad, ag);
-  }
-  kok.updateMatrixWorld(true);
-  ilerleme?.(1);
-  return { kok, aglar };
+export async function modelYukle(adres, ilerleme) {
+  const kok = await modelCoz(await modelIndir(adres, ilerleme));
+  return { kok, aglar: aglariTopla(kok) };
 }
 
 /**

@@ -1,21 +1,43 @@
 // @ts-check
-// Ağların ekrandaki durumu: seçili, üzerinde, gizli, izole, quiz işareti.
-// Durum burada tutulur ve uygula() ile ağlara yansıtılır. Gizleme ve izole
-// etme geri alınabilir.
+// Ağların ekrandaki durumu: seçili, üzerinde, gizli, izole, katmanı kapalı, saydam,
+// quiz işareti. Durum burada tutulur ve uygula() ile ağlara yansıtılır. Sahne birden
+// çok model dosyasından oluşur (sistem başına bir dosya); dosyalar tek tek eklenir.
+// Gizleme ve izole etme geri alınabilir.
 import * as THREE from 'three';
+import { DERINLIK_SIRASI } from './katman.js';
 import { modelBirak } from './model.js';
 
 /** @typedef {import('./sahne.js').Sahne} Sahne */
 
 const GERI_AL_SINIRI = 40;
 
+/**
+ * Tıklanabilirlik ölçümünde bakılan yönler (hedeften kameraya doğru): altı ana yön ve
+ * dört yatay çapraz.
+ */
+const OLCUM_YONLERI = [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [1, 0, 1], [-1, 0, 1], [1, 0, -1], [-1, 0, -1]]
+  .map(([x, y, z]) => new THREE.Vector3(x, y, z).normalize());
+/** Ölçüm tamponunun uzun kenarı (piksel). */
+const OLCUM_KENARI = 1536;
+/** Ağın tıklanabilir sayılması için bir yönden görünmesi gereken en az piksel. */
+const OLCUM_EN_AZ_PIKSEL = 6;
+/**
+ * ...ve görünen alanın, ağın ortalama izdüşüm alanına en az oranı. Onda bir: yalnız iskelet
+ * açıkken yüzeyi kafatasının içinde kalan os ethmoideum (0,11) sorulur, kulak kemikçikleri
+ * sorulmaz; kaslar açıkken ucu görünen kemikler (scapula, radius: 0,10-0,11) sorulur, kasların
+ * altında kalanlar (femur, humerus: 0,05) ve derin kaslar (psoas major: 0,04) sorulmaz.
+ */
+const OLCUM_EN_AZ_ORAN = 0.1;
+/** Yüzey alanı hesabında ağ başına bakılan en çok üçgen. */
+const ALAN_ORNEGI = 600;
+
 function malzemeleriKur() {
-  // Doku ayrımı (kemik, eklem kıkırdağı, diş) modeldeki köşe renginden gelir;
+  // Doku ayrımı (kemik, kıkırdak, kas, tendon...) modeldeki köşe renginden gelir;
   // buradaki renk onunla çarpılır.
   const ortak = { vertexColors: true, roughness: 0.62, metalness: 0, side: THREE.DoubleSide };
   return {
     normal: new THREE.MeshStandardMaterial({ ...ortak }),
-    /** Adı henüz onaylanmamış, seçilemeyen ağlar */
+    /** Adı henüz yayınlanmayan, seçilemeyen ağlar */
     baglam: new THREE.MeshStandardMaterial({ ...ortak, color: 0xb4b8bd }),
     uzerinde: new THREE.MeshStandardMaterial({ ...ortak, color: 0xc4f1f2, emissive: 0x1f7f8a, emissiveIntensity: 0.85 }),
     secili: new THREE.MeshStandardMaterial({ ...ortak, color: 0xffc061, emissive: 0x7a3c00, emissiveIntensity: 0.38 }),
@@ -28,19 +50,37 @@ function malzemeleriKur() {
   };
 }
 
+/**
+ * Saydam çizilen sistemin çizim katmanı (three.js Layers). 0 opak çizimdir; saydam
+ * sistemler derinden yüzeye doğru 1, 2, 3... katmanlarında çizilir (sahne.js, cizHepsi).
+ * @param {string} sistem
+ */
+function cizimKatmani(sistem) {
+  const sira = DERINLIK_SIRASI.indexOf(sistem);
+  return sira < 0 ? DERINLIK_SIRASI.length + 1 : sira + 1;
+}
+
 export class Gorunum {
   /** @param {Sahne} sahne */
   constructor(sahne) {
     this.sahne = sahne;
     this.malzeme = malzemeleriKur();
-    /** @type {THREE.Object3D | null} */
-    this.kok = null;
-    /** @type {Map<string, THREE.Mesh>} */
+    /** Yüklü model dosyaları: ad -> kök ve ağları @type {Map<string, { kok: THREE.Object3D, aglar: Map<string, THREE.Mesh> }>} */
+    this.modeller = new Map();
+    /** Yüklü bütün modellerin ağları @type {Map<string, THREE.Mesh>} */
     this.aglar = new Map();
     /** Seçilebilir ağ adları (kaydı görünür olan yapılar) @type {Set<string>} */
     this.secilebilir = new Set();
-    /** @type {Set<string>} */
+    /** Ağın sistemi (saydamlık sistem başına ayarlanır) @type {Map<string, string>} */
+    this.agSistemi = new Map();
+    /** Kullanıcının tek tek gizlediği ağlar @type {Set<string>} */
     this.gizli = new Set();
+    /** Katmanı kapalı olduğu için çizilmeyen ağlar @type {ReadonlySet<string>} */
+    this.kapali = new Set();
+    /** Saydam çizilen sistemler: sistem -> opaklık (0-1) @type {Map<string, number>} */
+    this.opaklik = new Map();
+    /** Sistemlerin saydam malzemeleri @type {Map<string, { normal: THREE.MeshStandardMaterial, baglam: THREE.MeshStandardMaterial }>} */
+    this.saydam = new Map();
     /** @type {Set<string>[]} */
     this.geriYigini = [];
     /** @type {Set<string>} */
@@ -53,24 +93,36 @@ export class Gorunum {
     this.hayalet = false;
     /** Seçim örtüleri: seçili ağların, derinlik sınaması kapalı kopyaları @type {THREE.Mesh[]} */
     this.ortuler = [];
+    /** Tıklanabilirlik ölçümünde ağların boyandığı kimlik renkleri @type {THREE.MeshBasicMaterial[]} */
+    this.kimlikMalzemeleri = [];
+    /** Ağların yüzey alanı (m²), bir kez hesaplanır @type {WeakMap<THREE.Mesh, number>} */
+    this.alanlar = new WeakMap();
   }
 
   /**
-   * Yeni modeli sahneye koyar; eskisini kaldırır. Durum (gizli, seçili) korunur.
+   * Bir model dosyasını sahneye ekler. Aynı adla bir model varsa (ayrıntı düzeyi
+   * değişirken) yerine geçer. Durum (gizli, seçili, katman) korunur.
+   * @param {string} ad Model dosyasının adı ("iskelet", "kas")
    * @param {THREE.Object3D} kok
    * @param {Map<string, THREE.Mesh>} aglar
    */
-  modelBagla(kok, aglar) {
-    if (this.kok) {
-      this.sahne.sahne.remove(this.kok);
-      modelBirak(this.kok);
+  modelEkle(ad, kok, aglar) {
+    const eski = this.modeller.get(ad);
+    if (eski) {
+      this.sahne.sahne.remove(eski.kok);
+      for (const a of eski.aglar.keys()) this.aglar.delete(a);
+      modelBirak(eski.kok);
     }
-    this.kok = kok;
-    this.aglar = aglar;
-    this.ortuler = []; // eski örtüler eski modelle birlikte gitti
+    this.modeller.set(ad, { kok, aglar });
+    for (const [a, ag] of aglar) this.aglar.set(a, ag);
     this.sahne.sahne.add(kok);
     this.#ortuleriKur();
     this.uygula();
+  }
+
+  /** Model dosyası yüklü mü. @param {string} ad */
+  modelVar(ad) {
+    return this.modeller.has(ad);
   }
 
   /** Seçili ağların örtülerini yeniden kurar. */
@@ -88,29 +140,66 @@ export class Gorunum {
     }
   }
 
+  /** @param {string} sistem */
+  #saydamMalzemeler(sistem) {
+    let m = this.saydam.get(sistem);
+    if (!m) {
+      const saydami = (/** @type {THREE.MeshStandardMaterial} */ temel) => {
+        const kopya = temel.clone();
+        kopya.transparent = true;
+        kopya.depthWrite = false; // derinliği ön geçiş yazar (sahne.js, cizHepsi)
+        kopya.forceSinglePass = true;
+        return kopya;
+      };
+      m = { normal: saydami(this.malzeme.normal), baglam: saydami(this.malzeme.baglam) };
+      this.saydam.set(sistem, m);
+    }
+    return m;
+  }
+
+  /** Ağ çiziliyor mu: gizlenmemiş ve katmanı açık. @param {string} ad */
+  #ciziliyor(ad) {
+    return !this.gizli.has(ad) && !this.kapali.has(ad);
+  }
+
   /** Durumu ağlara yansıtır. */
   uygula() {
+    /** @type {Set<number>} */
+    const saydamKatmanlar = new Set();
     for (const [ad, ag] of this.aglar) {
-      ag.visible = !this.gizli.has(ad);
+      const ciziliyor = this.#ciziliyor(ad);
+      ag.visible = ciziliyor;
       const isaret = this.isaret.get(ad);
-      ag.material = isaret
-        ? this.malzeme[isaret]
-        : this.hayalet
-          ? this.malzeme.hayalet
-          : this.secili.has(ad)
-            ? this.malzeme.secili
-            : this.uzerinde.has(ad)
-              ? this.malzeme.uzerinde
-              : this.secilebilir.has(ad)
-                ? this.malzeme.normal
-                : this.malzeme.baglam;
+      let katman = 0;
+      /** @type {THREE.Material} */
+      let malzeme;
+      if (isaret) malzeme = this.malzeme[isaret];
+      else if (this.hayalet) malzeme = this.malzeme.hayalet;
+      else if (this.secili.has(ad)) malzeme = this.malzeme.secili;
+      else if (this.uzerinde.has(ad)) malzeme = this.malzeme.uzerinde;
+      else {
+        const tur = this.secilebilir.has(ad) ? 'normal' : 'baglam';
+        const sistem = this.agSistemi.get(ad);
+        const opaklik = sistem === undefined ? undefined : this.opaklik.get(sistem);
+        if (sistem !== undefined && opaklik !== undefined && opaklik < 1) {
+          malzeme = this.#saydamMalzemeler(sistem)[tur];
+          katman = cizimKatmani(sistem);
+          if (ciziliyor) saydamKatmanlar.add(katman);
+        } else {
+          malzeme = this.malzeme[tur];
+        }
+      }
+      ag.material = malzeme;
+      ag.layers.set(katman);
     }
+    this.sahne.saydamKatmanlar = [...saydamKatmanlar].sort((a, b) => a - b);
     this.sahne.ciz();
   }
 
   /**
-   * Ekrandaki noktanın altındaki seçilebilir ağın adını verir. Önde seçilemeyen
-   * bir ağ varsa arkadaki seçilmez.
+   * Ekrandaki noktanın altındaki seçilebilir ağın adını verir. En öndeki ağ
+   * seçilir (saydam çizilen sistemin ağı da); önde seçilemeyen bir ağ varsa
+   * arkadaki seçilmez.
    * @param {number} x @param {number} y
    * @returns {string | null}
    */
@@ -142,7 +231,11 @@ export class Gorunum {
     return null;
   }
 
-  /** @param {Iterable<string>} aglar */
+  /**
+   * Seçili ağlar. Modeli henüz yüklenmemiş ağ adı da verilebilir; model
+   * eklendiğinde seçili görünür.
+   * @param {Iterable<string>} aglar
+   */
   seciliYap(aglar) {
     this.secili = new Set(aglar);
     this.#ortuleriKur();
@@ -173,15 +266,38 @@ export class Gorunum {
     this.uygula();
   }
 
+  /**
+   * Katmanı kapalı olduğu için çizilmeyecek ağlar (katman.js, kapaliAglar).
+   * @param {ReadonlySet<string>} kapali
+   */
+  kapaliYap(kapali) {
+    this.kapali = kapali;
+    this.uygula();
+  }
+
+  /**
+   * Sistemlerin opaklığı. Listede olmayan ya da değeri 1 olan sistem opak çizilir.
+   * @param {ReadonlyMap<string, number>} opaklik sistem -> 0-1
+   */
+  opaklikYap(opaklik) {
+    this.opaklik = new Map(opaklik);
+    for (const [sistem, deger] of this.opaklik) {
+      const m = this.#saydamMalzemeler(sistem);
+      m.normal.opacity = deger;
+      m.baglam.opacity = deger;
+    }
+    this.uygula();
+  }
+
   /** Verilen ağların hepsi gizli mi. @param {Iterable<string>} aglar */
   hepsiGizli(aglar) {
     const liste = [...aglar];
     return liste.length > 0 && liste.every((a) => this.gizli.has(a));
   }
 
-  /** Görünen ağların adları. @returns {string[]} */
+  /** Çizilen (gizlenmemiş, katmanı açık) ağların adları. @returns {string[]} */
   gorunenler() {
-    return [...this.aglar.keys()].filter((a) => !this.gizli.has(a));
+    return [...this.aglar.keys()].filter((a) => this.#ciziliyor(a));
   }
 
   /** @param {Set<string>} yeni */
@@ -226,7 +342,7 @@ export class Gorunum {
     return true;
   }
 
-  /** Gizleme geçmişini siler (quiz başlarken). */
+  /** Gizlenenleri gösterir ve gizleme geçmişini siler. */
   gorunurluguSifirla() {
     this.gizli = new Set();
     this.geriYigini = [];
@@ -246,5 +362,104 @@ export class Gorunum {
       if (ag) kutu.expandByObject(ag);
     }
     return kutu;
+  }
+
+  /**
+   * Ağın yüzey alanı (m², dünya koordinatında). Büyük ağlarda üçgenlerin bir
+   * örneğinden kestirilir.
+   * @param {THREE.Mesh} ag
+   */
+  #yuzeyAlani(ag) {
+    const bilinen = this.alanlar.get(ag);
+    if (bilinen !== undefined) return bilinen;
+    const konum = ag.geometry.getAttribute('position');
+    const dizin = ag.geometry.getIndex();
+    const ucgenSayisi = Math.floor((dizin ? dizin.count : konum.count) / 3);
+    const adim = Math.max(1, Math.floor(ucgenSayisi / ALAN_ORNEGI));
+    const a = new THREE.Vector3();
+    const b = new THREE.Vector3();
+    const c = new THREE.Vector3();
+    let toplam = 0;
+    let sayi = 0;
+    for (let u = 0; u < ucgenSayisi; u += adim) {
+      const i = u * 3;
+      a.fromBufferAttribute(konum, dizin ? dizin.getX(i) : i).applyMatrix4(ag.matrixWorld);
+      b.fromBufferAttribute(konum, dizin ? dizin.getX(i + 1) : i + 1).applyMatrix4(ag.matrixWorld);
+      c.fromBufferAttribute(konum, dizin ? dizin.getX(i + 2) : i + 2).applyMatrix4(ag.matrixWorld);
+      toplam += b.sub(a).cross(c.sub(a)).length() / 2;
+      sayi++;
+    }
+    const alan = sayi ? (toplam / sayi) * ucgenSayisi : 0;
+    this.alanlar.set(ag, alan);
+    return alan;
+  }
+
+  /**
+   * Sahnede o an model üzerinde tıklanabilecek kadar görünen ağlar. "Göster" quizi
+   * yalnız bunları sorar: başka yapıların içinde ya da altında kalan yapı (kasların
+   * altındaki kemik, kafatasının içindeki kemikçik) tıklanamaz.
+   *
+   * Ölçüm: çizilen her ağ ayrı bir renge boyanır, sahne on yönden küçük bir tampona
+   * çizilir ve her ağın kaç piksel göründüğü sayılır. Ağ, yönlerden birinde ortalama
+   * izdüşüm alanının (dışbükey cisimde yüzey alanının dörtte biri) belirli bir oranı
+   * kadar görünüyorsa tıklanabilir sayılır. Saydam çizilen sistemler de önündekini
+   * örter, çünkü tıklama en öndeki ağı seçer.
+   * @returns {Set<string>}
+   */
+  erisilebilirler() {
+    const olcum = this.erisimOlc();
+    /** @type {Set<string>} */
+    const erisilebilir = new Set();
+    for (const [ad, o] of olcum) if (o.piksel >= OLCUM_EN_AZ_PIKSEL && o.oran >= OLCUM_EN_AZ_ORAN) erisilebilir.add(ad);
+    return erisilebilir;
+  }
+
+  /**
+   * Çizilen her ağın dışarıdan ne kadar göründüğü: en çok göründüğü yöndeki piksel
+   * sayısı ve görünen alanın ağın ortalama izdüşüm alanına oranı. Ölçüm yapılamazsa
+   * her ağ tümüyle görünür sayılır (quiz çizilen bütün yapılardan sorar).
+   * @returns {Map<string, { piksel: number, oran: number }>}
+   */
+  erisimOlc() {
+    const cizilen = [...this.aglar].filter(([ad]) => this.#ciziliyor(ad));
+    /** @type {Map<string, { piksel: number, oran: number }>} */
+    const sonuc = new Map(cizilen.map(([ad]) => [ad, { piksel: Infinity, oran: 1 }]));
+    if (!cizilen.length) return sonuc;
+    const hepsi = new Set(sonuc.keys());
+    try {
+      cizilen.forEach(([, ag], i) => {
+        let m = this.kimlikMalzemeleri[i];
+        if (!m) {
+          const kimlik = i + 1;
+          m = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false });
+          m.color.setRGB((kimlik & 255) / 255, ((kimlik >> 8) & 255) / 255, ((kimlik >> 16) & 255) / 255, THREE.LinearSRGBColorSpace);
+          this.kimlikMalzemeleri[i] = m;
+        }
+        ag.material = m;
+        ag.layers.set(0);
+      });
+      for (const o of this.ortuler) o.visible = false;
+      const olcumler = this.sahne.kimlikSay(this.kutu(hepsi), OLCUM_YONLERI, OLCUM_KENARI);
+      cizilen.forEach(([ad, ag], i) => {
+        const izdusum = this.#yuzeyAlani(ag) / 4;
+        let piksel = 0;
+        let alan = 0;
+        for (const o of olcumler) {
+          const p = o.sayim.get(i + 1) ?? 0;
+          if (p * o.pikselAlani > alan) {
+            piksel = p;
+            alan = p * o.pikselAlani;
+          }
+        }
+        sonuc.set(ad, { piksel, oran: izdusum > 0 ? alan / izdusum : 0 });
+      });
+      return sonuc;
+    } catch (hata) {
+      console.error(hata);
+      return sonuc;
+    } finally {
+      for (const o of this.ortuler) o.visible = true;
+      this.uygula();
+    }
   }
 }
