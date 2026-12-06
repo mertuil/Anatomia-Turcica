@@ -1,0 +1,96 @@
+# Hedef özellikler
+
+Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türkçe içerik, kas verisi ve sınav odaklı çalışma ile geçen bir platformdur. Bu liste, EasyAnat'ın 6 Aralık 2026'da incelenen özelliklerine bakılarak ve üzerine eklemeler yapılarak hazırlandı. Özellik fikirleri örnek alınır; metin, veri ve arayüz tasarımı alınmaz (`CLAUDE.md`, 1. kural).
+
+İşaretler: `[x]` var, `[ ]` yok. Durum 6 Aralık 2026 itibarıyladır (işleme `b1d8a64`); bir özellik bitince burada işaretlenir.
+
+## 1. 3B keşif
+
+- [x] İskelet sahnesi; döndürme, seçme, vurgulama, izole etme, gizleme, geri alma, önden görünüm
+- [x] Üç dilde ad ve arama
+- [ ] Bütün sistemler: kaslar, eklemler ve bağlar, arterler, venler, sinirler (merkezî ve periferik ayrı), lenfatikler, solunum, sindirim, ürogenital, endokrin, duyu organları
+- [ ] Sistem sahneleri ve bölge sahneleri (bölgelere göre kemikler ve kaslar, eklemler, dişler)
+- [ ] Sahneye katman ekleme ve çıkarma (damar, sinir, bağ, kas, kemik), klavye kısayollarıyla
+- [ ] Katman paneli: sistem ve alt katman düğmeleri, katman saydamlığı
+- [ ] Aramadan sahneye tek yapı ekleme
+- [ ] İki yapının konumunu karşılaştırma
+- [ ] Sahnedeki yapıların listesi
+- [ ] Sahneye özel quiz (o an ekranda olan yapılardan)
+- [ ] Kesit görünümü: modelin aksiyel, koronal ve sagital düzlemde kesilmesi, düzey kaydırıcısı
+- [ ] Açık ve koyu görünüm
+- [ ] Hata bildirme yolu
+
+## 2. Yapı kartları
+
+- [x] Ad kartı (üç dil, bölge)
+- [ ] Kemik kartı: özet, eklemler, klinik notlar, kaynaklar
+- [ ] Kemik işaretleri: kemik üzerinde etiketli noktalar ve listesi; varyantlar ayrı gösterilir
+- [ ] Kas kartı: origo, insersiyo, innervasyon, fonksiyon, klinik
+- [ ] Damar, sinir ve organ kartları
+- [ ] Diş kartı: numaralandırma, sürme yaşı, morfoloji
+- [ ] Karttan ilgili görüntüleme kesitine geçiş
+
+## 3. Kaslar: yapışma ve hareket
+
+- [ ] Yapışma haritaları: kemik üzerinde origo ve insersiyo alanları
+- [ ] Eklem hareketleri: omuz, dirsek, el bileği, kalça, diz, ayak bileği; hareket türü, açı kaydırıcısı, katılan kaslar
+
+## 4. Görüntüleme
+
+- [ ] Etiketli BT: bölgeler, üç düzlem, pencere seçenekleri, renkli etiket katmanı, kesitteki yapıların listesi, yapı arama
+- [ ] Etiketli MR: beyin, omurga, diz
+- [ ] Etiketsiz normal incelemeler (eklem bölgeleri)
+- [ ] Gerçek kesitler (kadavra kesit fotoğrafları) ve BT, MR ile üst üste gösterim
+
+## 5. Quiz
+
+- [x] "Göster": ad verilir, yapı modelde tıklanır; tur, özet, ilerleme
+- [ ] Yol: bölümlere ve ünitelere ayrılmış, kolaydan zora
+- [ ] Serbest ve süreli mod
+- [ ] Günlük quiz
+- [ ] Puan, günlük hedef, seri, düzeyler
+- [ ] Görüntüleme quizleri
+- [ ] 2B levhalar: keşfet, adlandır, bul
+
+## 6. Diğer
+
+- [x] Türkçe ve İngilizce arayüz; Latince, Türkçe ve İngilizce terim
+- [x] Telefon düzeni
+- [ ] Voksel (küp) görünümü
+
+## 7. Bizi öne geçirecekler
+
+- [ ] Onaylı Türkçe adlar ve Türkçe kartlar
+- [ ] Kas kartlarında onaylı origo, insersiyo, sinir ve hareket verisi (sahibinin kas simülatöründen)
+- [ ] Türkiye'deki sınavlara dönük soru biçimleri
+- [ ] İlk açılıştan sonra internetsiz çalışma
+- [ ] Diş ve baş-boyun ayrıntısı
+
+## Kaynak modelde hazır bulunan veriler
+
+Z-Anatomy envanterinden (`VERI-HATTI.md`):
+
+- Bütün sistemler: 4.569 ağ, sistemlere göre numaralı koleksiyonlarda.
+- Kas yapışma alanları: `2: Muscular insertions` koleksiyonu (`.ol`, `.or`, `.el`, `.er` sonekli ağlar). Yapışma haritalarının hammaddesidir.
+- Etiketler ve işaret çizgileri: `.t`, `.s`, `.j`, `.i` sonekli nesneler. Kemik işaretleri için başlangıç verisi olabilir; incelenecek.
+- Biyomekanik dosyası: The-blend deposundaki `Z-Biomechanics.7z`. Hareket aşaması için incelenecek.
+
+## Önerilen sıra
+
+1. İskelet dilimi (bitti).
+2. Bütün sistemler ve keşif araçları: 1. bölümün tamamı, kesit görünümü dışında.
+3. Kartlar ve kas ayrıntısı: kas kartları, yapışma haritaları, kemik işaretleri.
+4. Quiz yolu, günlük quiz, puanlama.
+5. Kesit görünümü ve hareketler.
+6. Görüntüleme.
+7. Levhalar ve voksel görünümü.
+
+İçerik işi (Türkçe adların onayı, kart metinleri) bu sıraya koşut yürür.
+
+## Ölçek için önerilen iki kural değişikliği (sahibinin onayını bekler)
+
+İskelet diliminde 114 terim FIPAT belgesinden okunarak elle geçirildi ve 172 kaydın hiçbiri henüz onaylanmadığı için yayın görünümünde hiçbir yapı seçilemiyor. Bütün vücutta binlerce yapı olacağı için bu iki kural işi kilitler.
+
+**A. Adların kaynağı ve dosya ayrımı.** Latince ve İngilizce adlar ile TA2 kimlikleri, Z-Anatomy'nin TA2 tablosundan ve nesne adlarından otomatik alınır. Bunlar, yapının iskelet bilgisiyle birlikte (kimlik, tür, sistem, bölge, taraf, model eşlemesi) CC BY-SA 4.0 lisanslı ayrı bir veri dosyasında tutulur. Kendi içeriğimiz (Türkçe adlar, kart metinleri, quiz içeriği) ayrı dosyalarda, tüm hakları saklı olarak kalır ve yapı kimliğiyle bağlanır. "Lisans sınırı dosya sınırıdır" kuralı korunur; değişen yalnız Latince ve İngilizce adların kaynağıdır (12. ve 23. kararlar). FIPAT belgesiyle karşılaştırma örnekleme yoluyla sürer.
+
+**B. Onayın kapsamı.** Latince ve İngilizce adlar ile model eşlemesi kaynak tablodan geldiği için onay beklemeden yayınlanır. Türkçe adlar ve kart metinleri yalnız sahibi onayladıkça görünür (2. kural ile 28. karar buna göre daralır). Yanlış eşleşmeler için sayfada hata bildirme yolu bulunur.
