@@ -8,7 +8,7 @@ Baş-Boyun Anatomi Atlası aynı yöntemle `atlas.mertocak.com` adresinde yayın
 
 ## Kurulum (bir kez)
 
-1. **İş akışı.** `.github/workflows/` altına, `site/` klasörünü GitHub Pages'e yükleyen bir iş akışı eklenir. Her işlemede değil, elle ya da sürüm etiketiyle çalışır; böylece yarım kalmış iş yanlışlıkla yayına çıkmaz.
+1. **İş akışı.** `.github/workflows/` altına, `site/` klasörünü GitHub Pages'e yükleyen bir iş akışı eklenir. Her işlemede değil, elle ya da sürüm etiketiyle çalışır; böylece yarım kalmış iş yanlışlıkla yayına çıkmaz. İş akışı klasörün kendisini değil, süzülmüş yayın kopyasını yükler (aşağıda "Her yayında", 3. adım). İş akışı henüz yazılmadı; ilk yayın sırasında sahibinin onayıyla eklenir.
 2. **Pages ayarı.** Deponun ayarlarında Pages kaynağı olarak "GitHub Actions" seçilir. Bunu sahibi yapar.
 3. **Alan adı.** Alan adının DNS panelinde, `turcica` alt alan adı için `mertuil.github.io` adresini gösteren bir CNAME kaydı açılır. Deponun Pages ayarına özel alan adı olarak `turcica.mertocak.com` yazılır ve HTTPS zorunlu kılınır. Bunu sahibi yapar; `atlas.mertocak.com` için yapılanın aynısıdır.
 4. **Yönlendirme ve araç kartı.** Site deposunda (`mertuil/mertocak.com`) `araclar/3b-atlas/index.html` adlı küçük bir sayfa alt alan adına yönlendirir. Ana sayfadaki `TOOLS` dizisine kart, `sitemap.xml` dosyasına satır eklenir. Site deposundaki her değişiklik sahibinin onayıyla yapılır.
@@ -16,10 +16,11 @@ Baş-Boyun Anatomi Atlası aynı yöntemle `atlas.mertocak.com` adresinde yayın
 ## Her yayında
 
 1. `site/` yerelde denenir (`http://localhost:8000/site/`); dış istek olmadığı tarayıcının ağ sekmesinden doğrulanır.
-2. Veri doğrulaması ve sınamalar geçer; yayın sürümünde yalnız onaylı kayıtlar bulunur.
-3. İş akışı çalıştırılır.
-4. Canlı adres telefonda ve masaüstünde açılıp denenir.
-5. Değişen dosyalar önbelleğe takılmasın diye sürüm, dosya adresine sorgu olarak eklenir (`?v=2` gibi).
+2. Veri doğrulaması ve sınamalar geçer (`npm run dogrula`, `npm test`); yayın sürümünde yalnız onaylı kayıtlar bulunur.
+3. Yayın kopyası çıkarılır: `node veri-hatti/yayin-verisi.mjs <boş klasör>`. `site/veri/yapilar.json` taslak adları, taslak kart metinlerini ve düzenleme notlarını da taşıdığı için yayına `site/` klasörünün kendisi çıkmaz. Betik klasörü kopyalar ve kopyadaki veri dosyasında yalnız onaylı kayıtları ve onaylı kart metinlerini bırakır; depodaki dosyaya ve onay bayraklarına dokunmaz (`KARARLAR.md`, 29. karar).
+4. İş akışı çalıştırılır.
+5. Canlı adres telefonda ve masaüstünde açılıp denenir.
+6. Değişen dosyalar önbelleğe takılmasın diye sürüm, dosya adresine sorgu olarak eklenir (`?v=2` gibi). Sürüm `site/js/ayar.js` içindeki `surum` alanıdır; veri ve model adreslerine oradan eklenir. Veri ya da model değişince bu alan artırılır.
 
 ## Sınırlar
 

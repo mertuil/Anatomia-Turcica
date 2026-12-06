@@ -1,0 +1,98 @@
+// @ts-check
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { METINLER, arayuzDiliOku, boyutYaz, ceviriOlustur } from '../site/js/dil.js';
+import { KART_BOLUMLERI, TERIM_DILLERI } from '../site/js/veri.js';
+
+const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const jsKlasoru = path.join(kok, 'site/js');
+
+/** @param {string} metin */
+const yerTutucular = (metin) => [...metin.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+
+test('Türkçe ve İngilizce arayüzde aynı anahtarlar var, hiçbir metin boş değil', () => {
+  assert.deepEqual(Object.keys(METINLER.en).sort(), Object.keys(METINLER.tr).sort());
+  for (const dil of /** @type {const} */ (['tr', 'en'])) {
+    for (const [anahtar, metin] of Object.entries(METINLER[dil])) {
+      assert.ok(metin.trim() !== '', `${dil}: "${anahtar}" boş`);
+    }
+  }
+});
+
+test('yer tutucular ({ad}, {n}) iki dilde aynıdır', () => {
+  for (const [anahtar, metin] of Object.entries(METINLER.tr)) {
+    assert.deepEqual(yerTutucular(METINLER.en[anahtar]), yerTutucular(metin), `"${anahtar}"`);
+  }
+});
+
+test('kodda geçen her arayüz anahtarı tanımlı, tanımlı her anahtar kullanılıyor', () => {
+  const kullanilan = new Set();
+  for (const dosya of readdirSync(jsKlasoru)) {
+    if (dosya === 'dil.js' || !dosya.endsWith('.js')) continue;
+    const kaynak = readFileSync(path.join(jsKlasoru, dosya), 'utf8');
+    // t('anahtar' ...) çağrıları ve t(kosul ? 'bir' : 'iki') biçimi
+    for (const m of kaynak.matchAll(/\bt\(([^)]*)/g)) {
+      for (const a of m[1].matchAll(/'([a-zA-Z][\w.-]*)'/g)) kullanilan.add(a[1]);
+    }
+  }
+  const tanimli = new Set(Object.keys(METINLER.tr));
+  // Adı çalışma anında kurulan anahtarlar: t(`tur.${yapi.tur}`) gibi
+  const kurulan = /^(tur|bolge|taraf|dil|bolum)\./;
+  // t(...) çağrısının içinde anahtar olmayan dizgiler de geçebilir; yalnız noktalı adlar anahtar sayılır.
+  const eksik = [...kullanilan].filter((k) => k.includes('.') && !tanimli.has(k));
+  assert.deepEqual(eksik, [], 'kodda kullanılan ama dil.js içinde olmayan anahtarlar');
+  const fazla = [...tanimli].filter((k) => !kullanilan.has(k) && !kurulan.test(k));
+  assert.deepEqual(fazla, [], 'dil.js içinde olup kodda kullanılmayan anahtarlar');
+});
+
+test('çalışma anında kurulan anahtarların karşılığı var: terim dilleri, kart bölümleri, taraflar', () => {
+  const tanimli = new Set(Object.keys(METINLER.tr));
+  for (const dil of TERIM_DILLERI) assert.ok(tanimli.has(`dil.${dil}`), `dil.${dil}`);
+  for (const bolum of KART_BOLUMLERI) assert.ok(tanimli.has(`bolum.${bolum}`), `bolum.${bolum}`);
+  for (const taraf of ['sag', 'sol', 'ikisi']) assert.ok(tanimli.has(`taraf.${taraf}`), `taraf.${taraf}`);
+});
+
+test('veride geçen her tür, bölge ve alt bölgenin arayüz adı var', () => {
+  const { yapilar } = JSON.parse(readFileSync(path.join(kok, 'site/veri/yapilar.json'), 'utf8'));
+  const tanimli = new Set(Object.keys(METINLER.tr));
+  const gereken = new Set();
+  for (const y of yapilar) {
+    gereken.add(`tur.${y.tur}`);
+    if (y.bolge) gereken.add(`bolge.${y.bolge}`);
+    if (y.altBolge) gereken.add(`bolge.${y.altBolge}`);
+  }
+  assert.deepEqual([...gereken].filter((k) => !tanimli.has(k)), []);
+});
+
+test('arayuzDiliOku: yalnız ?dil=en İngilizce arayüzü açar', () => {
+  assert.equal(arayuzDiliOku(''), 'tr');
+  assert.equal(arayuzDiliOku('?dil=en'), 'en');
+  assert.equal(arayuzDiliOku('?taslak=1&dil=en'), 'en');
+  assert.equal(arayuzDiliOku('?dil=tr'), 'tr');
+  assert.equal(arayuzDiliOku('?dil=de'), 'tr');
+  assert.equal(arayuzDiliOku('?dil=EN'), 'tr');
+  assert.equal(arayuzDiliOku('?taslak=1'), 'tr');
+});
+
+test('ceviriOlustur: değişkenleri yerine koyar, bilinmeyen anahtarı olduğu gibi döndürür', () => {
+  const tr = ceviriOlustur('tr');
+  const en = ceviriOlustur('en');
+  assert.equal(tr('kapat'), 'Kapat');
+  assert.equal(en('kapat'), METINLER.en.kapat);
+  assert.equal(tr('grup.uye', { n: 12 }), '12 yapı');
+  assert.equal(en('grup.uye', { n: 12 }), '12 structures');
+  assert.equal(tr('grup.uye'), '{n} yapı', 'verilmeyen değişken görünür kalır');
+  assert.equal(tr('boyle.bir.anahtar.yok'), 'boyle.bir.anahtar.yok');
+  assert.equal(ceviriOlustur(/** @type {any} */ ('de'))('kapat'), 'Kapat', 'bilinmeyen dilde Türkçe');
+});
+
+test('boyutYaz: megabayt, dile göre ondalık ayırıcı', () => {
+  assert.equal(boyutYaz(1847544, 'tr'), '1,8 MB');
+  assert.equal(boyutYaz(1847544, 'en'), '1.8 MB');
+  assert.equal(boyutYaz(1039144, 'tr'), '1,0 MB');
+  assert.equal(boyutYaz(25 * 1024 * 1024, 'tr'), '25 MB');
+  assert.equal(boyutYaz(25 * 1024 * 1024, 'en'), '25 MB');
+});

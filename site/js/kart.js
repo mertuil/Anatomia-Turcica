@@ -1,0 +1,140 @@
+// @ts-check
+// Yapı kartı: seçili terim dilindeki ad büyük, öbür iki dil altında; bölge,
+// TA2 kimliği, üst başlıklar, (onaylıysa) kart metni ve kaynaklar.
+// Kart metni onaylı değilse yalnız adlar ve künye görünür.
+import { el, simge } from './dom.js';
+import { KART_BOLUMLERI, TERIM_DILLERI, esanlamlar, kartGorunur, ustZinciri, yapiAdi } from './veri.js';
+
+/**
+ * @typedef {import('./veri.js').Yapi} Yapi
+ * @typedef {import('./veri.js').TerimDili} TerimDili
+ * @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri
+ * @typedef {{
+ *   yapi: Yapi, taraf: 'sag' | 'sol' | null, terimDili: TerimDili, arayuzDili: 'tr' | 'en', t: Ceviri,
+ *   taslak: boolean, kimlikten: Map<string, Yapi>, uyeSayisi: number, gizli: boolean, daraltilmis: boolean,
+ *   olay: { kapat: () => void, odakla: () => void, izole: () => void, gizle: () => void,
+ *           yapiSec: (yapi: Yapi) => void, daralt: () => void }
+ * }} KartGirdisi
+ */
+
+/**
+ * Terimi, diline göre işaretlenmiş bir öğe olarak verir (Latince terimler
+ * ayrı yazı biçimiyle gösterilir, ekran okuyucu da dili bilir).
+ * @param {string} etiket
+ * @param {string} metin
+ * @param {TerimDili} dil
+ * @param {string} [sinif]
+ */
+export function terimOgesi(etiket, metin, dil, sinif = '') {
+  return el(etiket, { sinif: `terim ${sinif}`.trim(), lang: dil }, metin);
+}
+
+/**
+ * @param {string} simgeAdi
+ * @param {string} metin
+ * @param {() => void} tikla
+ */
+function eylemDugmesi(simgeAdi, metin, tikla) {
+  return el('button', { type: 'button', sinif: 'dugme', onclick: tikla }, simge(/** @type {any} */ (simgeAdi)), el('span', {}, metin));
+}
+
+/**
+ * Kartı kurar.
+ * @param {KartGirdisi} g
+ * @returns {HTMLElement}
+ */
+export function kartOlustur(g) {
+  const { yapi, t, terimDili } = g;
+  const grup = !yapi.model;
+
+  // Üst satır: tür, taraf, taslak
+  const ustSatir = el('p', { sinif: 'kartUst' }, el('span', {}, t(`tur.${yapi.tur}`)));
+  if (grup) ustSatir.append(el('span', {}, t('grup.uye', { n: g.uyeSayisi })));
+  else if (yapi.taraf === 'cift') {
+    ustSatir.append(el('span', { sinif: 'rozet' }, g.taraf ? t(`taraf.${g.taraf}`) : t('taraf.ikisi')));
+  }
+  if (!yapi.dogrulandi) ustSatir.append(el('span', { sinif: 'rozet rozetTaslak' }, t('kart.taslak')));
+
+  // Adlar: seçili dil büyük, öbür ikisi altında
+  const baslik = terimOgesi('h2', yapiAdi(yapi, terimDili), yapi.ad[terimDili] ? terimDili : 'la', 'kartAd');
+  if (yapi.ad.kisa) baslik.append(' ', el('span', { sinif: 'kisaAd', lang: 'la' }, yapi.ad.kisa));
+  const adlar = el('div', { sinif: 'kartAdlar' }, ustSatir, baslik);
+  const es = esanlamlar(yapi, terimDili);
+  if (es.length) adlar.append(terimOgesi('p', es.join(' · '), terimDili, 'kartEs'));
+
+  const digerleri = el('dl', { sinif: 'kartDiller' });
+  for (const dil of TERIM_DILLERI) {
+    if (dil === terimDili) continue;
+    const ad = (yapi.ad[dil] ?? '').trim();
+    const deger = el('dd', {}, ad ? terimOgesi('span', ad, dil) : el('span', { sinif: 'soluk' }, '—'));
+    const esDil = esanlamlar(yapi, dil);
+    if (esDil.length) deger.append(' ', terimOgesi('span', `(${esDil.join(', ')})`, dil, 'es'));
+    digerleri.append(el('div', {}, el('dt', { title: t(`dil.${dil}`) }, dil.toUpperCase()), deger));
+  }
+  adlar.append(digerleri);
+
+  const bas = el(
+    'div',
+    { sinif: 'kartBas' },
+    el('button', { type: 'button', sinif: 'tutamak', 'aria-label': t('kart.daralt'), 'aria-expanded': String(!g.daraltilmis), onclick: g.olay.daralt }, el('span', {})),
+    adlar,
+    el('button', { type: 'button', sinif: 'simgeDugme kartKapat', 'aria-label': t('kapat'), title: t('kapat'), onclick: g.olay.kapat }, simge('kapat')),
+  );
+
+  const eylemler = el(
+    'div',
+    { sinif: 'kartEylem' },
+    eylemDugmesi('odak', t('arac.odakla'), g.olay.odakla),
+    eylemDugmesi('izole', t('arac.izole'), g.olay.izole),
+    eylemDugmesi(g.gizli ? 'goster' : 'gizle', g.gizli ? t('arac.goster') : t('arac.gizle'), g.olay.gizle),
+  );
+
+  // Künye
+  const kunye = el('dl', { sinif: 'kunye' });
+  const satir = (/** @type {string} */ ad, /** @type {(Node | string)[]} */ ...deger) => kunye.append(el('div', {}, el('dt', {}, ad), el('dd', {}, ...deger)));
+  if (yapi.ta2 !== null && yapi.ta2 !== undefined) satir(t('kart.ta2'), String(yapi.ta2));
+  else if (!grup) satir(t('kart.ta2'), el('span', { sinif: 'soluk' }, t('kart.ta2Yok')));
+  if (yapi.bolge) {
+    const bolge = [t(`bolge.${yapi.bolge}`)];
+    if (yapi.altBolge) bolge.push(t(`bolge.${yapi.altBolge}`));
+    satir(t('kart.bolge'), bolge.join(' · '));
+  }
+  const zincir = ustZinciri(yapi, g.kimlikten);
+  if (zincir.length) {
+    const dd = el('dd', { sinif: 'ustZincir' });
+    for (const ust of zincir) {
+      const dugme = el('button', { type: 'button', sinif: 'bag', onclick: () => g.olay.yapiSec(ust) }, yapiAdi(ust, terimDili));
+      dugme.setAttribute('lang', ust.ad[terimDili] ? terimDili : 'la');
+      dugme.classList.add('terim');
+      dd.append(dugme);
+    }
+    kunye.append(el('div', {}, el('dt', {}, t('kart.ust')), dd));
+  }
+
+  const govde = el('div', { sinif: 'kartGovde' }, kunye);
+
+  // Kart metni: yalnız onaylıysa (ya da taslak görünümünde)
+  if (kartGorunur(yapi, g.taslak) && yapi.kart) {
+    if (!yapi.kart.dogrulandi) govde.append(el('p', { sinif: 'rozet rozetTaslak tekSatir' }, t('kart.taslak')));
+    for (const bolum of KART_BOLUMLERI) {
+      const iki = yapi.kart[bolum];
+      const metin = (iki?.[g.arayuzDili] ?? iki?.tr ?? iki?.en ?? '').trim();
+      if (!metin) continue;
+      govde.append(el('section', { sinif: 'kartBolum' }, el('h3', {}, t(`bolum.${bolum}`)), ...metin.split(/\n{2,}/).map((p) => el('p', {}, p))));
+    }
+  } else if (!grup) {
+    govde.append(el('p', { sinif: 'soluk kucuk' }, t('kart.metinYok')));
+  }
+
+  if (yapi.kaynak?.length) {
+    const liste = el('ul', {});
+    for (const k of yapi.kaynak) liste.append(el('li', {}, k.sayfa ? `${k.eser}, ${t('kart.sayfa')} ${k.sayfa}` : k.eser));
+    govde.append(el('section', { sinif: 'kartKaynak' }, el('h3', {}, t('kart.kaynak')), liste));
+  }
+
+  if (g.taslak && yapi.not) {
+    govde.append(el('section', { sinif: 'kartNot' }, el('h3', {}, t('kart.not')), el('p', {}, yapi.not)));
+  }
+
+  return el('div', { sinif: g.daraltilmis ? 'kart daraltilmis' : 'kart' }, bas, eylemler, govde);
+}

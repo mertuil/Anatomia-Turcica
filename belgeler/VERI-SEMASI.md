@@ -16,7 +16,7 @@ Yapı dosyaları kendi içeriğimizdir (tüm hakları saklıdır). CC BY-SA kayn
 |---|---|---|
 | `id` | evet | Kimlik. Küçük harf, rakam ve alt çizgi; Latince ada dayanır; taraf içermez. Örnek: `femur`, `levator_scapulae` |
 | `ta2` | hayır | TA2 kimliği (sayı). TA2'de karşılığı yoksa `null` |
-| `tur` | evet | `kemik`, `kemik-bolumu`, `eklem`, `bag`, `kas`, `arter`, `ven`, `sinir`, `lenf`, `organ`, `bez`, `bolge`, `diger` |
+| `tur` | evet | `kemik`, `kemik-bolumu`, `kikirdak`, `dis`, `eklem`, `bag`, `kas`, `arter`, `ven`, `sinir`, `lenf`, `organ`, `bez`, `bolge`, `grup`, `diger`. `grup`, modeli olmayan üst başlıktır (örnek: Costae verae); TA2'nin sınıf terimlerini taşır |
 | `sistem` | evet | `iskelet`, `eklem`, `kas`, `dolasim`, `sinir`, `solunum`, `sindirim`, `urogenital`, `endokrin`, `lenf`, `duyu`, `deri` |
 | `bolge`, `altBolge` | hayır | Kısa çizgili bölge adları. Örnek: `alt-ekstremite`, `uyluk` |
 | `ust` | hayır | Üst yapının kimliği ya da `null` |

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Anatomia Turcica</title>
+  <rect width="64" height="64" rx="14" fill="#0c1620"/>
+  <path d="M10.5 46 22 18h6.4L40 46h-6.3l-2.3-6.1H19.1L16.8 46h-6.3Zm10.5-11.2h8.5L25.2 23.3 21 34.8Z" fill="#4cc9cd"/>
+  <path d="M36.5 18H54v5.5h-5.9V46h-5.7V23.5h-5.9V18Z" fill="#ffc061"/>
+</svg>

@@ -1,0 +1,7021 @@
+{
+  "surum": 1,
+  "yapilar": [
+    {
+      "id": "cranium",
+      "ta2": 406,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "ust": null,
+      "taraf": "tek",
+      "ad": {
+        "la": "Cranium",
+        "tr": "Kafatası",
+        "en": "Cranium"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Skull"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "23"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 23). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_frontale",
+      "ta2": 520,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "beyin-kafatasi",
+      "ust": "cranium",
+      "taraf": "tek",
+      "ad": {
+        "la": "Os frontale",
+        "tr": "Alın kemiği",
+        "en": "Frontal bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_frontale"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "26"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 26). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_parietale",
+      "ta2": 504,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "beyin-kafatasi",
+      "ust": "cranium",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os parietale",
+        "tr": "Yan kafa kemiği",
+        "en": "Parietal bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_parietale_sag",
+          "os_parietale_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "26"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 26). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_occipitale",
+      "ta2": 552,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "beyin-kafatasi",
+      "ust": "cranium",
+      "taraf": "tek",
+      "ad": {
+        "la": "Os occipitale",
+        "tr": "Artkafa kemiği",
+        "en": "Occipital bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_occipitale"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "27"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 27). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_temporale",
+      "ta2": 641,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "beyin-kafatasi",
+      "ust": "cranium",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os temporale",
+        "tr": "Şakak kemiği",
+        "en": "Temporal bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_temporale_sag",
+          "os_temporale_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "30"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 30). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_sphenoideum",
+      "ta2": 584,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "beyin-kafatasi",
+      "ust": "cranium",
+      "taraf": "tek",
+      "ad": {
+        "la": "Os sphenoideum",
+        "tr": "Sfenoid kemik",
+        "en": "Sphenoid bone"
+      },
+      "esanlam": {
+        "la": [
+          "Os sphenoidale"
+        ],
+        "tr": [],
+        "en": [
+          "Sphenoid",
+          "Sphenoidal bone"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_sphenoideum"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "28"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 28). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_ethmoideum",
+      "ta2": 721,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "beyin-kafatasi",
+      "ust": "cranium",
+      "taraf": "tek",
+      "ad": {
+        "la": "Os ethmoideum",
+        "tr": "Etmoid kemik",
+        "en": "Ethmoid bone"
+      },
+      "esanlam": {
+        "la": [
+          "Os ethmoidale"
+        ],
+        "tr": [
+          "Kalbur kemiği"
+        ],
+        "en": [
+          "Ethmoid",
+          "Ethmoidal bone"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_ethmoideum"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "33"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 33). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "concha_nasalis_inferior",
+      "ta2": 740,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "yuz-iskeleti",
+      "ust": "cranium",
+      "taraf": "cift",
+      "ad": {
+        "la": "Concha nasalis inferior",
+        "tr": "Alt burun konkası",
+        "en": "Inferior nasal concha bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Inferior nasal turbinate"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "concha_nasalis_inferior_sag",
+          "concha_nasalis_inferior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "33"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 33). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_lacrimale",
+      "ta2": 744,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "yuz-iskeleti",
+      "ust": "cranium",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os lacrimale",
+        "tr": "Gözyaşı kemiği",
+        "en": "Lacrimal bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_lacrimale_sag",
+          "os_lacrimale_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "33"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 33). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_nasale",
+      "ta2": 748,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "yuz-iskeleti",
+      "ust": "cranium",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os nasale",
+        "tr": "Burun kemiği",
+        "en": "Nasal bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_nasale_sag",
+          "os_nasale_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "33"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 33). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vomer",
+      "ta2": 751,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "yuz-iskeleti",
+      "ust": "cranium",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vomer",
+        "tr": "Saban kemiği",
+        "en": "Vomer"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vomer"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "34"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 34). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "maxilla",
+      "ta2": 756,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "yuz-iskeleti",
+      "ust": "cranium",
+      "taraf": "cift",
+      "ad": {
+        "la": "Maxilla",
+        "tr": "Üst çene kemiği",
+        "en": "Maxilla"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [
+          "Maksilla"
+        ],
+        "en": [
+          "Upper jaw"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "maxilla_sag",
+          "maxilla_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "34"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 34). Şu eş anlamlılar TA2'de bu satırda yoktur, yerleşik kullanım olarak arama için eklendi: Upper jaw. Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_palatinum",
+      "ta2": 798,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "yuz-iskeleti",
+      "ust": "cranium",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os palatinum",
+        "tr": "Damak kemiği",
+        "en": "Palatine bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_palatinum_sag",
+          "os_palatinum_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "35"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 35). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_zygomaticum",
+      "ta2": 818,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "yuz-iskeleti",
+      "ust": "cranium",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os zygomaticum",
+        "tr": "Elmacık kemiği",
+        "en": "Zygomatic bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Zygoma",
+          "Malar bone",
+          "Cheekbone"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_zygomaticum_sag",
+          "os_zygomaticum_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "35"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 35). Şu eş anlamlılar TA2'de bu satırda yoktur, yerleşik kullanım olarak arama için eklendi: Cheekbone. Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "mandibula",
+      "ta2": 835,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "yuz-iskeleti",
+      "ust": "cranium",
+      "taraf": "tek",
+      "ad": {
+        "la": "Mandibula",
+        "tr": "Alt çene kemiği",
+        "en": "Mandible"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Lower jaw"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "mandibula"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "36"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 36). Şu eş anlamlılar TA2'de bu satırda yoktur, yerleşik kullanım olarak arama için eklendi: Lower jaw. Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_hyoideum",
+      "ta2": 876,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "boyun",
+      "ust": null,
+      "taraf": "tek",
+      "ad": {
+        "la": "Os hyoideum",
+        "tr": "Dil kemiği",
+        "en": "Hyoid bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_hyoideum"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "37"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 37). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossicula_auditus",
+      "ta2": 880,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "orta-kulak",
+      "ust": null,
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossicula auditus",
+        "tr": "Kulak kemikçikleri",
+        "en": "Auditory ossicles"
+      },
+      "esanlam": {
+        "la": [
+          "Ossicula auditoria",
+          "Ossicula auditiva"
+        ],
+        "tr": [],
+        "en": []
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "37"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 37). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "malleus",
+      "ta2": 881,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "orta-kulak",
+      "ust": "ossicula_auditus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Malleus",
+        "tr": "Çekiç kemiği",
+        "en": "Malleus"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "malleus_sag",
+          "malleus_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "37"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 37). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "incus",
+      "ta2": 888,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "orta-kulak",
+      "ust": "ossicula_auditus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Incus",
+        "tr": "Örs kemiği",
+        "en": "Incus"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "incus_sag",
+          "incus_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "37"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 37). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "stapes",
+      "ta2": 895,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "orta-kulak",
+      "ust": "ossicula_auditus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Stapes",
+        "tr": "Üzengi kemiği",
+        "en": "Stapes"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "stapes_sag",
+          "stapes_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "37"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 37). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dentes",
+      "ta2": 901,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": null,
+      "taraf": "tek",
+      "ad": {
+        "la": "Dentes",
+        "tr": "Dişler",
+        "en": "Teeth"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 38). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_incisivus_medialis_superior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens incisivus medialis superior",
+        "tr": "Üst orta kesici diş",
+        "en": "Upper central incisor"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_incisivus_medialis_superior_sag",
+          "dens_incisivus_medialis_superior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 906 Dens incisivus (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens incisivus) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_incisivus_lateralis_superior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens incisivus lateralis superior",
+        "tr": "Üst yan kesici diş",
+        "en": "Upper lateral incisor"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_incisivus_lateralis_superior_sag",
+          "dens_incisivus_lateralis_superior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 906 Dens incisivus (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens incisivus) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_caninus_superior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens caninus superior",
+        "tr": "Üst köpek dişi",
+        "en": "Upper canine"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_caninus_superior_sag",
+          "dens_caninus_superior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 907 Dens caninus (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens caninus) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_premolaris_primus_superior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens premolaris primus superior",
+        "tr": "Üst birinci küçük azı dişi",
+        "en": "Upper first premolar"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_premolaris_primus_superior_sag",
+          "dens_premolaris_primus_superior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 909 Dens premolaris (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens premolaris) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_premolaris_secundus_superior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens premolaris secundus superior",
+        "tr": "Üst ikinci küçük azı dişi",
+        "en": "Upper second premolar"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_premolaris_secundus_superior_sag",
+          "dens_premolaris_secundus_superior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 909 Dens premolaris (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens premolaris) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_molaris_primus_superior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens molaris primus superior",
+        "tr": "Üst birinci büyük azı dişi",
+        "en": "Upper first molar"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_molaris_primus_superior_sag",
+          "dens_molaris_primus_superior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 910 Dens molaris (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens molaris) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_molaris_secundus_superior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens molaris secundus superior",
+        "tr": "Üst ikinci büyük azı dişi",
+        "en": "Upper second molar"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_molaris_secundus_superior_sag",
+          "dens_molaris_secundus_superior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 910 Dens molaris (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens molaris) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_incisivus_medialis_inferior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens incisivus medialis inferior",
+        "tr": "Alt orta kesici diş",
+        "en": "Lower central incisor"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_incisivus_medialis_inferior_sag",
+          "dens_incisivus_medialis_inferior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 906 Dens incisivus (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens incisivus) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_incisivus_lateralis_inferior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens incisivus lateralis inferior",
+        "tr": "Alt yan kesici diş",
+        "en": "Lower lateral incisor"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_incisivus_lateralis_inferior_sag",
+          "dens_incisivus_lateralis_inferior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 906 Dens incisivus (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens incisivus) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_caninus_inferior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens caninus inferior",
+        "tr": "Alt köpek dişi",
+        "en": "Lower canine"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_caninus_inferior_sag",
+          "dens_caninus_inferior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 907 Dens caninus (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens caninus) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_premolaris_primus_inferior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens premolaris primus inferior",
+        "tr": "Alt birinci küçük azı dişi",
+        "en": "Lower first premolar"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_premolaris_primus_inferior_sag",
+          "dens_premolaris_primus_inferior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 909 Dens premolaris (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens premolaris) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_premolaris_secundus_inferior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens premolaris secundus inferior",
+        "tr": "Alt ikinci küçük azı dişi",
+        "en": "Lower second premolar"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_premolaris_secundus_inferior_sag",
+          "dens_premolaris_secundus_inferior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 909 Dens premolaris (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens premolaris) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_molaris_primus_inferior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens molaris primus inferior",
+        "tr": "Alt birinci büyük azı dişi",
+        "en": "Lower first molar"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_molaris_primus_inferior_sag",
+          "dens_molaris_primus_inferior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 910 Dens molaris (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens molaris) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "dens_molaris_secundus_inferior",
+      "ta2": null,
+      "tur": "dis",
+      "sistem": "iskelet",
+      "bolge": "bas",
+      "altBolge": "disler",
+      "ust": "dentes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Dens molaris secundus inferior",
+        "tr": "Alt ikinci büyük azı dişi",
+        "en": "Lower second molar"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "dens_molaris_secundus_inferior_sag",
+          "dens_molaris_secundus_inferior_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "38"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 910 Dens molaris (Part II, s. 38). Latince ve İngilizce ad TA2'nin diş türü terimine (Dens molaris) dişin sırası ve çenesi eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "columna_vertebralis",
+      "ta2": 1001,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": null,
+      "taraf": "tek",
+      "ad": {
+        "la": "Columna vertebralis",
+        "tr": "Omurga",
+        "en": "Vertebral column"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "41"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 41). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebrae_cervicales",
+      "ta2": 1031,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "boyun",
+      "altBolge": "omurga",
+      "ust": "columna_vertebralis",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebrae cervicales",
+        "tr": "Boyun omurları",
+        "en": "Cervical vertebrae"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebrae cervicales I-VII",
+          "Vertebrae C1-C7"
+        ],
+        "tr": [],
+        "en": [
+          "Vertebrae C1-C7"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "41"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 41). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebrae_thoracicae",
+      "ta2": 1058,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "columna_vertebralis",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebrae thoracicae",
+        "tr": "Göğüs omurları",
+        "en": "Thoracic vertebrae"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebrae thoracicae I-XII",
+          "Vertebrae T1-T12"
+        ],
+        "tr": [],
+        "en": [
+          "Vertebrae T1-T12"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 42). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebrae_lumbales",
+      "ta2": 1067,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "columna_vertebralis",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebrae lumbales",
+        "tr": "Bel omurları",
+        "en": "Lumbar vertebrae"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebrae lumbales I-V",
+          "Vertebrae L1-L5"
+        ],
+        "tr": [],
+        "en": [
+          "Vertebrae L1-L5"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "43"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 43). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "atlas",
+      "ta2": 1038,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "boyun",
+      "altBolge": "omurga",
+      "ust": "vertebrae_cervicales",
+      "taraf": "tek",
+      "ad": {
+        "la": "Atlas",
+        "kisa": "C1",
+        "tr": "Atlas",
+        "en": "Atlas"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra cervicalis I",
+          "Vertebra C1"
+        ],
+        "tr": [
+          "1. boyun omuru"
+        ],
+        "en": [
+          "Vertebra C1"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "atlas"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 42). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "axis",
+      "ta2": 1050,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "boyun",
+      "altBolge": "omurga",
+      "ust": "vertebrae_cervicales",
+      "taraf": "tek",
+      "ad": {
+        "la": "Axis",
+        "kisa": "C2",
+        "tr": "Aksis",
+        "en": "Axis"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra cervicalis II",
+          "Vertebra C2"
+        ],
+        "tr": [
+          "2. boyun omuru"
+        ],
+        "en": [
+          "Vertebra C2"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "axis"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 42). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_c3",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "boyun",
+      "altBolge": "omurga",
+      "ust": "vertebrae_cervicales",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra cervicalis III",
+        "kisa": "C3",
+        "tr": "3. boyun omuru",
+        "en": "Vertebra C3"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra C3"
+        ],
+        "tr": [],
+        "en": [
+          "Third cervical vertebra"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_c3"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "41"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1032 Vertebra cervicalis (Part II, s. 41). Latince ve İngilizce ad TA2'deki 1055 Vertebra cervicalis VI (eş anlamlısı Vertebra C6) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_c4",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "boyun",
+      "altBolge": "omurga",
+      "ust": "vertebrae_cervicales",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra cervicalis IV",
+        "kisa": "C4",
+        "tr": "4. boyun omuru",
+        "en": "Vertebra C4"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra C4"
+        ],
+        "tr": [],
+        "en": [
+          "Fourth cervical vertebra"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_c4"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "41"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1032 Vertebra cervicalis (Part II, s. 41). Latince ve İngilizce ad TA2'deki 1055 Vertebra cervicalis VI (eş anlamlısı Vertebra C6) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_c5",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "boyun",
+      "altBolge": "omurga",
+      "ust": "vertebrae_cervicales",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra cervicalis V",
+        "kisa": "C5",
+        "tr": "5. boyun omuru",
+        "en": "Vertebra C5"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra C5"
+        ],
+        "tr": [],
+        "en": [
+          "Fifth cervical vertebra"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_c5"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "41"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1032 Vertebra cervicalis (Part II, s. 41). Latince ve İngilizce ad TA2'deki 1055 Vertebra cervicalis VI (eş anlamlısı Vertebra C6) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_c6",
+      "ta2": 1055,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "boyun",
+      "altBolge": "omurga",
+      "ust": "vertebrae_cervicales",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra cervicalis VI",
+        "kisa": "C6",
+        "tr": "6. boyun omuru",
+        "en": "Vertebra C6"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra C6"
+        ],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_c6"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 42). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_c7",
+      "ta2": 1057,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "boyun",
+      "altBolge": "omurga",
+      "ust": "vertebrae_cervicales",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra prominens",
+        "kisa": "C7",
+        "tr": "7. boyun omuru",
+        "en": "Vertebra prominens"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra cervicalis VII",
+          "Vertebra C7"
+        ],
+        "tr": [],
+        "en": [
+          "Vertebra C7"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_c7"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 42). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_t1",
+      "ta2": 1063,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_thoracicae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra thoracica prima",
+        "kisa": "T1",
+        "tr": "1. göğüs omuru",
+        "en": "First thoracic vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra thoracica I"
+        ],
+        "tr": [
+          "1. sırt omuru"
+        ],
+        "en": [
+          "Vertebra T1"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_t1"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 42). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_t2",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_thoracicae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra thoracica II",
+        "kisa": "T2",
+        "tr": "2. göğüs omuru",
+        "en": "Second thoracic vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra T2"
+        ],
+        "tr": [
+          "2. sırt omuru"
+        ],
+        "en": [
+          "Vertebra T2"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_t2"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1059 Vertebra thoracica (Part II, s. 42). Latince ve İngilizce ad TA2'deki 1063 Vertebra thoracica prima (eş anlamlısı Vertebra thoracica I; İngilizce First thoracic vertebra, Vertebra T1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_t3",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_thoracicae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra thoracica III",
+        "kisa": "T3",
+        "tr": "3. göğüs omuru",
+        "en": "Third thoracic vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra T3"
+        ],
+        "tr": [
+          "3. sırt omuru"
+        ],
+        "en": [
+          "Vertebra T3"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_t3"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1059 Vertebra thoracica (Part II, s. 42). Latince ve İngilizce ad TA2'deki 1063 Vertebra thoracica prima (eş anlamlısı Vertebra thoracica I; İngilizce First thoracic vertebra, Vertebra T1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_t4",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_thoracicae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra thoracica IV",
+        "kisa": "T4",
+        "tr": "4. göğüs omuru",
+        "en": "Fourth thoracic vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra T4"
+        ],
+        "tr": [
+          "4. sırt omuru"
+        ],
+        "en": [
+          "Vertebra T4"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_t4"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1059 Vertebra thoracica (Part II, s. 42). Latince ve İngilizce ad TA2'deki 1063 Vertebra thoracica prima (eş anlamlısı Vertebra thoracica I; İngilizce First thoracic vertebra, Vertebra T1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_t5",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_thoracicae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra thoracica V",
+        "kisa": "T5",
+        "tr": "5. göğüs omuru",
+        "en": "Fifth thoracic vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra T5"
+        ],
+        "tr": [
+          "5. sırt omuru"
+        ],
+        "en": [
+          "Vertebra T5"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_t5"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1059 Vertebra thoracica (Part II, s. 42). Latince ve İngilizce ad TA2'deki 1063 Vertebra thoracica prima (eş anlamlısı Vertebra thoracica I; İngilizce First thoracic vertebra, Vertebra T1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_t6",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_thoracicae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra thoracica VI",
+        "kisa": "T6",
+        "tr": "6. göğüs omuru",
+        "en": "Sixth thoracic vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra T6"
+        ],
+        "tr": [
+          "6. sırt omuru"
+        ],
+        "en": [
+          "Vertebra T6"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_t6"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1059 Vertebra thoracica (Part II, s. 42). Latince ve İngilizce ad TA2'deki 1063 Vertebra thoracica prima (eş anlamlısı Vertebra thoracica I; İngilizce First thoracic vertebra, Vertebra T1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_t7",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_thoracicae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra thoracica VII",
+        "kisa": "T7",
+        "tr": "7. göğüs omuru",
+        "en": "Seventh thoracic vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra T7"
+        ],
+        "tr": [
+          "7. sırt omuru"
+        ],
+        "en": [
+          "Vertebra T7"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_t7"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1059 Vertebra thoracica (Part II, s. 42). Latince ve İngilizce ad TA2'deki 1063 Vertebra thoracica prima (eş anlamlısı Vertebra thoracica I; İngilizce First thoracic vertebra, Vertebra T1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_t8",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_thoracicae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra thoracica VIII",
+        "kisa": "T8",
+        "tr": "8. göğüs omuru",
+        "en": "Eighth thoracic vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra T8"
+        ],
+        "tr": [
+          "8. sırt omuru"
+        ],
+        "en": [
+          "Vertebra T8"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_t8"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1059 Vertebra thoracica (Part II, s. 42). Latince ve İngilizce ad TA2'deki 1063 Vertebra thoracica prima (eş anlamlısı Vertebra thoracica I; İngilizce First thoracic vertebra, Vertebra T1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_t9",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_thoracicae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra thoracica IX",
+        "kisa": "T9",
+        "tr": "9. göğüs omuru",
+        "en": "Ninth thoracic vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra T9"
+        ],
+        "tr": [
+          "9. sırt omuru"
+        ],
+        "en": [
+          "Vertebra T9"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_t9"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1059 Vertebra thoracica (Part II, s. 42). Latince ve İngilizce ad TA2'deki 1063 Vertebra thoracica prima (eş anlamlısı Vertebra thoracica I; İngilizce First thoracic vertebra, Vertebra T1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_t10",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_thoracicae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra thoracica X",
+        "kisa": "T10",
+        "tr": "10. göğüs omuru",
+        "en": "Tenth thoracic vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra T10"
+        ],
+        "tr": [
+          "10. sırt omuru"
+        ],
+        "en": [
+          "Vertebra T10"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_t10"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1059 Vertebra thoracica (Part II, s. 42). Latince ve İngilizce ad TA2'deki 1063 Vertebra thoracica prima (eş anlamlısı Vertebra thoracica I; İngilizce First thoracic vertebra, Vertebra T1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_t11",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_thoracicae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra thoracica XI",
+        "kisa": "T11",
+        "tr": "11. göğüs omuru",
+        "en": "Eleventh thoracic vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra T11"
+        ],
+        "tr": [
+          "11. sırt omuru"
+        ],
+        "en": [
+          "Vertebra T11"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_t11"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1059 Vertebra thoracica (Part II, s. 42). Latince ve İngilizce ad TA2'deki 1063 Vertebra thoracica prima (eş anlamlısı Vertebra thoracica I; İngilizce First thoracic vertebra, Vertebra T1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_t12",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_thoracicae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra thoracica XII",
+        "kisa": "T12",
+        "tr": "12. göğüs omuru",
+        "en": "Twelfth thoracic vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra T12"
+        ],
+        "tr": [
+          "12. sırt omuru"
+        ],
+        "en": [
+          "Vertebra T12"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_t12"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "42"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1059 Vertebra thoracica (Part II, s. 42). Latince ve İngilizce ad TA2'deki 1063 Vertebra thoracica prima (eş anlamlısı Vertebra thoracica I; İngilizce First thoracic vertebra, Vertebra T1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_l1",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_lumbales",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra lumbalis I",
+        "kisa": "L1",
+        "tr": "1. bel omuru",
+        "en": "First lumbar vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra L1"
+        ],
+        "tr": [],
+        "en": [
+          "Vertebra L1"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_l1"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "43"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1068 Vertebra lumbalis (Part II, s. 43). Latince ve İngilizce ad TA2'deki 1067 Vertebrae lumbales (eş anlamlıları Vertebrae lumbales I-V, Vertebrae L1-L5) ile 1063 Vertebra thoracica prima örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_l2",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_lumbales",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra lumbalis II",
+        "kisa": "L2",
+        "tr": "2. bel omuru",
+        "en": "Second lumbar vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra L2"
+        ],
+        "tr": [],
+        "en": [
+          "Vertebra L2"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_l2"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "43"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1068 Vertebra lumbalis (Part II, s. 43). Latince ve İngilizce ad TA2'deki 1067 Vertebrae lumbales (eş anlamlıları Vertebrae lumbales I-V, Vertebrae L1-L5) ile 1063 Vertebra thoracica prima örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_l3",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_lumbales",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra lumbalis III",
+        "kisa": "L3",
+        "tr": "3. bel omuru",
+        "en": "Third lumbar vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra L3"
+        ],
+        "tr": [],
+        "en": [
+          "Vertebra L3"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_l3"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "43"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1068 Vertebra lumbalis (Part II, s. 43). Latince ve İngilizce ad TA2'deki 1067 Vertebrae lumbales (eş anlamlıları Vertebrae lumbales I-V, Vertebrae L1-L5) ile 1063 Vertebra thoracica prima örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_l4",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_lumbales",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra lumbalis IV",
+        "kisa": "L4",
+        "tr": "4. bel omuru",
+        "en": "Fourth lumbar vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra L4"
+        ],
+        "tr": [],
+        "en": [
+          "Vertebra L4"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_l4"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "43"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1068 Vertebra lumbalis (Part II, s. 43). Latince ve İngilizce ad TA2'deki 1067 Vertebrae lumbales (eş anlamlıları Vertebrae lumbales I-V, Vertebrae L1-L5) ile 1063 Vertebra thoracica prima örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "vertebra_l5",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "vertebrae_lumbales",
+      "taraf": "tek",
+      "ad": {
+        "la": "Vertebra lumbalis V",
+        "kisa": "L5",
+        "tr": "5. bel omuru",
+        "en": "Fifth lumbar vertebra"
+      },
+      "esanlam": {
+        "la": [
+          "Vertebra L5"
+        ],
+        "tr": [],
+        "en": [
+          "Vertebra L5"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "vertebra_l5"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "43"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1068 Vertebra lumbalis (Part II, s. 43). Latince ve İngilizce ad TA2'deki 1067 Vertebrae lumbales (eş anlamlıları Vertebrae lumbales I-V, Vertebrae L1-L5) ile 1063 Vertebra thoracica prima örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_sacrum",
+      "ta2": 1071,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "columna_vertebralis",
+      "taraf": "tek",
+      "ad": {
+        "la": "Os sacrum",
+        "tr": "Kuyruk sokumu kemiği",
+        "en": "Sacrum"
+      },
+      "esanlam": {
+        "la": [
+          "Os sacrale"
+        ],
+        "tr": [
+          "Sakrum"
+        ],
+        "en": [
+          "Sacral bone"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_sacrum"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "43"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 43). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_coccygis",
+      "ta2": 1092,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "omurga",
+      "ust": "columna_vertebralis",
+      "taraf": "tek",
+      "ad": {
+        "la": "Os coccygis",
+        "tr": "Kuyruk kemiği",
+        "en": "Coccyx"
+      },
+      "esanlam": {
+        "la": [
+          "Coccyx"
+        ],
+        "tr": [
+          "Koksiks"
+        ],
+        "en": [
+          "Coccygeal bone",
+          "Tailbone"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_coccygis"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "43"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 43). Şu eş anlamlılar TA2'de bu satırda yoktur, yerleşik kullanım olarak arama için eklendi: Tailbone. Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "skeleton_thoracis",
+      "ta2": 1096,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": null,
+      "taraf": "tek",
+      "ad": {
+        "la": "Skeleton thoracis",
+        "tr": "Göğüs kafesi iskeleti",
+        "en": "Thoracic skeleton"
+      },
+      "esanlam": {
+        "la": [
+          "Cavea thoracis"
+        ],
+        "tr": [],
+        "en": [
+          "Thoracic cage",
+          "Rib cage"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "43"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 43). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costae",
+      "ta2": 1105,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "skeleton_thoracis",
+      "taraf": "tek",
+      "ad": {
+        "la": "Costae",
+        "tr": "Kaburgalar",
+        "en": "Ribs"
+      },
+      "esanlam": {
+        "la": [
+          "Costae I-XII"
+        ],
+        "tr": [],
+        "en": [
+          "Ribs 1-12"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 44). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costae_verae",
+      "ta2": 1106,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Costae verae",
+        "tr": "Gerçek kaburgalar",
+        "en": "True ribs"
+      },
+      "esanlam": {
+        "la": [
+          "Costae I-VII"
+        ],
+        "tr": [],
+        "en": [
+          "Ribs 1-7"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 44). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costae_spuriae",
+      "ta2": 1113,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Costae spuriae",
+        "tr": "Yalancı kaburgalar",
+        "en": "False ribs"
+      },
+      "esanlam": {
+        "la": [
+          "Costae VIII-XII"
+        ],
+        "tr": [],
+        "en": [
+          "Ribs 8-12"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 44). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costae_fluctuantes",
+      "ta2": 1114,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_spuriae",
+      "taraf": "tek",
+      "ad": {
+        "la": "Costae fluctuantes",
+        "tr": "Yüzen kaburgalar",
+        "en": "Floating ribs"
+      },
+      "esanlam": {
+        "la": [
+          "Costae XI-XII"
+        ],
+        "tr": [],
+        "en": [
+          "Ribs 11-12"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 44). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "cartilagines_costales",
+      "ta2": 1139,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "skeleton_thoracis",
+      "taraf": "tek",
+      "ad": {
+        "la": "Cartilagines costales",
+        "tr": "Kaburga kıkırdakları",
+        "en": "Costal cartilages"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 45). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costa_1",
+      "ta2": 1107,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_verae",
+      "taraf": "cift",
+      "ad": {
+        "la": "Costa prima",
+        "tr": "1. kaburga",
+        "en": "First rib"
+      },
+      "esanlam": {
+        "la": [
+          "Costa I"
+        ],
+        "tr": [],
+        "en": [
+          "Rib 1"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "costa_1_sag",
+          "costa_1_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 44). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costa_2",
+      "ta2": 1111,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_verae",
+      "taraf": "cift",
+      "ad": {
+        "la": "Costa secunda",
+        "tr": "2. kaburga",
+        "en": "Second rib"
+      },
+      "esanlam": {
+        "la": [
+          "Costa II"
+        ],
+        "tr": [],
+        "en": [
+          "Rib 2"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "costa_2_sag",
+          "costa_2_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 44). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costa_3",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_verae",
+      "taraf": "cift",
+      "ad": {
+        "la": "Costa III",
+        "tr": "3. kaburga",
+        "en": "Third rib"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Rib 3"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "costa_3_sag",
+          "costa_3_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1118 Costa (Part II, s. 44). Latince ve İngilizce ad TA2'deki 1107 Costa prima (eş anlamlısı Costa I; İngilizce First rib, Rib 1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costa_4",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_verae",
+      "taraf": "cift",
+      "ad": {
+        "la": "Costa IV",
+        "tr": "4. kaburga",
+        "en": "Fourth rib"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Rib 4"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "costa_4_sag",
+          "costa_4_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1118 Costa (Part II, s. 44). Latince ve İngilizce ad TA2'deki 1107 Costa prima (eş anlamlısı Costa I; İngilizce First rib, Rib 1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costa_5",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_verae",
+      "taraf": "cift",
+      "ad": {
+        "la": "Costa V",
+        "tr": "5. kaburga",
+        "en": "Fifth rib"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Rib 5"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "costa_5_sag",
+          "costa_5_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1118 Costa (Part II, s. 44). Latince ve İngilizce ad TA2'deki 1107 Costa prima (eş anlamlısı Costa I; İngilizce First rib, Rib 1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costa_6",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_verae",
+      "taraf": "cift",
+      "ad": {
+        "la": "Costa VI",
+        "tr": "6. kaburga",
+        "en": "Sixth rib"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Rib 6"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "costa_6_sag",
+          "costa_6_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1118 Costa (Part II, s. 44). Latince ve İngilizce ad TA2'deki 1107 Costa prima (eş anlamlısı Costa I; İngilizce First rib, Rib 1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costa_7",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_verae",
+      "taraf": "cift",
+      "ad": {
+        "la": "Costa VII",
+        "tr": "7. kaburga",
+        "en": "Seventh rib"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Rib 7"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "costa_7_sag",
+          "costa_7_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1118 Costa (Part II, s. 44). Latince ve İngilizce ad TA2'deki 1107 Costa prima (eş anlamlısı Costa I; İngilizce First rib, Rib 1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costa_8",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_spuriae",
+      "taraf": "cift",
+      "ad": {
+        "la": "Costa VIII",
+        "tr": "8. kaburga",
+        "en": "Eighth rib"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Rib 8"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "costa_8_sag",
+          "costa_8_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1118 Costa (Part II, s. 44). Latince ve İngilizce ad TA2'deki 1107 Costa prima (eş anlamlısı Costa I; İngilizce First rib, Rib 1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costa_9",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_spuriae",
+      "taraf": "cift",
+      "ad": {
+        "la": "Costa IX",
+        "tr": "9. kaburga",
+        "en": "Ninth rib"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Rib 9"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "costa_9_sag",
+          "costa_9_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1118 Costa (Part II, s. 44). Latince ve İngilizce ad TA2'deki 1107 Costa prima (eş anlamlısı Costa I; İngilizce First rib, Rib 1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costa_10",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_spuriae",
+      "taraf": "cift",
+      "ad": {
+        "la": "Costa X",
+        "tr": "10. kaburga",
+        "en": "Tenth rib"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Rib 10"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "costa_10_sag",
+          "costa_10_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1118 Costa (Part II, s. 44). Latince ve İngilizce ad TA2'deki 1107 Costa prima (eş anlamlısı Costa I; İngilizce First rib, Rib 1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costa_11",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_fluctuantes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Costa XI",
+        "tr": "11. kaburga",
+        "en": "Eleventh rib"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Rib 11"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "costa_11_sag",
+          "costa_11_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1118 Costa (Part II, s. 44). Latince ve İngilizce ad TA2'deki 1107 Costa prima (eş anlamlısı Costa I; İngilizce First rib, Rib 1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "costa_12",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "costae_fluctuantes",
+      "taraf": "cift",
+      "ad": {
+        "la": "Costa XII",
+        "tr": "12. kaburga",
+        "en": "Twelfth rib"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Rib 12"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "costa_12_sag",
+          "costa_12_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1118 Costa (Part II, s. 44). Latince ve İngilizce ad TA2'deki 1107 Costa prima (eş anlamlısı Costa I; İngilizce First rib, Rib 1) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "sternum",
+      "ta2": 1129,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "skeleton_thoracis",
+      "taraf": "tek",
+      "ad": {
+        "la": "Sternum",
+        "tr": "Göğüs kemiği",
+        "en": "Sternum"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Breastbone"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "sternum"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "44"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 44). Şu eş anlamlılar TA2'de bu satırda yoktur, yerleşik kullanım olarak arama için eklendi: Breastbone. Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "cartilago_costalis_1",
+      "ta2": null,
+      "tur": "kikirdak",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "cartilagines_costales",
+      "taraf": "cift",
+      "ad": {
+        "la": "Cartilago costalis I",
+        "tr": "1. kaburga kıkırdağı",
+        "en": "First costal cartilage"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "cartilago_costalis_1_sag",
+          "cartilago_costalis_1_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1140 Cartilago costalis (Part II, s. 45). Latince ve İngilizce ad TA2'nin 1140 Cartilago costalis terimine kaburganın sırası eklenerek kuruldu (sıra yazımı 1107 Costa prima satırındaki Costa I örneğine göre). Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "cartilago_costalis_2",
+      "ta2": null,
+      "tur": "kikirdak",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "cartilagines_costales",
+      "taraf": "cift",
+      "ad": {
+        "la": "Cartilago costalis II",
+        "tr": "2. kaburga kıkırdağı",
+        "en": "Second costal cartilage"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "cartilago_costalis_2_sag",
+          "cartilago_costalis_2_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1140 Cartilago costalis (Part II, s. 45). Latince ve İngilizce ad TA2'nin 1140 Cartilago costalis terimine kaburganın sırası eklenerek kuruldu (sıra yazımı 1107 Costa prima satırındaki Costa I örneğine göre). Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "cartilago_costalis_3",
+      "ta2": null,
+      "tur": "kikirdak",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "cartilagines_costales",
+      "taraf": "cift",
+      "ad": {
+        "la": "Cartilago costalis III",
+        "tr": "3. kaburga kıkırdağı",
+        "en": "Third costal cartilage"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "cartilago_costalis_3_sag",
+          "cartilago_costalis_3_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1140 Cartilago costalis (Part II, s. 45). Latince ve İngilizce ad TA2'nin 1140 Cartilago costalis terimine kaburganın sırası eklenerek kuruldu (sıra yazımı 1107 Costa prima satırındaki Costa I örneğine göre). Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "cartilago_costalis_4",
+      "ta2": null,
+      "tur": "kikirdak",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "cartilagines_costales",
+      "taraf": "cift",
+      "ad": {
+        "la": "Cartilago costalis IV",
+        "tr": "4. kaburga kıkırdağı",
+        "en": "Fourth costal cartilage"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "cartilago_costalis_4_sag",
+          "cartilago_costalis_4_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1140 Cartilago costalis (Part II, s. 45). Latince ve İngilizce ad TA2'nin 1140 Cartilago costalis terimine kaburganın sırası eklenerek kuruldu (sıra yazımı 1107 Costa prima satırındaki Costa I örneğine göre). Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "cartilago_costalis_5",
+      "ta2": null,
+      "tur": "kikirdak",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "cartilagines_costales",
+      "taraf": "cift",
+      "ad": {
+        "la": "Cartilago costalis V",
+        "tr": "5. kaburga kıkırdağı",
+        "en": "Fifth costal cartilage"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "cartilago_costalis_5_sag",
+          "cartilago_costalis_5_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1140 Cartilago costalis (Part II, s. 45). Latince ve İngilizce ad TA2'nin 1140 Cartilago costalis terimine kaburganın sırası eklenerek kuruldu (sıra yazımı 1107 Costa prima satırındaki Costa I örneğine göre). Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "cartilago_costalis_6",
+      "ta2": null,
+      "tur": "kikirdak",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "cartilagines_costales",
+      "taraf": "cift",
+      "ad": {
+        "la": "Cartilago costalis VI",
+        "tr": "6. kaburga kıkırdağı",
+        "en": "Sixth costal cartilage"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "cartilago_costalis_6_sag",
+          "cartilago_costalis_6_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1140 Cartilago costalis (Part II, s. 45). Latince ve İngilizce ad TA2'nin 1140 Cartilago costalis terimine kaburganın sırası eklenerek kuruldu (sıra yazımı 1107 Costa prima satırındaki Costa I örneğine göre). Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "cartilago_costalis_7",
+      "ta2": null,
+      "tur": "kikirdak",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "cartilagines_costales",
+      "taraf": "cift",
+      "ad": {
+        "la": "Cartilago costalis VII",
+        "tr": "7. kaburga kıkırdağı",
+        "en": "Seventh costal cartilage"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "cartilago_costalis_7_sag",
+          "cartilago_costalis_7_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1140 Cartilago costalis (Part II, s. 45). Latince ve İngilizce ad TA2'nin 1140 Cartilago costalis terimine kaburganın sırası eklenerek kuruldu (sıra yazımı 1107 Costa prima satırındaki Costa I örneğine göre). Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "cartilago_costalis_8",
+      "ta2": null,
+      "tur": "kikirdak",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "cartilagines_costales",
+      "taraf": "cift",
+      "ad": {
+        "la": "Cartilago costalis VIII",
+        "tr": "8. kaburga kıkırdağı",
+        "en": "Eighth costal cartilage"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "cartilago_costalis_8_sag",
+          "cartilago_costalis_8_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1140 Cartilago costalis (Part II, s. 45). Latince ve İngilizce ad TA2'nin 1140 Cartilago costalis terimine kaburganın sırası eklenerek kuruldu (sıra yazımı 1107 Costa prima satırındaki Costa I örneğine göre). Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "cartilago_costalis_9",
+      "ta2": null,
+      "tur": "kikirdak",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "cartilagines_costales",
+      "taraf": "cift",
+      "ad": {
+        "la": "Cartilago costalis IX",
+        "tr": "9. kaburga kıkırdağı",
+        "en": "Ninth costal cartilage"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "cartilago_costalis_9_sag",
+          "cartilago_costalis_9_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1140 Cartilago costalis (Part II, s. 45). Latince ve İngilizce ad TA2'nin 1140 Cartilago costalis terimine kaburganın sırası eklenerek kuruldu (sıra yazımı 1107 Costa prima satırındaki Costa I örneğine göre). Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "cartilago_costalis_10",
+      "ta2": null,
+      "tur": "kikirdak",
+      "sistem": "iskelet",
+      "bolge": "govde",
+      "altBolge": "gogus-kafesi",
+      "ust": "cartilagines_costales",
+      "taraf": "cift",
+      "ad": {
+        "la": "Cartilago costalis X",
+        "tr": "10. kaburga kıkırdağı",
+        "en": "Tenth costal cartilage"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "cartilago_costalis_10_sag",
+          "cartilago_costalis_10_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1140 Cartilago costalis (Part II, s. 45). Latince ve İngilizce ad TA2'nin 1140 Cartilago costalis terimine kaburganın sırası eklenerek kuruldu (sıra yazımı 1107 Costa prima satırındaki Costa I örneğine göre). Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_membri_superioris",
+      "ta2": 1141,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "ust": null,
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossa membri superioris",
+        "tr": "Üst ekstremite kemikleri",
+        "en": "Bones of upper limb"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 45). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_cinguli_pectoralis",
+      "ta2": 1142,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "omuz-kusagi",
+      "ust": "ossa_membri_superioris",
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossa cinguli pectoralis",
+        "tr": "Omuz kuşağı kemikleri",
+        "en": "Bones of pectoral girdle"
+      },
+      "esanlam": {
+        "la": [
+          "Ossa cinguli membrorum superiorum"
+        ],
+        "tr": [],
+        "en": [
+          "Bones of shoulder girdle",
+          "Bones of upper limb girdle"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 45). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_partis_liberae_membri_superioris",
+      "ta2": 1179,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "ust": "ossa_membri_superioris",
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossa partis liberae membri superioris",
+        "tr": "Serbest üst ekstremite kemikleri",
+        "en": "Bones of free part of upper limb"
+      },
+      "esanlam": {
+        "la": [
+          "Ossa membri superioris liberi"
+        ],
+        "tr": [],
+        "en": []
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "46"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 46). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_manus",
+      "ta2": 1248,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_partis_liberae_membri_superioris",
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossa manus",
+        "tr": "El kemikleri",
+        "en": "Bones of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_carpi",
+      "ta2": 1249,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_manus",
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossa carpi",
+        "tr": "El bileği kemikleri",
+        "en": "Carpal bones"
+      },
+      "esanlam": {
+        "la": [
+          "Ossa carpea"
+        ],
+        "tr": [],
+        "en": []
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_metacarpi",
+      "ta2": 1264,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_manus",
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossa metacarpi",
+        "tr": "El tarak kemikleri",
+        "en": "Metacarpal bones"
+      },
+      "esanlam": {
+        "la": [
+          "Ossa metacarpea I - V"
+        ],
+        "tr": [],
+        "en": [
+          "Metacarpals 1-5"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanges_manus",
+      "ta2": 1271,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_manus",
+      "taraf": "tek",
+      "ad": {
+        "la": "Phalanges manus",
+        "tr": "El parmak kemikleri",
+        "en": "Phalanges of hand"
+      },
+      "esanlam": {
+        "la": [
+          "Ossa digitorum manus"
+        ],
+        "tr": [],
+        "en": [
+          "Phalangeal bones of hand"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "scapula",
+      "ta2": 1143,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "omuz-kusagi",
+      "ust": "ossa_cinguli_pectoralis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Scapula",
+        "tr": "Kürek kemiği",
+        "en": "Scapula"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [
+          "Skapula"
+        ],
+        "en": [
+          "Shoulder blade"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "scapula_sag",
+          "scapula_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "45"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 45). Şu eş anlamlılar TA2'de bu satırda yoktur, yerleşik kullanım olarak arama için eklendi: Shoulder blade. Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "clavicula",
+      "ta2": 1168,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "omuz-kusagi",
+      "ust": "ossa_cinguli_pectoralis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Clavicula",
+        "tr": "Köprücük kemiği",
+        "en": "Clavicle"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [
+          "Klavikula"
+        ],
+        "en": [
+          "Collarbone"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "clavicula_sag",
+          "clavicula_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "46"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 46). Şu eş anlamlılar TA2'de bu satırda yoktur, yerleşik kullanım olarak arama için eklendi: Collarbone. Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "humerus",
+      "ta2": 1180,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "kol",
+      "ust": "ossa_partis_liberae_membri_superioris",
+      "taraf": "cift",
+      "ad": {
+        "la": "Humerus",
+        "tr": "Kol kemiği",
+        "en": "Humerus"
+      },
+      "esanlam": {
+        "la": [
+          "Os humeri"
+        ],
+        "tr": [
+          "Pazı kemiği"
+        ],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "humerus_sag",
+          "humerus_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "46"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 46). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "radius",
+      "ta2": 1210,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "on-kol",
+      "ust": "ossa_partis_liberae_membri_superioris",
+      "taraf": "cift",
+      "ad": {
+        "la": "Radius",
+        "tr": "Döner kemik",
+        "en": "Radius"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "radius_sag",
+          "radius_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "47"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 47). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ulna",
+      "ta2": 1230,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "on-kol",
+      "ust": "ossa_partis_liberae_membri_superioris",
+      "taraf": "cift",
+      "ad": {
+        "la": "Ulna",
+        "tr": "Dirsek kemiği",
+        "en": "Ulna"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "ulna_sag",
+          "ulna_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "47"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 47). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_scaphoideum",
+      "ta2": 1250,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_carpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os scaphoideum",
+        "tr": "Skafoid kemik",
+        "en": "Scaphoid bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_scaphoideum_sag",
+          "os_scaphoideum_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_lunatum",
+      "ta2": 1252,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_carpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os lunatum",
+        "tr": "Lunat kemik",
+        "en": "Lunate bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_lunatum_sag",
+          "os_lunatum_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_triquetrum",
+      "ta2": 1253,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_carpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os triquetrum",
+        "tr": "Trikuetrum kemiği",
+        "en": "Triquetrum bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_triquetrum_sag",
+          "os_triquetrum_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_pisiforme",
+      "ta2": 1254,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_carpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os pisiforme",
+        "tr": "Pisiform kemik",
+        "en": "Pisiform bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_pisiforme_sag",
+          "os_pisiforme_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_trapezium",
+      "ta2": 1255,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_carpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os trapezium",
+        "tr": "Trapezium kemiği",
+        "en": "Trapezium bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_trapezium_sag",
+          "os_trapezium_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_trapezoideum",
+      "ta2": 1257,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_carpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os trapezoideum",
+        "tr": "Trapezoid kemik",
+        "en": "Trapezoid bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_trapezoideum_sag",
+          "os_trapezoideum_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_capitatum",
+      "ta2": 1258,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_carpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os capitatum",
+        "tr": "Kapitat kemik",
+        "en": "Capitate bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_capitatum_sag",
+          "os_capitatum_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_hamatum",
+      "ta2": 1259,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_carpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os hamatum",
+        "tr": "Hamat kemik",
+        "en": "Hamate bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_hamatum_sag",
+          "os_hamatum_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_metacarpi_1",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_metacarpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os primum metacarpi",
+        "tr": "1. el tarak kemiği",
+        "en": "First metacarpal bone"
+      },
+      "esanlam": {
+        "la": [
+          "Os I metacarpi"
+        ],
+        "tr": [],
+        "en": [
+          "Metacarpal 1"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_metacarpi_1_sag",
+          "os_metacarpi_1_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1265 Os metacarpi (Part II, s. 48). Latince ve İngilizce ad TA2'deki 1269 Os tertium metacarpi (eş anlamlısı Os III metacarpi; İngilizce Third metacarpal bone, Metacarpal 3) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_metacarpi_2",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_metacarpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os secundum metacarpi",
+        "tr": "2. el tarak kemiği",
+        "en": "Second metacarpal bone"
+      },
+      "esanlam": {
+        "la": [
+          "Os II metacarpi"
+        ],
+        "tr": [],
+        "en": [
+          "Metacarpal 2"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_metacarpi_2_sag",
+          "os_metacarpi_2_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1265 Os metacarpi (Part II, s. 48). Latince ve İngilizce ad TA2'deki 1269 Os tertium metacarpi (eş anlamlısı Os III metacarpi; İngilizce Third metacarpal bone, Metacarpal 3) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_metacarpi_3",
+      "ta2": 1269,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_metacarpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os tertium metacarpi",
+        "tr": "3. el tarak kemiği",
+        "en": "Third metacarpal bone"
+      },
+      "esanlam": {
+        "la": [
+          "Os III metacarpi"
+        ],
+        "tr": [],
+        "en": [
+          "Metacarpal 3"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_metacarpi_3_sag",
+          "os_metacarpi_3_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 48). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_metacarpi_4",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_metacarpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os quartum metacarpi",
+        "tr": "4. el tarak kemiği",
+        "en": "Fourth metacarpal bone"
+      },
+      "esanlam": {
+        "la": [
+          "Os IV metacarpi"
+        ],
+        "tr": [],
+        "en": [
+          "Metacarpal 4"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_metacarpi_4_sag",
+          "os_metacarpi_4_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1265 Os metacarpi (Part II, s. 48). Latince ve İngilizce ad TA2'deki 1269 Os tertium metacarpi (eş anlamlısı Os III metacarpi; İngilizce Third metacarpal bone, Metacarpal 3) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_metacarpi_5",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "ossa_metacarpi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os quintum metacarpi",
+        "tr": "5. el tarak kemiği",
+        "en": "Fifth metacarpal bone"
+      },
+      "esanlam": {
+        "la": [
+          "Os V metacarpi"
+        ],
+        "tr": [],
+        "en": [
+          "Metacarpal 5"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_metacarpi_5_sag",
+          "os_metacarpi_5_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "48"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1265 Os metacarpi (Part II, s. 48). Latince ve İngilizce ad TA2'deki 1269 Os tertium metacarpi (eş anlamlısı Os III metacarpi; İngilizce Third metacarpal bone, Metacarpal 3) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_proximalis_manus_1",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx proximalis pollicis",
+        "tr": "El başparmağının proksimal falanksı",
+        "en": "Proximal phalanx of thumb"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_proximalis_manus_1_sag",
+          "phalanx_proximalis_manus_1_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1277 Phalanx proximalis manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1277 Phalanx proximalis manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_proximalis_manus_2",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx proximalis digiti II manus",
+        "tr": "El 2. parmağının proksimal falanksı",
+        "en": "Proximal phalanx of second digit of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_proximalis_manus_2_sag",
+          "phalanx_proximalis_manus_2_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1277 Phalanx proximalis manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1277 Phalanx proximalis manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_proximalis_manus_3",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx proximalis digiti III manus",
+        "tr": "El 3. parmağının proksimal falanksı",
+        "en": "Proximal phalanx of third digit of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_proximalis_manus_3_sag",
+          "phalanx_proximalis_manus_3_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1277 Phalanx proximalis manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1277 Phalanx proximalis manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_proximalis_manus_4",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx proximalis digiti IV manus",
+        "tr": "El 4. parmağının proksimal falanksı",
+        "en": "Proximal phalanx of fourth digit of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_proximalis_manus_4_sag",
+          "phalanx_proximalis_manus_4_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1277 Phalanx proximalis manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1277 Phalanx proximalis manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_proximalis_manus_5",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx proximalis digiti V manus",
+        "tr": "El 5. parmağının proksimal falanksı",
+        "en": "Proximal phalanx of fifth digit of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_proximalis_manus_5_sag",
+          "phalanx_proximalis_manus_5_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1277 Phalanx proximalis manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1277 Phalanx proximalis manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_media_manus_2",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx media digiti II manus",
+        "tr": "El 2. parmağının orta falanksı",
+        "en": "Middle phalanx of second digit of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_media_manus_2_sag",
+          "phalanx_media_manus_2_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1278 Phalanx media manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1278 Phalanx media manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_media_manus_3",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx media digiti III manus",
+        "tr": "El 3. parmağının orta falanksı",
+        "en": "Middle phalanx of third digit of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_media_manus_3_sag",
+          "phalanx_media_manus_3_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1278 Phalanx media manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1278 Phalanx media manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_media_manus_4",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx media digiti IV manus",
+        "tr": "El 4. parmağının orta falanksı",
+        "en": "Middle phalanx of fourth digit of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_media_manus_4_sag",
+          "phalanx_media_manus_4_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1278 Phalanx media manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1278 Phalanx media manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_media_manus_5",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx media digiti V manus",
+        "tr": "El 5. parmağının orta falanksı",
+        "en": "Middle phalanx of fifth digit of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_media_manus_5_sag",
+          "phalanx_media_manus_5_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1278 Phalanx media manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1278 Phalanx media manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_distalis_manus_1",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx distalis pollicis",
+        "tr": "El başparmağının distal falanksı",
+        "en": "Distal phalanx of thumb"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_distalis_manus_1_sag",
+          "phalanx_distalis_manus_1_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1279 Phalanx distalis manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1279 Phalanx distalis manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_distalis_manus_2",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx distalis digiti II manus",
+        "tr": "El 2. parmağının distal falanksı",
+        "en": "Distal phalanx of second digit of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_distalis_manus_2_sag",
+          "phalanx_distalis_manus_2_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1279 Phalanx distalis manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1279 Phalanx distalis manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_distalis_manus_3",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx distalis digiti III manus",
+        "tr": "El 3. parmağının distal falanksı",
+        "en": "Distal phalanx of third digit of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_distalis_manus_3_sag",
+          "phalanx_distalis_manus_3_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1279 Phalanx distalis manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1279 Phalanx distalis manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_distalis_manus_4",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx distalis digiti IV manus",
+        "tr": "El 4. parmağının distal falanksı",
+        "en": "Distal phalanx of fourth digit of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_distalis_manus_4_sag",
+          "phalanx_distalis_manus_4_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1279 Phalanx distalis manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1279 Phalanx distalis manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_distalis_manus_5",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "ust-ekstremite",
+      "altBolge": "el",
+      "ust": "phalanges_manus",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx distalis digiti V manus",
+        "tr": "El 5. parmağının distal falanksı",
+        "en": "Distal phalanx of fifth digit of hand"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_distalis_manus_5_sag",
+          "phalanx_distalis_manus_5_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1279 Phalanx distalis manus (Part II, s. 49). Latince ve İngilizce ad TA2'nin 1279 Phalanx distalis manus terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_membri_inferioris",
+      "ta2": 1305,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "ust": null,
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossa membri inferioris",
+        "tr": "Alt ekstremite kemikleri",
+        "en": "Bones of lower limb"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 49). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_cinguli_pelvici",
+      "ta2": 1306,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "kalca",
+      "ust": "ossa_membri_inferioris",
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossa cinguli pelvici",
+        "tr": "Kalça kuşağı kemikleri",
+        "en": "Bones of pelvic girdle"
+      },
+      "esanlam": {
+        "la": [
+          "Ossa cinguli membrorum inferiorum"
+        ],
+        "tr": [],
+        "en": [
+          "Bones of lower limb girdle"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 49). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_partis_liberae_membri_inferioris",
+      "ta2": 1359,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "ust": "ossa_membri_inferioris",
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossa partis liberae membri inferioris",
+        "tr": "Serbest alt ekstremite kemikleri",
+        "en": "Bones of free part of lower limb"
+      },
+      "esanlam": {
+        "la": [
+          "Ossa membri inferioris liberi"
+        ],
+        "tr": [],
+        "en": []
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "51"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 51). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_pedis",
+      "ta2": 1446,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_partis_liberae_membri_inferioris",
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossa pedis",
+        "tr": "Ayak kemikleri",
+        "en": "Bones of foot"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "53"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 53). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_tarsi",
+      "ta2": 1447,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_pedis",
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossa tarsi",
+        "tr": "Ayak bileği kemikleri",
+        "en": "Tarsal bones"
+      },
+      "esanlam": {
+        "la": [
+          "Ossa tarsea"
+        ],
+        "tr": [],
+        "en": []
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "53"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 53). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_metatarsi",
+      "ta2": 1495,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_pedis",
+      "taraf": "tek",
+      "ad": {
+        "la": "Ossa metatarsi",
+        "tr": "Ayak tarak kemikleri",
+        "en": "Metatarsal bones"
+      },
+      "esanlam": {
+        "la": [
+          "Ossa metatarsea I - V"
+        ],
+        "tr": [],
+        "en": [
+          "Metatarsals 1-5"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 55). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanges_pedis",
+      "ta2": 1504,
+      "tur": "grup",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_pedis",
+      "taraf": "tek",
+      "ad": {
+        "la": "Phalanges pedis",
+        "tr": "Ayak parmak kemikleri",
+        "en": "Phalanges of foot"
+      },
+      "esanlam": {
+        "la": [
+          "Ossa digitorum pedis"
+        ],
+        "tr": [],
+        "en": [
+          "Phalangeal bones of foot"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 55). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_coxae",
+      "ta2": 1307,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "kalca",
+      "ust": "ossa_cinguli_pelvici",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os coxae",
+        "tr": "Kalça kemiği",
+        "en": "Hip bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Coxal bone"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_coxae_sag",
+          "os_coxae_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "49"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 49). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "femur",
+      "ta2": 1360,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "uyluk",
+      "ust": "ossa_partis_liberae_membri_inferioris",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os femoris",
+        "tr": "Uyluk kemiği",
+        "en": "Femur"
+      },
+      "esanlam": {
+        "la": [
+          "Femur"
+        ],
+        "tr": [],
+        "en": [
+          "Thigh bone"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "femur_sag",
+          "femur_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "51"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 51). Şu eş anlamlılar TA2'de bu satırda yoktur, yerleşik kullanım olarak arama için eklendi: Femur. Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "patella",
+      "ta2": 1390,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "diz",
+      "ust": "ossa_partis_liberae_membri_inferioris",
+      "taraf": "cift",
+      "ad": {
+        "la": "Patella",
+        "tr": "Diz kapağı kemiği",
+        "en": "Patella"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Knee bone",
+          "Kneecap"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "patella_sag",
+          "patella_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "52"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 52). Şu eş anlamlılar TA2'de bu satırda yoktur, yerleşik kullanım olarak arama için eklendi: Kneecap. Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "tibia",
+      "ta2": 1397,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "bacak",
+      "ust": "ossa_partis_liberae_membri_inferioris",
+      "taraf": "cift",
+      "ad": {
+        "la": "Tibia",
+        "tr": "Kaval kemiği",
+        "en": "Tibia"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Shin bone"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "tibia_sag",
+          "tibia_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "52"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 52). Şu eş anlamlılar TA2'de bu satırda yoktur, yerleşik kullanım olarak arama için eklendi: Shin bone. Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "fibula",
+      "ta2": 1427,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "bacak",
+      "ust": "ossa_partis_liberae_membri_inferioris",
+      "taraf": "cift",
+      "ad": {
+        "la": "Fibula",
+        "tr": "Kamış kemiği",
+        "en": "Fibula"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "fibula_sag",
+          "fibula_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "53"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 53). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "talus",
+      "ta2": 1448,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_tarsi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os tali",
+        "tr": "Aşık kemiği",
+        "en": "Talus"
+      },
+      "esanlam": {
+        "la": [
+          "Talus"
+        ],
+        "tr": [],
+        "en": [
+          "Astragalus"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "talus_sag",
+          "talus_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "53"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 53). Şu eş anlamlılar TA2'de bu satırda yoktur, yerleşik kullanım olarak arama için eklendi: Talus. Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "calcaneus",
+      "ta2": 1468,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_tarsi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Calcaneus",
+        "tr": "Topuk kemiği",
+        "en": "Calcaneus"
+      },
+      "esanlam": {
+        "la": [
+          "Os calcaneum",
+          "Os calcis"
+        ],
+        "tr": [
+          "Kalkaneus"
+        ],
+        "en": [
+          "Calcaneal bone",
+          "Heel bone"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "calcaneus_sag",
+          "calcaneus_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "54"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 54). Şu eş anlamlılar TA2'de bu satırda yoktur, yerleşik kullanım olarak arama için eklendi: Heel bone. Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_naviculare",
+      "ta2": 1484,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_tarsi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os naviculare",
+        "tr": "Kayık kemik",
+        "en": "Navicular bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_naviculare_sag",
+          "os_naviculare_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "54"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 54). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_cuneiforme_mediale",
+      "ta2": 1486,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_tarsi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os cuneiforme mediale",
+        "tr": "Medial küneiform kemik",
+        "en": "Medial cuneiform bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "First cuneiform",
+          "Cuneiform 1"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_cuneiforme_mediale_sag",
+          "os_cuneiforme_mediale_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "54"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 54). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_cuneiforme_intermedium",
+      "ta2": 1487,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_tarsi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os cuneiforme intermedium",
+        "tr": "Orta küneiform kemik",
+        "en": "Intermediate cuneiform bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Second cuneiform",
+          "Cuneiform 2",
+          "Middle cuneiform bone"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_cuneiforme_intermedium_sag",
+          "os_cuneiforme_intermedium_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 55). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_cuneiforme_laterale",
+      "ta2": 1488,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_tarsi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os cuneiforme laterale",
+        "tr": "Lateral küneiform kemik",
+        "en": "Lateral cuneiform bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": [
+          "Third cuneiform",
+          "Cuneiform 3"
+        ]
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_cuneiforme_laterale_sag",
+          "os_cuneiforme_laterale_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 55). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_cuboideum",
+      "ta2": 1489,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_tarsi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os cuboideum",
+        "tr": "Küboid kemik",
+        "en": "Cuboid bone"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_cuboideum_sag",
+          "os_cuboideum_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 55). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_metatarsi_1",
+      "ta2": 1500,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_metatarsi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os primum metatarsi",
+        "tr": "1. ayak tarak kemiği",
+        "en": "First metatarsal bone"
+      },
+      "esanlam": {
+        "la": [
+          "Os I metatarsi"
+        ],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_metatarsi_1_sag",
+          "os_metatarsi_1_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 55). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_metatarsi_2",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_metatarsi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os secundum metatarsi",
+        "tr": "2. ayak tarak kemiği",
+        "en": "Second metatarsal bone"
+      },
+      "esanlam": {
+        "la": [
+          "Os II metatarsi"
+        ],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_metatarsi_2_sag",
+          "os_metatarsi_2_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1496 Os metatarsi (Part II, s. 55). Latince ve İngilizce ad TA2'deki 1500 Os primum metatarsi (eş anlamlısı Os I metatarsi; İngilizce First metatarsal bone) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_metatarsi_3",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_metatarsi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os tertium metatarsi",
+        "tr": "3. ayak tarak kemiği",
+        "en": "Third metatarsal bone"
+      },
+      "esanlam": {
+        "la": [
+          "Os III metatarsi"
+        ],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_metatarsi_3_sag",
+          "os_metatarsi_3_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1496 Os metatarsi (Part II, s. 55). Latince ve İngilizce ad TA2'deki 1500 Os primum metatarsi (eş anlamlısı Os I metatarsi; İngilizce First metatarsal bone) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_metatarsi_4",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_metatarsi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os quartum metatarsi",
+        "tr": "4. ayak tarak kemiği",
+        "en": "Fourth metatarsal bone"
+      },
+      "esanlam": {
+        "la": [
+          "Os IV metatarsi"
+        ],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_metatarsi_4_sag",
+          "os_metatarsi_4_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1496 Os metatarsi (Part II, s. 55). Latince ve İngilizce ad TA2'deki 1500 Os primum metatarsi (eş anlamlısı Os I metatarsi; İngilizce First metatarsal bone) örneğine göre kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "os_metatarsi_5",
+      "ta2": 1502,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_metatarsi",
+      "taraf": "cift",
+      "ad": {
+        "la": "Os quintum metatarsi",
+        "tr": "5. ayak tarak kemiği",
+        "en": "Fifth metatarsal bone"
+      },
+      "esanlam": {
+        "la": [
+          "Os V metatarsi"
+        ],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "os_metatarsi_5_sag",
+          "os_metatarsi_5_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 55). Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_proximalis_pedis_1",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx proximalis hallucis",
+        "tr": "Ayak başparmağının proksimal falanksı",
+        "en": "Proximal phalanx of great toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_proximalis_pedis_1_sag",
+          "phalanx_proximalis_pedis_1_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1510 Phalanx proximalis pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1510 Phalanx proximalis pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_proximalis_pedis_2",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx proximalis digiti II pedis",
+        "tr": "Ayak 2. parmağının proksimal falanksı",
+        "en": "Proximal phalanx of second toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_proximalis_pedis_2_sag",
+          "phalanx_proximalis_pedis_2_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1510 Phalanx proximalis pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1510 Phalanx proximalis pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_proximalis_pedis_3",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx proximalis digiti III pedis",
+        "tr": "Ayak 3. parmağının proksimal falanksı",
+        "en": "Proximal phalanx of third toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_proximalis_pedis_3_sag",
+          "phalanx_proximalis_pedis_3_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1510 Phalanx proximalis pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1510 Phalanx proximalis pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_proximalis_pedis_4",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx proximalis digiti IV pedis",
+        "tr": "Ayak 4. parmağının proksimal falanksı",
+        "en": "Proximal phalanx of fourth toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_proximalis_pedis_4_sag",
+          "phalanx_proximalis_pedis_4_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1510 Phalanx proximalis pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1510 Phalanx proximalis pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_proximalis_pedis_5",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx proximalis digiti V pedis",
+        "tr": "Ayak 5. parmağının proksimal falanksı",
+        "en": "Proximal phalanx of fifth toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_proximalis_pedis_5_sag",
+          "phalanx_proximalis_pedis_5_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1510 Phalanx proximalis pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1510 Phalanx proximalis pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_media_pedis_2",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx media digiti II pedis",
+        "tr": "Ayak 2. parmağının orta falanksı",
+        "en": "Middle phalanx of second toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_media_pedis_2_sag",
+          "phalanx_media_pedis_2_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1511 Phalanx media pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1511 Phalanx media pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_media_pedis_3",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx media digiti III pedis",
+        "tr": "Ayak 3. parmağının orta falanksı",
+        "en": "Middle phalanx of third toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_media_pedis_3_sag",
+          "phalanx_media_pedis_3_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1511 Phalanx media pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1511 Phalanx media pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_media_pedis_4",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx media digiti IV pedis",
+        "tr": "Ayak 4. parmağının orta falanksı",
+        "en": "Middle phalanx of fourth toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_media_pedis_4_sag",
+          "phalanx_media_pedis_4_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1511 Phalanx media pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1511 Phalanx media pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_media_pedis_5",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx media digiti V pedis",
+        "tr": "Ayak 5. parmağının orta falanksı",
+        "en": "Middle phalanx of fifth toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_media_pedis_5_sag",
+          "phalanx_media_pedis_5_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1511 Phalanx media pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1511 Phalanx media pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_distalis_pedis_1",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx distalis hallucis",
+        "tr": "Ayak başparmağının distal falanksı",
+        "en": "Distal phalanx of great toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_distalis_pedis_1_sag",
+          "phalanx_distalis_pedis_1_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1512 Phalanx distalis pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1512 Phalanx distalis pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_distalis_pedis_2",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx distalis digiti II pedis",
+        "tr": "Ayak 2. parmağının distal falanksı",
+        "en": "Distal phalanx of second toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_distalis_pedis_2_sag",
+          "phalanx_distalis_pedis_2_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1512 Phalanx distalis pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1512 Phalanx distalis pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_distalis_pedis_3",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx distalis digiti III pedis",
+        "tr": "Ayak 3. parmağının distal falanksı",
+        "en": "Distal phalanx of third toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_distalis_pedis_3_sag",
+          "phalanx_distalis_pedis_3_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1512 Phalanx distalis pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1512 Phalanx distalis pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_distalis_pedis_4",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx distalis digiti IV pedis",
+        "tr": "Ayak 4. parmağının distal falanksı",
+        "en": "Distal phalanx of fourth toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_distalis_pedis_4_sag",
+          "phalanx_distalis_pedis_4_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1512 Phalanx distalis pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1512 Phalanx distalis pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "phalanx_distalis_pedis_5",
+      "ta2": null,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "phalanges_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Phalanx distalis digiti V pedis",
+        "tr": "Ayak 5. parmağının distal falanksı",
+        "en": "Distal phalanx of fifth toe"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "phalanx_distalis_pedis_5_sag",
+          "phalanx_distalis_pedis_5_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2'de bu yapının tekil terimi yoktur; en yakın TA2 terimi 1512 Phalanx distalis pedis (Part II, s. 55). Latince ve İngilizce ad TA2'nin 1512 Phalanx distalis pedis terimine parmağın adı ya da sırası eklenerek kuruldu. Latince ad, İngilizce ad ve Türkçe ad taslaktır, onay bekler."
+    },
+    {
+      "id": "ossa_sesamoidea_pedis",
+      "ta2": 1514,
+      "tur": "kemik",
+      "sistem": "iskelet",
+      "bolge": "alt-ekstremite",
+      "altBolge": "ayak",
+      "ust": "ossa_pedis",
+      "taraf": "cift",
+      "ad": {
+        "la": "Ossa sesamoidea pedis",
+        "tr": "Ayağın sesamoid kemikleri",
+        "en": "Sesamoid bones of foot"
+      },
+      "esanlam": {
+        "la": [],
+        "tr": [],
+        "en": []
+      },
+      "model": {
+        "dosya": "iskelet",
+        "aglar": [
+          "ossa_sesamoidea_pedis_sag",
+          "ossa_sesamoidea_pedis_sol"
+        ]
+      },
+      "kitle": [
+        "tip",
+        "dis",
+        "fzt"
+      ],
+      "kaynak": [
+        {
+          "eser": "FIPAT. Terminologia Anatomica, 2. baskı (TA2), 2019. Part II, Chapter 2: Bones",
+          "sayfa": "55"
+        }
+      ],
+      "dogrulandi": false,
+      "not": "TA2 kimliği, Latince ve İngilizce ad FIPAT'ın TA2 belgesinden okunarak geçirildi (Part II, s. 55). Türkçe ad taslaktır, onay bekler."
+    }
+  ]
+}

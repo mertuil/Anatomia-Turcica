@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anatomia Turcica</title>
+  <meta name="description" content="Üç dilli (Latince, Türkçe, İngilizce) 3B anatomi platformu.">
+  <meta name="theme-color" content="#0c1620">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/ana.css">
+  <!-- Kitaplıklar depoda durur; sayfa dış sunucuya istek atmaz. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./kitaplik/three/build/three.module.js",
+        "three/addons/": "./kitaplik/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="uygulama">
+    <header class="ust" id="ust"></header>
+    <div class="bant" id="bant" role="status" hidden></div>
+    <main class="govde">
+      <div class="atlas" id="atlas">
+        <div class="sahneKabi" id="sahneKabi"><canvas id="tuval" role="img"></canvas></div>
+        <div class="araclar" id="araclar"></div>
+        <div class="balon terim" id="balon" hidden></div>
+        <p class="ilkIpucu" id="ilkIpucu" hidden></p>
+        <div class="bildirim" id="bildirim" role="status" hidden></div>
+        <aside class="panel" id="panel" hidden></aside>
+        <div class="yukleme" id="yukleme" role="status">
+          <div class="yuklemeIc">
+            <p id="yuklemeMetin">Yükleniyor</p>
+            <div class="cubuk belirsiz" id="yuklemeCubuk"><span></span></div>
+          </div>
+        </div>
+      </div>
+      <section class="sayfa" id="sayfa" hidden></section>
+    </main>
+  </div>
+  <noscript><p class="jsYok">Bu sayfa JavaScript ile çalışır. / This page needs JavaScript.</p></noscript>
+  <script type="module" src="js/ana.js"></script>
+</body>
+</html>

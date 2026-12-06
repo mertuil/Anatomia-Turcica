@@ -49,8 +49,9 @@
         },
         "tur": {
           "enum": [
-            "kemik", "kemik-bolumu", "eklem", "bag", "kas", "arter", "ven",
-            "sinir", "lenf", "organ", "bez", "bolge", "diger"
+            "kemik", "kemik-bolumu", "kikirdak", "dis", "eklem", "bag", "kas",
+            "arter", "ven", "sinir", "lenf", "organ", "bez", "bolge", "grup",
+            "diger"
           ]
         },
         "sistem": {

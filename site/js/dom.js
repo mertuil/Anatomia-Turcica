@@ -1,0 +1,78 @@
+// @ts-check
+// Küçük DOM yardımcıları. Veriden gelen metin her zaman textContent ile yazılır;
+// innerHTML kullanılmaz.
+
+/**
+ * Öğe üretir.
+ * @param {string} etiket
+ * @param {Record<string, string | boolean | number | null | undefined | ((e: any) => void)>} [ozellikler]
+ *   "sinif" class olur; "on..." ile başlayanlar olay dinleyicisidir; false ve null atlanır.
+ * @param {...(Node | string | null | undefined | false)} cocuklar
+ * @returns {HTMLElement}
+ */
+export function el(etiket, ozellikler = {}, ...cocuklar) {
+  const oge = document.createElement(etiket);
+  for (const [ad, deger] of Object.entries(ozellikler)) {
+    if (deger === false || deger === null || deger === undefined) continue;
+    if (typeof deger === 'function') oge.addEventListener(ad.replace(/^on/, '').toLowerCase(), deger);
+    else if (ad === 'sinif') oge.className = String(deger);
+    else if (deger === true) oge.setAttribute(ad, '');
+    else oge.setAttribute(ad, String(deger));
+  }
+  for (const c of cocuklar) {
+    if (c === null || c === undefined || c === false) continue;
+    oge.append(c);
+  }
+  return oge;
+}
+
+/**
+ * Öğenin içini boşaltıp yeni çocukları koyar.
+ * @param {Element} oge
+ * @param {...(Node | string | null | undefined | false)} cocuklar
+ */
+export function doldur(oge, ...cocuklar) {
+  oge.replaceChildren(...cocuklar.filter((c) => c !== null && c !== undefined && c !== false).map((c) => /** @type {Node | string} */ (c)));
+}
+
+/** @param {string} id @returns {HTMLElement} */
+export function bul(id) {
+  const oge = document.getElementById(id);
+  if (!oge) throw new Error(`Sayfada #${id} yok`);
+  return oge;
+}
+
+const SIMGELER = /** @type {const} */ ({
+  ara: 'M10.5 4a6.5 6.5 0 1 0 4.1 11.6l4.4 4.4 1.4-1.4-4.4-4.4A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z',
+  menu: 'M4 6h16v2H4V6Zm0 5h16v2H4v-2Zm0 5h16v2H4v-2Z',
+  kapat: 'M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z',
+  on: 'M12 3.2 2.5 11h2.7v9.3h5.3v-6h3v6h5.3V11h2.7L12 3.2Z',
+  izole: 'M4 4h6v2H6v4H4V4Zm10 0h6v6h-2V6h-4V4ZM4 14h2v4h4v2H4v-6Zm14 0h2v6h-6v-2h4v-4Zm-6-5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z',
+  gizle: 'm4.3 3 16.7 16.7-1.4 1.4-3.2-3.2A10.6 10.6 0 0 1 12 19c-5 0-8.7-3.4-10-7 0.6-1.7 1.8-3.4 3.4-4.7L2.9 4.4 4.3 3Zm2.5 5.7A8.4 8.4 0 0 0 4.2 12c1.2 2.6 4 5 7.8 5 1 0 2-0.2 2.8-0.5l-1.7-1.7a3.5 3.5 0 0 1-4.9-4.9L6.8 8.7ZM12 5c5 0 8.7 3.4 10 7-0.5 1.4-1.4 2.8-2.6 4l-1.4-1.4A8.2 8.2 0 0 0 19.8 12C18.6 9.4 15.8 7 12 7c-0.6 0-1.2 0.1-1.7 0.2L8.7 5.6A10.4 10.4 0 0 1 12 5Z',
+  goster: 'M12 5c5 0 8.7 3.4 10 7-1.3 3.6-5 7-10 7S3.3 15.6 2 12c1.3-3.6 5-7 10-7Zm0 2C8.2 7 5.4 9.4 4.2 12c1.2 2.6 4 5 7.8 5s6.6-2.4 7.8-5C18.6 9.4 15.8 7 12 7Zm0 1.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z',
+  geri: 'M9 5 3 11l6 6v-4h5a4 4 0 0 1 0 8h-3v2h3a6 6 0 0 0 0-12H9V5Z',
+  odak: 'M11 2h2v3.1A7 7 0 0 1 18.9 11H22v2h-3.1A7 7 0 0 1 13 18.9V22h-2v-3.1A7 7 0 0 1 5.1 13H2v-2h3.1A7 7 0 0 1 11 5.1V2Zm1 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z',
+  quiz: 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 2.5c2 0 3.5 1.3 3.5 3 0 1.4-0.9 2.1-1.7 2.7-0.6 0.4-0.8 0.7-0.8 1.3h-2c0-1.4 0.7-2.1 1.5-2.7 0.6-0.4 1-0.7 1-1.3 0-0.6-0.6-1-1.5-1s-1.5 0.5-1.6 1.3l-2-0.3C8.7 7.7 10.1 6.5 12 6.5ZM11 15h2v2h-2v-2Z',
+  bilgi: 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-1 6h2v7h-2v-7Zm0-3h2v2h-2V7Z',
+  katman: 'm12 3 9 5-9 5-9-5 9-5Zm-6.9 8.4L12 15.2l6.9-3.8L21 12.6l-9 5-9-5 2.1-1.2Zm0 4L12 19.2l6.9-3.8L21 16.6l-9 5-9-5 2.1-1.2Z',
+  dunya: 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1 2.1A8 8 0 0 0 4.1 11H7.1c0.2-2.7 1.3-5.2 3.9-6.9ZM13 4.1c2.6 1.7 3.7 4.2 3.9 6.9h3A8 8 0 0 0 13 4.1ZM9.1 11h5.8c-0.2-2.3-1.1-4.2-2.9-5.6C10.2 6.8 9.3 8.7 9.1 11Zm-5 2A8 8 0 0 0 11 19.9C8.4 18.2 7.3 15.7 7.1 13h-3Zm5 0c0.2 2.3 1.1 4.2 2.9 5.6 1.8-1.4 2.7-3.3 2.9-5.6H9.1Zm7.8 0c-0.2 2.7-1.3 5.2-3.9 6.9A8 8 0 0 0 19.9 13h-3Z',
+});
+
+/**
+ * Tek renkli simge (kendi çizimimiz, 24x24).
+ * @param {keyof typeof SIMGELER} ad
+ * @returns {SVGSVGElement}
+ */
+export function simge(ad) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  svg.classList.add('simge');
+  const yol = document.createElementNS(ns, 'path');
+  yol.setAttribute('d', SIMGELER[ad]);
+  yol.setAttribute('fill', 'currentColor');
+  svg.append(yol);
+  return svg;
+}
