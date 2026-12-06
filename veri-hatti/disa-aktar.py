@@ -9,14 +9,14 @@ olarak tek bir GLB'ye yazar. Kaynak dosyayı değiştirmez (kaydetmez).
 Yaptıkları:
 - Değiştiriciler (Subdivision, Boolean, Mirror) uygulanır; dünya dönüşümü ağın
   içine işlenir. Böylece ağlar sahnede olduğu yerde, dönüşümsüz durur.
-- Ağ adı yapı kimliği ile taraftan oluşur: femur_sag, femur_sol, sternum.
+- Ağ adı yapı kimliği ile taraftan oluşur: femur_sag, femur_sol, corpus_sterni.
 - Sağ ve sol aynı ağ verisini paylaşıyorsa (Z-Anatomy'de çoğu çift böyledir)
   sol taraf, sağın ağını orta düzleme göre aynalayan bir düğüm olarak yazılır.
   Dosya boyutu böylece yarıya yakın küçülür.
 - Malzemeler tek bir malzemeye indirilir; kemik, eklem kıkırdağı, diş tacı ve
   diş kökü ayrımı köşe rengi (COLOR_0) olarak saklanır. Sayfa kendi malzemesini
   kullanır, renk ayrımını bu köşe renginden alır.
-- "birlestir" satırları (sternumun üç bölümü) tek ağda toplanır.
+- "birlestir" satırları (aynı kimliği taşıyan nesneler) tek ağda toplanır.
 
 Blender arka planda çalıştırır (depo kökünde):
 

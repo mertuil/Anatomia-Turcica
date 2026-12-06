@@ -1,7 +1,9 @@
 // @ts-check
-// "Kaynaklar ve lisans" sayfası. Buradaki atıflar depodaki LISANSLAR.md ile
-// aynıdır; orası değişirse burası da güncellenir. Atıf cümleleri kaynakların
-// istediği biçimde, çevrilmeden yazılır.
+// "Kaynaklar ve lisans" sayfası. Buradaki atıflar ve lisans metni depodaki
+// LISANSLAR.md ile aynıdır; orası değişirse burası da güncellenir. Atıf
+// cümleleri kaynakların istediği biçimde, çevrilmeden yazılır. Kendi içeriğimiz
+// ve kodumuzla ilgili paragraflar LISANSLAR.md 1. bölümündeki metindir
+// (belgeler/KARARLAR.md, 43 ve 57); İngilizcesi çeviridir.
 import { AYAR } from './ayar.js';
 import { el } from './dom.js';
 
@@ -10,14 +12,19 @@ import { el } from './dom.js';
 const ATIF_Z_ANATOMY = 'Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0';
 const ATIF_BODYPARTS3D = 'BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan';
 const ATIF_TA2 = 'FIPAT. Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca. Federative International Programme for Anatomical Terminology, 2019.';
+const ATIF_KOD = 'Anatomia Turcica, Mert Ocak, CC BY-SA 4.0';
+
+const ADRES_CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
+const ADRES_Z_ANATOMY = 'https://github.com/Z-Anatomy/Models-of-human-anatomy';
+const ADRES_DEPO = 'https://github.com/mertuil/Anatomia-Turcica';
 
 /**
  * Dış bağlantı. Yalnız tıklanınca açılır; sayfa kendiliğinden dış istek yapmaz.
  * @param {string} adres
- * @param {string} metin
+ * @param {string} [metin] Verilmezse adresin kendisi (https:// olmadan) yazılır
  */
 function bag(adres, metin) {
-  return el('a', { href: adres, target: '_blank', rel: 'noopener noreferrer' }, metin);
+  return el('a', { href: adres, target: '_blank', rel: 'noopener noreferrer' }, metin ?? adres.replace(/^https:\/\//, ''));
 }
 
 /** @param {string} metin */
@@ -25,66 +32,78 @@ const atif = (metin) => el('blockquote', { sinif: 'atif', lang: 'en' }, metin);
 
 const METIN = {
   tr: {
-    giris: 'Anatomia Turcica, lisansları farklı parçalardan oluşur. Platformun kendi içeriği korunur; başka kaynaklardan türetilen dosyalar o kaynakların lisansını taşır.',
+    giris: 'Anatomia Turcica, lisansları farklı parçalardan oluşur. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; başka kaynaklardan türetilen dosyalar o kaynakların lisansını taşır.',
     modelBaslik: '3B modeller',
     model1: 'İskelet modeli Z-Anatomy\'den türetilmiştir. Z-Anatomy modelleri de BodyParts3D\'den türetilmiştir. İstenen atıflar:',
+    modelNot: 'Z-Anatomy\'nin güncel lisans belgesi BodyParts3D\'nin lisansını CC BY 4.0 olarak yazar; veri tabanının sahibi (DBCLS) lisansını 27 Şubat 2025\'te CC BY 4.0 olarak güncellemiştir.',
     modelLisans: ['Bu sayfadaki model dosyaları (', 'modeller/', ' klasörü) ', ' lisansıyla paylaşılır. Kaynak: '],
     degisiklikBaslik: 'Yapılan değişiklikler',
     degisiklikler: [
       'Kemikler, kaburga kıkırdakları ve dişler seçildi; öbür yapılar bu sürüme alınmadı.',
-      'Nesneler yeniden adlandırıldı: her kemiğe Latince temelli bir kimlik verildi, sağ ve sol ayrıldı.',
+      'Nesneler yeniden adlandırıldı: her yapıya Latince temelli bir kimlik verildi, sağ ve sol ayrıldı.',
       'Kaynaktaki düzenleyiciler (yüzey yumuşatma, ayna, mantıksal kesme) ağlara uygulandı.',
-      'Sternumun üç parçası tek ağda birleştirildi.',
       'Malzemeler kaldırıldı; doku türü (kemik, kıkırdak, diş) köşe rengi olarak yazıldı.',
       'Sağ ve sol eş ağlar tek ağ olarak saklandı; sol taraf aynalanarak çizilir.',
       'Ağlar sıkıştırıldı. Hafif modelde üçgen sayısı ayrıca yaklaşık yarıya indirildi.',
     ],
-    terimBaslik: 'Terimler',
-    terim1: 'Latince ve İngilizce adlar Terminologia Anatomica\'nın ikinci baskısından (TA2) alınmıştır:',
+    terimBaslik: 'Terimler ve yapı verisi',
+    terim1: 'Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy\'nin Terminologia Anatomica (2. baskı, TA2) tablosundan alınır ve FIPAT\'ın TA2 belgesiyle terim terim karşılaştırılır; yazımda FIPAT\'ın belgesi esastır:',
+    veriLisans: ['Yapı listesi, TA2 kimlikleri, Latince ve İngilizce adlar ve model eşlemesi tek bir veri dosyasında durur (', 'veri/yapilar.json', '). Bu dosya Z-Anatomy\'den türetilmiştir ve ', ' lisansıyla, yukarıdaki atıflarla paylaşılır.'],
     terim2: 'TA2\'de tek tek adı geçmeyen yapıların (örneğin üçüncü kaburga ya da parmak kemikleri) Latince ve İngilizce adları, TA2\'deki adlandırma kalıbına göre kurulmuştur. Bu yapıların kartında TA2 kimliği yerine "TA2\'de tekil terimi yok" yazar.',
-    terim3: 'Türkçe adlar platformun kendi içeriğidir.',
+    terim3: ['Türkçe adlar ve kart metinleri platformun kendi içeriğidir; ayrı dosyalarda durur (', 'veri/adlar.json', ', ', 'veri/kartlar.json', ') ve aşağıdaki korumanın kapsamındadır.'],
     yazilimBaslik: 'Yazılım',
     yazilim: [
       ['three.js 0.187.0', 'MIT License. Copyright © 2010-2026 three.js authors.'],
       ['meshoptimizer (meshopt_decoder, three.js ile birlikte gelir)', 'MIT License. Copyright (C) 2016-2026, by Arseny Kapoulkine.'],
     ],
     yazilimNot: ['Lisans metni: ', 'Kitaplıklar bu sitede tutulur; sayfa başka bir sunucudan dosya çekmez.'],
-    icerikBaslik: 'Platformun kendi içeriği',
-    icerik1: '© 2026 Mert Ocak. Tüm hakları saklıdır.',
-    icerik2: 'Kart metinleri, quiz içeriği, arayüz metinleri, görseller, veri dosyaları ve kod yazılı izin olmadan çoğaltılamaz ve yeniden yayımlanamaz; platform kişisel çalışma için ücretsiz kullanılır.',
-    icerik3: 'Bu koruma, yukarıda lisansı ayrıca belirtilen kaynaklardan türetilen dosyaları kapsamaz.',
+    icerikBaslik: 'Platformun kendi içeriği ve kodu',
+    telif: '© 2026 Mert Ocak.',
+    icerikEtiket: 'İçerik: tüm hakları saklıdır.',
+    icerik: 'Kart metinleri, Türkçe adlar, quiz içeriği, görseller, içerik veri dosyaları ve belgeler yazılı izin olmadan çoğaltılamaz, yeniden yayımlanamaz; başka bir uygulamada, kitapta, soru bankasında ya da yapay zekâ eğitim verisinde kullanılamaz. Platform kişisel çalışma için ücretsiz kullanılabilir.',
+    kodEtiket: 'Kod: CC BY-SA 4.0.',
+    kod: ['Sayfanın kodu (HTML, CSS, JavaScript ve içindeki arayüz metinleri), veri şemaları, sınamalar ve veri hattı betikleri ', 'Creative Commons Atıf-AynıLisanslaPaylaş 4.0 Uluslararası', ' lisansıyla paylaşılır. Kaynak gösterilerek kullanılabilir ve değiştirilebilir; değiştirilmiş hâli aynı lisansla paylaşılır. İstenen atıf:'],
+    kodDepo: ['ve kaynak kodunun durduğu depoya bağlantı: ', '.'],
+    kodSinir: 'Kodun lisansı içeriği kapsamaz; korumalı içerik kod dosyalarına yazılmaz, veri dosyalarında durur.',
+    kapsam: 'Bu bölüm, yukarıda lisansı ayrıca belirtilen kaynaklardan türetilen dosyaları kapsamaz.',
     gizlilikBaslik: 'Gizlilik',
     gizlilik: 'Hesap yoktur. Seçtiğin terim dili ve quiz ilerlemen yalnız bu tarayıcıda saklanır; hiçbir yere gönderilmez.',
   },
   en: {
-    giris: 'Anatomia Turcica is made of parts under different licences. The platform\'s own content is protected; files derived from other sources carry the licences of those sources.',
+    giris: 'Anatomia Turcica is made of parts under different licences. The platform\'s own content is protected and its code is shared under CC BY-SA 4.0; files derived from other sources carry the licences of those sources.',
     modelBaslik: '3D models',
     model1: 'The skeleton model is derived from Z-Anatomy. The Z-Anatomy models are in turn derived from BodyParts3D. Requested attributions:',
+    modelNot: 'Z-Anatomy\'s current licence document states the licence of BodyParts3D as CC BY 4.0; the owner of the database (DBCLS) updated its licence to CC BY 4.0 on 27 February 2025.',
     modelLisans: ['The model files on this page (the ', 'modeller/', ' folder) are shared under ', '. Source: '],
     degisiklikBaslik: 'Changes made',
     degisiklikler: [
       'Bones, costal cartilages and teeth were selected; other structures are not included in this version.',
-      'Objects were renamed: each bone received a Latin-based identifier, and right and left were separated.',
+      'Objects were renamed: each structure received a Latin-based identifier, and right and left were separated.',
       'Modifiers in the source (surface subdivision, mirror, boolean cuts) were applied to the meshes.',
-      'The three parts of the sternum were joined into one mesh.',
       'Materials were removed; tissue type (bone, cartilage, tooth) is stored as vertex colour.',
       'Matching right and left meshes are stored once; the left side is drawn mirrored.',
       'Meshes were compressed. In the light model the triangle count was also reduced to about half.',
     ],
-    terimBaslik: 'Terms',
-    terim1: 'Latin and English names are taken from the second edition of Terminologia Anatomica (TA2):',
+    terimBaslik: 'Terms and structure data',
+    terim1: 'Latin and English names and TA2 identifiers are taken from Z-Anatomy\'s table of Terminologia Anatomica (2nd edition, TA2) and compared term by term with FIPAT\'s TA2 document; where they differ, the spelling of the FIPAT document is used:',
+    veriLisans: ['The list of structures, the TA2 identifiers, the Latin and English names and the model mapping are kept in one data file (', 'veri/yapilar.json', '). This file is derived from Z-Anatomy and is shared under ', ' with the attributions above.'],
     terim2: 'For structures that TA2 does not list individually (for example the third rib or the bones of the digits), the Latin and English names are built on the naming pattern used in TA2. The cards of these structures show "No individual term in TA2" instead of a TA2 ID.',
-    terim3: 'Turkish names are the platform\'s own content.',
+    terim3: ['Turkish names and card texts are the platform\'s own content; they are kept in separate files (', 'veri/adlar.json', ', ', 'veri/kartlar.json', ') and are covered by the protection below.'],
     yazilimBaslik: 'Software',
     yazilim: [
       ['three.js 0.187.0', 'MIT License. Copyright © 2010-2026 three.js authors.'],
       ['meshoptimizer (meshopt_decoder, shipped with three.js)', 'MIT License. Copyright (C) 2016-2026, by Arseny Kapoulkine.'],
     ],
     yazilimNot: ['Licence text: ', 'The libraries are hosted on this site; the page fetches nothing from other servers.'],
-    icerikBaslik: 'The platform\'s own content',
-    icerik1: '© 2026 Mert Ocak. All rights reserved.',
-    icerik2: 'Card texts, quiz content, interface texts, images, data files and code may not be reproduced or republished without written permission; the platform is free to use for personal study.',
-    icerik3: 'This protection does not cover the files derived from the sources whose licences are stated above.',
+    icerikBaslik: 'The platform\'s own content and code',
+    telif: '© 2026 Mert Ocak.',
+    icerikEtiket: 'Content: all rights reserved.',
+    icerik: 'Card texts, Turkish names, quiz content, images, content data files and documents may not be reproduced or republished without written permission; they may not be used in another application, a book, a question bank or as training data for artificial intelligence. The platform may be used free of charge for personal study.',
+    kodEtiket: 'Code: CC BY-SA 4.0.',
+    kod: ['The code of the page (HTML, CSS, JavaScript and the interface texts in it), the data schemas, the tests and the data pipeline scripts are shared under the ', 'Creative Commons Attribution-ShareAlike 4.0 International', ' licence. The code may be used and modified with attribution; modified versions are shared under the same licence. Requested attribution:'],
+    kodDepo: ['and a link to the repository that holds the source code: ', '.'],
+    kodSinir: 'The licence of the code does not cover the content; protected content is not written into code files and is kept in data files.',
+    kapsam: 'This section does not cover the files derived from the sources whose licences are stated above.',
     gizlilikBaslik: 'Privacy',
     gizlilik: 'There are no accounts. Your chosen term language and your quiz progress are stored only in this browser; they are not sent anywhere.',
   },
@@ -98,6 +117,7 @@ const METIN = {
 export function kaynaklarSayfasi(dil, t) {
   const m = METIN[dil] ?? METIN.tr;
   const liste = (/** @type {string[]} */ maddeler) => el('ul', {}, ...maddeler.map((x) => el('li', {}, x)));
+  const kod = (/** @type {string} */ metin) => el('code', {}, metin);
 
   return el(
     'article',
@@ -110,34 +130,29 @@ export function kaynaklarSayfasi(dil, t) {
     el('p', {}, m.model1),
     atif(ATIF_Z_ANATOMY),
     atif(ATIF_BODYPARTS3D),
-    el(
-      'p',
-      {},
-      m.modelLisans[0],
-      el('code', {}, m.modelLisans[1]),
-      m.modelLisans[2],
-      bag('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0'),
-      m.modelLisans[3],
-      bag('https://github.com/Z-Anatomy/Models-of-human-anatomy', 'github.com/Z-Anatomy/Models-of-human-anatomy'),
-      '.',
-    ),
+    el('p', { sinif: 'soluk kucuk' }, m.modelNot),
+    el('p', {}, m.modelLisans[0], kod(m.modelLisans[1]), m.modelLisans[2], bag(ADRES_CC_BY_SA, 'CC BY-SA 4.0'), m.modelLisans[3], bag(ADRES_Z_ANATOMY), '.'),
     el('h3', {}, m.degisiklikBaslik),
     liste(m.degisiklikler),
 
     el('h2', {}, m.terimBaslik),
     el('p', {}, m.terim1),
     atif(ATIF_TA2),
+    el('p', {}, m.veriLisans[0], kod(m.veriLisans[1]), m.veriLisans[2], bag(ADRES_CC_BY_SA, 'CC BY-SA 4.0'), m.veriLisans[3]),
     el('p', {}, m.terim2),
-    el('p', {}, m.terim3),
+    el('p', {}, m.terim3[0], kod(m.terim3[1]), m.terim3[2], kod(m.terim3[3]), m.terim3[4]),
 
     el('h2', {}, m.yazilimBaslik),
     el('ul', {}, ...m.yazilim.map(([ad, lisans]) => el('li', {}, el('strong', {}, ad), el('br', {}), el('span', { lang: 'en' }, lisans)))),
     el('p', {}, m.yazilimNot[0], el('a', { href: 'kitaplik/three/LICENSE', target: '_blank', rel: 'noopener' }, 'kitaplik/three/LICENSE'), '. ', m.yazilimNot[1]),
 
     el('h2', {}, m.icerikBaslik),
-    el('p', {}, el('strong', {}, m.icerik1)),
-    el('p', {}, m.icerik2),
-    el('p', {}, m.icerik3),
+    el('p', {}, el('strong', {}, m.telif)),
+    el('p', {}, el('strong', {}, m.icerikEtiket), ' ', m.icerik),
+    el('p', {}, el('strong', {}, m.kodEtiket), ' ', m.kod[0], bag(ADRES_CC_BY_SA, m.kod[1]), m.kod[2]),
+    atif(ATIF_KOD),
+    el('p', {}, m.kodDepo[0], bag(ADRES_DEPO), m.kodDepo[1], ' ', m.kodSinir),
+    el('p', {}, m.kapsam),
 
     el('h2', {}, m.gizlilikBaslik),
     el('p', {}, m.gizlilik),

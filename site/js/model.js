@@ -67,7 +67,7 @@ export async function modelCoz(tampon) {
 export function aglariTopla(kok) {
   /** @type {Map<string, THREE.Mesh>} */
   const aglar = new Map();
-  kok.traverse((nesne) => {
+  kok.traverse((/** @type {THREE.Object3D} */ nesne) => {
     const ag = /** @type {THREE.Mesh} */ (nesne);
     if (!ag.isMesh) return;
     /** @type {THREE.Object3D | null} */
@@ -111,7 +111,7 @@ export async function modelleriYukle(adresler, ilerleme) {
  */
 export function modelBirak(kok) {
   const birakilan = new Set();
-  kok.traverse((nesne) => {
+  kok.traverse((/** @type {THREE.Object3D} */ nesne) => {
     const ag = /** @type {THREE.Mesh} */ (nesne);
     if (ag.isMesh && !birakilan.has(ag.geometry)) {
       birakilan.add(ag.geometry);

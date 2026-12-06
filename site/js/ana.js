@@ -13,7 +13,7 @@ import { kaynaklarSayfasi } from './kaynaklar.js';
 import { modelleriYukle } from './model.js';
 import { QuizArayuz } from './quiz-arayuz.js';
 import { Sahne } from './sahne.js';
-import { TERIM_DILLERI, dizinKur, kapsananAglar, kapsananYapilar, yapiAdi, yapiAglari, yapilariYukle } from './veri.js';
+import { TERIM_DILLERI, dizinKur, kapsananAglar, kapsananYapilar, veriYukle, yapiAdi, yapiAglari } from './veri.js';
 
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
@@ -23,7 +23,7 @@ import { TERIM_DILLERI, dizinKur, kapsananAglar, kapsananYapilar, yapiAdi, yapiA
 
 const sorgu = new URLSearchParams(location.search);
 const arayuzDili = arayuzDiliOku(location.search);
-/** Taslak görünümü: onaylanmamış kayıtlar da gösterilir (geliştirme ve onay için). */
+/** Taslak görünümü: denetlenmemiş adlar ve onaylanmamış içerik de gösterilir (geliştirme ve onay için). */
 const taslak = sorgu.get('taslak') === '1';
 const t = ceviriOlustur(arayuzDili);
 document.documentElement.lang = arayuzDili;
@@ -89,13 +89,14 @@ async function basla() {
   /** @type {TerimDili} */
   let terimDili = (() => {
     const d = depoOku('terimDili', 'la');
-    return TERIM_DILLERI.includes(d) ? d : 'la';
+    return /** @type {TerimDili} */ (TERIM_DILLERI.includes(d) ? d : 'la');
   })();
   /** @type {Kip} */
   let kip = 'gezinti';
   /** Seçili kayıt; taraf null ise iki taraf birden. @type {{ yapi: Yapi, taraf: 'sag' | 'sol' | null } | null} */
   let secim = null;
   let kartDaraltilmis = false;
+  /** @type {string} */
   let duzey = AYAR.ilkDuzey;
   let modelYukleniyor = false;
 
@@ -125,7 +126,8 @@ async function basla() {
   }
   const gorunum = new Gorunum(sahne);
 
-  const yapilar = await yapilariYukle(surumlu(varlikAdresi(AYAR.veriTabani, 'yapilar.json')));
+  const veriAdresi = (/** @type {string} */ dosya) => surumlu(varlikAdresi(AYAR.veriTabani, dosya));
+  const yapilar = await veriYukle({ yapilar: veriAdresi('yapilar.json'), adlar: veriAdresi('adlar.json'), kartlar: veriAdresi('kartlar.json') });
   const dizin = dizinKur(yapilar, taslak);
   const aramaVerisi = aramaDizini(dizin.gorunur);
   const quizDisi = new Set(AYAR.quizDisi);
@@ -153,7 +155,7 @@ async function basla() {
     dilSecici.append(dugme);
   }
 
-  const menuDugme = el('button', { type: 'button', sinif: 'simgeDugme', id: 'menuDugme', 'aria-label': t('menu'), title: t('menu'), 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'menu', onclick: () => menuAc(menu.hidden) }, simge('menu'));
+  const menuDugme = el('button', { type: 'button', sinif: 'simgeDugme', id: 'menuDugme', 'aria-label': t('menu'), title: t('menu'), 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'menu', onclick: () => menuAc(Boolean(menu.hidden)) }, simge('menu'));
   const menu = el('nav', { id: 'menu', sinif: 'menu', 'aria-label': t('menu'), hidden: true });
 
   doldur(
@@ -224,7 +226,7 @@ async function basla() {
   // -------------------------------------------------------------------------
 
   if (taslak) {
-    bant.textContent = t('bant.taslak', { onayli: dizin.onayli, toplam: dizin.toplam });
+    bant.textContent = t('bant.taslak', { yayinda: dizin.adYayinda, tr: dizin.trOnayli, toplam: dizin.toplam });
     bant.classList.add('taslak');
     bant.hidden = false;
   } else if (!dizin.secilebilir.length) {

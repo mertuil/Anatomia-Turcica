@@ -1,0 +1,35 @@
+{
+  "surum": 1,
+  "haklar": "Örnek dosya. Buradaki adlar yalnız biçimi göstermek içindir.",
+  "kaliplar": [
+    {
+      "id": "costa",
+      "ad": "Kaburgalar",
+      "ornek": "Costa III",
+      "aciklama": "Ad, TA2'deki 1107 Costa prima (eş anlamlısı Costa I; İngilizce First rib, Rib 1) örneğine göre kuruldu.",
+      "dogrulandi": false
+    }
+  ],
+  "adlar": [
+    { "id": "ossa_membri_inferioris", "tr": "Örnek grup adı", "dogrulandi": false },
+    {
+      "id": "femur",
+      "tr": "Örnek Türkçe ad",
+      "dogrulandi": true,
+      "esanlam": { "la": ["Femur"], "tr": ["Örnek eş anlamlı"] },
+      "kitle": ["tip", "fzt"],
+      "not": "Örnek düzenleme notu; yayınlanmaz."
+    },
+    {
+      "id": "costa_3",
+      "kalip": "costa",
+      "la": "Costa III",
+      "en": "Third rib",
+      "yakinTa2": 1118,
+      "tr": "Örnek Türkçe ad",
+      "dogrulandi": false,
+      "esanlam": { "en": ["Rib 3"] }
+    },
+    { "id": "atlas", "kisa": "C1", "dogrulandi": false }
+  ]
+}

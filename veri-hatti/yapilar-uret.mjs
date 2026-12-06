@@ -1,0 +1,130 @@
+// @ts-check
+// Yapı dosyasını üretir: site/veri/yapilar.json
+//
+// Kullanım (depo kökünde):  npm run uret      ya da      node veri-hatti/yapilar-uret.mjs
+//
+// Girdi:
+//   veri-hatti/yapilar/*.csv            Yapı tabloları (sistem başına bir dosya): kimlik, TA2 kimliği, tür,
+//                                       sistem, bölge, üst başlık, taraf, model dosyası
+//   veri-hatti/terimler/ta2-fipat.csv   FIPAT'ın TA2 belgesinden okunarak doğrulanmış terimler (ta2, la,
+//                                       la_esanlam, en, en_us, en_esanlam, diger, sayfa)
+//   veri-hatti/terimler/ta2-zanatomy.csv  Z-Anatomy'nin TA2 tablosundan alınan, henüz doğrulanmamış terimler
+//
+// Kural (belgeler/KARARLAR.md, 36, 46 ve 47): TA2 kimliği olan yapının Latince ve İngilizce adı,
+// kimlik FIPAT tablosundaysa oradan alınır ve kayıt "denetlendi" sayılır; değilse Z-Anatomy'nin
+// tablosundan alınır ve denetlenmemiş kalır (yalnız taslak görünümünde görünür). TA2'de tekil
+// terimi olmayan yapının (ta2 boş) adı bu dosyaya girmez; kalıpla kurulur ve kendi içerik
+// dosyamızda (site/veri/adlar.json) durur.
+//
+// Çıktı Z-Anatomy'den türetilmiştir ve CC BY-SA 4.0 ile paylaşılır. Dosya elle düzenlenmez;
+// "npm run dogrula" dosyanın bu betiğin çıktısıyla aynı olduğunu denetler.
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { csvOku, listeAyir } from './ortak.mjs';
+
+const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+export const YAPI_DOSYASI = 'site/veri/yapilar.json';
+export const YAPI_TABLOLARI = 'veri-hatti/yapilar';
+export const FIPAT_TABLOSU = 'veri-hatti/terimler/ta2-fipat.csv';
+export const ZANATOMY_TABLOSU = 'veri-hatti/terimler/ta2-zanatomy.csv';
+
+/** Tabloların dosyadaki sırası; listede olmayanlar sona, abece sırasıyla eklenir. */
+const SIRA = ['iskelet', 'eklem', 'kas', 'arter', 'ven', 'sinir', 'lenf', 'organ', 'duyu'];
+
+export const LISANS = 'CC BY-SA 4.0';
+export const ATIF = 'Yapı listesi, TA2 kimlikleri, Latince ve İngilizce adlar ve model eşlemesi Z-Anatomy\'den türetilmiştir: '
+  + '"Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0" ve '
+  + '"BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan". '
+  + 'Adların yazımı FIPAT\'ın Terminologia Anatomica (2. baskı, 2019) belgesiyle karşılaştırılmıştır.';
+
+/**
+ * Z-Anatomy tablosundaki adı sadeleştirir: Z-Anatomy'nin eklediği parantezi atar.
+ * @param {string} ad
+ */
+export function zAnatomyAdi(ad) {
+  return ad.replace(/\s*\([^)]*\)\s*$/u, '').replace(/\s+/gu, ' ').trim();
+}
+
+/** @returns {string[]} Yapı tablolarının adları (uzantısız), dosyadaki sırayla */
+export function tabloAdlari() {
+  const klasor = path.join(kok, YAPI_TABLOLARI);
+  const adlar = readdirSync(klasor).filter((d) => d.endsWith('.csv')).map((d) => d.slice(0, -4));
+  const sira = (/** @type {string} */ ad) => (SIRA.includes(ad) ? SIRA.indexOf(ad) : SIRA.length);
+  return adlar.sort((a, b) => sira(a) - sira(b) || a.localeCompare(b));
+}
+
+/**
+ * Yapı tablolarını okur.
+ * @returns {{ tablo: string, satir: Record<string, string> }[]}
+ */
+export function tablolariOku() {
+  return tabloAdlari().flatMap((tablo) => csvOku(readFileSync(path.join(kok, YAPI_TABLOLARI, `${tablo}.csv`), 'utf8'))
+    .map((satir) => ({ tablo, satir })));
+}
+
+/**
+ * Yapı dosyasının içeriğini kurar.
+ * @returns {{ dosya: { surum: number, lisans: string, atif: string, yapilar: any[] }, metin: string, hatalar: string[] }}
+ */
+export function yapilariUret() {
+  /** @type {string[]} */
+  const hatalar = [];
+  const fipat = new Map(csvOku(readFileSync(path.join(kok, FIPAT_TABLOSU), 'utf8')).map((t) => [Number(t.ta2), t]));
+  const zYolu = path.join(kok, ZANATOMY_TABLOSU);
+  const zanatomy = new Map(existsSync(zYolu) ? csvOku(readFileSync(zYolu, 'utf8')).map((t) => [Number(t.ta2), t]) : []);
+
+  /** @type {any[]} */
+  const yapilar = [];
+  for (const { tablo, satir: s } of tablolariOku()) {
+    const yer = `${tablo}.csv: ${s.id}`;
+    const ta2 = s.ta2 === '' ? null : Number(s.ta2);
+    if (ta2 !== null && !(Number.isInteger(ta2) && ta2 > 0)) hatalar.push(`${yer}: TA2 kimliği "${s.ta2}" sayı değil`);
+    /** @type {Record<string, unknown>} */
+    const y = { id: s.id, ta2, tur: s.tur, sistem: s.sistem };
+    if (s.bolge) y.bolge = s.bolge;
+    if (s.alt_bolge) y.altBolge = s.alt_bolge;
+    y.ust = s.ust || null;
+    y.taraf = s.taraf;
+
+    let denetlendi = false;
+    if (ta2 !== null) {
+      const f = fipat.get(ta2);
+      const z = zanatomy.get(ta2);
+      if (f) {
+        denetlendi = true;
+        y.ad = { la: f.la, en: f.en };
+        const la = listeAyir(f.la_esanlam);
+        // İngilizce ad TA2'nin Birleşik Krallık sütunudur (Z-Anatomy tablosu da onu izler); ABD yazımı
+        // farklıysa eş anlamlıların başına eklenir (en_us sütunu yalnız farklı olduğunda doludur).
+        const en = [...new Set([...listeAyir(f.en_us), ...listeAyir(f.en_esanlam)])].filter((ad) => ad !== f.en);
+        if (la.length || en.length) y.esanlam = { ...(la.length ? { la } : {}), ...(en.length ? { en } : {}) };
+      } else if (z) {
+        y.ad = { la: zAnatomyAdi(z.la), en: zAnatomyAdi(z.en) };
+      } else {
+        hatalar.push(`${yer}: TA2 ${ta2} ne FIPAT tablosunda ne Z-Anatomy tablosunda var`);
+      }
+    }
+    if (s.model) {
+      y.model = { dosya: s.model, aglar: s.taraf === 'cift' ? [`${s.id}_sag`, `${s.id}_sol`] : [s.id] };
+    }
+    y.denetlendi = denetlendi;
+    yapilar.push(y);
+  }
+
+  const dosya = { surum: 2, lisans: LISANS, atif: ATIF, yapilar };
+  const satirlar = yapilar.map((y) => `    ${JSON.stringify(y)}`).join(',\n');
+  const metin = `{\n  "surum": ${dosya.surum},\n  "lisans": ${JSON.stringify(LISANS)},\n  "atif": ${JSON.stringify(ATIF)},\n  "yapilar": [\n${satirlar}\n  ]\n}\n`;
+  return { dosya, metin, hatalar };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { dosya, metin, hatalar } = yapilariUret();
+  for (const h of hatalar) console.error(`HATA: ${h}`);
+  if (hatalar.length) process.exit(1);
+  writeFileSync(path.join(kok, YAPI_DOSYASI), metin);
+  const denetli = dosya.yapilar.filter((y) => y.denetlendi).length;
+  const adsiz = dosya.yapilar.filter((y) => y.ta2 === null).length;
+  console.log(`${YAPI_DOSYASI}: ${dosya.yapilar.length} kayıt; FIPAT'la denetlenmiş ${denetli}, denetlenmemiş ${dosya.yapilar.length - denetli - adsiz}, TA2'de tekil terimi olmayan ${adsiz}`);
+}

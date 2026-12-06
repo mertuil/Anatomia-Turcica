@@ -2,6 +2,8 @@
 
 Model ve terim verisinin ham kaynaktan yayınlanan dosyalara nasıl dönüştüğünü anlatır. Hat her zaman yeniden çalıştırılabilir olmalıdır: ham dosyalar depoya girmez, onları işleyen adımlar ve betikler girer.
 
+Ham dosyalar depo kökündeki `ham/` klasöründe durur. Betikler bir çalışma kopyasında (git worktree) çalışıyorsa ve orada `ham/` yoksa ana kopyadaki klasörü kullanır; `HAM` ortam değişkeniyle başka bir klasör gösterilebilir.
+
 ## Kaynaklar
 
 | Kaynak | Adres | Ne için |
@@ -17,7 +19,7 @@ Model ve terim verisinin ham kaynaktan yayınlanan dosyalara nasıl dönüştü�
 | `ham/z-anatomy/indirilen/` | `Z-Anatomy.zip`, `TA2.csv`, deponun `Readme.md` ve `License.txt` dosyaları, işleme kimliği (`ISLEME.txt`) |
 | `ham/z-anatomy/acik/Z-Anatomy/` | Açılmış şablon; model `Startup.blend` dosyasıdır |
 | `ham/z-anatomy/envanter/` | Envanter çıktıları (`nesneler.csv`, `nesneler.json`, `koleksiyonlar.txt`) |
-| `ham/z-anatomy/disa-aktarim/` | Sıkıştırılmamış `iskelet.glb` ve dışa aktarım raporu |
+| `ham/z-anatomy/disa-aktarim/` | Sıkıştırılmamış modeller (`iskelet.glb` gibi) ve dışa aktarım raporları |
 | `ham/ta2/` | FIPAT'ın TA2 belgeleri; okumak için çizilen sayfa ve satır görüntüleri |
 | `ham/npm/` | three.js paketi (`three-0.187.0.tgz`) |
 
@@ -56,7 +58,7 @@ Komutlar depo kökünde çalıştırılır. Blender 4.4.0 ve Node.js 22 ile dene
    /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec ham/z-anatomy/acik/Z-Anatomy/Startup.blend --python veri-hatti/envanter.py -- --cikti ham/z-anatomy/envanter
    ```
 
-3. **Eşle.** Her nesne bir yapı kimliğine bağlanır: `veri-hatti/esleme/iskelet-esleme.csv`. Sütunlar: `z_anatomy_adi` (soneksiz nesne adı), `islem` (`al`, `birlestir`, `disarida`), `yapi_id`, `taraf` (`cift`, `tek`), `z_anatomy_ta2` (Z-Anatomy tablosundaki kimlik; yalnız karşılaştırma için), `not`. Dışarıda bırakılan her nesnenin gerekçesi `not` sütununda yazar. Tablo elle düzenlenir; yeni bir sistem eklenirken yeni bir tablo açılır.
+3. **Eşle.** Her nesne bir yapı kimliğine bağlanır. Her model dosyasının kendi tablosu vardır ve tablonun adı model adıyla başlar: `veri-hatti/esleme/iskelet-esleme.csv`. Sütunlar: `z_anatomy_adi` (soneksiz nesne adı), `islem` (`al`, `birlestir`, `disarida`), `yapi_id`, `taraf` (`cift`, `tek`), `z_anatomy_ta2` (Z-Anatomy tablosundaki kimlik), `not`. Dışarıda bırakılan her nesnenin gerekçesi `not` sütununda yazar. Yeni bir sistem eklenirken yeni bir tablo açılır.
 4. **Lisans süzgeci.** `LISANSLAR.md` içindeki tabloya göre lisansı belirsiz ya da ticari olmayan parçalar eşleme tablosuna alınmaz. İskelet modelinde böyle parça yoktur.
 5. **Dışa aktar.** Eşleme tablosundaki yapılar tek bir GLB'ye yazılır; her yapı ayrı bir ağdır.
 
@@ -65,16 +67,18 @@ Komutlar depo kökünde çalıştırılır. Blender 4.4.0 ve Node.js 22 ile dene
    ```
 
    - Değiştiriciler uygulanır, nesne dönüşümü ağın içine işlenir.
-   - Ağ adlarında yalnız küçük harf, rakam ve alt çizgi kullanılır (`femur_sag`, `femur_sol`, `sternum`). three.js, GLB yüklerken düğüm adlarındaki nokta ve boşluk gibi karakterleri değiştirebildiği için ada tek başına güvenilmez; yapı kimliği ve taraf ayrıca düğümün ek bilgisine (glTF `extras`: `yapi`, `taraf`) yazılır.
+   - Ağ adlarında yalnız küçük harf, rakam ve alt çizgi kullanılır (`femur_sag`, `femur_sol`, `corpus_sterni`). three.js, GLB yüklerken düğüm adlarındaki nokta ve boşluk gibi karakterleri değiştirebildiği için ada tek başına güvenilmez; yapı kimliği ve taraf ayrıca düğümün ek bilgisine (glTF `extras`: `yapi`, `taraf`) yazılır.
    - Sağ ve sol aynı ağ verisini paylaşıyorsa sol taraf, sağın ağını orta düzleme göre aynalayan bir düğüm olarak yazılır (110 çift).
    - Malzemeler kaldırılır; kemik, kıkırdak, diş tacı ve diş kökü ayrımı köşe rengi (`COLOR_0`) olarak saklanır.
    - Eksenler: X hastanın solu, Y yukarı, Z ön. Birim metredir; iskelet yaklaşık 1,70 m boyundadır.
-   - Çıktının yanına bir rapor yazılır (`iskelet-rapor.json`): 145 yapı, 256 ağ, 678.359 üçgen.
+   - Çıktının yanına bir rapor yazılır (`iskelet-rapor.json`): 147 yapı, 258 ağ, 678.359 üçgen.
 6. **Sadeleştir ve sıkıştır.** gltfpack ile iki ayrıntı düzeyi üretilir (`npm install` gltfpack'i kurar).
 
    ```bash
-   bash veri-hatti/sikistir.sh
+   bash veri-hatti/sikistir.sh iskelet 0.5
    ```
+
+   İlk değer model adı, ikincisi hafif düzeyde bırakılacak üçgen oranıdır.
 
    - `site/modeller/iskelet-ayrintili.glb`: sadeleştirme yok, 1,85 MB.
    - `site/modeller/iskelet-hafif.glb`: üçgen sayısı yarıya indirilmiş, 1,04 MB. İlk açılışta bu yüklenir.
@@ -86,38 +90,56 @@ Komutlar depo kökünde çalıştırılır. Blender 4.4.0 ve Node.js 22 ile dene
    npm run dogrula
    ```
 
-## Terim hattı
+## Terim ve yapı verisi hattı
 
-Latince ve İngilizce adların kaynağı FIPAT'ın TA2 belgeleridir; tek tek terimler kamu malı olduğu için bu adlar kendi veri dosyalarımıza girebilir. Z-Anatomy'nin `TA2.csv` tablosu CC BY-SA lisanslıdır ve yalnız iki iş için kullanılır: model nesnelerini TA2 kimliklerine eşlemek ve elle geçirilen tabloyu karşılaştırmak.
+Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan alınır. Bir sistemin adları yayına girmeden önce FIPAT'ın TA2 belgesiyle terim terim karşılaştırılır; iki kaynak ayrıştığında FIPAT'taki yazım geçerlidir (`KARARLAR.md`, 36 ve 46. kararlar). Yapı dosyası (`site/veri/yapilar.json`) tablolardan üretilir ve elle düzenlenmez.
 
-1. **Oku.** Gereken sayfa ya da satır görüntüye çevrilir ve okunur. Betikler yalnız çizer; metin çıkarmaz (macOS, PDFKit).
+| Dosya | İçerik | Nasıl oluşur |
+|---|---|---|
+| `veri-hatti/yapilar/<sistem>.csv` | Yapı tablosu: `id`, `ta2`, `tur`, `sistem`, `bolge`, `alt_bolge`, `ust`, `taraf`, `model` | Eşleme tablosundan yola çıkılarak yazılır |
+| `veri-hatti/terimler/ta2-zanatomy.csv` | Z-Anatomy tablosundaki yazım: `ta2`, `la`, `en` | `node veri-hatti/zanatomy-terimler.mjs` |
+| `veri-hatti/terimler/ta2-fipat.csv` | FIPAT belgesinden okunan terimler: `ta2`, `la`, `la_esanlam`, `en`, `en_us`, `en_esanlam`, `diger`, `sayfa` | Okunarak yazılır |
+| `veri-hatti/terimler/ta2-duzeltme.csv` | Düzeltme tablosu: iki kaynak arasındaki farklar | `npm run terim` |
+| `site/veri/yapilar.json` | Yayınlanan yapı dosyası (CC BY-SA 4.0) | `npm run uret` |
+
+1. **Yapı tablosu.** Her sistem için bir tablo açılır (`veri-hatti/yapilar/iskelet.csv` gibi). Satır sırası dosyadaki anatomik sıradır. `model` sütunu yapının ağlarının durduğu model dosyasının adıdır; grup başlıklarında boştur. Ağ adları kimlikten türetilir (`<id>_sag`, `<id>_sol`; tek yapıda `<id>`).
+2. **Z-Anatomy terimleri.** Tablolarda geçen TA2 kimliklerinin adları Z-Anatomy'nin tablosundan, yazımı değiştirilmeden çıkarılır. Yıldızlı kimlikler (`906*11` gibi) TA2 terimi olmadığı için alınmaz.
+
+   ```bash
+   node veri-hatti/zanatomy-terimler.mjs
+   ```
+
+3. **FIPAT belgesinden oku.** Gereken sayfa ya da satır görüntüye çevrilir ve okunur. Betikler yalnız çizer; metin çıkarmaz, korumayı kaldırmaz (macOS, PDFKit). İlki sayfayı, ikincisi TA2 kimliğine göre yalnız o satırı çizer:
 
    ```bash
    swift veri-hatti/ta2-sayfa.swift ham/ta2/FIPAT-TA2-Part-2.pdf ham/ta2/sayfalar/p2 1 10
    ```
 
-   Buradaki sayılar PDF'in sıra numarasıdır; sayfanın altında basılı numaradan farklı olabilir. İkinci betik TA2 kimliğine göre satırı bulup yalnız o satırı çizer:
-
    ```bash
    swift veri-hatti/ta2-satir.swift ham/ta2/FIPAT-TA2-Part-2.pdf ham/ta2/satirlar/kemik 1360 1390 1031-1070
    ```
 
-2. **Yaz.** Okunan terimler `veri-hatti/terimler/ta2-fipat.csv` tablosuna elle geçirilir. Sütunlar: `ta2`, `la`, `la_esanlam`, `en`, `en_esanlam`, `diger`, `sayfa`. Birden çok eş anlamlı noktalı virgülle ayrılır. Tabloda şu an iskelet için gereken 114 satır vardır.
-3. **Karşılaştır.** Tablo, yazım yanlışlarını yakalamak için Z-Anatomy'nin tablosuyla karşılaştırılır. Her fark FIPAT belgesine yeniden bakılarak karara bağlanır; Z-Anatomy bazı adları değiştirdiği için her fark yanlış değildir. Z-Anatomy tablosundan kendi dosyalarımıza veri aktarılmaz.
+4. **Yaz.** Okunan terimler `veri-hatti/terimler/ta2-fipat.csv` tablosuna geçirilir. Birden çok eş anlamlı noktalı virgülle ayrılır. `en` belgenin Birleşik Krallık İngilizcesi sütunudur (Z-Anatomy'nin tablosu da onu izler); `en_us` yalnız ABD yazımı farklıysa doldurulur ve yayında eş anlamlı olarak kabul edilir.
+5. **Karşılaştır.** Düzeltme tablosu üretilir. Her fark FIPAT belgesine yeniden bakılarak doğrulanır; okuma yanlışı çıkarsa FIPAT tablosu düzeltilir. Fark türleri: `parantez` (Z-Anatomy ada parantez eklemiş), `harf` (büyük-küçük harf, boşluk, kısa çizgi), `esanlamli` (Z-Anatomy satırdaki eş anlamlıyı yazmış), `yazim` (yazım ya da terim farkı).
 
    ```bash
-   node veri-hatti/terim-karsilastir.mjs
+   npm run terim
    ```
 
-4. **Yapı dosyası.** `site/veri/yapilar.json` bir kez `veri-hatti/yapilar-baslat.mjs` ile üretildi. Artık asıl kaynak bu dosyadır: düzeltmeler ve onaylar orada yapılır, betik var olan dosyanın üzerine yazmaz. Yeni yapı eklenirken kayıt elle yazılır; Latince ad terim tablosundaki satırla birebir aynı olmalıdır (`npm run dogrula` denetler).
-5. **TA2'de tekil terimi olmayan yapılar.** Kayıtta `ta2` boş bırakılır; ad TA2'deki kalıba göre kurulur ve hangi terime dayandığı `not` alanına yazılır (`KARARLAR.md`, 24. karar).
-6. **Türkçe adlar.** Önce taslak olarak yazılır, sonra sahibinin onayına tek bir tablo hâlinde sunulur. Tablo veri dosyasından üretilir:
+6. **Üret.** Yapı dosyası yeniden yazılır. TA2 kimliği FIPAT tablosunda bulunan yapının adı ve eş anlamlıları oradan alınır ve kayıt denetlenmiş sayılır (`denetlendi: true`). Kimliği henüz FIPAT tablosunda olmayan yapının adı Z-Anatomy'nin tablosundan gelir (eklenen parantez atılır) ve denetlenmemiş kalır; yalnız taslak görünümünde (`?taslak=1`) görünür.
 
    ```bash
-   node veri-hatti/ad-tablosu.mjs
+   npm run uret
    ```
 
-   Çıktı `belgeler/AD-ONAY-TABLOSU.md` dosyasıdır. Onaylanmayan ad yayınlanmaz.
+7. **TA2'de tekil terimi olmayan yapılar.** Yapı tablosunda `ta2` boş bırakılır. Ad, TA2'deki kalıba göre kurulur ve kendi içerik dosyamızda durur (`site/veri/adlar.json`: `kalip`, `la`, `en`, `yakinTa2`). Kalıbı sahibi onaylar (`KARARLAR.md`, 47 ve 51. kararlar). Tabloda karşılığı olmayan ve bir kalıba oturmayan nesneye ad uydurulmaz; listesi sahibine sorulur.
+8. **Türkçe adlar.** `site/veri/adlar.json` içine taslak olarak yazılır, sonra sahibinin onayına tek bir tablo hâlinde sunulur. Onaylanmayan ad yayınlanmaz.
+
+   ```bash
+   npm run ad-tablosu
+   ```
+
+   Çıktı `belgeler/AD-ONAY-TABLOSU.md` dosyasıdır.
 
 ## Kitaplık
 
@@ -137,7 +159,13 @@ npm test
 npm run dogrula
 ```
 
-Yayına `site/` klasörünün kendisi değil, yalnız onaylı kayıtları taşıyan kopyası çıkar (`KARARLAR.md`, 29. karar). Kopya boş bir klasöre üretilir:
+Kod, JSDoc ve `// @ts-check` ile yazılır; toplu tip denetimi TypeScript'le yapılır (yalnız geliştirme aracıdır, yayına girmez). three.js depoda kaynak olarak durduğu için kitaplığın adları `tipler/three.d.ts` içinde "any" olarak bildirilir; bu dosya `node veri-hatti/three-tipleri.mjs` ile üretilir.
+
+```bash
+npm run tip
+```
+
+Yayına `site/` klasörünün kendisi değil, taslaklardan arındırılmış kopyası çıkar (`KARARLAR.md`, 42. karar): denetlenmemiş adlar, onaylanmamış Türkçe adlar, onaylanmamış kart metinleri ve düzenleme notları kopyaya girmez. Kopya boş bir klasöre üretilir:
 
 ```bash
 node veri-hatti/yayin-verisi.mjs /tmp/anatomia-turcica-yayin
@@ -145,4 +173,4 @@ node veri-hatti/yayin-verisi.mjs /tmp/anatomia-turcica-yayin
 
 ## Dosyaların lisansı
 
-Z-Anatomy modellerinden türetilen dosyalar ve `TA2.csv` tablosundan türetilen eşleme tabloları CC BY-SA 4.0 ile paylaşılır ve kendi içeriğimizle aynı dosyada bulunmaz. Ayrıntı ve yapılan değişiklikler `LISANSLAR.md` dosyasındadır.
+Z-Anatomy modellerinden türetilen dosyalar ile `TA2.csv` tablosundan türetilen tablolar (eşleme tabloları, yapı tabloları, terim tabloları ve yapı dosyası) CC BY-SA 4.0 ile paylaşılır ve kendi içeriğimizle aynı dosyada bulunmaz. Betikler de CC BY-SA 4.0 lisanslıdır (`KARARLAR.md`, 56. karar). Ayrıntı ve yapılan değişiklikler `LISANSLAR.md` dosyasındadır.

@@ -1,6 +1,7 @@
 // @ts-check
 // Sınamaların ortak örnek kayıtları. Bunlar yalnız mantığı sınamak içindir;
-// yayınlanan veri site/veri/yapilar.json dosyasındadır.
+// yayınlanan veri site/veri/ altındadır. Kayıtlar, üç veri dosyası
+// birleştirildikten sonraki biçimdedir (site/js/veri.js, Yapi).
 
 /** @typedef {import('../site/js/veri.js').Yapi} Yapi */
 
@@ -21,7 +22,8 @@ export function yapi(id, ad, ek = {}) {
     sistem: 'iskelet',
     taraf,
     ad,
-    dogrulandi: false,
+    adYayinda: false,
+    trOnayli: false,
     ...(grup ? {} : { model: { dosya: 'iskelet', aglar: taraf === 'cift' ? [`${id}_sag`, `${id}_sol`] : [id] } }),
     ...ek,
   };

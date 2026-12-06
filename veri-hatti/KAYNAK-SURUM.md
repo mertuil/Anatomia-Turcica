@@ -42,6 +42,8 @@ Model, zip içindeki `Z-Anatomy/Startup.blend` dosyasıdır.
 |---|---|---|---|
 | three.js | 0.187.0 | `registry.npmjs.org/three/-/three-0.187.0.tgz` | Paket 4.795.351 bayt, sha256 `ff540832ded0cfe919764d24a3d88f3e2a05f23303f876423e4f893841e90728`. Depoya giren dosyalar `site/kitaplik/three/` altındadır |
 | gltfpack | 1.3.0 | npm (`package.json`, `package-lock.json`) | Geliştirme aracı; depoya girmez |
+| TypeScript | 6.0.3 | npm (`package.json`, `package-lock.json`) | Geliştirme aracı (tip denetimi, `npm run tip`); depoya girmez. JavaScript ile yazılmış son sürümdür; 7 ve sonrası JSDoc'u başka türlü ele aldığı için sürüm sabit tutulur |
+| `@types/node` | 22.20.7 | npm (`package.json`, `package-lock.json`) | Geliştirme aracı (betiklerin ve sınamaların tip denetimi için Node.js tanımları); depoya girmez |
 | Blender | 4.4.0 | Sahibinin bilgisayarında kurulu | Geliştirme aracı |
 | Node.js | 22.14.0 | Sahibinin bilgisayarında kurulu | Sınamalar ve betikler |
 
@@ -49,15 +51,15 @@ Model, zip içindeki `Z-Anatomy/Startup.blend` dosyasıdır.
 
 | Dosya | Boyut (bayt) | sha256 |
 |---|---|---|
-| `ham/z-anatomy/disa-aktarim/iskelet.glb` | 9.570.768 | `70170d07e0ae68d22b15a351c945e52d0feb80b7fd096a97bc0811e2f6e8251f` |
+| `ham/z-anatomy/disa-aktarim/iskelet.glb` | 9.572.632 | `b8a66fd9c68c1fdbb4e3b6402db9768debad964f757d18bb1c8abefbf940a9b3` |
 
-Dışa aktarım raporu: 145 yapı, 256 ağ, 678.359 üçgen (paylaşılan ağlar bir kez sayılınca 413.461); 110 çift tek ağdan aynalanır.
+Dışa aktarım raporu: 147 yapı, 258 ağ, 678.359 üçgen (paylaşılan ağlar bir kez sayılınca 413.461); 110 çift tek ağdan aynalanır.
 
 ## Yayınlanan çıktılar
 
 | Dosya | Boyut (bayt) | sha256 |
 |---|---|---|
-| `site/modeller/iskelet-hafif.glb` | 1.039.144 | `c5183c298c0b0040641724faf3dc5b893068beeedf426328421ae41b6d5a07ef` |
-| `site/modeller/iskelet-ayrintili.glb` | 1.847.544 | `641f6acdaf58c464731bd23e116b585e4f17d033b68de6e387c9f8604a812048` |
+| `site/modeller/iskelet-hafif.glb` | 1.040.548 | `39e4c2e058266bb6daea58f3df0bac5c92622c743a682517c99de74f19d6d155` |
+| `site/modeller/iskelet-ayrintili.glb` | 1.848.904 | `4e251ce96da812b2360562b70e9be61ce5ef95de3036d160a69e4a2f05e3f8d0` |
 
 Model boyutları `site/js/ayar.js` içindeki `modelBoyutu` ile aynı olmalıdır; `npm run dogrula` denetler.

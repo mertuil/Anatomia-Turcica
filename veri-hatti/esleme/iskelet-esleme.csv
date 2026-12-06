@@ -143,9 +143,9 @@ Vertebra T7,al,vertebra_t7,tek,1065*7,
 Vertebra T8,al,vertebra_t8,tek,1065*8,
 Vertebra T9,al,vertebra_t9,tek,1065*9,
 Vomer,al,vomer,tek,751,
-Body of sternum,birlestir,sternum,tek,1134,Sternumun üç bölümü tek ağda birleştirilir.
-Manubrium of sternum,birlestir,sternum,tek,1130,Sternumun üç bölümü tek ağda birleştirilir.
-Xiphoid process,birlestir,sternum,tek,1135,Sternumun üç bölümü tek ağda birleştirilir.
+Body of sternum,al,corpus_sterni,tek,1134,
+Manubrium of sternum,al,manubrium_sterni,tek,1130,
+Xiphoid process,al,processus_xiphoideus,tek,1135,
 Anterior cells of ethmoid bone,disarida,,cift,729,Hava boşluğu hacmi; os ethmoideum içindeki boşlukları oyan yardımcı nesne. Solunum sistemi fazına bırakıldı.
 Arytenoid cartilage,disarida,,cift,983,Gırtlak kıkırdağı. Solunum sistemi fazına bırakıldı.
 Corniculate cartilage,disarida,,cift,997,Gırtlak kıkırdağı. Solunum sistemi fazına bırakıldı.

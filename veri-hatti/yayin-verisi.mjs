@@ -1,29 +1,35 @@
 // @ts-check
-// Yayın kopyası: site/ klasörünü hedef klasöre kopyalar ve yapı dosyasını
-// yalnız onaylı kayıtları içerecek biçimde yeniden yazar.
+// Yayın kopyası: site/ klasörünü hedef klasöre kopyalar ve veri dosyalarını
+// taslaklardan arındırarak yeniden yazar.
 //
 // Kullanım (depo kökünde):  node veri-hatti/yayin-verisi.mjs <hedef klasör>
 //   Hedef klasör yoksa oluşturulur; varsa boş olmalıdır (üzerine yazılmaz).
 //
-// Neden: sayfa onaysız kaydı zaten göstermez, ama site/veri/yapilar.json
-// taslak adları, taslak kart metinlerini ve düzenleme notlarını da taşır.
-// belgeler/YAYIN.md "yayın sürümünde yalnız onaylı kayıtlar bulunur" der; bu
-// yüzden yayına site/ değil, bu betiğin ürettiği kopya çıkar. Betik hiçbir
-// onay bayrağını değiştirmez; yalnız süzer.
+// Neden: sayfa taslakları zaten göstermez, ama site/veri/ altındaki dosyalar
+// onaylanmamış Türkçe adları, onaylanmamış kart metinlerini ve düzenleme
+// notlarını da taşır. Yayına site/ değil, bu betiğin ürettiği kopya çıkar
+// (belgeler/KARARLAR.md, 42). Kopyada:
+//   yapilar.json  FIPAT belgesiyle denetlenmemiş adlar çıkarılır
+//   adlar.json    onaylanmamış Türkçe adlar, onaylanmamış kalıpla kurulmuş adlar
+//                 ve düzenleme notları çıkarılır
+//   kartlar.json  yalnız onaylı kartlar kalır
+// Betik hiçbir onay bayrağını değiştirmez; yalnız süzer.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { yayinVerisi } from '../site/js/veri.js';
+import { yayinAdlari, yayinKartlari, yayinYapilari } from '../site/js/veri.js';
 import { semaDogrula } from './sema-dogrula.mjs';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const VERI_DOSYASI = 'veri/yapilar.json';
 /** İşletim sisteminin bıraktığı, yayına çıkmayan dosyalar */
 const ATLANAN = new Set(['.DS_Store', 'Thumbs.db']);
 
+/** Yayın kopyasında yeniden yazılan dosyalar (site/ klasörüne göre) */
+export const SUZULEN_DOSYALAR = ['veri/yapilar.json', 'veri/adlar.json', 'veri/kartlar.json'];
+
 /**
  * @param {string} hedef Yayın kopyasının yazılacağı klasör
- * @returns {{ toplam: number, yayinlanan: number, kartli: number, hedef: string }}
+ * @returns {{ hedef: string, kayit: number, adiYayinda: number, trAd: number, kurulmusAd: number, kart: number }}
  */
 export function yayinKopyasi(hedef) {
   const site = path.join(kok, 'site');
@@ -36,22 +42,32 @@ export function yayinKopyasi(hedef) {
     throw new Error(`Hedef klasör boş değil: ${tam}`);
   }
 
-  const dosya = JSON.parse(readFileSync(path.join(site, VERI_DOSYASI), 'utf8'));
-  const yapilar = yayinVerisi(dosya.yapilar);
-  const cikti = { ...dosya, yapilar };
-  const sema = JSON.parse(readFileSync(path.join(kok, 'sema/yapilar.schema.json'), 'utf8'));
-  const hatalar = semaDogrula(sema, cikti);
-  if (hatalar.length) throw new Error(`Yayın verisi şemaya uymuyor:\n  ${hatalar.join('\n  ')}`);
+  const oku = (/** @type {string} */ yol) => JSON.parse(readFileSync(path.join(kok, yol), 'utf8'));
+  const yapiDosyasi = oku('site/veri/yapilar.json');
+  const yayinYapi = yayinYapilari(yapiDosyasi.yapilar);
+  const cikti = {
+    'veri/yapilar.json': { ...yapiDosyasi, yapilar: yayinYapi },
+    'veri/adlar.json': yayinAdlari(oku('site/veri/adlar.json')),
+    'veri/kartlar.json': yayinKartlari(oku('site/veri/kartlar.json')),
+  };
+  const semalar = { 'veri/yapilar.json': 'sema/yapilar.schema.json', 'veri/adlar.json': 'sema/adlar.schema.json', 'veri/kartlar.json': 'sema/kartlar.schema.json' };
+  for (const [dosya, sema] of Object.entries(semalar)) {
+    const hatalar = semaDogrula(oku(sema), /** @type {Record<string, unknown>} */ (cikti)[dosya]);
+    if (hatalar.length) throw new Error(`Yayın verisi şemaya uymuyor (${dosya}):\n  ${hatalar.join('\n  ')}`);
+  }
 
   mkdirSync(tam, { recursive: true });
   cpSync(site, tam, { recursive: true, filter: (kaynak) => !ATLANAN.has(path.basename(kaynak)) });
-  writeFileSync(path.join(tam, VERI_DOSYASI), `${JSON.stringify(cikti)}\n`);
+  for (const [dosya, icerik] of Object.entries(cikti)) writeFileSync(path.join(tam, dosya), `${JSON.stringify(icerik)}\n`);
 
+  const adlar = cikti['veri/adlar.json'].adlar;
   return {
-    toplam: dosya.yapilar.length,
-    yayinlanan: yapilar.length,
-    kartli: yapilar.filter((y) => y.kart).length,
     hedef: tam,
+    kayit: yayinYapi.length,
+    adiYayinda: yayinYapi.filter((y) => y.ad).length + adlar.filter((a) => a.kalip).length,
+    trAd: adlar.filter((a) => a.tr).length,
+    kurulmusAd: adlar.filter((a) => a.kalip).length,
+    kart: cikti['veri/kartlar.json'].kartlar.length,
   };
 }
 
@@ -64,8 +80,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     const o = yayinKopyasi(hedef);
     console.log(`Yayın kopyası: ${o.hedef}`);
-    console.log(`Kayıt: ${o.yayinlanan} / ${o.toplam} (yalnız onaylılar); kart metni olan: ${o.kartli}`);
-    if (o.yayinlanan === 0) console.log('Not: onaylı kayıt yok. Sayfa modeli önizleme olarak gösterir; hiçbir yapı seçilemez.');
+    console.log(`Kayıt: ${o.kayit}; adı yayında: ${o.adiYayinda} (kalıpla kurulmuş ${o.kurulmusAd}); onaylı Türkçe ad: ${o.trAd}; onaylı kart: ${o.kart}`);
   } catch (hata) {
     console.error(`HATA: ${/** @type {Error} */ (hata).message}`);
     process.exit(1);

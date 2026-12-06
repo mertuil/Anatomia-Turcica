@@ -1,0 +1,19 @@
+{
+  "surum": 1,
+  "haklar": "Örnek dosya. Buradaki metinler yalnız biçimi göstermek içindir.",
+  "kartlar": [
+    {
+      "id": "femur",
+      "kisaca": { "tr": "Örnek kart metni: onaylı kart en az bir kaynak taşır.", "en": "Sample card text." },
+      "konum": { "tr": "Örnek metin." },
+      "kaynak": [{ "eser": "Örnek kaynak", "sayfa": "12" }],
+      "dogrulandi": true
+    },
+    {
+      "id": "corpus_sterni",
+      "kisaca": { "tr": "Örnek taslak metin: taslak kart kaynaksız olabilir." },
+      "dogrulandi": false,
+      "not": "Örnek düzenleme notu; yayınlanmaz."
+    }
+  ]
+}

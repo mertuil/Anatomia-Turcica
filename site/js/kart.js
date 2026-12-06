@@ -1,6 +1,6 @@
 // @ts-check
 // Yapı kartı: seçili terim dilindeki ad büyük, öbür iki dil altında; bölge,
-// TA2 kimliği, üst başlıklar, (onaylıysa) kart metni ve kaynaklar.
+// TA2 kimliği, üst başlıklar, (onaylıysa) kart metni ve kartın kaynakları.
 // Kart metni onaylı değilse yalnız adlar ve künye görünür.
 import { el, simge } from './dom.js';
 import { KART_BOLUMLERI, TERIM_DILLERI, esanlamlar, kartGorunur, ustZinciri, yapiAdi } from './veri.js';
@@ -53,7 +53,10 @@ export function kartOlustur(g) {
   else if (yapi.taraf === 'cift') {
     ustSatir.append(el('span', { sinif: 'rozet' }, g.taraf ? t(`taraf.${g.taraf}`) : t('taraf.ikisi')));
   }
-  if (!yapi.dogrulandi) ustSatir.append(el('span', { sinif: 'rozet rozetTaslak' }, t('kart.taslak')));
+  // Taslak görünümünde: adı henüz yayınlanamayan (denetlenmemiş ya da kalıbı onaylanmamış) yapı
+  // ve Türkçe adı onaylanmamış yapı işaretlenir. Yayın görünümünde bu kayıtlar zaten süzülmüştür.
+  if (!yapi.adYayinda) ustSatir.append(el('span', { sinif: 'rozet rozetTaslak' }, t('kart.adTaslak')));
+  else if (yapi.ad.tr && !yapi.trOnayli) ustSatir.append(el('span', { sinif: 'rozet rozetTaslak' }, t('kart.trTaslak')));
 
   // Adlar: seçili dil büyük, öbür ikisi altında
   const baslik = terimOgesi('h2', yapiAdi(yapi, terimDili), yapi.ad[terimDili] ? terimDili : 'la', 'kartAd');
@@ -93,7 +96,10 @@ export function kartOlustur(g) {
   const kunye = el('dl', { sinif: 'kunye' });
   const satir = (/** @type {string} */ ad, /** @type {(Node | string)[]} */ ...deger) => kunye.append(el('div', {}, el('dt', {}, ad), el('dd', {}, ...deger)));
   if (yapi.ta2 !== null && yapi.ta2 !== undefined) satir(t('kart.ta2'), String(yapi.ta2));
-  else if (!grup) satir(t('kart.ta2'), el('span', { sinif: 'soluk' }, t('kart.ta2Yok')));
+  else if (!grup) {
+    const yok = yapi.yakinTa2 ? `${t('kart.ta2Yok')} (${t('kart.yakinTa2', { n: yapi.yakinTa2 })})` : t('kart.ta2Yok');
+    satir(t('kart.ta2'), el('span', { sinif: 'soluk' }, yok));
+  }
   if (yapi.bolge) {
     const bolge = [t(`bolge.${yapi.bolge}`)];
     if (yapi.altBolge) bolge.push(t(`bolge.${yapi.altBolge}`));
@@ -126,9 +132,10 @@ export function kartOlustur(g) {
     govde.append(el('p', { sinif: 'soluk kucuk' }, t('kart.metinYok')));
   }
 
-  if (yapi.kaynak?.length) {
+  const kaynaklar = kartGorunur(yapi, g.taslak) ? yapi.kart?.kaynak ?? [] : [];
+  if (kaynaklar.length) {
     const liste = el('ul', {});
-    for (const k of yapi.kaynak) liste.append(el('li', {}, k.sayfa ? `${k.eser}, ${t('kart.sayfa')} ${k.sayfa}` : k.eser));
+    for (const k of kaynaklar) liste.append(el('li', {}, k.sayfa ? `${k.eser}, ${t('kart.sayfa')} ${k.sayfa}` : k.eser));
     govde.append(el('section', { sinif: 'kartKaynak' }, el('h3', {}, t('kart.kaynak')), liste));
   }
 

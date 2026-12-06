@@ -8,9 +8,15 @@
   "scripts": {
     "sina": "node --test sinama/*.test.mjs",
     "test": "node --test sinama/*.test.mjs",
-    "dogrula": "node veri-hatti/dogrula.mjs"
+    "tip": "tsc -p tsconfig.json",
+    "terim": "node veri-hatti/terim-karsilastir.mjs",
+    "uret": "node veri-hatti/yapilar-uret.mjs",
+    "dogrula": "node veri-hatti/dogrula.mjs",
+    "ad-tablosu": "node veri-hatti/ad-tablosu.mjs"
   },
   "devDependencies": {
-    "gltfpack": "1.3.0"
+    "@types/node": "22.20.7",
+    "gltfpack": "1.3.0",
+    "typescript": "6.0.3"
   }
 }

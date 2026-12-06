@@ -18,7 +18,9 @@ export const AYAR = Object.freeze({
    * gösterilir. Modeller yeniden üretilince güncellenir; veri-hatti/dogrula.mjs
    * dosyalarla karşılaştırır.
    */
-  modelBoyutu: Object.freeze({ iskelet: Object.freeze({ hafif: 1039144, ayrintili: 1847544 }) }),
+  modelBoyutu: Object.freeze({ iskelet: Object.freeze({ hafif: 1040548, ayrintili: 1848904 }) }),
+  /** İlk açılışta yüklenen modeller. Öbür modeller kullanıcı istediğinde (katman panelinden) yüklenir. */
+  ilkModeller: Object.freeze(['iskelet']),
   /** Bir quiz turundaki soru sayısı. */
   quizSoruSayisi: 10,
   /**

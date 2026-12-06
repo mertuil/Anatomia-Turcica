@@ -16,8 +16,8 @@ Baş-Boyun Anatomi Atlası aynı yöntemle `atlas.mertocak.com` adresinde yayın
 ## Her yayında
 
 1. `site/` yerelde denenir (`http://localhost:8000/site/`); dış istek olmadığı tarayıcının ağ sekmesinden doğrulanır.
-2. Veri doğrulaması ve sınamalar geçer (`npm run dogrula`, `npm test`); yayın sürümünde yalnız onaylı kayıtlar bulunur.
-3. Yayın kopyası çıkarılır: `node veri-hatti/yayin-verisi.mjs <boş klasör>`. `site/veri/yapilar.json` taslak adları, taslak kart metinlerini ve düzenleme notlarını da taşıdığı için yayına `site/` klasörünün kendisi çıkmaz. Betik klasörü kopyalar ve kopyadaki veri dosyasında yalnız onaylı kayıtları ve onaylı kart metinlerini bırakır; depodaki dosyaya ve onay bayraklarına dokunmaz (`KARARLAR.md`, 29. karar).
+2. Veri doğrulaması, sınamalar ve tip denetimi geçer (`npm run dogrula`, `npm test`, `npm run tip`).
+3. Yayın kopyası çıkarılır: `node veri-hatti/yayin-verisi.mjs <boş klasör>`. `site/veri/` altındaki dosyalar taslakları da taşıdığı için yayına `site/` klasörünün kendisi çıkmaz. Betik klasörü kopyalar ve kopyadaki üç veri dosyasını süzer: `yapilar.json` içinde FIPAT belgesiyle denetlenmemiş adlar, `adlar.json` içinde onaylanmamış Türkçe adlar, onaylanmamış kalıpla kurulmuş adlar ve düzenleme notları, `kartlar.json` içinde onaylanmamış kartlar kopyaya girmez. Yapı kayıtları ve model eşlemesi kalır; model dosyalarındaki ağ adları süzülmez. Betik depodaki dosyalara ve onay bayraklarına dokunmaz (`KARARLAR.md`, 42. karar).
 4. İş akışı çalıştırılır.
 5. Canlı adres telefonda ve masaüstünde açılıp denenir.
 6. Değişen dosyalar önbelleğe takılmasın diye sürüm, dosya adresine sorgu olarak eklenir (`?v=2` gibi). Sürüm `site/js/ayar.js` içindeki `surum` alanıdır; veri ve model adreslerine oradan eklenir. Veri ya da model değişince bu alan artırılır.

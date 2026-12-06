@@ -2,12 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/mertuil/Anatomia-Turcica/blob/main/sema/yapilar.schema.json",
   "title": "Anatomia Turcica yapı dosyası",
-  "description": "Yapı kayıtlarının biçimi. Açıklaması belgeler/VERI-SEMASI.md dosyasındadır.",
+  "description": "Yapıların temel bilgisi: kimlik, TA2 kimliği, tür, sistem, bölge, taraf, Latince ve İngilizce ad, model eşlemesi. Z-Anatomy'den türetilir ve CC BY-SA 4.0 ile paylaşılır; kendi içeriğimiz (Türkçe adlar, kartlar) bu dosyaya girmez. Açıklaması belgeler/VERI-SEMASI.md dosyasındadır.",
   "type": "object",
-  "required": ["surum", "yapilar"],
+  "required": ["surum", "lisans", "atif", "yapilar"],
   "additionalProperties": false,
   "properties": {
-    "surum": { "type": "integer", "minimum": 1 },
+    "surum": { "type": "integer", "minimum": 2 },
+    "lisans": { "const": "CC BY-SA 4.0" },
+    "atif": { "type": "string", "minLength": 1 },
     "yapilar": {
       "type": "array",
       "items": { "$ref": "#/$defs/yapi" }
@@ -24,26 +26,20 @@
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
     },
-    "ikiDil": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "tr": { "type": "string" },
-        "en": { "type": "string" }
-      }
-    },
     "adListesi": {
       "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
       "items": { "type": "string", "minLength": 1 }
     },
     "yapi": {
       "type": "object",
-      "required": ["id", "tur", "sistem", "taraf", "ad", "dogrulandi"],
+      "required": ["id", "ta2", "tur", "sistem", "taraf", "denetlendi"],
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "#/$defs/kimlik" },
         "ta2": {
-          "description": "Terminologia Anatomica 2 kimliği. Karşılığı yoksa null.",
+          "description": "Terminologia Anatomica 2 kimliği. TA2'de tekil terimi yoksa null; o zaman ad bu dosyada bulunmaz (kalıpla kurulur, adlar.json).",
           "type": ["integer", "null"],
           "minimum": 1
         },
@@ -71,22 +67,21 @@
           "enum": ["cift", "tek"]
         },
         "ad": {
+          "description": "TA2 terimi: Latince ve İngilizce.",
           "type": "object",
-          "required": ["la"],
+          "required": ["la", "en"],
           "additionalProperties": false,
           "properties": {
             "la": { "type": "string", "minLength": 1 },
-            "kisa": { "type": "string" },
-            "tr": { "type": "string" },
-            "en": { "type": "string" }
+            "en": { "type": "string", "minLength": 1 }
           }
         },
         "esanlam": {
+          "description": "TA2 satırındaki eş anlamlılar.",
           "type": "object",
           "additionalProperties": false,
           "properties": {
             "la": { "$ref": "#/$defs/adListesi" },
-            "tr": { "$ref": "#/$defs/adListesi" },
             "en": { "$ref": "#/$defs/adListesi" }
           }
         },
@@ -95,7 +90,7 @@
           "required": ["dosya", "aglar"],
           "additionalProperties": false,
           "properties": {
-            "dosya": { "type": "string", "minLength": 1 },
+            "dosya": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
             "aglar": {
               "type": "array",
               "minItems": 1,
@@ -104,40 +99,10 @@
             }
           }
         },
-        "kart": {
-          "type": "object",
-          "required": ["dogrulandi"],
-          "additionalProperties": false,
-          "properties": {
-            "kisaca": { "$ref": "#/$defs/ikiDil" },
-            "konum": { "$ref": "#/$defs/ikiDil" },
-            "komsuluk": { "$ref": "#/$defs/ikiDil" },
-            "sinirDamar": { "$ref": "#/$defs/ikiDil" },
-            "gorev": { "$ref": "#/$defs/ikiDil" },
-            "kesitte": { "$ref": "#/$defs/ikiDil" },
-            "klinik": { "$ref": "#/$defs/ikiDil" },
-            "dogrulandi": { "type": "boolean" }
-          }
-        },
-        "kitle": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": { "type": "string", "pattern": "^[a-z]+$" }
-        },
-        "kaynak": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["eser"],
-            "additionalProperties": false,
-            "properties": {
-              "eser": { "type": "string", "minLength": 1 },
-              "sayfa": { "type": "string" }
-            }
-          }
-        },
-        "dogrulandi": { "type": "boolean" },
-        "not": { "type": "string" }
+        "denetlendi": {
+          "description": "Latince ve İngilizce ad FIPAT'ın TA2 belgesiyle karşılaştırıldı. Geliştirme oturumu işaretler; sahibinin onayı değildir.",
+          "type": "boolean"
+        }
       },
       "allOf": [
         {
@@ -162,20 +127,20 @@
           }
         },
         {
-          "description": "Onaylı kart en az bir kaynak taşır.",
+          "description": "TA2 kimliği olmayan kayıt denetlenmiş sayılmaz ve adı bu dosyada durmaz.",
           "if": {
-            "properties": {
-              "kart": {
-                "properties": { "dogrulandi": { "const": true } },
-                "required": ["dogrulandi"]
-              }
-            },
-            "required": ["kart"]
+            "properties": { "ta2": { "type": "null" } },
+            "required": ["ta2"]
           },
-          "then": {
-            "required": ["kaynak"],
-            "properties": { "kaynak": { "minItems": 1 } }
-          }
+          "then": { "properties": { "denetlendi": { "const": false } } }
+        },
+        {
+          "description": "Denetlenmiş kayıtta ad bulunur.",
+          "if": {
+            "properties": { "denetlendi": { "const": true } },
+            "required": ["denetlendi"]
+          },
+          "then": { "required": ["ad"] }
         }
       ]
     }

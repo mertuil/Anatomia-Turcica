@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mertuil/Anatomia-Turcica/blob/main/sema/adlar.schema.json",
+  "title": "Anatomia Turcica ad dosyası",
+  "description": "Kendi içeriğimiz: Türkçe adlar, kalıpla kurulmuş Latince ve İngilizce adlar, TA2 satırında bulunmayan yerleşik eş anlamlılar. Yapı dosyasına (yapilar.json) kimlikle bağlanır. Açıklaması belgeler/VERI-SEMASI.md dosyasındadır.",
+  "type": "object",
+  "required": ["surum", "haklar", "kaliplar", "adlar"],
+  "additionalProperties": false,
+  "properties": {
+    "surum": { "type": "integer", "minimum": 1 },
+    "haklar": { "type": "string", "minLength": 1 },
+    "kaliplar": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/kalip" }
+    },
+    "adlar": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ad" }
+    }
+  },
+  "$defs": {
+    "kimlik": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "kalipKimligi": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "adListesi": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "kalip": {
+      "description": "TA2'de tekil terimi olmayan yapıların adlarının kurulduğu kalıp. Sahibi kalıbı onaylayınca o kalıpla kurulan adların hepsi onaylanmış sayılır. Başlık (ad), örnek ve açıklama depodaki dosyada zorunludur (veri-hatti/dogrula.mjs denetler); yayın kopyasına yalnız kimlik ve onay çıkar.",
+      "type": "object",
+      "required": ["id", "dogrulandi"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/kalipKimligi" },
+        "ad": { "type": "string", "minLength": 1 },
+        "ornek": { "type": "string", "minLength": 1 },
+        "aciklama": { "type": "string", "minLength": 1 },
+        "dogrulandi": {
+          "description": "Kalıbın sahibince onaylandığını gösterir.",
+          "type": "boolean"
+        }
+      }
+    },
+    "ad": {
+      "type": "object",
+      "required": ["id", "dogrulandi"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/kimlik" },
+        "kalip": { "$ref": "#/$defs/kalipKimligi" },
+        "la": {
+          "description": "Kalıpla kurulmuş Latince ad (yalnız TA2'de tekil terimi olmayan yapıda).",
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "description": "Kalıpla kurulmuş İngilizce ad.",
+          "type": "string",
+          "minLength": 1
+        },
+        "kisa": { "type": "string", "minLength": 1 },
+        "yakinTa2": {
+          "description": "Kurulmuş adın dayandığı, en yakın TA2 teriminin kimliği.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "tr": { "type": "string", "minLength": 1 },
+        "dogrulandi": {
+          "description": "Türkçe adın sahibince onaylandığını gösterir.",
+          "type": "boolean"
+        },
+        "esanlam": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "la": { "$ref": "#/$defs/adListesi" },
+            "tr": { "$ref": "#/$defs/adListesi" },
+            "en": { "$ref": "#/$defs/adListesi" }
+          }
+        },
+        "kitle": {
+          "description": "Hedef kitle etiketleri. Yoksa yapı bütün kitlelere açıktır.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["tip", "dis", "fzt"] }
+        },
+        "not": { "description": "Düzenleme notu; yayınlanmaz.", "type": "string" }
+      },
+      "allOf": [
+        {
+          "description": "Kalıpla kurulmuş ad: kalıp, Latince ve İngilizce ad birlikte bulunur.",
+          "if": { "required": ["kalip"] },
+          "then": { "required": ["la", "en"] }
+        },
+        {
+          "if": { "required": ["la"] },
+          "then": { "required": ["kalip", "en"] }
+        },
+        {
+          "if": { "required": ["en"] },
+          "then": { "required": ["kalip", "la"] }
+        },
+        {
+          "description": "Onaylı Türkçe ad boş olamaz.",
+          "if": {
+            "properties": { "dogrulandi": { "const": true } },
+            "required": ["dogrulandi"]
+          },
+          "then": { "required": ["tr"] }
+        }
+      ]
+    }
+  }
+}

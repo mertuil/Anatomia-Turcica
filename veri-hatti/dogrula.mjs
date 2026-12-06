@@ -1,36 +1,49 @@
 // @ts-check
-// Veri denetimi: yapı dosyasını şemaya ve öbür dosyalara karşı sınar.
+// Veri denetimi: veri dosyalarını şemalarına ve öbür dosyalara karşı sınar.
 //
 // Kullanım (depo kökünde):  npm run dogrula      ya da      node veri-hatti/dogrula.mjs
 // Hata varsa çıkış kodu 1'dir. Her veri değişikliğinden sonra çalıştırılır.
 //
 // Denetlenenler:
-//  1. site/veri/yapilar.json ve sema/ornek/yapilar.ornek.json şemaya uyuyor mu
-//  2. Kimlikler tekil mi; "ust" bağlantıları var mı, döngü yok mu
-//  3. Ağ adları kurala uyuyor mu (femur_sag, femur_sol, sternum) ve tekil mi
-//  4. TA2 kimliği olan kayıtların Latince ve İngilizce adı terim tablosuyla
-//     (veri-hatti/terimler/ta2-fipat.csv) aynı mı
-//  5. Onaylı kayıtlarda üç dilde ad var mı
-//  6. Model dosyalarındaki her ağın bir yapı kaydı, her yapı kaydının modelde
+//  1. site/veri/ altındaki üç dosya (yapilar, adlar, kartlar) ve sema/ornek/
+//     altındaki örnekleri şemalarına uyuyor mu
+//  2. yapilar.json, yapı tablolarından üretilen çıktıyla aynı mı (elle düzenlenmemiş mi)
+//  3. Kimlikler tekil mi; "ust" bağlantıları var mı, döngü yok mu
+//  4. Ağ adları kurala uyuyor mu (femur_sag, femur_sol, sternum) ve tekil mi
+//  5. TA2 kimliği olan kayıtların adı var mı; denetlenmiş kayıtların Latince ve
+//     İngilizce adı terim tablosuyla (veri-hatti/terimler/ta2-fipat.csv) aynı mı
+//  6. adlar.json ve kartlar.json kayıtları bir yapıya bağlı mı; kalıpla kurulmuş
+//     adlar yalnız TA2'de tekil terimi olmayan yapılarda mı; kalıpları tanımlı mı
+//  7. Model dosyalarındaki her ağın bir yapı kaydı, her yapı kaydının modelde
 //     karşılığı var mı (hafif ve ayrıntılı dosyada ayrı ayrı)
-//  7. Eşleme tablosundaki her yapının kaydı var mı
-//  8. Sayfanın ayarları (site/js/ayar.js) dosyalarla uyuşuyor mu: model listesi,
-//     model boyutları, quiz dışında tutulan yapılar
-//  9. Boyut bütçesi: ilk açılışta inen toplam 5 MB'ı geçiyor mu (hata);
+//  8. Eşleme tablolarındaki her yapının kaydı var mı
+//  9. Sayfanın ayarları (site/js/ayar.js) dosyalarla uyuşuyor mu: model listesi,
+//     model boyutları, ilk açılışta yüklenen modeller, quiz dışında tutulan yapılar
+// 10. Boyut bütçesi: ilk açılışta inen toplam 5 MB'ı geçiyor mu (hata);
 //     tek bir model dosyası 10 MB'ı geçiyor mu (uyarı; bkz. belgeler/YAYIN.md)
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
+import { yapilariBirlestir } from '../site/js/veri.js';
 import { csvOku, glbJson } from './ortak.mjs';
 import { semaDogrula } from './sema-dogrula.mjs';
+import { DUZELTME_TABLOSU, duzeltmeTablosu } from './terim-karsilastir.mjs';
+import { FIPAT_TABLOSU, YAPI_DOSYASI, ZANATOMY_TABLOSU, tablolariOku, yapilariUret } from './yapilar-uret.mjs';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const oku = (/** @type {string} */ yol) => JSON.parse(readFileSync(path.join(kok, yol), 'utf8'));
 
+/** Veri dosyaları: ad, sitedeki yol, şema ve örnek. */
+export const VERI_DOSYALARI = /** @type {const} */ ([
+  { ad: 'yapilar', yol: YAPI_DOSYASI, sema: 'sema/yapilar.schema.json', ornek: 'sema/ornek/yapilar.ornek.json' },
+  { ad: 'adlar', yol: 'site/veri/adlar.json', sema: 'sema/adlar.schema.json', ornek: 'sema/ornek/adlar.ornek.json' },
+  { ad: 'kartlar', yol: 'site/veri/kartlar.json', sema: 'sema/kartlar.schema.json', ornek: 'sema/ornek/kartlar.ornek.json' },
+]);
+
 export const MODEL_DUZEYLERI = [...AYAR.duzeyler];
 
-/** İlk açılışta inen toplam veri sınırı (bayt): belgeler/ILK-DILIM.md kabul ölçütü. */
+/** İlk açılışta inen toplam veri sınırı (bayt): belgeler/YAYIN.md. */
 export const ILK_YUKLEME_SINIRI = 5_000_000;
 /** Tek bir model dosyası için bütçe önerisi (bayt): belgeler/YAYIN.md. */
 export const MODEL_DOSYASI_SINIRI = 10_000_000;
@@ -55,22 +68,30 @@ export function dosyaListesi(klasor, onek = '') {
 }
 
 /**
+ * Depodaki üç veri dosyasını okur ve sayfanın kullandığı biçimde birleştirir.
+ * @returns {{ temel: import('../site/js/veri.js').TemelYapi[], adDosyasi: import('../site/js/veri.js').AdDosyasi,
+ *             kartDosyasi: import('../site/js/veri.js').KartDosyasi, yapilar: import('../site/js/veri.js').Yapi[] }}
+ */
+export function veriOku() {
+  const temel = oku(YAPI_DOSYASI).yapilar;
+  const adDosyasi = oku('site/veri/adlar.json');
+  const kartDosyasi = oku('site/veri/kartlar.json');
+  return { temel, adDosyasi, kartDosyasi, yapilar: yapilariBirlestir(temel, adDosyasi, kartDosyasi.kartlar) };
+}
+
+/**
  * İlk açılışta inen dosyaların sıkıştırılmamış toplam boyutu. site/ altındaki
- * her dosya sayılır; yalnız ilk açılışta yüklenmeyen model düzeyleri (ayrıntılı
- * model) dışarıda kalır. Sunucu metin dosyalarını sıkıştırarak gönderdiği için
- * gerçekte inen veri bundan azdır; ölçü bilerek sıkı tutulmuştur.
+ * her dosya sayılır; yalnız ilk açılışta yüklenmeyen model dosyaları (öbür
+ * sistemler ve ayrıntılı düzey) dışarıda kalır. Sunucu metin dosyalarını
+ * sıkıştırarak gönderdiği için gerçekte inen veri bundan azdır; ölçü bilerek
+ * sıkı tutulmuştur.
  * @returns {{ toplam: number, dosyalar: { ad: string, bayt: number }[] }}
  */
 export function ilkYukleme() {
-  const sonradan = new Set();
-  for (const ad of Object.keys(AYAR.modelBoyutu)) {
-    for (const duzey of AYAR.duzeyler) {
-      if (duzey !== AYAR.ilkDuzey) sonradan.add(`modeller/${modelDosyaAdi(ad, duzey)}`);
-    }
-  }
+  const ilk = new Set(AYAR.ilkModeller.map((ad) => `modeller/${modelDosyaAdi(ad, AYAR.ilkDuzey)}`));
   const site = path.join(kok, 'site');
   const dosyalar = dosyaListesi(site)
-    .filter((ad) => !sonradan.has(ad))
+    .filter((ad) => !ad.startsWith('modeller/') || ilk.has(ad))
     .map((ad) => ({ ad, bayt: statSync(path.join(site, ad)).size }));
   return { toplam: dosyalar.reduce((t, d) => t + d.bayt, 0), dosyalar };
 }
@@ -99,16 +120,48 @@ export function tumDenetimler() {
   /** @type {string[]} */
   const uyarilar = [];
 
-  const sema = oku('sema/yapilar.schema.json');
-  for (const h of semaDogrula(sema, oku('sema/ornek/yapilar.ornek.json'))) hatalar.push(`örnek dosya: ${h}`);
-
-  const dosya = oku('site/veri/yapilar.json');
-  const semaHatalari = semaDogrula(sema, dosya);
-  for (const h of semaHatalari) hatalar.push(`yapilar.json: ${h}`);
+  // 1. Şemalar
+  /** @type {Record<string, any>} */
+  const dosya = {};
+  for (const v of VERI_DOSYALARI) {
+    const sema = oku(v.sema);
+    for (const h of semaDogrula(sema, oku(v.ornek))) hatalar.push(`${v.ornek}: ${h}`);
+    dosya[v.ad] = oku(v.yol);
+    for (const h of semaDogrula(sema, dosya[v.ad])) hatalar.push(`${v.yol}: ${h}`);
+  }
   /** @type {any[]} */
-  const yapilar = Array.isArray(dosya.yapilar) ? dosya.yapilar : [];
+  const yapilar = Array.isArray(dosya.yapilar.yapilar) ? dosya.yapilar.yapilar : [];
+  /** @type {any[]} */
+  const adlar = Array.isArray(dosya.adlar.adlar) ? dosya.adlar.adlar : [];
+  /** @type {any[]} */
+  const kaliplar = Array.isArray(dosya.adlar.kaliplar) ? dosya.adlar.kaliplar : [];
+  /** @type {any[]} */
+  const kartlar = Array.isArray(dosya.kartlar.kartlar) ? dosya.kartlar.kartlar : [];
 
-  // Kimlikler ve üst bağlantıları
+  // 2. Yapı dosyası tablolardan üretilmiş olmalı
+  const uretilen = yapilariUret();
+  for (const h of uretilen.hatalar) hatalar.push(`yapı tabloları: ${h}`);
+  if (uretilen.metin !== readFileSync(path.join(kok, YAPI_DOSYASI), 'utf8')) {
+    hatalar.push(`${YAPI_DOSYASI} yapı tablolarıyla aynı değil; "npm run uret" ile yeniden üretilmeli (dosya elle düzenlenmez)`);
+  }
+  // Düzeltme tablosu (Z-Anatomy ile FIPAT arasındaki farklar) günceldir ve
+  // Z-Anatomy'den alınan terim tablosu yapı tablolarındaki kimlikleri karşılar.
+  const duzeltmeYolu = path.join(kok, DUZELTME_TABLOSU);
+  if (!existsSync(duzeltmeYolu) || duzeltmeTablosu().metin !== readFileSync(duzeltmeYolu, 'utf8')) {
+    hatalar.push(`${DUZELTME_TABLOSU} güncel değil; "npm run terim" ile yeniden üretilmeli`);
+  }
+  {
+    const zYolu = path.join(kok, ZANATOMY_TABLOSU);
+    const zKimlik = new Set(existsSync(zYolu) ? csvOku(readFileSync(zYolu, 'utf8')).map((t) => t.ta2) : []);
+    const fKimlik = new Set(csvOku(readFileSync(path.join(kok, FIPAT_TABLOSU), 'utf8')).map((t) => t.ta2));
+    for (const { tablo, satir } of tablolariOku()) {
+      if (satir.ta2 && !zKimlik.has(satir.ta2) && !fKimlik.has(satir.ta2)) {
+        hatalar.push(`${tablo}.csv: ${satir.id}: TA2 ${satir.ta2} terim tablolarında yok ("node veri-hatti/zanatomy-terimler.mjs" çalıştırılmalı)`);
+      }
+    }
+  }
+
+  // 3. Kimlikler ve üst bağlantıları
   const kayit = new Map();
   for (const y of yapilar) {
     if (kayit.has(y.id)) hatalar.push(`${y.id}: kimlik yineleniyor`);
@@ -127,7 +180,7 @@ export function tumDenetimler() {
     if (y.tur === 'grup' && y.model) hatalar.push(`${y.id}: grup kaydında model olmaz`);
   }
 
-  // Ağ adları
+  // 4. Ağ adları
   const agSahibi = new Map();
   for (const y of yapilar) {
     if (!y.model) continue;
@@ -141,32 +194,73 @@ export function tumDenetimler() {
     }
   }
 
-  // TA2 terim tablosu
-  const terimYolu = path.join(kok, 'veri-hatti/terimler/ta2-fipat.csv');
-  const terimler = new Map(csvOku(readFileSync(terimYolu, 'utf8')).map((t) => [Number(t.ta2), t]));
+  // 5. TA2 kimlikleri ve terim tablosu
+  const terimler = new Map(csvOku(readFileSync(path.join(kok, FIPAT_TABLOSU), 'utf8')).map((t) => [Number(t.ta2), t]));
   const ta2Sahibi = new Map();
   for (const y of yapilar) {
-    if (y.ta2 == null) continue;
-    if (ta2Sahibi.has(y.ta2)) hatalar.push(`${y.id}: TA2 ${y.ta2} başka bir kayıtta da var (${ta2Sahibi.get(y.ta2)})`);
-    ta2Sahibi.set(y.ta2, y.id);
-    const t = terimler.get(y.ta2);
-    if (!t) {
-      hatalar.push(`${y.id}: TA2 ${y.ta2} terim tablosunda yok; önce FIPAT belgesinden tabloya eklenmeli`);
+    if (y.ta2 == null) {
+      if (y.ad) hatalar.push(`${y.id}: TA2 kimliği olmayan kayıtta ad bu dosyada durmaz (kalıpla kurulur, adlar.json)`);
       continue;
     }
-    if (y.ad.la !== t.la) hatalar.push(`${y.id}: ad.la "${y.ad.la}", TA2 ${y.ta2} terimi "${t.la}"`);
-    if (y.ad.en !== undefined && y.ad.en !== t.en) uyarilar.push(`${y.id}: ad.en "${y.ad.en}", TA2 ${y.ta2} İngilizcesi "${t.en}"`);
-  }
-
-  // Onaylı kayıtlar
-  for (const y of yapilar) {
-    if (y.dogrulandi !== true) continue;
-    for (const dil of ['la', 'tr', 'en']) {
-      if (!String(y.ad?.[dil] ?? '').trim()) hatalar.push(`${y.id}: onaylı kayıtta ad.${dil} boş`);
+    if (ta2Sahibi.has(y.ta2)) hatalar.push(`${y.id}: TA2 ${y.ta2} başka bir kayıtta da var (${ta2Sahibi.get(y.ta2)})`);
+    ta2Sahibi.set(y.ta2, y.id);
+    if (!y.ad) hatalar.push(`${y.id}: TA2 kimliği olan kayıtta ad yok`);
+    const t = terimler.get(y.ta2);
+    if (y.denetlendi === true) {
+      if (!t) hatalar.push(`${y.id}: denetlendi işaretli ama TA2 ${y.ta2} terim tablosunda yok`);
+      else {
+        if (y.ad?.la !== t.la) hatalar.push(`${y.id}: ad.la "${y.ad?.la}", TA2 ${y.ta2} terimi "${t.la}"`);
+        if (y.ad?.en !== t.en) hatalar.push(`${y.id}: ad.en "${y.ad?.en}", TA2 ${y.ta2} İngilizcesi "${t.en}"`);
+      }
+    } else if (t) {
+      hatalar.push(`${y.id}: TA2 ${y.ta2} terim tablosunda var ama kayıt denetlenmemiş görünüyor`);
     }
   }
 
-  // Model dosyaları
+  // 6. Ad ve kart dosyaları
+  const kalipKimlikleri = new Set();
+  for (const k of kaliplar) {
+    if (kalipKimlikleri.has(k.id)) hatalar.push(`adlar.json: "${k.id}" kalıbı yineleniyor`);
+    kalipKimlikleri.add(k.id);
+    for (const alan of ['ad', 'ornek', 'aciklama']) {
+      if (typeof k[alan] !== 'string' || !k[alan].trim()) hatalar.push(`adlar.json: "${k.id}" kalıbında "${alan}" boş (onay tablosu için gerekli)`);
+    }
+  }
+  const adSahibi = new Map();
+  const kullanilanKalip = new Set();
+  for (const a of adlar) {
+    if (adSahibi.has(a.id)) hatalar.push(`adlar.json: "${a.id}" kaydı yineleniyor`);
+    adSahibi.set(a.id, a);
+    const y = kayit.get(a.id);
+    if (!y) {
+      hatalar.push(`adlar.json: "${a.id}" için yapı kaydı yok`);
+      continue;
+    }
+    if (a.kalip) {
+      kullanilanKalip.add(a.kalip);
+      if (!kalipKimlikleri.has(a.kalip)) hatalar.push(`adlar.json: ${a.id}: "${a.kalip}" kalıbı tanımlı değil`);
+      if (y.ta2 != null) hatalar.push(`adlar.json: ${a.id}: TA2 terimi olan yapıya kalıpla ad kurulmaz`);
+    }
+  }
+  for (const k of kalipKimlikleri) {
+    if (!kullanilanKalip.has(k)) uyarilar.push(`adlar.json: "${k}" kalıbını kullanan kayıt yok`);
+  }
+  /** @type {string[]} */
+  const adsiz = [];
+  for (const y of yapilar) {
+    if (y.ta2 == null && !adSahibi.get(y.id)?.kalip) adsiz.push(y.id);
+  }
+  for (const id of adsiz) {
+    if (kayit.get(id).tur === 'grup') hatalar.push(`${id}: grup kaydının adı yok`);
+  }
+  const kartSahibi = new Set();
+  for (const k of kartlar) {
+    if (kartSahibi.has(k.id)) hatalar.push(`kartlar.json: "${k.id}" kaydı yineleniyor`);
+    kartSahibi.add(k.id);
+    if (!kayit.has(k.id)) hatalar.push(`kartlar.json: "${k.id}" için yapı kaydı yok`);
+  }
+
+  // 7. Model dosyaları
   const dosyaAdlari = new Set(yapilar.filter((y) => y.model).map((y) => y.model.dosya));
   /** @type {Record<string, number>} */
   const modelBoyutlari = {};
@@ -190,22 +284,24 @@ export function tumDenetimler() {
       }
       for (const ag of aglar.keys()) {
         if (!agSahibi.has(ag)) hatalar.push(`${goreli}: "${ag}" ağının yapı kaydı yok`);
+        else if (kayit.get(agSahibi.get(ag)).model.dosya !== ad) hatalar.push(`${goreli}: "${ag}" ağı kayıtta başka modele bağlı`);
       }
     }
   }
 
-  // Eşleme tablosu
-  const eslemeYolu = path.join(kok, 'veri-hatti/esleme/iskelet-esleme.csv');
-  if (existsSync(eslemeYolu)) {
-    for (const s of csvOku(readFileSync(eslemeYolu, 'utf8'))) {
+  // 8. Eşleme tabloları
+  const eslemeKlasoru = path.join(kok, 'veri-hatti/esleme');
+  for (const tablo of readdirSync(eslemeKlasoru).filter((d) => d.endsWith('.csv')).sort()) {
+    for (const s of csvOku(readFileSync(path.join(eslemeKlasoru, tablo), 'utf8'))) {
       if (s.islem === 'disarida') continue;
       const y = kayit.get(s.yapi_id);
-      if (!y) hatalar.push(`eşleme tablosu: "${s.z_anatomy_adi}" için "${s.yapi_id}" kaydı yok`);
-      else if (!y.model) hatalar.push(`eşleme tablosu: "${s.yapi_id}" kaydında model yok`);
+      if (!y) hatalar.push(`${tablo}: "${s.z_anatomy_adi}" için "${s.yapi_id}" kaydı yok`);
+      else if (!y.model) hatalar.push(`${tablo}: "${s.yapi_id}" kaydında model yok`);
+      else if (`${y.model.dosya}-esleme.csv` !== tablo) hatalar.push(`${tablo}: "${s.yapi_id}" kayıtta "${y.model.dosya}" modeline bağlı`);
     }
   }
 
-  // Sayfanın ayarları
+  // 9. Sayfanın ayarları
   const ayarModelleri = Object.keys(AYAR.modelBoyutu);
   for (const ad of dosyaAdlari) {
     if (!ayarModelleri.includes(ad)) hatalar.push(`site/js/ayar.js: modelBoyutu içinde "${ad}" yok; sayfa bu modeli yüklemez`);
@@ -221,12 +317,16 @@ export function tumDenetimler() {
       }
     }
   }
+  for (const ad of AYAR.ilkModeller) {
+    if (!ayarModelleri.includes(ad)) hatalar.push(`site/js/ayar.js: ilkModeller içindeki "${ad}" modelBoyutu içinde yok`);
+  }
+  if (!AYAR.ilkModeller.length) hatalar.push('site/js/ayar.js: ilkModeller boş; ilk açılışta en az bir model yüklenmeli');
   if (!MODEL_DUZEYLERI.includes(AYAR.ilkDuzey)) hatalar.push(`site/js/ayar.js: ilkDuzey "${AYAR.ilkDuzey}" düzeyler arasında yok`);
   for (const id of AYAR.quizDisi) {
     if (!kayit.get(id)?.model) hatalar.push(`site/js/ayar.js: quizDisi içindeki "${id}" için modelli kayıt yok`);
   }
 
-  // Boyut bütçesi
+  // 10. Boyut bütçesi
   const ilk = ilkYukleme();
   if (ilk.toplam > ILK_YUKLEME_SINIRI) {
     hatalar.push(`İlk açılışta inen toplam ${ilk.toplam} bayt; sınır ${ILK_YUKLEME_SINIRI} bayt (5 MB)`);
@@ -235,6 +335,7 @@ export function tumDenetimler() {
     if (bayt > MODEL_DOSYASI_SINIRI) uyarilar.push(`${dosyaYolu} ${bayt} bayt; bütçe önerisi ${MODEL_DOSYASI_SINIRI} bayt (10 MB)`);
   }
 
+  const birlesik = yapilariBirlestir(yapilar, dosya.adlar, kartlar);
   const modelli = yapilar.filter((y) => y.model);
   return {
     hatalar,
@@ -244,9 +345,17 @@ export function tumDenetimler() {
       yapi: modelli.length,
       grup: yapilar.length - modelli.length,
       ag: agSahibi.size,
-      onayli: yapilar.filter((y) => y.dogrulandi === true).length,
-      onayliKart: yapilar.filter((y) => y.kart?.dogrulandi === true).length,
-      tekilTa2Yok: modelli.filter((y) => y.ta2 == null).map((y) => y.id),
+      denetlenmis: yapilar.filter((y) => y.denetlendi === true).length,
+      denetlenmemis: yapilar.filter((y) => y.ta2 != null && y.denetlendi !== true).length,
+      kurulmus: yapilar.filter((y) => y.ta2 == null && adSahibi.get(y.id)?.kalip).length,
+      adsiz,
+      adYayinda: birlesik.filter((y) => y.adYayinda).length,
+      trAd: adlar.filter((a) => a.tr).length,
+      trOnayli: adlar.filter((a) => a.dogrulandi === true).length,
+      kalip: kaliplar.length,
+      kalipOnayli: kaliplar.filter((k) => k.dogrulandi === true).length,
+      kart: kartlar.length,
+      kartOnayli: kartlar.filter((k) => k.dogrulandi === true).length,
       modelBoyutlari,
       ilkYukleme: ilk.toplam,
     },
@@ -255,10 +364,11 @@ export function tumDenetimler() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { hatalar, uyarilar, ozet } = tumDenetimler();
-  const tekilYok = /** @type {string[]} */ (ozet.tekilTa2Yok);
+  const adsiz = /** @type {string[]} */ (ozet.adsiz);
   console.log(`Kayıt: ${ozet.kayit} (${ozet.yapi} yapı, ${ozet.grup} grup), ağ: ${ozet.ag}`);
-  console.log(`Onaylı kayıt: ${ozet.onayli}; onaylı kart: ${ozet.onayliKart}`);
-  console.log(`TA2'de tekil terimi olmayan yapı: ${tekilYok.length}${process.argv.includes('--liste') ? `\n  ${tekilYok.join(', ')}` : ' (liste için --liste)'}`);
+  console.log(`Latince ve İngilizce ad: FIPAT'la denetlenmiş ${ozet.denetlenmis}, denetlenmemiş ${ozet.denetlenmemis}, kalıpla kurulmuş ${ozet.kurulmus} (kalıp: ${ozet.kalipOnayli} / ${ozet.kalip} onaylı); adı yayında ${ozet.adYayinda}`);
+  console.log(`Türkçe ad: ${ozet.trAd} taslak ya da onaylı, ${ozet.trOnayli} onaylı; kart: ${ozet.kart}, onaylı ${ozet.kartOnayli}`);
+  if (adsiz.length) console.log(`Adı olmayan yapı (bağlam olarak çizilir): ${adsiz.length}${process.argv.includes('--liste') ? `\n  ${adsiz.join(', ')}` : ' (liste için --liste)'}`);
   for (const [dosya, bayt] of Object.entries(/** @type {Record<string, number>} */ (ozet.modelBoyutlari))) {
     console.log(`${dosya}: ${(bayt / 1e6).toFixed(2)} MB`);
   }

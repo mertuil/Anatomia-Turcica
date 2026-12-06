@@ -2,7 +2,7 @@
 
 Anatomia Turcica, lisansları farklı parçalardan oluşan bir derlemedir. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; üçüncü taraf kaynaklardan türetilen dosyalar o kaynakların lisansını taşır. Bu dosya her parçanın lisansını ve istenen atfı tutar. Depoya yeni bir kaynak girmeden önce buraya yazılır.
 
-**Durum (6 Aralık 2026):** Depoya giren üçüncü taraf kaynakları: Z-Anatomy'den türetilen iskelet modeli (3. bölüm), TA2'den okunarak geçirilen terim tablosu ile Z-Anatomy tablosundan türetilen eşleme tablosu (4. bölüm), three.js (5. bölüm). İndirilen sürümler ve dosya özetleri `veri-hatti/KAYNAK-SURUM.md` dosyasındadır. Öbür satırlar planlanan kaynaklar içindir; her biri kullanıldığı anda "Değişiklikler" notuyla güncellenir.
+**Durum (6 Aralık 2026):** Depoya giren üçüncü taraf kaynakları: Z-Anatomy'den türetilen iskelet modeli (3. bölüm); Z-Anatomy'nin TA2 tablosundan türetilen yapı dosyası, yapı tablosu, terim tabloları ve eşleme tablosu ile TA2'den okunarak geçirilen terim tablosu (4. bölüm); three.js (5. bölüm). İndirilen sürümler ve dosya özetleri `veri-hatti/KAYNAK-SURUM.md` dosyasındadır. Öbür satırlar planlanan kaynaklar içindir; her biri kullanıldığı anda "Değişiklikler" notuyla güncellenir.
 
 ## 1. Kendi içeriğimiz ve kodumuz
 
@@ -21,11 +21,12 @@ Lisans sınırı dosya sınırıdır: CC BY-SA lisanslı veri ya da kod ile koru
 | Dosyalar | Lisans |
 |---|---|
 | `site/modeller/`: Z-Anatomy'den türetilen modeller ve bunlardan üretilen görüntüler | CC BY-SA 4.0 |
-| `veri-hatti/` altında, Z-Anatomy'nin TA2 tablosundan türetilen eşleme tabloları (`veri-hatti/esleme/`) | CC BY-SA 4.0 |
+| `site/veri/yapilar.json`: yapıların temel bilgisi (kimlik, TA2 kimliği, tür, sistem, bölge, taraf, model eşlemesi) ile Latince ve İngilizce TA2 adları; Z-Anatomy'nin TA2 tablosundan türetilir | CC BY-SA 4.0 |
+| `veri-hatti/` altında, Z-Anatomy'nin modelinden ve TA2 tablosundan türetilen tablolar: eşleme tabloları (`veri-hatti/esleme/`), yapı tabloları (`veri-hatti/yapilar/`), `veri-hatti/terimler/ta2-zanatomy.csv` ve `veri-hatti/terimler/ta2-duzeltme.csv` | CC BY-SA 4.0 |
 | `veri-hatti/terimler/ta2-fipat.csv`: FIPAT'ın TA2 belgesinden okunarak geçirilen terimler | Tek tek terimler kamu malıdır; atıf 4. bölümdedir |
 | `site/kitaplik/`: three.js | MIT |
-| Kodumuz: `site/index.html`, `site/css/`, `site/js/`, `sema/`, `sinama/`, `veri-hatti/` içindeki betikler, `package.json` ve yapılandırma dosyaları | CC BY-SA 4.0 (1. bölüm) |
-| İçeriğimiz: `site/veri/` (Türkçe adlar, kart metinleri, quiz içeriği), `site/gorsel/`, `belgeler/` ve kökteki belgeler | © Tüm hakları saklıdır |
+| Kodumuz: `site/index.html`, `site/css/`, `site/js/`, `sema/`, `sinama/`, `tipler/`, `veri-hatti/` içindeki betikler, `package.json` ve yapılandırma dosyaları | CC BY-SA 4.0 (1. bölüm) |
+| İçeriğimiz: `site/veri/adlar.json` (Türkçe adlar, kalıpla kurulmuş adlar), `site/veri/kartlar.json` (kart metinleri), quiz içeriği, `site/gorsel/`, `belgeler/` ve kökteki belgeler | © Tüm hakları saklıdır |
 
 ## 3. 3B modeller
 
@@ -41,7 +42,6 @@ Lisans sınırı dosya sınırıdır: CC BY-SA lisanslı veri ya da kod ile koru
 - Kemikler, kaburga kıkırdakları ve dişler seçildi (eşleme tablosundaki 160 satırın 147'si); gırtlak ve burun kıkırdakları ile sinüs ve etmoid hücre hacimleri alınmadı. Seçim tablosu: `veri-hatti/esleme/iskelet-esleme.csv`.
 - Nesneler yeniden adlandırıldı: her yapıya Latince temelli bir kimlik verildi, sağ ve sol `_sag` ve `_sol` ekleriyle ayrıldı.
 - Kaynaktaki değiştiriciler (yüzey yumuşatma, ayna, mantıksal kesme) ağlara uygulandı; nesne dönüşümleri ağın içine işlendi.
-- Sternumun üç bölümü (manubrium, gövde, processus xiphoideus) tek ağda birleştirildi.
 - Malzemeler kaldırıldı; doku türü (kemik, kıkırdak, diş tacı, diş kökü) köşe rengi olarak yazıldı.
 - Sağ ve sol eş ağlar tek ağ olarak saklandı; sol taraf aynalanarak çizilir.
 - Ağlar gltfpack ile sıkıştırıldı (meshopt, 16 bit konum). Hafif modelde üçgen sayısı ayrıca yaklaşık yarıya indirildi.
@@ -65,21 +65,24 @@ Z-Anatomy'deki yapı tanımları Wikipedia'dan (CC BY-SA 3.0) alınmıştır. Bu
 
 ## 4. Terimler
 
-- **Terminologia Anatomica, 2. baskı (TA2)**: FIPAT. Latince ve İngilizce adların kaynağı budur. Yayının bütünü CC BY-ND 4.0 lisanslıdır; tek tek terimler kamu malıdır. Atıf: FIPAT. Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca. Federative International Programme for Anatomical Terminology, 2019.
-- **Z-Anatomy TA2 tablosu** (`TA2.csv`): CC BY-SA 4.0. Yalnız model nesnelerini TA2 kimliklerine eşlemek ve FIPAT tablosuyla karşılaştırma yapmak için kullanılır. Bundan türetilen eşleme tabloları CC BY-SA 4.0 ile paylaşılır ve `site/veri/` içine karıştırılmaz.
+- **Terminologia Anatomica, 2. baskı (TA2)**: FIPAT. Latince ve İngilizce adların yazımında esas alınan belgedir. Yayının bütünü CC BY-ND 4.0 lisanslıdır; tek tek terimler kamu malıdır. Atıf: FIPAT. Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca. Federative International Programme for Anatomical Terminology, 2019.
+- **Z-Anatomy TA2 tablosu** (`TA2.csv`): CC BY-SA 4.0. Latince ve İngilizce adlar ile TA2 kimlikleri bu tablodan alınır (`belgeler/KARARLAR.md`, 36. karar). Her ad yayına girmeden önce FIPAT'ın belgesiyle karşılaştırılır; iki kaynak ayrıştığında FIPAT'taki yazım geçerlidir (46. karar). Bu tablodan türetilen dosyalar CC BY-SA 4.0 ile paylaşılır ve korumalı içeriğimizle aynı dosyada bulunmaz.
 
 **Depodaki durum:**
 
-- `veri-hatti/terimler/ta2-fipat.csv`: İskelet için gereken 114 TA2 satırı (kimlik, Latince terim, Latince eş anlamlı, İngilizce karşılık, İngilizce eş anlamlı, sayfa). FIPAT'ın PDF'leri kopyalamaya karşı korumalı olduğu için terimler belgeden okunarak elle yazıldı; koruma kaldırılmadı. Kaynak: TA2 Part 2 (Chapter 2: Bones), `fipat.library.dal.ca` üzerinden indirilen belge.
-- `site/veri/yapilar.json` içindeki Latince ve İngilizce adlar bu tablodan gelir. TA2'de tekil terimi olmayan yapıların adları TA2'deki kalıba göre kurulmuştur ve kayıtta belirtilir. Türkçe adlar kendi içeriğimizdir.
-- `veri-hatti/esleme/iskelet-esleme.csv`: Z-Anatomy nesne adlarını yapı kimliklerine bağlar; Z-Anatomy'nin nesne adlarını ve tablosundaki TA2 kimliklerini içerdiği için CC BY-SA 4.0 ile paylaşılır.
+- `veri-hatti/yapilar/iskelet.csv` ve `veri-hatti/esleme/iskelet-esleme.csv`: Yapı tablosu ile Z-Anatomy nesne adlarını yapı kimliklerine bağlayan eşleme tablosu. Z-Anatomy'nin nesne adlarından ve tablosundaki TA2 kimliklerinden türetildikleri için CC BY-SA 4.0 ile paylaşılır.
+- `veri-hatti/terimler/ta2-zanatomy.csv`: Yapı tablolarında geçen TA2 kimliklerinin Z-Anatomy tablosundaki Latince ve İngilizce adları, yazımı değiştirilmeden (iskelet için 87 terim). CC BY-SA 4.0.
+- `veri-hatti/terimler/ta2-fipat.csv`: FIPAT'ın belgesinden okunan satırlar (iskelet için 114 satır: kimlik, Latince terim, Latince eş anlamlı, İngilizce karşılık, farklıysa ABD yazımı, İngilizce eş anlamlı, sayfa). FIPAT'ın PDF'leri kopyalamaya karşı korumalı olduğu için terimler belgeden okunarak elle yazıldı; koruma kaldırılmadı. Kaynak: TA2 Part 2 (Chapter 2: Bones), `fipat.library.dal.ca` üzerinden indirilen belge.
+- `veri-hatti/terimler/ta2-duzeltme.csv`: İki kaynak arasındaki farklar (iskelet için 87 ortak terimde 7 fark). Z-Anatomy'nin yazımını içerdiği için CC BY-SA 4.0 ile paylaşılır.
+- `site/veri/yapilar.json`: Yapı tablolarından ve terim tablolarından üretilir. FIPAT belgesiyle karşılaştırılmış adlar FIPAT'taki yazımla yer alır; henüz karşılaştırılmamış adlar Z-Anatomy'nin tablosundaki yazımla durur ve yayın kopyasına girmez. CC BY-SA 4.0; dosyanın içinde Z-Anatomy'ye atıf yazar.
+- `site/veri/adlar.json`: Türkçe adlar ile TA2'de tekil terimi olmayan yapıların TA2'deki kalıba göre kurulmuş Latince ve İngilizce adları. Kendi içeriğimizdir.
 - TA2 belgesinin lisans notu ayrıca şunu söyler: çeviri yayımlama yetkisi IFAA üyesi derneklere verilmiştir; türev sayılabilecek çalışmaların yazarları FIPAT başkanına yazıp izin ister. Bunun bu proje için gerekip gerekmediği açık karardır (`belgeler/KARARLAR.md`, açık kararlar 13).
 
 ## 5. Yazılım ve yazı tipleri
 
 - **three.js 0.187.0**: MIT, Copyright © 2010-2026 three.js authors. Depoda `site/kitaplik/three/` altında, lisans metniyle (`LICENSE`) birlikte tutulur. Alınan dosyalar: `build/three.module.js`, `build/three.core.js`, `examples/jsm/controls/OrbitControls.js`, `examples/jsm/loaders/GLTFLoader.js`, `examples/jsm/utils/BufferGeometryUtils.js`, `examples/jsm/utils/SkeletonUtils.js`, `examples/jsm/libs/meshopt_decoder.module.js`. Dosyalar değiştirilmedi; kaynak paket ve özeti `site/kitaplik/three/SURUM.txt` içindedir.
 - **meshoptimizer** (`meshopt_decoder.module.js`, three.js paketiyle gelir): MIT, Copyright (C) 2016-2026, by Arseny Kapoulkine.
-- **Geliştirme araçları (depoya ve yayına girmez):** gltfpack 1.3.0 (MIT, Arseny Kapoulkine; model sıkıştırma, `package.json` ile kurulur) ve Blender 4.4.0 (GPL; model hattı sahibinin bilgisayarındaki kurulu Blender ile çalışır).
+- **Geliştirme araçları (depoya ve yayına girmez):** gltfpack 1.3.0 (MIT, Arseny Kapoulkine; model sıkıştırma), TypeScript 6.0.3 (Apache-2.0, Microsoft; tip denetimi) ve `@types/node` 22.20.7 (MIT, DefinitelyTyped; Node.js tip tanımları) `package.json` ile kurulur. Blender 4.4.0 (GPL): model hattı sahibinin bilgisayarındaki kurulu Blender ile çalışır.
 - **Yazı tipleri**: Depoda tutulur; SIL Open Font License 1.1 lisanslı aileler seçilir ve lisans metinleri yanlarına konur. Şu an depoda yazı tipi dosyası yoktur; sayfa cihazın kendi yazı tiplerini kullanır.
 
 ## 6. İleride eklenecek kaynaklar

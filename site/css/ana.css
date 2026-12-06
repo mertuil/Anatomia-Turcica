@@ -57,6 +57,10 @@ ul { padding: 0; list-style: none; }
   height: 100vh;
   height: 100dvh;
 }
+/* Satırlar adla verilir: bant gizliyken (hidden) gövde ikinci satıra kayıp sıfır yükseklikte kalmasın. */
+.uygulama > .ust { grid-row: 1; }
+.uygulama > .bant { grid-row: 2; }
+.uygulama > .govde { grid-row: 3; }
 
 /* ---------- Üst çubuk ---------- */
 

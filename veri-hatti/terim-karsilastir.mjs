@@ -1,58 +1,80 @@
 // @ts-check
-// Elle geçirilen TA2 terim tablosunu (veri-hatti/terimler/ta2-fipat.csv),
-// Z-Anatomy'nin TA2 tablosuyla (ham/z-anatomy/indirilen/TA2.csv) karşılaştırır.
+// Düzeltme tablosunu üretir: Z-Anatomy'nin TA2 tablosundan alınan adlar ile
+// FIPAT'ın TA2 belgesinden okunan adlar arasındaki farklar.
 //
-// Neden: FIPAT'ın PDF'leri kopyalamaya karşı korumalı olduğu için terimler
-// okunarak elle yazıldı. Yazım yanlışlarını yakalamak için bağımsız bir kopyayla
-// karşılaştırmak gerekir. Z-Anatomy'nin tablosu (CC BY-SA 4.0) yalnız bu
-// karşılaştırma için okunur; ondan bizim dosyalarımıza veri aktarılmaz.
+// Kullanım (depo kökünde):  npm run terim      ya da      node veri-hatti/terim-karsilastir.mjs
+// Girdi:  veri-hatti/terimler/ta2-zanatomy.csv  Z-Anatomy tablosundaki yazım (zanatomy-terimler.mjs üretir)
+//         veri-hatti/terimler/ta2-fipat.csv     FIPAT belgesinden okunan terimler
+// Çıktı:  veri-hatti/terimler/ta2-duzeltme.csv  ta2, alan (la | en), zanatomy, fipat, fark
 //
-// Kullanım (depo kökünde):  node veri-hatti/terim-karsilastir.mjs
-// Fark çıkarsa her biri FIPAT belgesine yeniden bakılarak karara bağlanır;
-// Z-Anatomy bazı adları değiştirmiştir (örnek: "Atlas (C1)"), bu yüzden her fark
-// bir yanlış değildir.
-import { readFileSync, existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+// Kural (belgeler/KARARLAR.md, 46): iki kaynak ayrıştığında FIPAT'taki yazım
+// geçerlidir; fark bu tabloda tutulur. "fark" sütunu:
+//   parantez   Z-Anatomy ada parantez eklemiş ("Atlas (C1)")
+//   harf       yalnız büyük-küçük harf, boşluk ya da kısa çizgi farkı
+//   esanlamli  Z-Anatomy, FIPAT satırındaki eş anlamlıyı (ya da ABD İngilizcesini) yazmış
+//   yazim      yazım ya da terim farkı
+// Tablo elle düzenlenmez; "npm run dogrula" güncel olduğunu denetler.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { csvOku } from './ortak.mjs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { csvOku, csvYaz, listeAyir } from './ortak.mjs';
+import { FIPAT_TABLOSU, ZANATOMY_TABLOSU, zAnatomyAdi } from './yapilar-uret.mjs';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const bizimYol = path.join(kok, 'veri-hatti/terimler/ta2-fipat.csv');
-const zYol = path.join(kok, 'ham/z-anatomy/indirilen/TA2.csv');
+export const DUZELTME_TABLOSU = 'veri-hatti/terimler/ta2-duzeltme.csv';
+const BASLIKLAR = ['ta2', 'alan', 'zanatomy', 'fipat', 'fark'];
 
-if (!existsSync(zYol)) {
-  console.error(`Z-Anatomy tablosu yok: ${zYol}\nÖnce VERI-HATTI.md içindeki indirme adımını uygula.`);
-  process.exit(2);
+const sade = (/** @type {string} */ s) => s.toLocaleLowerCase('en').replace(/[\s-]+/gu, ' ').trim();
+
+/**
+ * @param {string} z Z-Anatomy'deki ad
+ * @param {string} f FIPAT'taki ad
+ * @param {string[]} digerleri FIPAT satırındaki eş anlamlılar
+ * @returns {string | null} Fark türü; adlar aynıysa null
+ */
+export function farkTuru(z, f, digerleri) {
+  if (z === f) return null;
+  const parantezsiz = zAnatomyAdi(z);
+  if (parantezsiz === f) return 'parantez';
+  if (sade(parantezsiz) === sade(f)) return 'harf';
+  if (digerleri.some((d) => sade(d) === sade(parantezsiz))) return 'esanlamli';
+  return 'yazim';
 }
 
-/** Z-Anatomy tablosu: her satır tek bir tırnaklı alan, içinde noktalı virgülle ayrılmış sütunlar. */
-const zAnatomy = new Map();
-for (const ham of readFileSync(zYol, 'utf8').replace(/^﻿/, '').split(/\r?\n/)) {
-  const satir = ham.startsWith('"') && ham.endsWith('"') ? ham.slice(1, -1) : ham;
-  const [kimlik, en, la] = satir.split(';');
-  if (/^\d+$/.test(kimlik) && !zAnatomy.has(kimlik)) zAnatomy.set(kimlik, { en, la });
-}
-
-const sade = (/** @type {string} */ s) => s.toLocaleLowerCase('en').replace(/\s+/g, ' ').trim();
-
-let fark = 0;
-let ayni = 0;
-let yok = 0;
-for (const t of csvOku(readFileSync(bizimYol, 'utf8'))) {
-  const z = zAnatomy.get(t.ta2);
-  if (!z) {
-    yok++;
-    console.log(`${t.ta2}: Z-Anatomy tablosunda yok (bizde: ${t.la} | ${t.en})`);
-    continue;
+/**
+ * @returns {{ satirlar: Record<string, string | number>[], metin: string, ortak: number, denetlenmemis: number[] }}
+ */
+export function duzeltmeTablosu() {
+  const oku = (/** @type {string} */ yol) => (existsSync(path.join(kok, yol)) ? csvOku(readFileSync(path.join(kok, yol), 'utf8')) : []);
+  const fipat = new Map(oku(FIPAT_TABLOSU).map((t) => [Number(t.ta2), t]));
+  /** @type {Record<string, string | number>[]} */
+  const satirlar = [];
+  /** @type {number[]} */
+  const denetlenmemis = [];
+  let ortak = 0;
+  for (const z of oku(ZANATOMY_TABLOSU).sort((a, b) => Number(a.ta2) - Number(b.ta2))) {
+    const ta2 = Number(z.ta2);
+    const f = fipat.get(ta2);
+    if (!f) {
+      denetlenmemis.push(ta2);
+      continue;
+    }
+    ortak++;
+    const la = farkTuru(z.la, f.la, listeAyir(f.la_esanlam));
+    if (la) satirlar.push({ ta2, alan: 'la', zanatomy: z.la, fipat: f.la, fark: la });
+    const en = farkTuru(z.en, f.en, [...listeAyir(f.en_us), ...listeAyir(f.en_esanlam)]);
+    if (en) satirlar.push({ ta2, alan: 'en', zanatomy: z.en, fipat: f.en, fark: en });
   }
-  const laAyni = sade(z.la) === sade(t.la);
-  const enAyni = sade(z.en) === sade(t.en);
-  if (laAyni && enAyni) {
-    ayni++;
-    continue;
-  }
-  fark++;
-  if (!laAyni) console.log(`${t.ta2} la: bizde "${t.la}" | Z-Anatomy "${z.la}"`);
-  if (!enAyni) console.log(`${t.ta2} en: bizde "${t.en}" | Z-Anatomy "${z.en}"`);
+  return { satirlar, metin: csvYaz(BASLIKLAR, satirlar), ortak, denetlenmemis };
 }
-console.log(`\n${ayni} satır aynı, ${fark} satırda fark, ${yok} satır Z-Anatomy tablosunda yok.`);
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { satirlar, metin, ortak, denetlenmemis } = duzeltmeTablosu();
+  writeFileSync(path.join(kok, DUZELTME_TABLOSU), metin);
+  /** @type {Record<string, number>} */
+  const sayim = {};
+  for (const s of satirlar) sayim[`${s.alan} ${s.fark}`] = (sayim[`${s.alan} ${s.fark}`] ?? 0) + 1;
+  console.log(`${DUZELTME_TABLOSU}: iki tabloda ortak ${ortak} terim, ${satirlar.length} fark`);
+  for (const [tur, sayi] of Object.entries(sayim).sort()) console.log(`  ${tur}: ${sayi}`);
+  if (denetlenmemis.length) console.log(`FIPAT belgesiyle henüz karşılaştırılmamış terim: ${denetlenmemis.length}`);
+}

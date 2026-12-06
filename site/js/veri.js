@@ -1,22 +1,61 @@
 // @ts-check
-// Yapı verisi: yükleme, yayın süzgeci ve ad yardımcıları.
-// Bu modülde tarayıcıya özgü tek işlev yapilariYukle'dir; gerisi saf mantıktır
-// ve sinama/ altında sınanır.
+// Yapı verisi: yükleme, dosyaların birleştirilmesi, yayın süzgeci ve ad
+// yardımcıları. Bu modülde tarayıcıya özgü tek işlev veriYukle'dir; gerisi saf
+// mantıktır ve sinama/ altında sınanır.
+//
+// Veri üç dosyadadır (belgeler/VERI-SEMASI.md):
+//   yapilar.json  Yapının temel bilgisi, Latince ve İngilizce adı (CC BY-SA 4.0)
+//   adlar.json    Türkçe adlar ve kalıpla kurulmuş adlar (kendi içeriğimiz)
+//   kartlar.json  Kart metinleri (kendi içeriğimiz)
+// Üçü yapı kimliğiyle bağlanır ve sayfada tek bir kayıtta birleştirilir.
 
 /**
  * @typedef {'la' | 'tr' | 'en'} TerimDili
  * @typedef {{ tr?: string, en?: string }} IkiDil
+ * @typedef {{ eser: string, sayfa?: string }} Kaynak
+ * @typedef {{ kisaca?: IkiDil, konum?: IkiDil, komsuluk?: IkiDil, sinirDamar?: IkiDil, gorev?: IkiDil,
+ *             kesitte?: IkiDil, klinik?: IkiDil, kaynak?: Kaynak[], dogrulandi: boolean, not?: string }} Kart
+ * @typedef {{ dosya: string, aglar: string[] }} ModelEslemesi
+ * @typedef {'sag' | 'sol' | 'tek'} Taraf
+ */
+
+/**
+ * Yapı dosyasındaki kayıt (yapilar.json).
+ * @typedef {{
+ *   id: string, ta2: number | null, tur: string, sistem: string, bolge?: string, altBolge?: string,
+ *   ust?: string | null, taraf: 'cift' | 'tek', ad?: { la: string, en: string },
+ *   esanlam?: { la?: string[], en?: string[] }, model?: ModelEslemesi, denetlendi: boolean
+ * }} TemelYapi
+ */
+
+/**
+ * Ad dosyasındaki kayıtlar (adlar.json).
+ * @typedef {{
+ *   id: string, kalip?: string, la?: string, en?: string, kisa?: string, yakinTa2?: number, tr?: string,
+ *   dogrulandi: boolean, esanlam?: { la?: string[], tr?: string[], en?: string[] }, kitle?: string[], not?: string
+ * }} AdKaydi
+ * @typedef {{ id: string, ad?: string, ornek?: string, aciklama?: string, dogrulandi: boolean }} Kalip
+ * @typedef {{ surum: number, haklar: string, kaliplar: Kalip[], adlar: AdKaydi[] }} AdDosyasi
+ * @typedef {{ id: string } & Kart} KartKaydi
+ * @typedef {{ surum: number, haklar: string, kartlar: KartKaydi[] }} KartDosyasi
+ */
+
+/**
+ * Sayfanın kullandığı, üç dosyadan birleştirilmiş kayıt.
+ *
+ * Üç ayrı durum taşır (belgeler/KARARLAR.md, 49):
+ *   adYayinda        Latince ve İngilizce ad yayınlanabilir: FIPAT belgesiyle denetlenmiş TA2 terimi
+ *                    ya da sahibinin onayladığı kalıpla kurulmuş ad
+ *   trOnayli         Türkçe adı sahibi onaylamış
+ *   kart.dogrulandi  Kart metnini sahibi onaylamış
  * @typedef {{
  *   id: string, ta2?: number | null, tur: string, sistem: string, bolge?: string, altBolge?: string,
  *   ust?: string | null, taraf: 'cift' | 'tek',
  *   ad: { la: string, kisa?: string, tr?: string, en?: string },
  *   esanlam?: { la?: string[], tr?: string[], en?: string[] },
- *   model?: { dosya: string, aglar: string[] },
- *   kart?: { kisaca?: IkiDil, konum?: IkiDil, komsuluk?: IkiDil, sinirDamar?: IkiDil, gorev?: IkiDil,
- *            kesitte?: IkiDil, klinik?: IkiDil, dogrulandi: boolean },
- *   kitle?: string[], kaynak?: { eser: string, sayfa?: string }[], dogrulandi: boolean, not?: string
+ *   model?: ModelEslemesi, kart?: Kart, kalip?: string, yakinTa2?: number,
+ *   adYayinda: boolean, trOnayli: boolean, kitle?: string[], not?: string
  * }} Yapi
- * @typedef {'sag' | 'sol' | 'tek'} Taraf
  */
 
 /** @type {TerimDili[]} */
@@ -56,13 +95,114 @@ export function agTarafi(ag) {
 }
 
 /**
- * Yayın süzgeci. Yayın sürümünde yalnız sahibinin onayladığı kayıtlar görünür;
- * taslak görünümünde (?taslak=1) bütün kayıtlar görünür.
+ * İki listeyi yinelemeden birleştirir; boşsa undefined döner.
+ * @param {string[] | undefined} a
+ * @param {string[] | undefined} b
+ * @returns {string[] | undefined}
+ */
+function birlesik(a, b) {
+  const liste = [...new Set([...(a ?? []), ...(b ?? [])])];
+  return liste.length ? liste : undefined;
+}
+
+/**
+ * Üç dosyayı tek kayıt listesinde birleştirir. Taslaklar dahil her şey kayıtta
+ * kalır; yayın görünümüne göre süzme gorunurYapilar'ın işidir.
+ *
+ * Adı hiçbir dosyada bulunmayan yapı (TA2'de tekil terimi yok, kurulmuş adı da
+ * yok) listeye girmez: seçilemez, modeldeki ağı bağlam olarak çizilir.
+ * @param {TemelYapi[]} temel yapilar.json içindeki kayıtlar
+ * @param {AdDosyasi | null} [adDosyasi]
+ * @param {KartKaydi[] | null} [kartlar]
+ * @returns {Yapi[]}
+ */
+export function yapilariBirlestir(temel, adDosyasi = null, kartlar = null) {
+  const adlar = new Map((adDosyasi?.adlar ?? []).map((a) => [a.id, a]));
+  const onayliKalip = new Set((adDosyasi?.kaliplar ?? []).filter((k) => k.dogrulandi === true).map((k) => k.id));
+  const kartlarDizini = new Map((kartlar ?? []).map((k) => [k.id, k]));
+  /** @type {Yapi[]} */
+  const sonuc = [];
+  for (const t of temel) {
+    const a = adlar.get(t.id);
+    const kurulmus = !t.ad && !!a?.kalip && !!a.la;
+    if (!t.ad && !kurulmus) continue;
+    const la = t.ad ? t.ad.la : /** @type {string} */ (a?.la);
+    const en = t.ad ? t.ad.en : a?.en;
+    const adYayinda = t.ad ? t.denetlendi === true : onayliKalip.has(/** @type {string} */ (a?.kalip));
+    const trOnayli = a?.dogrulandi === true && !!a.tr?.trim();
+
+    /** @type {Yapi['ad']} */
+    const ad = { la };
+    if (a?.kisa) ad.kisa = a.kisa;
+    if (a?.tr) ad.tr = a.tr;
+    if (en) ad.en = en;
+
+    /** @type {NonNullable<Yapi['esanlam']>} */
+    const esanlam = {};
+    const esLa = birlesik(t.esanlam?.la, a?.esanlam?.la);
+    const esEn = birlesik(t.esanlam?.en, a?.esanlam?.en);
+    if (esLa) esanlam.la = esLa;
+    if (a?.esanlam?.tr?.length) esanlam.tr = a.esanlam.tr.slice();
+    if (esEn) esanlam.en = esEn;
+
+    /** @type {Yapi} */
+    const y = { id: t.id, ta2: t.ta2, tur: t.tur, sistem: t.sistem, taraf: t.taraf, ad, adYayinda, trOnayli };
+    if (t.bolge) y.bolge = t.bolge;
+    if (t.altBolge) y.altBolge = t.altBolge;
+    y.ust = t.ust ?? null;
+    if (Object.keys(esanlam).length) y.esanlam = esanlam;
+    if (t.model) y.model = { dosya: t.model.dosya, aglar: t.model.aglar.slice() };
+    if (kurulmus) {
+      y.kalip = a?.kalip;
+      if (a?.yakinTa2) y.yakinTa2 = a.yakinTa2;
+    }
+    if (a?.kitle) y.kitle = a.kitle.slice();
+    if (a?.not) y.not = a.not;
+    const k = kartlarDizini.get(t.id);
+    if (k) {
+      const { id: _id, ...kart } = k;
+      y.kart = kart;
+    }
+    sonuc.push(y);
+  }
+  return sonuc;
+}
+
+/**
+ * Kaydın yayın görünümündeki hâli: onaylanmamış Türkçe ad, onaylanmamış kart
+ * metni ve düzenleme notları çıkarılır. Girdi değişmez.
+ * @param {Yapi} yapi
+ * @returns {Yapi}
+ */
+export function yayinGorunumu(yapi) {
+  const { not: _not, kart, ...gerisi } = yapi;
+  /** @type {Yapi} */
+  const y = { ...gerisi, ad: { ...yapi.ad } };
+  if (yapi.esanlam) y.esanlam = { ...yapi.esanlam };
+  if (!yapi.trOnayli) {
+    delete y.ad.tr;
+    if (y.esanlam) {
+      delete y.esanlam.tr;
+      if (!Object.keys(y.esanlam).length) delete y.esanlam;
+    }
+  }
+  if (kart && kart.dogrulandi === true) {
+    const { not: _kartNotu, ...yayinKarti } = kart;
+    y.kart = yayinKarti;
+  }
+  return y;
+}
+
+/**
+ * Yayın süzgeci. Yayın görünümünde yalnız adı yayınlanabilen yapılar görünür
+ * ve taslak içerikleri çıkarılmıştır; taslak görünümünde (?taslak=1) bütün
+ * kayıtlar olduğu gibi görünür.
  * @param {Yapi[]} yapilar
  * @param {boolean} taslak
+ * @returns {Yapi[]}
  */
 export function gorunurYapilar(yapilar, taslak) {
-  return taslak ? yapilar.slice() : yapilar.filter((y) => y.dogrulandi === true);
+  return taslak ? yapilar.slice() : yapilar.filter((y) => y.adYayinda === true).map(yayinGorunumu);
 }
 
 /**
@@ -78,7 +218,7 @@ export function kartGorunur(yapi, taslak) {
 
 /**
  * Sayfanın kullandığı dizinleri kurar.
- * @param {Yapi[]} yapilar Dosyadaki bütün kayıtlar
+ * @param {Yapi[]} yapilar Birleştirilmiş bütün kayıtlar
  * @param {boolean} taslak
  */
 export function dizinKur(yapilar, taslak) {
@@ -94,7 +234,9 @@ export function dizinKur(yapilar, taslak) {
   }
   return {
     gorunur, kimlikten, secilebilir, agdan, cocuklar: cocukDizini(gorunur),
-    toplam: yapilar.length, onayli: yapilar.filter((y) => y.dogrulandi === true).length,
+    toplam: yapilar.length,
+    adYayinda: yapilar.filter((y) => y.adYayinda === true).length,
+    trOnayli: yapilar.filter((y) => y.trOnayli === true).length,
   };
 }
 
@@ -150,24 +292,71 @@ export function kapsananAglar(yapi, cocuklar, taraf = null) {
 }
 
 /**
- * Yayına çıkacak veri: yalnız onaylı kayıtlar. Onaylanmamış kart metni ve
- * düzenleme notu çıkarılır; onaylanmamış bir üst başlığa verilen bağ kesilir.
- * Sayfa zaten onaysız kaydı göstermez; bu işlev, onaysız kaydın yayınlanan
- * dosyada da bulunmaması içindir (veri-hatti/yayin-verisi.mjs kullanır).
- * @param {Yapi[]} yapilar
- * @returns {Yapi[]}
+ * Yayına çıkacak yapı dosyası kayıtları: FIPAT belgesiyle denetlenmemiş ad
+ * yayınlanmaz (kayıt ve model eşlemesi kalır; ağ bağlam olarak çizilir).
+ * @param {TemelYapi[]} temel
+ * @returns {TemelYapi[]}
  */
-export function yayinVerisi(yapilar) {
-  const onayli = yapilar.filter((y) => y.dogrulandi === true);
-  const kimlikler = new Set(onayli.map((y) => y.id));
-  return onayli.map((y) => {
-    const { not: _not, kart, ...gerisi } = y;
-    /** @type {Yapi} */
-    const kayit = { ...gerisi };
-    if (kayit.ust && !kimlikler.has(kayit.ust)) kayit.ust = null;
-    if (kart && kart.dogrulandi === true) kayit.kart = kart;
-    return kayit;
+export function yayinYapilari(temel) {
+  return temel.map((t) => {
+    if (t.denetlendi === true || !t.ad) return { ...t };
+    const { ad: _ad, esanlam: _esanlam, ...gerisi } = t;
+    return gerisi;
   });
+}
+
+/**
+ * Yayına çıkacak ad dosyası: onaylanmamış Türkçe adlar, onaylanmamış kalıpla
+ * kurulmuş adlar ve düzenleme notları çıkarılır. Geriye bir şey kalmayan kayıt
+ * dosyaya girmez. Kalıplardan yalnız onaylı olanların kimliği kalır; kalıbın
+ * Türkçe başlığı, örneği ve açıklaması onay tablosu içindir, yayına çıkmaz.
+ * Girdi değişmez; hiçbir onay bayrağı çevrilmez.
+ * @param {AdDosyasi} dosya
+ * @returns {AdDosyasi}
+ */
+export function yayinAdlari(dosya) {
+  const kaliplar = dosya.kaliplar.filter((k) => k.dogrulandi === true).map((k) => ({ id: k.id, dogrulandi: true }));
+  const onayliKalip = new Set(kaliplar.map((k) => k.id));
+  /** @type {AdKaydi[]} */
+  const adlar = [];
+  for (const a of dosya.adlar) {
+    const trOnayli = a.dogrulandi === true && !!a.tr?.trim();
+    // Kalıpla kurulmuş adın eş anlamlıları ve kısa adı kalıbın onayına bağlıdır;
+    // TA2 terimi olan yapıdaki yerleşik eş anlamlılar onay beklemez (KARARLAR.md, 38).
+    const adYayinda = a.kalip ? onayliKalip.has(a.kalip) : true;
+    /** @type {AdKaydi} */
+    const k = { id: a.id, dogrulandi: trOnayli };
+    if (a.kalip && adYayinda) {
+      k.kalip = a.kalip;
+      k.la = a.la;
+      k.en = a.en;
+      if (a.yakinTa2) k.yakinTa2 = a.yakinTa2;
+    }
+    if (a.kisa && adYayinda) k.kisa = a.kisa;
+    if (trOnayli) k.tr = a.tr;
+    /** @type {NonNullable<AdKaydi['esanlam']>} */
+    const esanlam = {};
+    if (adYayinda && a.esanlam?.la?.length) esanlam.la = a.esanlam.la.slice();
+    if (trOnayli && a.esanlam?.tr?.length) esanlam.tr = a.esanlam.tr.slice();
+    if (adYayinda && a.esanlam?.en?.length) esanlam.en = a.esanlam.en.slice();
+    if (Object.keys(esanlam).length) k.esanlam = esanlam;
+    if (a.kitle) k.kitle = a.kitle.slice();
+    if (Object.keys(k).length > 2) adlar.push(k);
+  }
+  return { surum: dosya.surum, haklar: dosya.haklar, kaliplar, adlar };
+}
+
+/**
+ * Yayına çıkacak kart dosyası: yalnız onaylı kartlar, düzenleme notu olmadan.
+ * @param {KartDosyasi} dosya
+ * @returns {KartDosyasi}
+ */
+export function yayinKartlari(dosya) {
+  const kartlar = dosya.kartlar.filter((k) => k.dogrulandi === true).map((k) => {
+    const { not: _not, ...gerisi } = k;
+    return gerisi;
+  });
+  return { surum: dosya.surum, haklar: dosya.haklar, kartlar };
 }
 
 /**
@@ -183,7 +372,7 @@ export function yapiAglari(yapi, taraf = null) {
 }
 
 /**
- * Üst başlık zinciri: en yakından en uzağa. Görünmeyen (onaysız) başlıkta durur.
+ * Üst başlık zinciri: en yakından en uzağa. Görünmeyen başlıkta durur.
  * @param {Yapi} yapi
  * @param {Map<string, Yapi>} kimlikten
  * @returns {Yapi[]}
@@ -202,14 +391,27 @@ export function ustZinciri(yapi, kimlikten) {
 }
 
 /**
- * Yapı dosyasını indirir.
+ * Bir JSON dosyasını indirir.
  * @param {string} adres
- * @returns {Promise<Yapi[]>}
+ * @returns {Promise<any>}
  */
-export async function yapilariYukle(adres) {
+async function jsonIndir(adres) {
   const yanit = await fetch(adres);
   if (!yanit.ok) throw new Error(`Veri yüklenemedi (${yanit.status}): ${adres}`);
-  const dosya = await yanit.json();
-  if (!dosya || !Array.isArray(dosya.yapilar)) throw new Error('Veri dosyası beklenen biçimde değil');
-  return dosya.yapilar;
+  return yanit.json();
+}
+
+/**
+ * Üç veri dosyasını indirir ve birleştirir.
+ * @param {{ yapilar: string, adlar: string, kartlar: string }} adresler
+ * @returns {Promise<Yapi[]>}
+ */
+export async function veriYukle(adresler) {
+  const [yapiDosyasi, adDosyasi, kartDosyasi] = await Promise.all([
+    jsonIndir(adresler.yapilar), jsonIndir(adresler.adlar), jsonIndir(adresler.kartlar),
+  ]);
+  if (!yapiDosyasi || !Array.isArray(yapiDosyasi.yapilar)) throw new Error('Yapı dosyası beklenen biçimde değil');
+  if (!adDosyasi || !Array.isArray(adDosyasi.adlar) || !Array.isArray(adDosyasi.kaliplar)) throw new Error('Ad dosyası beklenen biçimde değil');
+  if (!kartDosyasi || !Array.isArray(kartDosyasi.kartlar)) throw new Error('Kart dosyası beklenen biçimde değil');
+  return yapilariBirlestir(yapiDosyasi.yapilar, adDosyasi, kartDosyasi.kartlar);
 }

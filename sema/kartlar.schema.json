@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mertuil/Anatomia-Turcica/blob/main/sema/kartlar.schema.json",
+  "title": "Anatomia Turcica kart dosyası",
+  "description": "Kendi içeriğimiz: yapı kartlarının metinleri ve dayandıkları kaynaklar. Yapı dosyasına (yapilar.json) kimlikle bağlanır. Açıklaması belgeler/VERI-SEMASI.md dosyasındadır.",
+  "type": "object",
+  "required": ["surum", "haklar", "kartlar"],
+  "additionalProperties": false,
+  "properties": {
+    "surum": { "type": "integer", "minimum": 1 },
+    "haklar": { "type": "string", "minLength": 1 },
+    "kartlar": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/kart" }
+    }
+  },
+  "$defs": {
+    "kimlik": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "ikiDil": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tr": { "type": "string" },
+        "en": { "type": "string" }
+      }
+    },
+    "kart": {
+      "type": "object",
+      "required": ["id", "dogrulandi"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/kimlik" },
+        "kisaca": { "$ref": "#/$defs/ikiDil" },
+        "konum": { "$ref": "#/$defs/ikiDil" },
+        "komsuluk": { "$ref": "#/$defs/ikiDil" },
+        "sinirDamar": { "$ref": "#/$defs/ikiDil" },
+        "gorev": { "$ref": "#/$defs/ikiDil" },
+        "kesitte": { "$ref": "#/$defs/ikiDil" },
+        "klinik": { "$ref": "#/$defs/ikiDil" },
+        "kaynak": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["eser"],
+            "additionalProperties": false,
+            "properties": {
+              "eser": { "type": "string", "minLength": 1 },
+              "sayfa": { "type": "string" }
+            }
+          }
+        },
+        "dogrulandi": {
+          "description": "Kart metninin sahibince onaylandığını gösterir.",
+          "type": "boolean"
+        },
+        "not": { "description": "Düzenleme notu; yayınlanmaz.", "type": "string" }
+      },
+      "allOf": [
+        {
+          "description": "Onaylı kart en az bir kaynak taşır.",
+          "if": {
+            "properties": { "dogrulandi": { "const": true } },
+            "required": ["dogrulandi"]
+          },
+          "then": {
+            "required": ["kaynak"],
+            "properties": { "kaynak": { "minItems": 1 } }
+          }
+        }
+      ]
+    }
+  }
+}

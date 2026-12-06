@@ -104,6 +104,7 @@ test('kendi dosyalarımızdaki tam adresler yalnız tıklanınca açılan bağla
     'http://www.w3.org/2000/svg',
     'https://creativecommons.org/licenses/by-sa/4.0/',
     'https://github.com/Z-Anatomy/Models-of-human-anatomy',
+    'https://github.com/mertuil/Anatomia-Turcica',
   ]);
   for (const dosya of kendi) {
     if (dosya.startsWith('veri/')) continue;
@@ -119,6 +120,13 @@ test('dış bağlantılar yalnız kaynaklar sayfasındadır ve yeni sekmede, ba�
     if (!/https:\/\//.test(kaynak)) continue;
     assert.equal(dosya, 'js/kaynaklar.js');
     assert.match(kaynak, /rel: 'noopener noreferrer'/);
+  }
+});
+
+test('kendi modüllerimizin hepsi tip denetimine girer (// @ts-check ile başlar)', () => {
+  const betikler = ['sinama', 'veri-hatti'].flatMap((klasor) => dosyaListesi(path.join(kok, klasor)).filter((d) => d.endsWith('.mjs')).map((d) => path.join(kok, klasor, d)));
+  for (const yol of [...kendiJs.map((d) => path.join(site, d)), ...betikler]) {
+    assert.ok(readFileSync(yol, 'utf8').startsWith('// @ts-check'), `${path.relative(kok, yol)}: ilk satır "// @ts-check" olmalı`);
   }
 });
 

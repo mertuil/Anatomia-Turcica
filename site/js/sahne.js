@@ -58,7 +58,7 @@ export class Sahne {
 
     this.boyutla();
     new ResizeObserver(() => this.boyutla()).observe(tuval.parentElement ?? tuval);
-    this.cizici.setAnimationLoop((zaman) => this.kare(zaman));
+    this.cizici.setAnimationLoop((/** @type {number} */ zaman) => this.kare(zaman));
   }
 
   /** Sahnenin yeniden çizilmesini ister. */

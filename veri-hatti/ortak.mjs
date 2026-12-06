@@ -1,5 +1,31 @@
 // @ts-check
 // Veri hattı betiklerinin ortak yardımcıları. Bağımlılık yoktur.
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const depoKoku = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+/**
+ * Ham dosyaların klasörü (ham/). Depoya girmez. Sırasıyla: HAM ortam değişkeni,
+ * depo kökündeki ham/, betik bir çalışma kopyasında (git worktree) çalışıyorsa
+ * ana kopyadaki ham/.
+ * @returns {string | null} Klasör yoksa null
+ */
+export function hamKlasoru() {
+  if (process.env.HAM) return existsSync(process.env.HAM) ? path.resolve(process.env.HAM) : null;
+  const yerel = path.join(depoKoku, 'ham');
+  if (existsSync(yerel)) return yerel;
+  try {
+    const ortak = execFileSync('git', ['-C', depoKoku, 'rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    const ana = path.join(path.dirname(ortak), 'ham');
+    if (ortak && existsSync(ana)) return ana;
+  } catch {
+    // git yoksa ya da depo değilse ham klasörü bulunamamış sayılır
+  }
+  return null;
+}
 
 /**
  * Basit CSV okuyucu: virgülle ayrılmış, ilk satırı başlık olan dosyalar için.
@@ -69,4 +95,25 @@ export function glbJson(tampon) {
   const tur = tampon.readUInt32LE(16);
   if (tur !== 0x4e4f534a) throw new Error('GLB: ilk bölüm JSON değil');
   return JSON.parse(tampon.subarray(20, 20 + uzunluk).toString('utf8'));
+}
+
+/**
+ * CSV alanını yazar: virgül, tırnak ya da satır sonu içeriyorsa tırnağa alır.
+ * @param {unknown} deger
+ * @returns {string}
+ */
+export function csvAlan(deger) {
+  const s = deger == null ? '' : String(deger);
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+/**
+ * Kayıt listesini CSV metnine çevirir (ilk satır başlık).
+ * @param {string[]} basliklar
+ * @param {Record<string, unknown>[]} satirlar
+ * @returns {string}
+ */
+export function csvYaz(basliklar, satirlar) {
+  const govde = satirlar.map((s) => basliklar.map((b) => csvAlan(s[b])).join(','));
+  return `${[basliklar.join(','), ...govde].join('\n')}\n`;
 }

@@ -2,7 +2,7 @@
 
 Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türkçe içerik, kas verisi ve sınav odaklı çalışma ile geçen bir platformdur. Bu liste, EasyAnat'ın 6 Aralık 2026'da incelenen özelliklerine bakılarak ve üzerine eklemeler yapılarak hazırlandı. Özellik fikirleri örnek alınır; metin, veri ve arayüz tasarımı alınmaz (`CLAUDE.md`, 1. kural).
 
-İşaretler: `[x]` var, `[ ]` yok. Durum 6 Aralık 2026 itibarıyladır (işleme `b1d8a64`); bir özellik bitince burada işaretlenir.
+İşaretler: `[x]` var, `[ ]` yok. Durum 6 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. İskelet, Latince ve İngilizce adlarıyla yayın görünümünde seçilebilir durumdadır (2. fazın ilk adımı); Türkçe adlar onay bekler.
 
 ## 1. 3B keşif
 

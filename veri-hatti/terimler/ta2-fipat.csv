@@ -1,115 +1,115 @@
-ta2,la,la_esanlam,en,en_esanlam,diger,sayfa
-352,Systema skeletale,Skeleton,Skeletal system,Skeleton,,22
-406,Cranium,,Cranium,Skull,,23
-503,Ossa cranii,,Bones of cranium,Bones of skull,Ossa cranialia,26
-504,Os parietale,,Parietal bone,,,26
-520,Os frontale,,Frontal bone,,,26
-552,Os occipitale,,Occipital bone,,,27
-584,Os sphenoideum,Os sphenoidale,Sphenoid bone,Sphenoid; Sphenoidal bone,,28
-641,Os temporale,,Temporal bone,,,30
-721,Os ethmoideum,Os ethmoidale,Ethmoid bone,Ethmoid; Ethmoidal bone,Os ethmoides,33
-740,Concha nasalis inferior,,Inferior nasal concha bone,Inferior nasal turbinate,Concha nasalis inferior ossea; Os conchale nasale inferius; Inferior nasal concha,33
-744,Os lacrimale,,Lacrimal bone,,,33
-748,Os nasale,,Nasal bone,,,33
-751,Vomer,,Vomer,,Os vomerale; Vomeral bone; Vomer bone,34
-756,Maxilla,,Maxilla,,Os maxillare; Maxillary bone,34
-798,Os palatinum,,Palatine bone,,,35
-818,Os zygomaticum,,Zygomatic bone,Zygoma; Malar bone,,35
-835,Mandibula,,Mandible,,Os mandibulare; Mandibular bone,36
-876,Os hyoideum,,Hyoid bone,,Os hyoides; Os linguae; Lingual bone,37
-880,Ossicula auditus,Ossicula auditoria; Ossicula auditiva,Auditory ossicles,,,37
-881,Malleus,,Malleus,,,37
-888,Incus,,Incus,,,37
-895,Stapes,,Stapes,,,37
-901,Dentes,,Teeth,,,38
-905,Dentes anteriores,,Anterior teeth,,,38
-906,Dens incisivus,,Incisor tooth,,,38
-907,Dens caninus,,Canine tooth,,Cuspid,38
-908,Dentes posteriores,,Posterior teeth,,,38
-909,Dens premolaris,Dens praemolaris,Premolar tooth,,Bicuspid,38
-910,Dens molaris,,Molar tooth,,,38
-911,Dens molaris tertius,Dens serotinus,Third molar tooth,Wisdom tooth,,38
-912,Dentes decidui,,Deciduous teeth,,,38
-1001,Columna vertebralis,,Vertebral column,,,41
-1031,Vertebrae cervicales,Vertebrae cervicales I-VII; Vertebrae C1-C7,Cervical vertebrae,Vertebrae C1-C7,Ossa vertebralia cervicalia,41
-1032,Vertebra cervicalis,,Cervical vertebra,,,41
-1038,Atlas,Vertebra cervicalis I; Vertebra C1,Atlas,Vertebra C1,Os atlanticum; Atlas bone,42
-1050,Axis,Vertebra cervicalis II; Vertebra C2,Axis,Vertebra C2,Os axiale; Axis bone; Epistropheus,42
-1055,Vertebra cervicalis VI,Vertebra C6,Vertebra C6,,,42
-1057,Vertebra prominens,Vertebra cervicalis VII; Vertebra C7,Vertebra prominens,Vertebra C7,Os vertebrale prominens,42
-1058,Vertebrae thoracicae,Vertebrae thoracicae I-XII; Vertebrae T1-T12,Thoracic vertebrae,Vertebrae T1-T12,Ossa vertebralia thoracica; Vertebrae thoracales,42
-1059,Vertebra thoracica,,Thoracic vertebra,,,42
-1063,Vertebra thoracica prima,Vertebra thoracica I,First thoracic vertebra,Vertebra T1,,42
-1065,Vertebra thoracica inferior,,Lower thoracic vertebra,,,42
-1067,Vertebrae lumbales,Vertebrae lumbales I-V; Vertebrae L1-L5,Lumbar vertebrae,Vertebrae L1-L5,Ossa vertebralia lumbalia,43
-1068,Vertebra lumbalis,,Lumbar vertebra,,,43
-1071,Os sacrum,Os sacrale,Sacrum,Sacral bone,Vertebrae sacrales; Vertebrae sacrales I-V; Vertebrae S1-S5,43
-1092,Os coccygis,Coccyx,Coccyx,Coccygeal bone,Vertebrae coccygeae; Vertebrae coccygeae I-IV; Vertebrae Co1-Co4; Vertebrae coccygicae; Vertebrae caudales,43
-1096,Skeleton thoracis,Cavea thoracis,Thoracic skeleton,Thoracic cage; Rib cage,Compages thoracis; Bony thorax,43
-1104,Ossa thoracis,,Bones of thorax,,,44
-1105,Costae,Costae I-XII,Ribs,Ribs 1-12,Ossa costalia,44
-1106,Costae verae,Costae I-VII,True ribs,Ribs 1-7,Ossa costalia vera; Costae sternales,44
-1107,Costa prima,Costa I,First rib,Rib 1,Os costale primum; First rib bone,44
-1111,Costa secunda,Costa II,Second rib,Rib 2,Os costale secundum; Second rib bone,44
-1113,Costae spuriae,Costae VIII-XII,False ribs,Ribs 8-12,Ossa costalia spuria; Costae arcuariae,44
-1114,Costae fluctuantes,Costae XI-XII,Floating ribs,Ribs 11-12,Ossa costalia fluctuantia; Costae arcuariae fluctuantes; Costae fluitantes,44
-1118,Costa,Os costale,Rib,,Rib bone,44
-1129,Sternum,,Sternum,,Os sternale; Sternal bone,44
-1130,Manubrium sterni,,Manubrium of sternum,,,44
-1134,Corpus sterni,,Body of sternum,,,45
-1135,Processus xiphoideus,,Xiphoid process,,Processus ensiformis,45
-1139,Cartilagines costales,,Costal cartilages,,,45
-1140,Cartilago costalis,,Costal cartilage,,,45
-1141,Ossa membri superioris,,Bones of upper limb,,Ossa extremitatis superioris; Ossa extremitatis thoracicae,45
-1142,Ossa cinguli pectoralis,Ossa cinguli membrorum superiorum,Bones of pectoral girdle,Bones of shoulder girdle; Bones of upper limb girdle,Ossa cinguli membri superioris,45
-1143,Scapula,,Scapula,,Os scapulare; Scapular bone,45
-1168,Clavicula,,Clavicle,,Os claviculare; Clavicular bone,46
-1179,Ossa partis liberae membri superioris,Ossa membri superioris liberi,Bones of free part of upper limb,,,46
-1180,Humerus,Os humeri,Humerus,,Os brachii; Humeral bone,46
-1210,Radius,,Radius,,Os radiale; Radial bone,47
-1230,Ulna,,Ulna,,Os ulnae; Os ulnaris; Ulnar bone,47
-1248,Ossa manus,,Bones of hand,,,48
-1249,Ossa carpi,Ossa carpea,Carpal bones,,Ossa carpalia,48
-1250,Os scaphoideum,,Scaphoid bone,,Os naviculare manus; Navicular bone of hand,48
-1252,Os lunatum,,Lunate bone,,Semilunar bone,48
-1253,Os triquetrum,,Triquetrum bone,,,48
-1254,Os pisiforme,,Pisiform bone,,,48
-1255,Os trapezium,,Trapezium bone,,Os multangulum majus; Greater multangular bone,48
-1257,Os trapezoideum,,Trapezoid bone,,Os multangulum minus; Lesser multangular bone,48
-1258,Os capitatum,,Capitate bone,,,48
-1259,Os hamatum,,Hamate bone,,,48
-1264,Ossa metacarpi,Ossa metacarpea I - V,Metacarpal bones,Metacarpals 1-5,Ossa metacarpalia; Metacarpi,48
-1265,Os metacarpi,,Metacarpal bone,,,48
-1269,Os tertium metacarpi,Os III metacarpi,Third metacarpal bone,Metacarpal 3,,48
-1271,Phalanges manus,Ossa digitorum manus,Phalanges of hand,Phalangeal bones of hand,Phalanges digitorum manus,48
-1272,Phalanx manus,,Phalanx of hand,,,48
-1277,Phalanx proximalis manus,Os phalangeum proximale manus,Proximal phalanx of hand,Proximal phalangeal bone of hand,Phalanx prima manus,49
-1278,Phalanx media manus,Os phalangeum medium manus,Middle phalanx of hand,Middle phalangeal bone of hand,Phalanx secunda manus,49
-1279,Phalanx distalis manus,Os phalangeum distale manus,Distal phalanx of hand,Distal phalangeal bone of hand,Phalanx tertia manus,49
-1305,Ossa membri inferioris,,Bones of lower limb,,Ossa extremitatis inferioris; Ossa extremitatis pelvicae,49
-1306,Ossa cinguli pelvici,Ossa cinguli membrorum inferiorum,Bones of pelvic girdle,Bones of lower limb girdle,Ossa cinguli membri inferioris,49
-1307,Os coxae,,Hip bone,Coxal bone,Pelvic bone; Innominate bone; Os pelvicum,49
-1359,Ossa partis liberae membri inferioris,Ossa membri inferioris liberi,Bones of free part of lower limb,,,51
-1360,Os femoris,,Femur,Thigh bone,Femoral bone,51
-1390,Patella,,Patella,Knee bone,Os patellare; Patellar bone,52
-1397,Tibia,,Tibia,,Shin bone; Os tibiale; Tibial bone,52
-1427,Fibula,,Fibula,,Os fibulare; Fibular bone,53
-1446,Ossa pedis,,Bones of foot,,,53
-1447,Ossa tarsi,Ossa tarsea,Tarsal bones,,Ossa tarsalia,53
-1448,Os tali,,Talus,Astragalus,Astragalos; Ankle bone; Talar bone; Talus bone,53
-1468,Calcaneus,Os calcaneum; Os calcis,Calcaneus,Calcaneal bone,,54
-1484,Os naviculare,,Navicular bone,,Os naviculare pedis,54
-1486,Os cuneiforme mediale,,Medial cuneiform bone,First cuneiform; Cuneiform 1,Os cuneiforme primum,54
-1487,Os cuneiforme intermedium,,Intermediate cuneiform bone,Second cuneiform; Cuneiform 2; Middle cuneiform bone,Os cuneiforme secundum,55
-1488,Os cuneiforme laterale,,Lateral cuneiform bone,Third cuneiform; Cuneiform 3,Os cuneiforme tertium,55
-1489,Os cuboideum,,Cuboid bone,,Os cuboides,55
-1495,Ossa metatarsi,Ossa metatarsea I - V,Metatarsal bones,Metatarsals 1-5,Ossa metatarsalia,55
-1496,Os metatarsi,,Metatarsal bone,,,55
-1500,Os primum metatarsi,Os I metatarsi,First metatarsal bone,,,55
-1502,Os quintum metatarsi,Os V metatarsi,Fifth metatarsal bone,,,55
-1504,Phalanges pedis,Ossa digitorum pedis,Phalanges of foot,Phalangeal bones of foot,Ossa phalangea pedis,55
-1505,Phalanx pedis,,Phalanx of foot,,,55
-1510,Phalanx proximalis pedis,Os phalangeum proximale pedis,Proximal phalanx of foot,Proximal phalangeal bone of foot,Phalanx prima pedis,55
-1511,Phalanx media pedis,Os phalangeum medium pedis,Middle phalanx of foot,Middle phalangeal bone of foot,Phalanx secunda pedis,55
-1512,Phalanx distalis pedis,Os phalangeum distale pedis,Distal phalanx of foot,Distal phalangeal bone of foot,Phalanx tertia pedis,55
-1514,Ossa sesamoidea pedis,,Sesamoid bones of foot,,,55
+ta2,la,la_esanlam,en,en_us,en_esanlam,diger,sayfa
+352,Systema skeletale,Skeleton,Skeletal system,,Skeleton,,22
+406,Cranium,,Cranium,,Skull,,23
+503,Ossa cranii,,Bones of cranium,,Bones of skull,Ossa cranialia,26
+504,Os parietale,,Parietal bone,,,,26
+520,Os frontale,,Frontal bone,,,,26
+552,Os occipitale,,Occipital bone,,,,27
+584,Os sphenoideum,Os sphenoidale,Sphenoid bone,,Sphenoid; Sphenoidal bone,,28
+641,Os temporale,,Temporal bone,,,,30
+721,Os ethmoideum,Os ethmoidale,Ethmoid bone,,Ethmoid; Ethmoidal bone,Os ethmoides,33
+740,Concha nasalis inferior,,Inferior nasal concha bone,,Inferior nasal turbinate,Concha nasalis inferior ossea; Os conchale nasale inferius; Inferior nasal concha,33
+744,Os lacrimale,,Lacrimal bone,,,,33
+748,Os nasale,,Nasal bone,,,,33
+751,Vomer,,Vomer,,,Os vomerale; Vomeral bone; Vomer bone,34
+756,Maxilla,,Maxilla,,,Os maxillare; Maxillary bone,34
+798,Os palatinum,,Palatine bone,,,,35
+818,Os zygomaticum,,Zygomatic bone,,Zygoma; Malar bone,,35
+835,Mandibula,,Mandible,,,Os mandibulare; Mandibular bone,36
+876,Os hyoideum,,Hyoid bone,,,Os hyoides; Os linguae; Lingual bone,37
+880,Ossicula auditus,Ossicula auditoria; Ossicula auditiva,Auditory ossicles,,,,37
+881,Malleus,,Malleus,,,,37
+888,Incus,,Incus,,,,37
+895,Stapes,,Stapes,,,,37
+901,Dentes,,Teeth,,,,38
+905,Dentes anteriores,,Anterior teeth,,,,38
+906,Dens incisivus,,Incisor tooth,,,,38
+907,Dens caninus,,Canine tooth,,,Cuspid,38
+908,Dentes posteriores,,Posterior teeth,,,,38
+909,Dens premolaris,Dens praemolaris,Premolar tooth,,,Bicuspid,38
+910,Dens molaris,,Molar tooth,,,,38
+911,Dens molaris tertius,Dens serotinus,Third molar tooth,,Wisdom tooth,,38
+912,Dentes decidui,,Deciduous teeth,,,,38
+1001,Columna vertebralis,,Vertebral column,,,,41
+1031,Vertebrae cervicales,Vertebrae cervicales I-VII; Vertebrae C1-C7,Cervical vertebrae,,Vertebrae C1-C7,Ossa vertebralia cervicalia,41
+1032,Vertebra cervicalis,,Cervical vertebra,,,,41
+1038,Atlas,Vertebra cervicalis I; Vertebra C1,Atlas,,Vertebra C1,Os atlanticum; Atlas bone,42
+1050,Axis,Vertebra cervicalis II; Vertebra C2,Axis,,Vertebra C2,Os axiale; Axis bone; Epistropheus,42
+1055,Vertebra cervicalis VI,Vertebra C6,Vertebra C6,,,,42
+1057,Vertebra prominens,Vertebra cervicalis VII; Vertebra C7,Vertebra prominens,,Vertebra C7,Os vertebrale prominens,42
+1058,Vertebrae thoracicae,Vertebrae thoracicae I-XII; Vertebrae T1-T12,Thoracic vertebrae,,Vertebrae T1-T12,Ossa vertebralia thoracica; Vertebrae thoracales,42
+1059,Vertebra thoracica,,Thoracic vertebra,,,,42
+1063,Vertebra thoracica prima,Vertebra thoracica I,First thoracic vertebra,,Vertebra T1,,42
+1065,Vertebra thoracica inferior,,Lower thoracic vertebra,,,,42
+1067,Vertebrae lumbales,Vertebrae lumbales I-V; Vertebrae L1-L5,Lumbar vertebrae,,Vertebrae L1-L5,Ossa vertebralia lumbalia,43
+1068,Vertebra lumbalis,,Lumbar vertebra,,,,43
+1071,Os sacrum,Os sacrale,Sacrum,,Sacral bone,Vertebrae sacrales; Vertebrae sacrales I-V; Vertebrae S1-S5,43
+1092,Os coccygis,Coccyx,Coccyx,,Coccygeal bone,Vertebrae coccygeae; Vertebrae coccygeae I-IV; Vertebrae Co1-Co4; Vertebrae coccygicae; Vertebrae caudales,43
+1096,Skeleton thoracis,Cavea thoracis,Thoracic skeleton,,Thoracic cage; Rib cage,Compages thoracis; Bony thorax,43
+1104,Ossa thoracis,,Bones of thorax,,,,44
+1105,Costae,Costae I-XII,Ribs,,Ribs 1-12,Ossa costalia,44
+1106,Costae verae,Costae I-VII,True ribs,,Ribs 1-7,Ossa costalia vera; Costae sternales,44
+1107,Costa prima,Costa I,First rib,,Rib 1,Os costale primum; First rib bone,44
+1111,Costa secunda,Costa II,Second rib,,Rib 2,Os costale secundum; Second rib bone,44
+1113,Costae spuriae,Costae VIII-XII,False ribs,,Ribs 8-12,Ossa costalia spuria; Costae arcuariae,44
+1114,Costae fluctuantes,Costae XI-XII,Floating ribs,,Ribs 11-12,Ossa costalia fluctuantia; Costae arcuariae fluctuantes; Costae fluitantes,44
+1118,Costa,Os costale,Rib,,,Rib bone,44
+1129,Sternum,,Sternum,,,Os sternale; Sternal bone,44
+1130,Manubrium sterni,,Manubrium of sternum,,,,44
+1134,Corpus sterni,,Body of sternum,,,,45
+1135,Processus xiphoideus,,Xiphoid process,,,Processus ensiformis,45
+1139,Cartilagines costales,,Costal cartilages,,,,45
+1140,Cartilago costalis,,Costal cartilage,,,,45
+1141,Ossa membri superioris,,Bones of upper limb,,,Ossa extremitatis superioris; Ossa extremitatis thoracicae,45
+1142,Ossa cinguli pectoralis,Ossa cinguli membrorum superiorum,Bones of pectoral girdle,,Bones of shoulder girdle; Bones of upper limb girdle,Ossa cinguli membri superioris,45
+1143,Scapula,,Scapula,,,Os scapulare; Scapular bone,45
+1168,Clavicula,,Clavicle,,,Os claviculare; Clavicular bone,46
+1179,Ossa partis liberae membri superioris,Ossa membri superioris liberi,Bones of free part of upper limb,,,,46
+1180,Humerus,Os humeri,Humerus,,,Os brachii; Humeral bone,46
+1210,Radius,,Radius,,,Os radiale; Radial bone,47
+1230,Ulna,,Ulna,,,Os ulnae; Os ulnaris; Ulnar bone,47
+1248,Ossa manus,,Bones of hand,,,,48
+1249,Ossa carpi,Ossa carpea,Carpal bones,,,Ossa carpalia,48
+1250,Os scaphoideum,,Scaphoid bone,,,Os naviculare manus; Navicular bone of hand,48
+1252,Os lunatum,,Lunate bone,,,Semilunar bone,48
+1253,Os triquetrum,,Triquetrum bone,,,,48
+1254,Os pisiforme,,Pisiform bone,,,,48
+1255,Os trapezium,,Trapezium bone,,,Os multangulum majus; Greater multangular bone,48
+1257,Os trapezoideum,,Trapezoid bone,,,Os multangulum minus; Lesser multangular bone,48
+1258,Os capitatum,,Capitate bone,,,,48
+1259,Os hamatum,,Hamate bone,,,,48
+1264,Ossa metacarpi,Ossa metacarpea I - V,Metacarpal bones,,Metacarpals 1-5,Ossa metacarpalia; Metacarpi,48
+1265,Os metacarpi,,Metacarpal bone,,,,48
+1269,Os tertium metacarpi,Os III metacarpi,Third metacarpal bone,,Metacarpal 3,,48
+1271,Phalanges manus,Ossa digitorum manus,Phalanges of hand,,Phalangeal bones of hand,Phalanges digitorum manus,48
+1272,Phalanx manus,,Phalanx of hand,,,,48
+1277,Phalanx proximalis manus,Os phalangeum proximale manus,Proximal phalanx of hand,,Proximal phalangeal bone of hand,Phalanx prima manus,49
+1278,Phalanx media manus,Os phalangeum medium manus,Middle phalanx of hand,,Middle phalangeal bone of hand,Phalanx secunda manus,49
+1279,Phalanx distalis manus,Os phalangeum distale manus,Distal phalanx of hand,,Distal phalangeal bone of hand,Phalanx tertia manus,49
+1305,Ossa membri inferioris,,Bones of lower limb,,,Ossa extremitatis inferioris; Ossa extremitatis pelvicae,49
+1306,Ossa cinguli pelvici,Ossa cinguli membrorum inferiorum,Bones of pelvic girdle,,Bones of lower limb girdle,Ossa cinguli membri inferioris,49
+1307,Os coxae,,Hip bone,,Coxal bone,Pelvic bone; Innominate bone; Os pelvicum,49
+1359,Ossa partis liberae membri inferioris,Ossa membri inferioris liberi,Bones of free part of lower limb,,,,51
+1360,Os femoris,,Femur,,Thigh bone,Femoral bone,51
+1390,Patella,,Patella,,Knee bone,Os patellare; Patellar bone,52
+1397,Tibia,,Tibia,,,Shin bone; Os tibiale; Tibial bone,52
+1427,Fibula,,Fibula,,,Os fibulare; Fibular bone,53
+1446,Ossa pedis,,Bones of foot,,,,53
+1447,Ossa tarsi,Ossa tarsea,Tarsal bones,,,Ossa tarsalia,53
+1448,Os tali,,Talus,,Astragalus,Astragalos; Ankle bone; Talar bone; Talus bone,53
+1468,Calcaneus,Os calcaneum; Os calcis,Calcaneus,,Calcaneal bone,,54
+1484,Os naviculare,,Navicular bone,,,Os naviculare pedis,54
+1486,Os cuneiforme mediale,,Medial cuneiform bone,,First cuneiform; Cuneiform 1,Os cuneiforme primum,54
+1487,Os cuneiforme intermedium,,Intermediate cuneiform bone,,Second cuneiform; Cuneiform 2; Middle cuneiform bone,Os cuneiforme secundum,55
+1488,Os cuneiforme laterale,,Lateral cuneiform bone,,Third cuneiform; Cuneiform 3,Os cuneiforme tertium,55
+1489,Os cuboideum,,Cuboid bone,,,Os cuboides,55
+1495,Ossa metatarsi,Ossa metatarsea I - V,Metatarsal bones,,Metatarsals 1-5,Ossa metatarsalia,55
+1496,Os metatarsi,,Metatarsal bone,,,,55
+1500,Os primum metatarsi,Os I metatarsi,First metatarsal bone,,,,55
+1502,Os quintum metatarsi,Os V metatarsi,Fifth metatarsal bone,,,,55
+1504,Phalanges pedis,Ossa digitorum pedis,Phalanges of foot,,Phalangeal bones of foot,Ossa phalangea pedis,55
+1505,Phalanx pedis,,Phalanx of foot,,,,55
+1510,Phalanx proximalis pedis,Os phalangeum proximale pedis,Proximal phalanx of foot,,Proximal phalangeal bone of foot,Phalanx prima pedis,55
+1511,Phalanx media pedis,Os phalangeum medium pedis,Middle phalanx of foot,,Middle phalangeal bone of foot,Phalanx secunda pedis,55
+1512,Phalanx distalis pedis,Os phalangeum distale pedis,Distal phalanx of foot,,Distal phalangeal bone of foot,Phalanx tertia pedis,55
+1514,Ossa sesamoidea pedis,,Sesamoid bones of foot,,,,55
