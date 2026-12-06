@@ -29,14 +29,14 @@ Faz şu durumda bitmiş sayılır:
 - Katman paneliyle sistemler ve alt katmanlar açılıp kapanıyor, saydamlıkları ayarlanıyor.
 - Telefonda ilk açılış 5 MB sınırının altında kalıyor; öbür sistemler istendiğinde yükleniyor. `YAYIN.md` içindeki boyut bütçesi aşılıyorsa seçenekleriyle sahibine bildirilmiş.
 - Her sistemin adları FIPAT belgesiyle karşılaştırılmış; farklar düzeltme tablosunda (46. karar).
-- Kaynağı ya da lisansı ayrı olan parçalar `LISANSLAR.md` 3. bölüme göre ele alınmış: beyin ve beyaz cevher parçaları lisansı doğrulanmadan alınmamış, ticari olmayan lisanslı parçalar (iç kulak, böbrek) için sahibine sorulmuş (açık karar 17).
+- Kaynağı ya da lisansı ayrı olan parçalar ayrı model dosyalarında ve atıflarıyla alınmış: beyin parçaları (52 ve 55. kararlar), ticari olmayan lisanslı iç kulak ve böbrek (54. karar). `LISANSLAR.md` 3. bölüm ve "Kaynaklar ve lisans" sayfası buna göre güncel.
 - Sınamalar ve veri doğrulaması geçiyor.
 
 ## Fazlar arası notlar
 
 - **Kas verisi hazır.** Sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'nde (`mertocak.com/araclar/kaslar/`) üst ve alt ekstremite kaslarının origo, insersiyo, sinir ve hareket kayıtları vardır. Bu depodaki kimlikler aynı düzeni izlediği için 3. fazda bu kayıtlar kas kartlarına bağlanabilir. Kullanılıp kullanılmayacağı ve lisansı sahibinin kararıdır.
 - **Kaynak modelde hazır veriler.** Kas yapışma alanları, etiketler, işaret çizgileri ve biyomekanik dosyası için `HEDEF-OZELLIKLER.md` içindeki "Kaynak modelde hazır bulunan veriler" bölümüne bakılır.
-- **Beyin modeli.** Z-Anatomy'deki beyin ve beyaz cevher parçalarının lisansı belirsiz kalırsa, beyin için BodyParts3D'nin kendi verisi (CC BY 4.0) bir seçenek olarak incelenir.
+- **Beyin modeli.** Sahibinin kararıyla Z-Anatomy'deki beyin parçaları alınır (52. karar). Korteks "Brain for Blender" modellerinden gelir (CC BY-SA 3.0); "White matter" parçalarının kaynağı belirsizdir. Bu parçalar ayrı dosyada tutulur; bir itirazda yerlerine BodyParts3D'nin kendi verisi (CC BY 4.0) konabilir (55. karar).
 - **Görüntüleme deneyimi var.** Baş-Boyun Anatomi Atlası'nda modele kayıtlı MR kesitleri ve etiket plakaları üretilmiştir. 6. fazda aynı yöntem bütün vücut için değerlendirilir.
 - **Atıf ve arşiv.** İlk kararlı sürümde atıf biçimi belirlenir. Atıf dosyası ve arşiv kaydı sahibinin kararına bağlıdır.
 - **Boyut bütçesi.** Her fazda model ve veri boyutu ölçülür. Sınırlar ve taşıma seçeneği `YAYIN.md` dosyasındadır.

@@ -50,12 +50,15 @@ Z-Anatomy'nin başka kaynaklardan uyarladığı parçalar vardır. Bunlar kullan
 
 | Parça | Kaynak | Lisans | Not |
 |---|---|---|---|
-| Beyin ve beyaz cevher ("Brainder", "White matter") | University of Washington | Z-Anatomy belgelerinde belirtilmemiş | Lisansı doğrulanmadan kullanılmaz |
+| Beyin korteksi ("Brainder") | "Brain for Blender", Anderson M. Winkler ([brainder.org](https://brainder.org/brain-for-blender)) | CC BY-SA 3.0 | Z-Anatomy belgelerinde lisans yazmaz; ad ve korteks nesnelerinin Destrieux adları bu kaynağı gösterir. Uyarlamaları CC BY-SA 4.0 ile paylaşılabilir. Atıf: "Brain for Blender, Anderson M. Winkler, brainder.org, CC BY-SA 3.0" |
+| Beyaz cevher ("White matter") | Z-Anatomy'ye göre University of Washington; kaynağı bulunamadı | Belirtilmemiş | Sahibinin kararıyla alınır (`belgeler/KARARLAR.md`, 52 ve 55. kararlar); ayrı dosyada tutulur, bir itirazda çıkarılır ya da değiştirilir |
 | Kraniyal sinirler ve foramenler | University of Dundee, CAHID | CC BY 4.0 | |
 | İç kulak | University of Dundee School of Medicine | CC BY-NC-SA 4.0 | Yalnız ticari olmayan kullanım |
 | Böbrek | Lissie Cowley | CC BY-NC 4.0 | Yalnız ticari olmayan kullanım |
 
 Z-Anatomy'deki yapı tanımları Wikipedia'dan (CC BY-SA 3.0) alınmıştır. Bu tanımlar kullanılmaz; kart metinleri özgün yazılır.
+
+**Z-Anatomy'nin lisans belgesi.** Z-Anatomy'nin güncel lisans belgesi ("Z-LICENSE"; bağlantısı proje deposundaki sorun kayıtlarında verilir) BodyParts3D için CC BY 4.0 yazar. Aynı belge, modeli okumak için yapılan bir uygulamanın değiştirilmiş modelle birlikte kodunu da paylaşmasını ister. Bunun bu depodaki karşılığı açık karardır (`belgeler/KARARLAR.md`, açık karar 18).
 
 ## 4. Terimler
 
