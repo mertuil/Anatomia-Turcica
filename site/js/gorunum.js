@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { DERINLIK_SIRASI } from './katman.js';
 import { modelBirak } from './model.js';
+import { ORTUCU_KATMANI } from './sahne.js';
 
 /** @typedef {import('./sahne.js').Sahne} Sahne */
 
@@ -77,6 +78,12 @@ export class Gorunum {
     this.secilebilir = new Set();
     /** Ağın sistemi (saydamlık sistem başına ayarlanır) @type {Map<string, string>} */
     this.agSistemi = new Map();
+    /**
+     * Sahnenin üst geçişinde derinlik yazan ağlar (kemikler): üst geçişte çizilen kas
+     * yapışma alanlarını arkalarında kalınca örterler (sahne.js, ustGecis).
+     * @type {ReadonlySet<string>}
+     */
+    this.ortucu = new Set();
     /** Kullanıcının tek tek gizlediği ağlar @type {Set<string>} */
     this.gizli = new Set();
     /** Katmanı kapalı olduğu için çizilmeyen ağlar @type {ReadonlySet<string>} */
@@ -202,6 +209,7 @@ export class Gorunum {
       }
       ag.material = malzeme;
       ag.layers.set(katman);
+      if (this.ortucu.has(ad)) ag.layers.enable(ORTUCU_KATMANI);
     }
     this.sahne.saydamKatmanlar = [...saydamKatmanlar].sort((a, b) => a - b);
     this.sahne.ciz();

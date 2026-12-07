@@ -427,11 +427,12 @@ export function ustZinciri(yapi, kimlikten) {
 }
 
 /**
- * Bir JSON dosyasını indirir.
+ * Bir JSON dosyasını indirir. Sayfadaki bütün veri indirmeleri bu işlevden geçer
+ * (sinama/site.test.mjs).
  * @param {string} adres
  * @returns {Promise<any>}
  */
-async function jsonIndir(adres) {
+export async function jsonIndir(adres) {
   const yanit = await fetch(adres);
   if (!yanit.ok) throw new Error(`Veri yüklenemedi (${yanit.status}): ${adres}`);
   return yanit.json();

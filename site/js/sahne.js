@@ -12,6 +12,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const ONDEN = new THREE.Vector3(0, 0, 1); // glTF ekseninde +Z hastanın önüdür
 const ARKADAN = new THREE.Vector3(0, 0, -1);
 
+/**
+ * Üst geçişte derinlik yazan ağların (kemikler) çizim katmanı. Görünüm bu ağları kendi
+ * katmanlarına ek olarak bu katmana da koyar (gorunum.js, ortucu).
+ */
+export const ORTUCU_KATMANI = 30;
+/** Üst geçişte çizilen ağların (kas yapışma alanları, yapisma-arayuz.js) çizim katmanı. */
+export const UST_KATMAN = 31;
+
 export class Sahne {
   /**
    * @param {HTMLCanvasElement} tuval
@@ -54,6 +62,17 @@ export class Sahne {
      */
     this.derinlikMalzemesi = new THREE.MeshBasicMaterial({
       colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: 4,
+    });
+    /**
+     * Üst geçiş: her şey çizildikten sonra derinlik silinir, yalnız ORTUCU_KATMANI'ndaki
+     * ağların (kemiklerin) derinliği yazılır ve UST_KATMAN'daki ağlar çizilir. Böylece kas
+     * yapışma alanı üstündeki kasın içinden görünür, kemiğin arkasında kalınca görünmez.
+     * Kemik derinliği yüzeye eğik bakıldıkça daha çok geriye kaydırılır: alanlar kemiğin
+     * yüzeyinden çok az yukarıdadır, hafif düzeyin sadeleştirilmiş kemiği onları örtmesin.
+     */
+    this.ustGecis = false;
+    this.ortucuMalzemesi = new THREE.MeshBasicMaterial({
+      colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8,
     });
 
     this.kontrol = new OrbitControls(this.kamera, tuval);
@@ -130,16 +149,17 @@ export class Sahne {
   }
 
   /**
-   * Sahneyi çizer. Saydam sistem yoksa tek geçiştir. Varsa önce opak her şey çizilir;
-   * sonra her saydam sistem iki adımda eklenir: ilk adım sistemin yalnız derinliğini
-   * yazar, ikinci adım rengini yalnız en öndeki yüzeyde karıştırır. Böylece saydam bir
-   * kasın içinden arkasındaki kaslar üst üste binerek değil, altındaki kemik tek kat
-   * olarak görünür; çizim sırasına bağlı titreme de olmaz.
+   * Sahneyi çizer. Saydam sistem ve üst geçiş yoksa tek geçiştir. Varsa önce opak her şey
+   * çizilir; sonra her saydam sistem iki adımda eklenir: ilk adım sistemin yalnız
+   * derinliğini yazar, ikinci adım rengini yalnız en öndeki yüzeyde karıştırır. Böylece
+   * saydam bir kasın içinden arkasındaki kaslar üst üste binerek değil, altındaki kemik tek
+   * kat olarak görünür; çizim sırasına bağlı titreme de olmaz. En son üst geçiş gelir
+   * (yukarıda, ustGecis).
    */
   cizHepsi() {
     const c = this.cizici;
     this.kamera.layers.set(0);
-    if (!this.saydamKatmanlar.length) {
+    if (!this.saydamKatmanlar.length && !this.ustGecis) {
       c.autoClear = true;
       c.render(this.sahne, this.kamera);
       return;
@@ -152,6 +172,15 @@ export class Sahne {
       this.sahne.overrideMaterial = this.derinlikMalzemesi;
       c.render(this.sahne, this.kamera);
       this.sahne.overrideMaterial = null;
+      c.render(this.sahne, this.kamera);
+    }
+    if (this.ustGecis) {
+      c.clearDepth();
+      this.kamera.layers.set(ORTUCU_KATMANI);
+      this.sahne.overrideMaterial = this.ortucuMalzemesi;
+      c.render(this.sahne, this.kamera);
+      this.sahne.overrideMaterial = null;
+      this.kamera.layers.set(UST_KATMAN);
       c.render(this.sahne, this.kamera);
     }
     this.kamera.layers.set(0);

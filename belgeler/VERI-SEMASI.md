@@ -1,14 +1,15 @@
 # Veri şeması
 
-Sayfanın verisi `site/veri/` altında üç dosyada durur. Ayrımın nedeni lisanstır: lisans sınırı dosya sınırıdır (`KARARLAR.md`, 36. karar).
+Sayfanın verisi `site/veri/` altında dört dosyada durur. Ayrımın nedeni lisanstır: lisans sınırı dosya sınırıdır (`KARARLAR.md`, 36. karar). Dördüncü dosya (kas yapışma alanları) ilk açılışta inmez, ilk gerektiğinde iner (154. karar).
 
 | Dosya | İçerik | Lisans | Şema |
 |---|---|---|---|
 | `yapilar.json` | Yapının temel bilgisi: kimlik, TA2 kimliği, tür, sistem, bölge, taraf, Latince ve İngilizce ad, model eşlemesi | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/yapilar.schema.json` |
 | `adlar.json` | Türkçe adlar, ad kalıpları, kalıpla kurulmuş Latince ve İngilizce adlar, TA2 satırında olmayan yerleşik eş anlamlılar | © Tüm hakları saklıdır | `sema/adlar.schema.json` |
 | `kartlar.json` | Kart metinleri ve kaynakları | © Tüm hakları saklıdır | `sema/kartlar.schema.json` |
+| `yapisma.json` | Kas yapışma alanları: alanın ağ adı, bağlı olduğu kayıtlar, tür (origo, insersiyo, tutunma, belirsiz), taraf, üzerinde durduğu kemik | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/yapisma.schema.json` |
 
-Üç dosya yapı kimliğiyle (`id`) birbirine bağlanır; sayfa açılırken birleştirilir (`site/js/veri.js`, `yapilariBirlestir`). Örnek kayıtlar `sema/ornek/` altındadır; şemalar ve örnekler kod sayıldığı için örneklerde yer tutucu metin kullanılır. Alan adları, sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'ndeki veriyle aynı dildedir; iki veri kümesi kimlikler üzerinden bağlanabilir.
+İlk üç dosya yapı kimliğiyle (`id`) birbirine bağlanır; sayfa açılırken birleştirilir (`site/js/veri.js`, `yapilariBirlestir`). Yapışma dosyası da kayıtlara kimlikle bağlanır (`yapilar`, `kemik`). Örnek kayıtlar `sema/ornek/` altındadır; şemalar ve örnekler kod sayıldığı için örneklerde yer tutucu metin kullanılır. Alan adları, sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'ndeki veriyle aynı dildedir; iki veri kümesi kimlikler üzerinden bağlanabilir.
 
 ## Üç ayrı durum
 
@@ -156,6 +157,29 @@ Bölümler Baş-Boyun Anatomi Atlası'ndaki kartlarla aynıdır. Her bölüm `tr
 | `dogrulandi` | Kart metninin sahibince onaylandığını gösterir (zorunlu) |
 | `not` | Düzenleme notu; yayınlanmaz |
 
+## yapisma.json
+
+Dosya elle düzenlenmez; `node veri-hatti/yapisma-tablosu.mjs` ile `veri-hatti/esleme/yapisma-esleme.csv` tablosundan üretilir (`VERI-HATTI.md`, "Yapışma alanları"). Her alan tek satırdır ve alanlar ağ adına göre sıralıdır.
+
+```json
+{
+  "surum": 1,
+  "lisans": "CC BY-SA 4.0",
+  "atif": "...",
+  "alanlar": [
+    { "ag": "biceps_brachii_muscle_e_sag", "yapilar": ["biceps_brachii"], "tur": "insersiyo", "taraf": "sag", "kemik": "radius" }
+  ]
+}
+```
+
+| Alan | İçerik |
+|---|---|
+| `ag` | Modeldeki ağın adı (`modeller/yapisma-<düzey>.glb`, düğümün ek bilgisindeki `alan`); `_sag` ya da `_sol` ile biter |
+| `yapilar` | Alanın bağlı olduğu kayıtlar: kas, kas bölümü, tendon ya da bağ. Ortak kirişte birden çok kayıt |
+| `tur` | `origo`, `insersiyo`, `tutunma` (bağ) ya da `belirsiz` (türü sahibinin onayını bekler; `KARARLAR.md`, 156. karar ve açık karar 45) |
+| `taraf` | `sag` ya da `sol` |
+| `kemik` | Alanın üzerinde durduğu kemiğin kaydı (kaynaktaki üst nesne). Alan komşu kemiklere de yayılabilir; kayıtta yalnız biri yazar (155. karar) |
+
 ## Kurallar
 
 - **Yayın görünümü** (`KARARLAR.md`, 48. karar): adı yayınlanabilen her yapı seçilebilir, aranabilir ve quizde sorulabilir. Ad yayınlanabilir sayılır: TA2 terimi denetlenmişse (`denetlendi: true`) ya da kalıbı onaylanmışsa. Öbür yapılar gri bağlam olarak çizilir. Türkçe ad yalnız onaylıysa görünür; değilse terim dili Türkçe seçiliyken Latince ad gösterilir. Taslakların hepsi yalnız `?taslak=1` ile görünür.
@@ -172,4 +196,4 @@ Bölümler Baş-Boyun Anatomi Atlası'ndaki kartlarla aynıdır. Her bölüm `tr
 npm run dogrula
 ```
 
-Betik (`veri-hatti/dogrula.mjs`) üç dosyayı şemalarına karşı denetler (bağımlılık gerektirmeyen `veri-hatti/sema-dogrula.mjs` ile), `yapilar.json` dosyasının üretim betiğinin çıktısıyla aynı olduğuna, kimliklere, üst bağlantılara, ağ adlarına, terim tablolarına, model dosyalarına ve boyut bütçesine bakar. Aynı denetimler `npm test` içinde de çalışır.
+Betik (`veri-hatti/dogrula.mjs`) dört dosyayı şemalarına karşı denetler (bağımlılık gerektirmeyen `veri-hatti/sema-dogrula.mjs` ile), `yapilar.json` dosyasının üretim betiğinin çıktısıyla aynı olduğuna, kimliklere, üst bağlantılara, ağ adlarına, terim tablolarına, model dosyalarına ve boyut bütçesine bakar. Yapışma dosyasının eşleme tablosundan yeniden üretilen hâliyle aynı olduğunu, kayıtlarını ve kemiklerini, modeldeki alanlarla aynı olduğunu da denetler. Aynı denetimler `npm test` içinde de çalışır.

@@ -36,6 +36,12 @@ export const AYAR = Object.freeze({
   }),
   /** İlk açılışta yüklenen modeller. Öbür modeller kullanıcı istediğinde (katman panelinden) yüklenir. */
   ilkModeller: Object.freeze(['iskelet']),
+  /**
+   * Kas yapışma alanları: veri dosyası ve model dosyasının adı ("<model>-<düzey>.glb").
+   * İlk açılışta inmez; alan gösterecek bir yapı (kas, kemik, bağ) ilk seçildiğinde gelir
+   * (js/yapisma-arayuz.js, belgeler/KARARLAR.md 154).
+   */
+  yapisma: Object.freeze({ veri: 'yapisma.json', model: 'yapisma' }),
   /** Bir quiz turundaki soru sayısı. */
   quizSoruSayisi: 10,
   /**

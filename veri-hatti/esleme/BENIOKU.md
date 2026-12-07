@@ -19,6 +19,7 @@ Her model dosyasının bir tablosu vardır ve tablonun adı model adıyla başla
 | `urogenital-esleme.csv`, `bobrek-nc-esleme.csv` | urogenital, bobrek-nc | `node veri-hatti/sistem-tablosu.mjs urogenital` (kurallar: `veri-hatti/kurallar/urogenital.json`). Böbrek ve Pelvis renalis ticari olmayan lisanslı ayrı model dosyasındadır (`belgeler/KARARLAR.md`, 137. karar) |
 | `endokrin-esleme.csv` | endokrin | `node veri-hatti/sistem-tablosu.mjs endokrin` (kurallar: `veri-hatti/kurallar/endokrin.json`) |
 | `duyu-esleme.csv`, `ic-kulak-nc-esleme.csv` | duyu, ic-kulak-nc | `node veri-hatti/sistem-tablosu.mjs duyu` (kurallar: `veri-hatti/kurallar/duyu.json`). Vestibulum ve Cochlea ticari olmayan lisanslı ayrı model dosyasındadır (137. karar). Dışarıda bırakılan nesneler `duyu-esleme.csv` içindedir |
+| `yapisma-esleme.csv` | yapisma | `node veri-hatti/yapisma-tablosu.mjs` (kurallar: `veri-hatti/kurallar/yapisma.json`). Kas yapışma alanlarının tablosudur; sütunları ötekilerden farklıdır (aşağıda) |
 
 Model dosyası ticari olmayan lisanslı olsa da (`-nc`) eşleme tablosu yalnız nesne adlarını ve kimlikleri taşır; öbür tablolar gibi CC BY-SA 4.0 ile paylaşılır.
 
@@ -122,3 +123,21 @@ Duyu organlarının nesneleri iki dosyaya dağılır: iç kulağın parçaları 
   - Ciliary body-curve: kaynakta kalınlığı olmayan yardımcı bir eğridir; ağa çevrilince yüzeyi kalmaz. `esle` ile Corpus ciliare'ye (6765) bağlanır, ama kayıt olmaz.
   - Anterior segment of eyeball ve Posterior segment of eyeball: bölge hacimleridir. Ön segment içindeki ön oda, mercek ve zonula lifleriyle aynı yeri kaplar; arka segmentin yüzeyi retinanınkiyle çakışır. Birlikte çizilince yüzeyler iç içe geçer. Kayıtları kural dosyasındaki `ustYapi` ile alt yapılarıyla birlikte modelsiz kurulur (136. karar).
 - `ic-kulak-nc-esleme.csv`: 2 satır, ikisi de `al` ve `cift`: Vestibule ve Cochlea. Yarım daire kanallarının kaynakta yalnız etiketi vardır; Vestibule nesnesinin ağı kanalları da içerir (açık karar 38).
+
+## yapisma-esleme.csv
+
+Kas yapışma alanlarının tablosudur (`belgeler/KARARLAR.md`, 154-157; `belgeler/VERI-HATTI.md`, "Yapışma alanları"). Z-Anatomy'nin "2: Muscular insertions" koleksiyonundaki her alan nesnesi için bir satır vardır; kaynakta tek yanı bulunan alanın öbür yanı için bir satır daha eklenir. Betik (`veri-hatti/yapisma-tablosu.mjs`) tabloyu envanterden ve kurallardan üretir; tablo elle düzeltilmez. Sayfanın verisi (`site/veri/yapisma.json`) yalnız bu tablodan üretilir.
+
+| Sütun | İçerik |
+|---|---|
+| `z_anatomy_adi` | Kaynaktaki nesnenin adı, yan sonekiyle (`Pronator teres.ol`). `o` origo, `e` insersiyo; ardından sıra numarası, sonra `l` sol, `r` sağ |
+| `islem` | `al`: modele ve veriye alınır. `aynala`: kaynakta yalnız bir yanı bulunan alanın öbür yanı; aynı ağın orta düzleme göre aynasıdır. `disarida`: alınmaz; gerekçe `not` sütunundadır |
+| `ag` | Modeldeki ağın adı ve verideki alan adı: kas adından üretilir, `_sag` ya da `_sol` ile biter (`biceps_brachii_muscle_e_sag`) |
+| `yapi_id` | Bağlanan kayıt ya da kayıtlar (`;` ile ayrılır: ortak kirişler) |
+| `tur` | `origo`, `insersiyo`, `tutunma` (bağ: origo ve insersiyo ayrımı yok) ya da `belirsiz` (türü sahibinin onayını bekler; 156. karar ve açık karar 45) |
+| `taraf` | `sag` ya da `sol`; adın sonekinden değil alanın konumundan okunur |
+| `kemik_id` | Alanın üzerinde durduğu kemiğin kaydı; kaynaktaki üst nesneden, çift kemikte alanın yanından |
+| `z_anatomy_kemik` | Kaynaktaki üst nesnenin (kemiğin) adı |
+| `not` | Kural notu, tür önerisi ve gerekçesi, ters yan soneki, dışarıda bırakma gerekçesi |
+
+728 satır: 677 `al`, 23 `aynala`, 28 `disarida`. Alınan 700 alanın türü: 284 origo, 294 insersiyo, 8 tutunma (Ligamentum plantare longum), 114 belirsiz (57 alan, iki yanda). Kaynakta 55 alan nesnesinin yan soneki konumuyla çelişir; yanı konumundan alındı ve `not` sütununda yazar. İki alan kaynakta öbür yanın kemiğine bağlıdır (Popliteus muscle.ol, Rectus abdominis muscle.ol); kemiği konumundan alındı. Dışarıda kalan 28 nesnenin gerekçeleri 156. kararda özetlenir.

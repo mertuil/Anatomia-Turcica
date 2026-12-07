@@ -2,7 +2,7 @@
 
 Tüm vücudu kapsayan, ücretsiz, Türkçe etkileşimli 3B anatomi platformu. Her yapının adı üç dilde gösterilir: Latince (Terminologia Anatomica), Türkçe ve İngilizce. Tıp, diş hekimliği, fizyoterapi ve sağlık bilimleri öğrencileri için hazırlanıyor.
 
-**Durum:** Geliştirme aşamasında, henüz yayında değil. Yayın adresi https://turcica.mertocak.com olacak. Depoda iskelet, eklemler ve bağlar, kaslar, dolaşım (kalp, arterler, venler), lenf sistemi, beyinle birlikte sinir sistemi, solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları kuruludur; yapılar Latince ve İngilizce adlarıyla seçilebilir. Katman paneli (sistemler, alt katmanlar, saydamlık), üç dilli ad kartı ve sahnedeki yapılardan soran "Göster" quizi çalışır. Hazır sistem ve bölge sahneleri, iki yapıyı karşılaştırma, sahnedeki yapıların listesi, açık ve koyu görünüm ve hata bildirme bağlantısı da kuruludur. Türkçe adlar ve kart metinleri onay bekler.
+**Durum:** Geliştirme aşamasında, henüz yayında değil. Yayın adresi https://turcica.mertocak.com olacak. Depoda iskelet, eklemler ve bağlar, kaslar, dolaşım (kalp, arterler, venler), lenf sistemi, beyinle birlikte sinir sistemi, solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları kuruludur; yapılar Latince ve İngilizce adlarıyla seçilebilir. Katman paneli (sistemler, alt katmanlar, saydamlık), üç dilli ad kartı ve sahnedeki yapılardan soran "Göster" quizi çalışır. Hazır sistem ve bölge sahneleri, iki yapıyı karşılaştırma, sahnedeki yapıların listesi, açık ve koyu görünüm ve hata bildirme bağlantısı da kuruludur. Kas seçilince origo ve insersiyo alanları kemik üzerinde görünür; kemiğin kartında ona tutunan kaslar listelenir. Türkçe adlar ve kart metinleri onay bekler.
 
 ## Hedeflenen içerik
 
@@ -10,7 +10,7 @@ Tüm vücudu kapsayan, ücretsiz, Türkçe etkileşimli 3B anatomi platformu. He
 - **Üç dilli terimler:** Her yapının Latince, Türkçe ve İngilizce adı. Hangisinin öne çıkacağını kullanıcı seçer.
 - **Yapı kartları:** Kısa özet, konum, komşuluklar, damar ve sinirler, görev ve klinik bilgiler. Metinler özgündür ve kaynak gösterilerek yazılır.
 - **Quiz:** Adı verilen yapıyı model üzerinde gösterme. İlerleme tarayıcıda saklanır, hesap gerekmez.
-- **Sonraki aşamalar:** Kesit görünümü, kemik işaretleri, kas yapışma yerleri, görüntüleme (BT ve MR) ve eklem hareketleri.
+- **Sonraki aşamalar:** Kesit görünümü, kemik işaretleri, görüntüleme (BT ve MR) ve eklem hareketleri.
 
 Platform eğitim amaçlıdır; tanı ve tedavi kararlarında kullanılamaz.
 
@@ -18,7 +18,7 @@ Platform eğitim amaçlıdır; tanı ve tedavi kararlarında kullanılamaz.
 
 | Yol | İçerik |
 |---|---|
-| `site/` | Sayfanın kendisi: kod ve arayüz (`js/`, `css/`), veri (`veri/`: yapılar, adlar, kartlar), modeller (`modeller/`), three.js (`kitaplik/`) |
+| `site/` | Sayfanın kendisi: kod ve arayüz (`js/`, `css/`), veri (`veri/`: yapılar, adlar, kartlar, kas yapışma alanları), modeller (`modeller/`), three.js (`kitaplik/`) |
 | `sema/` | Veri şemaları ve örnek kayıtlar |
 | `veri-hatti/` | Model ve terim verisini üreten betikler ve kural dosyaları, yapı, eşleme ve terim tabloları, kullanılan kaynak sürümleri |
 | `sinama/` | Sınamalar |

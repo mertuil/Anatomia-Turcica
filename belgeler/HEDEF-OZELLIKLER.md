@@ -2,7 +2,7 @@
 
 Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türkçe içerik, kas verisi ve sınav odaklı çalışma ile geçen bir platformdur. Bu liste, EasyAnat'ın 6 Aralık 2026'da incelenen özelliklerine bakılarak ve üzerine eklemeler yapılarak hazırlandı. Özellik fikirleri örnek alınır; metin, veri ve arayüz tasarımı alınmaz (`CLAUDE.md`, 1. kural).
 
-İşaretler: `[x]` var, `[ ]` yok. Durum 7 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. 2. fazda iskelete kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin, merkezî ve periferik ayrı alt katmanlarda), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; yapılar Latince ve İngilizce adlarıyla yayın görünümünde seçilebilir. Katman paneli, aramadan sahneye yapı ekleme ve sahneye özel quiz kuruldu. Keşif araçları da kuruldu: sistem ve bölge sahneleri, iki yapıyı karşılaştırma, sahnedeki yapıların listesi, açık ve koyu görünüm, hata bildirme yolu (`KARARLAR.md`, 141-151). 2. faz bitti; yayın sahibinin onayını bekler. Türkçe adlar onay bekler.
+İşaretler: `[x]` var, `[ ]` yok. Durum 7 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. 2. fazda iskelete kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin, merkezî ve periferik ayrı alt katmanlarda), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; yapılar Latince ve İngilizce adlarıyla yayın görünümünde seçilebilir. Katman paneli, aramadan sahneye yapı ekleme ve sahneye özel quiz kuruldu. Keşif araçları da kuruldu: sistem ve bölge sahneleri, iki yapıyı karşılaştırma, sahnedeki yapıların listesi, açık ve koyu görünüm, hata bildirme yolu (`KARARLAR.md`, 141-151). 2. faz bitti; yayın sahibinin onayını bekler. 3. fazda kas yapışma alanları eklendi (`KARARLAR.md`, 154-157). Türkçe adlar onay bekler.
 
 ## 1. 3B keşif
 
@@ -32,7 +32,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 
 ## 3. Kaslar: yapışma ve hareket
 
-- [ ] Yapışma haritaları: kemik üzerinde origo ve insersiyo alanları
+- [x] Yapışma haritaları: kemik üzerinde origo ve insersiyo alanları; kemiğin kartında ona tutunan kaslar ve bağlar (kaynakta alanı olmayan birkaç kas eksik; 57 alanın türü onay bekliyor: `KARARLAR.md`, 154-157 ve açık karar 45)
 - [ ] Eklem hareketleri: omuz, dirsek, el bileği, kalça, diz, ayak bileği; hareket türü, açı kaydırıcısı, katılan kaslar
 
 ## 4. Görüntüleme

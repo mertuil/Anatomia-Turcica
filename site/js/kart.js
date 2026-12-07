@@ -15,11 +15,21 @@ import { KART_BOLUMLERI, TERIM_DILLERI, esanlamlar, kartGorunur, ustZinciri, yap
  * @typedef {{
  *   yapi: Yapi, taraf: 'sag' | 'sol' | null, terimDili: TerimDili, arayuzDili: 'tr' | 'en', t: Ceviri,
  *   taslak: boolean, kimlikten: Map<string, Yapi>, uyeSayisi: number, gizli: boolean, daraltilmis: boolean,
- *   hataAdresi: string | null,
+ *   hataAdresi: string | null, yapisma?: YapismaBolumu | null,
  *   olay: { kapat: () => void, odakla: () => void, izole: () => void, gizle: () => void,
  *           karsilastir: () => void, yapiSec: (yapi: Yapi) => void, daralt: () => void }
  * }} KartGirdisi
  *   hataAdresi: "Hata bildir" bağlantısının adresi (hata-bildir.js); null ise bağlantı yok
+ *   yapisma: kas yapışma alanları bölümü; null ise bölüm yok
+ */
+
+/**
+ * Kartın kas yapışma bölümü (yapisma.js, yapismaOzeti). Kas, kas bölümü ve bağ için
+ * alanlarının durduğu kemikler; kemik için ona tutunan kaslar ve bağlar. İkisi de alan
+ * türüne göre, sahnedeki rengin örneğiyle (renkler css/ana.css, js/yapisma-arayuz.js).
+ * Veri ilk gerektiğinde indirildiği için önce "yükleniyor" durumu gelir.
+ * @typedef {{ durum: 'yukleniyor' | 'hata', kemik: boolean }
+ *   | { durum: 'hazir', kemik: boolean, gruplar: { tur: string, yapilar: Yapi[] }[] }} YapismaBolumu
  */
 
 /**
@@ -41,6 +51,42 @@ export function terimOgesi(etiket, metin, dil, sinif = '') {
  */
 function eylemDugmesi(simgeAdi, metin, tikla) {
   return el('button', { type: 'button', sinif: 'dugme', onclick: tikla }, simge(/** @type {any} */ (simgeAdi)), el('span', {}, metin));
+}
+
+/**
+ * Bir yapıyı açan bağlantı (karttaki öbür yapılar: üst başlık, yapışma yerleri).
+ * @param {Yapi} hedef
+ * @param {KartGirdisi} g
+ */
+function yapiBagi(hedef, g) {
+  const dugme = el('button', { type: 'button', sinif: 'bag', onclick: () => g.olay.yapiSec(hedef) }, yapiAdi(hedef, g.terimDili));
+  dugme.setAttribute('lang', hedef.ad[g.terimDili] ? g.terimDili : 'la');
+  dugme.classList.add('terim');
+  return dugme;
+}
+
+/**
+ * @param {KartGirdisi} g
+ * @returns {HTMLElement | null}
+ */
+function yapismaBolumu(g) {
+  const y = g.yapisma;
+  if (!y || (y.durum === 'hazir' && !y.gruplar.length)) return null;
+  const { t } = g;
+  const bolum = el('section', { sinif: 'kartBolum kartYapisma' }, el('h3', {}, t(y.kemik ? 'yapisma.kemikBaslik' : 'yapisma.baslik')));
+  if (y.durum !== 'hazir') {
+    bolum.append(el('p', { sinif: 'soluk kucuk' }, t(`yapisma.${y.durum}`)));
+    return bolum;
+  }
+  const liste = el('dl', { sinif: 'yapismaListe' });
+  for (const grup of y.gruplar) {
+    const dd = el('dd', {});
+    for (const hedef of grup.yapilar) dd.append(yapiBagi(hedef, g));
+    liste.append(el('div', {}, el('dt', {}, el('span', { sinif: `renk ${grup.tur}`, 'aria-hidden': 'true' }), t(`yapisma.${grup.tur}`)), dd));
+  }
+  bolum.append(liste);
+  if (y.gruplar.some((grup) => grup.tur === 'belirsiz')) bolum.append(el('p', { sinif: 'soluk kucuk' }, t('yapisma.belirsizNot')));
+  return bolum;
 }
 
 /**
@@ -116,16 +162,13 @@ export function kartOlustur(g) {
   const zincir = ustZinciri(yapi, g.kimlikten);
   if (zincir.length) {
     const dd = el('dd', { sinif: 'ustZincir' });
-    for (const ust of zincir) {
-      const dugme = el('button', { type: 'button', sinif: 'bag', onclick: () => g.olay.yapiSec(ust) }, yapiAdi(ust, terimDili));
-      dugme.setAttribute('lang', ust.ad[terimDili] ? terimDili : 'la');
-      dugme.classList.add('terim');
-      dd.append(dugme);
-    }
+    for (const ust of zincir) dd.append(yapiBagi(ust, g));
     kunye.append(el('div', {}, el('dt', {}, t('kart.ust')), dd));
   }
 
   const govde = el('div', { sinif: 'kartGovde' }, kunye);
+  const yapisma = yapismaBolumu(g);
+  if (yapisma) govde.append(yapisma);
 
   // Kart metni: yalnız onaylıysa (ya da taslak görünümünde)
   if (kartGorunur(yapi, g.taslak) && yapi.kart) {

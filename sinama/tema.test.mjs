@@ -63,8 +63,8 @@ test('her renk değişkeni açık görünümde de tanımlıdır; renkler yalnız
   const css = oku('css/ana.css');
   const koyu = degiskenler(css, ':root');
   const acik = degiskenler(css, ':root[data-tema="acik"]');
-  // Karşılaştırma renkleri modeldeki renklerle aynıdır; iki görünümde de değişmez.
-  const ortak = new Set(['--renk-a', '--renk-b']);
+  // Karşılaştırma ve kas yapışma alanı renkleri modeldeki renklerle aynıdır; iki görünümde de değişmez.
+  const ortak = new Set(['--renk-a', '--renk-b', '--renk-origo', '--renk-insersiyo', '--renk-tutunma', '--renk-belirsiz']);
   const renkMi = (/** @type {string} */ d) => /#[0-9a-f]{3,8}\b|rgba?\(/i.test(d);
   const renkler = [...koyu].filter(([ad, deger]) => renkMi(deger) && !ortak.has(ad)).map(([ad]) => ad);
   assert.ok(renkler.length > 20);

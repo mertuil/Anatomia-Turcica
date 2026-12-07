@@ -73,6 +73,8 @@ Part 1, 4 ve 5'in elde yalnız 2020 tarihli 2.06 sürümü vardır. Bu kopyalar 
 | `ham/z-anatomy/disa-aktarim/endokrin.glb` | 263.728 | `8bff1e820f1bc7f9debc6e99189f42d2b33682d691f69d1ce94f11dd6252daa5` |
 | `ham/z-anatomy/disa-aktarim/duyu.glb` | 2.685.704 | `ea162c981c3fa9dc26482e2e2925c2db3d21be61b2c03bac091c95cd8373515f` |
 | `ham/z-anatomy/disa-aktarim/ic-kulak-nc.glb` | 340.192 | `2e54b424b53b016b1abd350c579533851782bdabe09871b900f7796b84dd8a89` |
+| `ham/z-anatomy/envanter/yapisma.json` | 156.344 | `b8e8a2ea84fb85c63ae7c27623071d8306eaee378afe1f45bdec91622f1e2f90` |
+| `ham/z-anatomy/disa-aktarim/yapisma.glb` | 1.189.116 | `a653baf71b341742d12619008cc66c43d76cb903fff25012e966c3417dfc92bf` |
 
 Dışa aktarım raporları:
 
@@ -100,6 +102,19 @@ Dolaşım modelinin kaynağı 649 eğri ve 22 ağ nesnesidir; eğriler betiğin 
 Sinir modelinin kaynağı 246 eğri (sinirler) ve 119 ağ nesnesidir; eğriler betiğin varsayılan çözünürlüğüyle ağa çevrildi. Doku sınıflarının geçtiği ağ sayısı (bir ağ birden çok sınıf taşıyabilir): `sinir` 259, `cekirdek` 60, `beyincik` 31, `bos` 6, `arter` 2, `beyin` 2, `kikirdak` 2, `fasya` 1. Bir nesnenin malzemesi düzeltildi: `Hypoglossal nerve (XII).r` kaynakta kemik malzemesi taşır, `sinir` sınıfına yazıldı (`belgeler/KARARLAR.md`, 124. karar). Dışa aktarım bir uyarı verdi: `nervus_vagus_sag` sağ yan olarak işaretli, ağının ortası ise x=0,0203'tedir. Ağ boyundan karna iner (y 1,576 ile 1,105 arası) ve yemek borusunun arkasından mideye doğru orta hattın soluna geçer (x -0,0290 ile 0,0695 arası); boydaki bölümü sağdadır. Sol vagusun ağı göğüste biter (y 1,346'ya kadar) ve hep soldadır. Yanlar ters değildir. Beyin modelinde ağların çoğu iki sınıf birden taşır (`beyin` ve `beyin-ic` malzemeli yüzler aynı ağda); sınıfların geçtiği ağ sayısı: `beyin` 114, `beyin-ic` 109, `beyaz-cevher` 31. Uyarı yoktur.
 
 İç organ ve duyu organı modelleri (solunum, sindirim, urogenital, bobrek-nc, endokrin, duyu, ic-kulak-nc) 7 Aralık 2026'da aynı kaynak dosyadan dışa aktarıldı; hiçbiri uyarı vermedi. Bu modellerde eğri yalnız solunumdadır: bronşlar kaynakta eğri olarak çizilmiştir ve betiğin varsayılan çözünürlüğüyle ağa çevrildi; trakea ağdır. Doku sınıflarının geçtiği ağ sayısı: solunumda `bronz` 29, `kikirdak` 12, `bag` 8, `akciger` 5, `fasya` 1, `mukoza` 1; sindirimde `bez` 15, `organ` 9, `bagirsak` 8, `mukoza` 8, `bag` 5, `periton` 3, `safra` 2; ürogenitalde `kanal` 7, `bez` 5, `mukoza` 5, `organ` 1; `bobrek-nc` dosyasında `kanal` 2, `organ` 2; endokrinde `bez` 10; duyu organlarında `kornea` 8, `mukoza` 8, `bag` 6, `iris` 4, `bez` 2, `goz` 2, `kikirdak` 2; `ic-kulak-nc` dosyasında `kemik` 4. Malzemesi düzeltilen nesneler (`belgeler/KARARLAR.md`, 138. karar): endokrinde Adenohypophysis, Neurohypophysis ve Pineal gland kaynakta beyin çekirdeklerinin malzemesini taşır, `bez` sınıfına; duyu organlarında Zonular fibres'in iki yanı kaynakta kas malzemesi taşır, `bag` sınıfına yazıldı.
+
+Kas yapışma alanları (`yapisma`) 7 Aralık 2026'da aynı kaynak dosyadan, kendi betiğiyle (`veri-hatti/yapisma-aktar.py`) aktarıldı (`belgeler/VERI-HATTI.md`, "Yapışma alanları"; `belgeler/KARARLAR.md`, 154-157). Kaynaktaki "2: Muscular insertions" koleksiyonunda 705 alan nesnesi vardır. Eşleme tablosunda (`veri-hatti/esleme/yapisma-esleme.csv`) 728 satır durur: 677 alan alındı, kaynakta tek yanı olan 23 alanın öbür yanı aynalandı, 28 alan nesnesi gerekçesiyle dışarıda kaldı. Modelde 700 ağ vardır; bunların 349'u eşinin ağını aynalanarak paylaşır, paylaşılan ağlar bir kez sayılınca 37.923 üçgen eder. Alanlar kemik yüzeyinden 0,6 mm kaldırıldı. İki alanın yüzleri kemiğe doğru çevrildi (`gluteus_medius_muscle_e_sol`, `tibialis_posterior_muscle_o_sag`). Betik, kemiğinden 3 mm'den uzak duran altı alan için (iki yanda) uyarı verdi:
+
+| Alan | Kemik (kaynaktaki üst nesne) | Uzaklık (ortanca, mm) | Durum |
+|---|---|---|---|
+| `abductor_pollicis_longus_o` | Radius | 3,6 | alan radius, ulna ve aradaki membrana interossea üzerindedir; alındı |
+| `diaphragm_o` | 10. kaburganın kıkırdağı | 75,6 | alan kaburga kenarı boyunca 7-10. kaburga kıkırdaklarının iç yüzündedir, üst nesne yalnız biridir; alındı |
+| `extensor_hallucis_longus_o` | Fibula | 4,1 | alan fibula'nın yanında membrana interossea üzerindedir; alındı |
+| `external_abdominal_oblique_muscle_o5` | Os coxae | 17,0 | alanın çoğu kemik yüzeyinden uzaktadır; türü onay bekliyor (açık karar 45) |
+| `internal_abdominal_oblique_muscle_o1` | 10. kaburganın kıkırdağı | 6,3 | alan 8-10. kaburga kıkırdaklarının üzerindedir; türü onay bekliyor (açık karar 45) |
+| `tibialis_posterior_muscle_o` | Tibia | 8,2 | alan tibia, fibula ve aradaki membrana interossea üzerindedir; alındı |
+
+Durum sütunu 7 Aralık 2026'da ölçüldü: alanın her köşesinin en yakın kemik yüzeyi (iskelet modeli) ve zar yüzeyi (eklem modeli) ham dışa aktarımlardan bulundu, 2 mm içindeki köşeler sayıldı. Birden çok kemiğe yayılan alanlar, bağlı oldukları tek kemiğin (kaynaktaki üst nesne) kartında listelenir (`belgeler/KARARLAR.md`, 155).
 
 ## Yayınlanan çıktılar
 
@@ -133,10 +148,15 @@ Sinir modelinin kaynağı 246 eğri (sinirler) ve 119 ağ nesnesidir; eğriler b
 | `site/modeller/duyu-ayrintili.glb` | 281.672 | `b141254503951ee65e0ae9e3ad9db329174eff0fe012bc94226bf6e1f99da56d` |
 | `site/modeller/ic-kulak-nc-hafif.glb` | 48.152 | `9cce4495d450823037147e825adf8720528521559fe874cb924e780d971268a1` |
 | `site/modeller/ic-kulak-nc-ayrintili.glb` | 78.648 | `38c9a3efae2c65dc078aa36df1c78fbb3651c1a40b3c1d7b1549d5dd294b6d1f` |
+| `site/modeller/yapisma-hafif.glb` | 518.984 | `c286ec1c0cee094ce7e34df75112d7c0cd52005dcc7552b79cc8242545eb169d` |
+| `site/modeller/yapisma-ayrintili.glb` | 518.984 | `c286ec1c0cee094ce7e34df75112d7c0cd52005dcc7552b79cc8242545eb169d` |
+| `site/veri/yapisma.json` | 94.206 | `097e4ee8d938baae14cb97458828492257028f6f9e3f4361fcf227462f5c3c41` |
 
 `bobrek-nc` ve `ic-kulak-nc` ile başlayan dosyalar ticari olmayan lisanslı parçaları taşır (`LISANSLAR.md`, 2. ve 3. bölüm).
 
 Model boyutları `site/js/ayar.js` içindeki `modelBoyutu` ile aynı olmalıdır; `npm run dogrula` denetler.
+
+Yapışma modelinin iki düzeyi aynı dosyadır: alan ağları sadeleştirilmedi (yarıya indirmek dosyayı yalnız 519 KB'tan 455 KB'a düşürüyordu ve alanların kenarını bozuyordu). Sayfa düzey değişince alanları yeniden indirmez; `npm run dogrula` iki dosyanın aynı olduğunu denetler (`belgeler/KARARLAR.md`, 154).
 
 ## Terimler
 

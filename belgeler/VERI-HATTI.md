@@ -173,6 +173,44 @@ Komutlar depo kökünde çalıştırılır. Blender 4.4.0 ve Node.js 22 ile dene
    npm run dogrula
    ```
 
+## Yapışma alanları
+
+Kas yapışma alanları (Z-Anatomy'nin "2: Muscular insertions" koleksiyonu) kendi betikleriyle ayrı bir model dosyasına ve ayrı bir veri dosyasına alınır (`KARARLAR.md`, 154-157). Kaynakta her alan ayrı bir nesnedir; adı "<kasın İngilizce adı>.o[n]l|r" (origo) ya da ".e[n]l|r" (insersiyo) biçimindedir ve alan üzerinde durduğu kemiğe bağlıdır. Komutlar depo kökünde çalıştırılır; ham dosyalar ana kopyadaki `ham/` altındadır.
+
+1. **Envanter.** Her alanın adı, üst nesnesi (kemik), malzemeleri, dünya uzayındaki x ortası (yanı konumundan okumak için) ve ağ verisini paylaştığı nesneler dökülür:
+
+   ```bash
+   /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec ham/z-anatomy/acik/Z-Anatomy/Startup.blend --python veri-hatti/yapisma-aktar.py -- --incele ham/z-anatomy/envanter/yapisma.json
+   ```
+
+2. **Tablo ve veri.** Betik envanteri, kural dosyasını (`veri-hatti/kurallar/yapisma.json`), eşleme tablolarını ve yapı dosyasını okur; eşleme tablosunu (`veri-hatti/esleme/yapisma-esleme.csv`) ve sayfanın verisini (`site/veri/yapisma.json`) yazar. `--rapor` dosya yazmadan özeti ve uyarıları gösterir.
+
+   ```bash
+   node veri-hatti/yapisma-tablosu.mjs
+   ```
+
+   Kas adı kas eşleme tablosundan, bulunmazsa kural dosyasından kayda bağlanır; yan konumdan, kemik eşleme tablolarından, tür addan okunur. Kural dosyasında kas adına (`kokler`) ya da tek bir alana (`alanlar`) kural yazılır: bağlanacak kayıt ya da kayıtlar (`yapi`), tür (`tur`), türü sahibinin onayını bekleyen alanın önerisi (`onay`), dışarıda bırakma gerekçesi (`disarida`). Tablo elle düzeltilmez; kural değiştirilip yeniden üretilir. Tablonun sütunları `veri-hatti/esleme/BENIOKU.md` dosyasındadır.
+
+3. **Dışa aktar.** Tablodaki `al` ve `aynala` satırları tek bir GLB'ye yazılır:
+
+   ```bash
+   /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec ham/z-anatomy/acik/Z-Anatomy/Startup.blend --python veri-hatti/yapisma-aktar.py -- --esleme veri-hatti/esleme/yapisma-esleme.csv --cikti ham/z-anatomy/disa-aktarim/yapisma.glb
+   ```
+
+   - Kaynakta her alanda kalınlık (Solidify) ve yüzey yumuşatma (Subdivision) değiştiricileri vardır; uygulanmaz. Alanın kendi ağı kemiğin yüzeyinden kopyalanmıştır ve yüzeyin üstünde durur; değiştiricisiz ağ yaklaşık on kat küçüktür. Yumuşatılmış kıkırdakların üzerindeki alanlarda yalnız yumuşatma uygulanır ki alan kıkırdağın yüzeyinde kalsın.
+   - Alanın yüzleri kemiğinkiyle aynı yöne çevrilir ve alan kemikten 0,6 mm dışarı kaydırılır (`KALDIRMA`); sayfa hafif düzeyde sadeleştirilmiş kemiği çizer ve alan onun altında kalmamalıdır.
+   - Sağ ve sol aynı ağı paylaşıyorsa sol, sağın ağını orta düzleme göre aynalayan bir düğümdür; `aynala` satırı da böyle yazılır.
+   - Düğümün adı ve ek bilgisindeki `alan` tablodaki ağ adıdır; sayfa alanı bu ek bilgiden tanır.
+   - Çıktının yanına bir rapor yazılır (`yapisma-rapor.json`): her alanın üçgen sayısı, aynalı olup olmadığı ve kemiğine uzaklığı (köşelerin ortancası); yüzü çevrilen alanlar ve kemiğinden 3 mm'den uzak duran alanlar için uyarılar. Sayılar ve uyarıların incelenmesi `veri-hatti/KAYNAK-SURUM.md` dosyasındadır.
+
+4. **Sıkıştır.** Alanlar sadeleştirilmez; iki düzey aynı dosyadır (154. karar):
+
+   ```bash
+   bash veri-hatti/sikistir.sh yapisma 1 1
+   ```
+
+5. **Denetle.** `npm run dogrula` veri dosyasının tablodan yeniden üretilen hâliyle aynı olduğunu, kayıtları ve kemikleri, modeldeki alanlarla verideki alanların aynı olduğunu ve iki düzeyin aynı dosya olduğunu denetler. Yapışma dosyaları ilk açılış hesabına girmez; sayfa onları ilk gerektiğinde indirir.
+
 ## Terim ve yapı verisi hattı
 
 Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan alınır. Bir sistemin adları yayına girmeden önce FIPAT'ın TA2 belgesiyle terim terim karşılaştırılır; iki kaynak ayrıştığında FIPAT'taki yazım geçerlidir (`KARARLAR.md`, 36 ve 46. kararlar). Yapı dosyası (`site/veri/yapilar.json`) tablolardan üretilir ve elle düzenlenmez.

@@ -5,7 +5,7 @@
 // Hata varsa çıkış kodu 1'dir. Her veri değişikliğinden sonra çalıştırılır.
 //
 // Denetlenenler:
-//  1. site/veri/ altındaki üç dosya (yapilar, adlar, kartlar) ve sema/ornek/
+//  1. site/veri/ altındaki dosyalar (yapilar, adlar, kartlar, yapisma) ve sema/ornek/
 //     altındaki örnekleri şemalarına uyuyor mu
 //  2. yapilar.json, yapı tablolarından üretilen çıktıyla aynı mı (elle düzenlenmemiş mi)
 //  3. Kimlikler tekil mi; "ust" bağlantıları var mı, döngü yok mu; modeli olmayan
@@ -17,11 +17,14 @@
 //     adlar yalnız TA2'de tekil terimi olmayan yapılarda mı; kalıpları tanımlı mı
 //  7. Model dosyalarındaki her ağın bir yapı kaydı, her yapı kaydının modelde
 //     karşılığı var mı (hafif ve ayrıntılı dosyada ayrı ayrı)
-//  8. Eşleme tablolarındaki her yapının kaydı var mı
+//  8. Eşleme tablolarındaki her yapının kaydı var mı (yapışma tablosu 11. denetimde)
 //  9. Sayfanın ayarları (site/js/ayar.js) dosyalarla uyuşuyor mu: model listesi,
 //     model boyutları, ilk açılışta yüklenen modeller, quiz dışında tutulan yapılar
 // 10. Boyut bütçesi: ilk açılışta inen toplam 5 MB'ı geçiyor mu (hata);
 //     tek bir model dosyası 10 MB'ı geçiyor mu (uyarı; bkz. belgeler/YAYIN.md)
+// 11. Kas yapışma alanları: yapisma.json eşleme tablosundan üretilmiş mi; alanların
+//     bağlı olduğu kayıtlar ve kemikler var mı; dışarıda bırakılan alanın gerekçesi
+//     yazılı mı; modeldeki alan ağları veriyle aynı mı; iki düzeyin model dosyası aynı mı
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -30,6 +33,7 @@ import { yapilariBirlestir } from '../site/js/veri.js';
 import { csvOku, glbJson } from './ortak.mjs';
 import { semaDogrula } from './sema-dogrula.mjs';
 import { DUZELTME_TABLOSU, duzeltmeTablosu } from './terim-karsilastir.mjs';
+import { YAPISMA_DOSYASI, YAPISMA_KAYIT_TURLERI, YAPISMA_TABLOSU, yapismaVerisi } from './yapisma-tablosu.mjs';
 import { FIPAT_TABLOSU, YAPI_DOSYASI, ZANATOMY_TABLOSU, fipatTablosu, tablolariOku, yapilariUret } from './yapilar-uret.mjs';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,7 +44,11 @@ export const VERI_DOSYALARI = /** @type {const} */ ([
   { ad: 'yapilar', yol: YAPI_DOSYASI, sema: 'sema/yapilar.schema.json', ornek: 'sema/ornek/yapilar.ornek.json' },
   { ad: 'adlar', yol: 'site/veri/adlar.json', sema: 'sema/adlar.schema.json', ornek: 'sema/ornek/adlar.ornek.json' },
   { ad: 'kartlar', yol: 'site/veri/kartlar.json', sema: 'sema/kartlar.schema.json', ornek: 'sema/ornek/kartlar.ornek.json' },
+  { ad: 'yapisma', yol: YAPISMA_DOSYASI, sema: 'sema/yapisma.schema.json', ornek: 'sema/ornek/yapisma.ornek.json' },
 ]);
+
+/** İlk açılışta inmeyen veri dosyaları (site/ klasörüne göre): ilk gerektiğinde indirilir. */
+export const SONRADAN_INEN_VERI = [`veri/${AYAR.yapisma.veri}`];
 
 export const MODEL_DUZEYLERI = [...AYAR.duzeyler];
 
@@ -83,16 +91,17 @@ export function veriOku() {
 /**
  * İlk açılışta inen dosyaların sıkıştırılmamış toplam boyutu. site/ altındaki
  * her dosya sayılır; yalnız ilk açılışta yüklenmeyen model dosyaları (öbür
- * sistemler ve ayrıntılı düzey) dışarıda kalır. Sunucu metin dosyalarını
- * sıkıştırarak gönderdiği için gerçekte inen veri bundan azdır; ölçü bilerek
- * sıkı tutulmuştur.
+ * sistemler, ayrıntılı düzey, kas yapışma alanları) ve sonradan inen veri
+ * dosyaları dışarıda kalır. Sunucu metin dosyalarını sıkıştırarak gönderdiği
+ * için gerçekte inen veri bundan azdır; ölçü bilerek sıkı tutulmuştur.
  * @returns {{ toplam: number, dosyalar: { ad: string, bayt: number }[] }}
  */
 export function ilkYukleme() {
   const ilk = new Set(AYAR.ilkModeller.map((ad) => `modeller/${modelDosyaAdi(ad, AYAR.ilkDuzey)}`));
+  const sonradan = new Set(SONRADAN_INEN_VERI);
   const site = path.join(kok, 'site');
   const dosyalar = dosyaListesi(site)
-    .filter((ad) => !ad.startsWith('modeller/') || ilk.has(ad))
+    .filter((ad) => (!ad.startsWith('modeller/') || ilk.has(ad)) && !sonradan.has(ad))
     .map((ad) => ({ ad, bayt: statSync(path.join(site, ad)).size }));
   return { toplam: dosyalar.reduce((t, d) => t + d.bayt, 0), dosyalar };
 }
@@ -110,6 +119,16 @@ export function glbAglari(yol) {
     if (d.extras?.yapi) aglar.set(d.extras.ag ?? d.name, { yapi: d.extras.yapi, taraf: d.extras.taraf });
   }
   return aglar;
+}
+
+/**
+ * Bir GLB'deki kas yapışma alanlarının ağ adları (ek bilgisinde "alan" olan düğümler).
+ * @param {string} yol
+ * @returns {Set<string>}
+ */
+export function glbAlanlari(yol) {
+  const g = glbJson(readFileSync(yol));
+  return new Set((g.nodes ?? []).filter((/** @type {any} */ d) => typeof d.extras?.alan === 'string').map((/** @type {any} */ d) => d.extras.alan));
 }
 
 /**
@@ -308,6 +327,7 @@ export function tumDenetimler() {
   // 8. Eşleme tabloları
   const eslemeKlasoru = path.join(kok, 'veri-hatti/esleme');
   for (const tablo of readdirSync(eslemeKlasoru).filter((d) => d.endsWith('.csv')).sort()) {
+    if (`veri-hatti/esleme/${tablo}` === YAPISMA_TABLOSU) continue; // alan tablosudur, model tablosu değil (11)
     for (const s of csvOku(readFileSync(path.join(eslemeKlasoru, tablo), 'utf8'))) {
       if (s.islem === 'disarida') continue;
       const y = kayit.get(s.yapi_id);
@@ -342,6 +362,53 @@ export function tumDenetimler() {
     if (!kayit.get(id)?.model) hatalar.push(`site/js/ayar.js: quizDisi içindeki "${id}" için modelli kayıt yok`);
   }
 
+  // 11. Kas yapışma alanları
+  const yapismaTablosu = readFileSync(path.join(kok, YAPISMA_TABLOSU), 'utf8');
+  if (readFileSync(path.join(kok, YAPISMA_DOSYASI), 'utf8') !== yapismaVerisi(yapismaTablosu)) {
+    hatalar.push(`${YAPISMA_DOSYASI}: tablodan üretilen çıktıyla aynı değil; elle düzenlenmez, node veri-hatti/yapisma-tablosu.mjs ile üretilir`);
+  }
+  for (const s of csvOku(yapismaTablosu)) {
+    if (s.islem === 'disarida' && !s.not?.trim()) hatalar.push(`${YAPISMA_TABLOSU}: "${s.z_anatomy_adi}" dışarıda bırakılmış ama gerekçesi yazılmamış`);
+  }
+  /** @type {any[]} */
+  const alanlar = Array.isArray(dosya.yapisma.alanlar) ? dosya.yapisma.alanlar : [];
+  /** @type {Set<string>} */
+  const alanAdlari = new Set();
+  for (const a of alanlar) {
+    if (alanAdlari.has(a.ag)) hatalar.push(`${YAPISMA_DOSYASI}: "${a.ag}" alanı birden çok kez geçiyor`);
+    alanAdlari.add(a.ag);
+    for (const id of a.yapilar ?? []) {
+      const y = kayit.get(id);
+      if (!y) hatalar.push(`${YAPISMA_DOSYASI}: "${a.ag}" alanının bağlı olduğu "${id}" kaydı yok`);
+      else if (!YAPISMA_KAYIT_TURLERI.includes(y.tur)) hatalar.push(`${YAPISMA_DOSYASI}: "${a.ag}" alanı "${id}" kaydına bağlı; türü ${y.tur}, beklenen ${YAPISMA_KAYIT_TURLERI.join(', ')}`);
+    }
+    const k = kayit.get(a.kemik);
+    if (!k) hatalar.push(`${YAPISMA_DOSYASI}: "${a.ag}" alanının kemiği "${a.kemik}" kaydı yok`);
+    else if (!k.model) hatalar.push(`${YAPISMA_DOSYASI}: "${a.ag}" alanının kemiği "${a.kemik}" modelsiz kayıt`);
+  }
+  if (`veri/${AYAR.yapisma.veri}` !== path.posix.relative('site', YAPISMA_DOSYASI)) {
+    hatalar.push(`site/js/ayar.js: yapisma.veri "${AYAR.yapisma.veri}" yazıyor, veri dosyası ${YAPISMA_DOSYASI}`);
+  }
+  /** @type {Buffer[]} */
+  const yapismaModelleri = [];
+  for (const duzey of MODEL_DUZEYLERI) {
+    const goreli = `site/modeller/${modelDosyaAdi(AYAR.yapisma.model, duzey)}`;
+    const yol = path.join(kok, goreli);
+    if (!existsSync(yol)) {
+      hatalar.push(`${goreli} yok`);
+      continue;
+    }
+    const icerik = readFileSync(yol);
+    yapismaModelleri.push(icerik);
+    modelBoyutlari[goreli] = icerik.length;
+    const glbdeki = glbAlanlari(yol);
+    for (const ag of alanAdlari) if (!glbdeki.has(ag)) hatalar.push(`${goreli}: "${ag}" alan ağı yok`);
+    for (const ag of glbdeki) if (!alanAdlari.has(ag)) hatalar.push(`${goreli}: "${ag}" alanı ${YAPISMA_DOSYASI} içinde yok`);
+  }
+  if (yapismaModelleri.length > 1 && !yapismaModelleri.every((b) => b.equals(yapismaModelleri[0]))) {
+    hatalar.push(`${AYAR.yapisma.model} modelinin düzeyleri aynı dosya değil; sayfa düzey değişince alanları yeniden indirmez (site/js/yapisma-arayuz.js)`);
+  }
+
   // 10. Boyut bütçesi
   const ilk = ilkYukleme();
   if (ilk.toplam > ILK_YUKLEME_SINIRI) {
@@ -374,6 +441,8 @@ export function tumDenetimler() {
       kartOnayli: kartlar.filter((k) => k.dogrulandi === true).length,
       modelBoyutlari,
       ilkYukleme: ilk.toplam,
+      yapismaAlani: alanlar.length,
+      yapismaTuru: Object.fromEntries(['origo', 'insersiyo', 'tutunma', 'belirsiz'].map((tur) => [tur, alanlar.filter((a) => a.tur === tur).length])),
     },
   };
 }
@@ -388,6 +457,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const [dosya, bayt] of Object.entries(/** @type {Record<string, number>} */ (ozet.modelBoyutlari))) {
     console.log(`${dosya}: ${(bayt / 1e6).toFixed(2)} MB`);
   }
+  console.log(`Kas yapışma alanı: ${ozet.yapismaAlani} (${Object.entries(/** @type {Record<string, number>} */ (ozet.yapismaTuru)).map(([tur, n]) => `${tur} ${n}`).join(', ')})`);
   console.log(`İlk açılışta inen toplam (sıkıştırılmamış): ${(Number(ozet.ilkYukleme) / 1e6).toFixed(2)} MB; sınır ${(ILK_YUKLEME_SINIRI / 1e6).toFixed(0)} MB`);
   for (const u of uyarilar) console.log(`uyarı: ${u}`);
   for (const h of hatalar) console.error(`HATA: ${h}`);

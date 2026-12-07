@@ -27,6 +27,8 @@ import { BOLGELER, bolgeCesitleri, bolgeDisi, bolgeTanimi, sahneKur } from './sa
 import { sahnePaneliKur } from './sahneler-arayuz.js';
 import { cihazTercihiniIzle, gecerliTema, temaSec } from './tema.js';
 import { TERIM_DILLERI, dizinKur, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
+import { gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from './yapisma.js';
+import { YapismaGorunumu } from './yapisma-arayuz.js';
 
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
@@ -34,6 +36,8 @@ import { TERIM_DILLERI, dizinKur, kapsananAglar, kapsananYapilar, quizAdaylari, 
  * @typedef {import('./sahneler.js').SahneKimligi} SahneKimligi
  * @typedef {import('./sahneler.js').Taraf} Taraf
  * @typedef {'gezinti' | 'quiz' | 'kaynaklar'} Kip
+ * @typedef {import('./yapisma.js').YapismaDizini} YapismaDizini
+ * @typedef {import('./kart.js').YapismaBolumu} YapismaBolumu
  */
 
 const sorgu = new URLSearchParams(location.search);
@@ -139,6 +143,12 @@ async function basla() {
   let kartDaraltilmis = false;
   /** Yeni yüklenen modellerin ayrıntı düzeyi. @type {string} */
   let duzey = AYAR.ilkDuzey;
+  /**
+   * Kas yapışma alanlarının verisi (yapisma.js): ilk gerektiğinde indirilir. Yükleme
+   * başarısız olursa, başka bir yapı seçilince yeniden denenir (secim: başarısız olduğu seçim).
+   * @type {{ durum: 'bekliyor' | 'yukleniyor' } | { durum: 'hata', secim: object | null } | { durum: 'hazir', dizin: YapismaDizini }}
+   */
+  let yapisma = { durum: 'bekliyor' };
   /** Süren model yüklemelerinin sayısı (ayrıntı düzeyi düğmesi bu sırada kapalıdır). */
   let yuklemeSayisi = 0;
 
@@ -174,6 +184,7 @@ async function basla() {
     return;
   }
   const gorunum = new Gorunum(sahne);
+  const yapismaCizimi = new YapismaGorunumu(sahne);
   // Sayfanın görünümü tema-ilk.js ile açılışta uygulandı; burada yalnız sahnenin soluk
   // malzemesi ona uydurulur ve cihazın tercihi değişirse izlenir.
   gorunum.temaYap(gecerliTema());
@@ -199,6 +210,9 @@ async function basla() {
   let ekli = new Set();
   gorunum.secilebilir = new Set(dizin.agdan.keys());
   gorunum.agSistemi = new Map([...agKatmani].map(([ag, k]) => [ag, k.sistem]));
+  // Kas yapışma alanlarını arkalarında kalınca örten ağlar: iskelet (alanların durduğu başka
+  // sistemdeki kıkırdaklar, yapışma verisi inince eklenir).
+  gorunum.ortucu = new Set([...agKatmani].filter(([, k]) => k.sistem === 'iskelet').map(([ag]) => ag));
   gorunum.kapaliYap(kapaliAglar(katmanlar, katmanDurumu, ekli));
 
   // -------------------------------------------------------------------------
@@ -869,7 +883,61 @@ async function basla() {
     });
   }
 
+  /**
+   * Kas yapışma verisini ve modelini indirir (yapisma-arayuz.js). İnince alanların durduğu
+   * kemikler örtücülere eklenir ve kart yeniden çizilir (alanlar orada gösterilir).
+   */
+  function yapismaIndir() {
+    yapisma = { durum: 'yukleniyor' };
+    yapismaCizimi.yukle(veriAdresi(AYAR.yapisma.veri), modelAdresi(AYAR.yapisma.model, duzey)).then(
+      (dosya) => {
+        yapisma = { durum: 'hazir', dizin: yapismaDizini(dosya) };
+        const ortucu = new Set(gorunum.ortucu);
+        for (const a of dosya.alanlar) for (const ag of dizin.kimlikten.get(a.kemik)?.model?.aglar ?? []) ortucu.add(ag);
+        gorunum.ortucu = ortucu;
+        gorunum.uygula();
+        panelCiz();
+      },
+      (hata) => {
+        console.error(hata);
+        yapisma = { durum: 'hata', secim };
+        panelCiz();
+      },
+    );
+  }
+
+  /**
+   * Seçili yapının kas yapışma alanlarını sahnede gösterir. Alanlar yalnız gezintide ve tek
+   * yapı seçiliyken görünür; karşılaştırmada ve quizde görünmez. Veri, aday bir yapı
+   * (yapisma.js, yapismaAdayi) ilk seçildiğinde indirilir.
+   */
+  function yapismaGuncelle() {
+    const s = kip === 'gezinti' && !karsi ? secim : null;
+    if (s && yapisma.durum === 'hazir') {
+      yapismaCizimi.goster(gosterilecekAlanlar(yapisma.dizin, s.yapi, s.taraf, dizin.kimlikten, dizin.cocuklar));
+      return;
+    }
+    yapismaCizimi.gizle();
+    if (!s || !yapismaAdayi(s.yapi)) return;
+    if (yapisma.durum === 'bekliyor' || (yapisma.durum === 'hata' && yapisma.secim !== s)) yapismaIndir();
+  }
+
+  /**
+   * Kartın yapışma bölümü (kart.js); aday olmayan yapıda, veri inmeden önce null.
+   * @param {{ yapi: Yapi, taraf: 'sag' | 'sol' | null }} s
+   * @returns {YapismaBolumu | null}
+   */
+  function yapismaKarti(s) {
+    if (yapisma.durum === 'hazir') {
+      const alanlar = gosterilecekAlanlar(yapisma.dizin, s.yapi, s.taraf, dizin.kimlikten, dizin.cocuklar);
+      return { durum: 'hazir', ...yapismaOzeti(alanlar, s.yapi, dizin.kimlikten, dizin.cocuklar) };
+    }
+    if (!yapismaAdayi(s.yapi) || yapisma.durum === 'bekliyor') return null;
+    return { durum: yapisma.durum, kemik: s.yapi.sistem === 'iskelet' };
+  }
+
   function panelCiz() {
+    yapismaGuncelle();
     if (kip === 'quiz') return; // paneli quiz çizer
     if (!secim) {
       panel.hidden = true;
@@ -921,6 +989,7 @@ async function basla() {
         gizli: gorunum.hepsiGizli(aglar),
         daraltilmis: kartDaraltilmis,
         hataAdresi: hataBagi(s),
+        yapisma: yapismaKarti(s),
         olay: {
           kapat: () => secimiKaldir(),
           odakla: () => {
@@ -1154,6 +1223,7 @@ async function basla() {
     araclariGuncelle();
     bolgeCipiCiz();
     if (kip === 'gezinti') panelCiz();
+    else yapismaGuncelle();
     baslikYaz();
   }
 

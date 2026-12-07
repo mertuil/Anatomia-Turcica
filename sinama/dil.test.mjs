@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { METINLER, arayuzDiliOku, boyutYaz, ceviriOlustur } from '../site/js/dil.js';
 import { ALT_KATMANLAR, OBUR_ALT, SISTEM_SIRASI, katmanlariKur } from '../site/js/katman.js';
 import { KART_BOLUMLERI, TERIM_DILLERI } from '../site/js/veri.js';
+import { ALAN_TURLERI } from '../site/js/yapisma.js';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const jsKlasoru = path.join(kok, 'site/js');
@@ -41,7 +42,7 @@ test('kodda geçen her arayüz anahtarı tanımlı, tanımlı her anahtar kullan
   }
   const tanimli = new Set(Object.keys(METINLER.tr));
   // Adı çalışma anında kurulan anahtarlar: t(`tur.${yapi.tur}`) gibi
-  const kurulan = /^(tur|bolge|taraf|dil|bolum|sistem|altKatman|sahneCesidi)\./;
+  const kurulan = /^(tur|bolge|taraf|dil|bolum|sistem|altKatman|sahneCesidi|yapisma)\./;
   // t(...) çağrısının içinde anahtar olmayan dizgiler de geçebilir; yalnız noktalı adlar anahtar sayılır.
   const eksik = [...kullanilan].filter((k) => k.includes('.') && !tanimli.has(k));
   assert.deepEqual(eksik, [], 'kodda kullanılan ama dil.js içinde olmayan anahtarlar');
@@ -54,6 +55,7 @@ test('çalışma anında kurulan anahtarların karşılığı var: terim dilleri
   for (const dil of TERIM_DILLERI) assert.ok(tanimli.has(`dil.${dil}`), `dil.${dil}`);
   for (const bolum of KART_BOLUMLERI) assert.ok(tanimli.has(`bolum.${bolum}`), `bolum.${bolum}`);
   for (const taraf of ['sag', 'sol', 'ikisi']) assert.ok(tanimli.has(`taraf.${taraf}`), `taraf.${taraf}`);
+  for (const ad of [...ALAN_TURLERI, 'yukleniyor', 'hata']) assert.ok(tanimli.has(`yapisma.${ad}`), `yapisma.${ad}`);
 });
 
 test('veride geçen her tür, bölge ve alt bölgenin arayüz adı var', () => {

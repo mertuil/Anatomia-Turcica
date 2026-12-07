@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mertuil/Anatomia-Turcica/blob/main/sema/yapisma.schema.json",
+  "title": "Anatomia Turcica kas yapışma dosyası",
+  "description": "Kas yapışma alanları: her alanın modeldeki ağı, bağlı olduğu kayıtlar, türü, yanı ve üzerinde durduğu kemik. Z-Anatomy'den türetilir ve CC BY-SA 4.0 ile paylaşılır; yalnız veri-hatti/esleme/yapisma-esleme.csv tablosundan üretilir. Açıklaması belgeler/VERI-SEMASI.md dosyasındadır.",
+  "type": "object",
+  "required": ["surum", "lisans", "atif", "alanlar"],
+  "additionalProperties": false,
+  "properties": {
+    "surum": { "type": "integer", "minimum": 1 },
+    "lisans": { "const": "CC BY-SA 4.0" },
+    "atif": { "type": "string", "minLength": 1 },
+    "alanlar": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/alan" }
+    }
+  },
+  "$defs": {
+    "kimlik": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "alan": {
+      "type": "object",
+      "required": ["ag", "yapilar", "tur", "taraf", "kemik"],
+      "additionalProperties": false,
+      "properties": {
+        "ag": {
+          "description": "Yapışma modelindeki ağın adı: <kas adı>_<o|e><sıra>_<sag|sol>; o origo, e insersiyo (kaynaktaki ada göre).",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(_[a-z0-9]+)*_[oe][0-9]*_(sag|sol)$"
+        },
+        "yapilar": {
+          "description": "Alanın bağlı olduğu kayıtlar (kas, kas bölümü, tendon, bağ). Ortak kirişin alanı birden çok kasa bağlıdır.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/kimlik" }
+        },
+        "tur": {
+          "description": "origo, insersiyo, tutunma (bağ: origo ve insersiyo ayrımı yok) ya da belirsiz (türü sahibinin onayını bekliyor).",
+          "enum": ["origo", "insersiyo", "tutunma", "belirsiz"]
+        },
+        "taraf": { "enum": ["sag", "sol"] },
+        "kemik": {
+          "description": "Alanın üzerinde durduğu kemiğin (ya da kıkırdağın) kaydı.",
+          "$ref": "#/$defs/kimlik"
+        }
+      }
+    }
+  }
+}

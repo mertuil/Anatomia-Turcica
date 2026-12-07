@@ -25,6 +25,11 @@
   /* Karşılaştırmada iki yapının rengi; modeldeki renklerle aynıdır (js/gorunum.js). */
   --renk-a: #ffc061;
   --renk-b: #b59cff;
+  /* Kas yapışma alanlarının rengi; modeldeki renklerle aynıdır (js/yapisma-arayuz.js). */
+  --renk-origo: #d8432f;
+  --renk-insersiyo: #2f6fd8;
+  --renk-tutunma: #23927a;
+  --renk-belirsiz: #7c8591;
   --panel: rgb(15, 27, 39);
   --panel-saydam: rgba(15, 27, 39, 0.96);
   --yuzen: rgba(17, 31, 44, 0.86);
@@ -481,6 +486,17 @@ ul { padding: 0; list-style: none; }
 .renk.a { background: var(--renk-a); }
 .renk.b { background: var(--renk-b); }
 .renk.bos { border-style: dashed; border-color: var(--metin-3); }
+.renk.origo { background: var(--renk-origo); }
+.renk.insersiyo { background: var(--renk-insersiyo); }
+.renk.tutunma { background: var(--renk-tutunma); }
+.renk.belirsiz { background: var(--renk-belirsiz); }
+
+/* Kartın kas yapışma bölümü: tür başına renk örneği ve yapılar */
+.yapismaListe { display: grid; gap: 10px; margin-top: 2px; }
+.yapismaListe dt { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--metin-2); margin-bottom: 3px; }
+.yapismaListe dt .renk { flex: none; width: 12px; height: 12px; border-radius: 3px; }
+.yapismaListe dd { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.kartYapisma > p { margin-top: 8px; }
 .karsiAd { justify-self: start; padding: 0; border: 0; background: none; text-align: left; font-size: 19px; line-height: 1.25; font-weight: 600; overflow-wrap: anywhere; }
 .karsiAd[lang="la"] { font-size: 20px; font-weight: 500; }
 .karsiAd:hover { text-decoration: underline; text-decoration-color: var(--vurgu-cizgi); text-underline-offset: 3px; }
