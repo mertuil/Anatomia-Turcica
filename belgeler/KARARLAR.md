@@ -285,6 +285,56 @@ Sahibinin verdiği kararlar:
 161. **Disk kalıbı onaylandı.** Sahibi, omurlar arası disklerin kalıbını onayladı (94. karar; `discus-intervertebralis`). Kalıbın onayı `adlar.json` içinde sahibi adına işaretlendi: 23 diskin Latince ve İngilizce adı yayına girer, diskler yayın görünümünde seçilebilir olur. Türkçe adlar bu onayın dışındadır. *Açık karar 26'yı karara bağlar.*
 162. **Eksik yapılar için açık kaynak aranır.** Sahibi, Z-Anatomy'de bulunmayan ya da ayrı seçilemeyen yapılar (açık karar 38) için lisansı uygun açık kaynak aranmasına karar verdi; önce BodyParts3D'nin özgün verisine bakılır. Bulunan kaynak alınmadan önce sahibine gösterilir; alınacak her kaynağın lisansı önce `LISANSLAR.md` dosyasına yazılır (`CLAUDE.md`, 6. kural). *Açık karar 38'in ilk sorusunu karara bağlar; kaynak bulunana kadar eksikliği söyleyen bir not gösterilip gösterilmeyeceği açık kalır.*
 
+### 7 Aralık 2026, 3. faz: kemik işaretleri
+
+Geliştirme oturumunun verdiği teknik kararlar (45. karar; sahibi değiştirebilir):
+
+163. **İşaretlerin kaynaktan çıkarılması.** Z-Anatomy'de iskeletin etiketleri metin nesneleridir. Etiketin adı TA2 tablosundaki İngilizce terimdir, üst nesnesi kemiktir. Altında iki köşeli bir çizgi durur: bir ucu etiketin yanında, öbür ucu işaret edilen yerdedir. Bir betik (`veri-hatti/isaret-aktar.py`) etiketleri ve çizgileri Blender dosyasından döker; bir başkası (`veri-hatti/isaret-tablosu.mjs`) noktayı seçer ve eşleme tablosunu yazar. Kurallar:
+    - Etiketin adı Z-Anatomy'nin TA2 tablosuyla TA2 kimliğine bağlanır. Adın tamamı parantez içindeyse yapı her bireyde bulunmaz; işaret "değişken" yazılır (4 işaret).
+    - Nokta kemiğin yüzeyindedir. Çizginin işaret eden ucu yüzeye 5 mm'den yakınsa o uca en yakın yüzey noktası alınır (250 işaret). Değilse ve etiketin kendisi yüzeye o kadar yakınsa, etiket ucuna en yakın yüzey noktası alınır (33 işaret). İkisi de uzaksa etiket alınmaz ve gerekçesi tabloya yazılır. Alınan noktaların uca uzaklığının ortancası 0 mm'dir, en büyüğü 4,9 mm.
+    - Kaynakta sol etiketlerin konumu kullanılamaz, hepsi başlangıç noktasında durur. Bu yüzden çift kemikte sol nokta ayrı hesaplanır: sağdaki noktanın orta düzleme göre aynası alınır, sol kemiğin yüzeyinde ona en yakın nokta sol noktadır.
+    - Kendi kaydı olan yapının (kemiğin kendisi, atlas gibi) etiketi işaret sayılmaz. Grup başlıklarının etiketleri (adı `.g` ile biter: "Bones of foot" gibi) de işaret değildir.
+    - İskelet koleksiyonunda 974 etiket vardır: 568'i sağdaki ya da tek yapının, 343'ü soldakinin, 63'ü grup başlığının. 283'ü alındı. 691'i dışarıda kaldı:
+      - 343'ü sol etiket (noktaları aynayla bulunur);
+      - 265'inin konumu belirsiz;
+      - 63'ü grup başlığının etiketi;
+      - 18'i yapının kendi etiketi;
+      - 2'sinin üst nesnesinin kaydı yok.
+
+      Konumu belirsiz etiketlerin çoğu kafatası kemiklerinde, omurlarda ve kaburgalardadır: os sphenoideum'da 36, os frontale'de 23, os occipitale'de 21, vertebra L3'te 17. Bu yüzden kafatasının ve omurların işaretleri bu sürümde azdır; bunlara nokta bulmak sonraki bir iştir.
+    - Sonuç: 28 kemikte 283 işaret ve 526 nokta. Çift kemiklerde 243 işaret iki yanda birer noktayla, tek kemiklerde 40 işaret tek noktayla gösterilir. İşaretlerin çoğu ekstremite kemiklerinde ve os sacrum'dadır. Kemikleri ve noktaları tablodadır.
+    - Konumu belirsiz etiket için nokta uydurulmaz (2. kural).
+164. **İşaret verisinin dosyası.** İşaretler ayrı bir veri dosyasındadır (`site/veri/isaretler.json`, 93 KB; sıkıştırılmış 15 KB). Dosya eşleme tablosundan (`veri-hatti/esleme/isaret-esleme.csv`) üretilir. Z-Anatomy'den türetildiği için CC BY-SA 4.0 lisanslıdır ve kendi içeriğimizi taşımaz (`LISANSLAR.md`). Ayrı bir model gerekmez: noktalar kemiklerin modeline göre konumludur.
+    - **Ne zaman iner.** Dosya ilk açılışta inmez. İskeletin bir kaydı, bir kıkırdak ya da bir diş ilk seçildiğinde bir kez iner. İlk açılış değişmedi.
+    - **Doğrulayıcının 12. denetimi** (`npm run dogrula`) şunlara bakar:
+      - veri dosyası tablodan yeniden üretilen hâliyle aynı mı;
+      - kimlikler ve TA2 kimlikleri tek mi, bir yapı kaydıyla çakışıyor mu;
+      - kemik var mı ve modeli var mı;
+      - noktaların yanı kemiğin yanıyla uyuşuyor mu;
+      - normaller birim uzunlukta mı;
+      - denetlenmiş adlar terim tablosuyla aynı mı;
+      - dışarıda kalan her satırın gerekçesi var mı.
+
+      Şema doğrulayıcı `maxItems` anahtarını da tanır oldu.
+165. **İşaretlerin gösterimi.**
+    - **Noktalar.** Kemik, kemik bölümü, kemik grubu, kıkırdak ya da diş seçilince kapsadığı kemiklerin işaretleri sarı, koyu kenarlı noktalar olarak görünür. Çift kemikte yalnız seçilen yanınkiler görünür. Değişken işaret içi boş halkadır. Noktalar yapışma alanları gibi üst geçişte çizilir (157. karar): kasların içinden görünür, kemiğin arkasında kalınca görünmez. Kemiği gizlenen ya da sahnede olmayan işaret görünmez. Noktaların boyu uzaklıkla değişmez: 11 piksel, seçili işaret 20 piksel.
+    - **Kartın bölümü.** Kartta "Kemik işaretleri" bölümü vardır. Seçim birden çok kemiği kapsıyorsa işaretler kemiğe göre gruplanır; kemikler TA2 sırasıyla, işaretler TA2 sırasıyla dizilir. Değişken işaretler her grubun sonunda "Her bireyde bulunmaz" başlığı altında durur.
+    - **İşareti seçmek.** Her ad bir düğmedir. Basılınca nokta büyür, adı yanında yazar ve kamera yapının çevresinde dönerek işaretin bulunduğu yüze bakar. Dönüş küresel bir yoldan gider; kamera yapının içinden geçmez.
+      - İşaret o yönden başka bir kemiğin arkasında kalıyorsa, açıkta kaldığı en yakın yön seçilir. Örneğin uyluğun yanında sarkan önkol ve el, trochanter major'u yandan örter.
+      - Hiçbir yönden açıkta değilse kamera yerinde kalır ve kısa bir not kemiği izole etmeyi önerir. Caput ossis femoris acetabulum'un içinde olduğu için böyledir.
+      - Aynı ada yeniden basmak ya da Esc işareti bırakır.
+      - Modelde noktaya tıklamak da işareti seçer, ama kamerayı döndürmez. Fare noktanın üstünde durunca adı balonda görünür.
+    - **Adın dili.** Ad terim dilindedir, Latince ya da İngilizce. İşaretlerin Türkçe adı yoktur; Türkçe seçiliyken Latince ad görünür (159. karar).
+    - **Görünmediği yerler.** İşaretler aramada çıkmaz, quizde sorulmaz, quizde ve karşılaştırmada gösterilmez.
+    - **Bölümün etiketleri.** Türkçe ve İngilizce olarak geliştirme oturumunca yazıldı ve gözden geçirilmeyi bekler (açık karar 45).
+166. **İşaretlerin adları.** Latince ve İngilizce adlar ile eş anlamlılar, yapı adlarındaki kuralla TA2 tablosundan alınır ve FIPAT belgesiyle karşılaştırılır (46. karar). Adı FIPAT belgesiyle denetlenmemiş işaret yalnız taslak görünümünde (`?taslak=1`) çıkar.
+    - **Okuma.** İşaretlerin 284 terimi Part 2'den iki bağımsız okumayla geçirildi; iki okuma her terimde aynıydı. Terimlerden biri işaretlere girmedi: 551, Septum sinuum frontalium; etiketin üst nesnesinin kaydı yoktur. 283 işaretin hepsinin adı denetlenmiş olarak yayındadır.
+    - **Düzeltmeler.** Z-Anatomy tablosundaki beş yazım farkı düzeltme tablosuna yazıldı (`ta2-duzeltme.csv`):
+      - 1064'ün İngilizce adı parantezsiz verilmiş;
+      - 1195 ve 1199'da "crista" iki kez yazılmış;
+      - 1383'te "ossis" eksik;
+      - 1423'te "medialis" eksik.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.

@@ -120,11 +120,10 @@ export class YapismaGorunumu {
       ag.material = this.malzeme[a.tur] ?? this.malzeme.belirsiz;
       gorunen++;
     }
-    this.sahne.ustGecis = gorunen > 0;
-    this.sahne.ciz();
+    this.sahne.ustGecisIste('yapisma', gorunen > 0);
   }
 
   gizle() {
-    if (this.istenen.length || this.sahne.ustGecis) this.goster([]);
+    if (this.istenen.length || this.sahne.ustIsteyenler.has('yapisma')) this.goster([]);
   }
 }

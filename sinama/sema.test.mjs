@@ -51,6 +51,7 @@ test('örnek dosyalar ve en küçük geçerli kayıtlar şemalarına uyar', () =
   assert.deepEqual(semaDogrula(yapiSemasi, oku('sema/ornek/yapilar.ornek.json')), []);
   assert.deepEqual(semaDogrula(adSemasi, oku('sema/ornek/adlar.ornek.json')), []);
   assert.deepEqual(semaDogrula(kartSemasi, oku('sema/ornek/kartlar.ornek.json')), []);
+  assert.deepEqual(semaDogrula(oku('sema/isaretler.schema.json'), oku('sema/ornek/isaretler.ornek.json')), []);
   assert.deepEqual(hatalar(() => {}), []);
   assert.deepEqual(semaDogrula(yapiSemasi, yapiKoku([])), []);
   assert.deepEqual(semaDogrula(adSemasi, adKoku([], [])), []);
@@ -229,4 +230,6 @@ test('doğrulayıcının temel kuralları', () => {
   assert.equal(semaDogrula({ if: { type: 'string' }, then: { minLength: 2 }, else: { minimum: 5 } }, 'a').length, 1);
   assert.equal(semaDogrula({ if: { type: 'string' }, then: { minLength: 2 }, else: { minimum: 5 } }, 3).length, 1);
   assert.equal(semaDogrula({ type: 'array', contains: { const: 1 } }, [2, 3]).length, 1);
+  assert.deepEqual(semaDogrula({ type: 'array', minItems: 1, maxItems: 2 }, [1, 2]), []);
+  assert.equal(semaDogrula({ type: 'array', maxItems: 2 }, [1, 2, 3]).length, 1);
 });

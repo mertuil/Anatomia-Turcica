@@ -17,7 +17,10 @@ const ARKADAN = new THREE.Vector3(0, 0, -1);
  * katmanlarına ek olarak bu katmana da koyar (gorunum.js, ortucu).
  */
 export const ORTUCU_KATMANI = 30;
-/** Üst geçişte çizilen ağların (kas yapışma alanları, yapisma-arayuz.js) çizim katmanı. */
+/**
+ * Üst geçişte çizilenlerin (kas yapışma alanları, yapisma-arayuz.js; kemik işaretleri,
+ * isaret-arayuz.js) çizim katmanı.
+ */
 export const UST_KATMAN = 31;
 
 export class Sahne {
@@ -71,6 +74,8 @@ export class Sahne {
      * yüzeyinden çok az yukarıdadır, hafif düzeyin sadeleştirilmiş kemiği onları örtmesin.
      */
     this.ustGecis = false;
+    /** Üst geçişi isteyen çizimler (ustGecisIste) @type {Set<string>} */
+    this.ustIsteyenler = new Set();
     this.ortucuMalzemesi = new THREE.MeshBasicMaterial({
       colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8,
     });
@@ -106,8 +111,15 @@ export class Sahne {
     this.isin = new THREE.Raycaster();
     this.isin.layers.enableAll();
     this.kirli = true;
-    /** @type {null | { t0: number, sure: number, p0: THREE.Vector3, p1: THREE.Vector3, h0: THREE.Vector3, h1: THREE.Vector3 }} */
+    /**
+     * Kamera geçişi. donus verilmişse kamera hedefin çevresinde döner (sigdir, donerek): yön küresel
+     * olarak, uzaklık doğrusal değişir; yoksa konum doğrusal değişir.
+     * @type {null | { t0: number, sure: number, p0: THREE.Vector3, p1: THREE.Vector3, h0: THREE.Vector3, h1: THREE.Vector3,
+     *   donus?: { y0: THREE.Vector3, q: THREE.Quaternion, r0: number, r1: number } }}
+     */
     this.gecis = null;
+    /** Her çizimden sonra çağrılanlar (sahnedeki noktalara bağlı arayüz öğeleri için) @type {Set<() => void>} */
+    this.cizimSonrasi = new Set();
     this.azHareket = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     this.boyutla();
@@ -136,8 +148,13 @@ export class Sahne {
       const g = this.gecis;
       const k = Math.min(1, (zaman - g.t0) / g.sure);
       const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
-      this.kamera.position.lerpVectors(g.p0, g.p1, e);
       this.kontrol.target.lerpVectors(g.h0, g.h1, e);
+      if (g.donus) {
+        const yon = g.donus.y0.clone().applyQuaternion(new THREE.Quaternion().slerp(g.donus.q, e));
+        this.kamera.position.copy(this.kontrol.target).addScaledVector(yon, g.donus.r0 + (g.donus.r1 - g.donus.r0) * e);
+      } else {
+        this.kamera.position.lerpVectors(g.p0, g.p1, e);
+      }
       if (k >= 1) this.gecis = null;
       this.kirli = true;
     }
@@ -145,7 +162,21 @@ export class Sahne {
     if (this.kirli) {
       this.cizHepsi();
       this.kirli = false;
+      for (const f of this.cizimSonrasi) f();
     }
+  }
+
+  /**
+   * Üst geçişi bir çizim için açar ya da kapatır. Geçiş, onu isteyen bir çizim kaldıkça açık
+   * kalır (kas yapışma alanları ve kemik işaretleri birlikte görünebilir).
+   * @param {string} kim
+   * @param {boolean} acik
+   */
+  ustGecisIste(kim, acik) {
+    if (acik) this.ustIsteyenler.add(kim);
+    else this.ustIsteyenler.delete(kim);
+    this.ustGecis = this.ustIsteyenler.size > 0;
+    this.kirli = true;
   }
 
   /**
@@ -264,15 +295,14 @@ export class Sahne {
   }
 
   /**
-   * Kamerayı, verilen kutu görünür alana sığacak biçimde yerleştirir.
+   * sigdir'in kamerayı götüreceği yer; kamerayı oynatmaz. Seçenekleri sigdir'deki gibidir.
+   * Kutu boşsa null.
    * @param {THREE.Box3} kutu
-   * @param {{ yon?: THREE.Vector3 | null, pay?: number, sure?: number, enKucuk?: number }} [secenek]
-   *   yon: hedeften kameraya doğru birim vektör; verilmezse o anki bakış yönü korunur.
-   *   enKucuk: kutunun her yöndeki en küçük yarı genişliği (metre); çok küçük yapılarda
-   *   (kulak kemikçikleri) kamera burnunun dibine girmesin.
+   * @param {{ yon?: THREE.Vector3 | null, pay?: number, enKucuk?: number }} [secenek]
+   * @returns {{ hedef: THREE.Vector3, konum: THREE.Vector3, bakis: THREE.Vector3, uzaklik: number } | null}
    */
-  sigdir(kutu, { yon = null, pay = 1.12, sure = 420, enKucuk = 0.012 } = {}) {
-    if (kutu.isEmpty()) return;
+  sigdirmeYeri(kutu, { yon = null, pay = 1.12, enKucuk = 0.012 } = {}) {
+    if (kutu.isEmpty()) return null;
     const bakis = (yon ?? this.kamera.position.clone().sub(this.kontrol.target)).clone().normalize();
     if (bakis.lengthSq() === 0) bakis.copy(ONDEN);
     // Kameranın sağ ve yukarı eksenleri
@@ -313,6 +343,23 @@ export class Sahne {
     const kaymaY = ((kp.ust - kp.alt) / 2) * pikselBasina;
     const hedef = merkez.clone().addScaledVector(sagEksen, -kaymaX).addScaledVector(ustEksen, kaymaY);
     const konum = hedef.clone().addScaledVector(bakis, uzaklik);
+    return { hedef, konum, bakis, uzaklik };
+  }
+
+  /**
+   * Kamerayı, verilen kutu görünür alana sığacak biçimde yerleştirir.
+   * @param {THREE.Box3} kutu
+   * @param {{ yon?: THREE.Vector3 | null, pay?: number, sure?: number, enKucuk?: number, donerek?: boolean }} [secenek]
+   *   yon: hedeften kameraya doğru birim vektör; verilmezse o anki bakış yönü korunur.
+   *   enKucuk: kutunun her yöndeki en küçük yarı genişliği (metre); çok küçük yapılarda
+   *   (kulak kemikçikleri) kamera burnunun dibine girmesin.
+   *   donerek: geçişte kamera hedefin çevresinde döner (bakış yönü çok değişince, örneğin kemik
+   *   işaretini öne alırken); doğrusal geçişte olduğu gibi yapının içinden geçmez.
+   */
+  sigdir(kutu, { yon = null, pay = 1.12, sure = 420, enKucuk = 0.012, donerek = false } = {}) {
+    const yer = this.sigdirmeYeri(kutu, { yon, pay, enKucuk });
+    if (!yer) return;
+    const { hedef, konum, bakis, uzaklik } = yer;
 
     if (sure <= 0 || this.azHareket) {
       this.gecis = null;
@@ -325,6 +372,12 @@ export class Sahne {
         p0: this.kamera.position.clone(), p1: konum,
         h0: this.kontrol.target.clone(), h1: hedef,
       };
+      const y0 = this.kamera.position.clone().sub(this.kontrol.target);
+      const r0 = y0.length();
+      if (donerek && r0 > 1e-9) {
+        y0.divideScalar(r0);
+        this.gecis.donus = { y0, q: new THREE.Quaternion().setFromUnitVectors(y0, bakis), r0, r1: uzaklik };
+      }
     }
     this.kirli = true;
   }

@@ -30,6 +30,9 @@
   --renk-insersiyo: #2f6fd8;
   --renk-tutunma: #23927a;
   --renk-belirsiz: #7c8591;
+  /* Kemik işaretlerinin imi; modeldeki imle aynıdır (js/isaret-arayuz.js). */
+  --renk-isaret: #ffd23f;
+  --renk-isaret-kenar: #1d2430;
   --panel: rgb(15, 27, 39);
   --panel-saydam: rgba(15, 27, 39, 0.96);
   --yuzen: rgba(17, 31, 44, 0.86);
@@ -490,6 +493,8 @@ ul { padding: 0; list-style: none; }
 .renk.insersiyo { background: var(--renk-insersiyo); }
 .renk.tutunma { background: var(--renk-tutunma); }
 .renk.belirsiz { background: var(--renk-belirsiz); }
+.renk.isaret { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--renk-isaret-kenar); background: var(--renk-isaret); }
+.renk.isaret.halka { background: var(--renk-isaret-kenar); box-shadow: inset 0 0 0 2px var(--renk-isaret); }
 
 /* Kartın kas yapışma bölümü: tür başına renk örneği ve yapılar */
 .yapismaListe { display: grid; gap: 10px; margin-top: 2px; }
@@ -497,6 +502,34 @@ ul { padding: 0; list-style: none; }
 .yapismaListe dt .renk { flex: none; width: 12px; height: 12px; border-radius: 3px; }
 .yapismaListe dd { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .kartYapisma > p { margin-top: 8px; }
+
+/* Kartın kemik işaretleri bölümü: kemiğe göre adlar; seçilen ad modeldeki imle işaretlenir */
+.kartIsaret h3 { display: flex; align-items: center; gap: 7px; }
+.isaretGrubu + .isaretGrubu { margin-top: 10px; }
+.isaretGrubu h4 { margin-bottom: 3px; font-size: 14px; font-weight: 600; }
+.isaretGrubu h4 .bag { font-weight: 600; }
+.isaretListe { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2px; }
+.isaretListe .bag[aria-pressed="true"] { color: var(--metin); font-weight: 600; text-decoration-color: var(--renk-isaret); text-decoration-thickness: 2px; }
+.isaretListe .bag[aria-pressed="true"]::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 5px; vertical-align: 1px;
+  border-radius: 50%; border: 2px solid var(--renk-isaret-kenar); background: var(--renk-isaret);
+}
+.isaretListe .taslakAd { text-decoration-style: dashed; }
+.isaretAlt { display: flex; align-items: center; gap: 7px; margin: 8px 0 3px; font-size: 13px; color: var(--metin-2); }
+.kartIsaret > p { margin-top: 8px; }
+
+/* Seçilen kemik işaretinin modelde, noktanın yanında yazan adı */
+.isaretEtiketi {
+  position: absolute; z-index: 4; left: 0; top: 0;
+  max-width: min(320px, 70%);
+  padding: 4px 9px;
+  background: var(--balon);
+  border: 1px solid var(--renk-isaret);
+  border-radius: 8px;
+  font-size: 14px;
+  pointer-events: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .karsiAd { justify-self: start; padding: 0; border: 0; background: none; text-align: left; font-size: 19px; line-height: 1.25; font-weight: 600; overflow-wrap: anywhere; }
 .karsiAd[lang="la"] { font-size: 20px; font-weight: 500; }
 .karsiAd:hover { text-decoration: underline; text-decoration-color: var(--vurgu-cizgi); text-underline-offset: 3px; }
@@ -586,10 +619,10 @@ ul { padding: 0; list-style: none; }
     padding: 0 12px 12px;
   }
   .ilkIpucu { max-width: 520px; }
-  /* Bölge yaftası, açık yan panel ile kartın arasında kalan alanın ortasında durur. */
-  .atlas:has(> .yanPanel:not([hidden])) .bolgeCipi { left: calc(50% + 184px); max-width: calc(100% - 392px); }
-  .atlas:has(> .panel:not([hidden])) .bolgeCipi { left: calc(50% - 163px); max-width: calc(100% - 466px); }
-  .atlas:has(> .yanPanel:not([hidden])):has(> .panel:not([hidden])) .bolgeCipi { left: calc(50% - 8px); max-width: calc(100% - 776px); }
+  /* Bölge yaftası ve bildirim, açık yan panel ile kartın arasında kalan alanın ortasında durur. */
+  .atlas:has(> .yanPanel:not([hidden])) :is(.bolgeCipi, .bildirim) { left: calc(50% + 184px); max-width: calc(100% - 392px); }
+  .atlas:has(> .panel:not([hidden])) :is(.bolgeCipi, .bildirim) { left: calc(50% - 163px); max-width: calc(100% - 466px); }
+  .atlas:has(> .yanPanel:not([hidden])):has(> .panel:not([hidden])) :is(.bolgeCipi, .bildirim) { left: calc(50% - 8px); max-width: calc(100% - 776px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

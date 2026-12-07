@@ -1,0 +1,1218 @@
+z_anatomy_adi,islem,isaret_id,ta2,kemik,taraf,yontem,uzaklik_mm,konum,normal,not
+(Canal for vertebral artery).t,disarida,,1048,,,,,,,"Konum belirsiz: çizginin ucu 18.2 mm, etiket 8.8 mm uzakta (sınır 5 mm)"
+(External occipital crest).t,disarida,,569,,,,,,,"Konum belirsiz: çizginin ucu 36.1 mm, etiket 8.9 mm uzakta (sınır 5 mm)"
+(Internal occipital crest).t,disarida,,576,,,,,,,"Konum belirsiz: çizginin ucu 16.5 mm, etiket 10.2 mm uzakta (sınır 5 mm)"
+(Mandibular symphysis).t,disarida,,838,,,,,,,"Konum belirsiz: çizginin ucu 50.7 mm, etiket 26.5 mm uzakta (sınır 5 mm)"
+(Middle clinoid process).t,disarida,,591,,,,,,,"Konum belirsiz: çizginin ucu 15.3 mm, etiket 6.4 mm uzakta (sınır 5 mm)"
+(Posterior obturator tubercle).s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+(Posterior obturator tubercle).t,al,tuberculum_obturatorium_posterius,1357,os_coxae,sag,uc,0.0,-0.0501 0.8461 -0.0089,0.68 -0.514 0.524,
+(Posterior obturator tubercle).t,aynala,tuberculum_obturatorium_posterius,1357,os_coxae,sol,uc,0.0,0.0501 0.8461 -0.0089,-0.68 -0.514 0.524,Sağdaki noktanın orta düzleme göre aynası
+(Supra-orbital notch).t,disarida,,528,,,,,,,"Konum belirsiz: çizginin ucu 41.5 mm, etiket 14.5 mm uzakta (sınır 5 mm)"
+(Third trochanter).s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+(Third trochanter).t,al,trochanter_tertius,1367,femur,sag,uc,0.0,-0.1231 0.797 -0.0316,-0.545 -0.292 -0.786,
+(Third trochanter).t,aynala,trochanter_tertius,1367,femur,sol,uc,0.0,0.1231 0.797 -0.0316,0.545 -0.292 -0.786,Sağdaki noktanın orta düzleme göre aynası
+(Trochlear spine).t,al,spina_trochlearis,544,os_frontale,tek,etiket,4.0,0.0204 1.612 0.0776,0.272 -0.931 -0.242,
+(Vermian fossa).t,disarida,,583,,,,,,,"Konum belirsiz: çizginin ucu 21.5 mm, etiket 7.3 mm uzakta (sınır 5 mm)"
+Acetabular fossa.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Acetabular fossa.t,al,fossa_acetabuli,1310,os_coxae,sag,uc,0.0,-0.0619 0.8662 -0.02,-0.074 -0.566 0.821,
+Acetabular fossa.t,aynala,fossa_acetabuli,1310,os_coxae,sol,uc,0.0,0.0619 0.8662 -0.02,0.074 -0.566 0.821,Sağdaki noktanın orta düzleme göre aynası
+Acetabular margin.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Acetabular margin.t,al,margo_acetabuli,1309,os_coxae,sag,uc,0.0,-0.0917 0.8756 -0.0271,-0.84 -0.512 0.181,
+Acetabular margin.t,aynala,margo_acetabuli,1309,os_coxae,sol,uc,0.0,0.0917 0.8756 -0.0271,0.84 -0.512 0.181,Sağdaki noktanın orta düzleme göre aynası
+Acetabular notch.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Acetabular notch.t,al,incisura_acetabuli,1311,os_coxae,sag,uc,0.0,-0.055 0.8607 -0.0071,-0.98 -0.089 -0.179,
+Acetabular notch.t,aynala,incisura_acetabuli,1311,os_coxae,sol,uc,0.0,0.055 0.8607 -0.0071,0.98 -0.089 -0.179,Sağdaki noktanın orta düzleme göre aynası
+Acetabulum.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Acetabulum.t,al,acetabulum,1308,os_coxae,sag,uc,0.0,-0.0575 0.871 -0.015,-0.424 -0.607 0.672,
+Acetabulum.t,aynala,acetabulum,1308,os_coxae,sol,uc,0.0,0.0575 0.871 -0.015,0.424 -0.607 0.672,Sağdaki noktanın orta düzleme göre aynası
+Acromial angle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Acromial angle.t,al,angulus_acromii,1154,scapula,sag,uc,0.0,-0.17 1.4007 -0.0658,-0.782 -0.235 -0.577,
+Acromial angle.t,aynala,angulus_acromii,1154,scapula,sol,uc,0.0,0.17 1.4007 -0.0658,0.782 -0.235 -0.577,Sağdaki noktanın orta düzleme göre aynası
+Acromial end.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Acromial end.t,disarida,,1174,,,,,,,"Konum belirsiz: çizginin ucu 25.5 mm, etiket 10.2 mm uzakta (sınır 5 mm)"
+Acromial facet.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Acromial facet.t,disarida,,1175,,,,,,,"Konum belirsiz: çizginin ucu 52.2 mm, etiket 21.4 mm uzakta (sınır 5 mm)"
+Acromion.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Acromion.t,al,acromion,1152,scapula,sag,uc,0.0,-0.1617 1.415 -0.0473,-0.047 0.98 -0.195,
+Acromion.t,aynala,acromion,1152,scapula,sol,uc,0.0,0.1617 1.415 -0.0473,0.047 0.98 -0.195,Sağdaki noktanın orta düzleme göre aynası
+Adductor tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Adductor tubercle.t,al,tuberculum_adductorium,1382,femur,sag,uc,0.8,-0.036 0.4755 -0.0323,0.571 0.234 0.787,
+Adductor tubercle.t,aynala,tuberculum_adductorium,1382,femur,sol,uc,0.8,0.036 0.4755 -0.0323,-0.571 0.234 0.787,Sağdaki noktanın orta düzleme göre aynası
+Ala of ilium.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Ala of ilium.t,al,ala_ossis_ilium,1321,os_coxae,sag,uc,0.0,-0.0929 0.958 -0.0134,0.675 0.281 0.682,
+Ala of ilium.t,aynala,ala_ossis_ilium,1321,os_coxae,sol,uc,0.0,0.0929 0.958 -0.0134,-0.675 0.281 0.682,Sağdaki noktanın orta düzleme göre aynası
+Ala of sacrum.t,al,ala_ossis_sacri,1074,os_sacrum,tek,uc,0.1,0.0405 0.9418 -0.0229,-0.108 -0.077 0.991,
+Anatomical neck of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anatomical neck of humerus.t,al,collum_anatomicum_humeri,1182,humerus,sag,uc,0.0,-0.1514 1.3705 -0.0207,0.634 -0.737 -0.235,
+Anatomical neck of humerus.t,aynala,collum_anatomicum_humeri,1182,humerus,sol,uc,0.0,0.1514 1.3705 -0.0207,-0.634 -0.737 -0.235,Sağdaki noktanın orta düzleme göre aynası
+Angle of rib.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Angle of rib.t,disarida,,1127,,,,,,,"Konum belirsiz: çizginin ucu 51.7 mm, etiket 22.7 mm uzakta (sınır 5 mm)"
+Annular epiphysis.t,disarida,,1014,,,,,,,"Konum belirsiz: çizginin ucu 8.7 mm, etiket 11.6 mm uzakta (sınır 5 mm)"
+Anterior arch of atlas.t,disarida,,1043,,,,,,,"Konum belirsiz: çizginin ucu 17.0 mm, etiket 7.4 mm uzakta (sınır 5 mm)"
+Anterior articular facet of dens axis.t,disarida,,1053,,,,,,,"Konum belirsiz: çizginin ucu 37.4 mm, etiket 33.0 mm uzakta (sınır 5 mm)"
+Anterior border of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior border of fibula.t,al,margo_anterior_fibulae,1434,fibula,sag,uc,0.0,-0.1084 0.3335 -0.0381,-0.252 0.143 0.957,
+Anterior border of fibula.t,aynala,margo_anterior_fibulae,1434,fibula,sol,uc,0.0,0.1084 0.3335 -0.0381,0.252 0.143 0.957,Sağdaki noktanın orta düzleme göre aynası
+Anterior border of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior border of humerus.t,al,margo_anterior_humeri,1191,humerus,sag,uc,0.0,-0.2085 1.2303 -0.0245,-0.298 -0.119 0.947,
+Anterior border of humerus.t,aynala,margo_anterior_humeri,1191,humerus,sol,uc,0.0,0.2085 1.2303 -0.0245,0.298 -0.119 0.947,Sağdaki noktanın orta düzleme göre aynası
+Anterior border of radius.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior border of radius.t,al,margo_anterior_radii,1223,radius,sag,uc,0.4,-0.2494 1.0356 -0.0126,-0.65 0.139 0.747,
+Anterior border of radius.t,aynala,margo_anterior_radii,1223,radius,sol,uc,0.4,0.2494 1.0356 -0.0126,0.65 0.139 0.747,Sağdaki noktanın orta düzleme göre aynası
+Anterior border of tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior border of tibia.t,al,margo_anterior_tibiae,1420,tibia,sag,uc,0.0,-0.0854 0.3175 -0.0011,-0.205 -0.098 0.974,
+Anterior border of tibia.t,aynala,margo_anterior_tibiae,1420,tibia,sol,uc,0.0,0.0854 0.3175 -0.0011,0.205 -0.098 0.974,Sağdaki noktanın orta düzleme göre aynası
+Anterior border of ulna.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior border of ulna.t,al,margo_anterior_ulnae,1244,ulna,sag,uc,0.0,-0.2293 1.027 -0.0267,0.228 0.123 0.966,
+Anterior border of ulna.t,aynala,margo_anterior_ulnae,1244,ulna,sol,uc,0.0,0.2293 1.027 -0.0267,-0.228 0.123 0.966,Sağdaki noktanın orta düzleme göre aynası
+Anterior clinoid process.t,disarida,,607,,,,,,,"Konum belirsiz: çizginin ucu 6.7 mm, etiket 16.7 mm uzakta (sınır 5 mm)"
+Anterior gluteal line.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior gluteal line.t,al,linea_glutea_anterior,1333,os_coxae,sag,uc,0.0,-0.1041 0.9688 -0.0131,-0.557 -0.286 -0.78,
+Anterior gluteal line.t,aynala,linea_glutea_anterior,1333,os_coxae,sol,uc,0.0,0.1041 0.9688 -0.0131,0.557 -0.286 -0.78,Sağdaki noktanın orta düzleme göre aynası
+Anterior inferior iliac spine.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior inferior iliac spine.t,al,spina_iliaca_anterior_inferior,1328,os_coxae,sag,uc,0.0,-0.0938 0.8886 0.0237,-0.094 -0.718 0.69,
+Anterior inferior iliac spine.t,aynala,spina_iliaca_anterior_inferior,1328,os_coxae,sol,uc,0.0,0.0938 0.8886 0.0237,0.094 -0.718 0.69,Sağdaki noktanın orta düzleme göre aynası
+Anterior intercondylar area.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior intercondylar area.t,al,area_intercondylaris_anterior,1403,tibia,sag,uc,0.0,-0.0666 0.4301 -0.0205,-0.254 0.95 0.182,
+Anterior intercondylar area.t,aynala,area_intercondylaris_anterior,1403,tibia,sol,uc,0.0,0.0666 0.4301 -0.0205,0.254 0.95 0.182,Sağdaki noktanın orta düzleme göre aynası
+Anterior limb of stapes.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior limb of stapes.t,al,crus_anterius_stapedis,898,stapes,sag,etiket,0.9,-0.0434 1.5805 -0.004,0.361 -0.93 0.07,
+Anterior limb of stapes.t,aynala,crus_anterius_stapedis,898,stapes,sol,etiket,0.9,0.0434 1.5805 -0.004,-0.361 -0.93 0.07,Sağdaki noktanın orta düzleme göre aynası
+Anterior obturator tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior obturator tubercle.t,al,tuberculum_obturatorium_anterius,1356,os_coxae,sag,uc,0.0,-0.029 0.8415 0.0202,-0.482 -0.315 -0.818,
+Anterior obturator tubercle.t,aynala,tuberculum_obturatorium_anterius,1356,os_coxae,sol,uc,0.0,0.029 0.8415 0.0202,0.482 -0.315 -0.818,Sağdaki noktanın orta düzleme göre aynası
+Anterior process of calcaneus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior process of calcaneus.t,disarida,,1483,,,,,,,"Konum belirsiz: çizginin ucu 39.6 mm, etiket 30.0 mm uzakta (sınır 5 mm)"
+Anterior process of malleus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior process of malleus.t,al,processus_anterior_mallei,887,malleus,sag,etiket,3.3,-0.0486 1.5829 -0.0032,-0.178 0.054 0.983,
+Anterior process of malleus.t,aynala,processus_anterior_mallei,887,malleus,sol,etiket,3.3,0.0486 1.5829 -0.0032,0.178 0.054 0.983,Sağdaki noktanın orta düzleme göre aynası
+Anterior sacral foramina.t,disarida,,1082,,,,,,,"Konum belirsiz: çizginin ucu 5.6 mm, etiket 20.5 mm uzakta (sınır 5 mm)"
+Anterior superior iliac spine.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior superior iliac spine.t,al,spina_iliaca_anterior_superior,1327,os_coxae,sag,uc,0.0,-0.1206 0.945 0.0559,-0.068 0.021 0.997,
+Anterior superior iliac spine.t,aynala,spina_iliaca_anterior_superior,1327,os_coxae,sol,uc,0.0,0.1206 0.945 0.0559,0.068 0.021 0.997,Sağdaki noktanın orta düzleme göre aynası
+Anterior surface of petrous part.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior surface of petrous part.t,disarida,,659,,,,,,,"Konum belirsiz: çizginin ucu 15.1 mm, etiket 7.5 mm uzakta (sınır 5 mm)"
+Anterior surface of radius.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterior surface of radius.t,al,facies_anterior_radii,1217,radius,sag,uc,1.0,-0.264 0.9188 0.0019,-0.115 0.364 0.924,
+Anterior surface of radius.t,aynala,facies_anterior_radii,1217,radius,sol,uc,1.0,0.264 0.9188 0.0019,0.115 0.364 0.924,Sağdaki noktanın orta düzleme göre aynası
+Anterior teeth.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Anterior tubercle of atlas.t,disarida,,1045,,,,,,,"Konum belirsiz: çizginin ucu 41.5 mm, etiket 24.2 mm uzakta (sınır 5 mm)"
+Anterior tubercle of transverse process.t,disarida,,1035,,,,,,,"Konum belirsiz: çizginin ucu 32.9 mm, etiket 11.3 mm uzakta (sınır 5 mm)"
+Anterolateral surface of arytenoid cartilage.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterolateral surface of arytenoid cartilage.t,disarida,,988,,,,,,,"Konum belirsiz: çizginin ucu 5.3 mm, etiket 5.0 mm uzakta (sınır 5 mm)"
+Anterolateral surface of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anterolateral surface of humerus.t,al,facies_anterolateralis_humeri,1192,humerus,sag,uc,0.0,-0.2168 1.1875 -0.0394,-0.92 0.082 0.383,
+Anterolateral surface of humerus.t,aynala,facies_anterolateralis_humeri,1192,humerus,sol,uc,0.0,0.2168 1.1875 -0.0394,0.92 0.082 0.383,Sağdaki noktanın orta düzleme göre aynası
+Anteromedial surface of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anteromedial surface of fibula.t,al,facies_anteromedialis_fibulae,1436,fibula,sag,uc,0.0,-0.099 0.1895 -0.0435,0.702 0.067 0.709,
+Anteromedial surface of fibula.t,aynala,facies_anteromedialis_fibulae,1436,fibula,sol,uc,0.0,0.099 0.1895 -0.0435,-0.702 0.067 0.709,Sağdaki noktanın orta düzleme göre aynası
+Anteromedial surface of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Anteromedial surface of humerus.t,al,facies_anteromedialis_humeri,1190,humerus,sag,uc,0.0,-0.2047 1.1875 -0.0323,0.483 -0.145 0.864,
+Anteromedial surface of humerus.t,aynala,facies_anteromedialis_humeri,1190,humerus,sol,uc,0.0,0.2047 1.1875 -0.0323,-0.483 -0.145 0.864,Sağdaki noktanın orta düzleme göre aynası
+Apex of arytenoid cartilage.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Apex of arytenoid cartilage.t,al,apex_cartilaginis_arytenoideae,995,cartilago_arytenoidea,sag,uc,0.6,-0.0036 1.4769 0.0045,0.553 0.067 -0.83,
+Apex of arytenoid cartilage.t,aynala,apex_cartilaginis_arytenoideae,995,cartilago_arytenoidea,sol,uc,0.6,0.0036 1.4769 0.0045,-0.553 0.067 -0.83,Sağdaki noktanın orta düzleme göre aynası
+Apex of coccyx.t,disarida,,1095,,,,,,,"Konum belirsiz: çizginin ucu 57.5 mm, etiket 8.9 mm uzakta (sınır 5 mm)"
+Apex of dens axis.t,disarida,,1052,,,,,,,"Konum belirsiz: çizginin ucu 11.9 mm, etiket 6.1 mm uzakta (sınır 5 mm)"
+Apex of head of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Apex of head of fibula.t,al,apex_capitis_fibulae,1430,fibula,sag,uc,0.0,-0.1123 0.4173 -0.0458,-0.045 0.766 0.641,
+Apex of head of fibula.t,aynala,apex_capitis_fibulae,1430,fibula,sol,uc,0.0,0.1123 0.4173 -0.0458,0.045 0.766 0.641,Sağdaki noktanın orta düzleme göre aynası
+Apex of petrous part.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Apex of petrous part.t,disarida,,650,,,,,,,"Konum belirsiz: çizginin ucu 20.5 mm, etiket 8.3 mm uzakta (sınır 5 mm)"
+Apex of sacrum.t,al,apex_ossis_sacri,1091,os_sacrum,tek,uc,0.0,-0.0122 0.8758 -0.0898,-0.82 -0.384 -0.424,
+Appendicular skeleton.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Arch of cricoid cartilage.t,disarida,,979,,,,,,,"Konum belirsiz: çizginin ucu 28.2 mm, etiket 14.9 mm uzakta (sınır 5 mm)"
+Arcuate crest.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Arcuate crest.t,al,crista_arcuata,989,cartilago_arytenoidea,sag,uc,2.4,-0.0065 1.4747 0.0068,-0.509 0.009 0.861,
+Arcuate crest.t,aynala,crista_arcuata,989,cartilago_arytenoidea,sol,uc,2.4,0.0065 1.4747 0.0068,0.509 0.009 0.861,Sağdaki noktanın orta düzleme göre aynası
+Arcuate eminence.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Arcuate eminence.t,al,eminentia_arcuata,661,os_temporale,sag,uc,2.9,-0.0385 1.5702 -0.0086,0.504 -0.502 -0.703,
+Arcuate eminence.t,aynala,eminentia_arcuata,661,os_temporale,sol,uc,2.9,0.0385 1.5702 -0.0086,-0.504 -0.502 -0.703,Sağdaki noktanın orta düzleme göre aynası
+Arcuate line of ilium.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Arcuate line of ilium.t,al,linea_arcuata_ossis_ilium,1320,os_coxae,sag,uc,0.0,-0.0553 0.8873 0.0041,0.798 0.572 0.189,
+Arcuate line of ilium.t,aynala,linea_arcuata_ossis_ilium,1320,os_coxae,sol,uc,0.0,0.0553 0.8873 0.0041,-0.798 0.572 0.189,Sağdaki noktanın orta düzleme göre aynası
+Articular circumference of head of radius.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular circumference of head of radius.t,al,circumferentia_articularis_capitis_radii,1213,radius,sag,uc,0.0,-0.2496 1.0863 -0.0293,-0.903 -0.43 -0.02,
+Articular circumference of head of radius.t,aynala,circumferentia_articularis_capitis_radii,1213,radius,sol,uc,0.0,0.2496 1.0863 -0.0293,0.903 -0.43 -0.02,Sağdaki noktanın orta düzleme göre aynası
+Articular circumference of head of ulna.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular circumference of head of ulna.t,al,circumferentia_articularis_capitis_ulnae,1246,ulna,sag,uc,0.0,-0.2513 0.8706 0.0214,-0.316 0.119 0.941,
+Articular circumference of head of ulna.t,aynala,circumferentia_articularis_capitis_ulnae,1246,ulna,sol,uc,0.0,0.2513 0.8706 0.0214,0.316 0.119 0.941,Sağdaki noktanın orta düzleme göre aynası
+Articular facet for malleus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular facet for malleus.t,al,facies_articularis_mallearis,890,incus,sag,uc,4.6,-0.0459 1.5798 -0.0053,-0.64 -0.303 0.707,
+Articular facet for malleus.t,aynala,facies_articularis_mallearis,890,incus,sol,uc,4.6,0.0459 1.5798 -0.0053,0.64 -0.303 0.707,Sağdaki noktanın orta düzleme göre aynası
+Articular facet for stapes.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular facet for stapes.t,al,facies_articularis_stapedialis,893,incus,sag,etiket,0.7,-0.0451 1.5797 -0.0052,0.311 -0.837 0.45,
+Articular facet for stapes.t,aynala,facies_articularis_stapedialis,893,incus,sol,etiket,0.7,0.0451 1.5797 -0.0052,-0.311 -0.837 0.45,Sağdaki noktanın orta düzleme göre aynası
+Articular facet of head of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular facet of head of fibula.t,al,facies_articularis_capitis_fibulae,1429,fibula,sag,uc,0.0,-0.1024 0.4046 -0.0362,0.552 0.579 0.601,
+Articular facet of head of fibula.t,aynala,facies_articularis_capitis_fibulae,1429,fibula,sol,uc,0.0,0.1024 0.4046 -0.0362,-0.552 0.579 0.601,Sağdaki noktanın orta düzleme göre aynası
+Articular facet of head of malleus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular facet of head of malleus.t,al,facies_articularis_capitis_mallei,884,malleus,sag,uc,4.3,-0.0499 1.581 -0.0047,-0.321 -0.411 -0.853,
+Articular facet of head of malleus.t,aynala,facies_articularis_capitis_mallei,884,malleus,sol,uc,4.3,0.0499 1.581 -0.0047,0.321 -0.411 -0.853,Sağdaki noktanın orta düzleme göre aynası
+Articular facet of head of radius.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular facet of head of radius.t,al,fovea_articularis_capitis_radii,1212,radius,sag,uc,0.0,-0.2377 1.0909 -0.0333,0.082 0.966 -0.246,
+Articular facet of head of radius.t,aynala,fovea_articularis_capitis_radii,1212,radius,sol,uc,0.0,0.2377 1.0909 -0.0333,-0.082 0.966 -0.246,Sağdaki noktanın orta düzleme göre aynası
+Articular facet of head of stapes.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular facet of head of stapes.t,al,facies_articularis_capitis_stapedis,897,stapes,sag,etiket,2.9,-0.045 1.5802 -0.0053,-0.99 0.105 -0.092,
+Articular facet of head of stapes.t,aynala,facies_articularis_capitis_stapedis,897,stapes,sol,etiket,2.9,0.045 1.5802 -0.0053,0.99 0.105 -0.092,Sağdaki noktanın orta düzleme göre aynası
+Articular facet of lateral malleolus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular facet of lateral malleolus.t,al,facies_articularis_malleoli_lateralis,1443,fibula,sag,uc,0.0,-0.0898 0.0877 -0.0482,0.971 0.217 0.098,
+Articular facet of lateral malleolus.t,aynala,facies_articularis_malleoli_lateralis,1443,fibula,sol,uc,0.0,0.0898 0.0877 -0.0482,-0.971 0.217 0.098,Sağdaki noktanın orta düzleme göre aynası
+Articular facet of medial malleolus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular facet of medial malleolus.t,al,facies_articularis_malleoli_medialis,1423,tibia,sag,uc,0.0,-0.0589 0.0819 -0.0329,-0.846 -0.5 -0.184,
+Articular facet of medial malleolus.t,aynala,facies_articularis_malleoli_medialis,1423,tibia,sol,uc,0.0,0.0589 0.0819 -0.0329,0.846 -0.5 -0.184,Sağdaki noktanın orta düzleme göre aynası
+Articular facet of tubercle of rib.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular facet of tubercle of rib.t,disarida,,1126,,,,,,,"Konum belirsiz: çizginin ucu 50.0 mm, etiket 33.9 mm uzakta (sınır 5 mm)"
+Articular facets of head of rib.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular facets of head of rib.t,disarida,,1120,,,,,,,"Konum belirsiz: çizginin ucu 58.6 mm, etiket 32.5 mm uzakta (sınır 5 mm)"
+Articular surface for cuboid.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular surface for cuboid.t,disarida,,1482,,,,,,,"Konum belirsiz: çizginin ucu 34.0 mm, etiket 22.9 mm uzakta (sınır 5 mm)"
+Articular surface of arytenoid cartilage.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular surface of arytenoid cartilage.t,al,facies_articularis_cartilaginis_arytenoideae,985,cartilago_arytenoidea,sag,etiket,1.9,-0.007 1.474 0.005,0.086 -0.969 0.231,
+Articular surface of arytenoid cartilage.t,aynala,facies_articularis_cartilaginis_arytenoideae,985,cartilago_arytenoidea,sol,etiket,1.9,0.007 1.474 0.005,-0.086 -0.969 0.231,Sağdaki noktanın orta düzleme göre aynası
+Articular surface of medial condyle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Articular surface of medial condyle.t,al,facies_articularis_condyli_medialis,1400,tibia,sag,uc,0.0,-0.0536 0.4212 -0.0384,0.216 0.968 -0.128,
+Articular surface of medial condyle.t,aynala,facies_articularis_condyli_medialis,1400,tibia,sol,uc,0.0,0.0536 0.4212 -0.0384,-0.216 0.968 -0.128,Sağdaki noktanın orta düzleme göre aynası
+Arytenoid articular surface.t,disarida,,981,,,,,,,"Konum belirsiz: çizginin ucu 9.5 mm, etiket 14.5 mm uzakta (sınır 5 mm)"
+Atlas (C1).t,disarida,,1038,,,,,,,Yapının kendi etiketi (atlas); yapı zaten seçilebilir
+Auditory ossicles.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Auricular surface of ilium.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Auricular surface of ilium.t,al,facies_auricularis_ossis_ilium,1337,os_coxae,sag,uc,0.0,-0.0516 0.9298 -0.0349,0.699 0.211 0.683,
+Auricular surface of ilium.t,aynala,facies_auricularis_ossis_ilium,1337,os_coxae,sol,uc,0.0,0.0516 0.9298 -0.0349,-0.699 0.211 0.683,Sağdaki noktanın orta düzleme göre aynası
+Auricular surface of sacrum.t,al,facies_auricularis_ossis_sacri,1077,os_sacrum,tek,uc,0.0,0.056 0.9351 -0.0308,0.575 -0.168 -0.801,
+Axial skeleton.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Axis (C2).t,disarida,,1050,,,,,,,Yapının kendi etiketi (axis); yapı zaten seçilebilir
+Base of arytenoid cartilage.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Base of arytenoid cartilage.t,al,basis_cartilaginis_arytenoideae,984,cartilago_arytenoidea,sag,etiket,0.4,-0.0036 1.4733 0.0083,0.004 -1 -0.008,
+Base of arytenoid cartilage.t,aynala,basis_cartilaginis_arytenoideae,984,cartilago_arytenoidea,sol,etiket,0.4,0.0036 1.4733 0.0083,-0.004 -1 -0.008,Sağdaki noktanın orta düzleme göre aynası
+Base of coccyx.t,disarida,,1093,,,,,,,"Konum belirsiz: çizginin ucu 24.4 mm, etiket 14.3 mm uzakta (sınır 5 mm)"
+Base of mandible.t,disarida,,837,,,,,,,"Konum belirsiz: çizginin ucu 58.2 mm, etiket 23.5 mm uzakta (sınır 5 mm)"
+Base of metatarsal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Base of metatarsal bone.t,disarida,,1497,,,,,,,"Konum belirsiz: çizginin ucu 31.2 mm, etiket 18.4 mm uzakta (sınır 5 mm)"
+Base of phalanx of foot.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Base of phalanx of foot.t,disarida,,1506,,,,,,,"Konum belirsiz: çizginin ucu 22.0 mm, etiket 12.8 mm uzakta (sınır 5 mm)"
+Base of phalanx of hand.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Base of phalanx of hand.t,disarida,,1273,,,,,,,"Konum belirsiz: çizginin ucu 46.6 mm, etiket 32.3 mm uzakta (sınır 5 mm)"
+Base of sacrum.t,al,basis_ossis_sacri,1072,os_sacrum,tek,uc,0.0,-0.0148 0.942 -0.0169,-0.168 -0.735 0.657,
+Base of stapes.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Base of stapes.t,al,basis_stapedis,900,stapes,sag,uc,2.5,-0.0414 1.5805 -0.0047,0.408 -0.896 0.173,
+Base of stapes.t,aynala,basis_stapedis,900,stapes,sol,uc,2.5,0.0414 1.5805 -0.0047,-0.408 -0.896 0.173,Sağdaki noktanın orta düzleme göre aynası
+Basilar part of occipital bone.t,disarida,,554,,,,,,,"Konum belirsiz: çizginin ucu 9.8 mm, etiket 7.6 mm uzakta (sınır 5 mm)"
+Body of clavicle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of clavicle.t,disarida,,1172,,,,,,,"Konum belirsiz: çizginin ucu 26.5 mm, etiket 9.5 mm uzakta (sınır 5 mm)"
+Body of femur.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of femur.t,al,corpus_ossis_femoris,1371,femur,sag,uc,0.0,-0.1145 0.6699 0.0026,-0.964 -0.097 0.247,
+Body of femur.t,aynala,corpus_ossis_femoris,1371,femur,sol,uc,0.0,0.1145 0.6699 0.0026,0.964 -0.097 0.247,Sağdaki noktanın orta düzleme göre aynası
+Body of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of fibula.t,al,corpus_fibulae,1432,fibula,sag,uc,0.0,-0.1123 0.2896 -0.0438,-0.834 -0.038 0.551,
+Body of fibula.t,aynala,corpus_fibulae,1432,fibula,sol,uc,0.0,0.1123 0.2896 -0.0438,0.834 -0.038 0.551,Sağdaki noktanın orta düzleme göre aynası
+Body of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of humerus.t,al,corpus_humeri,1189,humerus,sag,uc,0.2,-0.1928 1.2652 -0.0257,0.565 -0.191 0.803,
+Body of humerus.t,aynala,corpus_humeri,1189,humerus,sol,uc,0.2,0.1928 1.2652 -0.0257,-0.565 -0.191 0.803,Sağdaki noktanın orta düzleme göre aynası
+Body of hyoid bone.t,disarida,,877,,,,,,,"Konum belirsiz: çizginin ucu 31.6 mm, etiket 5.6 mm uzakta (sınır 5 mm)"
+Body of ilium.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of ilium.t,al,corpus_ossis_ilium,1318,os_coxae,sag,uc,0.0,-0.1001 0.8987 0.0041,-0.966 -0.207 -0.152,
+Body of ilium.t,aynala,corpus_ossis_ilium,1318,os_coxae,sol,uc,0.0,0.1001 0.8987 0.0041,0.966 -0.207 -0.152,Sağdaki noktanın orta düzleme göre aynası
+Body of incus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of incus.t,al,corpus_incudis,889,incus,sag,uc,4.0,-0.0486 1.5832 -0.0054,0.038 -0.211 0.977,
+Body of incus.t,aynala,corpus_incudis,889,incus,sol,uc,4.0,0.0486 1.5832 -0.0054,-0.038 -0.211 0.977,Sağdaki noktanın orta düzleme göre aynası
+Body of ischium.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of ischium.t,al,corpus_ossis_ischii,1340,os_coxae,sag,uc,0.0,-0.0649 0.8337 -0.0282,-0.495 -0.044 0.868,
+Body of ischium.t,aynala,corpus_ossis_ischii,1340,os_coxae,sol,uc,0.0,0.0649 0.8337 -0.0282,0.495 -0.044 0.868,Sağdaki noktanın orta düzleme göre aynası
+Body of mandible.t,disarida,,836,,,,,,,"Konum belirsiz: çizginin ucu 50.8 mm, etiket 26.8 mm uzakta (sınır 5 mm)"
+Body of metacarpal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of metacarpal bone.t,disarida,,1267,,,,,,,"Konum belirsiz: çizginin ucu 57.3 mm, etiket 52.7 mm uzakta (sınır 5 mm)"
+Body of metatarsal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of metatarsal bone.t,disarida,,1498,,,,,,,"Konum belirsiz: çizginin ucu 37.7 mm, etiket 27.0 mm uzakta (sınır 5 mm)"
+Body of phalanx of foot.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of phalanx of foot.t,disarida,,1507,,,,,,,"Konum belirsiz: çizginin ucu 27.7 mm, etiket 17.2 mm uzakta (sınır 5 mm)"
+Body of phalanx of hand.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of phalanx of hand.t,disarida,,1274,,,,,,,"Konum belirsiz: çizginin ucu 49.1 mm, etiket 32.8 mm uzakta (sınır 5 mm)"
+Body of pubis.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of pubis.t,al,corpus_ossis_pubis,1347,os_coxae,sag,uc,0.0,-0.0506 0.876 0.0209,0.751 0.66 -0.022,
+Body of pubis.t,aynala,corpus_ossis_pubis,1347,os_coxae,sol,uc,0.0,0.0506 0.876 0.0209,-0.751 0.66 -0.022,Sağdaki noktanın orta düzleme göre aynası
+Body of radius.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of radius.t,al,corpus_radii,1215,radius,sag,uc,0.3,-0.2661 0.9633 -0.0103,-0.901 0.182 0.393,
+Body of radius.t,aynala,corpus_radii,1215,radius,sol,uc,0.3,0.2661 0.9633 -0.0103,0.901 0.182 0.393,Sağdaki noktanın orta düzleme göre aynası
+Body of rib.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of rib.t,disarida,,1124,,,,,,,"Konum belirsiz: çizginin ucu 41.6 mm, etiket 23.4 mm uzakta (sınır 5 mm)"
+Body of sphenoid bone.t,disarida,,585,,,,,,,"Konum belirsiz: çizginin ucu 72.2 mm, etiket 23.5 mm uzakta (sınır 5 mm)"
+Body of talus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of talus.t,disarida,,1457,,,,,,,"Konum belirsiz: çizginin ucu 25.6 mm, etiket 16.1 mm uzakta (sınır 5 mm)"
+Body of tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of tibia.t,al,corpus_tibiae,1412,tibia,sag,uc,0.0,-0.0735 0.2623 -0.0158,0.764 -0.055 0.643,
+Body of tibia.t,aynala,corpus_tibiae,1412,tibia,sol,uc,0.0,0.0735 0.2623 -0.0158,-0.764 -0.055 0.643,Sağdaki noktanın orta düzleme göre aynası
+Body of ulna.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Body of ulna.t,al,corpus_ulnae,1237,ulna,sag,uc,0.0,-0.2268 0.9995 -0.0215,0.983 0.017 0.183,
+Body of ulna.t,aynala,corpus_ulnae,1237,ulna,sol,uc,0.0,0.2268 0.9995 -0.0215,-0.983 0.017 0.183,Sağdaki noktanın orta düzleme göre aynası
+Bones of cranium.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Bones of foot.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Bones of free part of lower limb.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Bones of free part of upper limb.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Bones of hand.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Bones of lower limb.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Bones of pectoral girdle.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Bones of pelvic girdle.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Bones of thorax.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Bones of upper limb.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Bones of vertebral column.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Bony pelvis.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Calcaneal sulcus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Calcaneal sulcus.t,disarida,,1475,,,,,,,"Konum belirsiz: çizginin ucu 11.0 mm, etiket 8.2 mm uzakta (sınır 5 mm)"
+Calcaneal tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Calcaneal tubercle.t,disarida,,1472,,,,,,,"Konum belirsiz: çizginin ucu 40.8 mm, etiket 5.7 mm uzakta (sınır 5 mm)"
+Calcaneal tuberosity.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Calcaneal tuberosity.t,disarida,,1469,,,,,,,"Konum belirsiz: çizginin ucu 54.3 mm, etiket 29.5 mm uzakta (sınır 5 mm)"
+Capitulum of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Capitulum of humerus.t,al,capitulum_humeri,1202,humerus,sag,uc,0.0,-0.2401 1.1044 -0.0268,-0.077 -0.328 0.942,
+Capitulum of humerus.t,aynala,capitulum_humeri,1202,humerus,sol,uc,0.0,0.2401 1.1044 -0.0268,0.077 -0.328 0.942,Sağdaki noktanın orta düzleme göre aynası
+Carotid sulcus.t,al,sulcus_carotidis,596,os_sphenoideum,tek,etiket,4.8,0.0098 1.5912 0.0068,0.873 0.25 -0.418,
+Carpal articular surface.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Carpal articular surface.t,al,facies_articularis_carpea,1229,radius,sag,uc,0.2,-0.2698 0.8621 0.0145,0.102 -0.912 0.397,
+Carpal articular surface.t,aynala,facies_articularis_carpea,1229,radius,sol,uc,0.2,0.2698 0.8621 0.0145,-0.102 -0.912 0.397,Sağdaki noktanın orta düzleme göre aynası
+Carpal bones.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Cartilages of ear.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Cavity of bony thorax.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Cerebellar fossa.t,al,fossa_cerebellaris,582,os_occipitale,tek,uc,4.9,0.0173 1.5561 -0.0523,0.144 -0.976 -0.164,
+Cerebral fossa.t,al,fossa_cerebralis,581,os_occipitale,tek,uc,0.2,0.0221 1.5779 -0.076,-0.344 0.415 0.842,
+Cerebral surface of greater wing.t,disarida,,611,,,,,,,"Konum belirsiz: çizginin ucu 13.4 mm, etiket 7.5 mm uzakta (sınır 5 mm)"
+Cervical vertebra.t,disarida,,1032,,,,,,,"Konum belirsiz: çizginin ucu 50.2 mm, etiket 18.1 mm uzakta (sınır 5 mm)"
+Cervical vertebrae.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Chiasmatic sulcus.t,disarida,,588,,,,,,,"Konum belirsiz: çizginin ucu 14.2 mm, etiket 5.9 mm uzakta (sınır 5 mm)"
+Clavicular facet.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Clavicular facet.t,al,facies_articularis_clavicularis,1153,scapula,sag,uc,0.0,-0.1507 1.4142 -0.0373,0.467 0.881 -0.068,
+Clavicular facet.t,aynala,facies_articularis_clavicularis,1153,scapula,sol,uc,0.0,0.1507 1.4142 -0.0373,-0.467 0.881 -0.068,Sağdaki noktanın orta düzleme göre aynası
+Clavicular notch.t,disarida,,1131,,,,,,,"Konum belirsiz: çizginin ucu 39.1 mm, etiket 17.0 mm uzakta (sınır 5 mm)"
+Coccygeal horn.t,disarida,,1094,,,,,,,"Konum belirsiz: çizginin ucu 25.7 mm, etiket 10.9 mm uzakta (sınır 5 mm)"
+Coccyx.t,disarida,,1092,,,,,,,Yapının kendi etiketi (os_coccygis); yapı zaten seçilebilir
+Colliculus of arytenoid cartilage.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Colliculus of arytenoid cartilage.t,al,colliculus_cartilaginis_arytenoideae,990,cartilago_arytenoidea,sag,uc,1.1,-0.0035 1.475 0.0093,-0.051 0.717 0.695,
+Colliculus of arytenoid cartilage.t,aynala,colliculus_cartilaginis_arytenoideae,990,cartilago_arytenoidea,sol,uc,1.1,0.0035 1.475 0.0093,0.051 0.717 0.695,Sağdaki noktanın orta düzleme göre aynası
+Condylar canal.t,al,canalis_condylaris,558,os_occipitale,tek,etiket,2.3,-0.0203 1.5546 -0.0361,-0.809 -0.542 0.226,
+Condylar fossa.t,al,fossa_condylaris,560,os_occipitale,tek,etiket,2.0,0.0323 1.5574 -0.042,0.084 -0.988 0.132,
+Condyle of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Condyle of humerus.t,al,condylus_humeri,1201,humerus,sag,uc,0.0,-0.2194 1.0949 -0.0356,-0.036 -0.939 -0.342,
+Condyle of humerus.t,aynala,condylus_humeri,1201,humerus,sol,uc,0.0,0.2194 1.0949 -0.0356,0.036 -0.939 -0.342,Sağdaki noktanın orta düzleme göre aynası
+Conoid tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Conoid tubercle.t,disarida,,1177,,,,,,,"Konum belirsiz: çizginin ucu 61.9 mm, etiket 10.5 mm uzakta (sınır 5 mm)"
+Coracoid process.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Coracoid process.t,al,processus_coracoideus,1159,scapula,sag,uc,0.0,-0.1385 1.3907 0.0004,-0.464 -0.36 0.809,
+Coracoid process.t,aynala,processus_coracoideus,1159,scapula,sol,uc,0.0,0.1385 1.3907 0.0004,0.464 -0.36 0.809,Sağdaki noktanın orta düzleme göre aynası
+Coronoid fossa.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Coronoid fossa.t,al,fossa_coronoidea,1205,humerus,sag,uc,0.0,-0.216 1.1151 -0.0347,-0.27 0.259 0.927,
+Coronoid fossa.t,aynala,fossa_coronoidea,1205,humerus,sol,uc,0.0,0.216 1.1151 -0.0347,0.27 0.259 0.927,Sağdaki noktanın orta düzleme göre aynası
+Coronoid process of ulna.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Coronoid process of ulna.t,al,processus_coronoideus_ulnae,1232,ulna,sag,uc,0.0,-0.2193 1.092 -0.0229,0.027 0.439 0.898,
+Coronoid process of ulna.t,aynala,processus_coronoideus_ulnae,1232,ulna,sol,uc,0.0,0.2193 1.092 -0.0229,-0.027 0.439 0.898,Sağdaki noktanın orta düzleme göre aynası
+Costal arch.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Costal cartilages.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Costal groove.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Costal groove.t,disarida,,1128,,,,,,,"Konum belirsiz: çizginin ucu 55.2 mm, etiket 5.8 mm uzakta (sınır 5 mm)"
+Costal notches.t,disarida,,1136,,,,,,,"Konum belirsiz: çizginin ucu 30.4 mm, etiket 13.9 mm uzakta (sınır 5 mm)"
+Costal part of transverse process.t,disarida,,1026,,,,,,,"Konum belirsiz: çizginin ucu 35.2 mm, etiket 20.4 mm uzakta (sınır 5 mm)"
+Costal surface of scapula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Costal surface of scapula.t,al,facies_costalis_scapulae,1144,scapula,sag,uc,0.0,-0.0902 1.3473 -0.0872,0.455 -0.269 0.849,
+Costal surface of scapula.t,aynala,facies_costalis_scapulae,1144,scapula,sol,uc,0.0,0.0902 1.3473 -0.0872,-0.455 -0.269 0.849,Sağdaki noktanın orta düzleme göre aynası
+Cranium.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Crest of greater tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Crest of greater tubercle.t,al,crista_tuberculi_majoris,1187,humerus,sag,uc,0.0,-0.1868 1.3713 -0.0137,-0.016 -0.099 0.995,
+Crest of greater tubercle.t,aynala,crista_tuberculi_majoris,1187,humerus,sol,uc,0.0,0.1868 1.3713 -0.0137,0.016 -0.099 0.995,Sağdaki noktanın orta düzleme göre aynası
+Crest of head of rib.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Crest of head of rib.t,disarida,,1121,,,,,,,"Konum belirsiz: çizginin ucu 49.4 mm, etiket 23.7 mm uzakta (sınır 5 mm)"
+Crest of lesser tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Crest of lesser tubercle.t,al,crista_tuberculi_minoris,1188,humerus,sag,uc,0.0,-0.1773 1.3641 -0.0113,-0.289 -0.283 0.914,
+Crest of lesser tubercle.t,aynala,crista_tuberculi_minoris,1188,humerus,sol,uc,0.0,0.1773 1.3641 -0.0113,0.289 -0.283 0.914,Sağdaki noktanın orta düzleme göre aynası
+Crest of neck of rib.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Crest of neck of rib.t,disarida,,1123,,,,,,,"Konum belirsiz: çizginin ucu 24.7 mm, etiket 10.6 mm uzakta (sınır 5 mm)"
+Crown of tooth.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Crown of tooth.t,disarida,,915,,,,,,,"Konum belirsiz: çizginin ucu 13.3 mm, etiket 5.2 mm uzakta (sınır 5 mm)"
+Cruciform eminence.t,disarida,,574,,,,,,,"Konum belirsiz: çizginin ucu 10.7 mm, etiket 7.8 mm uzakta (sınır 5 mm)"
+Cusp of tooth.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Cusp of tooth.t,al,cuspis_dentis,925,dens_molaris_primus_inferior,sag,etiket,2.9,-0.018 1.5313 0.0614,-0.141 0.982 0.126,
+Cusp of tooth.t,aynala,cuspis_dentis,925,dens_molaris_primus_inferior,sol,etiket,2.9,0.018 1.5313 0.0614,0.141 0.982 0.126,Sağdaki noktanın orta düzleme göre aynası
+Deltoid tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Deltoid tubercle.t,al,tuberculum_deltoideum,1148,scapula,sag,uc,0.0,-0.0651 1.373 -0.1009,0.07 0.291 -0.954,
+Deltoid tubercle.t,aynala,tuberculum_deltoideum,1148,scapula,sol,uc,0.0,0.0651 1.373 -0.1009,-0.07 0.291 -0.954,Sağdaki noktanın orta düzleme göre aynası
+Deltoid tuberosity.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Deltoid tuberosity.t,disarida,,1193,,,,,,,"Konum belirsiz: çizginin ucu 9.6 mm, etiket 30.4 mm uzakta (sınır 5 mm)"
+Dens axis.t,disarida,,1051,,,,,,,"Konum belirsiz: çizginin ucu 18.9 mm, etiket 12.4 mm uzakta (sınır 5 mm)"
+Digastric fossa.t,disarida,,847,,,,,,,"Konum belirsiz: çizginin ucu 37.0 mm, etiket 8.8 mm uzakta (sınır 5 mm)"
+Distal surface of tooth.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Distal surface of tooth.t,disarida,,924,,,,,,,"Konum belirsiz: çizginin ucu 34.1 mm, etiket 5.9 mm uzakta (sınır 5 mm)"
+Dorsal radial tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Dorsal radial tubercle.t,al,tuberculum_dorsale_radii,1226,radius,sag,uc,0.9,-0.2747 0.8631 0.0025,0.04 -0.831 -0.555,
+Dorsal radial tubercle.t,aynala,tuberculum_dorsale_radii,1226,radius,sol,uc,0.9,0.2747 0.8631 0.0025,-0.04 -0.831 -0.555,Sağdaki noktanın orta düzleme göre aynası
+Dorsal surface of sacrum.t,al,facies_dorsalis_ossis_sacri,1083,os_sacrum,tek,uc,0.0,0.0139 0.9429 -0.0631,0.541 0.487 -0.686,
+Dorsum sellae.t,disarida,,594,,,,,,,"Konum belirsiz: çizginin ucu 12.8 mm, etiket 11.7 mm uzakta (sınır 5 mm)"
+Ethmoidal notch.t,disarida,,548,,,,,,,"Konum belirsiz: çizginin ucu 59.4 mm, etiket 11.6 mm uzakta (sınır 5 mm)"
+External occipital protuberance.t,disarida,,568,,,,,,,"Konum belirsiz: çizginin ucu 46.2 mm, etiket 19.3 mm uzakta (sınır 5 mm)"
+External surface of parietal bone.t,disarida,,507,,,,,,,"Konum belirsiz: çizginin ucu 12.7 mm, etiket 26.7 mm uzakta (sınır 5 mm)"
+External surface of squamous part of frontal bone.t,disarida,,522,,,,,,,"Konum belirsiz: çizginin ucu 11.6 mm, etiket 18.4 mm uzakta (sınır 5 mm)"
+Extracranial bones of head.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Facet for calcaneonavicular part of bifurcate ligament.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Facet for calcaneonavicular part of bifurcate ligament.t,disarida,,1452,,,,,,,"Konum belirsiz: çizginin ucu 42.5 mm, etiket 36.4 mm uzakta (sınır 5 mm)"
+Facet for dens.t,disarida,,1044,,,,,,,"Konum belirsiz: çizginin ucu 45.3 mm, etiket 9.0 mm uzakta (sınır 5 mm)"
+Facet for plantar calcaneonavicular ligament.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Facet for plantar calcaneonavicular ligament.t,disarida,,1451,,,,,,,"Konum belirsiz: çizginin ucu 39.5 mm, etiket 28.1 mm uzakta (sınır 5 mm)"
+Facial bones.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+False ribs.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Femur.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Femur.t,disarida,,1360,,,,,,,Yapının kendi etiketi (femur); yapı zaten seçilebilir
+Fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Fibula.t,disarida,,1427,,,,,,,Yapının kendi etiketi (fibula); yapı zaten seçilebilir
+Fibular articular facet.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Fibular articular facet.t,al,facies_articularis_fibularis,1410,tibia,sag,uc,0.0,-0.1055 0.4058 -0.0365,-0.709 -0.594 -0.379,
+Fibular articular facet.t,aynala,facies_articularis_fibularis,1410,tibia,sol,uc,0.0,0.1055 0.4058 -0.0365,0.709 -0.594 -0.379,Sağdaki noktanın orta düzleme göre aynası
+Fibular notch.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Fibular notch.t,al,incisura_fibularis,1425,tibia,sag,uc,0.0,-0.0918 0.0986 -0.0434,-0.965 0.005 0.262,
+Fibular notch.t,aynala,incisura_fibularis,1425,tibia,sol,uc,0.0,0.0918 0.0986 -0.0434,0.965 0.005 0.262,Sağdaki noktanın orta düzleme göre aynası
+Fifth metatarsal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Fifth metatarsal bone.t,disarida,,1502,,,,,,,Yapının kendi etiketi (os_metatarsi_5); yapı zaten seçilebilir
+First metatarsal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+First metatarsal bone.t,disarida,,1500,,,,,,,Yapının kendi etiketi (os_metatarsi_1); yapı zaten seçilebilir
+Floating ribs.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Foramen caecum of frontal bone.t,disarida,,537,,,,,,,"Konum belirsiz: çizginin ucu 7.5 mm, etiket 7.3 mm uzakta (sınır 5 mm)"
+Foramen magnum.t,disarida,,553,,,,,,,"Konum belirsiz: çizginin ucu 14.3 mm, etiket 15.4 mm uzakta (sınır 5 mm)"
+Foramen ovale.t,disarida,,622,,,,,,,"Konum belirsiz: çizginin ucu 22.0 mm, etiket 6.4 mm uzakta (sınır 5 mm)"
+Foramen rotundum.t,disarida,,621,,,,,,,"Konum belirsiz: çizginin ucu 29.5 mm, etiket 22.0 mm uzakta (sınır 5 mm)"
+Foramen spinosum.t,disarida,,624,,,,,,,"Konum belirsiz: çizginin ucu 29.4 mm, etiket 5.4 mm uzakta (sınır 5 mm)"
+Foramen transversarium.t,disarida,,1034,,,,,,,"Konum belirsiz: çizginin ucu 57.3 mm, etiket 6.0 mm uzakta (sınır 5 mm)"
+Fossa for lacrimal gland.t,al,fossa_glandulae_lacrimalis,546,os_frontale,tek,etiket,2.2,-0.0445 1.6071 0.0591,0.92 -0.175 0.35,
+Fovea for ligament of head of femur.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Fovea for ligament of head of femur.t,al,fovea_capitis_ossis_femoris,1362,femur,sag,uc,0.0,-0.0647 0.8633 -0.0097,0.668 0.737 0.104,
+Fovea for ligament of head of femur.t,aynala,fovea_capitis_ossis_femoris,1362,femur,sol,uc,0.0,0.0647 0.8633 -0.0097,-0.668 0.737 0.104,Sağdaki noktanın orta düzleme göre aynası
+Frontal angle of parietal bone.t,disarida,,515,,,,,,,"Konum belirsiz: çizginin ucu 54.3 mm, etiket 32.8 mm uzakta (sınır 5 mm)"
+Frontal border of parietal bone.t,disarida,,514,,,,,,,"Konum belirsiz: çizginin ucu 22.8 mm, etiket 30.7 mm uzakta (sınır 5 mm)"
+Frontal crest.t,al,crista_frontalis,536,os_frontale,tek,uc,4.0,0.0024 1.6054 0.0693,-0.604 0.086 -0.792,
+Frontal eminence.t,disarida,,523,,,,,,,"Konum belirsiz: çizginin ucu 8.9 mm, etiket 8.1 mm uzakta (sınır 5 mm)"
+Frontal margin of greater wing.t,al,margo_frontalis_alae_majoris,618,os_sphenoideum,tek,uc,2.8,0.0356 1.5916 0.0433,0.864 -0.48 0.153,
+Frontal part of orbital margin.t,disarida,,526,,,,,,,"Konum belirsiz: çizginin ucu 60.4 mm, etiket 18.3 mm uzakta (sınır 5 mm)"
+Genion.t,disarida,,844,,,,,,,"Konum belirsiz: çizginin ucu 51.6 mm, etiket 20.3 mm uzakta (sınır 5 mm)"
+Glabella.t,disarida,,525,,,,,,,"Konum belirsiz: çizginin ucu 39.4 mm, etiket 15.3 mm uzakta (sınır 5 mm)"
+Glenoid fossa.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Glenoid fossa.t,al,fossa_glenoidea,1162,scapula,sag,uc,0.0,-0.1455 1.3746 -0.0366,-0.836 0.158 0.525,
+Glenoid fossa.t,aynala,fossa_glenoidea,1162,scapula,sol,uc,0.0,0.1455 1.3746 -0.0366,0.836 0.158 0.525,Sağdaki noktanın orta düzleme göre aynası
+Glenoid process of scapula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Glenoid process of scapula.t,al,processus_glenoideus_scapulae,1161,scapula,sag,uc,0.0,-0.1562 1.3681 -0.0463,-0.993 -0.069 -0.101,
+Glenoid process of scapula.t,aynala,processus_glenoideus_scapulae,1161,scapula,sol,uc,0.0,0.1562 1.3681 -0.0463,0.993 -0.069 -0.101,Sağdaki noktanın orta düzleme göre aynası
+Gluteal surface of ilium.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Gluteal surface of ilium.t,al,facies_glutea_ossis_ilium,1332,os_coxae,sag,uc,0.0,-0.0882 0.9382 -0.0197,-0.698 -0.169 -0.696,
+Gluteal surface of ilium.t,aynala,facies_glutea_ossis_ilium,1332,os_coxae,sol,uc,0.0,0.0882 0.9382 -0.0197,0.698 -0.169 -0.696,Sağdaki noktanın orta düzleme göre aynası
+Gluteal tuberosity.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Gluteal tuberosity.t,al,tuberositas_glutea,1376,femur,sag,uc,0.0,-0.1152 0.775 -0.0257,-0.081 -0.247 -0.966,
+Gluteal tuberosity.t,aynala,tuberositas_glutea,1376,femur,sol,uc,0.0,0.1152 0.775 -0.0257,0.081 -0.247 -0.966,Sağdaki noktanın orta düzleme göre aynası
+Gnathion.t,disarida,,839,,,,,,,"Konum belirsiz: çizginin ucu 53.0 mm, etiket 19.5 mm uzakta (sınır 5 mm)"
+Greater horn of hyoid bone.t,disarida,,879,,,,,,,"Konum belirsiz: çizginin ucu 25.7 mm, etiket 15.7 mm uzakta (sınır 5 mm)"
+Greater pelvis.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Greater sciatic foramen.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Greater sciatic foramen.t,disarida,,1316,,,,,,,"Konum belirsiz: çizginin ucu 13.6 mm, etiket 25.1 mm uzakta (sınır 5 mm)"
+Greater sciatic notch.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Greater sciatic notch.t,al,incisura_ischiadica_major,1315,os_coxae,sag,uc,0.1,-0.0622 0.9091 -0.0313,0.407 -0.43 -0.806,
+Greater sciatic notch.t,aynala,incisura_ischiadica_major,1315,os_coxae,sol,uc,0.1,0.0622 0.9091 -0.0313,-0.407 -0.43 -0.806,Sağdaki noktanın orta düzleme göre aynası
+Greater trochanter.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Greater trochanter.t,al,trochanter_major,1364,femur,sag,uc,0.0,-0.1456 0.8432 -0.0145,-0.948 0.309 -0.083,
+Greater trochanter.t,aynala,trochanter_major,1364,femur,sol,uc,0.0,0.1456 0.8432 -0.0145,0.948 0.309 -0.083,Sağdaki noktanın orta düzleme göre aynası
+Greater tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Greater tubercle.t,al,tuberculum_majus,1184,humerus,sag,uc,0.0,-0.1925 1.3979 -0.0249,-0.947 0.288 0.14,
+Greater tubercle.t,aynala,tuberculum_majus,1184,humerus,sol,uc,0.0,0.1925 1.3979 -0.0249,0.947 0.288 0.14,Sağdaki noktanın orta düzleme göre aynası
+Greater wing.t,al,ala_major,610,os_sphenoideum,tek,uc,1.5,-0.0398 1.5993 0.0452,-0.738 -0.203 0.643,
+Groove for marginal sinus.t,disarida,,579,,,,,,,"Konum belirsiz: çizginin ucu 46.0 mm, etiket 10.7 mm uzakta (sınır 5 mm)"
+Groove for middle meningeal artery.t,disarida,,506,,,,,,,"Konum belirsiz: çizginin ucu 40.9 mm, etiket 32.6 mm uzakta (sınır 5 mm)"
+Groove for occipital sinus.t,disarida,,578,,,,,,,"Konum belirsiz: çizginin ucu 9.7 mm, etiket 14.4 mm uzakta (sınır 5 mm)"
+Groove for popliteus muscle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Groove for popliteus muscle.t,al,sulcus_popliteus,1385,femur,sag,uc,0.0,-0.1099 0.4495 -0.0438,-0.991 0.007 -0.131,
+Groove for popliteus muscle.t,aynala,sulcus_popliteus,1385,femur,sol,uc,0.0,0.1099 0.4495 -0.0438,0.991 0.007 -0.131,Sağdaki noktanın orta düzleme göre aynası
+Groove for spinal nerve.t,disarida,,1037,,,,,,,"Konum belirsiz: çizginin ucu 47.6 mm, etiket 21.8 mm uzakta (sınır 5 mm)"
+Groove for subclavius muscle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Groove for subclavius muscle.t,disarida,,1173,,,,,,,"Konum belirsiz: çizginin ucu 65.2 mm, etiket 14.2 mm uzakta (sınır 5 mm)"
+Groove for tendon of fibularis longus muscle of cuboid bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Groove for tendon of fibularis longus muscle of cuboid bone.t,disarida,,1490,,,,,,,"Konum belirsiz: çizginin ucu 39.3 mm, etiket 31.7 mm uzakta (sınır 5 mm)"
+Groove for tendon of flexor hallucis longus of calcaneus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Groove for tendon of flexor hallucis longus of calcaneus.t,disarida,,1474,,,,,,,"Konum belirsiz: çizginin ucu 34.0 mm, etiket 24.5 mm uzakta (sınır 5 mm)"
+Groove for tendon of flexor hallucis longus of talus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Groove for tendon of flexor hallucis longus of talus.t,disarida,,1464,,,,,,,"Konum belirsiz: çizginin ucu 23.9 mm, etiket 20.9 mm uzakta (sınır 5 mm)"
+Groove for transverse sinus.t,disarida,,577,,,,,,,"Konum belirsiz: çizginin ucu 7.0 mm, etiket 11.4 mm uzakta (sınır 5 mm)"
+Groove for ulnar nerve.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Groove for ulnar nerve.t,al,sulcus_nervi_ulnaris,1208,humerus,sag,uc,0.0,-0.2025 1.096 -0.0377,0.71 -0.566 -0.419,
+Groove for ulnar nerve.t,aynala,sulcus_nervi_ulnaris,1208,humerus,sol,uc,0.0,0.2025 1.096 -0.0377,-0.71 -0.566 -0.419,Sağdaki noktanın orta düzleme göre aynası
+Groove for vertebral artery.t,disarida,,1047,,,,,,,"Konum belirsiz: çizginin ucu 16.4 mm, etiket 10.5 mm uzakta (sınır 5 mm)"
+Groove of pterygoid hamulus.t,disarida,,638,,,,,,,"Konum belirsiz: çizginin ucu 56.4 mm, etiket 12.3 mm uzakta (sınır 5 mm)"
+Grooves for extensor tendons.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Grooves for extensor tendons.t,al,sulci_tendinum_extensorum,1227,radius,sag,uc,1.4,-0.2676 0.8655 0.0057,0.252 -0.31 -0.917,
+Grooves for extensor tendons.t,aynala,sulci_tendinum_extensorum,1227,radius,sol,uc,1.4,0.2676 0.8655 0.0057,-0.252 -0.31 -0.917,Sağdaki noktanın orta düzleme göre aynası
+Handle of malleus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Handle of malleus.t,al,manubrium_mallei,882,malleus,sag,etiket,2.7,-0.0499 1.5809 -0.0043,-0.786 -0.53 0.318,
+Handle of malleus.t,aynala,manubrium_mallei,882,malleus,sol,etiket,2.7,0.0499 1.5809 -0.0043,0.786 -0.53 0.318,Sağdaki noktanın orta düzleme göre aynası
+Head of femur.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Head of femur.t,al,caput_ossis_femoris,1361,femur,sag,uc,0.0,-0.0748 0.8819 0.0001,0.356 0.922 0.15,
+Head of femur.t,aynala,caput_ossis_femoris,1361,femur,sol,uc,0.0,0.0748 0.8819 0.0001,-0.356 0.922 0.15,Sağdaki noktanın orta düzleme göre aynası
+Head of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Head of fibula.t,al,caput_fibulae,1428,fibula,sag,uc,0.0,-0.1247 0.3988 -0.0402,-0.994 -0.108 -0.023,
+Head of fibula.t,aynala,caput_fibulae,1428,fibula,sol,uc,0.0,0.1247 0.3988 -0.0402,0.994 -0.108 -0.023,Sağdaki noktanın orta düzleme göre aynası
+Head of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Head of humerus.t,al,caput_humeri,1181,humerus,sag,uc,0.0,-0.171 1.401 -0.0157,-0.184 0.812 0.554,
+Head of humerus.t,aynala,caput_humeri,1181,humerus,sol,uc,0.0,0.171 1.401 -0.0157,0.184 0.812 0.554,Sağdaki noktanın orta düzleme göre aynası
+Head of malleus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Head of malleus.t,al,caput_mallei,883,malleus,sag,etiket,0.9,-0.0487 1.5862 -0.0042,-0.218 0.954 0.208,
+Head of malleus.t,aynala,caput_mallei,883,malleus,sol,etiket,0.9,0.0487 1.5862 -0.0042,0.218 0.954 0.208,Sağdaki noktanın orta düzleme göre aynası
+Head of metacarpal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Head of metacarpal bone.t,disarida,,1268,,,,,,,"Konum belirsiz: çizginin ucu 76.2 mm, etiket 61.7 mm uzakta (sınır 5 mm)"
+Head of metatarsal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Head of metatarsal bone.t,disarida,,1499,,,,,,,"Konum belirsiz: çizginin ucu 37.2 mm, etiket 23.2 mm uzakta (sınır 5 mm)"
+Head of phalanx of foot.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Head of phalanx of foot.t,disarida,,1508,,,,,,,"Konum belirsiz: çizginin ucu 30.7 mm, etiket 20.5 mm uzakta (sınır 5 mm)"
+Head of phalanx of hand.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Head of phalanx of hand.t,disarida,,1275,,,,,,,"Konum belirsiz: çizginin ucu 57.3 mm, etiket 32.9 mm uzakta (sınır 5 mm)"
+Head of radius.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Head of radius.t,al,caput_radii,1211,radius,sag,uc,0.2,-0.2288 1.0826 -0.0308,0.813 -0.544 -0.206,
+Head of radius.t,aynala,caput_radii,1211,radius,sol,uc,0.2,0.2288 1.0826 -0.0308,-0.813 -0.544 -0.206,Sağdaki noktanın orta düzleme göre aynası
+Head of rib.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Head of rib.t,disarida,,1119,,,,,,,"Konum belirsiz: çizginin ucu 22.8 mm, etiket 10.3 mm uzakta (sınır 5 mm)"
+Head of talus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Head of talus.t,disarida,,1449,,,,,,,"Konum belirsiz: çizginin ucu 35.5 mm, etiket 16.3 mm uzakta (sınır 5 mm)"
+Head of ulna.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Head of ulna.t,al,caput_ulnae,1245,ulna,sag,uc,0.0,-0.2392 0.8706 0.013,0.886 0.065 0.459,
+Head of ulna.t,aynala,caput_ulnae,1245,ulna,sol,uc,0.0,0.2392 0.8706 0.013,-0.886 0.065 0.459,Sağdaki noktanın orta düzleme göre aynası
+Hip bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Hip bone.t,disarida,,1307,,,,,,,Yapının kendi etiketi (os_coxae); yapı zaten seçilebilir
+Hook of hamate bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Hook of hamate bone.t,disarida,,1260,,,,,,,"Konum belirsiz: çizginin ucu 51.7 mm, etiket 23.0 mm uzakta (sınır 5 mm)"
+Humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Humerus.t,disarida,,1180,,,,,,,Yapının kendi etiketi (humerus); yapı zaten seçilebilir
+Hypoglossal canal.t,disarida,,559,,,,,,,"Konum belirsiz: çizginin ucu 25.5 mm, etiket 6.7 mm uzakta (sınır 5 mm)"
+Hypophysial fossa.t,disarida,,592,,,,,,,"Konum belirsiz: çizginin ucu 16.6 mm, etiket 7.6 mm uzakta (sınır 5 mm)"
+Iliac crest.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Iliac crest.t,al,crista_iliaca,1322,os_coxae,sag,uc,0.0,-0.1248 0.9987 0.0062,-0.788 0.615 0.031,
+Iliac crest.t,aynala,crista_iliaca,1322,os_coxae,sol,uc,0.0,0.1248 0.9987 0.0062,0.788 0.615 0.031,Sağdaki noktanın orta düzleme göre aynası
+Iliac fossa.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Iliac fossa.t,al,fossa_iliaca,1331,os_coxae,sag,uc,0.0,-0.0882 0.9379 -0.0077,0.63 0.387 0.674,
+Iliac fossa.t,aynala,fossa_iliaca,1331,os_coxae,sol,uc,0.0,0.0882 0.9379 -0.0077,-0.63 0.387 0.674,Sağdaki noktanın orta düzleme göre aynası
+Iliac tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Iliac tubercle.t,al,tuberculum_iliacum,1324,os_coxae,sag,uc,0.0,-0.128 0.9923 -0.0057,-0.848 0.231 -0.477,
+Iliac tubercle.t,aynala,tuberculum_iliacum,1324,os_coxae,sol,uc,0.0,0.128 0.9923 -0.0057,0.848 0.231 -0.477,Sağdaki noktanın orta düzleme göre aynası
+Iliac tuberosity.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Iliac tuberosity.t,al,tuberositas_iliaca,1338,os_coxae,sag,uc,0.0,-0.0561 0.9864 -0.0654,0.533 0.755 -0.382,
+Iliac tuberosity.t,aynala,tuberositas_iliaca,1338,os_coxae,sol,uc,0.0,0.0561 0.9864 -0.0654,-0.533 0.755 -0.382,Sağdaki noktanın orta düzleme göre aynası
+Iliopubic eminence.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Iliopubic eminence.t,al,eminentia_iliopubica,1352,os_coxae,sag,uc,0.1,-0.0703 0.8805 0.0232,-0.048 0.486 0.873,
+Iliopubic eminence.t,aynala,eminentia_iliopubica,1352,os_coxae,sol,uc,0.1,0.0703 0.8805 0.0232,0.048 0.486 0.873,Sağdaki noktanın orta düzleme göre aynası
+Ilium.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Ilium.t,al,os_ilium,1317,os_coxae,sag,uc,0.0,-0.094 0.9554 -0.018,-0.698 -0.169 -0.696,
+Ilium.t,aynala,os_ilium,1317,os_coxae,sol,uc,0.0,0.094 0.9554 -0.018,0.698 -0.169 -0.696,Sağdaki noktanın orta düzleme göre aynası
+Impression for costoclavicular ligament.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Impression for costoclavicular ligament.t,disarida,,1171,,,,,,,"Konum belirsiz: çizginin ucu 54.8 mm, etiket 7.8 mm uzakta (sınır 5 mm)"
+Inferior angle of scapula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Inferior angle of scapula.t,al,angulus_inferior_scapulae,1167,scapula,sag,uc,0.7,-0.0944 1.2548 -0.1021,-0.263 -0.868 -0.421,
+Inferior angle of scapula.t,aynala,angulus_inferior_scapulae,1167,scapula,sol,uc,0.7,0.0944 1.2548 -0.1021,0.263 -0.868 -0.421,Sağdaki noktanın orta düzleme göre aynası
+Inferior articular facet of vertebra.t,disarida,,1030,,,,,,,"Konum belirsiz: çizginin ucu 46.7 mm, etiket 10.7 mm uzakta (sınır 5 mm)"
+Inferior articular surface of atlas.t,disarida,,1041,,,,,,,"Konum belirsiz: çizginin ucu 42.3 mm, etiket 8.5 mm uzakta (sınır 5 mm)"
+Inferior articular surface of tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Inferior articular surface of tibia.t,al,facies_articularis_inferior_tibiae,1426,tibia,sag,uc,0.0,-0.0721 0.087 -0.0422,-0.015 -0.999 -0.041,
+Inferior articular surface of tibia.t,aynala,facies_articularis_inferior_tibiae,1426,tibia,sol,uc,0.0,0.0721 0.087 -0.0422,0.015 -0.999 -0.041,Sağdaki noktanın orta düzleme göre aynası
+Inferior costal facet.t,disarida,,1061,,,,,,,"Konum belirsiz: çizginin ucu 59.1 mm, etiket 25.5 mm uzakta (sınır 5 mm)"
+Inferior gluteal line.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Inferior gluteal line.t,al,linea_glutea_inferior,1335,os_coxae,sag,uc,0.0,-0.1019 0.9045 0.0046,-0.946 -0.294 -0.135,
+Inferior gluteal line.t,aynala,linea_glutea_inferior,1335,os_coxae,sol,uc,0.0,0.1019 0.9045 0.0046,0.946 -0.294 -0.135,Sağdaki noktanın orta düzleme göre aynası
+Inferior horn of thyroid cartilage.t,disarida,,976,,,,,,,"Konum belirsiz: çizginin ucu 37.0 mm, etiket 26.4 mm uzakta (sınır 5 mm)"
+Inferior mental spine.t,disarida,,843,,,,,,,"Konum belirsiz: çizginin ucu 34.1 mm, etiket 16.0 mm uzakta (sınır 5 mm)"
+Inferior nuchal line.t,disarida,,572,,,,,,,"Konum belirsiz: çizginin ucu 36.0 mm, etiket 5.9 mm uzakta (sınır 5 mm)"
+Inferior pubic ramus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Inferior pubic ramus.t,al,ramus_inferior_ossis_pubis,1358,os_coxae,sag,uc,0.0,-0.019 0.8242 0.0222,-0.672 -0.581 0.459,
+Inferior pubic ramus.t,aynala,ramus_inferior_ossis_pubis,1358,os_coxae,sol,uc,0.0,0.019 0.8242 0.0222,0.672 -0.581 0.459,Sağdaki noktanın orta düzleme göre aynası
+Inferior temporal line.t,disarida,,509,,,,,,,"Konum belirsiz: çizginin ucu 36.3 mm, etiket 30.1 mm uzakta (sınır 5 mm)"
+Inferior thoracic aperture.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Inferior thyroid notch.t,disarida,,970,,,,,,,"Konum belirsiz: çizginin ucu 29.9 mm, etiket 14.4 mm uzakta (sınır 5 mm)"
+Inferior thyroid tubercle.t,disarida,,973,,,,,,,"Konum belirsiz: çizginin ucu 26.9 mm, etiket 15.2 mm uzakta (sınır 5 mm)"
+Inferior vertebral notch.t,disarida,,1021,,,,,,,"Konum belirsiz: çizginin ucu 35.8 mm, etiket 11.7 mm uzakta (sınır 5 mm)"
+Infraglenoid tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Infraglenoid tubercle.t,al,tuberculum_infraglenoideum,1164,scapula,sag,uc,0.0,-0.1554 1.3635 -0.0436,-0.802 -0.581 -0.137,
+Infraglenoid tubercle.t,aynala,tuberculum_infraglenoideum,1164,scapula,sol,uc,0.0,0.1554 1.3635 -0.0436,0.802 -0.581 -0.137,Sağdaki noktanın orta düzleme göre aynası
+Infraspinous fossa.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Infraspinous fossa.t,al,fossa_infraspinata,1151,scapula,sag,uc,0.0,-0.0966 1.3302 -0.0921,-0.539 0.205 -0.817,
+Infraspinous fossa.t,aynala,fossa_infraspinata,1151,scapula,sol,uc,0.0,0.0966 1.3302 -0.0921,0.539 0.205 -0.817,Sağdaki noktanın orta düzleme göre aynası
+Infrasternal angle.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Infratemporal surface of greater wing.t,disarida,,613,,,,,,,"Konum belirsiz: çizginin ucu 61.6 mm, etiket 19.8 mm uzakta (sınır 5 mm)"
+Inner lip of iliac crest.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Inner lip of iliac crest.t,al,labium_internum_cristae_iliacae,1326,os_coxae,sag,uc,0.0,-0.0999 1.0113 -0.023,0.509 0.63 0.587,
+Inner lip of iliac crest.t,aynala,labium_internum_cristae_iliacae,1326,os_coxae,sol,uc,0.0,0.0999 1.0113 -0.023,-0.509 0.63 0.587,Sağdaki noktanın orta düzleme göre aynası
+Intercondylar area.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Intercondylar area.t,al,area_intercondylaris,1402,tibia,sag,uc,0.0,-0.0699 0.4293 -0.0337,0.093 0.984 -0.152,
+Intercondylar area.t,aynala,area_intercondylaris,1402,tibia,sol,uc,0.0,0.0699 0.4293 -0.0337,-0.093 0.984 -0.152,Sağdaki noktanın orta düzleme göre aynası
+Intercondylar eminence.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Intercondylar eminence.t,al,eminentia_intercondylaris,1405,tibia,sag,uc,0.0,-0.0703 0.4301 -0.0381,-0.004 0.999 -0.054,
+Intercondylar eminence.t,aynala,eminentia_intercondylaris,1405,tibia,sol,uc,0.0,0.0703 0.4301 -0.0381,0.004 0.999 -0.054,Sağdaki noktanın orta düzleme göre aynası
+Intercondylar fossa.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Intercondylar fossa.t,al,fossa_intercondylaris,1387,femur,sag,uc,0.1,-0.0753 0.4564 -0.036,-0.04 -0.42 -0.906,
+Intercondylar fossa.t,aynala,fossa_intercondylaris,1387,femur,sol,uc,0.1,0.0753 0.4564 -0.036,0.04 -0.42 -0.906,Sağdaki noktanın orta düzleme göre aynası
+Intercondylar line.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Intercondylar line.t,al,linea_intercondylaris,1388,femur,sag,uc,0.0,-0.0764 0.4669 -0.0368,-0.044 0.124 -0.991,
+Intercondylar line.t,aynala,linea_intercondylaris,1388,femur,sol,uc,0.0,0.0764 0.4669 -0.0368,0.044 0.124 -0.991,Sağdaki noktanın orta düzleme göre aynası
+Intercostal space.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Intermediate sacral crest.t,al,crista_sacralis_medialis,1086,os_sacrum,tek,uc,0.0,0.01 0.9282 -0.0786,0.531 0.479 -0.699,
+Intermediate zone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Intermediate zone.t,al,linea_intermedia,1325,os_coxae,sag,uc,0.0,-0.1072 1.0107 -0.0196,-0.506 0.825 -0.251,
+Intermediate zone.t,aynala,linea_intermedia,1325,os_coxae,sol,uc,0.0,0.1072 1.0107 -0.0196,0.506 0.825 -0.251,Sağdaki noktanın orta düzleme göre aynası
+Internal occipital protuberance.t,al,protuberantia_occipitalis_interna,575,os_occipitale,tek,uc,0.1,0 1.5636 -0.0607,0.68 0.61 0.407,
+Internal surface of parietal bone.t,disarida,,505,,,,,,,"Konum belirsiz: çizginin ucu 32.1 mm, etiket 35.6 mm uzakta (sınır 5 mm)"
+Internal surface of squamous part of frontal bone.t,disarida,,535,,,,,,,"Konum belirsiz: çizginin ucu 20.1 mm, etiket 10.8 mm uzakta (sınır 5 mm)"
+Interosseous border of radius.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Interosseous border of radius.t,al,margo_interosseus_radii,1218,radius,sag,uc,0.1,-0.2505 0.9652 -0.0112,0.624 -0.214 -0.752,
+Interosseous border of radius.t,aynala,margo_interosseus_radii,1218,radius,sol,uc,0.1,0.2505 0.9652 -0.0112,-0.624 -0.214 -0.752,Sağdaki noktanın orta düzleme göre aynası
+Interosseous border of tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Interosseous border of tibia.t,al,margo_interosseus_tibiae,1418,tibia,sag,uc,0.0,-0.0891 0.2898 -0.0311,-0.809 0.009 -0.588,
+Interosseous border of tibia.t,aynala,margo_interosseus_tibiae,1418,tibia,sol,uc,0.0,0.0891 0.2898 -0.0311,0.809 0.009 -0.588,Sağdaki noktanın orta düzleme göre aynası
+Interosseous border of ulna.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Interosseous border of ulna.t,al,margo_interosseus_ulnae,1240,ulna,sag,uc,0.0,-0.2398 0.9674 -0.0104,-0.846 0.145 0.513,
+Interosseous border of ulna.t,aynala,margo_interosseus_ulnae,1240,ulna,sol,uc,0.0,0.2398 0.9674 -0.0104,0.846 0.145 0.513,Sağdaki noktanın orta düzleme göre aynası
+Interosseous crest of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Interosseous crest of fibula.t,al,crista_interossea_fibulae,1437,fibula,sag,uc,0.0,-0.0981 0.2158 -0.0483,0.824 0.051 -0.564,
+Interosseous crest of fibula.t,aynala,crista_interossea_fibulae,1437,fibula,sol,uc,0.0,0.0981 0.2158 -0.0483,-0.824 0.051 -0.564,Sağdaki noktanın orta düzleme göre aynası
+Intertrochanteric crest.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Intertrochanteric crest.t,al,crista_intertrochanterica,1369,femur,sag,uc,0.1,-0.1167 0.8104 -0.0358,0.205 -0.22 -0.954,
+Intertrochanteric crest.t,aynala,crista_intertrochanterica,1369,femur,sol,uc,0.1,0.1167 0.8104 -0.0358,-0.205 -0.22 -0.954,Sağdaki noktanın orta düzleme göre aynası
+Intertrochanteric line.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Intertrochanteric line.t,al,linea_intertrochanterica,1368,femur,sag,uc,0.0,-0.1038 0.8262 0.0022,0.105 -0.138 0.985,
+Intertrochanteric line.t,aynala,linea_intertrochanterica,1368,femur,sol,uc,0.0,0.1038 0.8262 0.0022,-0.105 -0.138 0.985,Sağdaki noktanın orta düzleme göre aynası
+Intertubercular sulcus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Intertubercular sulcus.t,al,sulcus_intertubercularis,1186,humerus,sag,uc,0.0,-0.1819 1.3832 -0.0119,-0.002 0.097 0.995,
+Intertubercular sulcus.t,aynala,sulcus_intertubercularis,1186,humerus,sol,uc,0.0,0.1819 1.3832 -0.0119,0.588 -0.104 0.802,Sağdaki noktanın orta düzleme göre aynası
+Intervertebral foramen.t,al,foramen_intervertebrale,1019,vertebra_l3,tek,uc,3.1,0.0131 1.0446 -0.0247,-0.524 -0.463 0.715,
+Intervertebral foramina.t,al,foramina_intervertebralia,1081,os_sacrum,tek,uc,2.9,-0.0102 0.9078 -0.0769,-0.19 0.544 -0.818,
+Intervertebral surface.t,disarida,,1013,,,,,,,"Konum belirsiz: çizginin ucu 5.4 mm, etiket 12.7 mm uzakta (sınır 5 mm)"
+Intrajugular process of occipital bone.t,disarida,,564,,,,,,,"Konum belirsiz: çizginin ucu 15.4 mm, etiket 5.2 mm uzakta (sınır 5 mm)"
+Ischial spine.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Ischial spine.t,al,spina_ischiadica,1343,os_coxae,sag,uc,0.0,-0.0427 0.8671 -0.052,0.704 0.133 -0.698,
+Ischial spine.t,aynala,spina_ischiadica,1343,os_coxae,sol,uc,0.0,0.0427 0.8671 -0.052,-0.704 0.133 -0.698,Sağdaki noktanın orta düzleme göre aynası
+Ischial tuberosity.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Ischial tuberosity.t,al,tuber_ischiadicum,1342,os_coxae,sag,uc,0.0,-0.0678 0.8151 -0.0474,-0.784 -0.444 -0.433,
+Ischial tuberosity.t,aynala,tuber_ischiadicum,1342,os_coxae,sol,uc,0.0,0.0678 0.8151 -0.0474,0.784 -0.444 -0.433,Sağdaki noktanın orta düzleme göre aynası
+Ischiopubic ramus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Ischiopubic ramus.t,al,ramus_ischiopubicus,1313,os_coxae,sag,uc,0.1,-0.0283 0.8077 0.0012,-0.826 -0.315 0.467,
+Ischiopubic ramus.t,aynala,ramus_ischiopubicus,1313,os_coxae,sol,uc,0.1,0.0283 0.8077 0.0012,0.826 -0.315 0.467,Sağdaki noktanın orta düzleme göre aynası
+Ischium.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Ischium.t,al,os_ischii,1339,os_coxae,sag,uc,0.0,-0.055 0.804 -0.0474,-0.04 -0.733 -0.679,
+Ischium.t,aynala,os_ischii,1339,os_coxae,sol,uc,0.0,0.055 0.804 -0.0474,0.04 -0.733 -0.679,Sağdaki noktanın orta düzleme göre aynası
+Jugular notch of occipital bone.t,disarida,,562,,,,,,,"Konum belirsiz: çizginin ucu 31.7 mm, etiket 9.0 mm uzakta (sınır 5 mm)"
+Jugular process.t,disarida,,563,,,,,,,"Konum belirsiz: çizginin ucu 22.3 mm, etiket 9.2 mm uzakta (sınır 5 mm)"
+Lamina of cricoid cartilage.t,disarida,,980,,,,,,,"Konum belirsiz: çizginin ucu 22.8 mm, etiket 16.1 mm uzakta (sınır 5 mm)"
+Lamina of thyroid cartilage.t,disarida,,971,,,,,,,"Konum belirsiz: çizginin ucu 22.0 mm, etiket 15.5 mm uzakta (sınır 5 mm)"
+Lamina of vertebral arch.t,disarida,,1017,,,,,,,"Konum belirsiz: çizginin ucu 8.0 mm, etiket 10.1 mm uzakta (sınır 5 mm)"
+Laryngeal cartilages.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Laryngeal prominence.t,disarida,,968,,,,,,,"Konum belirsiz: çizginin ucu 25.8 mm, etiket 14.9 mm uzakta (sınır 5 mm)"
+Lateral angle of scapula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral angle of scapula.t,al,angulus_lateralis_scapulae,1160,scapula,sag,uc,0.0,-0.1401 1.374 -0.0247,0.285 0.096 0.954,
+Lateral angle of scapula.t,aynala,angulus_lateralis_scapulae,1160,scapula,sol,uc,0.0,0.1401 1.374 -0.0247,-0.285 0.096 0.954,Sağdaki noktanın orta düzleme göre aynası
+Lateral border of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral border of humerus.t,al,margo_lateralis_humeri,1194,humerus,sag,uc,0.0,-0.2134 1.2197 -0.0435,-0.855 0.224 -0.468,
+Lateral border of humerus.t,aynala,margo_lateralis_humeri,1194,humerus,sol,uc,0.0,0.2134 1.2197 -0.0435,0.855 0.224 -0.468,Sağdaki noktanın orta düzleme göre aynası
+Lateral border of scapula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral border of scapula.t,al,margo_lateralis_scapulae,1166,scapula,sag,uc,0.0,-0.1304 1.3268 -0.0643,-0.029 -0.624 0.781,
+Lateral border of scapula.t,aynala,margo_lateralis_scapulae,1166,scapula,sol,uc,0.0,0.1304 1.3268 -0.0643,0.029 -0.624 0.781,Sağdaki noktanın orta düzleme göre aynası
+Lateral condyle of femur.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral condyle of femur.t,al,condylus_lateralis_ossis_femoris,1383,femur,sag,uc,0.0,-0.1002 0.4393 -0.0473,0.126 -0.827 -0.548,
+Lateral condyle of femur.t,aynala,condylus_lateralis_ossis_femoris,1383,femur,sol,uc,0.0,0.1002 0.4393 -0.0473,-0.126 -0.827 -0.548,Sağdaki noktanın orta düzleme göre aynası
+Lateral condyle of tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral condyle of tibia.t,al,condylus_lateralis_tibiae,1409,tibia,sag,uc,0.0,-0.1133 0.4219 -0.0287,-0.994 0.076 0.084,
+Lateral condyle of tibia.t,aynala,condylus_lateralis_tibiae,1409,tibia,sol,uc,0.0,0.1133 0.4219 -0.0287,0.994 0.076 0.084,Sağdaki noktanın orta düzleme göre aynası
+Lateral epicondyle of femur.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral epicondyle of femur.t,al,epicondylus_lateralis_ossis_femoris,1384,femur,sag,uc,0.0,-0.1156 0.4593 -0.0295,-0.979 0.118 0.167,
+Lateral epicondyle of femur.t,aynala,epicondylus_lateralis_ossis_femoris,1384,femur,sol,uc,0.0,0.1156 0.4593 -0.0295,0.979 0.118 0.167,Sağdaki noktanın orta düzleme göre aynası
+Lateral epicondyle of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral epicondyle of humerus.t,al,epicondylus_lateralis_humeri,1209,humerus,sag,uc,0.0,-0.2487 1.1129 -0.0439,-0.713 0.007 -0.702,
+Lateral epicondyle of humerus.t,aynala,epicondylus_lateralis_humeri,1209,humerus,sol,uc,0.0,0.2487 1.1129 -0.0439,0.713 0.007 -0.702,Sağdaki noktanın orta düzleme göre aynası
+Lateral intercondylar tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral intercondylar tubercle.t,al,tuberculum_intercondylare_laterale,1407,tibia,sag,uc,0.0,-0.0788 0.4315 -0.0396,0.175 0.855 -0.489,
+Lateral intercondylar tubercle.t,aynala,tuberculum_intercondylare_laterale,1407,tibia,sol,uc,0.0,0.0788 0.4315 -0.0396,-0.175 0.855 -0.489,Sağdaki noktanın orta düzleme göre aynası
+Lateral lip of linea aspera.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral lip of linea aspera.t,al,labium_laterale_lineae_asperae,1373,femur,sag,uc,0.1,-0.0931 0.5654 -0.0221,0.168 0.108 -0.98,
+Lateral lip of linea aspera.t,aynala,labium_laterale_lineae_asperae,1373,femur,sol,uc,0.1,0.0931 0.5654 -0.0221,-0.168 0.108 -0.98,Sağdaki noktanın orta düzleme göre aynası
+Lateral malleolar facet.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral malleolar facet.t,disarida,,1460,,,,,,,"Konum belirsiz: çizginin ucu 15.0 mm, etiket 20.8 mm uzakta (sınır 5 mm)"
+Lateral malleolus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral malleolus.t,al,malleolus_lateralis,1442,fibula,sag,uc,0.0,-0.1084 0.069 -0.0496,-0.989 -0.085 0.121,
+Lateral malleolus.t,aynala,malleolus_lateralis,1442,fibula,sol,uc,0.0,0.1084 0.069 -0.0496,0.989 -0.085 0.121,Sağdaki noktanın orta düzleme göre aynası
+Lateral mass.t,disarida,,1039,,,,,,,"Konum belirsiz: çizginin ucu 6.1 mm, etiket 11.9 mm uzakta (sınır 5 mm)"
+Lateral part of occipital bone.t,disarida,,556,,,,,,,"Konum belirsiz: çizginin ucu 25.0 mm, etiket 15.4 mm uzakta (sınır 5 mm)"
+Lateral part of sacrum.t,al,pars_lateralis_ossis_sacri,1076,os_sacrum,tek,uc,0.0,0.0573 0.9277 -0.0171,0.299 -0.571 0.764,
+Lateral part of transverse process.t,disarida,,1025,,,,,,,"Konum belirsiz: çizginin ucu 28.5 mm, etiket 19.9 mm uzakta (sınır 5 mm)"
+Lateral process of calcaneal tuberosity.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral process of calcaneal tuberosity.t,al,processus_lateralis_tuberis_calcanei,1471,calcaneus,sag,etiket,3.5,-0.0827 0.0125 -0.0719,-0.181 -0.9 -0.396,
+Lateral process of calcaneal tuberosity.t,aynala,processus_lateralis_tuberis_calcanei,1471,calcaneus,sol,etiket,3.5,0.0827 0.0125 -0.0719,0.181 -0.9 -0.396,Sağdaki noktanın orta düzleme göre aynası
+Lateral process of malleus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral process of malleus.t,al,processus_lateralis_mallei,886,malleus,sag,etiket,2.5,-0.05 1.581 -0.0046,-0.883 -0.049 -0.467,
+Lateral process of malleus.t,aynala,processus_lateralis_mallei,886,malleus,sol,etiket,2.5,0.05 1.581 -0.0046,0.883 -0.049 -0.467,Sağdaki noktanın orta düzleme göre aynası
+Lateral process of talus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral process of talus.t,disarida,,1461,,,,,,,"Konum belirsiz: çizginin ucu 26.1 mm, etiket 15.3 mm uzakta (sınır 5 mm)"
+Lateral pterygoid plate.t,disarida,,629,,,,,,,"Konum belirsiz: çizginin ucu 66.0 mm, etiket 16.4 mm uzakta (sınır 5 mm)"
+Lateral sacral crest.t,al,crista_sacralis_lateralis,1087,os_sacrum,tek,uc,0.0,0.0376 0.9182 -0.0764,0.226 0.194 -0.954,
+Lateral supracondylar line.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral supracondylar line.t,al,linea_supracondylaris_lateralis,1379,femur,sag,uc,0.0,-0.0557 0.4932 -0.0272,0.602 0.548 -0.581,
+Lateral supracondylar line.t,aynala,linea_supracondylaris_lateralis,1379,femur,sol,uc,0.0,0.0557 0.4932 -0.0272,-0.602 0.548 -0.581,Sağdaki noktanın orta düzleme göre aynası
+Lateral supracondylar ridge.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral supracondylar ridge.t,al,crista_supracondylaris_lateralis,1195,humerus,sag,uc,0.0,-0.2393 1.1357 -0.0505,-0.826 0.289 -0.483,
+Lateral supracondylar ridge.t,aynala,crista_supracondylaris_lateralis,1195,humerus,sol,uc,0.0,0.2393 1.1357 -0.0505,0.826 0.289 -0.483,Sağdaki noktanın orta düzleme göre aynası
+Lateral surface of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral surface of fibula.t,al,facies_lateralis_fibulae,1433,fibula,sag,uc,0.0,-0.1123 0.2767 -0.0429,-0.98 0.023 0.196,
+Lateral surface of fibula.t,aynala,facies_lateralis_fibulae,1433,fibula,sol,uc,0.0,0.1123 0.2767 -0.0429,0.98 0.023 0.196,Sağdaki noktanın orta düzleme göre aynası
+Lateral surface of radius.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral surface of radius.t,al,facies_lateralis_radii,1221,radius,sag,uc,0.1,-0.264 0.9823 -0.0148,-0.974 0.104 -0.204,
+Lateral surface of radius.t,aynala,facies_lateralis_radii,1221,radius,sol,uc,0.1,0.264 0.9823 -0.0148,0.974 0.104 -0.204,Sağdaki noktanın orta düzleme göre aynası
+Lateral surface of tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral surface of tibia.t,al,facies_lateralis_tibiae,1419,tibia,sag,uc,0.0,-0.0913 0.2779 -0.0189,-0.991 -0.034 0.131,
+Lateral surface of tibia.t,aynala,facies_lateralis_tibiae,1419,tibia,sol,uc,0.0,0.0913 0.2779 -0.0189,0.991 -0.034 0.131,Sağdaki noktanın orta düzleme göre aynası
+Lateral tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lateral tubercle.t,disarida,,1465,,,,,,,"Konum belirsiz: çizginin ucu 29.7 mm, etiket 14.1 mm uzakta (sınır 5 mm)"
+Lenticular process of incus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lenticular process of incus.t,al,processus_lenticularis_incudis,892,incus,sag,etiket,4.0,-0.0462 1.58 -0.0055,-0.775 -0.179 0.606,
+Lenticular process of incus.t,aynala,processus_lenticularis_incudis,892,incus,sol,etiket,4.0,0.0462 1.58 -0.0055,0.775 -0.179 0.606,Sağdaki noktanın orta düzleme göre aynası
+Lesser horn of hyoid bone.t,al,cornu_minus_ossis_hyoidei,878,os_hyoideum,tek,etiket,1.9,0.015 1.5053 0.0318,-0.2 0.972 0.123,
+Lesser pelvis.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Lesser sciatic foramen.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lesser sciatic foramen.t,disarida,,1345,,,,,,,"Konum belirsiz: çizginin ucu 15.5 mm, etiket 24.8 mm uzakta (sınır 5 mm)"
+Lesser sciatic notch.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lesser sciatic notch.t,al,incisura_ischiadica_minor,1344,os_coxae,sag,uc,0.0,-0.0541 0.8534 -0.0482,0.252 0.197 -0.947,
+Lesser sciatic notch.t,aynala,incisura_ischiadica_minor,1344,os_coxae,sol,uc,0.0,0.0541 0.8534 -0.0482,-0.252 0.197 -0.947,Sağdaki noktanın orta düzleme göre aynası
+Lesser trochanter.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lesser trochanter.t,al,trochanter_minor,1366,femur,sag,uc,0.0,-0.0898 0.7873 -0.0257,0.795 -0.433 -0.425,
+Lesser trochanter.t,aynala,trochanter_minor,1366,femur,sol,uc,0.0,0.0898 0.7873 -0.0257,-0.795 -0.433 -0.425,Sağdaki noktanın orta düzleme göre aynası
+Lesser tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lesser tubercle.t,al,tuberculum_minus,1185,humerus,sag,uc,0.0,-0.1671 1.3846 -0.0035,0.432 0.156 0.888,
+Lesser tubercle.t,aynala,tuberculum_minus,1185,humerus,sol,uc,0.0,0.1671 1.3846 -0.0035,-0.432 0.156 0.888,Sağdaki noktanın orta düzleme göre aynası
+Lesser wing.t,al,ala_minor,604,os_sphenoideum,tek,uc,1.4,-0.0231 1.5954 0.0381,0.505 0.171 0.846,
+Limbus of sphenoid.t,disarida,,587,,,,,,,"Konum belirsiz: çizginin ucu 7.6 mm, etiket 16.7 mm uzakta (sınır 5 mm)"
+Linea aspera.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Linea aspera.t,al,linea_aspera,1372,femur,sag,uc,0.0,-0.0968 0.658 -0.0175,0.348 0.06 -0.935,
+Linea aspera.t,aynala,linea_aspera,1372,femur,sol,uc,0.0,0.0968 0.658 -0.0175,-0.348 0.06 -0.935,Sağdaki noktanın orta düzleme göre aynası
+Linea terminalis.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Lingual surface of tooth.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lingual surface of tooth.t,disarida,,921,,,,,,,"Konum belirsiz: çizginin ucu 39.2 mm, etiket 8.3 mm uzakta (sınır 5 mm)"
+Long limb of incus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Long limb of incus.t,al,crus_longum_incudis,891,incus,sag,uc,3.4,-0.0451 1.5796 -0.0053,0.328 -0.894 0.304,
+Long limb of incus.t,aynala,crus_longum_incudis,891,incus,sol,uc,3.4,0.0451 1.5796 -0.0053,-0.328 -0.894 0.304,Sağdaki noktanın orta düzleme göre aynası
+Lumbar vertebrae.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Lunate surface.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Lunate surface.t,al,facies_lunata,1312,os_coxae,sag,uc,0.0,-0.0705 0.8802 -0.0119,-0.629 -0.697 0.343,
+Lunate surface.t,aynala,facies_lunata,1312,os_coxae,sol,uc,0.0,0.0705 0.8802 -0.0119,0.629 -0.697 0.343,Sağdaki noktanın orta düzleme göre aynası
+Malleolar fossa.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Malleolar fossa.t,al,fossa_malleoli_lateralis,1444,fibula,sag,uc,0.0,-0.0965 0.0669 -0.0574,0.766 -0.367 -0.528,
+Malleolar fossa.t,aynala,fossa_malleoli_lateralis,1444,fibula,sol,uc,0.0,0.0965 0.0669 -0.0574,-0.766 -0.367 -0.528,Sağdaki noktanın orta düzleme göre aynası
+Malleolar groove of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Malleolar groove of fibula.t,al,sulcus_malleolaris_fibulae,1445,fibula,sag,uc,0.0,-0.0976 0.0629 -0.0496,0.975 -0.115 -0.193,
+Malleolar groove of fibula.t,aynala,sulcus_malleolaris_fibulae,1445,fibula,sol,uc,0.0,0.0976 0.0629 -0.0496,-0.975 -0.115 -0.193,Sağdaki noktanın orta düzleme göre aynası
+Malleolar groove of tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Malleolar groove of tibia.t,al,sulcus_malleolaris_tibiae,1422,tibia,sag,uc,0.0,-0.0646 0.0981 -0.0542,0.689 0.181 -0.702,
+Malleolar groove of tibia.t,aynala,sulcus_malleolaris_tibiae,1422,tibia,sol,uc,0.0,0.0646 0.0981 -0.0542,-0.689 0.181 -0.702,Sağdaki noktanın orta düzleme göre aynası
+Mandibular dental arch.t,disarida,,903,,,,,,,"Konum belirsiz: çizginin ucu 46.2 mm, etiket 29.3 mm uzakta (sınır 5 mm)"
+Manubrium of sternum.t,disarida,,1130,,,,,,,Yapının kendi etiketi (manubrium_sterni); yapı zaten seçilebilir
+Mastoid angle of parietal bone.t,disarida,,518,,,,,,,"Konum belirsiz: çizginin ucu 63.6 mm, etiket 10.5 mm uzakta (sınır 5 mm)"
+Mastoid border of occipital bone.t,disarida,,566,,,,,,,"Konum belirsiz: çizginin ucu 36.1 mm, etiket 10.1 mm uzakta (sınır 5 mm)"
+Mastoid notch.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Mastoid notch.t,disarida,,647,,,,,,,"Konum belirsiz: çizginin ucu 28.9 mm, etiket 5.6 mm uzakta (sınır 5 mm)"
+Mastoid process.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Mastoid process.t,disarida,,644,,,,,,,"Konum belirsiz: çizginin ucu 38.2 mm, etiket 13.8 mm uzakta (sınır 5 mm)"
+Maxillary dental arch.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Maxillary dental arch.t,disarida,,902,,,,,,,"Konum belirsiz: çizginin ucu 52.5 mm, etiket 24.2 mm uzakta (sınır 5 mm)"
+Maxillary surface of greater wing.t,disarida,,615,,,,,,,"Konum belirsiz: çizginin ucu 29.0 mm, etiket 18.7 mm uzakta (sınır 5 mm)"
+Medial border of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial border of fibula.t,al,margo_medialis_fibulae,1439,fibula,sag,uc,0.0,-0.0994 0.2325 -0.0466,0.986 0.166 0.033,
+Medial border of fibula.t,aynala,margo_medialis_fibulae,1439,fibula,sol,uc,0.0,0.0994 0.2325 -0.0466,-0.986 0.166 0.033,Sağdaki noktanın orta düzleme göre aynası
+Medial border of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial border of humerus.t,al,margo_medialis_humeri,1198,humerus,sag,uc,0.0,-0.1931 1.233 -0.0333,0.993 -0.076 -0.089,
+Medial border of humerus.t,aynala,margo_medialis_humeri,1198,humerus,sol,uc,0.0,0.1931 1.233 -0.0333,-0.993 -0.076 -0.089,Sağdaki noktanın orta düzleme göre aynası
+Medial border of scapula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial border of scapula.t,al,margo_medialis_scapulae,1155,scapula,sag,uc,0.0,-0.0626 1.3286 -0.1066,0.813 0.021 -0.582,
+Medial border of scapula.t,aynala,margo_medialis_scapulae,1155,scapula,sol,uc,0.0,0.0626 1.3286 -0.1066,-0.813 0.021 -0.582,Sağdaki noktanın orta düzleme göre aynası
+Medial border of tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial border of tibia.t,al,margo_medialis_tibiae,1415,tibia,sag,uc,0.0,-0.0692 0.2158 -0.035,0.474 0.097 -0.875,
+Medial border of tibia.t,aynala,margo_medialis_tibiae,1415,tibia,sol,uc,0.0,0.0692 0.2158 -0.035,-0.474 0.097 -0.875,Sağdaki noktanın orta düzleme göre aynası
+Medial condyle of femur.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial condyle of femur.t,al,condylus_medialis_ossis_femoris,1380,femur,sag,uc,0.0,-0.0515 0.4346 -0.0472,0.005 -0.869 -0.494,
+Medial condyle of femur.t,aynala,condylus_medialis_ossis_femoris,1380,femur,sol,uc,0.0,0.0515 0.4346 -0.0472,-0.005 -0.869 -0.494,Sağdaki noktanın orta düzleme göre aynası
+Medial condyle of tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial condyle of tibia.t,al,condylus_medialis_tibiae,1408,tibia,sag,uc,0.0,-0.0401 0.4103 -0.0429,0.934 -0.333 -0.132,
+Medial condyle of tibia.t,aynala,condylus_medialis_tibiae,1408,tibia,sol,uc,0.0,0.0401 0.4103 -0.0429,-0.934 -0.333 -0.132,Sağdaki noktanın orta düzleme göre aynası
+Medial epicondyle of femur.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial epicondyle of femur.t,al,epicondylus_medialis_ossis_femoris,1381,femur,sag,uc,0.0,-0.0336 0.4518 -0.0349,0.999 -0.049 -0.017,
+Medial epicondyle of femur.t,aynala,epicondylus_medialis_ossis_femoris,1381,femur,sol,uc,0.0,0.0336 0.4518 -0.0349,-0.999 -0.049 -0.017,Sağdaki noktanın orta düzleme göre aynası
+Medial epicondyle of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial epicondyle of humerus.t,al,epicondylus_medialis_humeri,1207,humerus,sag,uc,0.0,-0.184 1.1098 -0.0361,0.959 0.283 -0.029,
+Medial epicondyle of humerus.t,aynala,epicondylus_medialis_humeri,1207,humerus,sol,uc,0.0,0.184 1.1098 -0.0361,-0.959 0.283 -0.029,Sağdaki noktanın orta düzleme göre aynası
+Medial intercondylar tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial intercondylar tubercle.t,al,tuberculum_intercondylare_mediale,1406,tibia,sag,uc,0.0,-0.0665 0.4315 -0.0412,0.115 0.961 -0.25,
+Medial intercondylar tubercle.t,aynala,tuberculum_intercondylare_mediale,1406,tibia,sol,uc,0.0,0.0665 0.4315 -0.0412,-0.115 0.961 -0.25,Sağdaki noktanın orta düzleme göre aynası
+Medial lip of linea aspera.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial lip of linea aspera.t,al,labium_mediale_lineae_asperae,1374,femur,sag,uc,0.0,-0.0785 0.5574 -0.0175,0.304 0.153 -0.94,
+Medial lip of linea aspera.t,aynala,labium_mediale_lineae_asperae,1374,femur,sol,uc,0.0,0.0785 0.5574 -0.0175,-0.304 0.153 -0.94,Sağdaki noktanın orta düzleme göre aynası
+Medial malleolar facet.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial malleolar facet.t,disarida,,1462,,,,,,,"Konum belirsiz: çizginin ucu 14.3 mm, etiket 13.3 mm uzakta (sınır 5 mm)"
+Medial malleolus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial malleolus.t,al,malleolus_medialis,1421,tibia,sag,uc,0.0,-0.046 0.0896 -0.0372,0.977 0.183 0.113,
+Medial malleolus.t,aynala,malleolus_medialis,1421,tibia,sol,uc,0.0,0.046 0.0896 -0.0372,-0.977 0.183 0.113,Sağdaki noktanın orta düzleme göre aynası
+Medial process of calcaneal tuberosity.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial process of calcaneal tuberosity.t,disarida,,1470,,,,,,,"Konum belirsiz: çizginin ucu 32.4 mm, etiket 7.2 mm uzakta (sınır 5 mm)"
+Medial pterygoid plate.t,disarida,,630,,,,,,,"Konum belirsiz: çizginin ucu 59.8 mm, etiket 8.3 mm uzakta (sınır 5 mm)"
+Medial supracondylar line.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial supracondylar line.t,al,linea_supracondylaris_medialis,1378,femur,sag,uc,0.0,-0.1025 0.4915 -0.0289,-0.733 0.43 -0.527,
+Medial supracondylar line.t,aynala,linea_supracondylaris_medialis,1378,femur,sol,uc,0.0,0.1025 0.4915 -0.0289,0.733 0.43 -0.527,Sağdaki noktanın orta düzleme göre aynası
+Medial supracondylar ridge.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial supracondylar ridge.t,al,crista_supracondylaris_medialis,1199,humerus,sag,uc,0.0,-0.194 1.1226 -0.0367,0.89 0.442 -0.107,
+Medial supracondylar ridge.t,aynala,crista_supracondylaris_medialis,1199,humerus,sol,uc,0.0,0.194 1.1226 -0.0367,-0.89 0.442 -0.107,Sağdaki noktanın orta düzleme göre aynası
+Medial surface of arytenoid cartilage.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial surface of arytenoid cartilage.t,al,facies_medialis_cartilaginis_arytenoideae,993,cartilago_arytenoidea,sag,etiket,3.9,-0.0029 1.4742 0.0074,0.988 0.155 0.026,
+Medial surface of arytenoid cartilage.t,aynala,facies_medialis_cartilaginis_arytenoideae,993,cartilago_arytenoidea,sol,etiket,3.9,0.0029 1.4742 0.0074,-0.988 0.155 0.026,Sağdaki noktanın orta düzleme göre aynası
+Medial surface of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial surface of fibula.t,al,facies_medialis_fibulae,1435,fibula,sag,uc,0.1,-0.1037 0.3224 -0.045,0.986 -0.01 0.164,
+Medial surface of fibula.t,aynala,facies_medialis_fibulae,1435,fibula,sol,uc,0.1,0.1037 0.3224 -0.045,-0.986 -0.01 0.164,Sağdaki noktanın orta düzleme göre aynası
+Medial surface of tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial surface of tibia.t,al,facies_medialis_tibiae,1414,tibia,sag,uc,0.0,-0.0731 0.3442 -0.0078,0.763 -0.115 0.636,
+Medial surface of tibia.t,aynala,facies_medialis_tibiae,1414,tibia,sol,uc,0.0,0.0731 0.3442 -0.0078,-0.763 -0.115 0.636,Sağdaki noktanın orta düzleme göre aynası
+Medial surface of ulna.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial surface of ulna.t,al,facies_medialis_ulnae,1243,ulna,sag,uc,0.0,-0.2227 1.0329 -0.0382,0.981 -0.147 -0.124,
+Medial surface of ulna.t,aynala,facies_medialis_ulnae,1243,ulna,sol,uc,0.0,0.2227 1.0329 -0.0382,-0.981 -0.147 -0.124,Sağdaki noktanın orta düzleme göre aynası
+Medial tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Medial tubercle.t,disarida,,1466,,,,,,,"Konum belirsiz: çizginin ucu 37.4 mm, etiket 25.4 mm uzakta (sınır 5 mm)"
+Median sacral crest.t,al,crista_sacralis_mediana,1084,os_sacrum,tek,uc,0.0,0 0.9351 -0.0779,-0.33 0.194 -0.924,
+Mental foramen.t,disarida,,845,,,,,,,"Konum belirsiz: çizginin ucu 51.7 mm, etiket 29.6 mm uzakta (sınır 5 mm)"
+Mental protuberance.t,disarida,,840,,,,,,,"Konum belirsiz: çizginin ucu 55.2 mm, etiket 31.2 mm uzakta (sınır 5 mm)"
+Mental tubercle.t,al,tuberculum_mentale,841,mandibula,tek,etiket,4.4,0.0057 1.4963 0.0766,0.067 -0.786 0.614,
+Mesial surface of tooth.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Mesial surface of tooth.t,disarida,,923,,,,,,,"Konum belirsiz: çizginin ucu 40.5 mm, etiket 8.3 mm uzakta (sınır 5 mm)"
+Metacarpal base.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Metacarpal base.t,disarida,,1266,,,,,,,"Konum belirsiz: çizginin ucu 44.7 mm, etiket 37.1 mm uzakta (sınır 5 mm)"
+Metacarpal bones.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Metatarsal bones.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Middle facet for calcaneus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Middle facet for calcaneus.t,disarida,,1455,,,,,,,"Konum belirsiz: çizginin ucu 32.4 mm, etiket 6.2 mm uzakta (sınır 5 mm)"
+Muscular process.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Muscular process.t,al,processus_muscularis,987,cartilago_arytenoidea,sag,etiket,3.2,-0.0079 1.4746 0.0046,-0.929 0.037 -0.368,
+Muscular process.t,aynala,processus_muscularis,987,cartilago_arytenoidea,sol,etiket,3.2,0.0079 1.4746 0.0046,0.929 0.037 -0.368,Sağdaki noktanın orta düzleme göre aynası
+Mylohyoid line.t,disarida,,848,,,,,,,"Konum belirsiz: çizginin ucu 28.1 mm, etiket 20.2 mm uzakta (sınır 5 mm)"
+Nasal cartilages.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Nasal margin of frontal bone.t,disarida,,540,,,,,,,"Konum belirsiz: çizginin ucu 46.5 mm, etiket 18.1 mm uzakta (sınır 5 mm)"
+Nasal part of frontal bone.t,disarida,,538,,,,,,,"Konum belirsiz: çizginin ucu 74.0 mm, etiket 22.0 mm uzakta (sınır 5 mm)"
+Nasal spine of frontal bone.t,disarida,,539,,,,,,,"Konum belirsiz: çizginin ucu 37.6 mm, etiket 15.6 mm uzakta (sınır 5 mm)"
+Navicular articular surface.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Navicular articular surface.t,disarida,,1450,,,,,,,"Konum belirsiz: çizginin ucu 40.4 mm, etiket 22.5 mm uzakta (sınır 5 mm)"
+Neck of femur.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Neck of femur.t,al,collum_ossis_femoris,1363,femur,sag,uc,0.0,-0.083 0.8338 -0.0025,0.571 -0.634 0.521,
+Neck of femur.t,aynala,collum_ossis_femoris,1363,femur,sol,uc,0.0,0.083 0.8338 -0.0025,-0.571 -0.634 0.521,Sağdaki noktanın orta düzleme göre aynası
+Neck of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Neck of fibula.t,al,collum_fibulae,1431,fibula,sag,uc,0.0,-0.1155 0.3805 -0.0407,-0.805 -0.225 0.549,
+Neck of fibula.t,aynala,collum_fibulae,1431,fibula,sol,uc,0.0,0.1155 0.3805 -0.0407,0.805 -0.225 0.549,Sağdaki noktanın orta düzleme göre aynası
+Neck of malleus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Neck of malleus.t,al,collum_mallei,885,malleus,sag,etiket,1.9,-0.05 1.5811 -0.0046,-0.871 0.457 0.182,
+Neck of malleus.t,aynala,collum_mallei,885,malleus,sol,etiket,1.9,0.05 1.5811 -0.0046,0.871 0.457 0.182,Sağdaki noktanın orta düzleme göre aynası
+Neck of radius.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Neck of radius.t,al,collum_radii,1214,radius,sag,uc,0.0,-0.2463 1.0748 -0.0253,-0.995 -0.047 0.092,
+Neck of radius.t,aynala,collum_radii,1214,radius,sol,uc,0.0,0.2463 1.0748 -0.0253,0.995 -0.047 0.092,Sağdaki noktanın orta düzleme göre aynası
+Neck of rib.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Neck of rib.t,disarida,,1122,,,,,,,"Konum belirsiz: çizginin ucu 52.6 mm, etiket 15.6 mm uzakta (sınır 5 mm)"
+Neck of scapula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Neck of scapula.t,al,collum_scapulae,1165,scapula,sag,uc,0.0,-0.1484 1.3552 -0.0451,-0.602 -0.647 0.468,
+Neck of scapula.t,aynala,collum_scapulae,1165,scapula,sol,uc,0.0,0.1484 1.3552 -0.0451,0.602 -0.647 0.468,Sağdaki noktanın orta düzleme göre aynası
+Neck of talus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Neck of talus.t,disarida,,1454,,,,,,,"Konum belirsiz: çizginin ucu 28.4 mm, etiket 15.6 mm uzakta (sınır 5 mm)"
+Neck of tooth.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Neck of tooth.t,disarida,,926,,,,,,,"Konum belirsiz: çizginin ucu 40.7 mm, etiket 9.2 mm uzakta (sınır 5 mm)"
+Neurocranium.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Oblique line of mandible.t,disarida,,846,,,,,,,"Konum belirsiz: çizginin ucu 47.1 mm, etiket 31.5 mm uzakta (sınır 5 mm)"
+Oblique line of thyroid cartilage.t,disarida,,974,,,,,,,"Konum belirsiz: çizginin ucu 27.0 mm, etiket 17.7 mm uzakta (sınır 5 mm)"
+Oblong fovea.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Oblong fovea.t,al,fovea_oblonga,991,cartilago_arytenoidea,sag,uc,4.1,-0.0074 1.4742 0.0057,-0.214 -0.858 0.466,
+Oblong fovea.t,aynala,fovea_oblonga,991,cartilago_arytenoidea,sol,uc,4.1,0.0074 1.4742 0.0057,0.214 -0.858 0.466,Sağdaki noktanın orta düzleme göre aynası
+Obturator crest.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Obturator crest.t,al,crista_obturatoria,1354,os_coxae,sag,uc,0.0,-0.0532 0.85 0.0196,0.014 -0.961 -0.277,
+Obturator crest.t,aynala,crista_obturatoria,1354,os_coxae,sol,uc,0.0,0.0532 0.85 0.0196,-0.014 -0.961 -0.277,Sağdaki noktanın orta düzleme göre aynası
+Obturator foramen.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Obturator foramen.t,disarida,,1314,,,,,,,"Konum belirsiz: çizginin ucu 15.2 mm, etiket 15.7 mm uzakta (sınır 5 mm)"
+Obturator groove.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Obturator groove.t,al,sulcus_obturatorius,1355,os_coxae,sag,uc,0.0,-0.0498 0.8533 0.0143,0.818 -0.357 -0.451,
+Obturator groove.t,aynala,sulcus_obturatorius,1355,os_coxae,sol,uc,0.0,0.0498 0.8533 0.0143,-0.818 -0.357 -0.451,Sağdaki noktanın orta düzleme göre aynası
+Occipital angle of parietal bone.t,disarida,,516,,,,,,,"Konum belirsiz: çizginin ucu 54.7 mm, etiket 33.0 mm uzakta (sınır 5 mm)"
+Occipital border of parietal bone.t,disarida,,511,,,,,,,"Konum belirsiz: çizginin ucu 60.2 mm, etiket 27.9 mm uzakta (sınır 5 mm)"
+Occipital condyle.t,al,condylus_occipitalis,557,os_occipitale,tek,etiket,4.7,-0.0225 1.5524 -0.0175,-0.018 -0.984 0.177,
+Occipital margin of temporal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Occipital margin of temporal bone.t,disarida,,643,,,,,,,"Konum belirsiz: çizginin ucu 44.1 mm, etiket 22.5 mm uzakta (sınır 5 mm)"
+Occipital plane.t,disarida,,573,,,,,,,"Konum belirsiz: çizginin ucu 35.8 mm, etiket 14.1 mm uzakta (sınır 5 mm)"
+Occlusal surface of tooth.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Occlusal surface of tooth.t,al,facies_occlusalis_dentis,916,dens_molaris_primus_inferior,sag,uc,3.6,-0.0232 1.5142 0.0562,0.501 -0.725 0.472,
+Occlusal surface of tooth.t,aynala,facies_occlusalis_dentis,916,dens_molaris_primus_inferior,sol,uc,3.6,0.0232 1.5142 0.0562,-0.501 -0.725 0.472,Sağdaki noktanın orta düzleme göre aynası
+Olecranon fossa.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Olecranon fossa.t,al,fossa_olecrani,1204,humerus,sag,uc,0.0,-0.217 1.1118 -0.0394,0.418 0.226 -0.88,
+Olecranon fossa.t,aynala,fossa_olecrani,1204,humerus,sol,uc,0.0,0.217 1.1118 -0.0394,-0.418 0.226 -0.88,Sağdaki noktanın orta düzleme göre aynası
+Olecranon.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Olecranon.t,al,olecranon,1231,ulna,sag,uc,0.0,-0.2147 1.1052 -0.0553,0.078 0.618 -0.782,
+Olecranon.t,aynala,olecranon,1231,ulna,sol,uc,0.0,0.2147 1.1052 -0.0553,-0.078 0.618 -0.782,Sağdaki noktanın orta düzleme göre aynası
+Opening of frontal sinus.t,disarida,,550,,,,,,,"Konum belirsiz: çizginin ucu 38.8 mm, etiket 12.8 mm uzakta (sınır 5 mm)"
+Optic canal.t,disarida,,605,,,,,,,"Konum belirsiz: çizginin ucu 12.1 mm, etiket 7.2 mm uzakta (sınır 5 mm)"
+Orbital part of frontal bone.t,disarida,,541,,,,,,,"Konum belirsiz: çizginin ucu 68.4 mm, etiket 21.1 mm uzakta (sınır 5 mm)"
+Orbital plate of frontal bone.t,disarida,,542,,,,,,,"Konum belirsiz: çizginin ucu 10.3 mm, etiket 11.4 mm uzakta (sınır 5 mm)"
+Orbital surface of frontal bone.t,disarida,,543,,,,,,,"Konum belirsiz: çizginin ucu 62.2 mm, etiket 10.8 mm uzakta (sınır 5 mm)"
+Orbital surface of greater wing.t,disarida,,616,,,,,,,"Konum belirsiz: çizginin ucu 14.7 mm, etiket 6.6 mm uzakta (sınır 5 mm)"
+Outer lip of iliac crest.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Outer lip of iliac crest.t,al,labium_externum_cristae_iliacae,1323,os_coxae,sag,uc,0.0,-0.1144 1.0041 -0.015,-0.772 0.173 -0.612,
+Outer lip of iliac crest.t,aynala,labium_externum_cristae_iliacae,1323,os_coxae,sol,uc,0.0,0.1144 1.0041 -0.015,0.772 0.173 -0.612,Sağdaki noktanın orta düzleme göre aynası
+Parietal eminence.t,disarida,,510,,,,,,,"Konum belirsiz: çizginin ucu 18.7 mm, etiket 21.3 mm uzakta (sınır 5 mm)"
+Parietal foramen.t,disarida,,519,,,,,,,"Konum belirsiz: çizginin ucu 5.5 mm, etiket 15.6 mm uzakta (sınır 5 mm)"
+Parietal margin of frontal bone.t,disarida,,532,,,,,,,"Konum belirsiz: çizginin ucu 5.1 mm, etiket 15.0 mm uzakta (sınır 5 mm)"
+Parietal margin of greater wing.t,disarida,,619,,,,,,,"Konum belirsiz: çizginin ucu 24.7 mm, etiket 18.5 mm uzakta (sınır 5 mm)"
+Pars interarticularis of vertebral arch.t,disarida,,1018,,,,,,,"Konum belirsiz: çizginin ucu 45.2 mm, etiket 35.9 mm uzakta (sınır 5 mm)"
+Patellar surface of femur.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Patellar surface of femur.t,al,facies_patellaris_ossis_femoris,1386,femur,sag,uc,0.0,-0.081 0.4499 -0.0041,0.302 -0.606 0.736,
+Patellar surface of femur.t,aynala,facies_patellaris_ossis_femoris,1386,femur,sol,uc,0.0,0.081 0.4499 -0.0041,-0.302 -0.606 0.736,Sağdaki noktanın orta düzleme göre aynası
+Pecten pubis.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Pecten pubis.t,al,pecten_ossis_pubis,1353,os_coxae,sag,uc,0.0,-0.0488 0.8708 0.0262,0.108 0.694 0.712,
+Pecten pubis.t,aynala,pecten_ossis_pubis,1353,os_coxae,sol,uc,0.0,0.0488 0.8708 0.0262,-0.108 0.694 0.712,Sağdaki noktanın orta düzleme göre aynası
+Pectineal line of femur.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Pectineal line of femur.t,al,linea_pectinea,1375,femur,sag,uc,0.1,-0.1026 0.7666 -0.021,0.593 -0.111 -0.798,
+Pectineal line of femur.t,aynala,linea_pectinea,1375,femur,sol,uc,0.1,0.1026 0.7666 -0.021,-0.593 -0.111 -0.798,Sağdaki noktanın orta düzleme göre aynası
+Pectoral girdle.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Pedicle of vertebral arch.t,disarida,,1016,,,,,,,"Konum belirsiz: çizginin ucu 24.8 mm, etiket 13.5 mm uzakta (sınır 5 mm)"
+Pelvic cavity.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Pelvic girdle.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Pelvic inlet.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Pelvic outlet.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Pelvic surface of sacrum.t,al,facies_pelvica_ossis_sacri,1079,os_sacrum,tek,uc,0.0,0.0037 0.9218 -0.0529,0.136 -0.806 0.577,
+Petrous part of temporal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Petrous part of temporal bone.t,disarida,,642,,,,,,,"Konum belirsiz: çizginin ucu 6.3 mm, etiket 8.8 mm uzakta (sınır 5 mm)"
+Phalanges of foot.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Phalanges of hand.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Pharyngeal tubercle.t,al,tuberculum_pharyngeum,555,os_occipitale,tek,etiket,4.5,0 1.5667 0.0024,0.005 -0.756 0.654,
+Popliteal surface of femur.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Popliteal surface of femur.t,al,facies_poplitea_ossis_femoris,1377,femur,sag,uc,0.0,-0.0819 0.5051 -0.027,0.302 0.139 -0.943,
+Popliteal surface of femur.t,aynala,facies_poplitea_ossis_femoris,1377,femur,sol,uc,0.0,0.0819 0.5051 -0.027,-0.302 0.139 -0.943,Sağdaki noktanın orta düzleme göre aynası
+Posterior arch of atlas.t,disarida,,1046,,,,,,,"Konum belirsiz: çizginin ucu 40.2 mm, etiket 10.4 mm uzakta (sınır 5 mm)"
+Posterior articular facet of dens axis.t,disarida,,1054,,,,,,,"Konum belirsiz: çizginin ucu 17.2 mm, etiket 17.2 mm uzakta (sınır 5 mm)"
+Posterior border of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior border of fibula.t,al,margo_posterior_fibulae,1441,fibula,sag,uc,0.0,-0.1003 0.1519 -0.0568,-0.042 0.046 -0.998,
+Posterior border of fibula.t,aynala,margo_posterior_fibulae,1441,fibula,sol,uc,0.0,0.1003 0.1519 -0.0568,-0.751 0.13 -0.648,Sağdaki noktanın orta düzleme göre aynası
+Posterior border of radius.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior border of radius.t,al,margo_posterior_radii,1220,radius,sag,uc,1.1,-0.2691 0.8932 -0.0026,0.163 -0.227 -0.96,
+Posterior border of radius.t,aynala,margo_posterior_radii,1220,radius,sol,uc,1.1,0.2691 0.8932 -0.0026,-0.163 -0.227 -0.96,Sağdaki noktanın orta düzleme göre aynası
+Posterior border of ulna.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior border of ulna.t,al,margo_posterior_ulnae,1242,ulna,sag,uc,0.0,-0.2393 0.9002 -0.0016,-0.255 -0.22 -0.942,
+Posterior border of ulna.t,aynala,margo_posterior_ulnae,1242,ulna,sol,uc,0.0,0.2393 0.9002 -0.0016,0.255 -0.22 -0.942,Sağdaki noktanın orta düzleme göre aynası
+Posterior calcaneal articular facet.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior calcaneal articular facet.t,disarida,,1467,,,,,,,"Konum belirsiz: çizginin ucu 30.4 mm, etiket 9.0 mm uzakta (sınır 5 mm)"
+Posterior clinoid process.t,disarida,,595,,,,,,,"Konum belirsiz: çizginin ucu 21.7 mm, etiket 17.3 mm uzakta (sınır 5 mm)"
+Posterior gluteal line.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior gluteal line.t,al,linea_glutea_posterior,1334,os_coxae,sag,uc,0.0,-0.0651 0.9539 -0.0703,-0.985 -0.169 -0.045,
+Posterior gluteal line.t,aynala,linea_glutea_posterior,1334,os_coxae,sol,uc,0.0,0.0651 0.9539 -0.0703,0.985 -0.169 -0.045,Sağdaki noktanın orta düzleme göre aynası
+Posterior inferior iliac spine.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior inferior iliac spine.t,al,spina_iliaca_posterior_inferior,1330,os_coxae,sag,uc,0.0,-0.0472 0.916 -0.058,0.463 -0.517 -0.72,
+Posterior inferior iliac spine.t,aynala,spina_iliaca_posterior_inferior,1330,os_coxae,sol,uc,0.0,0.0472 0.916 -0.058,-0.463 -0.517 -0.72,Sağdaki noktanın orta düzleme göre aynası
+Posterior intercondylar area.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior intercondylar area.t,al,area_intercondylaris_posterior,1404,tibia,sag,uc,0.0,-0.0716 0.4237 -0.048,0.191 0.539 -0.82,
+Posterior intercondylar area.t,aynala,area_intercondylaris_posterior,1404,tibia,sol,uc,0.0,0.0716 0.4237 -0.048,-0.191 0.539 -0.82,Sağdaki noktanın orta düzleme göre aynası
+Posterior limb of stapes.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior limb of stapes.t,al,crus_posterius_stapedis,899,stapes,sag,etiket,1.1,-0.0428 1.5803 -0.0056,0.341 -0.939 -0.039,
+Posterior limb of stapes.t,aynala,crus_posterius_stapedis,899,stapes,sol,etiket,1.1,0.0428 1.5803 -0.0056,-0.341 -0.939 -0.039,Sağdaki noktanın orta düzleme göre aynası
+Posterior malleolus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior malleolus.t,al,malleolus_posterior,1424,tibia,sag,uc,0.0,-0.0769 0.089 -0.0592,0.227 -0.174 -0.958,
+Posterior malleolus.t,aynala,malleolus_posterior,1424,tibia,sol,uc,0.0,0.0769 0.089 -0.0592,-0.227 -0.174 -0.958,Sağdaki noktanın orta düzleme göre aynası
+Posterior process of talus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior process of talus.t,disarida,,1463,,,,,,,"Konum belirsiz: çizginin ucu 38.6 mm, etiket 23.3 mm uzakta (sınır 5 mm)"
+Posterior sacral foramina.t,disarida,,1085,,,,,,,"Konum belirsiz: çizginin ucu 5.6 mm, etiket 27.8 mm uzakta (sınır 5 mm)"
+Posterior superior iliac spine.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior superior iliac spine.t,al,spina_iliaca_posterior_superior,1329,os_coxae,sag,uc,0.1,-0.0383 0.9491 -0.0819,0.519 -0.291 -0.804,
+Posterior superior iliac spine.t,aynala,spina_iliaca_posterior_superior,1329,os_coxae,sol,uc,0.1,0.0383 0.9491 -0.0819,-0.519 -0.291 -0.804,Sağdaki noktanın orta düzleme göre aynası
+Posterior surface of arytenoid cartilage.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior surface of arytenoid cartilage.t,disarida,,994,,,,,,,"Konum belirsiz: çizginin ucu 5.8 mm, etiket 5.3 mm uzakta (sınır 5 mm)"
+Posterior surface of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior surface of fibula.t,al,facies_posterior_fibulae,1440,fibula,sag,uc,0.0,-0.0968 0.1193 -0.058,0.17 0.029 -0.985,
+Posterior surface of fibula.t,aynala,facies_posterior_fibulae,1440,fibula,sol,uc,0.0,0.0968 0.1193 -0.058,-0.17 0.029 -0.985,Sağdaki noktanın orta düzleme göre aynası
+Posterior surface of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior surface of humerus.t,al,facies_posterior_humeri,1196,humerus,sag,uc,0.0,-0.2102 1.1912 -0.0501,0.077 0.07 -0.995,
+Posterior surface of humerus.t,aynala,facies_posterior_humeri,1196,humerus,sol,uc,0.0,0.2102 1.1912 -0.0501,-0.077 0.07 -0.995,Sağdaki noktanın orta düzleme göre aynası
+Posterior surface of petrous part.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior surface of petrous part.t,disarida,,669,,,,,,,"Konum belirsiz: çizginin ucu 10.0 mm, etiket 16.0 mm uzakta (sınır 5 mm)"
+Posterior surface of radius.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior surface of radius.t,al,facies_posterior_radii,1219,radius,sag,uc,0.6,-0.2532 0.9943 -0.0225,0.122 -0.118 -0.985,
+Posterior surface of radius.t,aynala,facies_posterior_radii,1219,radius,sol,uc,0.6,0.2532 0.9943 -0.0225,-0.122 -0.118 -0.985,Sağdaki noktanın orta düzleme göre aynası
+Posterior surface of scapula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior surface of scapula.t,al,facies_posterior_scapulae,1146,scapula,sag,uc,0.0,-0.1015 1.3485 -0.0838,-0.52 0.22 -0.825,
+Posterior surface of scapula.t,aynala,facies_posterior_scapulae,1146,scapula,sol,uc,0.0,0.1015 1.3485 -0.0838,0.52 0.22 -0.825,Sağdaki noktanın orta düzleme göre aynası
+Posterior surface of tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior surface of tibia.t,al,facies_posterior_tibiae,1416,tibia,sag,uc,0.0,-0.0791 0.1898 -0.0381,-0.205 0.074 -0.976,
+Posterior surface of tibia.t,aynala,facies_posterior_tibiae,1416,tibia,sol,uc,0.0,0.0791 0.1898 -0.0381,0.205 0.074 -0.976,Sağdaki noktanın orta düzleme göre aynası
+Posterior surface of ulna.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posterior surface of ulna.t,al,facies_posterior_ulnae,1241,ulna,sag,uc,0.0,-0.2336 0.941 -0.0135,-0.23 -0.263 -0.937,
+Posterior surface of ulna.t,aynala,facies_posterior_ulnae,1241,ulna,sol,uc,0.0,0.2336 0.941 -0.0135,0.23 -0.263 -0.937,Sağdaki noktanın orta düzleme göre aynası
+Posterior teeth.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Posterior tubercle of atlas.t,disarida,,1049,,,,,,,"Konum belirsiz: çizginin ucu 44.1 mm, etiket 23.4 mm uzakta (sınır 5 mm)"
+Posterior tubercle of transverse process.t,disarida,,1036,,,,,,,"Konum belirsiz: çizginin ucu 34.9 mm, etiket 12.0 mm uzakta (sınır 5 mm)"
+Posteromedial surface of fibula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Posteromedial surface of fibula.t,al,facies_posteromedialis_fibulae,1438,fibula,sag,uc,0.0,-0.0975 0.1454 -0.0518,0.942 0.147 -0.301,
+Posteromedial surface of fibula.t,aynala,facies_posteromedialis_fibulae,1438,fibula,sol,uc,0.0,0.0975 0.1454 -0.0518,-0.942 0.147 -0.301,Sağdaki noktanın orta düzleme göre aynası
+Promontory.t,al,promontorium,1073,os_sacrum,tek,uc,0.0,0 0.9459 -0.0041,-0.002 -0.652 0.758,
+Pronator tuberosity.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Pronator tuberosity.t,al,tuberositas_pronatoria,1222,radius,sag,uc,0.1,-0.2626 0.9898 -0.0175,-0.974 0.104 -0.204,
+Pronator tuberosity.t,aynala,tuberositas_pronatoria,1222,radius,sol,uc,0.1,0.2626 0.9898 -0.0175,0.974 0.104 -0.204,Sağdaki noktanın orta düzleme göre aynası
+Pterygoid canal.t,disarida,,639,,,,,,,"Konum belirsiz: çizginin ucu 48.4 mm, etiket 17.7 mm uzakta (sınır 5 mm)"
+Pterygoid fossa.t,disarida,,632,,,,,,,"Konum belirsiz: çizginin ucu 38.7 mm, etiket 5.1 mm uzakta (sınır 5 mm)"
+Pterygoid hamulus.t,disarida,,637,,,,,,,"Konum belirsiz: çizginin ucu 58.2 mm, etiket 19.0 mm uzakta (sınır 5 mm)"
+Pterygoid notch.t,disarida,,631,,,,,,,"Konum belirsiz: çizginin ucu 47.3 mm, etiket 15.3 mm uzakta (sınır 5 mm)"
+Pterygoid process.t,disarida,,628,,,,,,,"Konum belirsiz: çizginin ucu 49.6 mm, etiket 35.7 mm uzakta (sınır 5 mm)"
+Pterygospinous process.t,disarida,,640,,,,,,,"Konum belirsiz: çizginin ucu 53.6 mm, etiket 10.1 mm uzakta (sınır 5 mm)"
+Pubic arch.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Pubic crest.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Pubic crest.t,al,crista_pubica,1350,os_coxae,sag,uc,0.0,-0.0242 0.8513 0.0492,-0.387 0.706 0.593,
+Pubic crest.t,aynala,crista_pubica,1350,os_coxae,sol,uc,0.0,0.0242 0.8513 0.0492,0.387 0.706 0.593,Sağdaki noktanın orta düzleme göre aynası
+Pubic tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Pubic tubercle.t,al,tuberculum_pubicum,1348,os_coxae,sag,uc,0.0,-0.0322 0.8472 0.0437,-0.764 0.065 0.642,
+Pubic tubercle.t,aynala,tuberculum_pubicum,1348,os_coxae,sol,uc,0.0,0.0322 0.8472 0.0437,0.764 0.065 0.642,Sağdaki noktanın orta düzleme göre aynası
+Pubis.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Pubis.t,al,os_pubis,1346,os_coxae,sag,uc,0.0,-0.0049 0.8408 0.0403,0.878 -0.346 0.329,
+Pubis.t,aynala,os_pubis,1346,os_coxae,sol,uc,0.0,0.0049 0.8408 0.0403,-0.878 -0.346 0.329,Sağdaki noktanın orta düzleme göre aynası
+Quadrate tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Quadrate tubercle.t,al,tuberculum_quadratum,1370,femur,sag,uc,0.0,-0.117 0.8206 -0.0386,0.09 -0.008 -0.996,
+Quadrate tubercle.t,aynala,tuberculum_quadratum,1370,femur,sol,uc,0.0,0.117 0.8206 -0.0386,-0.09 -0.008 -0.996,Sağdaki noktanın orta düzleme göre aynası
+Radial fossa.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Radial fossa.t,al,fossa_radialis,1206,humerus,sag,uc,0.0,-0.2301 1.1188 -0.0365,-0.417 0.131 0.899,
+Radial fossa.t,aynala,fossa_radialis,1206,humerus,sol,uc,0.0,0.2301 1.1188 -0.0365,0.417 0.131 0.899,Sağdaki noktanın orta düzleme göre aynası
+Radial groove.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Radial groove.t,disarida,,1197,,,,,,,"Konum belirsiz: çizginin ucu 7.6 mm, etiket 23.6 mm uzakta (sınır 5 mm)"
+Radial notch.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Radial notch.t,al,incisura_radialis,1234,ulna,sag,uc,0.0,-0.2265 1.0834 -0.0367,-0.865 0.423 0.269,
+Radial notch.t,aynala,incisura_radialis,1234,ulna,sol,uc,0.0,0.2265 1.0834 -0.0367,0.865 0.423 0.269,Sağdaki noktanın orta düzleme göre aynası
+Radial styloid process.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Radial styloid process.t,al,processus_styloideus_radii,1225,radius,sag,uc,0.5,-0.2857 0.8565 0.0166,-0.166 -0.86 -0.482,
+Radial styloid process.t,aynala,processus_styloideus_radii,1225,radius,sol,uc,0.5,0.2857 0.8565 0.0166,0.166 -0.86 -0.482,Sağdaki noktanın orta düzleme göre aynası
+Radial tuberosity.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Radial tuberosity.t,al,tuberositas_radii,1216,radius,sag,uc,0.2,-0.2432 1.0618 -0.0117,-0.57 0.339 0.748,
+Radial tuberosity.t,aynala,tuberositas_radii,1216,radius,sol,uc,0.2,0.2432 1.0618 -0.0117,0.57 0.339 0.748,Sağdaki noktanın orta düzleme göre aynası
+Radius.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Radius.t,disarida,,1210,,,,,,,Yapının kendi etiketi (radius); yapı zaten seçilebilir
+Ramus of ischium.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Ramus of ischium.t,al,ramus_ossis_ischii,1341,os_coxae,sag,uc,0.0,-0.0439 0.8102 -0.0225,-0.692 -0.466 0.551,
+Ramus of ischium.t,aynala,ramus_ossis_ischii,1341,os_coxae,sol,uc,0.0,0.0439 0.8102 -0.0225,0.692 -0.466 0.551,Sağdaki noktanın orta düzleme göre aynası
+Rib.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Rib.t,disarida,,1118,,,,,,,"Konum belirsiz: çizginin ucu 47.0 mm, etiket 23.1 mm uzakta (sınır 5 mm)"
+Ribs.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Root apex.t,al,apex_radicis_dentis,928,dens_molaris_primus_inferior,sag,etiket,2.3,-0.0273 1.5144 0.0503,0.104 -0.915 -0.39,
+Root apex.t,aynala,apex_radicis_dentis,928,dens_molaris_primus_inferior,sol,etiket,2.3,0.0273 1.5144 0.0503,-0.104 -0.915 -0.39,Sağdaki noktanın orta düzleme göre aynası
+Root of tooth.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Root of tooth.t,disarida,,927,,,,,,,"Konum belirsiz: çizginin ucu 44.4 mm, etiket 5.0 mm uzakta (sınır 5 mm)"
+Sacral canal.t,al,canalis_sacralis,1089,os_sacrum,tek,etiket,2.4,-0.0012 0.9207 -0.07,0.057 0.649 -0.759,
+Sacral hiatus.t,disarida,,1090,,,,,,,"Konum belirsiz: çizginin ucu 7.2 mm, etiket 15.5 mm uzakta (sınır 5 mm)"
+Sacral horn.t,al,cornu_sacrale,1088,os_sacrum,tek,uc,0.0,0.0108 0.875 -0.0906,0.263 -0.825 -0.5,
+Sacral tuberosity.t,al,tuberositas_ossis_sacri,1078,os_sacrum,tek,uc,0.0,0.0466 0.9746 -0.0428,-0.533 0.844 0.063,
+Sacropelvic surface of ilium.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Sacropelvic surface of ilium.t,al,facies_sacropelvica_ossis_ilium,1336,os_coxae,sag,uc,0.0,-0.0468 0.9481 -0.0523,0.759 -0.496 0.423,
+Sacropelvic surface of ilium.t,aynala,facies_sacropelvica_ossis_ilium,1336,os_coxae,sol,uc,0.0,0.0468 0.9481 -0.0523,-0.759 -0.496 0.423,Sağdaki noktanın orta düzleme göre aynası
+Sacrum.t,disarida,,1071,,,,,,,Yapının kendi etiketi (os_sacrum); yapı zaten seçilebilir
+Sagittal border of parietal bone.t,disarida,,513,,,,,,,"Konum belirsiz: çizginin ucu 32.3 mm, etiket 10.4 mm uzakta (sınır 5 mm)"
+Scaphoid fossa.t,disarida,,633,,,,,,,"Konum belirsiz: çizginin ucu 36.9 mm, etiket 10.1 mm uzakta (sınır 5 mm)"
+Scapula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Scapula.t,disarida,,1143,,,,,,,Yapının kendi etiketi (scapula); yapı zaten seçilebilir
+Scapular notch.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Scapular notch.t,al,incisura_scapulae,1158,scapula,sag,uc,0.0,-0.1151 1.3868 -0.051,-0.165 0.986 0.01,
+Scapular notch.t,aynala,incisura_scapulae,1158,scapula,sol,uc,0.0,0.1151 1.3868 -0.051,0.165 0.986 0.01,Sağdaki noktanın orta düzleme göre aynası
+Sella turcica.t,disarida,,589,,,,,,,"Konum belirsiz: çizginin ucu 13.4 mm, etiket 8.3 mm uzakta (sınır 5 mm)"
+Septum of frontal sinuses.t,disarida,,551,,,,,,,Üst nesnenin (Sinus of frontal bone) kaydı yok
+Septum of sphenoidal sinuses.t,disarida,,602,,,,,,,Üst nesnenin (Sinus of sphenoid bone) kaydı yok
+Skeleton of free lower limb.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Skeleton of free upper limb.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Skeleton of lower limbs.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Skeleton of upper limbs.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Soleal line.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Soleal line.t,al,linea_musculi_solei,1417,tibia,sag,uc,0.0,-0.0754 0.3629 -0.0381,-0.179 -0.049 -0.983,
+Soleal line.t,aynala,linea_musculi_solei,1417,tibia,sol,uc,0.0,0.0754 0.3629 -0.0381,0.179 -0.049 -0.983,Sağdaki noktanın orta düzleme göre aynası
+Sphenoidal angle of parietal bone.t,disarida,,517,,,,,,,"Konum belirsiz: çizginin ucu 59.3 mm, etiket 31.5 mm uzakta (sınır 5 mm)"
+Sphenoidal crest.t,disarida,,598,,,,,,,"Konum belirsiz: çizginin ucu 28.8 mm, etiket 17.6 mm uzakta (sınır 5 mm)"
+Sphenoidal lingula.t,disarida,,597,,,,,,,"Konum belirsiz: çizginin ucu 42.1 mm, etiket 14.9 mm uzakta (sınır 5 mm)"
+Sphenoidal margin of frontal bone.t,disarida,,547,,,,,,,"Konum belirsiz: çizginin ucu 15.8 mm, etiket 5.2 mm uzakta (sınır 5 mm)"
+Sphenoidal yoke.t,al,jugum_sphenoideum,586,os_sphenoideum,tek,uc,0.9,-0.0002 1.5847 0.033,-0.222 -0.752 0.621,
+Spine of scapula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Spine of scapula.t,al,spina_scapulae,1147,scapula,sag,uc,0.0,-0.1131 1.3877 -0.092,-0.41 0.175 -0.895,
+Spine of scapula.t,aynala,spina_scapulae,1147,scapula,sol,uc,0.0,0.1131 1.3877 -0.092,0.41 0.175 -0.895,Sağdaki noktanın orta düzleme göre aynası
+Spine of sphenoid bone.t,disarida,,626,,,,,,,"Konum belirsiz: çizginin ucu 56.0 mm, etiket 15.1 mm uzakta (sınır 5 mm)"
+Spinoglenoid notch.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Spinoglenoid notch.t,al,incisura_spinoglenoidea,1149,scapula,sag,uc,0.0,-0.1407 1.3842 -0.0592,-0.961 0.223 0.161,
+Spinoglenoid notch.t,aynala,incisura_spinoglenoidea,1149,scapula,sol,uc,0.0,0.1407 1.3842 -0.0592,0.961 0.223 0.161,Sağdaki noktanın orta düzleme göre aynası
+Spinous process.t,disarida,,1023,,,,,,,"Konum belirsiz: çizginin ucu 47.8 mm, etiket 24.2 mm uzakta (sınır 5 mm)"
+Squamosal border of parietal bone.t,disarida,,512,,,,,,,"Konum belirsiz: çizginin ucu 62.2 mm, etiket 14.1 mm uzakta (sınır 5 mm)"
+Squamosal margin of greater wing.t,disarida,,620,,,,,,,"Konum belirsiz: çizginin ucu 47.6 mm, etiket 23.1 mm uzakta (sınır 5 mm)"
+Squamous part of frontal bone.t,disarida,,521,,,,,,,"Konum belirsiz: çizginin ucu 22.4 mm, etiket 33.2 mm uzakta (sınır 5 mm)"
+Squamous part of occipital bone.t,disarida,,565,,,,,,,"Konum belirsiz: çizginin ucu 34.3 mm, etiket 15.1 mm uzakta (sınır 5 mm)"
+Squamous part of temporal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Squamous part of temporal bone.t,disarida,,702,,,,,,,"Konum belirsiz: çizginin ucu 37.3 mm, etiket 28.9 mm uzakta (sınır 5 mm)"
+Stapes.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Stapes.t,disarida,,895,,,,,,,Yapının kendi etiketi (stapes); yapı zaten seçilebilir
+Sternal angle.t,al,angulus_sterni,1133,corpus_sterni,tek,uc,1.7,0 1.3142 0.0966,0.013 0.308 0.951,
+Sternal articular surface.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Sternal articular surface.t,disarida,,1170,,,,,,,"Konum belirsiz: çizginin ucu 48.4 mm, etiket 29.1 mm uzakta (sınır 5 mm)"
+Sternal end.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Sternal end.t,disarida,,1169,,,,,,,"Konum belirsiz: çizginin ucu 17.6 mm, etiket 8.9 mm uzakta (sınır 5 mm)"
+Sternum.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Sternum.t,disarida,,1129,,,,,,,Yapının kendi etiketi (sternum); yapı zaten seçilebilir
+Styloid process of temporal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Styloid process of temporal bone.t,al,processus_styloideus_ossis_temporalis,683,os_temporale,sag,etiket,3.1,-0.039 1.5487 0.0011,0.34 -0.822 0.456,
+Styloid process of temporal bone.t,aynala,processus_styloideus_ossis_temporalis,683,os_temporale,sol,etiket,3.1,0.039 1.5487 0.0011,-0.34 -0.822 0.456,Sağdaki noktanın orta düzleme göre aynası
+Styloid process of third metacarpal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Styloid process of third metacarpal bone.t,disarida,,1270,,,,,,,"Konum belirsiz: çizginin ucu 55.0 mm, etiket 44.5 mm uzakta (sınır 5 mm)"
+Sublime tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Sublime tubercle.t,al,tuberculum_sublime,1236,ulna,sag,uc,0.0,-0.206 1.0802 -0.0304,0.776 -0.207 0.596,
+Sublime tubercle.t,aynala,tuberculum_sublime,1236,ulna,sol,uc,0.0,0.206 1.0802 -0.0304,-0.776 -0.207 0.596,Sağdaki noktanın orta düzleme göre aynası
+Sublingual fossa.t,al,fovea_sublingualis,850,mandibula,tek,etiket,4.4,-0.0007 1.508 0.0707,0.092 0.209 -0.974,
+Subpubic angle.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Subscapular fossa.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Subscapular fossa.t,al,fossa_subscapularis,1145,scapula,sag,uc,0.0,-0.0952 1.3371 -0.0877,0.489 -0.267 0.831,
+Subscapular fossa.t,aynala,fossa_subscapularis,1145,scapula,sol,uc,0.0,0.0952 1.3371 -0.0877,-0.489 -0.267 0.831,Sağdaki noktanın orta düzleme göre aynası
+Sulcus of auditory tube.t,disarida,,627,,,,,,,"Konum belirsiz: çizginin ucu 53.6 mm, etiket 20.5 mm uzakta (sınır 5 mm)"
+Superciliary arch.t,disarida,,524,,,,,,,"Konum belirsiz: çizginin ucu 49.1 mm, etiket 23.8 mm uzakta (sınır 5 mm)"
+Superior angle of scapula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Superior angle of scapula.t,al,angulus_superior_scapulae,1156,scapula,sag,uc,0.0,-0.0825 1.4097 -0.0765,0.261 0.903 0.342,
+Superior angle of scapula.t,aynala,angulus_superior_scapulae,1156,scapula,sol,uc,0.0,0.0825 1.4097 -0.0765,-0.261 0.903 0.342,Sağdaki noktanın orta düzleme göre aynası
+Superior articular facet of vertebra.t,disarida,,1028,,,,,,,"Konum belirsiz: çizginin ucu 10.5 mm, etiket 22.5 mm uzakta (sınır 5 mm)"
+Superior articular process of sacrum.t,al,processus_articularis_superior_ossis_sacri,1075,os_sacrum,tek,uc,0.0,0.0231 0.98 -0.0393,-0.673 0.086 -0.735,
+Superior articular process of vertebra.t,al,processus_articularis_superior_vertebrae,1027,vertebra_l3,tek,uc,2.1,0.0165 1.0457 -0.0339,0.825 -0.288 -0.487,
+Superior articular surface of atlas.t,disarida,,1040,,,,,,,"Konum belirsiz: çizginin ucu 11.5 mm, etiket 8.1 mm uzakta (sınır 5 mm)"
+Superior articular surface of lateral condyle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Superior articular surface of lateral condyle.t,al,facies_articularis_superior_condyli_lateralis,1401,tibia,sag,uc,0.0,-0.0907 0.4286 -0.0259,-0.186 0.977 -0.106,
+Superior articular surface of lateral condyle.t,aynala,facies_articularis_superior_condyli_lateralis,1401,tibia,sol,uc,0.0,0.0907 0.4286 -0.0259,0.186 0.977 -0.106,Sağdaki noktanın orta düzleme göre aynası
+Superior articular surfaces of tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Superior articular surfaces of tibia.t,al,facies_articulares_superiores_tibiae,1399,tibia,sag,uc,0.0,-0.077 0.4277 -0.0201,-0.139 0.982 -0.125,
+Superior articular surfaces of tibia.t,aynala,facies_articulares_superiores_tibiae,1399,tibia,sol,uc,0.0,0.077 0.4277 -0.0201,0.139 0.982 -0.125,Sağdaki noktanın orta düzleme göre aynası
+Superior border of scapula.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Superior border of scapula.t,al,margo_superior_scapulae,1157,scapula,sag,uc,0.0,-0.097 1.3982 -0.0599,-0.503 0.863 0.043,
+Superior border of scapula.t,aynala,margo_superior_scapulae,1157,scapula,sol,uc,0.0,0.097 1.3982 -0.0599,0.503 0.863 0.043,Sağdaki noktanın orta düzleme göre aynası
+Superior costal facet.t,disarida,,1060,,,,,,,"Konum belirsiz: çizginin ucu 35.9 mm, etiket 24.3 mm uzakta (sınır 5 mm)"
+Superior facet of talus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Superior facet of talus.t,al,facies_superior_ossis_tali,1459,talus,sag,uc,4.0,-0.0698 0.0598 -0.0473,0.083 -0.992 -0.094,
+Superior facet of talus.t,aynala,facies_superior_ossis_tali,1459,talus,sol,uc,4.0,0.0698 0.0598 -0.0473,-0.083 -0.992 -0.094,Sağdaki noktanın orta düzleme göre aynası
+Superior horn of thyroid cartilage.t,disarida,,975,,,,,,,"Konum belirsiz: çizginin ucu 25.2 mm, etiket 20.1 mm uzakta (sınır 5 mm)"
+Superior mental spine.t,disarida,,842,,,,,,,"Konum belirsiz: çizginin ucu 32.1 mm, etiket 18.1 mm uzakta (sınır 5 mm)"
+Superior nuchal line.t,disarida,,571,,,,,,,"Konum belirsiz: çizginin ucu 32.3 mm, etiket 5.4 mm uzakta (sınır 5 mm)"
+Superior pubic ramus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Superior pubic ramus.t,al,ramus_superior_ossis_pubis,1351,os_coxae,sag,uc,0.0,-0.0394 0.8619 0.0333,0.256 0.736 0.627,
+Superior pubic ramus.t,aynala,ramus_superior_ossis_pubis,1351,os_coxae,sol,uc,0.0,0.0394 0.8619 0.0333,-0.256 0.736 0.627,Sağdaki noktanın orta düzleme göre aynası
+Superior temporal line.t,disarida,,508,,,,,,,"Konum belirsiz: çizginin ucu 36.3 mm, etiket 33.8 mm uzakta (sınır 5 mm)"
+Superior thoracic aperture.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Superior thyroid notch.t,disarida,,969,,,,,,,"Konum belirsiz: çizginin ucu 21.0 mm, etiket 11.9 mm uzakta (sınır 5 mm)"
+Superior thyroid tubercle.t,disarida,,972,,,,,,,"Konum belirsiz: çizginin ucu 22.5 mm, etiket 15.7 mm uzakta (sınır 5 mm)"
+Superior vertebral notch.t,disarida,,1020,,,,,,,"Konum belirsiz: çizginin ucu 8.6 mm, etiket 9.5 mm uzakta (sınır 5 mm)"
+Supinator crest.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Supinator crest.t,al,crista_supinatoria,1238,ulna,sag,uc,0.0,-0.2322 1.0591 -0.0388,-0.96 0.215 0.181,
+Supinator crest.t,aynala,crista_supinatoria,1238,ulna,sol,uc,0.0,0.2322 1.0591 -0.0388,0.96 0.215 0.181,Sağdaki noktanın orta düzleme göre aynası
+Supra-acetabular groove.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Supra-acetabular groove.t,al,sulcus_supraacetabularis,1319,os_coxae,sag,uc,0.0,-0.0995 0.8932 0.002,-0.897 0.295 0.328,
+Supra-acetabular groove.t,aynala,sulcus_supraacetabularis,1319,os_coxae,sol,uc,0.0,0.0995 0.8932 0.002,0.897 0.295 0.328,Sağdaki noktanın orta düzleme göre aynası
+Supraglenoid tubercle.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Supraglenoid tubercle.t,al,tuberculum_supraglenoideum,1163,scapula,sag,uc,0.0,-0.1436 1.3952 -0.0306,-0.808 0.347 0.475,
+Supraglenoid tubercle.t,aynala,tuberculum_supraglenoideum,1163,scapula,sol,uc,0.0,0.1436 1.3952 -0.0306,0.808 0.347 0.475,Sağdaki noktanın orta düzleme göre aynası
+Supraspinous fossa.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Supraspinous fossa.t,al,fossa_supraspinata,1150,scapula,sag,uc,0.0,-0.1046 1.3808 -0.0718,-0.242 0.915 -0.322,
+Supraspinous fossa.t,aynala,fossa_supraspinata,1150,scapula,sol,uc,0.0,0.1046 1.3808 -0.0718,0.242 0.915 -0.322,Sağdaki noktanın orta düzleme göre aynası
+Suprastyloid crest.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Suprastyloid crest.t,al,crista_suprastyloidea,1224,radius,sag,uc,0.8,-0.2862 0.8737 0.0175,-0.99 0.137 -0.038,
+Suprastyloid crest.t,aynala,crista_suprastyloidea,1224,radius,sol,uc,0.8,0.2862 0.8737 0.0175,0.99 0.137 -0.038,Sağdaki noktanın orta düzleme göre aynası
+Supreme nuchal line.t,disarida,,570,,,,,,,"Konum belirsiz: çizginin ucu 33.4 mm, etiket 11.3 mm uzakta (sınır 5 mm)"
+Surgical neck of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Surgical neck of humerus.t,disarida,,1183,,,,,,,"Konum belirsiz: çizginin ucu 11.1 mm, etiket 41.3 mm uzakta (sınır 5 mm)"
+Sustentaculum tali.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Sustentaculum tali.t,disarida,,1473,,,,,,,"Konum belirsiz: çizginin ucu 37.0 mm, etiket 19.1 mm uzakta (sınır 5 mm)"
+Symphysial surface of pubis.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Symphysial surface of pubis.t,al,facies_symphysialis_ossis_pubis,1349,os_coxae,sag,uc,0.0,-0.006 0.8475 0.0477,0.744 -0.325 0.584,
+Symphysial surface of pubis.t,aynala,facies_symphysialis_ossis_pubis,1349,os_coxae,sol,uc,0.0,0.006 0.8475 0.0477,-0.744 -0.325 0.584,Sağdaki noktanın orta düzleme göre aynası
+Talar sulcus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Talar sulcus.t,disarida,,1456,,,,,,,"Konum belirsiz: çizginin ucu 46.8 mm, etiket 11.6 mm uzakta (sınır 5 mm)"
+Tarsal bones.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Tarsal sinus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tarsal sinus.t,disarida,,1476,,,,,,,"Konum belirsiz: çizginin ucu 12.2 mm, etiket 10.7 mm uzakta (sınır 5 mm)"
+Teeth.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Tegmen tympani.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tegmen tympani.t,al,tegmen_tympani,660,os_temporale,sag,uc,1.7,-0.042 1.5701 0.0005,0.054 -0.041 0.998,
+Tegmen tympani.t,aynala,tegmen_tympani,660,os_temporale,sol,uc,1.7,0.042 1.5701 0.0005,-0.054 -0.041 0.998,Sağdaki noktanın orta düzleme göre aynası
+Temporal line.t,disarida,,533,,,,,,,"Konum belirsiz: çizginin ucu 19.4 mm, etiket 13.8 mm uzakta (sınır 5 mm)"
+Temporal surface of frontal bone.t,disarida,,531,,,,,,,"Konum belirsiz: çizginin ucu 47.4 mm, etiket 22.9 mm uzakta (sınır 5 mm)"
+Temporal surface of greater wing.t,disarida,,612,,,,,,,"Konum belirsiz: çizginin ucu 44.1 mm, etiket 20.6 mm uzakta (sınır 5 mm)"
+Thoracic skeleton.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Thoracic vertebra.t,disarida,,1059,,,,,,,"Konum belirsiz: çizginin ucu 55.1 mm, etiket 34.9 mm uzakta (sınır 5 mm)"
+Thoracic vertebrae.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Thyroid articular surface.t,disarida,,982,,,,,,,"Konum belirsiz: çizginin ucu 26.9 mm, etiket 15.2 mm uzakta (sınır 5 mm)"
+Tibia.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tibia.t,disarida,,1397,,,,,,,Yapının kendi etiketi (tibia); yapı zaten seçilebilir
+Tibial plateau.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tibial plateau.t,al,planum_tibiae,1398,tibia,sag,uc,0.0,-0.0386 0.4146 -0.0326,0.914 -0.352 0.202,
+Tibial plateau.t,aynala,planum_tibiae,1398,tibia,sol,uc,0.0,0.0386 0.4146 -0.0326,-0.914 -0.352 0.202,Sağdaki noktanın orta düzleme göre aynası
+Tibial tuberosity.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tibial tuberosity.t,al,tuberositas_tibiae,1413,tibia,sag,uc,0.0,-0.0882 0.398 0.0044,-0.211 0.221 0.952,
+Tibial tuberosity.t,aynala,tuberositas_tibiae,1413,tibia,sol,uc,0.0,0.0882 0.398 0.0044,0.211 0.221 0.952,Sağdaki noktanın orta düzleme göre aynası
+Transverse costal facet.t,disarida,,1062,,,,,,,"Konum belirsiz: çizginin ucu 43.9 mm, etiket 22.5 mm uzakta (sınır 5 mm)"
+Transverse ligament tubercle.t,disarida,,1042,,,,,,,"Konum belirsiz: çizginin ucu 41.9 mm, etiket 8.2 mm uzakta (sınır 5 mm)"
+Transverse process.t,disarida,,1024,,,,,,,"Konum belirsiz: çizginin ucu 34.0 mm, etiket 17.4 mm uzakta (sınır 5 mm)"
+Transverse ridges.t,al,lineae_transversae,1080,os_sacrum,tek,uc,0.0,0 0.9286 -0.0361,-0.04 -0.962 0.27,
+Trapezoid line.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Trapezoid line.t,disarida,,1178,,,,,,,"Konum belirsiz: çizginin ucu 58.7 mm, etiket 10.0 mm uzakta (sınır 5 mm)"
+Triangular fovea.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Triangular fovea.t,al,fovea_triangularis,992,cartilago_arytenoidea,sag,uc,1.3,-0.0055 1.4743 0.0073,-0.609 -0.292 0.738,
+Triangular fovea.t,aynala,fovea_triangularis,992,cartilago_arytenoidea,sol,uc,1.3,0.0055 1.4743 0.0073,0.609 -0.292 0.738,Sağdaki noktanın orta düzleme göre aynası
+Trochanteric fossa.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Trochanteric fossa.t,al,fossa_trochanterica,1365,femur,sag,uc,0.0,-0.1244 0.8488 -0.014,0.457 0.823 -0.337,
+Trochanteric fossa.t,aynala,fossa_trochanterica,1365,femur,sol,uc,0.0,0.1244 0.8488 -0.014,-0.457 0.823 -0.337,Sağdaki noktanın orta düzleme göre aynası
+Trochlea of humerus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Trochlea of humerus.t,disarida,,1203,,,,,,,"Konum belirsiz: çizginin ucu 7.4 mm, etiket 31.4 mm uzakta (sınır 5 mm)"
+Trochlea of phalanx of foot.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Trochlea of phalanx of foot.t,al,trochlea_phalangis_pedis,1509,phalanx_proximalis_pedis_3,sag,etiket,3.0,-0.1125 0.0132 0.104,-0.5 -0.818 0.286,
+Trochlea of phalanx of foot.t,aynala,trochlea_phalangis_pedis,1509,phalanx_proximalis_pedis_3,sol,etiket,3.0,0.1125 0.0132 0.104,0.5 -0.818 0.286,Sağdaki noktanın orta düzleme göre aynası
+Trochlea of phalanx of hand.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Trochlea of phalanx of hand.t,disarida,,1276,,,,,,,"Konum belirsiz: çizginin ucu 51.8 mm, etiket 25.9 mm uzakta (sınır 5 mm)"
+Trochlea of talus.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Trochlea of talus.t,al,trochlea_ossis_tali,1458,talus,sag,uc,0.3,-0.0739 0.0567 -0.0432,0.186 -0.823 -0.537,
+Trochlea of talus.t,aynala,trochlea_ossis_tali,1458,talus,sol,uc,0.3,0.0739 0.0567 -0.0432,-0.186 -0.823 -0.537,Sağdaki noktanın orta düzleme göre aynası
+Trochlear fovea.t,disarida,,545,,,,,,,"Konum belirsiz: çizginin ucu 45.6 mm, etiket 8.6 mm uzakta (sınır 5 mm)"
+Trochlear notch.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Trochlear notch.t,al,incisura_trochlearis,1235,ulna,sag,uc,0.0,-0.2175 1.0913 -0.0417,-0.168 0.718 0.675,
+Trochlear notch.t,aynala,incisura_trochlearis,1235,ulna,sol,uc,0.0,0.2175 1.0913 -0.0417,0.168 0.718 0.675,Sağdaki noktanın orta düzleme göre aynası
+True ribs.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Tubercle of iliotibial tract.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tubercle of iliotibial tract.t,al,tuberculum_tractus_iliotibialis,1411,tibia,sag,uc,0.0,-0.0974 0.3909 -0.0125,-0.963 -0.215 0.164,
+Tubercle of iliotibial tract.t,aynala,tuberculum_tractus_iliotibialis,1411,tibia,sol,uc,0.0,0.0974 0.3909 -0.0125,0.963 -0.215 0.164,Sağdaki noktanın orta düzleme göre aynası
+Tubercle of rib.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tubercle of rib.t,disarida,,1125,,,,,,,"Konum belirsiz: çizginin ucu 55.7 mm, etiket 7.4 mm uzakta (sınır 5 mm)"
+Tubercle of scaphoid bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tubercle of scaphoid bone.t,disarida,,1251,,,,,,,"Konum belirsiz: çizginin ucu 55.2 mm, etiket 31.1 mm uzakta (sınır 5 mm)"
+Tubercle of trapezium bone.t,disarida,,1256,,,,,,,"Konum belirsiz: çizginin ucu 48.7 mm, etiket 27.1 mm uzakta (sınır 5 mm)"
+Tuberculum sellae.t,al,tuberculum_sellae,590,os_sphenoideum,tek,uc,2.5,0.0011 1.5793 0.0235,0.439 -0.796 0.416,
+Tuberosity for coracoclavicular ligament.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tuberosity for coracoclavicular ligament.t,disarida,,1176,,,,,,,"Konum belirsiz: çizginin ucu 66.9 mm, etiket 17.7 mm uzakta (sınır 5 mm)"
+Tuberosity of cuboid bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tuberosity of cuboid bone.t,al,tuberositas_ossis_cuboidei,1491,os_cuboideum,sag,etiket,3.3,-0.0947 0.0289 -0.0162,0.086 -0.957 -0.277,
+Tuberosity of cuboid bone.t,aynala,tuberositas_ossis_cuboidei,1491,os_cuboideum,sol,etiket,3.3,0.0947 0.0289 -0.0162,-0.086 -0.957 -0.277,Sağdaki noktanın orta düzleme göre aynası
+Tuberosity of distal phalanx of foot.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tuberosity of distal phalanx of foot.t,al,tuberositas_phalangis_distalis_pedis,1513,phalanx_distalis_pedis_3,sag,etiket,4.9,-0.1203 0.0133 0.1292,-0.03 0.984 0.176,
+Tuberosity of distal phalanx of foot.t,aynala,tuberositas_phalangis_distalis_pedis,1513,phalanx_distalis_pedis_3,sol,etiket,4.9,0.1203 0.0133 0.1292,0.03 0.984 0.176,Sağdaki noktanın orta düzleme göre aynası
+Tuberosity of distal phalanx of hand.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tuberosity of distal phalanx of hand.t,disarida,,1280,,,,,,,"Konum belirsiz: çizginin ucu 43.7 mm, etiket 6.3 mm uzakta (sınır 5 mm)"
+Tuberosity of navicular bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tuberosity of navicular bone.t,disarida,,1485,,,,,,,"Konum belirsiz: çizginin ucu 41.1 mm, etiket 20.1 mm uzakta (sınır 5 mm)"
+Tuberosity of ulna.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tuberosity of ulna.t,al,tuberositas_ulnae,1233,ulna,sag,uc,0.0,-0.2233 1.0643 -0.0299,0.062 -0.146 0.987,
+Tuberosity of ulna.t,aynala,tuberositas_ulnae,1233,ulna,sol,uc,0.0,0.2233 1.0643 -0.0299,-0.062 -0.146 0.987,Sağdaki noktanın orta düzleme göre aynası
+Tympanic part of temporal bone.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Tympanic part of temporal bone.t,disarida,,693,,,,,,,"Konum belirsiz: çizginin ucu 43.9 mm, etiket 29.6 mm uzakta (sınır 5 mm)"
+Ulna.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Ulna.t,disarida,,1230,,,,,,,Yapının kendi etiketi (ulna); yapı zaten seçilebilir
+Ulnar notch.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Ulnar notch.t,al,incisura_ulnaris,1228,radius,sag,uc,0.3,-0.2577 0.8686 0.0118,0.976 0.036 -0.215,
+Ulnar notch.t,aynala,incisura_ulnaris,1228,radius,sol,uc,0.3,0.2577 0.8686 0.0118,-0.976 0.036 -0.215,Sağdaki noktanın orta düzleme göre aynası
+Ulnar styloid process.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Ulnar styloid process.t,al,processus_styloideus_ulnae,1247,ulna,sag,uc,0.0,-0.2435 0.8559 0.0117,0.399 -0.79 0.465,
+Ulnar styloid process.t,aynala,processus_styloideus_ulnae,1247,ulna,sol,uc,0.0,0.2435 0.8559 0.0117,-0.399 -0.79 0.465,Sağdaki noktanın orta düzleme göre aynası
+Uncinate process of first thoracic vertebra.t,al,processus_uncinatus_vertebrae_thoracicae_primae,1064,vertebra_t1,tek,uc,0.2,-0.0159 1.435 -0.0211,-0.837 -0.536 0.108,
+Uncinate process of vertebra.t,disarida,,1033,,,,,,,"Konum belirsiz: çizginin ucu 26.6 mm, etiket 5.1 mm uzakta (sınır 5 mm)"
+Vaginal process of sphenoid bone.t,disarida,,634,,,,,,,"Konum belirsiz: çizginin ucu 53.0 mm, etiket 13.4 mm uzakta (sınır 5 mm)"
+Vertebra.t,disarida,,1011,,,,,,,"Konum belirsiz: çizginin ucu 38.2 mm, etiket 24.9 mm uzakta (sınır 5 mm)"
+Vertebral arch.t,disarida,,1015,,,,,,,"Konum belirsiz: çizginin ucu 15.8 mm, etiket 17.8 mm uzakta (sınır 5 mm)"
+Vertebral body.t,disarida,,1012,,,,,,,"Konum belirsiz: çizginin ucu 37.1 mm, etiket 26.0 mm uzakta (sınır 5 mm)"
+Vertebral column.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Vertebral foramen.t,disarida,,1022,,,,,,,"Konum belirsiz: çizginin ucu 26.1 mm, etiket 8.0 mm uzakta (sınır 5 mm)"
+Vestibular surface of tooth.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
+Vestibular surface of tooth.t,disarida,,917,,,,,,,"Konum belirsiz: çizginin ucu 38.7 mm, etiket 8.7 mm uzakta (sınır 5 mm)"
+Viscerocranium.g,disarida,,,,,,,,,Üst başlığın etiketi; kemik işareti değil
+Vocal process.t,al,processus_vocalis,986,cartilago_arytenoidea,sag,etiket,2.1,-0.0028 1.4739 0.0109,0.542 0.065 0.838,
+Vocal process.t,aynala,processus_vocalis,986,cartilago_arytenoidea,sol,etiket,2.1,0.0028 1.4739 0.0109,-0.542 0.065 0.838,Sağdaki noktanın orta düzleme göre aynası
+Xiphoid process.t,disarida,,1135,,,,,,,Yapının kendi etiketi (processus_xiphoideus); yapı zaten seçilebilir
+Zygomatic margin of greater wing.t,disarida,,617,,,,,,,"Konum belirsiz: çizginin ucu 48.6 mm, etiket 25.6 mm uzakta (sınır 5 mm)"
+Zygomatic process of frontal bone.t,disarida,,534,,,,,,,"Konum belirsiz: çizginin ucu 37.8 mm, etiket 26.1 mm uzakta (sınır 5 mm)"

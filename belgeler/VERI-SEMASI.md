@@ -1,6 +1,6 @@
 # Veri şeması
 
-Sayfanın verisi `site/veri/` altında dört dosyada durur. Ayrımın nedeni lisanstır: lisans sınırı dosya sınırıdır (`KARARLAR.md`, 36. karar). Dördüncü dosya (kas yapışma alanları) ilk açılışta inmez, ilk gerektiğinde iner (154. karar).
+Sayfanın verisi `site/veri/` altında beş dosyada durur. Ayrımın nedeni lisanstır: lisans sınırı dosya sınırıdır (`KARARLAR.md`, 36. karar). Son iki dosya (kas yapışma alanları ve kemik işaretleri) ilk açılışta inmez, ilk gerektiğinde iner (154 ve 164. kararlar).
 
 | Dosya | İçerik | Lisans | Şema |
 |---|---|---|---|
@@ -8,8 +8,9 @@ Sayfanın verisi `site/veri/` altında dört dosyada durur. Ayrımın nedeni lis
 | `adlar.json` | Türkçe adlar, ad kalıpları, kalıpla kurulmuş Latince ve İngilizce adlar, TA2 satırında olmayan yerleşik eş anlamlılar | © Tüm hakları saklıdır | `sema/adlar.schema.json` |
 | `kartlar.json` | Kart metinleri ve kaynakları | © Tüm hakları saklıdır | `sema/kartlar.schema.json` |
 | `yapisma.json` | Kas yapışma alanları: alanın ağ adı, bağlı olduğu kayıtlar, tür (origo, insersiyo, tutunma, belirsiz), taraf, üzerinde durduğu kemik | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/yapisma.schema.json` |
+| `isaretler.json` | Kemik işaretleri: TA2 kimliği, Latince ve İngilizce ad, üzerinde durduğu kemik, kemiğin yüzeyindeki noktası ya da noktaları | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/isaretler.schema.json` |
 
-İlk üç dosya yapı kimliğiyle (`id`) birbirine bağlanır; sayfa açılırken birleştirilir (`site/js/veri.js`, `yapilariBirlestir`). Yapışma dosyası da kayıtlara kimlikle bağlanır (`yapilar`, `kemik`). Örnek kayıtlar `sema/ornek/` altındadır; şemalar ve örnekler kod sayıldığı için örneklerde yer tutucu metin kullanılır. Alan adları, sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'ndeki veriyle aynı dildedir; iki veri kümesi kimlikler üzerinden bağlanabilir.
+İlk üç dosya yapı kimliğiyle (`id`) birbirine bağlanır; sayfa açılırken birleştirilir (`site/js/veri.js`, `yapilariBirlestir`). Yapışma ve işaret dosyaları da kayıtlara kimlikle bağlanır (`yapilar`, `kemik`). Örnek kayıtlar `sema/ornek/` altındadır; şemalar ve örnekler kod sayıldığı için örneklerde yer tutucu metin kullanılır. Alan adları, sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'ndeki veriyle aynı dildedir; iki veri kümesi kimlikler üzerinden bağlanabilir.
 
 ## Üç ayrı durum
 
@@ -180,6 +181,41 @@ Dosya elle düzenlenmez; `node veri-hatti/yapisma-tablosu.mjs` ile `veri-hatti/e
 | `taraf` | `sag` ya da `sol` |
 | `kemik` | Alanın üzerinde durduğu kemiğin kaydı (kaynaktaki üst nesne). Alan komşu kemiklere de yayılabilir; kayıtta yalnız biri yazar (155. karar) |
 
+## isaretler.json
+
+Dosya elle düzenlenmez; `node veri-hatti/isaret-tablosu.mjs` ile `veri-hatti/esleme/isaret-esleme.csv` tablosundan ve terim tablolarından üretilir (`VERI-HATTI.md`, "Kemik işaretleri"). İşaretler TA2 kimliğine göre sıralıdır.
+
+```json
+{
+  "surum": 1,
+  "lisans": "CC BY-SA 4.0",
+  "atif": "...",
+  "isaretler": [
+    {
+      "id": "trochanter_major", "ta2": 1362, "kemik": "femur",
+      "ad": { "la": "Trochanter major", "en": "Greater trochanter" },
+      "denetlendi": true,
+      "noktalar": [
+        { "taraf": "sag", "konum": [-0.1, 0.9, 0], "normal": [-1, 0, 0] },
+        { "taraf": "sol", "konum": [0.1, 0.9, 0], "normal": [1, 0, 0] }
+      ]
+    }
+  ]
+}
+```
+
+| Alan | İçerik |
+|---|---|
+| `id` | İşaretin kimliği; yapı kimlikleriyle aynı kuralla Latince addan türer ve hiçbir yapı kimliğiyle çakışmaz |
+| `ta2` | TA2 kimliği; bir yapı kaydının TA2 kimliği olamaz |
+| `kemik` | Üzerinde durduğu kemiğin kaydı (kaynakta etiketin üst nesnesi). Kayıt iskeletin bir kemiği, kıkırdak ya da diştir; modeli vardır |
+| `ad` | `la` ve `en`: TA2 terimi (yapı adlarındaki kurallarla; `KARARLAR.md`, 46. karar) |
+| `esanlam` | İsteğe bağlı: `la` ve `en` eş anlamlıları |
+| `degisken` | İsteğe bağlı, `true`: yapı her bireyde bulunmaz (TA2'de terim parantez içindedir); kartta ayrı listelenir, modelde halka olarak çizilir |
+| `cinsiyet` | İsteğe bağlı: `erkek` ya da `kadin`; terim yalnız bir cinsiyete aitse |
+| `denetlendi` | Ad FIPAT belgesiyle denetlendi mi; `false` ise işaret yalnız taslak görünümünde çıkar |
+| `noktalar` | Bir ya da iki nokta. `taraf`: çift kemikte `sag` ve `sol`, tek kemikte `tek`. `konum`: kemiğin yüzeyindeki nokta (metre, modellerle aynı düzen). `normal`: o noktadaki birim yüzey normali |
+
 ## Kurallar
 
 - **Yayın görünümü** (`KARARLAR.md`, 48. karar): adı yayınlanabilen her yapı seçilebilir, aranabilir ve quizde sorulabilir. Ad yayınlanabilir sayılır: TA2 terimi denetlenmişse (`denetlendi: true`) ya da kalıbı onaylanmışsa. Öbür yapılar gri bağlam olarak çizilir. Türkçe ad yalnız onaylıysa görünür; değilse terim dili Türkçe seçiliyken Latince ad gösterilir. Taslakların hepsi yalnız `?taslak=1` ile görünür.
@@ -196,4 +232,4 @@ Dosya elle düzenlenmez; `node veri-hatti/yapisma-tablosu.mjs` ile `veri-hatti/e
 npm run dogrula
 ```
 
-Betik (`veri-hatti/dogrula.mjs`) dört dosyayı şemalarına karşı denetler (bağımlılık gerektirmeyen `veri-hatti/sema-dogrula.mjs` ile), `yapilar.json` dosyasının üretim betiğinin çıktısıyla aynı olduğuna, kimliklere, üst bağlantılara, ağ adlarına, terim tablolarına, model dosyalarına ve boyut bütçesine bakar. Yapışma dosyasının eşleme tablosundan yeniden üretilen hâliyle aynı olduğunu, kayıtlarını ve kemiklerini, modeldeki alanlarla aynı olduğunu da denetler. Aynı denetimler `npm test` içinde de çalışır.
+Betik (`veri-hatti/dogrula.mjs`) beş dosyayı şemalarına karşı denetler (bağımlılık gerektirmeyen `veri-hatti/sema-dogrula.mjs` ile), `yapilar.json` dosyasının üretim betiğinin çıktısıyla aynı olduğuna, kimliklere, üst bağlantılara, ağ adlarına, terim tablolarına, model dosyalarına ve boyut bütçesine bakar. Yapışma dosyasının eşleme tablosundan yeniden üretilen hâliyle aynı olduğunu, kayıtlarını ve kemiklerini, modeldeki alanlarla aynı olduğunu da denetler. İşaret dosyasında da tablodan yeniden üretilen hâliyle aynı olduğuna, kimliklere, kemiklere, noktaların yanına ve normallerine, denetlenmiş adların terim tablosuyla aynı olduğuna bakar. Aynı denetimler `npm test` içinde de çalışır.

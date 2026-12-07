@@ -339,6 +339,11 @@ export class Gorunum {
     return liste.length > 0 && liste.every((a) => this.gizli.has(a));
   }
 
+  /** Ağ yüklü ve çiziliyor mu (gizlenmemiş, katmanı açık). @param {string} ad */
+  ciziliyor(ad) {
+    return this.aglar.has(ad) && this.#ciziliyor(ad);
+  }
+
   /** Çizilen (gizlenmemiş, katmanı açık) ağların adları. @returns {string[]} */
   gorunenler() {
     return [...this.aglar.keys()].filter((a) => this.#ciziliyor(a));

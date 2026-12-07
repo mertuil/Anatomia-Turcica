@@ -12,6 +12,8 @@ import { arayuzDiliOku, boyutYaz, ceviriOlustur } from './dil.js';
 import { bul, doldur, el, simge } from './dom.js';
 import { Gorunum } from './gorunum.js';
 import { hataAdresi } from './hata-bildir.js';
+import { gosterilecekIsaretler, isaretAdayi, isaretAdi, isaretDizini, isaretGruplari } from './isaret.js';
+import { IsaretGorunumu } from './isaret-arayuz.js';
 import { kartOlustur } from './kart.js';
 import { karsilastirmaPaneli } from './karsilastirma-arayuz.js';
 import {
@@ -38,6 +40,8 @@ import { YapismaGorunumu } from './yapisma-arayuz.js';
  * @typedef {'gezinti' | 'quiz' | 'kaynaklar'} Kip
  * @typedef {import('./yapisma.js').YapismaDizini} YapismaDizini
  * @typedef {import('./kart.js').YapismaBolumu} YapismaBolumu
+ * @typedef {import('./isaret.js').IsaretDizini} IsaretDizini
+ * @typedef {import('./kart.js').IsaretBolumu} IsaretBolumu
  */
 
 const sorgu = new URLSearchParams(location.search);
@@ -149,6 +153,13 @@ async function basla() {
    * @type {{ durum: 'bekliyor' | 'yukleniyor' } | { durum: 'hata', secim: object | null } | { durum: 'hazir', dizin: YapismaDizini }}
    */
   let yapisma = { durum: 'bekliyor' };
+  /**
+   * Kemik işaretlerinin verisi (isaret.js): yapışma verisi gibi ilk gerektiğinde indirilir.
+   * @type {{ durum: 'bekliyor' | 'yukleniyor' } | { durum: 'hata', secim: object | null } | { durum: 'hazir', dizin: IsaretDizini }}
+   */
+  let isaret = { durum: 'bekliyor' };
+  /** Kartta ya da modelde seçilen kemik işaretinin kimliği; yapı seçimi değişince bırakılır. @type {string | null} */
+  let aktifIsaret = null;
   /** Süren model yüklemelerinin sayısı (ayrıntı düzeyi düğmesi bu sırada kapalıdır). */
   let yuklemeSayisi = 0;
 
@@ -185,6 +196,7 @@ async function basla() {
   }
   const gorunum = new Gorunum(sahne);
   const yapismaCizimi = new YapismaGorunumu(sahne);
+  const isaretCizimi = new IsaretGorunumu(sahne, atlas);
   // Sayfanın görünümü tema-ilk.js ile açılışta uygulandı; burada yalnız sahnenin soluk
   // malzemesi ona uydurulur ve cihazın tercihi değişirse izlenir.
   gorunum.temaYap(gecerliTema());
@@ -936,8 +948,100 @@ async function basla() {
     return { durum: yapisma.durum, kemik: s.yapi.sistem === 'iskelet' };
   }
 
+  /**
+   * Kemik işaretleri verisini indirir (isaret-arayuz.js). İnince işaretli kemikler örtücülere
+   * eklenir (noktaları kemiğin arkasında kalınca görünmesin) ve kart yeniden çizilir.
+   */
+  function isaretIndir() {
+    isaret = { durum: 'yukleniyor' };
+    isaretCizimi.yukle(veriAdresi(AYAR.isaret.veri)).then(
+      (dosya) => {
+        isaret = { durum: 'hazir', dizin: isaretDizini(dosya, taslak) };
+        const ortucu = new Set(gorunum.ortucu);
+        for (const i of dosya.isaretler) for (const ag of dizin.kimlikten.get(i.kemik)?.model?.aglar ?? []) ortucu.add(ag);
+        gorunum.ortucu = ortucu;
+        gorunum.uygula();
+        panelCiz();
+      },
+      (hata) => {
+        console.error(hata);
+        isaret = { durum: 'hata', secim };
+        panelCiz();
+      },
+    );
+  }
+
+  /**
+   * İşaretin kemiği o yanda çiziliyor mu (modeli yüklü, gizlenmemiş, katmanı açık).
+   * @param {string} id
+   * @param {'sag' | 'sol' | 'tek'} taraf
+   */
+  function kemikCiziliyor(id, taraf) {
+    const kemik = dizin.kimlikten.get(id);
+    return Boolean(kemik) && yapiAglari(/** @type {Yapi} */ (kemik), taraf).some((ag) => gorunum.ciziliyor(ag));
+  }
+
+  /**
+   * Seçili yapının kemik işaretlerini sahnede gösterir. İşaretler yalnız gezintide ve tek yapı
+   * seçiliyken görünür; kemiği çizilmeyen (gizlenen, katmanı kapalı) noktalar çizilmez. Veri,
+   * aday bir yapı (isaret.js, isaretAdayi) ilk seçildiğinde indirilir.
+   */
+  function isaretGuncelle() {
+    const s = kip === 'gezinti' && !karsi ? secim : null;
+    if (s && isaret.durum === 'hazir') {
+      const noktalar = gosterilecekIsaretler(isaret.dizin, s.yapi, s.taraf, dizin.cocuklar)
+        .flatMap((g) => g.noktalar.map((nokta) => ({ isaret: g.isaret, nokta })))
+        .filter((n) => kemikCiziliyor(n.isaret.kemik, n.nokta.taraf));
+      isaretCizimi.goster(noktalar, aktifIsaret, terimDili);
+      return;
+    }
+    isaretCizimi.gizle();
+    if (!s || !isaretAdayi(s.yapi)) return;
+    if (isaret.durum === 'bekliyor' || (isaret.durum === 'hata' && isaret.secim !== s)) isaretIndir();
+  }
+
+  /**
+   * Kartın kemik işaretleri bölümü (kart.js); aday olmayan yapıda, veri inmeden önce null.
+   * @param {{ yapi: Yapi, taraf: 'sag' | 'sol' | null }} s
+   * @returns {IsaretBolumu | null}
+   */
+  function isaretKarti(s) {
+    if (isaret.durum === 'hazir') {
+      const gruplar = isaretGruplari(gosterilecekIsaretler(isaret.dizin, s.yapi, s.taraf, dizin.cocuklar), dizin.kimlikten);
+      return { durum: 'hazir', gruplar, aktif: aktifIsaret };
+    }
+    if (!isaretAdayi(s.yapi) || isaret.durum === 'bekliyor') return null;
+    return { durum: isaret.durum };
+  }
+
+  /**
+   * Kemik işaretini seçer; seçiliyse bırakır. Karttan seçilince kamera işareti öne alacak yöne
+   * döner; modelde dokunulunca kamera yerinde kalır. Kart yeniden kurulmaz (listedeki yer ve
+   * odak korunur), yalnız düğmelerin durumu değişir.
+   * @param {string | null} id
+   * @param {{ dondur?: boolean }} [secenek]
+   */
+  function isaretSec(id, { dondur = true } = {}) {
+    aktifIsaret = id !== null && aktifIsaret !== id ? id : null;
+    isaretGuncelle();
+    for (const b of panel.querySelectorAll('.isaretListe button')) {
+      b.setAttribute('aria-pressed', String(/** @type {HTMLElement} */ (b).dataset.isaret === aktifIsaret));
+    }
+    const aglar = secimAglari();
+    if (aktifIsaret && dondur && aglar.length) {
+      // Kamera, seçili yapıyı görünür alana sığdırarak işaretin önüne döner. İşaret hiçbir
+      // yönden açıkta değilse (başka kemiğin içinde kalıyorsa) kamera yerinde kalır.
+      const kutu = gorunum.kutu(aglar);
+      const pay = 1.9;
+      const bakis = isaretCizimi.bakisYonu(aktifIsaret, kutu, pay);
+      if (bakis?.acik) sahne.sigdir(kutu, { yon: bakis.yon, pay, sure: 560, donerek: true });
+      else if (bakis) bildir(t('isaret.ortulu'), 4500);
+    }
+  }
+
   function panelCiz() {
     yapismaGuncelle();
+    isaretGuncelle();
     if (kip === 'quiz') return; // paneli quiz çizer
     if (!secim) {
       panel.hidden = true;
@@ -990,6 +1094,7 @@ async function basla() {
         daraltilmis: kartDaraltilmis,
         hataAdresi: hataBagi(s),
         yapisma: yapismaKarti(s),
+        isaret: isaretKarti(s),
         olay: {
           kapat: () => secimiKaldir(),
           odakla: () => {
@@ -1009,6 +1114,7 @@ async function basla() {
           },
           karsilastir: () => karsilastirmayaBasla(),
           yapiSec: (yapi) => sec(yapi, null, { odakla: true }),
+          isaretSec: (id) => isaretSec(id),
           daralt: () => {
             kartDaraltilmis = !kartDaraltilmis;
             panelCiz();
@@ -1030,6 +1136,7 @@ async function basla() {
     const yeni = { yapi, taraf: yapi.taraf === 'cift' ? taraf : null };
     karsiBirak();
     secim = yeni;
+    aktifIsaret = null;
     const hepsi = kapsananAglar(yapi, dizin.cocuklar, yeni.taraf);
     if (odakla) gorunurYap(hepsi);
     gorunum.seciliYap(hepsi);
@@ -1060,6 +1167,7 @@ async function basla() {
     if (!secim) return;
     karsiBirak();
     secim = null;
+    aktifIsaret = null;
     gorunum.seciliYap([]);
     panelCiz();
     listePaneli.ciz();
@@ -1223,7 +1331,10 @@ async function basla() {
     araclariGuncelle();
     bolgeCipiCiz();
     if (kip === 'gezinti') panelCiz();
-    else yapismaGuncelle();
+    else {
+      yapismaGuncelle();
+      isaretGuncelle();
+    }
     baslikYaz();
   }
 
@@ -1272,6 +1383,12 @@ async function basla() {
    */
   function tikla(x, y, tolerans) {
     const r = tuval.getBoundingClientRect();
+    // Seçili kemiğin işaret noktası yapıdan önce gelir: dokunulan işaret seçilir ya da bırakılır.
+    const im = kip === 'gezinti' && !karsi ? isaretCizimi.yakindaki(x - r.left, y - r.top, tolerans + 6) : null;
+    if (im) {
+      isaretSec(im.id, { dondur: false });
+      return;
+    }
     const ag = gorunum.isinlaYakin(x - r.left, y - r.top, tolerans);
     if (kip === 'quiz') {
       if (ag) quiz.tikla(ag);
@@ -1326,6 +1443,18 @@ async function basla() {
       return;
     }
     const r = tuval.getBoundingClientRect();
+    // Seçili kemiğin işaret noktasının üzerinde: işaretin adı yazılır.
+    const im = !quizde && !karsi ? isaretCizimi.yakindaki(h.x - r.left, h.y - r.top, 8) : null;
+    if (im) {
+      gorunum.uzerindeYap([]);
+      tuval.style.cursor = 'pointer';
+      const { ad, dil } = isaretAdi(im, terimDili);
+      balon.textContent = ad;
+      balon.lang = dil;
+      balon.hidden = false;
+      balonYerlestir(h);
+      return;
+    }
     const ag = gorunum.isinla(h.x - r.left, h.y - r.top);
     const kayit = ag ? dizin.agdan.get(ag) : undefined;
     if (!kayit) {
@@ -1342,6 +1471,11 @@ async function basla() {
     balon.textContent = kayit.taraf === 'tek' ? ad : `${ad} · ${t(`taraf.${kayit.taraf}`)}`;
     balon.lang = kayit.yapi.ad[terimDili] ? terimDili : 'la';
     balon.hidden = false;
+    balonYerlestir(h);
+  }
+
+  /** Balonu imlecin sağ altına, alanın dışına taşmadan koyar. @param {{ x: number, y: number }} h */
+  function balonYerlestir(h) {
     const k = atlas.getBoundingClientRect();
     const x = Math.min(h.x - k.left + 14, k.width - balon.offsetWidth - 6);
     const y = Math.min(h.y - k.top + 18, k.height - balon.offsetHeight - 6);
@@ -1381,6 +1515,7 @@ async function basla() {
         yanPanelAc(yan, false);
         if (yanPaneller[yan].kap.contains(hedef) || hedef === document.body) yanPaneller[yan].dugme.focus({ preventScroll: true });
       } else if (karsi && !yaziyor) karsilastirmayiBitir();
+      else if (aktifIsaret && kip === 'gezinti' && !yaziyor) isaretSec(null);
       else if (kip === 'gezinti' && !yaziyor) secimiKaldir();
     } else if (yaziyor || degistirici) {
       // yazı yazılırken ve tarayıcı kısayollarında karışılmaz

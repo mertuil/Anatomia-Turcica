@@ -122,6 +122,42 @@ export function fipatTablosu() {
   return { tablo, hatalar };
 }
 
+/**
+ * Bir TA2 kimliğinin yayına girecek adlarını kurar. Terim FIPAT tablosundaysa adlar oradan gelir
+ * ve kayıt denetlenmiş sayılır; değilse Z-Anatomy'nin tablosundan gelir (eklenen parantez atılır)
+ * ve denetlenmemiş kalır (yalnız taslak görünümünde görünür). Yapı dosyası ve işaret verisi bu
+ * işlevi ortak kullanır.
+ * @param {number} ta2
+ * @param {Map<number, Record<string, string>>} fipat fipatTablosu().tablo
+ * @param {Map<number, Record<string, string>>} zanatomy ta2-zanatomy.csv satırları (kimlikten satıra)
+ * @returns {{ ad: { la: string, en: string }, esanlam?: { la?: string[], en?: string[] }, degisken?: true,
+ *             cinsiyet?: string, denetlendi: boolean } | null} İki tabloda da yoksa null
+ */
+export function ta2Adlari(ta2, fipat, zanatomy) {
+  const f = fipat.get(ta2);
+  if (f) {
+    /** @type {{ ad: { la: string, en: string }, esanlam?: { la?: string[], en?: string[] }, degisken?: true, cinsiyet?: string, denetlendi: boolean }} */
+    const sonuc = { ad: { la: f.la, en: f.en }, denetlendi: true };
+    const la = listeAyir(f.la_esanlam);
+    // İngilizce ad TA2'nin Birleşik Krallık sütunudur (Z-Anatomy tablosu da onu izler); ABD yazımı
+    // farklıysa eş anlamlıların başına eklenir (en_us sütunu yalnız farklı olduğunda doludur).
+    const en = [...new Set([...listeAyir(f.en_us), ...listeAyir(f.en_esanlam)])].filter((ad) => ad !== f.en);
+    if (la.length || en.length) sonuc.esanlam = { ...(la.length ? { la } : {}), ...(en.length ? { en } : {}) };
+    if (f.degisken) sonuc.degisken = true;
+    if (f.cinsiyet) sonuc.cinsiyet = f.cinsiyet;
+    return sonuc;
+  }
+  const z = zanatomy.get(ta2);
+  if (z) return { ad: { la: zAnatomyAdi(z.la), en: zAnatomyAdi(z.en) }, denetlendi: false };
+  return null;
+}
+
+/** @returns {Map<number, Record<string, string>>} ta2-zanatomy.csv satırları, kimlikten satıra */
+export function zAnatomyTerimleri() {
+  const zYolu = path.join(kok, ZANATOMY_TABLOSU);
+  return new Map(existsSync(zYolu) ? csvOku(readFileSync(zYolu, 'utf8')).map((t) => [Number(t.ta2), t]) : []);
+}
+
 /** @returns {string[]} Yapı tablolarının adları (uzantısız), dosyadaki sırayla */
 export function tabloAdlari() {
   const klasor = path.join(kok, YAPI_TABLOLARI);
@@ -148,8 +184,7 @@ export function yapilariUret() {
   const hatalar = [];
   const { tablo: fipat, hatalar: fipatHatalari } = fipatTablosu();
   hatalar.push(...fipatHatalari);
-  const zYolu = path.join(kok, ZANATOMY_TABLOSU);
-  const zanatomy = new Map(existsSync(zYolu) ? csvOku(readFileSync(zYolu, 'utf8')).map((t) => [Number(t.ta2), t]) : []);
+  const zanatomy = zAnatomyTerimleri();
 
   /** @type {any[]} */
   const yapilar = [];
@@ -166,20 +201,11 @@ export function yapilariUret() {
 
     let denetlendi = false;
     if (ta2 !== null) {
-      const f = fipat.get(ta2);
-      const z = zanatomy.get(ta2);
-      if (f) {
-        denetlendi = true;
-        y.ad = { la: f.la, en: f.en };
-        const la = listeAyir(f.la_esanlam);
-        // İngilizce ad TA2'nin Birleşik Krallık sütunudur (Z-Anatomy tablosu da onu izler); ABD yazımı
-        // farklıysa eş anlamlıların başına eklenir (en_us sütunu yalnız farklı olduğunda doludur).
-        const en = [...new Set([...listeAyir(f.en_us), ...listeAyir(f.en_esanlam)])].filter((ad) => ad !== f.en);
-        if (la.length || en.length) y.esanlam = { ...(la.length ? { la } : {}), ...(en.length ? { en } : {}) };
-        if (f.degisken) y.degisken = true;
-        if (f.cinsiyet) y.cinsiyet = f.cinsiyet;
-      } else if (z) {
-        y.ad = { la: zAnatomyAdi(z.la), en: zAnatomyAdi(z.en) };
+      const adlar = ta2Adlari(ta2, fipat, zanatomy);
+      if (adlar) {
+        const { denetlendi: d, ...kalan } = adlar;
+        Object.assign(y, kalan);
+        denetlendi = d;
       } else {
         hatalar.push(`${yer}: TA2 ${ta2} ne FIPAT tablosunda ne Z-Anatomy tablosunda var`);
       }

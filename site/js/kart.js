@@ -6,21 +6,26 @@
 // Modeli olmayan kayıt iki türlüdür: başlık (tur: grup; "Ossa carpi") üyelerini,
 // bölümleri ayrı modellenmiş yapı ("Musculus biceps brachii") bölümlerini kapsar.
 import { el, simge } from './dom.js';
+import { isaretAdi } from './isaret.js';
 import { KART_BOLUMLERI, TERIM_DILLERI, esanlamlar, kartGorunur, ustZinciri, yapiAdi } from './veri.js';
 
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
  * @typedef {import('./veri.js').TerimDili} TerimDili
+ * @typedef {import('./isaret.js').Isaret} Isaret
+ * @typedef {import('./isaret.js').IsaretGrubu} IsaretGrubu
  * @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri
  * @typedef {{
  *   yapi: Yapi, taraf: 'sag' | 'sol' | null, terimDili: TerimDili, arayuzDili: 'tr' | 'en', t: Ceviri,
  *   taslak: boolean, kimlikten: Map<string, Yapi>, uyeSayisi: number, gizli: boolean, daraltilmis: boolean,
- *   hataAdresi: string | null, yapisma?: YapismaBolumu | null,
+ *   hataAdresi: string | null, yapisma?: YapismaBolumu | null, isaret?: IsaretBolumu | null,
  *   olay: { kapat: () => void, odakla: () => void, izole: () => void, gizle: () => void,
- *           karsilastir: () => void, yapiSec: (yapi: Yapi) => void, daralt: () => void }
+ *           karsilastir: () => void, yapiSec: (yapi: Yapi) => void, daralt: () => void,
+ *           isaretSec?: (id: string) => void }
  * }} KartGirdisi
  *   hataAdresi: "Hata bildir" bağlantısının adresi (hata-bildir.js); null ise bağlantı yok
  *   yapisma: kas yapışma alanları bölümü; null ise bölüm yok
+ *   isaret: kemik işaretleri bölümü; null ise bölüm yok
  */
 
 /**
@@ -30,6 +35,15 @@ import { KART_BOLUMLERI, TERIM_DILLERI, esanlamlar, kartGorunur, ustZinciri, yap
  * Veri ilk gerektiğinde indirildiği için önce "yükleniyor" durumu gelir.
  * @typedef {{ durum: 'yukleniyor' | 'hata', kemik: boolean }
  *   | { durum: 'hazir', kemik: boolean, gruplar: { tur: string, yapilar: Yapi[] }[] }} YapismaBolumu
+ */
+
+/**
+ * Kartın kemik işaretleri bölümü (isaret.js, isaretGruplari): işaretlerin adları, birden
+ * çok kemik varsa kemiğe göre gruplanmış; her bireyde bulunmayanlar (TA2'de parantezli)
+ * ayrı. Ada basınca işaret modelde gösterilir, seçili ada yeniden basınca bırakılır.
+ * Veri ilk gerektiğinde indirildiği için önce "yükleniyor" durumu gelir.
+ * @typedef {{ durum: 'yukleniyor' | 'hata' }
+ *   | { durum: 'hazir', gruplar: IsaretGrubu[], aktif: string | null }} IsaretBolumu
  */
 
 /**
@@ -86,6 +100,48 @@ function yapismaBolumu(g) {
   }
   bolum.append(liste);
   if (y.gruplar.some((grup) => grup.tur === 'belirsiz')) bolum.append(el('p', { sinif: 'soluk kucuk' }, t('yapisma.belirsizNot')));
+  return bolum;
+}
+
+/**
+ * @param {KartGirdisi} g
+ * @returns {HTMLElement | null}
+ */
+function isaretBolumu(g) {
+  const b = g.isaret;
+  if (!b || (b.durum === 'hazir' && !b.gruplar.length)) return null;
+  const { t } = g;
+  const bolum = el('section', { sinif: 'kartBolum kartIsaret' }, el('h3', {}, el('span', { sinif: 'renk isaret', 'aria-hidden': 'true' }), t('isaret.baslik')));
+  if (b.durum !== 'hazir') {
+    bolum.append(el('p', { sinif: 'soluk kucuk' }, t(b.durum === 'hata' ? 'isaret.hata' : 'isaret.yukleniyor')));
+    return bolum;
+  }
+  const liste = (/** @type {Isaret[]} */ isaretler) => {
+    const ul = el('ul', { sinif: 'isaretListe' });
+    for (const i of isaretler) {
+      const { ad, dil } = isaretAdi(i, g.terimDili);
+      const dugme = el('button', { type: 'button', sinif: 'bag terim', lang: dil, 'data-isaret': i.id, 'aria-pressed': String(i.id === b.aktif), onclick: () => g.olay.isaretSec?.(i.id) }, ad);
+      // Taslak görünümünde: adı FIPAT belgesiyle henüz denetlenmemiş işaret
+      if (!i.denetlendi) {
+        dugme.classList.add('taslakAd');
+        dugme.title = t('kart.adTaslak');
+      }
+      const li = el('li', {}, dugme);
+      if (i.cinsiyet) li.append(' ', el('span', { sinif: 'soluk kucuk' }, t(i.cinsiyet === 'kadin' ? 'kart.kadin' : 'kart.erkek')));
+      ul.append(li);
+    }
+    return ul;
+  };
+  for (const grup of b.gruplar) {
+    const kap = el('div', { sinif: 'isaretGrubu' });
+    if (b.gruplar.length > 1) kap.append(el('h4', {}, yapiBagi(grup.kemik, g)));
+    if (grup.isaretler.length) kap.append(liste(grup.isaretler));
+    if (grup.degiskenler.length) {
+      kap.append(el('p', { sinif: 'isaretAlt' }, el('span', { sinif: 'renk isaret halka', 'aria-hidden': 'true' }), t('kart.degisken')), liste(grup.degiskenler));
+    }
+    bolum.append(kap);
+  }
+  bolum.append(el('p', { sinif: 'soluk kucuk' }, t('isaret.ipucu')));
   return bolum;
 }
 
@@ -167,6 +223,8 @@ export function kartOlustur(g) {
   }
 
   const govde = el('div', { sinif: 'kartGovde' }, kunye);
+  const isaret = isaretBolumu(g);
+  if (isaret) govde.append(isaret);
   const yapisma = yapismaBolumu(g);
   if (yapisma) govde.append(yapisma);
 

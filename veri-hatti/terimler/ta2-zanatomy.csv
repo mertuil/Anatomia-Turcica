@@ -2,9 +2,28 @@ ta2,la,en
 406,Cranium,Cranium
 504,Os parietale,Parietal bone
 520,Os frontale,Frontal bone
+536,Crista frontalis,Frontal crest
+544,(Spina trochlearis),(Trochlear spine)
+546,Fossa glandulae lacrimalis,Fossa for lacrimal gland
 552,Os occipitale,Occipital bone
+555,Tuberculum pharyngeum,Pharyngeal tubercle
+557,Condylus occipitalis,Occipital condyle
+558,Canalis condylaris,Condylar canal
+560,Fossa condylaris,Condylar fossa
+575,Protuberantia occipitalis interna,Internal occipital protuberance
+581,Fossa cerebralis,Cerebral fossa
+582,Fossa cerebellaris,Cerebellar fossa
 584,Os sphenoideum,Sphenoid bone
+586,Jugum sphenoideum,Sphenoidal yoke
+590,Tuberculum sellae,Tuberculum sellae
+596,Sulcus carotidis,Carotid sulcus
+604,Ala minor,Lesser wing
+610,Ala major,Greater wing
+618,Margo frontalis alae majoris,Frontal margin of greater wing
 641,Os temporale,Temporal bone
+660,Tegmen tympani,Tegmen tympani
+661,Eminentia arcuata,Arcuate eminence
+683,Processus styloideus ossis temporalis,Styloid process of temporal bone
 721,Os ethmoideum,Ethmoid bone
 740,Concha nasalis inferior,Inferior nasal concha bone
 744,Os lacrimale,Lacrimal bone
@@ -14,12 +33,33 @@ ta2,la,en
 798,Os palatinum,Palatine bone
 818,Os zygomaticum,Zygomatic bone
 835,Mandibula,Mandible
+841,Tuberculum mentale,Mental tubercle
+850,Fovea sublingualis,Sublingual fossa
 876,Os hyoideum,Hyoid bone
+878,Cornu minus ossis hyoidei,Lesser horn of hyoid bone
 880,Ossicula auditus (part of skeletal system),Auditory ossicles (part of skeletal system)
 881,Malleus,Malleus
+882,Manubrium mallei,Handle of malleus
+883,Caput mallei,Head of malleus
+884,Facies articularis capitis mallei,Articular facet of head of malleus
+885,Collum mallei,Neck of malleus
+886,Processus lateralis mallei,Lateral process of malleus
+887,Processus anterior mallei,Anterior process of malleus
 888,Incus,Incus
+889,Corpus incudis,Body of incus
+890,Facies articularis mallearis,Articular facet for malleus
+891,Crus longum incudis,Long limb of incus
+892,Processus lenticularis incudis,Lenticular process of incus
+893,Facies articularis stapedialis,Articular facet for stapes
 895,Stapes,Stapes
+897,Facies articularis capitis stapedis,Articular facet of head of stapes
+898,Crus anterius stapedis,Anterior limb of stapes
+899,Crus posterius stapedis,Posterior limb of stapes
+900,Basis stapedis,Base of stapes
 901,Dentes,Teeth
+916,Facies occlusalis dentis,Occlusal surface of tooth
+925,Cuspis dentis,Cusp of tooth
+928,Apex radicis dentis,Root apex
 939,Cartilagines nasi (part of skeletal system),Nasal cartilages (part of skeletal system)
 940,Cartilago alaris major,Major alar cartilage
 946,Cartilago septi nasi,Nasal septal cartilage
@@ -28,8 +68,20 @@ ta2,la,en
 967,Cartilago thyreoidea,Thyroid cartilage
 978,Cartilago cricoidea,Cricoid cartilage
 983,Cartilago arytenoidea,Arytenoid cartilage
+984,Basis cartilaginis arytenoideae,Base of arytenoid cartilage
+985,Facies articularis cartilaginis arytenoideae,Articular surface of arytenoid cartilage
+986,Processus vocalis,Vocal process
+987,Processus muscularis,Muscular process
+989,Crista arcuata,Arcuate crest
+990,Colliculus cartilaginis arytenoideae,Colliculus of arytenoid cartilage
+991,Fovea oblonga,Oblong fovea
+992,Fovea triangularis,Triangular fovea
+993,Facies medialis cartilaginis arytenoideae,Medial surface of arytenoid cartilage
+995,Apex cartilaginis arytenoideae,Apex of arytenoid cartilage
 997,Cartilago corniculata,Corniculate cartilage
 1001,Columna vertebralis,Vertebral column
+1019,Foramen intervertebrale,Intervertebral foramen
+1027,Processus articularis superior vertebrae,Superior articular process of vertebra
 1031,Vertebrae cervicales,Cervical vertebrae
 1038,Atlas (C1),Atlas (C1)
 1050,Axis (C2),Axis (C2)
@@ -37,8 +89,26 @@ ta2,la,en
 1057,Vertebra prominens,Vertebra prominens
 1058,Vertebrae thoracicae,Thoracic vertebrae
 1063,Vertebra thoracica prima,First thoracic vertebra
+1064,(Processus uncinatus vertebrae thoracicae primae),Uncinate process of first thoracic vertebra
 1067,Vertebrae lumbales,Lumbar vertebrae
 1071,Os sacrum,Sacrum
+1072,Basis ossis sacri,Base of sacrum
+1073,Promontorium,Promontory
+1074,Ala ossis sacri,Ala of sacrum
+1075,Processus articularis superior ossis sacri,Superior articular process of sacrum
+1076,Pars lateralis ossis sacri,Lateral part of sacrum
+1077,Facies auricularis ossis sacri,Auricular surface of sacrum
+1078,Tuberositas ossis sacri,Sacral tuberosity
+1079,Facies pelvica ossis sacri,Pelvic surface of sacrum
+1080,Lineae transversae,Transverse ridges
+1081,Foramina intervertebralia,Intervertebral foramina
+1083,Facies dorsalis ossis sacri,Dorsal surface of sacrum
+1084,Crista sacralis mediana,Median sacral crest
+1086,Crista sacralis medialis,Intermediate sacral crest
+1087,Crista sacralis lateralis,Lateral sacral crest
+1088,Cornu sacrale,Sacral horn
+1089,Canalis sacralis,Sacral canal
+1091,Apex ossis sacri,Apex of sacrum
 1092,Os coccygis,Coccyx
 1096,Skeleton thoracis,Thoracic skeleton
 1105,Costae,Ribs
@@ -49,17 +119,101 @@ ta2,la,en
 1114,Costae fluctuantes,Floating ribs
 1129,Sternum,Sternum
 1130,Manubrium sterni,Manubrium of sternum
+1133,Angulus sterni,Sternal angle
 1134,Corpus sterni,Body of sternum
 1135,Processus xiphoideus,Xiphoid process
 1139,Cartilagines costales,Costal cartilages
 1141,Ossa membri superiori,Bones of upper limb
 1142,Ossa cinguli pectoralis,Bones of pectoral girdle
 1143,Scapula,Scapula
+1144,Facies costalis scapulae,Costal surface of scapula
+1145,Fossa subscapularis,Subscapular fossa
+1146,Facies posterior scapulae,Posterior surface of scapula
+1147,Spina scapulae,Spine of scapula
+1148,Tuberculum deltoideum,Deltoid tubercle
+1149,Incisura spinoglenoidea,Spinoglenoid notch
+1150,Fossa supraspinata,Supraspinous fossa
+1151,Fossa infraspinata,Infraspinous fossa
+1152,Acromion,Acromion
+1153,Facies articularis clavicularis,Clavicular facet
+1154,Angulus acromii,Acromial angle
+1155,Margo medialis scapulae,Medial border of scapula
+1156,Angulus superior scapulae,Superior angle of scapula
+1157,Margo superior scapulae,Superior border of scapula
+1158,Incisura scapulae,Scapular notch
+1159,Processus coracoideus,Coracoid process
+1160,Angulus lateralis scapulae,Lateral angle of scapula
+1161,Processus glenoideus scapulae,Glenoid process of scapula
+1162,Fossa glenoidea,Glenoid fossa
+1163,Tuberculum supraglenoideum,Supraglenoid tubercle
+1164,Tuberculum infraglenoideum,Infraglenoid tubercle
+1165,Collum scapulae,Neck of scapula
+1166,Margo lateralis scapulae,Lateral border of scapula
+1167,Angulus inferior scapulae,Inferior angle of scapula
 1168,Clavicula,Clavicle
 1179,Ossa partis liberae membri superioris,Bones of free part of upper limb
 1180,Humerus,Humerus
+1181,Caput humeri,Head of humerus
+1182,Collum anatomicum humeri,Anatomical neck of humerus
+1184,Tuberculum majus,Greater tubercle
+1185,Tuberculum minus,Lesser tubercle
+1186,Sulcus intertubercularis,Intertubercular sulcus
+1187,Crista tuberculi majoris,Crest of greater tubercle
+1188,Crista tuberculi minoris,Crest of lesser tubercle
+1189,Corpus humeri,Body of humerus
+1190,Facies anteromedialis humeri,Anteromedial surface of humerus
+1191,Margo anterior humeri,Anterior border of humerus
+1192,Facies anterolateralis humeri,Anterolateral surface of humerus
+1194,Margo lateralis humeri,Lateral border of humerus
+1195,Crista supracondylaris lateralis crista,Lateral supracondylar ridge
+1196,Facies posterior humeri,Posterior surface of humerus
+1198,Margo medialis humeri,Medial border of humerus
+1199,Crista supracondylaris medialis crista,Medial supracondylar ridge
+1201,Condylus humeri,Condyle of humerus
+1202,Capitulum humeri,Capitulum of humerus
+1204,Fossa olecrani,Olecranon fossa
+1205,Fossa coronoidea,Coronoid fossa
+1206,Fossa radialis,Radial fossa
+1207,Epicondylus medialis humeri,Medial epicondyle of humerus
+1208,Sulcus nervi ulnaris,Groove for ulnar nerve
+1209,Epicondylus lateralis humeri,Lateral epicondyle of humerus
 1210,Radius,Radius
+1211,Caput radii,Head of radius
+1212,Fovea articularis capitis radii,Articular facet of head of radius
+1213,Circumferentia articularis capitis radii,Articular circumference of head of radius
+1214,Collum radii,Neck of radius
+1215,Corpus radii,Body of radius
+1216,Tuberositas radii,Radial tuberosity
+1217,Facies anterior radii,Anterior surface of radius
+1218,Margo interosseus radii,Interosseous border of radius
+1219,Facies posterior radii,Posterior surface of radius
+1220,Margo posterior radii,Posterior border of radius
+1221,Facies lateralis radii,Lateral surface of radius
+1222,Tuberositas pronatoria,Pronator tuberosity
+1223,Margo anterior radii,Anterior border of radius
+1224,Crista suprastyloidea,Suprastyloid crest
+1225,Processus styloideus radii,Radial styloid process
+1226,Tuberculum dorsale radii,Dorsal radial tubercle
+1227,Sulci tendinum extensorum,Grooves for extensor tendons
+1228,Incisura ulnaris,Ulnar notch
+1229,Facies articularis carpea,Carpal articular surface
 1230,Ulna,Ulna
+1231,Olecranon,Olecranon
+1232,Processus coronoideus ulnae,Coronoid process of ulna
+1233,Tuberositas ulnae,Tuberosity of ulna
+1234,Incisura radialis,Radial notch
+1235,Incisura trochlearis,Trochlear notch
+1236,Tuberculum sublime,Sublime tubercle
+1237,Corpus ulnae,Body of ulna
+1238,Crista supinatoria,Supinator crest
+1240,Margo interosseus ulnae,Interosseous border of ulna
+1241,Facies posterior ulnae,Posterior surface of ulna
+1242,Margo posterior ulnae,Posterior border of ulna
+1243,Facies medialis ulnae,Medial surface of ulna
+1244,Margo anterior ulnae,Anterior border of ulna
+1245,Caput ulnae,Head of ulna
+1246,Circumferentia articularis capitis ulnae,Articular circumference of head of ulna
+1247,Processus styloideus ulnae,Ulnar styloid process
 1248,Ossa manus,Bones of hand
 1249,Ossa carpi,Carpal bones
 1250,Os scaphoideum,Scaphoid bone
@@ -76,24 +230,153 @@ ta2,la,en
 1305,Ossa membri inferioris,Bones of lower limb
 1306,Ossa cinguli pelvici,Bones of pelvic girdle
 1307,Os coxae,Hip bone
+1308,Acetabulum,Acetabulum
+1309,Margo acetabuli,Acetabular margin
+1310,Fossa acetabuli,Acetabular fossa
+1311,Incisura acetabuli,Acetabular notch
+1312,Facies lunata,Lunate surface
+1313,Ramus ischiopubicus,Ischiopubic ramus
+1315,Incisura ischiadica major,Greater sciatic notch
+1317,Os ilium,Ilium
+1318,Corpus ossis ilium,Body of ilium
+1319,Sulcus supraacetabularis,Supra-acetabular groove
+1320,Linea arcuata ossis ilium,Arcuate line of ilium
+1321,Ala ossis ilium,Ala of ilium
+1322,Crista iliaca,Iliac crest
+1323,Labium externum cristae iliacae,Outer lip of iliac crest
+1324,Tuberculum iliacum,Iliac tubercle
+1325,Linea intermedia,Intermediate zone
+1326,Labium internum cristae iliacae,Inner lip of iliac crest
+1327,Spina iliaca anterior superior,Anterior superior iliac spine
+1328,Spina iliaca anterior inferior,Anterior inferior iliac spine
+1329,Spina iliaca posterior superior,Posterior superior iliac spine
+1330,Spina iliaca posterior inferior,Posterior inferior iliac spine
+1331,Fossa iliaca,Iliac fossa
+1332,Facies glutea ossis ilium,Gluteal surface of ilium
+1333,Linea glutea anterior,Anterior gluteal line
+1334,Linea glutea posterior,Posterior gluteal line
+1335,Linea glutea inferior,Inferior gluteal line
+1336,Facies sacropelvica ossis ilium,Sacropelvic surface of ilium
+1337,Facies auricularis ossis ilium,Auricular surface of ilium
+1338,Tuberositas iliaca,Iliac tuberosity
+1339,Os ischii,Ischium
+1340,Corpus ossis ischii,Body of ischium
+1341,Ramus ossis ischii,Ramus of ischium
+1342,Tuber ischiadicum,Ischial tuberosity
+1343,Spina ischiadica,Ischial spine
+1344,Incisura ischiadica minor,Lesser sciatic notch
+1346,Os pubis,Pubis
+1347,Corpus ossis pubis,Body of pubis
+1348,Tuberculum pubicum,Pubic tubercle
+1349,Facies symphysialis ossis pubis,Symphysial surface of pubis
+1350,Crista pubica,Pubic crest
+1351,Ramus superior ossis pubis,Superior pubic ramus
+1352,Eminentia iliopubica,Iliopubic eminence
+1353,Pecten ossis pubis,Pecten pubis
+1354,Crista obturatoria,Obturator crest
+1355,Sulcus obturatorius,Obturator groove
+1356,Tuberculum obturatorium anterius,Anterior obturator tubercle
+1357,(Tuberculum obturatorium posterius),(Posterior obturator tubercle)
+1358,Ramus inferior ossis pubis,Inferior pubic ramus
 1359,Ossa partis liberae membri inferioris,Bones of free part of lower limb
 1360,Os femoris,Femur
+1361,Caput ossis femoris,Head of femur
+1362,Fovea capitis ossis femoris,Fovea for ligament of head of femur
+1363,Collum ossis femoris,Neck of femur
+1364,Trochanter major,Greater trochanter
+1365,Fossa trochanterica,Trochanteric fossa
+1366,Trochanter minor,Lesser trochanter
+1367,(Trochanter tertius),(Third trochanter)
+1368,Linea intertrochanterica,Intertrochanteric line
+1369,Crista intertrochanterica,Intertrochanteric crest
+1370,Tuberculum quadratum,Quadrate tubercle
+1371,Corpus ossis femoris,Body of femur
+1372,Linea aspera,Linea aspera
+1373,Labium laterale lineae asperae,Lateral lip of linea aspera
+1374,Labium mediale lineae asperae,Medial lip of linea aspera
+1375,Linea pectinea,Pectineal line of femur
+1376,Tuberositas glutea,Gluteal tuberosity
+1377,Facies poplitea ossis femoris,Popliteal surface of femur
+1378,Linea supracondylaris medialis,Medial supracondylar line
+1379,Linea supracondylaris lateralis,Lateral supracondylar line
+1380,Condylus medialis ossis femoris,Medial condyle of femur
+1381,Epicondylus medialis ossis femoris,Medial epicondyle of femur
+1382,Tuberculum adductorium,Adductor tubercle
+1383,Condylus lateralis femoris,Lateral condyle of femur
+1384,Epicondylus lateralis ossis femoris,Lateral epicondyle of femur
+1385,Sulcus popliteus,Groove for popliteus muscle
+1386,Facies patellaris ossis femoris,Patellar surface of femur
+1387,Fossa intercondylaris,Intercondylar fossa
+1388,Linea intercondylaris,Intercondylar line
 1390,Patella,Patella
 1397,Tibia,Tibia
+1398,Planum tibiae,Tibial plateau
+1399,Facies articulares superiores tibiae,Superior articular surfaces of tibia
+1400,Facies articularis condyli medialis,Articular surface of medial condyle
+1401,Facies articularis superior condyli lateralis,Superior articular surface of lateral condyle
+1402,Area intercondylaris,Intercondylar area
+1403,Area intercondylaris anterior,Anterior intercondylar area
+1404,Area intercondylaris posterior,Posterior intercondylar area
+1405,Eminentia intercondylaris,Intercondylar eminence
+1406,Tuberculum intercondylare mediale,Medial intercondylar tubercle
+1407,Tuberculum intercondylare laterale,Lateral intercondylar tubercle
+1408,Condylus medialis tibiae,Medial condyle of tibia
+1409,Condylus lateralis tibiae,Lateral condyle of tibia
+1410,Facies articularis fibularis,Fibular articular facet
+1411,Tuberculum tractus iliotibialis,Tubercle of iliotibial tract
+1412,Corpus tibiae,Body of tibia
+1413,Tuberositas tibiae,Tibial tuberosity
+1414,Facies medialis tibiae,Medial surface of tibia
+1415,Margo medialis tibiae,Medial border of tibia
+1416,Facies posterior tibiae,Posterior surface of tibia
+1417,Linea musculi solei,Soleal line
+1418,Margo interosseus tibiae,Interosseous border of tibia
+1419,Facies lateralis tibiae,Lateral surface of tibia
+1420,Margo anterior tibiae,Anterior border of tibia
+1421,Malleolus medialis,Medial malleolus
+1422,Sulcus malleolaris tibiae,Malleolar groove of tibia
+1423,Facies articularis malleoli,Articular facet of medial malleolus
+1424,Malleolus posterior,Posterior malleolus
+1425,Incisura fibularis,Fibular notch
+1426,Facies articularis inferior tibiae,Inferior articular surface of tibia
 1427,Fibula,Fibula
+1428,Caput fibulae,Head of fibula
+1429,Facies articularis capitis fibulae,Articular facet of head of fibula
+1430,Apex capitis fibulae,Apex of head of fibula
+1431,Collum fibulae,Neck of fibula
+1432,Corpus fibulae,Body of fibula
+1433,Facies lateralis fibulae,Lateral surface of fibula
+1434,Margo anterior fibulae,Anterior border of fibula
+1435,Facies medialis fibulae,Medial surface of fibula
+1436,Facies anteromedialis fibulae,Anteromedial surface of fibula
+1437,Crista interossea fibulae,Interosseous crest of fibula
+1438,Facies posteromedialis fibulae,Posteromedial surface of fibula
+1439,Margo medialis fibulae,Medial border of fibula
+1440,Facies posterior fibulae,Posterior surface of fibula
+1441,Margo posterior fibulae,Posterior border of fibula
+1442,Malleolus lateralis,Lateral malleolus
+1443,Facies articularis malleoli lateralis,Articular facet of lateral malleolus
+1444,Fossa malleoli lateralis,Malleolar fossa
+1445,Sulcus malleolaris fibulae,Malleolar groove of fibula
 1446,Ossa pedis,Bones of foot
 1447,Ossa tarsi,Tarsal bones
 1448,Os tali,Talus
+1458,Trochlea ossis tali,Trochlea of talus
+1459,Facies superior ossis tali,Superior facet of talus
 1468,Calcaneus,Calcaneus
+1471,Processus lateralis tuberis calcanei,Lateral process of calcaneal tuberosity
 1484,Os naviculare,Navicular bone
 1486,Os cuneiforme mediale,Medial cuneiform bone
 1487,Os cuneiforme intermedium,Intermediate cuneiform bone
 1488,Os cuneiforme laterale,Lateral cuneiform bone
 1489,Os cuboideum,Cuboid bone
+1491,Tuberositas ossis cuboidei,Tuberosity of cuboid bone
 1495,Ossa metatarsi,Metatarsal bones
 1500,Os primum metatarsi,First metatarsal bone
 1502,Os quintum metatarsi,Fifth metatarsal bone
 1504,Phalanges pedis,Phalanges of foot
+1509,Trochlea phalangis pedis,Trochlea of phalanx of foot
+1513,Tuberositas phalangis distalis pedis,Tuberosity of distal phalanx of foot
 1514,Ossa sesamoidea pedis,Sesamoid bones of foot
 1515,Juncturae,Joints
 1563,Juncturae cranii,Joints of skull
@@ -1833,7 +2116,6 @@ ta2,la,en
 6744,Cornea,Cornea
 6750,Sclera,Sclera
 6753,Iris,Iris
-6765,Corpus ciliare,Ciliary body
 6776,Retina,Retina
 6790,Segmentum anterius bulbi oculi,Anterior segment of eyeball
 6792,Camera anterior bulbi oculi,Anterior chamber of eyeball

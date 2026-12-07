@@ -75,6 +75,7 @@ Part 1, 4 ve 5'in elde yalnız 2020 tarihli 2.06 sürümü vardır. Bu kopyalar 
 | `ham/z-anatomy/disa-aktarim/ic-kulak-nc.glb` | 340.192 | `2e54b424b53b016b1abd350c579533851782bdabe09871b900f7796b84dd8a89` |
 | `ham/z-anatomy/envanter/yapisma.json` | 156.344 | `b8e8a2ea84fb85c63ae7c27623071d8306eaee378afe1f45bdec91622f1e2f90` |
 | `ham/z-anatomy/disa-aktarim/yapisma.glb` | 1.189.116 | `a653baf71b341742d12619008cc66c43d76cb903fff25012e966c3417dfc92bf` |
+| `ham/z-anatomy/envanter/isaretler.json` | 1.061.973 | `d71ee155021c9a679376b1dc8ef9bb9d605753c52d97584459b11f31a6084d07` |
 
 Dışa aktarım raporları:
 
@@ -116,6 +117,17 @@ Kas yapışma alanları (`yapisma`) 7 Aralık 2026'da aynı kaynak dosyadan, ken
 
 Durum sütunu 7 Aralık 2026'da ölçüldü: alanın her köşesinin en yakın kemik yüzeyi (iskelet modeli) ve zar yüzeyi (eklem modeli) ham dışa aktarımlardan bulundu, 2 mm içindeki köşeler sayıldı. Birden çok kemiğe yayılan alanlar, bağlı oldukları tek kemiğin (kaynaktaki üst nesne) kartında listelenir (`belgeler/KARARLAR.md`, 155).
 
+Kemik işaretleri 7 Aralık 2026'da aynı kaynak dosyadan, kendi betiğiyle (`veri-hatti/isaret-aktar.py`) döküldü (`belgeler/VERI-HATTI.md`, "Kemik işaretleri"; `belgeler/KARARLAR.md`, 163-166).
+- **Kaynak.** İskelet koleksiyonunda ("1:" ile başlayan) 974 etiket vardır:
+  - 568'i sağdaki ya da tek yapının (`.t`);
+  - 343'ü soldakinin (`.s`); hepsi başlangıç noktasında durur;
+  - 63'ü grup başlığının (`.g`).
+- **Eşleme tablosu.** `veri-hatti/esleme/isaret-esleme.csv` 1.217 satırdır:
+  - 283 etiket alındı. 250'sinin noktası çizginin işaret eden ucundan, 33'ününki etiketin ucundan bulundu; uzaklıkların ortancası 0 mm, en büyüğü 4,9 mm'dir.
+  - Çift kemiklerdeki 243 işaretin sol noktası aynayla eklendi.
+  - 691 etiket gerekçesiyle dışarıda kaldı. Gerekçeler: 343'ü sol etiket; 265'inin konumu belirsiz (çizginin ucu da etiket de kemik yüzeyine 5 mm'den uzak); 63'ü grup başlığının etiketi; 18'i yapının kendi etiketi; 2'sinin üst nesnesinin kaydı yok.
+- **Konumu belirsiz etiketler.** En çok şu kemiklerdedir: os sphenoideum 36, os frontale 23, os occipitale 21, vertebra L3 17, talus 16, os parietale 15, mandibula 13, atlas 11, 6. kaburga 11, clavicula 10.
+
 ## Yayınlanan çıktılar
 
 | Dosya | Boyut (bayt) | sha256 |
@@ -151,6 +163,7 @@ Durum sütunu 7 Aralık 2026'da ölçüldü: alanın her köşesinin en yakın k
 | `site/modeller/yapisma-hafif.glb` | 518.984 | `c286ec1c0cee094ce7e34df75112d7c0cd52005dcc7552b79cc8242545eb169d` |
 | `site/modeller/yapisma-ayrintili.glb` | 518.984 | `c286ec1c0cee094ce7e34df75112d7c0cd52005dcc7552b79cc8242545eb169d` |
 | `site/veri/yapisma.json` | 94.206 | `097e4ee8d938baae14cb97458828492257028f6f9e3f4361fcf227462f5c3c41` |
+| `site/veri/isaretler.json` | 92.895 | `548fc1bc908b795b5d9f9052a6f705ef641eaecc608231d3221df1084ea17623` |
 
 `bobrek-nc` ve `ic-kulak-nc` ile başlayan dosyalar ticari olmayan lisanslı parçaları taşır (`LISANSLAR.md`, 2. ve 3. bölüm).
 

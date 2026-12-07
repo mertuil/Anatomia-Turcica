@@ -211,6 +211,46 @@ Kas yapışma alanları (Z-Anatomy'nin "2: Muscular insertions" koleksiyonu) ken
 
 5. **Denetle.** `npm run dogrula` veri dosyasının tablodan yeniden üretilen hâliyle aynı olduğunu, kayıtları ve kemikleri, modeldeki alanlarla verideki alanların aynı olduğunu ve iki düzeyin aynı dosya olduğunu denetler. Yapışma dosyaları ilk açılış hesabına girmez; sayfa onları ilk gerektiğinde indirir.
 
+## Kemik işaretleri
+
+Kemik işaretleri Z-Anatomy'nin iskelet etiketlerinden ayrı bir veri dosyasına alınır (`KARARLAR.md`, 163-166). Ayrı bir model yoktur: her işaret, kemiğin yüzeyinde bir nokta (çift kemikte iki yanda birer nokta) ve o noktadaki yüzey normalidir. Koordinatlar modellerle aynı düzendedir. Komutlar depo kökünde çalıştırılır; ham dosyalar ana kopyadaki `ham/` altındadır.
+
+1. **Envanter.** Her etiketin adı, üst kemiği ve çizgisinin iki ucu dökülür. Her uç için kemiğin yüzeyine en yakın nokta, o noktadaki normal ve uzaklık da yazılır. Sol etiketlerin kaynaktaki konumu kullanılamadığı için betik, sağ kemiğin etiketinde uçların orta düzleme göre aynasını sol kemiğin yüzeyine de indirir:
+
+   ```bash
+   /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec ham/z-anatomy/acik/Z-Anatomy/Startup.blend --python veri-hatti/isaret-aktar.py -- --cikti ham/z-anatomy/envanter/isaretler.json
+   ```
+
+2. **Tablo ve veri.** Betik envanteri, kural dosyasını (`veri-hatti/kurallar/isaret.json`), Z-Anatomy'nin TA2 tablosunu, eşleme tablolarını ve yapı dosyasını okur. Eşleme tablosunu (`veri-hatti/esleme/isaret-esleme.csv`) ve sayfanın verisini (`site/veri/isaretler.json`) yazar. `--rapor` dosya yazmadan özeti ve uyarıları gösterir.
+
+   ```bash
+   node veri-hatti/isaret-tablosu.mjs
+   ```
+
+   - Etiketin adı TA2 kimliğine bağlanır; adın tamamı parantez içindeyse işaret "değişken" yazılır.
+   - Nokta, çizginin işaret eden ucuna en yakın yüzey noktasıdır ("uc"). O uç yüzeye `esikMm`'den (5 mm) uzaksa etiketin ucuna en yakın yüzey noktası alınır ("etiket"). İkisi de uzaksa etiket dışarıda kalır.
+   - Sol etiketler, grup başlıklarının etiketleri ve kendi kaydı olan yapıların etiketleri dışarıda kalır.
+   - Kural dosyasında tek bir etiket gerekçesiyle dışarıda bırakılabilir (`disarida`).
+   - Tablo elle düzeltilmez; kural değiştirilip yeniden üretilir. Tablonun sütunları `veri-hatti/esleme/BENIOKU.md` dosyasındadır.
+
+3. **Adlar.** Latince ve İngilizce adlar ile eş anlamlılar yapı adlarındaki gibi terim tablolarından gelir (aşağıda, "Terim ve yapı verisi hattı"). İşaretlerin terimleri FIPAT belgesinden iki bağımsız okumayla okunur; okumalar `ham/ta2/okuma/isaret/` klasöründedir. Satırlar `fipat-birlestir.mjs` ile tabloya işlenip farklar `npm run terim` ile üretildikten sonra, sayfanın verisi tablodan yeniden yazılır. Bunun için `ham/` gerekmez:
+
+   ```bash
+   node veri-hatti/isaret-tablosu.mjs --veri
+   ```
+
+   Adı FIPAT belgesiyle denetlenmemiş işaret yalnız taslak görünümünde çıkar.
+
+4. **Denetle.** `npm run dogrula` (12. denetim) şunlara bakar:
+   - veri dosyası tablodan yeniden üretilen hâliyle aynı mı;
+   - kimlikler ve TA2 kimlikleri tek mi, yapı kayıtlarıyla çakışıyor mu;
+   - kemikler ve modelleri var mı;
+   - noktaların yanı kemiğin yanıyla uyuşuyor mu;
+   - normaller birim uzunlukta mı;
+   - denetlenmiş adlar terim tablosuyla aynı mı.
+
+   İşaret dosyası ilk açılış hesabına girmez; sayfa onu ilk gerektiğinde indirir.
+
 ## Terim ve yapı verisi hattı
 
 Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan alınır. Bir sistemin adları yayına girmeden önce FIPAT'ın TA2 belgesiyle terim terim karşılaştırılır; iki kaynak ayrıştığında FIPAT'taki yazım geçerlidir (`KARARLAR.md`, 36 ve 46. kararlar). Yapı dosyası (`site/veri/yapilar.json`) tablolardan üretilir ve elle düzenlenmez.

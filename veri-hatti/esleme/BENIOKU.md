@@ -20,6 +20,7 @@ Her model dosyasının bir tablosu vardır ve tablonun adı model adıyla başla
 | `endokrin-esleme.csv` | endokrin | `node veri-hatti/sistem-tablosu.mjs endokrin` (kurallar: `veri-hatti/kurallar/endokrin.json`) |
 | `duyu-esleme.csv`, `ic-kulak-nc-esleme.csv` | duyu, ic-kulak-nc | `node veri-hatti/sistem-tablosu.mjs duyu` (kurallar: `veri-hatti/kurallar/duyu.json`). Vestibulum ve Cochlea ticari olmayan lisanslı ayrı model dosyasındadır (137. karar). Dışarıda bırakılan nesneler `duyu-esleme.csv` içindedir |
 | `yapisma-esleme.csv` | yapisma | `node veri-hatti/yapisma-tablosu.mjs` (kurallar: `veri-hatti/kurallar/yapisma.json`). Kas yapışma alanlarının tablosudur; sütunları ötekilerden farklıdır (aşağıda) |
+| `isaret-esleme.csv` | (yok) | `node veri-hatti/isaret-tablosu.mjs` (kurallar: `veri-hatti/kurallar/isaret.json`). Kemik işaretlerinin tablosudur; işaretlerin ayrı modeli yoktur, noktalar kemiklerin modeline göredir. Sütunları ötekilerden farklıdır (aşağıda) |
 
 Model dosyası ticari olmayan lisanslı olsa da (`-nc`) eşleme tablosu yalnız nesne adlarını ve kimlikleri taşır; öbür tablolar gibi CC BY-SA 4.0 ile paylaşılır.
 
@@ -141,3 +142,23 @@ Kas yapışma alanlarının tablosudur (`belgeler/KARARLAR.md`, 154-157; `belgel
 | `not` | Kural notu, tür önerisi ve gerekçesi, ters yan soneki, dışarıda bırakma gerekçesi |
 
 728 satır: 677 `al`, 23 `aynala`, 28 `disarida`. Alınan 700 alanın türü: 284 origo, 294 insersiyo, 8 tutunma (Ligamentum plantare longum), 114 belirsiz (57 alan, iki yanda). Kaynakta 55 alan nesnesinin yan soneki konumuyla çelişir; yanı konumundan alındı ve `not` sütununda yazar. İki alan kaynakta öbür yanın kemiğine bağlıdır (Popliteus muscle.ol, Rectus abdominis muscle.ol); kemiği konumundan alındı. Dışarıda kalan 28 nesnenin gerekçeleri 156. kararda özetlenir.
+
+## isaret-esleme.csv
+
+Kemik işaretlerinin tablosudur (`belgeler/KARARLAR.md`, 163-166; `belgeler/VERI-HATTI.md`, "Kemik işaretleri"). Z-Anatomy'nin iskelet koleksiyonundaki her etiket için bir satır vardır. Çift kemikte alınan her işaretin sol noktası için bir satır daha eklenir. Betik (`veri-hatti/isaret-tablosu.mjs`) tabloyu envanterden ve kurallardan üretir; tablo elle düzeltilmez. Sayfanın verisi (`site/veri/isaretler.json`) bu tablodan ve terim tablolarından üretilir.
+
+| Sütun | İçerik |
+|---|---|
+| `z_anatomy_adi` | Kaynaktaki etiketin adı, sonekiyle: `.t` sağdaki ya da tek yapının, `.s` soldakinin, `.g` grup başlığının etiketi. Adı tamamen parantez içindeyse yapı her bireyde bulunmaz |
+| `islem` | `al`: veriye alınır. `aynala`: çift kemikte alınan işaretin sol noktası; sağdaki noktanın orta düzleme göre aynasına sol kemiğin yüzeyinde en yakın noktadır. `disarida`: alınmaz; gerekçe `not` sütunundadır |
+| `isaret_id` | Verideki işaretin kimliği |
+| `ta2` | TA2 kimliği (Z-Anatomy'nin TA2 tablosundan, etiketin adıyla) |
+| `kemik` | İşaretin üzerinde durduğu kemiğin kaydı (etiketin üst nesnesinden) |
+| `taraf` | `sag`, `sol` ya da `tek` |
+| `yontem` | `al` satırında noktanın nasıl bulunduğu. `uc`: çizginin işaret eden ucuna en yakın yüzey noktası. `etiket`: çizginin ucu uzak olduğu için etiketin ucuna en yakın yüzey noktası |
+| `uzaklik_mm` | Seçilen ucun kemik yüzeyine uzaklığı (milimetre); kural dosyasındaki `esikMm`'yi (5 mm) aşmaz |
+| `konum` | Noktanın konumu (metre, glTF düzeni: Y yukarı; boşlukla ayrılmış üç sayı) |
+| `normal` | Noktadaki birim yüzey normali (aynı düzende) |
+| `not` | Dışarıda bırakma gerekçesi ya da kural notu |
+
+1.217 satır: 283 `al`, 243 `aynala`, 691 `disarida`. Dışarıda kalanların gerekçeleri: 343 sol etiket, 265 konumu belirsiz etiket (çizginin ucu da etiket de kemikten 5 mm'den uzak), 63 grup başlığının etiketi, 18 kendi kaydı olan yapının etiketi, 2 üst nesnesinin kaydı olmayan etiket.

@@ -5,7 +5,7 @@
 // Hata varsa çıkış kodu 1'dir. Her veri değişikliğinden sonra çalıştırılır.
 //
 // Denetlenenler:
-//  1. site/veri/ altındaki dosyalar (yapilar, adlar, kartlar, yapisma) ve sema/ornek/
+//  1. site/veri/ altındaki dosyalar (yapilar, adlar, kartlar, yapisma, isaretler) ve sema/ornek/
 //     altındaki örnekleri şemalarına uyuyor mu
 //  2. yapilar.json, yapı tablolarından üretilen çıktıyla aynı mı (elle düzenlenmemiş mi)
 //  3. Kimlikler tekil mi; "ust" bağlantıları var mı, döngü yok mu; modeli olmayan
@@ -17,7 +17,8 @@
 //     adlar yalnız TA2'de tekil terimi olmayan yapılarda mı; kalıpları tanımlı mı
 //  7. Model dosyalarındaki her ağın bir yapı kaydı, her yapı kaydının modelde
 //     karşılığı var mı (hafif ve ayrıntılı dosyada ayrı ayrı)
-//  8. Eşleme tablolarındaki her yapının kaydı var mı (yapışma tablosu 11. denetimde)
+//  8. Eşleme tablolarındaki her yapının kaydı var mı (yapışma tablosu 11., işaret tablosu
+//     12. denetimde)
 //  9. Sayfanın ayarları (site/js/ayar.js) dosyalarla uyuşuyor mu: model listesi,
 //     model boyutları, ilk açılışta yüklenen modeller, quiz dışında tutulan yapılar
 // 10. Boyut bütçesi: ilk açılışta inen toplam 5 MB'ı geçiyor mu (hata);
@@ -25,6 +26,11 @@
 // 11. Kas yapışma alanları: yapisma.json eşleme tablosundan üretilmiş mi; alanların
 //     bağlı olduğu kayıtlar ve kemikler var mı; dışarıda bırakılan alanın gerekçesi
 //     yazılı mı; modeldeki alan ağları veriyle aynı mı; iki düzeyin model dosyası aynı mı
+// 12. Kemik işaretleri: isaretler.json eşleme tablosundan üretilmiş mi; dışarıda bırakılan
+//     etiketin gerekçesi yazılı mı; kimlikler tekil mi ve yapı kimlikleriyle çakışmıyor mu;
+//     TA2 kimliği tekil mi ve bir yapıya ait değil mi; kemiği var mı ve modelli mi; noktaların
+//     yanı kemiğin yanına uyuyor mu; normaller birim mi; denetlenmiş işaretin adları terim
+//     tablosuyla aynı mı
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -32,6 +38,7 @@ import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
 import { yapilariBirlestir } from '../site/js/veri.js';
 import { csvOku, glbJson } from './ortak.mjs';
 import { semaDogrula } from './sema-dogrula.mjs';
+import { ISARET_DOSYASI, ISARET_TABLOSU, isaretVerisi } from './isaret-tablosu.mjs';
 import { DUZELTME_TABLOSU, duzeltmeTablosu } from './terim-karsilastir.mjs';
 import { YAPISMA_DOSYASI, YAPISMA_KAYIT_TURLERI, YAPISMA_TABLOSU, yapismaVerisi } from './yapisma-tablosu.mjs';
 import { FIPAT_TABLOSU, YAPI_DOSYASI, ZANATOMY_TABLOSU, fipatTablosu, tablolariOku, yapilariUret } from './yapilar-uret.mjs';
@@ -45,10 +52,11 @@ export const VERI_DOSYALARI = /** @type {const} */ ([
   { ad: 'adlar', yol: 'site/veri/adlar.json', sema: 'sema/adlar.schema.json', ornek: 'sema/ornek/adlar.ornek.json' },
   { ad: 'kartlar', yol: 'site/veri/kartlar.json', sema: 'sema/kartlar.schema.json', ornek: 'sema/ornek/kartlar.ornek.json' },
   { ad: 'yapisma', yol: YAPISMA_DOSYASI, sema: 'sema/yapisma.schema.json', ornek: 'sema/ornek/yapisma.ornek.json' },
+  { ad: 'isaretler', yol: ISARET_DOSYASI, sema: 'sema/isaretler.schema.json', ornek: 'sema/ornek/isaretler.ornek.json' },
 ]);
 
 /** İlk açılışta inmeyen veri dosyaları (site/ klasörüne göre): ilk gerektiğinde indirilir. */
-export const SONRADAN_INEN_VERI = [`veri/${AYAR.yapisma.veri}`];
+export const SONRADAN_INEN_VERI = [`veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`];
 
 export const MODEL_DUZEYLERI = [...AYAR.duzeyler];
 
@@ -327,7 +335,8 @@ export function tumDenetimler() {
   // 8. Eşleme tabloları
   const eslemeKlasoru = path.join(kok, 'veri-hatti/esleme');
   for (const tablo of readdirSync(eslemeKlasoru).filter((d) => d.endsWith('.csv')).sort()) {
-    if (`veri-hatti/esleme/${tablo}` === YAPISMA_TABLOSU) continue; // alan tablosudur, model tablosu değil (11)
+    // Alan ve işaret tabloları model tablosu değildir (11. ve 12. denetim).
+    if (`veri-hatti/esleme/${tablo}` === YAPISMA_TABLOSU || `veri-hatti/esleme/${tablo}` === ISARET_TABLOSU) continue;
     for (const s of csvOku(readFileSync(path.join(eslemeKlasoru, tablo), 'utf8'))) {
       if (s.islem === 'disarida') continue;
       const y = kayit.get(s.yapi_id);
@@ -409,6 +418,60 @@ export function tumDenetimler() {
     hatalar.push(`${AYAR.yapisma.model} modelinin düzeyleri aynı dosya değil; sayfa düzey değişince alanları yeniden indirmez (site/js/yapisma-arayuz.js)`);
   }
 
+  // 12. Kemik işaretleri
+  const isaretTablosu = readFileSync(path.join(kok, ISARET_TABLOSU), 'utf8');
+  const isaretUretilen = isaretVerisi(isaretTablosu);
+  for (const h of isaretUretilen.hatalar) hatalar.push(`işaret tablosu: ${h}`);
+  if (readFileSync(path.join(kok, ISARET_DOSYASI), 'utf8') !== isaretUretilen.metin) {
+    hatalar.push(`${ISARET_DOSYASI}: tablodan üretilen çıktıyla aynı değil; elle düzenlenmez, node veri-hatti/isaret-tablosu.mjs ile üretilir`);
+  }
+  for (const s of csvOku(isaretTablosu)) {
+    if (s.islem === 'disarida' && !s.not?.trim()) hatalar.push(`${ISARET_TABLOSU}: "${s.z_anatomy_adi}" dışarıda bırakılmış ama gerekçesi yazılmamış`);
+  }
+  /** @type {any[]} */
+  const isaretler = Array.isArray(dosya.isaretler.isaretler) ? dosya.isaretler.isaretler : [];
+  /** @type {Map<number, string>} */
+  const isaretTa2 = new Map();
+  /** @type {Set<string>} */
+  const isaretKimlikleri = new Set();
+  for (const i of isaretler) {
+    const ad = `${ISARET_DOSYASI}: "${i.id}"`;
+    if (isaretKimlikleri.has(i.id)) hatalar.push(`${ad} kimliği yineleniyor`);
+    isaretKimlikleri.add(i.id);
+    if (kayit.has(i.id)) hatalar.push(`${ad} kimliği bir yapının kimliğiyle aynı`);
+    if (isaretTa2.has(i.ta2)) hatalar.push(`${ad}: TA2 ${i.ta2} başka bir işarette de var (${isaretTa2.get(i.ta2)})`);
+    isaretTa2.set(i.ta2, i.id);
+    if (ta2Sahibi.has(i.ta2)) hatalar.push(`${ad}: TA2 ${i.ta2} bir yapının kaydında (${ta2Sahibi.get(i.ta2)}); yapı zaten seçilebilir, işaret olmaz`);
+    const k = kayit.get(i.kemik);
+    if (!k) hatalar.push(`${ad}: kemiği "${i.kemik}" kaydı yok`);
+    else if (!k.model) hatalar.push(`${ad}: kemiği "${i.kemik}" modelsiz kayıt`);
+    else {
+      const yanlar = k.taraf === 'cift' ? ['sag', 'sol'] : ['tek'];
+      const noktaYanlari = (i.noktalar ?? []).map((/** @type {any} */ n) => n.taraf);
+      if (noktaYanlari.some((/** @type {string} */ y) => !yanlar.includes(y))) hatalar.push(`${ad}: noktaların yanı (${noktaYanlari.join(', ')}) kemiğe uymuyor (${k.taraf})`);
+      if (new Set(noktaYanlari).size !== noktaYanlari.length) hatalar.push(`${ad}: aynı yanda birden çok nokta`);
+    }
+    for (const n of i.noktalar ?? []) {
+      const boy = Math.hypot(...(n.normal ?? []));
+      if (!(Math.abs(boy - 1) < 0.01)) hatalar.push(`${ad}: ${n.taraf} noktasının normali birim değil (${boy})`);
+    }
+    const t = terimler.get(i.ta2);
+    if (i.denetlendi === true) {
+      if (!t) hatalar.push(`${ad}: denetlendi işaretli ama TA2 ${i.ta2} terim tablosunda yok`);
+      else {
+        if (i.ad?.la !== t.la) hatalar.push(`${ad}: ad.la "${i.ad?.la}", TA2 ${i.ta2} terimi "${t.la}"`);
+        if (i.ad?.en !== t.en) hatalar.push(`${ad}: ad.en "${i.ad?.en}", TA2 ${i.ta2} İngilizcesi "${t.en}"`);
+        if ((i.degisken === true) !== Boolean(t.degisken)) hatalar.push(`${ad}: "degisken" alanı terim tablosuyla uyuşmuyor`);
+        if ((i.cinsiyet ?? '') !== (t.cinsiyet ?? '')) hatalar.push(`${ad}: "cinsiyet" alanı terim tablosuyla uyuşmuyor`);
+      }
+    } else if (t) {
+      hatalar.push(`${ad}: TA2 ${i.ta2} terim tablosunda var ama işaret denetlenmemiş görünüyor`);
+    }
+  }
+  if (`veri/${AYAR.isaret.veri}` !== path.posix.relative('site', ISARET_DOSYASI)) {
+    hatalar.push(`site/js/ayar.js: isaret.veri "${AYAR.isaret.veri}" yazıyor, veri dosyası ${ISARET_DOSYASI}`);
+  }
+
   // 10. Boyut bütçesi
   const ilk = ilkYukleme();
   if (ilk.toplam > ILK_YUKLEME_SINIRI) {
@@ -443,6 +506,10 @@ export function tumDenetimler() {
       ilkYukleme: ilk.toplam,
       yapismaAlani: alanlar.length,
       yapismaTuru: Object.fromEntries(['origo', 'insersiyo', 'tutunma', 'belirsiz'].map((tur) => [tur, alanlar.filter((a) => a.tur === tur).length])),
+      isaret: isaretler.length,
+      isaretDenetlenmis: isaretler.filter((i) => i.denetlendi === true).length,
+      isaretNoktasi: isaretler.reduce((n, i) => n + (i.noktalar?.length ?? 0), 0),
+      isaretKemigi: new Set(isaretler.map((i) => i.kemik)).size,
     },
   };
 }
@@ -458,6 +525,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(`${dosya}: ${(bayt / 1e6).toFixed(2)} MB`);
   }
   console.log(`Kas yapışma alanı: ${ozet.yapismaAlani} (${Object.entries(/** @type {Record<string, number>} */ (ozet.yapismaTuru)).map(([tur, n]) => `${tur} ${n}`).join(', ')})`);
+  console.log(`Kemik işareti: ${ozet.isaret} (FIPAT'la denetlenmiş ${ozet.isaretDenetlenmis}), ${ozet.isaretKemigi} kemikte ${ozet.isaretNoktasi} nokta`);
   console.log(`İlk açılışta inen toplam (sıkıştırılmamış): ${(Number(ozet.ilkYukleme) / 1e6).toFixed(2)} MB; sınır ${(ILK_YUKLEME_SINIRI / 1e6).toFixed(0)} MB`);
   for (const u of uyarilar) console.log(`uyarı: ${u}`);
   for (const h of hatalar) console.error(`HATA: ${h}`);

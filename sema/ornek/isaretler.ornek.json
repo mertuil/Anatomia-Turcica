@@ -1,0 +1,10 @@
+{
+  "surum": 1,
+  "lisans": "CC BY-SA 4.0",
+  "atif": "Örnek dosya. Buradaki noktalar yalnız biçimi göstermek içindir.",
+  "isaretler": [
+    {"id":"crista_frontalis","ta2":536,"kemik":"os_frontale","ad":{"la":"Crista frontalis","en":"Frontal crest"},"denetlendi":true,"noktalar":[{"taraf":"tek","konum":[0.0024,1.6054,0.0693],"normal":[-0.604,0.086,-0.792]}]},
+    {"id":"trochanter_tertius","ta2":1367,"kemik":"femur","ad":{"la":"Trochanter tertius","en":"Third trochanter"},"degisken":true,"denetlendi":true,"noktalar":[{"taraf":"sag","konum":[-0.1231,0.797,-0.0316],"normal":[-0.545,-0.292,-0.786]},{"taraf":"sol","konum":[0.1231,0.797,-0.0316],"normal":[0.545,-0.292,-0.786]}]},
+    {"id":"linea_aspera","ta2":1376,"kemik":"femur","ad":{"la":"Linea aspera","en":"Linea aspera"},"esanlam":{"en":["Rough line"]},"denetlendi":false,"noktalar":[{"taraf":"sag","konum":[-0.11,0.6,-0.02],"normal":[0,0,-1]}]}
+  ]
+}

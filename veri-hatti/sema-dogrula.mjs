@@ -3,14 +3,14 @@
 //
 // JSON Schema 2020-12'nin yalnız sema/ altındaki şemalarda kullanılan anahtar
 // sözcüklerini tanır: $ref (belge içi), type, enum, const, pattern, minLength,
-// minimum, minItems, uniqueItems, items, contains, required, properties,
+// minimum, minItems, maxItems, uniqueItems, items, contains, required, properties,
 // additionalProperties (false), allOf, oneOf, if / then / else.
 // Tanımadığı bir anahtar sözcük görürse sessizce geçmez, hata verir; şemaya yeni
 // bir kural eklendiğinde burası da güncellenir.
 
 const TANINAN = new Set([
   '$schema', '$id', '$defs', '$ref', 'title', 'description', 'type', 'enum', 'const', 'pattern', 'minLength',
-  'minimum', 'minItems', 'uniqueItems', 'items', 'contains', 'required', 'properties', 'additionalProperties',
+  'minimum', 'minItems', 'maxItems', 'uniqueItems', 'items', 'contains', 'required', 'properties', 'additionalProperties',
   'allOf', 'oneOf', 'if', 'then', 'else',
 ]);
 
@@ -70,6 +70,7 @@ export function semaDogrula(sema, veri) {
     }
     if (t === 'array') {
       if (s.minItems !== undefined && v.length < s.minItems) h.push(`${yol}: en az ${s.minItems} öğe olmalı`);
+      if (s.maxItems !== undefined && v.length > s.maxItems) h.push(`${yol}: en çok ${s.maxItems} öğe olmalı`);
       if (s.uniqueItems && new Set(v.map((/** @type {unknown} */ o) => JSON.stringify(o))).size !== v.length) {
         h.push(`${yol}: yinelenen öğe var`);
       }

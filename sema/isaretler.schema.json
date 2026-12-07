@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mertuil/Anatomia-Turcica/blob/main/sema/isaretler.schema.json",
+  "title": "Anatomia Turcica kemik işaretleri dosyası",
+  "description": "Kemik işaretleri: her işaretin TA2 terimi, üzerinde durduğu kemik ve kemiğin yüzeyindeki noktası (çift kemikte iki yanda birer nokta). Z-Anatomy'nin iskelet etiketlerinden türetilir ve CC BY-SA 4.0 ile paylaşılır; yalnız veri-hatti/esleme/isaret-esleme.csv tablosundan ve terim tablolarından üretilir. Açıklaması belgeler/VERI-SEMASI.md dosyasındadır.",
+  "type": "object",
+  "required": ["surum", "lisans", "atif", "isaretler"],
+  "additionalProperties": false,
+  "properties": {
+    "surum": { "type": "integer", "minimum": 1 },
+    "lisans": { "const": "CC BY-SA 4.0" },
+    "atif": { "type": "string", "minLength": 1 },
+    "isaretler": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/isaret" }
+    }
+  },
+  "$defs": {
+    "kimlik": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "adListesi": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "vektor": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    },
+    "nokta": {
+      "type": "object",
+      "required": ["taraf", "konum", "normal"],
+      "additionalProperties": false,
+      "properties": {
+        "taraf": {
+          "description": "sag ya da sol (çift kemik), tek (orta hattaki kemik).",
+          "enum": ["sag", "sol", "tek"]
+        },
+        "konum": {
+          "description": "Kemiğin yüzeyindeki nokta, metre; modellerle aynı düzende (glTF: Y yukarı, +Z hastanın önü, +X hastanın solu).",
+          "$ref": "#/$defs/vektor"
+        },
+        "normal": {
+          "description": "O noktada kemiğin yüzeyine dik, dışa doğru birim vektör.",
+          "$ref": "#/$defs/vektor"
+        }
+      }
+    },
+    "isaret": {
+      "type": "object",
+      "required": ["id", "ta2", "kemik", "ad", "denetlendi", "noktalar"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Latince addan üretilir; yapı kimlikleriyle çakışmaz.",
+          "$ref": "#/$defs/kimlik"
+        },
+        "ta2": { "type": "integer", "minimum": 1 },
+        "kemik": {
+          "description": "İşaretin üzerinde durduğu kemiğin (kıkırdağın, dişin) kaydı.",
+          "$ref": "#/$defs/kimlik"
+        },
+        "ad": {
+          "description": "TA2 terimi: Latince ve İngilizce.",
+          "type": "object",
+          "required": ["la", "en"],
+          "additionalProperties": false,
+          "properties": {
+            "la": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 }
+          }
+        },
+        "esanlam": {
+          "description": "TA2 satırındaki eş anlamlılar.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "la": { "$ref": "#/$defs/adListesi" },
+            "en": { "$ref": "#/$defs/adListesi" }
+          }
+        },
+        "degisken": {
+          "description": "TA2 terimi parantez içinde verir: işaret her bireyde bulunmaz. Yalnız doğruysa yazılır.",
+          "const": true
+        },
+        "cinsiyet": {
+          "description": "TA2 terimin sonuna ♂ ya da ♀ basar: işaret yalnız erkekte ya da yalnız kadında bulunur.",
+          "enum": ["erkek", "kadin"]
+        },
+        "denetlendi": {
+          "description": "Latince ve İngilizce ad FIPAT'ın TA2 belgesiyle karşılaştırıldı. Denetlenmemiş işaret yalnız taslak görünümünde gösterilir.",
+          "type": "boolean"
+        },
+        "noktalar": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/nokta" }
+        }
+      }
+    }
+  }
+}
