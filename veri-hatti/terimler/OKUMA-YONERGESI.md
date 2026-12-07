@@ -12,7 +12,7 @@ Latince ve İngilizce adlar yayına girmeden önce FIPAT'ın TA2 belgesiyle teri
   ```
 
   Kimlikler tek tek ya da "ilk-son" aralığıyla verilir. Hangi kimliklerin okunacağını yapı tablosu betiği söyler: `node veri-hatti/sistem-tablosu.mjs <sistem> --rapor --eksik`, FIPAT tablosunda henüz bulunmayan kimlikleri sıralar.
-- Aynı görüntüleri iki okuyucu birbirinden bağımsız okur; biri öbürünün okumasını görmez. Okumalar depo dışında geçici bir klasöre yazılır: birinin dosyaları `A-1.csv`, `A-2.csv` ..., öbürününkiler `B-1.csv`, `B-2.csv` ... Depoya yalnız birleştirilmiş tablo girer.
+- Aynı görüntüleri iki okuyucu birbirinden bağımsız okur; biri öbürünün okumasını görmez. Okumalar `ham/ta2/okuma/<bölüm>/` klasörüne yazılır ve depoya girmez; çalışma kopyasında (git worktree) ana kopyadaki `ham/` kullanılır, geçici klasöre yazılmaz (`belgeler/KARARLAR.md`, 153. karar). Birinin dosyaları `A-1.csv`, `A-2.csv` ..., öbürününkiler `B-1.csv`, `B-2.csv` ... Depoya yalnız birleştirilmiş tablo girer.
 - İki okuyucuya da aşağıdaki yönerge aynen verilir. Yönerge İngilizcedir; okunan sütunlar da Latince ve İngilizcedir.
 - İki okuma alan alan karşılaştırılır:
 

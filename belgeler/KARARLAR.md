@@ -249,6 +249,12 @@ Geliştirme oturumunun verdiği teknik karar (45. karar; sahibi değiştirebilir
 
 152. **3. fazın iç sırası.** 3. faz (kartlar ve kas ayrıntısı) beş adımla kurulur: kas yapışma alanları, kemik işaretleri, kart iskeleti, kas kartlarının içeriği, öbür kartların içeriği (`YOL-HARITASI.md`). Önce kaynak modelde hazır duran ve sahibinin içerik onayını beklemeyen veriler gelir: yapışma alanları ve işaret noktaları Z-Anatomy'nin model verisidir, adları TA2 tablosundan alınır. Kart metinleri sahibinin kaynak ve onay kararlarıyla koşut yürür (açık karar 14). Yapışma alanları ayrı bir model dosyasında durur ve ilk açılışta inmez.
 
+### 7 Aralık 2026, okuma dosyalarının yeri
+
+Geliştirme oturumunun verdiği teknik karar (45. karar; sahibi değiştirebilir):
+
+153. **FIPAT okumalarının yeri.** Okumaların bütün dosyaları ana kopyadaki `ham/ta2/okuma/<bölüm>/` klasöründe durur ve depoya girmez: iki okuyucunun dosyaları (`A-1.csv`, `B-1.csv` ...), `karar.csv`, `ek.csv`, okuyuculara verilen görüntüler ve ayrışmaya ya da ek satıra bakılırken kullanılan görüntüler. Çalışma kopyasında (git worktree) çalışılırken de ana kopyadaki `ham/` kullanılır; oturumun geçici klasörü oturumla silinebileceği için okumalar orada bırakılmaz. 2. fazın okumaları geçici klasörde yapılıp buraya kopyalanmıştı; birleştirmeden önce geçici klasör karşılaştırıldı ve yalnız orada kalan beş görüntü buraya alındı (kaslarda ayrışma ve ek satır, dolaşım ve lenfte denetim, lenfte ek satır). Okuyucuların büyüttüğü kırpıntılar sayfa görüntülerinden yeniden üretilebildiği için alınmadı. `VERI-HATTI.md` ve `veri-hatti/terimler/OKUMA-YONERGESI.md` buna göre düzeltildi.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.

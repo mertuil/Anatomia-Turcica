@@ -24,7 +24,7 @@ FIPAT'tan indirilen Part 2 ve Part 3 belgeleri 2.07 sürümüdür. Errata belges
 | `ham/z-anatomy/acik/Z-Anatomy/` | Açılmış şablon; model `Startup.blend` dosyasıdır |
 | `ham/z-anatomy/envanter/` | Envanter çıktıları (`nesneler.csv`, `nesneler.json`, `koleksiyonlar.txt`) |
 | `ham/z-anatomy/disa-aktarim/` | Sıkıştırılmamış modeller (`iskelet.glb`, `eklem.glb`, `kas.glb`, `dolasim.glb`, `lenf.glb`, `sinir.glb`, `beyin.glb`, `solunum.glb`, `sindirim.glb`, `urogenital.glb`, `bobrek-nc.glb`, `endokrin.glb`, `duyu.glb`, `ic-kulak-nc.glb`) ve dışa aktarım raporları (`iskelet-rapor.json` gibi) |
-| `ham/ta2/` | FIPAT'ın TA2 belgeleri; okumak için çizilen sayfa ve satır görüntüleri (`sayfalar/`, `satirlar/`, `okuma/`) |
+| `ham/ta2/` | FIPAT'ın TA2 belgeleri; okumak için çizilen sayfa ve satır görüntüleri (`sayfalar/`, `satirlar/`); bölüm bölüm okumalar (`okuma/<bölüm>/`: iki okuyucunun dosyaları, `karar.csv`, `ek.csv`, okuyuculara verilen görüntüler ve ayrışmaya bakılan görüntüler) |
 | `ham/npm/` | three.js paketi (`three-0.187.0.tgz`) |
 
 ## Kaynaklarda görülenler (6 Aralık 2026)
@@ -236,7 +236,7 @@ Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan al�
 
    Belgenin 2.06 kopyasından okunan bölümlerde (Part 4 ve 5) Errata'nın 2.07 bölümüne de bakılır: okunan kimliklerden orada geçenlerin düzeltmesi `karar.csv` dosyasına Errata'nın sayfasıyla yazılır ve `veri-hatti/KAYNAK-SURUM.md` içindeki listeye eklenir (`KARARLAR.md`, 103. karar).
 
-   Okumalar depo dışında geçici bir klasörde durur (`A-1.csv`, `B-1.csv` ...). Ayrışan her alan görüntüye yeniden bakılarak karara bağlanır ve okuma klasöründeki `karar.csv` dosyasına yazılır; sonradan gereken tek tük satır `ek.csv` dosyasına girer. Karara bağlanmamış ayrışma kalmayınca satırlar tabloya işlenir:
+   Okumalar `ham/ta2/okuma/<bölüm>/` klasöründe durur ve depoya girmez (`A-1.csv`, `B-1.csv` ...); okuyuculara verilen görüntüler ile ayrışmaya ya da ek satıra bakılırken kullanılan görüntüler de oradadır. Çalışma kopyasında (git worktree) çalışılırken ana kopyadaki `ham/` kullanılır; okumalar oturumla silinebilecek geçici bir klasörde bırakılmaz (`KARARLAR.md`, 153. karar). Ayrışan her alan görüntüye yeniden bakılarak karara bağlanır ve okuma klasöründeki `karar.csv` dosyasına yazılır; sonradan gereken tek tük satır `ek.csv` dosyasına girer. Karara bağlanmamış ayrışma kalmayınca satırlar tabloya işlenir:
 
    ```bash
    node veri-hatti/fipat-birlestir.mjs <okuma klasörü> --bolum 2 --pdf ham/ta2/FIPAT-TA2-Part-2.pdf --yaz
