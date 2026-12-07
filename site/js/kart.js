@@ -32,7 +32,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  *   yapi: Yapi, taraf: 'sag' | 'sol' | null, terimDili: TerimDili, arayuzDili: 'tr' | 'en', t: Ceviri,
  *   taslak: boolean, kimlikten: Map<string, Yapi>, altYapilar?: Yapi[], uyeSayisi: number, gizli: boolean, daraltilmis: boolean,
  *   hataAdresi: string | null, yapisma?: YapismaBolumu | null, isaret?: IsaretBolumu | null,
- *   tablolar?: KartTablolari, atlasKart?: AtlasKarti | null,
+ *   tablolar?: KartTablolari, atlasKart?: AtlasKarti | null, goruntuAdresi?: string | null,
  *   olay: { kapat: () => void, odakla: () => void, izole: () => void, gizle: () => void,
  *           karsilastir: () => void, yapiSec: (yapi: Yapi) => void, daralt: () => void,
  *           isaretSec?: (id: string) => void }
@@ -44,6 +44,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  *   isaret: kemik işaretleri bölümü; null ise bölüm yok
  *   tablolar: kart dosyasının kas terimleri ve sinir tablosu (kas kartları için)
  *   atlasKart: Baş-Boyun Anatomi Atlası'ndan gelen kart (gösterilebilecekse; ana.js süzer)
+ *   goruntuAdresi: yapının etiketli kesit görüntüsü varsa görüntüleme ekranının adresi (6. faz)
  */
 
 /**
@@ -360,6 +361,14 @@ export function kartOlustur(g) {
     eylemDugmesi(g.gizli ? 'goster' : 'gizle', g.gizli ? t('arac.goster') : t('arac.gizle'), g.olay.gizle),
     eylemDugmesi('karsilastir', t('arac.karsilastir'), g.olay.karsilastir),
   );
+  // Karttan kesit görüntüsüne geçiş (6. faz): yapı bir görüntüleme setinde etiketliyse.
+  if (g.goruntuAdresi) {
+    if (yapi.agsiz) {
+      eylemler.hidden = false;
+      eylemler.className = 'kartEylem';
+    }
+    eylemler.append(el('a', { href: g.goruntuAdresi, sinif: 'dugme', title: t('kart.goruntu'), 'aria-label': t('kart.goruntu') }, simge('goruntu'), el('span', {}, t('kart.goruntu'))));
+  }
 
   // Künye
   const kunye = el('dl', { sinif: 'kunye' });

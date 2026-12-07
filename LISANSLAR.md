@@ -32,6 +32,8 @@ Lisans sınırı dosya sınırıdır: CC BY-SA lisanslı veri ya da kod ile koru
 | `site/veri/isaretler.json`: kemik işaretlerinin listesi (TA2 kimliği, Latince ve İngilizce ad, üzerinde durduğu kemik, kemiğin yüzeyindeki noktası ve normali); Z-Anatomy'nin iskelet etiketlerinden ve TA2 tablosundan türetilir | CC BY-SA 4.0 |
 | `veri-hatti/` altında, Z-Anatomy'nin modelinden ve TA2 tablosundan türetilen tablolar: eşleme tabloları (`veri-hatti/esleme/`), yapı tabloları (`veri-hatti/yapilar/`), bu tabloları üreten kural dosyaları (`veri-hatti/kurallar/`; Z-Anatomy'nin nesne adlarını ve TA2 kimliklerini içerir), `veri-hatti/terimler/ta2-zanatomy.csv` ve `veri-hatti/terimler/ta2-duzeltme.csv` | CC BY-SA 4.0 |
 | `veri-hatti/terimler/ta2-fipat.csv`: FIPAT'ın TA2 belgesinden okunarak geçirilen terimler; `veri-hatti/terimler/ta2-dizgi.csv`: bu belgedeki dizgi hataları ve yayında kullanılan biçim | Tek tek terimler kamu malıdır; atıf 4. bölümdedir |
+| `site/goruntuleme/`: görüntüleme setlerinin görüntü ve etiket hacimleri (TotalSegmentator veri setinden) | CC BY 4.0; TotalSegmentator atfıyla paylaşılır (6. bölüm) |
+| `site/veri/goruntuleme.json`: görüntüleme setlerinin listesi, etiketlerin yapı kayıtlarına eşlemesi ve her setin kaynağı; `veri-hatti/kurallar/goruntu-etiketleri.json` ve `veri-hatti/kurallar/goruntu-setleri/` | CC BY-SA 4.0; setlerin kaynak atfıyla (6. bölüm) |
 | `site/kitaplik/`: three.js | MIT |
 | Kodumuz: `site/index.html`, `site/css/`, `site/js/`, `sema/`, `sinama/`, `tipler/`, `veri-hatti/` içindeki betikler, `package.json` ve yapılandırma dosyaları | CC BY-SA 4.0 (1. bölüm) |
 | İçeriğimiz: `site/veri/adlar.json` (Türkçe adlar, kalıpla kurulmuş adlar), `site/veri/kartlar.json` (kart metinleri), quiz içeriği, `site/gorsel/`, `belgeler/` ile `veri-hatti/` altındaki belgeler (`.md`) ve kökteki belgeler | © Tüm hakları saklıdır |
@@ -148,6 +150,14 @@ Z-Anatomy'deki yapı tanımları Wikipedia'dan (CC BY-SA 3.0) alınmıştır. Bu
 - **Geliştirme araçları (depoya ve yayına girmez):** gltfpack 1.3.0 (MIT, Arseny Kapoulkine; model sıkıştırma), TypeScript 6.0.3 (Apache-2.0, Microsoft; tip denetimi) ve `@types/node` 22.20.7 (MIT, DefinitelyTyped; Node.js tip tanımları) `package.json` ile kurulur. Blender 4.4.0 (GPL): model hattı sahibinin bilgisayarındaki kurulu Blender ile çalışır.
 - **Yazı tipleri**: Depoda tutulur; SIL Open Font License 1.1 lisanslı aileler seçilir ve lisans metinleri yanlarına konur. Şu an depoda yazı tipi dosyası yoktur; sayfa cihazın kendi yazı tiplerini kullanır.
 
-## 6. İleride eklenecek kaynaklar
+## 6. Görüntüleme
+
+- **TotalSegmentator veri seti, sürüm 2.0.1**: Jakob Wasserthal ve ark., University Hospital Basel. Zenodo, doi:10.5281/zenodo.10047292. Lisans: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Zenodo kaydında yazar; yeniden dağıtıma ve türev üretmeye izin verir, atıf ister). 1228 BT incelemesi ve 117 sınıfın etiketleri; veri kimliksizleştirilmiş, herkese açık araştırma verisidir; indirmek için kayıt ya da kullanım şartı onayı istenmez. Veri setinin sayfası makaleye atıf ister:
+  > Wasserthal J, Breit HC, Meyer MT, Pradella M, Hinck D, Sauter AW, Heye T, Boll DT, Cyriac J, Yang S, Bach M, Segeroth M. TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images. Radiology: Artificial Intelligence 2023;5(5):e230024. doi:10.1148/ryai.230024.
+- Alınan: yalnız bir inceleme (s0108, karın ve pelvis BT) ve onun etiketleri. Zip arşivinin tamamı indirilmedi; yalnız bu incelemenin dosyaları arşivden okundu (`veri-hatti/goruntu-indir.py`).
+- Değişiklikler: görüntü 8 bite kodlandı (HU değerleri parçalı doğrusal tabloyla; tablo `site/veri/goruntuleme.json` içinde), vücut dışındaki hava kırpıldı, eksenler sayfanın gösterimine çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi (üst üste binen yerde sonra yazılan sınıf kalır). İki sınıf alınmadı (`kidney_cyst`, `atrial_appendage_left`). Üretim adımları `belgeler/VERI-HATTI.md`, "Görüntüleme" bölümündedir.
+- Görüntü dosyaları (`site/goruntuleme/`) CC BY 4.0 ile, yukarıdaki atıfla paylaşılır. Etiketlerin yapı kayıtlarına eşlemesi ve set listesi (`site/veri/goruntuleme.json`) CC BY-SA 4.0'dır. Atıf "Kaynaklar ve lisans" sayfasında ve görüntüleme ekranının altında yazar.
+
+## 7. İleride eklenecek kaynaklar
 
 Görüntüleme veri setleri (BT, MR, gerçek kesitler) ve başka modeller eklenmeden önce şunlar buraya yazılır: kaynak, lisans, yeniden dağıtıma izin verip vermediği, istenen atıf ve yapılan değişiklikler. Yeniden dağıtıma izin vermeyen veri depoya alınmaz.

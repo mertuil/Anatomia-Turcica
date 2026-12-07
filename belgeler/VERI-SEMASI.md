@@ -315,6 +315,43 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Hareket sahn
 | `not` | İsteğe bağlı açıklama, Türkçe ve İngilizce |
 | `kaynak` | Eser ve sayfa |
 
+## goruntuleme.json
+
+`veri-hatti/goruntu-hazirla.py` üretir; elle düzenlenmez. Görüntüleme setlerinin listesi ve etiketleri (`KARARLAR.md`, 227-234). Görüntü ve etiket hacimleri ayrı dosyalarda (`site/goruntuleme/<set>/`) durur; kaynaklarının lisansını taşır. Bu dosya CC BY-SA 4.0'dır. İlk açılışta inmez. Şeması `sema/goruntuleme.schema.json`.
+
+```json
+{
+  "surum": 1,
+  "lisans": "…",
+  "setler": [
+    {
+      "ad": "bt-karin-pelvis", "tur": "BT", "bolge": "karin-pelvis",
+      "baslik": { "tr": "Karın ve pelvis BT", "en": "Abdomen and pelvis CT" },
+      "inceleme": "s0108", "boyut": [288, 255, 293], "aralik": [1.5, 1.5, 1.5],
+      "kodlama": [[0, -1000], [80, -200], [230, 300], [255, 1800]],
+      "dosyalar": { "hacim": { "dosya": "bt-karin-pelvis/hacim.u8.gz", "bayt": 16012345 }, "etiket": { "dosya": "…", "bayt": 0 } },
+      "kaynak": { "ad": "…", "yazar": "…", "adres": "https://doi.org/…", "lisans": "CC BY 4.0", "degisiklik": "…" },
+      "etiketler": [
+        { "no": 1, "sinif": "kidney_left", "yapi": "ren", "taraf": "sol", "kategori": "organ", "renk": "#c46a4f",
+          "merkez": [190, 170, 120], "kutu": [170, 140, 90, 215, 200, 150], "voksel": 52000 }
+      ]
+    }
+  ]
+}
+```
+
+| Alan | İçerik |
+|---|---|
+| `boyut` | Hacmin x, y, z boyutu (voksel). x hastanın sağından soluna, y önden arkaya, z yukarıdan aşağıya; dosyada z-y-x sırasıyla durur |
+| `aralik` | Voksel aralığı (mm) |
+| `kodlama` | 8 bitlik kodun HU karşılığı: (kod, HU) kırılma noktaları, aralarında doğrusal |
+| `dosyalar` | Gzip'li hacim ve etiket dosyası (taban adresine göre) ve bayt boyutu |
+| `etiketler[].no` | Etiket hacmindeki değer (1-255) |
+| `etiketler[].sinif` | Veri setindeki sınıf adı |
+| `etiketler[].yapi`, `taraf`, `ekYapilar` | Bağlandığı yapı kaydı; ek yapılar aramada da bulunur |
+| `etiketler[].yaklasik` | Sınıf yapıdan biraz farklı bir bölgeyi kapsar; ekranda not çıkar |
+| `etiketler[].merkez`, `kutu`, `voksel` | Görünür vokselin ortancası, sınır kutusu ve sayısı |
+
 ## Kurallar
 
 - **Yayın görünümü** (`KARARLAR.md`, 48. karar): adı yayınlanabilen her yapı seçilebilir, aranabilir ve quizde sorulabilir. Ad yayınlanabilir sayılır: TA2 terimi denetlenmişse (`denetlendi: true`) ya da kalıbı onaylanmışsa. Öbür yapılar gri bağlam olarak çizilir. Türkçe ad yalnız onaylıysa görünür. Türkçe arayüzde başlıkta her zaman Latince ad durur, onaylı Türkçe ad varsa altında çıkar (159 ve 167. kararlar). Taslakların hepsi yalnız `?taslak=1` ile görünür.

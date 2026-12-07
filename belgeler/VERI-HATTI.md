@@ -353,6 +353,31 @@ Baş ve boyun yapılarının bir kısmının kart metni sahibinin Baş-Boyun Ana
 
    Atlas kart dosyası (yaklaşık 0,7 MB) sayfa açıldıktan sonra arka planda iner; ilk açılış bütçesine sayılmaz. Yayın kopyasına yalnız onaylı kartlar, notları olmadan girer.
 
+## Görüntüleme
+
+Etiketli kesit setleri herkese açık, kimliksizleştirilmiş araştırma verisinden üretilir (`KARARLAR.md`, 227-234). Lisans ve atıf `LISANSLAR.md` 6. bölümdedir. Ham dosyalar `ham/goruntuleme/` altında durur ve depoya girmez. Komutlar depo kökünde çalıştırılır; Python 3 ve numpy gerekir.
+
+1. **Arşivin listesi.** TotalSegmentator v2.0.1 tek bir zip arşividir (23,6 GB; md5 `fe250e5718e0a3b5df4c4ea9d58a62fe`). Betik arşivin sonundaki merkez dizini aralıklı isteklerle okur ve üyelerin listesini yazar:
+
+   ```bash
+   python3 -I veri-hatti/goruntu-indir.py liste https://zenodo.org/api/records/10047292/files/Totalsegmentator_dataset_v201.zip/content ham/goruntuleme/ts-liste.tsv
+   ```
+
+2. **İncelemeyi al.** Veri setinin tablosu (`meta.csv`: yaş, cinsiyet, inceleme türü, patoloji) ve seçilen inceleme (görüntü ve `segmentations/` altındaki sınıf maskeleri) arşivden çıkarılır:
+
+   ```bash
+   python3 -I veri-hatti/goruntu-indir.py al <adres> '^meta\.csv$' ham/goruntuleme/ts
+   python3 -I veri-hatti/goruntu-indir.py al <adres> '^s0108/' ham/goruntuleme/ts
+   ```
+
+3. **Seti hazırla.** Set bilgisi (`veri-hatti/kurallar/goruntu-setleri/<ad>.json`: tür, bölge, başlık, inceleme, kaynak ve atıf) ve eşleme kuralı (`veri-hatti/kurallar/goruntu-etiketleri.json`) okunur. Betik hacmi sayfanın eksenlerine çevirir (x hastanın sağından soluna, y önden arkaya, z yukarıdan aşağıya; yalnız köşegen yönelimli hacimler), vücut dışındaki havayı kırpar, BT değerlerini 8 bite kodlar, eşlenen maskeleri tek etiket hacminde birleştirir ve `site/goruntuleme/<ad>/hacim.u8.gz`, `etiket.u8.gz` dosyalarını yazar. `site/veri/goruntuleme.json` içinde o setin kaydını (boyut, voksel aralığı, kodlama tablosu, dosyalar, kaynak, etiketler: yapı, taraf, renk, merkez, kutu, voksel sayısı) yeniler; öbür setler korunur. Eşlemesi olmayan sınıfları sayar; bunlar kural dosyasına (`esleme` ya da gerekçesiyle `alinmayan`) yazılır.
+
+   ```bash
+   python3 -I veri-hatti/goruntu-hazirla.py ham/goruntuleme/ts/s0108 bt-karin-pelvis veri-hatti/kurallar/goruntu-setleri/bt-karin-pelvis.json
+   ```
+
+4. **Denetle.** `npm run dogrula` (16. denetim) dosyaların varlığına ve boyutuna, sınırlara (tek dosya 25 MB, toplam 100 MB), etiket numaralarının tekilliğine, yapı kayıtlarının varlığına, merkezlerin hacmin içinde olduğuna, her etiketin voksel sayısının etiket hacmiyle uyuştuğuna ve kullanılmayan dosya kalmadığına bakar. `sinama/goruntu.test.mjs` organların yönünü (karaciğer hastanın sağında, aorta omurun önünde) ve quizin soru kurabildiğini sınar.
+
 ## Terim ve yapı verisi hattı
 
 Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan alınır. Bir sistemin adları yayına girmeden önce FIPAT'ın TA2 belgesiyle terim terim karşılaştırılır; iki kaynak ayrıştığında FIPAT'taki yazım geçerlidir (`KARARLAR.md`, 36 ve 46. kararlar). Yapı dosyası (`site/veri/yapilar.json`) tablolardan üretilir ve elle düzenlenmez.
@@ -493,4 +518,4 @@ node veri-hatti/yayin-verisi.mjs /tmp/anatomia-turcica-yayin
 
 ## Dosyaların lisansı
 
-Z-Anatomy modellerinden türetilen dosyalar ile Z-Anatomy'nin modelinden ve `TA2.csv` tablosundan türetilen tablolar (kural dosyaları, eşleme tabloları, yapı tabloları, Z-Anatomy terim tablosu, düzeltme tablosu ve yapı dosyası) CC BY-SA 4.0 ile paylaşılır ve kendi içeriğimizle aynı dosyada bulunmaz. Kas simülatörünün metinleri yalnız korumalı kart dosyasına (`site/veri/kartlar.json`) geçer; kas kartı betiği, kural dosyası ve eşleme tablosu yalnız kimlik ve gerekçe taşır. Atlas kartları atlasın lisansıyla (CC BY-SA 4.0) ayrı dosyada durur (`site/veri/atlas-kartlari.json`); atlas kart betiği, kural dosyası ve eşleme tablosu da CC BY-SA 4.0 lisanslıdır. Betikler de CC BY-SA 4.0 lisanslıdır (`KARARLAR.md`, 56. karar). FIPAT'tan okunan terimlerin her biri tek tek kamu malıdır. `belgeler/` ve `veri-hatti/` altındaki belgeler (`.md`) korumalıdır. Ayrıntı ve yapılan değişiklikler `LISANSLAR.md` dosyasındadır.
+Z-Anatomy modellerinden türetilen dosyalar ile Z-Anatomy'nin modelinden ve `TA2.csv` tablosundan türetilen tablolar (kural dosyaları, eşleme tabloları, yapı tabloları, Z-Anatomy terim tablosu, düzeltme tablosu ve yapı dosyası) CC BY-SA 4.0 ile paylaşılır ve kendi içeriğimizle aynı dosyada bulunmaz. Kas simülatörünün metinleri yalnız korumalı kart dosyasına (`site/veri/kartlar.json`) geçer; kas kartı betiği, kural dosyası ve eşleme tablosu yalnız kimlik ve gerekçe taşır. Atlas kartları atlasın lisansıyla (CC BY-SA 4.0) ayrı dosyada durur (`site/veri/atlas-kartlari.json`); atlas kart betiği, kural dosyası ve eşleme tablosu da CC BY-SA 4.0 lisanslıdır. Görüntüleme setlerinin görüntü ve etiket dosyaları (`site/goruntuleme/`) kaynaklarının lisansıyla (TotalSegmentator: CC BY 4.0), set listesi ve eşleme kuralları CC BY-SA 4.0 ile paylaşılır. Betikler de CC BY-SA 4.0 lisanslıdır (`KARARLAR.md`, 56. karar). FIPAT'tan okunan terimlerin her biri tek tek kamu malıdır. `belgeler/` ve `veri-hatti/` altındaki belgeler (`.md`) korumalıdır. Ayrıntı ve yapılan değişiklikler `LISANSLAR.md` dosyasındadır.

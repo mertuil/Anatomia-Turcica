@@ -60,7 +60,13 @@ export const AYAR = Object.freeze({
    * İlk açılışta inmeyen kod dosyaları (js/ altında): kesit ve hareket araçları panelleri ilk
    * açılınca import() ile yüklenir. veri-hatti/dogrula.mjs ilk açılış ölçüsünde bunları saymaz.
    */
-  sonradanInenKod: Object.freeze(['arac-dil.js', 'kesit.js', 'kesit-arayuz.js', 'hareket.js', 'hareket-arayuz.js']),
+  sonradanInenKod: Object.freeze(['arac-dil.js', 'kesit.js', 'kesit-arayuz.js', 'hareket.js', 'hareket-arayuz.js', 'goruntu.js', 'goruntu-arayuz.js', 'goruntu-dil.js']),
+  /**
+   * Görüntüleme (6. faz): setlerin listesi ve etiketleri (veri) ile hacim dosyalarının klasörü
+   * (taban). Liste açılıştan sonra iner (kartlardaki "Görüntülemede göster" için); hacimler
+   * ekranda "Görüntüyü yükle" denince ya da karttan gelinince iner (belgeler/KARARLAR.md).
+   */
+  goruntu: Object.freeze({ veri: 'goruntuleme.json', taban: 'goruntuleme/' }),
   /** Quiz yolunun dosyası (site/veri/ altında; quize ilk girilince iner). */
   quizYolu: 'quiz-yolu.json',
   /** Baş-Boyun Anatomi Atlası'ndan gelen kartlar (site/veri/ altında; açılıştan sonra iner). */

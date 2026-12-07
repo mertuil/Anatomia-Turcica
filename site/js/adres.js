@@ -7,6 +7,8 @@
 //   #/sahne/sistem/kas                    sistem sahnesi
 //   #/sahne/bolge/kol/kemik-kas/sag       bölge sahnesi (taraf yazılmamışsa iki taraf)
 //   #/quiz, #/kaynaklar
+//   #/goruntu, #/goruntu/bt-karin-pelvis, #/goruntu/bt-karin-pelvis/ren/sol, #/goruntu/bt-karin-pelvis/quiz
+//                                         görüntüleme ekranı (set, yapı ve taraf ya da quiz isteğe bağlı)
 
 /**
  * @typedef {'sag' | 'sol'} SeciliTaraf
@@ -15,7 +17,8 @@
  * @typedef {{ kip: 'gezinti', yapi: AdresYapisi | null }
  *   | { kip: 'karsilastir', a: AdresYapisi, b: AdresYapisi | null }
  *   | { kip: 'sahne', sahne: SahneKimligi }
- *   | { kip: 'quiz' } | { kip: 'kaynaklar' }} AdresDurumu
+ *   | { kip: 'quiz' } | { kip: 'kaynaklar' }
+ *   | { kip: 'goruntu', set: string | null, yapi: AdresYapisi | null, quiz: boolean }} AdresDurumu
  */
 
 /** @param {string | undefined} x @returns {x is SeciliTaraf} */
@@ -74,6 +77,12 @@ export function adresCoz(hash) {
   const [a, b] = parcalar;
   if (bolum === 'quiz') return { kip: 'quiz' };
   if (bolum === 'kaynaklar') return { kip: 'kaynaklar' };
+  if (bolum === 'goruntu') {
+    const set = a && SAHNE_PARCASI.test(a) ? a : null;
+    const [, c, d] = parcalar;
+    if (set && c === 'quiz') return { kip: 'goruntu', set, yapi: null, quiz: true };
+    return { kip: 'goruntu', set, yapi: set && c ? { id: c, taraf: tarafMi(d) ? d : null } : null, quiz: false };
+  }
   if (bolum === 'yapi' && a) return { kip: 'gezinti', yapi: { id: a, taraf: tarafMi(b) ? b : null } };
   if (bolum === 'karsilastir') {
     const ilk = parcaCoz(a);
@@ -94,6 +103,12 @@ export function adresCoz(hash) {
 export function adresKur(d) {
   if (d.kip === 'quiz') return '#/quiz';
   if (d.kip === 'kaynaklar') return '#/kaynaklar';
+  if (d.kip === 'goruntu') {
+    if (!d.set) return '#/goruntu';
+    if (d.quiz) return `#/goruntu/${encodeURIComponent(d.set)}/quiz`;
+    if (!d.yapi) return `#/goruntu/${encodeURIComponent(d.set)}`;
+    return `#/goruntu/${encodeURIComponent(d.set)}/${encodeURIComponent(d.yapi.id)}${d.yapi.taraf ? `/${d.yapi.taraf}` : ''}`;
+  }
   if (d.kip === 'karsilastir') return `#/karsilastir/${parcaYaz(d.a)}${d.b ? `/${parcaYaz(d.b)}` : ''}`;
   if (d.kip === 'sahne') {
     const s = d.sahne;

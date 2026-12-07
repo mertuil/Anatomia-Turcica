@@ -1,0 +1,107 @@
+{
+ "surum": 1,
+ "lisans": "Görüntüler ve etiketler kaynaklarının lisansıyla (her setin kaynak alanı; LISANSLAR.md). Etiketlerin yapı kayıtlarına eşlemesi ve dosyanın düzeni: CC BY-SA 4.0.",
+ "setler": [
+  {
+   "ad": "bt-karin-pelvis",
+   "tur": "BT",
+   "bolge": "karin-pelvis",
+   "baslik": {
+    "tr": "Karın ve pelvis BT",
+    "en": "Abdomen and pelvis CT"
+   },
+   "inceleme": "s0108",
+   "boyut": [
+    288,
+    255,
+    293
+   ],
+   "aralik": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "kodlama": [
+    [
+     0,
+     -1000
+    ],
+    [
+     80,
+     -200
+    ],
+    [
+     230,
+     300
+    ],
+    [
+     255,
+     1800
+    ]
+   ],
+   "dosyalar": {
+    "hacim": {
+     "dosya": "bt-karin-pelvis/hacim.u8.gz",
+     "bayt": 16013395
+    },
+    "etiket": {
+     "dosya": "bt-karin-pelvis/etiket.u8.gz",
+     "bayt": 424134
+    }
+   },
+   "kaynak": {
+    "ad": "TotalSegmentator veri seti, sürüm 2.0.1 (inceleme s0108)",
+    "yazar": "Jakob Wasserthal ve ark., University Hospital Basel",
+    "adres": "https://doi.org/10.5281/zenodo.10047292",
+    "lisans": "CC BY 4.0",
+    "degisiklik": "Görüntü 8 bite kodlandı, vücut dışındaki hava kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi."
+   },
+   "etiketler": [
+    {
+     "no": 1,
+     "sinif": "adrenal_gland_left",
+     "yapi": "glandula_suprarenalis",
+     "kategori": "organ",
+     "renk": "#f0e040",
+     "merkez": [
+      164,
+      119,
+      49
+     ],
+     "kutu": [
+      157,
+      112,
+      38,
+      175,
+      129,
+      64
+     ],
+     "taraf": "sol",
+     "voksel": 1473
+    },
+    {
+     "no": 2,
+     "sinif": "adrenal_gland_right",
+     "yapi": "glandula_suprarenalis",
+     "kategori": "organ",
+     "renk": "#f0e040",
+     "merkez": [
+      117,
+      118,
+      49
+     ],
+     "kutu": [
+      109,
+      112,
+      41,
+      121,
+      135,
+      63
+     ],
+     "taraf": "sag",
+     "voksel": 985
+    }
+   ]
+  }
+ ]
+}

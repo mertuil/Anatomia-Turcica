@@ -1,0 +1,199 @@
+"""
+Etiketli bir BT incelemesini sayfanın görüntüleme ekranına hazırlar (VERI-HATTI.md, "Görüntüleme").
+
+Girdi: TotalSegmentator biçiminde bir inceleme klasörü (ct.nii.gz ve segmentations/<sınıf>.nii.gz),
+goruntu-indir.py ile ham/goruntuleme/ altına indirilir. Eşleme: veri-hatti/kurallar/goruntu-etiketleri.json.
+
+Çıktı (site/goruntuleme/<ad>/):
+  hacim.u8.gz   BT değerleri, 8 bit; HU değerleri parçalı doğrusal bir tabloyla kodlanır
+                (akciğer, yumuşak doku ve kemik aralıkları ayrı çözünürlükte; tablo veri dosyasındadır)
+  etiket.u8.gz  etiket hacmi, 8 bit (0 boş; 1.. etiket sırası)
+Ayrıca site/veri/goruntuleme.json içindeki o setin kaydı yazılır (öbür setler korunur).
+
+Hacmin eksenleri sayfanın gösterimine göre çevrilir: x hastanın sağından soluna (ekranda hastanın
+sağı solda, radyolojik gösterim), y önden arkaya, z yukarıdan aşağıya. Dosyada z-y-x sırasıyla durur.
+
+Kullanım (depo kökünde; Python 3 ve numpy):
+
+  python3 -I veri-hatti/goruntu-hazirla.py <inceleme klasörü> <set adı> <set bilgisi JSON>
+
+Set bilgisi: {"tur": "BT", "bolge": "karin-pelvis", "baslik": {"tr": "...", "en": "..."},
+              "kaynak": {...}, "inceleme": "s0108"}
+"""
+import gzip
+import json
+import os
+import re
+import struct
+import sys
+
+import numpy as np
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+LISANS = ("Görüntüler ve etiketler kaynaklarının lisansıyla (her setin kaynak alanı; LISANSLAR.md). "
+          "Etiketlerin yapı kayıtlarına eşlemesi ve dosyanın düzeni: CC BY-SA 4.0.")
+
+# HU -> kod (0-255) parçalı doğrusal tablo: (kod, HU)
+KIRILMA = [(0, -1000), (80, -200), (230, 300), (255, 1800)]
+
+
+def nifti(yol, tip):
+    b = gzip.open(yol).read()
+    boyut = struct.unpack("<8h", b[40:56])
+    aralik = struct.unpack("<8f", b[76:108])
+    konum = int(struct.unpack("<f", b[108:112])[0])
+    egim, kesisim = struct.unpack("<ff", b[112:120])
+    srow = np.array(struct.unpack("<12f", b[280:328])).reshape(3, 4)
+    nx, ny, nz = boyut[1:4]
+    v = np.frombuffer(b[konum:konum + nx * ny * nz * np.dtype(tip).itemsize], dtype=tip).reshape(nz, ny, nx)
+    if tip != "u1" and egim not in (0.0, 1.0):
+        v = v * egim + kesisim
+    return v, aralik[1:4], srow
+
+
+def yonlendir(v, srow):
+    """NIfTI (RAS+, köşegen sform) hacmini sayfanın eksenlerine çevirir: z-y-x, z yukarıdan aşağı."""
+    kosegen = np.diag(srow[:, :3])
+    if np.count_nonzero(srow[:, :3] - np.diag(kosegen)):
+        raise SystemExit("sform köşegen değil; döndürmeli hacimler desteklenmiyor")
+    # dizi sırası: [k][j][i]; i +x (hastanın sağı), j +y (ön), k +z (yukarı) yönündeyse çevrilir
+    if kosegen[0] > 0:
+        v = v[:, :, ::-1]  # sütun 0 hastanın sağı
+    if kosegen[1] > 0:
+        v = v[:, ::-1, :]  # satır 0 ön
+    if kosegen[2] > 0:
+        v = v[::-1, :, :]  # dilim 0 en üst
+    return np.ascontiguousarray(v)
+
+
+def kodla(hu):
+    kodlar = np.array([k for k, _ in KIRILMA], dtype=np.float64)
+    hular = np.array([h for _, h in KIRILMA], dtype=np.float64)
+    return np.rint(np.interp(hu.astype(np.float64), hular, kodlar)).astype(np.uint8)
+
+
+def eslestir(sinif, kural):
+    taraf = None
+    temel = sinif
+    m = re.match(r"^(.*)_(left|right)$", sinif)
+    for desen, e in kural["esleme"].items():
+        if not any(c in desen for c in "()[]+|"):
+            continue
+        mm = re.fullmatch(desen, sinif)
+        if mm:
+            yapi = e["yapiKalibi"].format(None, *[g.lower() for g in mm.groups()])
+            t = "sol" if "left" in mm.groups() else "sag" if "right" in mm.groups() else None
+            return {**e, "yapi": yapi, "taraf": t}
+    if sinif in kural["esleme"]:
+        return {**kural["esleme"][sinif], "taraf": None}
+    if m and m.group(1) in kural["esleme"]:
+        temel = m.group(1)
+        taraf = "sol" if m.group(2) == "left" else "sag"
+        return {**kural["esleme"][temel], "taraf": taraf}
+    return None
+
+
+def main():
+    klasor, ad, bilgi_yolu = sys.argv[1:4]
+    bilgi = json.load(open(bilgi_yolu, encoding="utf-8"))
+    kural = json.load(open(os.path.join(KOK, "veri-hatti/kurallar/goruntu-etiketleri.json"), encoding="utf-8"))
+    yapilar = {y["id"]: y for y in json.load(open(os.path.join(KOK, "site/veri/yapilar.json"), encoding="utf-8"))["yapilar"]}
+
+    ct, aralik, srow = nifti(os.path.join(klasor, "ct.nii.gz"), "<i2")
+    ct = yonlendir(ct.astype(np.int16), srow)
+
+    # Vücudun dışındaki havayı kırp (kenar payı 4 voksel)
+    beden = ct > -500
+    sinir = []
+    for eksen in range(3):
+        diger = tuple(e for e in range(3) if e != eksen)
+        dolu = np.where(beden.any(axis=diger))[0]
+        sinir.append((max(0, dolu.min() - 4), min(ct.shape[eksen], dolu.max() + 5)))
+    kes = tuple(slice(a, b) for a, b in sinir)
+    ct = ct[kes]
+    nz, ny, nx = ct.shape
+
+    etiket = np.zeros(ct.shape, dtype=np.uint8)
+    kayitlar = []
+    alinmayan = []
+    for dosya in sorted(os.listdir(os.path.join(klasor, "segmentations"))):
+        sinif = dosya.removesuffix(".nii.gz")
+        e = eslestir(sinif, kural)
+        if e is None:
+            alinmaz = kural.get("alinmayan", {})
+            if sinif not in alinmaz and sinif.removesuffix("_left").removesuffix("_right") not in alinmaz:
+                alinmayan.append(sinif)
+            continue
+        maske, _, srow2 = nifti(os.path.join(klasor, "segmentations", dosya), "u1")
+        maske = yonlendir(maske, srow2)[kes] > 0
+        if not maske.any():
+            continue
+        if e["yapi"] not in yapilar:
+            raise SystemExit(f"{sinif}: yapi kaydı yok: {e['yapi']}")
+        for ek in e.get("ekYapilar", []):
+            if ek not in yapilar:
+                raise SystemExit(f"{sinif}: ek yapı kaydı yok: {ek}")
+        no = len(kayitlar) + 1
+        if no > 255:
+            raise SystemExit("255'ten çok etiket")
+        etiket[maske] = no
+        zz, yy, xx = np.nonzero(maske)
+        renk = e.get("renk") or kural["kategoriler"][e["kategori"]]
+        kayit = {
+            "no": no,
+            "sinif": sinif,
+            "yapi": e["yapi"],
+            "kategori": e["kategori"],
+            "renk": renk,
+            "merkez": [int(np.median(xx)), int(np.median(yy)), int(np.median(zz))],
+            "kutu": [int(xx.min()), int(yy.min()), int(zz.min()), int(xx.max()), int(yy.max()), int(zz.max())],
+        }
+        if e.get("taraf") and not e.get("tarafsiz"):
+            kayit["taraf"] = e["taraf"]
+        if e.get("ekYapilar"):
+            kayit["ekYapilar"] = e["ekYapilar"]
+        if e.get("yaklasik"):
+            kayit["yaklasik"] = True
+        kayitlar.append(kayit)
+
+    # Üst üste binen sınıflarda sonraki yazılanın kalan voksel sayısı (görünür hacim)
+    sayim = np.bincount(etiket.ravel(), minlength=len(kayitlar) + 1)
+    for k in kayitlar:
+        k["voksel"] = int(sayim[k["no"]])
+    kayitlar = [k for k in kayitlar if k["voksel"] > 0]
+
+    hedef = os.path.join(KOK, "site/goruntuleme", ad)
+    os.makedirs(hedef, exist_ok=True)
+    dosyalar = {}
+    for adi, dizi in (("hacim", kodla(ct)), ("etiket", etiket)):
+        yol = os.path.join(hedef, f"{adi}.u8.gz")
+        with open(yol, "wb") as f:
+            f.write(gzip.compress(dizi.tobytes(), compresslevel=9, mtime=0))
+        dosyalar[adi] = {"dosya": f"{ad}/{adi}.u8.gz", "bayt": os.path.getsize(yol)}
+
+    veri_yolu = os.path.join(KOK, "site/veri/goruntuleme.json")
+    veri = json.load(open(veri_yolu, encoding="utf-8")) if os.path.exists(veri_yolu) else {"surum": 1, "setler": []}
+    veri = {"surum": 1, "lisans": LISANS, "setler": veri.get("setler", [])}
+    kodlama = [[k, h] for k, h in KIRILMA]
+    kayit = {
+        "ad": ad,
+        **{k: v for k, v in bilgi.items() if k not in ("kaynak",)},
+        "boyut": [nx, ny, nz],
+        "aralik": [round(float(a), 4) for a in aralik],
+        "kodlama": kodlama,
+        "dosyalar": dosyalar,
+        "kaynak": bilgi["kaynak"],
+        "etiketler": kayitlar,
+    }
+    veri["setler"] = [s for s in veri["setler"] if s["ad"] != ad] + [kayit]
+    veri["setler"].sort(key=lambda s: s["ad"])
+    with open(veri_yolu, "w", encoding="utf-8") as f:
+        f.write(json.dumps(veri, ensure_ascii=False, indent=1) + "\n")
+    print(f"{ad}: {nx}x{ny}x{nz}, {len(kayitlar)} etiket; hacim {dosyalar['hacim']['bayt'] / 1e6:.2f} MB, etiket {dosyalar['etiket']['bayt'] / 1e6:.2f} MB")
+    if alinmayan:
+        print("Eşlemesi olmayan sınıflar:", ", ".join(alinmayan))
+
+
+if __name__ == "__main__":
+    main()

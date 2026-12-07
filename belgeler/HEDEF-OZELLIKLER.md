@@ -37,7 +37,8 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 
 ## 4. Görüntüleme
 
-- [ ] Etiketli BT: bölgeler, üç düzlem, pencere seçenekleri, renkli etiket katmanı, kesitteki yapıların listesi, yapı arama
+- [x] Etiketli BT: bölgeler, üç düzlem, pencere seçenekleri, renkli etiket katmanı, kesitteki yapıların listesi, yapı arama (`KARARLAR.md`, 227-234; şimdilik bir bölge: karın ve pelvis)
+- [x] Karttan kesite geçiş
 - [ ] Etiketli MR: beyin, omurga, diz
 - [ ] Etiketsiz normal incelemeler (eklem bölgeleri)
 - [ ] Gerçek kesitler (kadavra kesit fotoğrafları) ve BT, MR ile üst üste gösterim
@@ -49,7 +50,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 - [x] Serbest ve süreli mod
 - [x] Günlük quiz
 - [x] Puan, günlük hedef, seri, düzeyler
-- [ ] Görüntüleme quizleri
+- [x] Görüntüleme quizleri (etiketli BT; `KARARLAR.md`, 233)
 - [ ] 2B levhalar: keşfet, adlandır, bul
 
 ## 6. Diğer

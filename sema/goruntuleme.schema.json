@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mertuil/Anatomia-Turcica/blob/main/sema/goruntuleme.schema.json",
+  "title": "Anatomia Turcica görüntüleme setleri",
+  "description": "Etiketli kesit görüntüleri (BT, MR): her setin boyutu, HU kodlaması, hacim dosyaları (site/goruntuleme/ altında), kaynağı ve lisansı, etiketlerin bu platformun yapı kayıtlarına eşlemesi. veri-hatti/goruntu-hazirla.py üretir. Açıklaması belgeler/VERI-SEMASI.md dosyasındadır.",
+  "type": "object",
+  "required": ["surum", "lisans", "setler"],
+  "additionalProperties": false,
+  "properties": {
+    "surum": { "type": "integer", "minimum": 1 },
+    "lisans": { "type": "string", "minLength": 1 },
+    "setler": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/set" } }
+  },
+  "$defs": {
+    "kimlik": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "uclu": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+    "dosya": {
+      "type": "object",
+      "required": ["dosya", "bayt"],
+      "additionalProperties": false,
+      "properties": { "dosya": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9.-]+\\.gz$" }, "bayt": { "type": "integer", "minimum": 1 } }
+    },
+    "set": {
+      "type": "object",
+      "required": ["ad", "tur", "bolge", "baslik", "boyut", "aralik", "kodlama", "dosyalar", "kaynak", "etiketler"],
+      "additionalProperties": false,
+      "properties": {
+        "ad": { "$ref": "#/$defs/kimlik" },
+        "tur": { "enum": ["BT", "MR"] },
+        "bolge": { "$ref": "#/$defs/kimlik" },
+        "baslik": {
+          "type": "object", "required": ["tr", "en"], "additionalProperties": false,
+          "properties": { "tr": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } }
+        },
+        "inceleme": { "type": "string" },
+        "boyut": { "$ref": "#/$defs/uclu" },
+        "aralik": { "$ref": "#/$defs/uclu" },
+        "kodlama": {
+          "type": "array", "minItems": 2,
+          "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
+        },
+        "dosyalar": {
+          "type": "object", "required": ["hacim", "etiket"], "additionalProperties": false,
+          "properties": { "hacim": { "$ref": "#/$defs/dosya" }, "etiket": { "$ref": "#/$defs/dosya" } }
+        },
+        "kaynak": {
+          "type": "object", "required": ["ad", "yazar", "adres", "lisans"], "additionalProperties": false,
+          "properties": {
+            "ad": { "type": "string", "minLength": 1 },
+            "yazar": { "type": "string", "minLength": 1 },
+            "adres": { "type": "string", "pattern": "^https://" },
+            "lisans": { "enum": ["CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0", "Kamu malı"] },
+            "degisiklik": { "type": "string" }
+          }
+        },
+        "etiketler": {
+          "type": "array", "minItems": 1, "maxItems": 255,
+          "items": {
+            "type": "object",
+            "required": ["no", "sinif", "yapi", "kategori", "renk", "merkez", "kutu", "voksel"],
+            "additionalProperties": false,
+            "properties": {
+              "no": { "type": "integer", "minimum": 1, "maximum": 255 },
+              "sinif": { "type": "string", "minLength": 1 },
+              "yapi": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+              "ekYapilar": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9_]+$" } },
+              "taraf": { "enum": ["sag", "sol"] },
+              "kategori": { "type": "string" },
+              "renk": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+              "merkez": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0 } },
+              "kutu": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "type": "integer", "minimum": 0 } },
+              "voksel": { "type": "integer", "minimum": 1 },
+              "yaklasik": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

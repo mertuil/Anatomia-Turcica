@@ -563,3 +563,27 @@ export async function veriYukle(adresler) {
     tablolar: { kasTerimleri: kartDosyasi.kasTerimleri, sinirler: kartDosyasi.sinirler },
   };
 }
+
+/**
+ * Görüntüleme hacmini (gzip) ilerleme bildirerek indirir ve açar (tarayıcının DecompressionStream'i;
+ * goruntu-arayuz.js). Adres ayarlardaki görüntü tabanından gelir.
+ * @param {string} adres
+ * @param {(inen: number) => void} ilerleme
+ */
+export async function gzIndir(adres, ilerleme) {
+  const yanit = await fetch(adres);
+  if (!yanit.ok || !yanit.body) throw new Error(`${adres}: ${yanit.status}`);
+  const okuyucu = yanit.body.getReader();
+  /** @type {BlobPart[]} */
+  const parcalar = [];
+  let inen = 0;
+  for (;;) {
+    const { done, value } = await okuyucu.read();
+    if (done) break;
+    parcalar.push(/** @type {Uint8Array<ArrayBuffer>} */ (value));
+    inen += value.length;
+    ilerleme(inen);
+  }
+  const acik = new Blob(parcalar).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(acik).arrayBuffer());
+}

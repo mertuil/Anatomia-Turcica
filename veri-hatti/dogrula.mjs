@@ -40,8 +40,12 @@
 // 15. Atlas kartları: kimlikler tekil mi ve kaydı var mı; dosya eşleme tablosuyla
 //     (atlas-kartlari.mjs) uyuşuyor mu; atlas kartı olan yapının kartlar.json'da metni var mı
 //     (bir yapıya ikinci kart yazılmaz); onaylı kart kaynak taşıyor mu
+// 16. Görüntüleme setleri: dosyalar var mı ve boyutları kayıtla uyuşuyor mu; tek dosya 25 MB'ı,
+//     toplam 100 MB'ı geçiyor mu; etiket numaraları tekil mi, yapı kayıtları var mı, merkezler
+//     hacmin içinde mi, voksel sayıları etiket hacmiyle uyuşuyor mu; kullanılmayan dosya var mı
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { sahneMetniCoz } from '../site/js/adres.js';
 import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
@@ -70,10 +74,15 @@ export const VERI_DOSYALARI = /** @type {const} */ ([
   { ad: 'quizYolu', yol: `site/veri/${AYAR.quizYolu}`, sema: 'sema/quiz-yolu.schema.json', ornek: 'sema/ornek/quiz-yolu.ornek.json' },
   { ad: 'hareketler', yol: `site/veri/${AYAR.hareket.veri}`, sema: 'sema/hareketler.schema.json', ornek: 'sema/ornek/hareketler.ornek.json' },
   { ad: 'atlasKartlari', yol: `site/veri/${AYAR.atlasKartlari}`, sema: 'sema/atlas-kartlari.schema.json', ornek: 'sema/ornek/atlas-kartlari.ornek.json' },
+  { ad: 'goruntuleme', yol: `site/veri/${AYAR.goruntu.veri}`, sema: 'sema/goruntuleme.schema.json', ornek: 'sema/ornek/goruntuleme.ornek.json' },
 ]);
 
 /** İlk açılışta inmeyen veri dosyaları (site/ klasörüne göre): ilk gerektiğinde indirilir. */
-export const SONRADAN_INEN_VERI = [`veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`, `veri/${AYAR.atlasKartlari}`];
+export const SONRADAN_INEN_VERI = [`veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`, `veri/${AYAR.atlasKartlari}`, `veri/${AYAR.goruntu.veri}`];
+
+/** Görüntüleme hacimlerinin sınırları (bayt): tek dosya ve bütün görüntüler (6. faz; belgeler/YAYIN.md). */
+export const GORUNTU_DOSYA_SINIRI = 25e6;
+export const GORUNTU_TOPLAM_SINIRI = 100e6;
 
 /**
  * İlk açılışta inmeyen kod dosyaları (site/ klasörüne göre): kesit ve hareket araçları, panelleri
@@ -133,7 +142,7 @@ export function ilkYukleme() {
   const sonradan = new Set([...SONRADAN_INEN_VERI, ...SONRADAN_INEN_KOD]);
   const site = path.join(kok, 'site');
   const dosyalar = dosyaListesi(site)
-    .filter((ad) => (!ad.startsWith('modeller/') || ilk.has(ad)) && !sonradan.has(ad))
+    .filter((ad) => (!ad.startsWith('modeller/') || ilk.has(ad)) && !ad.startsWith(AYAR.goruntu.taban) && !sonradan.has(ad))
     .map((ad) => ({ ad, bayt: statSync(path.join(site, ad)).size }));
   return { toplam: dosyalar.reduce((t, d) => t + d.bayt, 0), dosyalar };
 }
@@ -612,6 +621,51 @@ export function tumDenetimler() {
     for (const s of esleme) if (!gorulen.has(s.yapi_id)) hatalar.push(`${ATLAS_ESLEME}: "${s.atlas_kimlik}" kartı (${s.yapi_id}) atlas kart dosyasında yok`);
   }
 
+  // 16. Görüntüleme setleri (6. faz)
+  /** @type {{ set: number, etiket: number, bayt: number }} */
+  let goruntuOzeti = { set: 0, etiket: 0, bayt: 0 };
+  {
+    const ad = `site/veri/${AYAR.goruntu.veri}`;
+    const setler = Array.isArray(dosya.goruntuleme?.setler) ? dosya.goruntuleme.setler : [];
+    const taban = path.join(kok, 'site', AYAR.goruntu.taban);
+    let toplam = 0;
+    const kullanilan = new Set();
+    for (const s of setler) {
+      const [nx, ny, nz] = s.boyut ?? [];
+      for (const tur of ['hacim', 'etiket']) {
+        const d = s.dosyalar?.[tur];
+        if (!d) continue;
+        const yol = path.join(taban, d.dosya);
+        kullanilan.add(d.dosya);
+        if (!existsSync(yol)) {
+          hatalar.push(`${ad}: ${s.ad} ${tur} dosyası yok: ${d.dosya}`);
+          continue;
+        }
+        const bayt = statSync(yol).size;
+        toplam += bayt;
+        if (bayt !== d.bayt) hatalar.push(`${ad}: ${s.ad} ${tur} boyutu ${d.bayt}, dosya ${bayt} bayt; dosya veri-hatti/goruntu-hazirla.py ile üretilir`);
+        if (bayt > GORUNTU_DOSYA_SINIRI) hatalar.push(`${d.dosya}: ${bayt} bayt; tek dosya sınırı ${GORUNTU_DOSYA_SINIRI}`);
+        if (tur === 'etiket') {
+          const n = gunzipSync(readFileSync(yol)).length;
+          if (n !== nx * ny * nz) hatalar.push(`${d.dosya}: ${n} voksel, boyuttan beklenen ${nx * ny * nz}`);
+        }
+      }
+      const nolar = new Set();
+      for (const e of s.etiketler ?? []) {
+        if (nolar.has(e.no)) hatalar.push(`${ad}: ${s.ad} etiket ${e.no} yineleniyor`);
+        nolar.add(e.no);
+        for (const y of [e.yapi, ...(e.ekYapilar ?? [])]) if (!kayit.has(y)) hatalar.push(`${ad}: ${s.ad} "${e.sinif}" için yapı kaydı yok: ${y}`);
+        const [x, yy, z] = e.merkez ?? [];
+        if (!(x < nx && yy < ny && z < nz)) hatalar.push(`${ad}: ${s.ad} "${e.sinif}" merkezi hacmin dışında`);
+      }
+    }
+    if (toplam > GORUNTU_TOPLAM_SINIRI) hatalar.push(`Görüntüleme dosyaları toplam ${toplam} bayt; sınır ${GORUNTU_TOPLAM_SINIRI}`);
+    if (existsSync(taban)) {
+      for (const f of dosyaListesi(taban)) if (!kullanilan.has(f)) hatalar.push(`site/${AYAR.goruntu.taban}${f}: hiçbir sette kullanılmıyor`);
+    }
+    goruntuOzeti = { set: setler.length, etiket: setler.reduce((/** @type {number} */ t, /** @type {any} */ s) => t + (s.etiketler?.length ?? 0), 0), bayt: toplam };
+  }
+
   // 10. Boyut bütçesi
   const ilk = ilkYukleme();
   if (ilk.toplam > ILK_YUKLEME_SINIRI) {
@@ -627,6 +681,7 @@ export function tumDenetimler() {
     hatalar,
     uyarilar,
     ozet: {
+      goruntu: goruntuOzeti,
       kayit: yapilar.length,
       yapi: modelli.length,
       grup: yapilar.length - modelli.length,
@@ -670,6 +725,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(`Kas yapışma alanı: ${ozet.yapismaAlani} (${Object.entries(/** @type {Record<string, number>} */ (ozet.yapismaTuru)).map(([tur, n]) => `${tur} ${n}`).join(', ')})`);
   console.log(`Kemik işareti: ${ozet.isaret} (FIPAT'la denetlenmiş ${ozet.isaretDenetlenmis}), ${ozet.isaretKemigi} kemikte ${ozet.isaretNoktasi} nokta`);
   console.log(`Kas kartı: ${ozet.kasKarti}; andıkları sinir ${ozet.kasKartiSiniri} (bizdeki kayda bağlı ${ozet.kasKartiSinirBagli})`);
+  const go = /** @type {{ set: number, etiket: number, bayt: number }} */ (ozet.goruntu);
+  console.log(`Görüntüleme: ${go.set} set, ${go.etiket} etiket, hacim dosyaları ${(go.bayt / 1e6).toFixed(2)} MB (isteğe bağlı iner)`);
   console.log(`İlk açılışta inen toplam (sıkıştırılmamış): ${(Number(ozet.ilkYukleme) / 1e6).toFixed(2)} MB; sınır ${(ILK_YUKLEME_SINIRI / 1e6).toFixed(0)} MB`);
   for (const u of uyarilar) console.log(`uyarı: ${u}`);
   for (const h of hatalar) console.error(`HATA: ${h}`);

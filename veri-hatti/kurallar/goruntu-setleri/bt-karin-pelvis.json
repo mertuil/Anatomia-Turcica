@@ -1,0 +1,13 @@
+{
+  "tur": "BT",
+  "bolge": "karin-pelvis",
+  "baslik": { "tr": "Karın ve pelvis BT", "en": "Abdomen and pelvis CT" },
+  "inceleme": "s0108",
+  "kaynak": {
+    "ad": "TotalSegmentator veri seti, sürüm 2.0.1 (inceleme s0108)",
+    "yazar": "Jakob Wasserthal ve ark., University Hospital Basel",
+    "adres": "https://doi.org/10.5281/zenodo.10047292",
+    "lisans": "CC BY 4.0",
+    "degisiklik": "Görüntü 8 bite kodlandı, vücut dışındaki hava kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi."
+  }
+}

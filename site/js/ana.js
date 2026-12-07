@@ -28,7 +28,7 @@ import { Sahne } from './sahne.js';
 import { BOLGELER, bolgeCesitleri, bolgeDisi, bolgeTanimi, sahneKur } from './sahneler.js';
 import { sahnePaneliKur } from './sahneler-arayuz.js';
 import { cihazTercihiniIzle, gecerliTema, temaSec } from './tema.js';
-import { atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
+import { adinDili, atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
 import { gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from './yapisma.js';
 import { YapismaGorunumu } from './yapisma-arayuz.js';
 
@@ -37,7 +37,7 @@ import { YapismaGorunumu } from './yapisma-arayuz.js';
  * @typedef {import('./veri.js').TerimDili} TerimDili
  * @typedef {import('./sahneler.js').SahneKimligi} SahneKimligi
  * @typedef {import('./sahneler.js').Taraf} Taraf
- * @typedef {'gezinti' | 'quiz' | 'kaynaklar'} Kip
+ * @typedef {'gezinti' | 'quiz' | 'kaynaklar' | 'goruntu'} Kip
  * @typedef {import('./yapisma.js').YapismaDizini} YapismaDizini
  * @typedef {import('./kart.js').YapismaBolumu} YapismaBolumu
  * @typedef {import('./isaret.js').IsaretDizini} IsaretDizini
@@ -227,6 +227,83 @@ async function basla() {
     (hata) => console.error(hata),
   );
 
+  // -------------------------------------------------------------------------
+  // Görüntüleme (6. faz): set listesi açılıştan sonra iner (kartlardaki "Kesit görüntüsü"
+  // bağlantısı için); ekranın kodu ve hacim dosyaları ekran ilk açılınca iner.
+  // -------------------------------------------------------------------------
+
+  /** @type {Promise<import('./goruntu.js').GoruntuDosyasi> | null} */
+  let goruntuSozu = null;
+  const goruntuDosyasi = () => {
+    goruntuSozu ??= /** @type {Promise<import('./goruntu.js').GoruntuDosyasi>} */ (jsonIndir(veriAdresi(AYAR.goruntu.veri)));
+    goruntuSozu.catch(() => { goruntuSozu = null; });
+    return goruntuSozu;
+  };
+  /** Görüntüleme setlerinde etiketi olan yapılar ve tarafları. @type {Map<string, Set<string>>} */
+  let goruntuYapilari = new Map();
+  goruntuDosyasi().then(
+    (dosya) => {
+      goruntuYapilari = new Map();
+      for (const s of dosya.setler) {
+        for (const e of s.etiketler) {
+          for (const y of [e.yapi, ...(e.ekYapilar ?? [])]) {
+            if (!goruntuYapilari.has(y)) goruntuYapilari.set(y, new Set());
+            /** @type {Set<string>} */ (goruntuYapilari.get(y)).add(e.taraf ?? 'tek');
+          }
+        }
+      }
+      if (goruntuYapilari.size) panelCiz();
+    },
+    (hata) => console.error(hata),
+  );
+  /** Görüntüleme ekranının istenen durumu (adresten). @type {{ set: string | null, yapi: string | null, taraf: 'sag' | 'sol' | null, quiz: boolean }} */
+  let goruntuHedefi = { set: null, yapi: null, taraf: null, quiz: false };
+  /** @type {Promise<ReturnType<import('./goruntu-arayuz.js').goruntuEkraniKur>> | null} */
+  let goruntuEkrani = null;
+  /** Ham yapı kayıtları (adı yayın görünümünde süzülmüş yapılar için Latince ad). @type {Map<string, Yapi> | null} */
+  let hamKayitlar = null;
+  function goruntuAc() {
+    goruntuEkrani ??= Promise.all([goruntuDosyasi(), import('./goruntu-arayuz.js'), import('./goruntu-dil.js')]).then(([dosya, { goruntuEkraniKur }, { goruntuCevirisi }]) => goruntuEkraniKur({
+      kap: sayfa,
+      m: goruntuCevirisi(arayuzDili),
+      dosya,
+      dil: arayuzDili,
+      adres: (d) => surumlu(varlikAdresi(AYAR.goruntu.taban, d)),
+      ad: (id) => {
+        const y = dizin.kimlikten.get(id);
+        if (y) return { metin: yapiAdi(y, terimDili), dil: adinDili(y, terimDili) };
+        hamKayitlar ??= new Map((/** @type {Yapi[]} */ (/** @type {unknown} */ (temel))).map((k) => [k.id, k]));
+        const h = hamKayitlar.get(id);
+        return h?.ad?.la ? { metin: h.ad.la, dil: 'la' } : null;
+      },
+      kartAdresi: (yapi, taraf) => adresKur({ kip: 'gezinti', yapi: { id: yapi, taraf } }),
+      boyutYaz: (bayt) => boyutYaz(bayt, arayuzDili),
+      depoOku,
+      depoYaz,
+      adresDegisti: (h) => {
+        goruntuHedefi = { set: h.set ?? null, yapi: h.yapi ?? null, taraf: h.taraf ?? null, quiz: Boolean(h.quiz) };
+        if (kip === 'goruntu') adresYaz();
+      },
+    }));
+    goruntuEkrani.then(
+      (ekran) => {
+        if (kip === 'goruntu') ekran.goster(goruntuHedefi);
+      },
+      (hata) => {
+        console.error(hata);
+        goruntuEkrani = null;
+        if (kip === 'goruntu') doldur(sayfa, el('article', { sinif: 'sayfaIc' }, el('p', {}, el('a', { href: '#/', sinif: 'geriBag' }, `← ${t('kaynak.geri')}`)), el('p', {}, t('arac.yuklenemedi'))));
+      },
+    );
+  }
+  /** Kartın "Kesit görüntüsü" bağlantısı: yapının (ve tarafının) etiketi varsa. @param {Yapi} yapi @param {'sag' | 'sol' | null} taraf */
+  function goruntuAdresi(yapi, taraf) {
+    const taraflar = goruntuYapilari.get(yapi.id);
+    if (!taraflar) return null;
+    const t2 = taraf && (taraflar.has(taraf) || taraflar.has('tek')) ? taraf : null;
+    return adresKur({ kip: 'goruntu', set: '-', yapi: { id: yapi.id, taraf: t2 }, quiz: false });
+  }
+
   // Katmanlar: sistemler ve alt katmanları. Adı yayınlanmayan yapıların ağları da
   // katmanındadır (bağlam olarak çizilir), bu yüzden yapı dosyasının ham kayıtlarından kurulur.
   const katmanlar = katmanlariKur(temel);
@@ -314,6 +391,7 @@ async function basla() {
       kip === 'quiz'
         ? el('a', { href: '#/' }, simge('kapat'), el('span', {}, t('quiz.cik')))
         : el('a', { href: '#/quiz' }, simge('quiz'), el('span', {}, t('menu.quiz'))),
+      kip === 'goruntu' ? null : el('a', { href: '#/goruntu' }, simge('goruntu'), el('span', {}, t('menu.goruntu'))),
       el(
         'button',
         { type: 'button', disabled: yuklemeSayisi > 0, onclick: () => { menuAc(false); duzeyDegistir(duzey === 'hafif' ? 'ayrintili' : 'hafif'); } },
@@ -1051,6 +1129,10 @@ async function basla() {
 
   /** Sayfanın o anki durumunun adresteki karşılığı. Seçili yapı, kurulu sahneden önce gelir. */
   function durumAdresi() {
+    if (kip === 'goruntu') {
+      const h = goruntuHedefi;
+      return adresKur({ kip: 'goruntu', set: h.set, yapi: h.yapi ? { id: h.yapi, taraf: h.taraf } : null, quiz: h.quiz });
+    }
     if (kip !== 'gezinti') return adresKur({ kip });
     const yer = (/** @type {{ yapi: Yapi, taraf: 'sag' | 'sol' | null }} */ s) => ({ id: s.yapi.id, taraf: s.taraf });
     if (secim && karsi) return adresKur({ kip: 'karsilastir', a: yer(secim), b: karsi.b ? yer(karsi.b) : null });
@@ -1284,6 +1366,7 @@ async function basla() {
         yapisma: yapismaKarti(s),
         isaret: isaretKarti(s),
         atlasKart: atlasKartlari.get(s.yapi.id) ?? null,
+        goruntuAdresi: goruntuAdresi(s.yapi, s.taraf),
         tablolar,
         olay: {
           kapat: () => secimiKaldir(),
@@ -1510,7 +1593,8 @@ async function basla() {
       panel.hidden = true;
       doldur(panel);
     }
-    if (kip === 'kaynaklar') {
+    if (kip === 'kaynaklar' || kip === 'goruntu') {
+      if (kip === 'goruntu') goruntuEkrani?.then((e) => e.birak(), () => {});
       sayfa.hidden = true;
       doldur(sayfa);
       atlas.inert = false;
@@ -1542,6 +1626,12 @@ async function basla() {
       sayfa.hidden = false;
       sayfa.scrollTop = 0;
       atlas.inert = true;
+    } else if (kip === 'goruntu') {
+      doldur(sayfa, el('article', { sinif: 'sayfaIc' }, el('p', { sinif: 'listeBos' }, t('arac.yukleniyor'))));
+      sayfa.hidden = false;
+      sayfa.scrollTop = 0;
+      atlas.inert = true;
+      goruntuAc();
     }
     balon.hidden = true;
     aramaDurumu();
@@ -1559,6 +1649,11 @@ async function basla() {
     const d = adresCoz(location.hash);
     if (d.kip === 'kaynaklar' || d.kip === 'quiz') {
       kipAyarla(d.kip);
+    } else if (d.kip === 'goruntu') {
+      // "-" seti: yapının bulunduğu ilk set (karttan gelen bağlantı)
+      goruntuHedefi = { set: d.set === '-' ? null : d.set, yapi: d.yapi?.id ?? null, taraf: d.yapi?.taraf ?? null, quiz: d.quiz };
+      if (kip === 'goruntu') goruntuEkrani?.then((e) => e.goster(goruntuHedefi), () => {});
+      else kipAyarla('goruntu');
     } else if (d.kip === 'sahne') {
       kipAyarla('gezinti');
       // Bilinmeyen sahne adresi gezintiye döner (adres o anki duruma göre yeniden yazılır).
