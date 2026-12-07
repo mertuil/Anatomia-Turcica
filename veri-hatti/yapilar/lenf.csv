@@ -15,7 +15,7 @@ nodi_parotidei_superficiales,5201,lenf,lenf,bas,,nodi_lymphoidei_capitis,cift,le
 nodi_parotidei_profundi,5202,lenf,lenf,bas,,nodi_lymphoidei_capitis,cift,
 nodi_preauriculares,5203,lenf,lenf,bas,,nodi_parotidei_profundi,cift,lenf
 nodi_infraauriculares,5204,lenf,lenf,bas,,nodi_parotidei_profundi,cift,lenf
-nodi_intraglandulares,5205,lenf,lenf,bas,,nodi_parotidei_profundi,cift,lenf
+nodi_parotidei_intraglandulares,5205,lenf,lenf,bas,,nodi_parotidei_profundi,cift,lenf
 nodi_faciales,5206,lenf,lenf,bas,,nodi_lymphoidei_capitis,cift,
 nodus_bucinatorius,5207,lenf,lenf,bas,,nodi_faciales,cift,lenf
 nodus_nasolabialis,5208,lenf,lenf,bas,,nodi_faciales,cift,lenf
@@ -98,7 +98,7 @@ nodi_hepatici,5299,lenf,lenf,govde,karin,nodi_lymphoidei_viscerales_abdominis,te
 nodus_cysticus,5300,lenf,lenf,govde,karin,nodi_hepatici,tek,lenf
 nodi_mesenterici_superiores,5302,lenf,lenf,govde,karin,nodi_lymphoidei_viscerales_abdominis,tek,
 nodi_juxtaintestinales,5303,lenf,lenf,govde,karin,nodi_mesenterici_superiores,tek,lenf
-nodi_superiores_centrales,5304,lenf,lenf,govde,karin,nodi_mesenterici_superiores,tek,lenf
+nodi_mesenterici_superiores_centrales,5304,lenf,lenf,govde,karin,nodi_mesenterici_superiores,tek,lenf
 nodi_ileocolici,5305,lenf,lenf,govde,karin,nodi_mesenterici_superiores,tek,lenf
 nodi_precaecales,5306,lenf,lenf,govde,karin,nodi_mesenterici_superiores,tek,lenf
 nodi_retrocaecales,5307,lenf,lenf,govde,karin,nodi_mesenterici_superiores,tek,lenf

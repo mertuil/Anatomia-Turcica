@@ -4,6 +4,8 @@ Model ve terim verisinin ham kaynaktan yayınlanan dosyalara nasıl dönüştü�
 
 Ham dosyalar depo kökündeki `ham/` klasöründe durur. Betikler bir çalışma kopyasında (git worktree) çalışıyorsa ve orada `ham/` yoksa ana kopyadaki klasörü kullanır; `HAM` ortam değişkeniyle başka bir klasör gösterilebilir.
 
+Sistemler (iskelet, eklemler, kaslar ...) tek tek eklenir. Her sistemin kendi yapı tablosu, eşleme tablosu ve model dosyası vardır; iskeletten sonrakilerin bir de kural dosyası. Yeni bir sistem eklenirken izlenen sıra bu belgenin sonundadır ("Yeni bir sistem").
+
 ## Kaynaklar
 
 | Kaynak | Adres | Ne için |
@@ -12,6 +14,8 @@ Ham dosyalar depo kökündeki `ham/` klasöründe durur. Betikler bir çalışma
 | Z-Anatomy, The-blend | github.com/Z-Anatomy/The-blend | Aynı şablonun geliştirme deposu; biyomekanik dosyası (`Z-Biomechanics.7z`) buradadır. Şimdilik kullanılmadı |
 | TA2 (FIPAT) | fipat.library.dal.ca | Terimlerin resmî kaynağı. Belgeler (Front Matter, Part 2, Part 3, Errata) bu sayfadaki bağlantılardan iner; dosyalar `cdn.dal.ca` üzerinden gelir |
 
+FIPAT'tan indirilen Part 2 ve Part 3 belgeleri 2.07 sürümüdür. Errata belgesi sürümleri sayar: 2.00 (6 Ağustos 2019) ile 2.06 (25 Ağustos 2020) arası ve Part II-V'in düzeltildiği 2.07 (16 Ağustos 2021). İskelet, eklem ve kas terimleri Part 2'de, iç organ terimleri Part 3'te, dolaşım ve lenf terimleri Part 4'te, sinir sistemi ve duyu organı terimleri Part 5'tedir. Part 1, Part 4 ve Part 5'in elde yalnız 2020 tarihli 2.06 kopyaları vardır (`ham/ta2/`, adlarında `-v2.06`); Part 4 ve Part 5'in güncel sürümünün indirilip indirilmeyeceği açık karardır (`KARARLAR.md`, açık karar 22). Bu kopyalardan okunan terimlere Errata'nın 2.07 düzeltmeleri işlenir. Errata belgesi sürüm sürüm bölümlere ayrılmıştır: 2.07 düzeltmeleri son bölümdedir (PDF s. 13-25); önceki bölümlerdeki düzeltmeler 2.06 kopyalarında zaten basılıdır.
+
 İndirilen sürümler, tarihler ve dosya özetleri `veri-hatti/KAYNAK-SURUM.md` dosyasındadır. Ham dosyaların yeri:
 
 | Klasör | İçerik |
@@ -19,8 +23,8 @@ Ham dosyalar depo kökündeki `ham/` klasöründe durur. Betikler bir çalışma
 | `ham/z-anatomy/indirilen/` | `Z-Anatomy.zip`, `TA2.csv`, deponun `Readme.md` ve `License.txt` dosyaları, işleme kimliği (`ISLEME.txt`) |
 | `ham/z-anatomy/acik/Z-Anatomy/` | Açılmış şablon; model `Startup.blend` dosyasıdır |
 | `ham/z-anatomy/envanter/` | Envanter çıktıları (`nesneler.csv`, `nesneler.json`, `koleksiyonlar.txt`) |
-| `ham/z-anatomy/disa-aktarim/` | Sıkıştırılmamış modeller (`iskelet.glb` gibi) ve dışa aktarım raporları |
-| `ham/ta2/` | FIPAT'ın TA2 belgeleri; okumak için çizilen sayfa ve satır görüntüleri |
+| `ham/z-anatomy/disa-aktarim/` | Sıkıştırılmamış modeller (`iskelet.glb`, `eklem.glb`, `kas.glb`, `dolasim.glb`, `lenf.glb`, `sinir.glb`, `beyin.glb`) ve dışa aktarım raporları (`iskelet-rapor.json` gibi) |
+| `ham/ta2/` | FIPAT'ın TA2 belgeleri; okumak için çizilen sayfa ve satır görüntüleri (`sayfalar/`, `satirlar/`, `okuma/`) |
 | `ham/npm/` | three.js paketi (`three-0.187.0.tgz`) |
 
 ## Kaynaklarda görülenler (6 Aralık 2026)
@@ -41,9 +45,12 @@ Ham dosyalar depo kökündeki `ham/` klasöründe durur. Betikler bir çalışma
 - Koleksiyonlar sistemlere göre numaralıdır (`1: Skeletal system`, `2: Muscular insertions`, `3: Joints`, ... `9: Regions of human body`). Bir nesne birden çok koleksiyonda bulunabilir; bu yüzden seçim koleksiyona göre değil, eşleme tablosundaki nesne adına göre yapılır.
 - Ağların yarıdan çoğunda uygulanmamış değiştirici vardır (yüzey yumuşatma, kalınlık verme, kanca). 1.332 ağ eksi ölçekle aynalanmış durur: sol taraftaki nesnelerin çoğu, sağdaki ağ verisini aynalayarak kullanır. İskelette 111 çiftin 110'u böyledir.
 - Kemik parçaları da ayrı nesnedir (sternumun üç bölümü gibi); sinüsler ve etmoid hücreler, kemiği oymak için kullanılan hacim nesneleridir.
+- Birkaç nesnenin yan soneki eksik ya da ters verilmiştir. Eksik sonekte soneksiz nesne eksik yanı doldurur. Ters sonekte dışa aktarım nesnenin konumuna bakar: eklemlerde Lateral temporomandibular ligament'in `.l` nesnesi hastanın sağındadır (model hattı, 5. adım).
+- Kas malzemeleri doku türüne göre değil hareket türüne göre adlandırılmıştır ("abductor", "flexion", "masticator" gibi); dışa aktarım bunları kas sınıfına bağlar.
+- Gırtlağın eklemleri ve bağları `3: Joints` koleksiyonundadır. Kulak kemikçiklerinin eklemleri yalnız bir başlıktır; ağları yoktur.
 - Şablon kendi betikleriyle gelir (`__init__.py`, `Anatomy-shortcuts.py`). Bunlar çalıştırılmaz: Blender `--factory-startup --disable-autoexec` ile açılır, yalnız `Startup.blend` okunur.
 
-**TA2 belgeleri (FIPAT).** PDF'ler kopyalamaya karşı korumalıdır: görüntüleme ve yazdırma serbest, metin kopyalama kapalıdır. Koruma kaldırılmaz, metin araçla çekilmez; terimler okunarak geçirilir (aşağıda, terim hattı). İskelet terimleri Part 2'de, Chapter 2: Bones bölümündedir (basılı sayfa numarasıyla s. 22-55). Karşılaştırılan satırlarda sayısal kimlikler Z-Anatomy tablosundaki kimliklerle örtüşür.
+**TA2 belgeleri (FIPAT).** PDF'ler kopyalamaya karşı korumalıdır: görüntüleme ve yazdırma serbest, metin kopyalama kapalıdır. Koruma kaldırılmaz, metin araçla çekilmez; terimler okunarak geçirilir (aşağıda, terim hattı). İskelet terimleri Part 2'de, Chapter 2: Bones bölümündedir (basılı sayfa numarasıyla s. 22-55); eklem ve kas terimleri de Part 2'dedir. Dolaşım ve lenf terimleri Part 4'te, sinir sistemi terimleri Part 5'tedir (5363-6617). Karşılaştırılan satırların hemen hepsinde sayısal kimlikler Z-Anatomy tablosundaki kimliklerle örtüşür; üç tendon kılıfı teriminin (2579-2581) numaraları Z-Anatomy tablosunda yer değiştirmiştir (`KARARLAR.md`, 72. karar). TA2, her bireyde bulunmayan yapıların terimini parantez içinde verir (Front Matter, User Guide).
 
 **Baş-Boyun Anatomi Atlası'nın betikleri.** Sahibinin bilgisayarında bulunamadı (`~/anatomi_batch` kart ve soru üretim aracıdır). Hat sıfırdan yazıldı (`KARARLAR.md`, 15. karar).
 
@@ -58,33 +65,86 @@ Komutlar depo kökünde çalıştırılır. Blender 4.4.0 ve Node.js 22 ile dene
    /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec ham/z-anatomy/acik/Z-Anatomy/Startup.blend --python veri-hatti/envanter.py -- --cikti ham/z-anatomy/envanter
    ```
 
-3. **Eşle.** Her nesne bir yapı kimliğine bağlanır. Her model dosyasının kendi tablosu vardır ve tablonun adı model adıyla başlar: `veri-hatti/esleme/iskelet-esleme.csv`. Sütunlar: `z_anatomy_adi` (soneksiz nesne adı), `islem` (`al`, `birlestir`, `disarida`), `yapi_id`, `taraf` (`cift`, `tek`), `z_anatomy_ta2` (Z-Anatomy tablosundaki kimlik), `not`. Dışarıda bırakılan her nesnenin gerekçesi `not` sütununda yazar. Yeni bir sistem eklenirken yeni bir tablo açılır.
-4. **Lisans süzgeci.** `LISANSLAR.md` içindeki tabloya göre lisansı belirsiz ya da ticari olmayan parçalar eşleme tablosuna alınmaz. İskelet modelinde böyle parça yoktur.
-5. **Dışa aktar.** Eşleme tablosundaki yapılar tek bir GLB'ye yazılır; her yapı ayrı bir ağdır.
+3. **Eşle.** Her nesne bir yapı kimliğine bağlanır. Her model dosyasının kendi eşleme tablosu vardır ve tablonun adı model adıyla başlar: `veri-hatti/esleme/<model>-esleme.csv`. Sütunlar ve işlemler (`al`, `birlestir`, `disarida`) `veri-hatti/esleme/BENIOKU.md` dosyasındadır; dışarıda bırakılan her nesnenin gerekçesi `not` sütununda yazar. İskeletin eşleme tablosu ilk dilimde, kural dosyalarından önce kuruldu ve elle düzenlenir. Öbür sistemlerin tabloları, yapı tablosuyla birlikte kural dosyasından üretilir (terim hattı, 1. adım); elle düzeltilmez, kural değiştirilip yeniden üretilir. Bir sistemin birden çok model dosyası olabilir: sinir sisteminin yapıları `sinir` ve `beyin` dosyalarına dağılır ve her dosyanın kendi eşleme tablosu vardır.
+4. **Lisans süzgeci.** `LISANSLAR.md` içindeki tabloya bakılır. Lisansı belirsiz (beyin parçaları) ya da ticari olmayan (iç kulak, böbrek) parçalar ayrı model dosyalarında, dolayısıyla ayrı eşleme tablolarında tutulur (`KARARLAR.md`, 52, 54 ve 55. kararlar). İskelet, eklem, kas, dolaşım ve lenf modellerinde böyle parça yoktur. Sinir sisteminde malzemesi `Brain`, `Brain-Inner` ya da `White matter` olan nesneler kural dosyasıyla `beyin` dosyasına ayrılır (`KARARLAR.md`, 119. karar).
+5. **Dışa aktar.** Eşleme tablosundaki `al` ve `birlestir` satırları tek bir GLB'ye yazılır; her yapı ayrı bir ağdır.
 
    ```bash
-   /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec ham/z-anatomy/acik/Z-Anatomy/Startup.blend --python veri-hatti/disa-aktar.py -- --esleme veri-hatti/esleme/iskelet-esleme.csv --cikti ham/z-anatomy/disa-aktarim/iskelet.glb
+   /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec ham/z-anatomy/acik/Z-Anatomy/Startup.blend --python veri-hatti/disa-aktar.py -- --esleme veri-hatti/esleme/kas-esleme.csv --cikti ham/z-anatomy/disa-aktarim/kas.glb --varsayilan kas
    ```
 
+   Model başına seçenekler:
+
+   | Model | `--esleme` | `--cikti` | `--varsayilan` |
+   |---|---|---|---|
+   | iskelet | `veri-hatti/esleme/iskelet-esleme.csv` | `ham/z-anatomy/disa-aktarim/iskelet.glb` | verilmez (`kemik`) |
+   | eklem | `veri-hatti/esleme/eklem-esleme.csv` | `ham/z-anatomy/disa-aktarim/eklem.glb` | `bag` |
+   | kas | `veri-hatti/esleme/kas-esleme.csv` | `ham/z-anatomy/disa-aktarim/kas.glb` | `kas` |
+   | dolasim | `veri-hatti/esleme/dolasim-esleme.csv` | `ham/z-anatomy/disa-aktarim/dolasim.glb` | `kalp` |
+   | lenf | `veri-hatti/esleme/lenf-esleme.csv` | `ham/z-anatomy/disa-aktarim/lenf.glb` | `lenf` |
+   | sinir | `veri-hatti/esleme/sinir-esleme.csv` | `ham/z-anatomy/disa-aktarim/sinir.glb` | `sinir` |
+   | beyin | `veri-hatti/esleme/beyin-esleme.csv` | `ham/z-anatomy/disa-aktarim/beyin.glb` | `beyin` |
+
+   - `--varsayilan`, malzemesi tanınmayan ya da malzemesiz yüzlerin doku sınıfıdır; verilmezse `kemik` alınır.
+   - Eğri nesneler ağa çevrilmeden önce kopyalarında çözünürlükleri düşürülür: `--egri-cozunurluk` (eğri boyunca ara nokta; varsayılan 3, kaynakta 12) ve `--egri-kesit` (kesitin çözünürlüğü; varsayılan 1, kaynakta 4). Eğri nesneler dolaşım (damarlar) ve sinir (sinirler) modellerindedir; ikisi de varsayılan çözünürlükle ağa çevrildi.
    - Değiştiriciler uygulanır, nesne dönüşümü ağın içine işlenir.
-   - Ağ adlarında yalnız küçük harf, rakam ve alt çizgi kullanılır (`femur_sag`, `femur_sol`, `corpus_sterni`). three.js, GLB yüklerken düğüm adlarındaki nokta ve boşluk gibi karakterleri değiştirebildiği için ada tek başına güvenilmez; yapı kimliği ve taraf ayrıca düğümün ek bilgisine (glTF `extras`: `yapi`, `taraf`) yazılır.
-   - Sağ ve sol aynı ağ verisini paylaşıyorsa sol taraf, sağın ağını orta düzleme göre aynalayan bir düğüm olarak yazılır (110 çift).
-   - Malzemeler kaldırılır; kemik, kıkırdak, diş tacı ve diş kökü ayrımı köşe rengi (`COLOR_0`) olarak saklanır.
+   - Ağ adlarında yalnız küçük harf, rakam ve alt çizgi kullanılır (`femur_sag`, `femur_sol`, `corpus_sterni`). three.js, GLB yüklerken düğüm adlarındaki nokta ve boşluk gibi karakterleri değiştirebildiği için ada tek başına güvenilmez; yapı kimliği ve taraf ayrıca düğümün ek bilgisine (glTF `extras`: `yapi`, `taraf`) yazılır. Blender nesne adlarını 63 baytta kestiği için daha uzun ağ adları ek bilgiye `ag` alanı olarak da yazılır (kas modelinde 6 ağ).
+   - Sağ ve sol aynı ağ verisini paylaşıyorsa sol taraf, sağın ağını orta düzleme göre aynalayan bir düğüm olarak yazılır.
+   - Çift yapının iki nesnesi açıkça ters taraftaysa (sağ diye adlandırılan nesne hastanın solunda, sol diye adlandırılan sağında) ikisi yer değiştirir.
+   - Tarafı `tek` olan yapının bütün nesneleri tek ağda toplanır; kaynakta orta hatta iki yarım olarak modellenmiş yapılar böyle birleşir. `birlestir` satırlarının nesneleri de aynı kimliğin tek ağında toplanır.
+   - Malzemeler kaldırılır. Doku sınıfı her yüzün malzeme adından çıkarılır (`disa-aktar.py`, `MALZEME_SINIFI`; bir ağın yüzleri birden çok sınıfta olabilir) ve köşe rengi (`COLOR_0`) olarak saklanır. Sayfa kendi malzemesini kullanır, doku ayrımını bu renkten alır. Renkler bizim paletimizdir (`SINIF_RENGI`). Kullanılan sınıflar:
+
+     | Sınıf | Renk (sRGB) | Doku |
+     |---|---|---|
+     | `kemik` | 232, 222, 200 | Kemik |
+     | `kikirdak` | 170, 198, 214 | Kıkırdak |
+     | `dis`, `dis-koku`, `dentin` | 246, 244, 236; 226, 208, 166; 228, 204, 156 | Diş tacı, diş kökü, dentin |
+     | `kas` | 168, 70, 62 | Kas |
+     | `tendon` | 218, 224, 228 | Tendon; kemikten ayrılsın diye soğuk beyaz (kemik sıcak krem) |
+     | `bag` | 206, 218, 214 | Bağ |
+     | `fasya` | 176, 196, 204 | Fasya |
+     | `bursa` | 84, 164, 180 | Bursa |
+     | `kapsul` | 164, 150, 204 | Eklem kapsülü |
+     | `yag` | 234, 204, 124 | Yağ dokusu |
+     | `arter`, `ven` | 196, 52, 48; 58, 88, 182 | Arter, ven |
+     | `pulmoner-arter`, `pulmoner-ven` | 88, 110, 190; 204, 84, 84 | Akciğer arterleri (oksijeni az kan, mavimsi) ve venleri (kırmızımsı) |
+     | `lenf` | 124, 174, 112 | Lenf düğümü, lenfoid doku |
+     | `bez` | 212, 160, 96 | Bez dokusu (timus lobları) |
+     | `organ` | 176, 98, 86 | Organ (dalak) |
+     | `sinir` | 226, 196, 84 | Sinir |
+     | `beyin`, `beyin-ic` | 222, 178, 162; 230, 198, 176 | Beyin korteksi; beynin iç yüzündeki parçalar |
+     | `beyaz-cevher` | 238, 234, 224 | Beyaz cevher yolları |
+     | `beyincik` | 204, 152, 132 | Beyincik |
+     | `cekirdek` | 188, 122, 92 | Çekirdekler |
+     | `bos` | 132, 198, 212 | Beyin omurilik sıvısı boşlukları (ventriküller) |
+
+     Paletteki öbür sınıflar (`kalp`, `akciger`, `mukoza`, `goz` gibi) sonraki sistemler için hazırdır.
+   - Kaynakta yanlış malzeme taşıyan nesnenin sınıfı adıyla düzeltilir (`MALZEME_DUZELTMESI`; örnek: Hypoglossal nerve (XII) kaynakta kemik malzemesi taşır, `sinir` sınıfına yazılır). Düzeltilen nesneler raporda `malzemesi_duzeltilen` alanındadır (`KARARLAR.md`, 124. karar).
    - Eksenler: X hastanın solu, Y yukarı, Z ön. Birim metredir; iskelet yaklaşık 1,70 m boyundadır.
-   - Çıktının yanına bir rapor yazılır (`iskelet-rapor.json`): 147 yapı, 258 ağ, 678.359 üçgen.
+   - Çıktının yanına bir rapor yazılır (`kas.glb` için `kas-rapor.json`): yapı, ağ ve üçgen sayıları, doku sınıfları, tanınmayan malzemeler, ek bilgiye yazılan uzun adlar (`adi_ek_bilgide`), yan soneki ters bulunup düzeltilen nesneler (`yan_soneki_ters`) ve uyarılar. Sayılar `veri-hatti/KAYNAK-SURUM.md` dosyasındadır.
 6. **Sadeleştir ve sıkıştır.** gltfpack ile iki ayrıntı düzeyi üretilir (`npm install` gltfpack'i kurar).
 
    ```bash
-   bash veri-hatti/sikistir.sh iskelet 0.5
+   bash veri-hatti/sikistir.sh kas 0.25
    ```
 
-   İlk değer model adı, ikincisi hafif düzeyde bırakılacak üçgen oranıdır.
+   İlk değer model adı, ikincisi hafif düzeyde bırakılacak üçgen oranı, üçüncüsü ayrıntılı düzeyinkidir; verilmezlerse 0.5 ve 1 (sadeleştirme yok) alınır. Dördüncü değer `kenar` verilirse sadeleştirmede ağların açık kenarlarındaki köşeler yerinde kalır (gltfpack `-slb`): birbirine kenarından değen parçalar (beyin korteksinin bölgeleri, beyin sapının bölümleri) arasında yarık açılmaz (`KARARLAR.md`, 125. karar). Kullanılan komutlar:
 
-   - `site/modeller/iskelet-ayrintili.glb`: sadeleştirme yok, 1,85 MB.
-   - `site/modeller/iskelet-hafif.glb`: üçgen sayısı yarıya indirilmiş, 1,04 MB. İlk açılışta bu yüklenir.
-   - Seçenekler: adlı düğümler ve ek bilgi korunur (`-kn -ke`), meshopt sıkıştırması (`-cc`), 16 bit konum (`-vp 16`; 14 bitte kulak kemikçikleri basamaklı görünüyordu), hafif modelde `-si 0.5`.
-   - Dosya boyutu değişince `site/js/ayar.js` içindeki `modelBoyutu` ve `veri-hatti/KAYNAK-SURUM.md` güncellenir.
-7. **Denetle.** Her yapı kaydının modelde karşılığı, her ağın da bir yapı kaydı olduğu sınanır (hafif ve ayrıntılı dosyada ayrı ayrı).
+   | Model | Komut |
+   |---|---|
+   | iskelet | `bash veri-hatti/sikistir.sh iskelet 0.5` |
+   | eklem | `bash veri-hatti/sikistir.sh eklem 0.5 1` |
+   | kas | `bash veri-hatti/sikistir.sh kas 0.25` |
+   | dolasim | `bash veri-hatti/sikistir.sh dolasim 0.25 1` |
+   | lenf | `bash veri-hatti/sikistir.sh lenf 0.5 1` |
+   | sinir | `bash veri-hatti/sikistir.sh sinir 0.25 1 kenar` |
+   | beyin | `bash veri-hatti/sikistir.sh beyin 0.25 1 kenar` |
+
+   - `site/modeller/<model>-ayrintili.glb`: sadeleştirilmemiş düzey; menüden istenince yüklenir.
+   - `site/modeller/<model>-hafif.glb`: telefonda ve ilk açılışta kullanılan düzey. İskelette, eklemlerde ve lenf modelinde üçgenlerin yarısı; kaslarda, dolaşımda, sinirde ve beyinde dörtte biri bırakılır: bu modeller çok üçgen taşır ve hafif dosya telefonda küçük kalmalıdır (`KARARLAR.md`, 79. karar).
+   - Seçenekler: adlı düğümler ve ek bilgi korunur (`-kn -ke`), meshopt sıkıştırması (`-cc`), 16 bit konum (`-vp 16`; 14 bitte kulak kemikçikleri basamaklı görünüyordu), hafif modelde `-si <oran>`, `kenar` verilince ayrıca `-slb`.
+   - Betik iki dosyanın boyutunu ve özetini yazar. Dosya boyutu değişince `site/js/ayar.js` içindeki `modelBoyutu` ve `veri-hatti/KAYNAK-SURUM.md` güncellenir.
+7. **Denetle.** Her yapı kaydının modelde karşılığı, her ağın da bir yapı kaydı olduğu sınanır (hafif ve ayrıntılı dosyada ayrı ayrı). Boyut bütçesi de denetlenir: ilk açılışta inen toplam (sıkıştırılmamış) 5 MB'ı geçerse hata, tek bir model dosyası 10 MB'ı geçerse uyarı verilir (`belgeler/YAYIN.md`).
 
    ```bash
    npm run dogrula
@@ -96,20 +156,52 @@ Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan al�
 
 | Dosya | İçerik | Nasıl oluşur |
 |---|---|---|
-| `veri-hatti/yapilar/<sistem>.csv` | Yapı tablosu: `id`, `ta2`, `tur`, `sistem`, `bolge`, `alt_bolge`, `ust`, `taraf`, `model` | Eşleme tablosundan yola çıkılarak yazılır |
+| `veri-hatti/kurallar/<sistem>.json` | Sistemin kuralları: kapsam, türler, bölgeler, özel eşlemeler, dışarıda bırakılanlar | Elle yazılır |
+| `veri-hatti/yapilar/<sistem>.csv` | Yapı tablosu: `id`, `ta2`, `tur`, `sistem`, `bolge`, `alt_bolge`, `ust`, `taraf`, `model` | `node veri-hatti/sistem-tablosu.mjs <sistem>`; iskelette elle düzenlenir |
+| `veri-hatti/esleme/<model>-esleme.csv` | Model nesnelerinin yapı kimliklerine eşlenmesi (`veri-hatti/esleme/BENIOKU.md`) | Aynı betik; iskelette elle düzenlenir |
 | `veri-hatti/terimler/ta2-zanatomy.csv` | Z-Anatomy tablosundaki yazım: `ta2`, `la`, `en` | `node veri-hatti/zanatomy-terimler.mjs` |
-| `veri-hatti/terimler/ta2-fipat.csv` | FIPAT belgesinden okunan terimler: `ta2`, `la`, `la_esanlam`, `en`, `en_us`, `en_esanlam`, `diger`, `sayfa` | Okunarak yazılır |
-| `veri-hatti/terimler/ta2-duzeltme.csv` | Düzeltme tablosu: iki kaynak arasındaki farklar | `npm run terim` |
+| `veri-hatti/terimler/ta2-fipat.csv` | FIPAT belgesinde basıldığı gibi terimler: `ta2`, `la`, `la_esanlam`, `en`, `en_us`, `en_esanlam`, `diger`, `bolum`, `sayfa` | İki bağımsız okumadan `node veri-hatti/fipat-birlestir.mjs` |
+| `veri-hatti/terimler/ta2-dizgi.csv` | FIPAT belgesindeki dizgi hataları ve yayında kullanılan biçim: `ta2`, `alan`, `belgede`, `yayinda`, `gerekce` | Elle yazılır |
+| `veri-hatti/terimler/ta2-duzeltme.csv` | Düzeltme tablosu: iki kaynak arasındaki farklar (`ta2`, `alan`, `zanatomy`, `fipat`, `fark`) | `npm run terim` |
 | `site/veri/yapilar.json` | Yayınlanan yapı dosyası (CC BY-SA 4.0) | `npm run uret` |
 
-1. **Yapı tablosu.** Her sistem için bir tablo açılır (`veri-hatti/yapilar/iskelet.csv` gibi). Satır sırası dosyadaki anatomik sıradır. `model` sütunu yapının ağlarının durduğu model dosyasının adıdır; grup başlıklarında boştur. Ağ adları kimlikten türetilir (`<id>_sag`, `<id>_sol`; tek yapıda `<id>`).
-2. **Z-Anatomy terimleri.** Tablolarda geçen TA2 kimliklerinin adları Z-Anatomy'nin tablosundan, yazımı değiştirilmeden çıkarılır. Yıldızlı kimlikler (`906*11` gibi) TA2 terimi olmadığı için alınmaz.
+1. **Kurallar ve tablolar.** Bir sistemin kuralları `veri-hatti/kurallar/<sistem>.json` dosyasındadır. Betik Z-Anatomy'nin envanterini ve TA2 tablosunu okur; sistemin yapı tablosunu ve modelinin eşleme tablosunu yazar:
+
+   ```bash
+   node veri-hatti/sistem-tablosu.mjs kas
+   ```
+
+   `--rapor` dosya yazmadan özeti ve uyarıları gösterir. `--eksik`, FIPAT tablosunda henüz bulunmayan TA2 kimliklerini (okunacak satırları) sıralar. Son satır, FIPAT tablosunda olmayan terimlerin ve kalıpla adlandırılan kayıtların sayısını verir. Hata varsa (kimlik çakışması, çözülemeyen yan soneki, bulunamayan alt kayıt) tablolar yazılmaz.
+
+   Betik şöyle çalışır. Z-Anatomy'de her nesnenin adı, TA2 tablosundaki İngilizce terimdir; nesneler başlık nesnelerine (`.g` sonekli) bağlıdır ve başlıkların adları da TA2 terimidir. Betik bu ağacı izler: nesneyi ve başlıklarını TA2 kimliğine eşler, türü ve bölgeyi kurallardan çıkarır. Yapı kimliği Latince addan üretilir: terim FIPAT tablosundaysa oradaki addan, değilse Z-Anatomy'nin adından. Parantezler ve baştaki "Musculus " atılır, harfler ASCII küçük harfe çevrilir, boşluklar alt çizgi olur. Bu yüzden FIPAT okuması tabloya işlendikten sonra tablolar yeniden üretilir; bir kimlik değişirse ağ adları da değiştiği için model yeniden dışa aktarılır. Satırlar TA2 kimliği sırasıyla dizilir; omur seviyesiyle adlandırılmış nesneler (Intervertebral disc T10-T11 gibi) yukarıdan aşağı sıralanır. Altında modeli olan hiçbir kayıt bulunmayan başlıklar atılır. Tabloda karşılığı olmayan nesneye ad uydurulmaz; eşleme tablosuna `disarida` olarak yazılır.
+
+   Kural dosyasının alanları (ayrıntı betiğin başındaki açıklamadadır):
+
+   | Alan | Ne için |
+   |---|---|
+   | `sistem`, `model` | Kayıtların sistemi ve varsayılan model dosyası |
+   | `koleksiyon` | Z-Anatomy'deki koleksiyonun adının başı (`"3:"` gibi) |
+   | `kokler`, `disKokler` | Yalnız altı alınan ya da altı alınmayan başlıklar (eklemlerde gırtlağın eklemleri ve kulak kemikçiklerinin eklemleri dışarıdadır) |
+   | `ustKok` | Ağacın tepesindeki kaydın başka bir tablodaki üstü |
+   | `grupTuru`, `tur` | Başlıkların ve nesnelerin türü. Sıralı kurallardır, ilk uyan geçerlidir; koşullar TA2 kimliği, Latince ya da İngilizce ad, malzeme, üst kaydın türü, nesne türü (ağ ya da eğri) ve nesnenin kaynakta altında durduğu başlıktır (`altinda`). Kural türün yanında model dosyasını da verebilir (sinirde beyin parçaları `beyin` dosyasına); bir yapının nesneleri iki dosyaya düşerse betik hata verir |
+   | `tekYapi` | Kaynakta iki yarım (sağ, sol) olarak modellenmiş orta hat yapıları; tek yapı sayılır |
+   | `ortaHat` | Orta hatta tek olan, sağ ve sol bölümleri ayrı kayıtta duran organlar (Thymus, Encephalon gibi); altında çift kayıt olsa da tek kalır (`KARARLAR.md`, 115. karar) |
+   | `yanAdi` | Kaynakta sağı ve solu adında yan yazan iki nesne olan, TA2'de ise tek terimi olan yapılar ("Left renal artery" gibi): nesneye yan sonekli ad verilir, iki yan tek kayıtta birleşir (`KARARLAR.md`, 104. karar) |
+   | `bolge` | TA2 kimliğinden bölgeye ya da "bölge/alt bölge"ye; en yakın üst başlık geçerlidir |
+   | `esle` | Adı tablodaki terimle birebir aynı olmayan nesnenin TA2 kimliği ve gerekçesi. Aynı terime bağlanan nesneler tek ağda birleşir; başlığının terimine bağlanan nesne başlık kaydının ağı olur (eklem kapsülü eklemin kaydına) |
+   | `disarida` | Dışarıda bırakılan nesne ve gerekçesi |
+   | `kimlik` | Çakışan kimlikleri ayırmak için TA2 kimliğinden yapı kimliğine |
+   | `kalip` | TA2'de tekil terimi olmayan sıralı yapılar: nesne adına uyan düzenli ifade, yapı kimliği, tür ve `adlar.json` içindeki kalıbın kimliği. Kayıt TA2 kimliği olmadan açılır (7. adım) |
+   | `ustYapi` | Kaynakta yalnız parçaları modellenmiş yapının kendi kaydı (Musculus biceps brachii, Discus intervertebralis gibi): modelsiz açılır; sayılan alt kayıtlar ve verilen kalıbın kayıtları ona bağlanır. `ust` ile kayıt (nesneyle açılmış olsa da) başka bir kaydın altına taşınır (Thymus, Lobulus parietalis inferior; `KARARLAR.md`, 114 ve 127. kararlar) |
+
+   İskeletin tabloları bu betikten önce kuruldu; iskeletin kural dosyası yoktur ve tabloları elle düzenlenir.
+2. **Z-Anatomy terimleri.** Yapı tablolarında geçen TA2 kimliklerinin adları Z-Anatomy'nin tablosundan, yazımı değiştirilmeden çıkarılır. Yıldızlı kimlikler (`906*11` gibi) TA2 terimi olmadığı için alınmaz. Yeni bir yapı tablosu eklenince yeniden çalıştırılır.
 
    ```bash
    node veri-hatti/zanatomy-terimler.mjs
    ```
 
-3. **FIPAT belgesinden oku.** Gereken sayfa ya da satır görüntüye çevrilir ve okunur. Betikler yalnız çizer; metin çıkarmaz, korumayı kaldırmaz (macOS, PDFKit). İlki sayfayı, ikincisi TA2 kimliğine göre yalnız o satırı çizer:
+3. **FIPAT belgesinden oku.** Okunacak kimlikler 1. adımdaki `--eksik` ile bulunur. Satırlar görüntüye çevrilir; aynı görüntüleri iki okuyucu birbirinden bağımsız okur ve iki okuma alan alan karşılaştırılır (`KARARLAR.md`, 69. karar). Okuyuculara verilen yönerge ve birleştirmenin ayrıntısı `veri-hatti/terimler/OKUMA-YONERGESI.md` dosyasındadır. Çizim betikleri metin çıkarmaz, korumayı kaldırmaz (macOS, PDFKit). İlki sayfayı, ikincisi TA2 kimliğine göre yalnız o satırı çizer:
 
    ```bash
    swift veri-hatti/ta2-sayfa.swift ham/ta2/FIPAT-TA2-Part-2.pdf ham/ta2/sayfalar/p2 1 10
@@ -119,27 +211,52 @@ Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan al�
    swift veri-hatti/ta2-satir.swift ham/ta2/FIPAT-TA2-Part-2.pdf ham/ta2/satirlar/kemik 1360 1390 1031-1070
    ```
 
-4. **Yaz.** Okunan terimler `veri-hatti/terimler/ta2-fipat.csv` tablosuna geçirilir. Birden çok eş anlamlı noktalı virgülle ayrılır. `en` belgenin Birleşik Krallık İngilizcesi sütunudur (Z-Anatomy'nin tablosu da onu izler); `en_us` yalnız ABD yazımı farklıysa doldurulur ve yayında eş anlamlı olarak kabul edilir.
+   Belgenin 2.06 kopyasından okunan bölümlerde (Part 4 ve 5) Errata'nın 2.07 bölümüne de bakılır: okunan kimliklerden orada geçenlerin düzeltmesi `karar.csv` dosyasına Errata'nın sayfasıyla yazılır ve `veri-hatti/KAYNAK-SURUM.md` içindeki listeye eklenir (`KARARLAR.md`, 103. karar).
+
+   Okumalar depo dışında geçici bir klasörde durur (`A-1.csv`, `B-1.csv` ...). Ayrışan her alan görüntüye yeniden bakılarak karara bağlanır ve okuma klasöründeki `karar.csv` dosyasına yazılır; sonradan gereken tek tük satır `ek.csv` dosyasına girer. Karara bağlanmamış ayrışma kalmayınca satırlar tabloya işlenir:
+
+   ```bash
+   node veri-hatti/fipat-birlestir.mjs <okuma klasörü> --bolum 2 --pdf ham/ta2/FIPAT-TA2-Part-2.pdf --yaz
+   ```
+
+4. **Yaz.** Uzlaşılan satırlar `veri-hatti/terimler/ta2-fipat.csv` tablosuna geçer. Tablo belgede basılanı tutar; belgenin dizgi hataları da olduğu gibi kalır ve yayına girerken düzeltilir (5. ve 6. adım). Birden çok eş anlamlı noktalı virgülle ayrılır. `en` belgenin Birleşik Krallık İngilizcesi sütunudur (Z-Anatomy'nin tablosu da onu izler); `en_us` yalnız ABD yazımı farklıysa doldurulur ve yayında eş anlamlı olarak kabul edilir. `bolum` belgenin bölümü (Part), `sayfa` o bölümün PDF'indeki sayfa sırasıdır.
 5. **Karşılaştır.** Düzeltme tablosu üretilir. Her fark FIPAT belgesine yeniden bakılarak doğrulanır; okuma yanlışı çıkarsa FIPAT tablosu düzeltilir. Fark türleri: `parantez` (Z-Anatomy ada parantez eklemiş), `harf` (büyük-küçük harf, boşluk, kısa çizgi), `esanlamli` (Z-Anatomy satırdaki eş anlamlıyı yazmış), `yazim` (yazım ya da terim farkı).
 
    ```bash
    npm run terim
    ```
 
-6. **Üret.** Yapı dosyası yeniden yazılır. TA2 kimliği FIPAT tablosunda bulunan yapının adı ve eş anlamlıları oradan alınır ve kayıt denetlenmiş sayılır (`denetlendi: true`). Kimliği henüz FIPAT tablosunda olmayan yapının adı Z-Anatomy'nin tablosundan gelir (eklenen parantez atılır) ve denetlenmemiş kalır; yalnız taslak görünümünde (`?taslak=1`) görünür.
+   - `yazim` farklarının her biri ayrıca kimlik kayması için gözden geçirilir. Z-Anatomy'nin tablosunda terim başka bir numarada duruyorsa nesne kural dosyasında `esle` ile FIPAT'taki kimliğe bağlanır ve gerekçe nota yazılır (`KARARLAR.md`, 72. karar).
+   - Belgenin kendi dizgi hatası (`intermusclar` gibi) `veri-hatti/terimler/ta2-dizgi.csv` tablosuna yazılır: `belgede` basılan biçim, `yayinda` yayında kullanılacak biçimdir. Doğrusu belgeden çıkarılamıyorsa `yayinda` boş kalır; o yazım alandan atılır ve yayına girmez (`KARARLAR.md`, 70. karar).
+6. **Üret.** Yapı dosyası yeniden yazılır. TA2 kimliği FIPAT tablosunda bulunan yapının adı ve eş anlamlıları oradan alınır, dizgi tablosu uygulanır ve kayıt denetlenmiş sayılır (`denetlendi: true`). FIPAT'ta Latince terimi tümüyle parantez içinde olan yapı her bireyde bulunmaz: parantezler atılır ve kayda `degisken: true` yazılır (`KARARLAR.md`, 71. karar). Kimliği henüz FIPAT tablosunda olmayan yapının adı Z-Anatomy'nin tablosundan gelir (eklenen parantez atılır) ve denetlenmemiş kalır; yalnız taslak görünümünde (`?taslak=1`) görünür. Betik `veri-hatti/yapilar/` altındaki tabloları kendisi bulur; sistemlerin sırası `veri-hatti/yapilar-uret.mjs` içindeki `SIRA` listesindedir.
 
    ```bash
    npm run uret
    ```
 
-7. **TA2'de tekil terimi olmayan yapılar.** Yapı tablosunda `ta2` boş bırakılır. Ad, TA2'deki kalıba göre kurulur ve kendi içerik dosyamızda durur (`site/veri/adlar.json`: `kalip`, `la`, `en`, `yakinTa2`). Kalıbı sahibi onaylar (`KARARLAR.md`, 47 ve 51. kararlar). Tabloda karşılığı olmayan ve bir kalıba oturmayan nesneye ad uydurulmaz; listesi sahibine sorulur.
-8. **Türkçe adlar.** `site/veri/adlar.json` içine taslak olarak yazılır, sonra sahibinin onayına tek bir tablo hâlinde sunulur. Onaylanmayan ad yayınlanmaz.
+7. **TA2'de tekil terimi olmayan yapılar.** Yapı tablosunda `ta2` boş kalır. Ad, TA2'deki kalıba göre kurulur ve kendi içerik dosyamızda durur (`site/veri/adlar.json`: `kalip`, `la`, `en`, `yakinTa2`); bu kayıtları hiçbir betik yazmaz. Kalıbı sahibi onaylar (`KARARLAR.md`, 47 ve 51. kararlar). İskelette bu kayıtlar elle düzenlenen yapı tablosunda durur; eklemlerden başlayarak onları kural dosyasındaki `kalip` kuralları açar (omurlar arası diskler, `KARARLAR.md`, 94. karar). Tabloda karşılığı olmayan ve bir kalıba oturmayan nesneye ad uydurulmaz; listesi sahibine sorulur.
+8. **Türkçe adlar.** `site/veri/adlar.json` içine taslak olarak yazılır, sonra sahibinin onayına tek bir tablo hâlinde sunulur. Onaylanmayan ad yayınlanmaz. Eklem, kas, dolaşım, lenf ve sinir sistemi kayıtlarına henüz taslak Türkçe ad yazılmadı; üslup ve onay biçimi açık karardır (`KARARLAR.md`, açık karar 21).
 
    ```bash
    npm run ad-tablosu
    ```
 
    Çıktı `belgeler/AD-ONAY-TABLOSU.md` dosyasıdır.
+
+## Yeni bir sistem
+
+Kaslardan bu yana her sistem şu adımlarla eklendi:
+
+1. Kural dosyası yazılır (`veri-hatti/kurallar/<sistem>.json`). `node veri-hatti/sistem-tablosu.mjs <sistem> --rapor` uyarı vermeyene kadar kurallar düzeltilir: birden çok terimle eşleşen nesne `esle` ile, çakışan kimlik `kimlik` ile çözülür.
+2. Tablolar `--rapor` olmadan yazılır. `disarida` satırlarının gerekçelerine bakılır; sahibine sorulacak olanlar `KARARLAR.md` içindeki açık kararlara yazılır.
+3. Z-Anatomy terimleri çıkarılır: `node veri-hatti/zanatomy-terimler.mjs`.
+4. Okunacak kimlikler `--eksik` ile listelenir; satırlar çizilir, iki bağımsız okuma yapılır ve birleştirilir (`veri-hatti/terimler/OKUMA-YONERGESI.md`). 2.06 kopyasından okunan bölümlerde Errata'nın 2.07 düzeltmelerine bakılır.
+5. Tablolar yeniden üretilir; değişen kimliklere `git diff` ile bakılır.
+6. Farklar üretilir ve tek tek doğrulanır (`npm run terim`); dizgi hataları `ta2-dizgi.csv` tablosuna yazılır.
+7. Model dışa aktarılır ve sıkıştırılır (model hattı, 5. ve 6. adım); `site/js/ayar.js` içindeki `modelBoyutu` güncellenir. Yeni model ilk açılışta yüklenmez (`ilkModeller` yalnız iskelettir).
+8. Sayfa tarafı: sistemin alt katmanları `site/js/katman.js` içindeki `ALT_KATMANLAR` listesine yazılır (tanımlanmayan türler "Diğer" alt katmanına düşer). Tür, bölge ve alt katman etiketleri iki dilde `site/js/dil.js` dosyasına, "Kaynaklar ve lisans" sayfasındaki değişiklik listesi iki dilde `site/js/kaynaklar.js` dosyasına eklenir. Yeni bir tür gerekirse `sema/yapilar.schema.json` ve `belgeler/VERI-SEMASI.md` güncellenir. Sınamadaki sistem listesi (`sinama/veri-dosyasi.test.mjs`) genişletilir.
+9. Yapı dosyası üretilir ve denetlenir: `npm run uret`, `npm test`, `npm run dogrula`, `npm run tip`.
+10. Belgeler güncellenir: `veri-hatti/KAYNAK-SURUM.md` (dosya boyutları, özetler, rapor özeti), `LISANSLAR.md` (2, 3 ve 4. bölüm; 1. bölüm değişmez), `belgeler/KARARLAR.md`. Türkçe ad taslağı yazıldıysa `npm run ad-tablosu` çalıştırılır.
 
 ## Kitaplık
 
@@ -173,4 +290,4 @@ node veri-hatti/yayin-verisi.mjs /tmp/anatomia-turcica-yayin
 
 ## Dosyaların lisansı
 
-Z-Anatomy modellerinden türetilen dosyalar ile `TA2.csv` tablosundan türetilen tablolar (eşleme tabloları, yapı tabloları, terim tabloları ve yapı dosyası) CC BY-SA 4.0 ile paylaşılır ve kendi içeriğimizle aynı dosyada bulunmaz. Betikler de CC BY-SA 4.0 lisanslıdır (`KARARLAR.md`, 56. karar). Ayrıntı ve yapılan değişiklikler `LISANSLAR.md` dosyasındadır.
+Z-Anatomy modellerinden türetilen dosyalar ile Z-Anatomy'nin modelinden ve `TA2.csv` tablosundan türetilen tablolar (kural dosyaları, eşleme tabloları, yapı tabloları, Z-Anatomy terim tablosu, düzeltme tablosu ve yapı dosyası) CC BY-SA 4.0 ile paylaşılır ve kendi içeriğimizle aynı dosyada bulunmaz. Betikler de CC BY-SA 4.0 lisanslıdır (`KARARLAR.md`, 56. karar). FIPAT'tan okunan terimlerin her biri tek tek kamu malıdır. `belgeler/` ve `veri-hatti/` altındaki belgeler (`.md`) korumalıdır. Ayrıntı ve yapılan değişiklikler `LISANSLAR.md` dosyasındadır.

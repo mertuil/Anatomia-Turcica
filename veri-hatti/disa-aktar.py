@@ -22,7 +22,8 @@ Yaptıkları:
 - Malzemeler tek bir malzemeye indirilir; doku ayrımı (kemik, kıkırdak, kas,
   tendon, bağ, arter, ven, sinir ...) köşe rengi (COLOR_0) olarak saklanır.
   Renkler bizim paletimizdir; sayfa kendi malzemesini kullanır, renk ayrımını
-  bu köşe renginden alır.
+  bu köşe renginden alır. Kaynakta yanlış malzeme taşıyan birkaç nesnenin sınıfı
+  elle verilir (MALZEME_DUZELTMESI).
 - "birlestir" satırları (aynı kimliği taşıyan nesneler) tek ağda toplanır.
 - Yan sonekleri: sağ nesne ".r", sol nesne ".l" ile biter. Kaynakta birkaç
   nesnenin soneki eksiktir; çift yapıda soneksiz nesne eksik olan yanı doldurur.
@@ -150,6 +151,18 @@ if VARSAYILAN_SINIF not in SINIF_RENGI:
     raise SystemExit(f"--varsayilan: bilinmeyen doku sınıfı {VARSAYILAN_SINIF}")
 TANINMAYAN = set()
 
+# Kaynakta yanlış malzeme taşıyan nesneler: nesne adı (yan soneki olmadan) -> doku sınıfı.
+# Bu nesnelerin bütün yüzleri malzemeye bakılmadan bu sınıfın rengini alır.
+MALZEME_DUZELTMESI = {
+    "Hypoglossal nerve (XII)": "sinir",  # kaynakta "Bone-4" malzemesi taşır
+}
+DUZELTILEN = set()
+
+
+def yansiz_ad(ad):
+    """Nesne adından yan sonekini (".r", ".l") atar."""
+    return ad[:-2] if ad[-2:] in (".r", ".l") else ad
+
 
 def malzeme_sinifi(ad):
     """Z-Anatomy malzeme adını doku sınıfına çevirir."""
@@ -169,9 +182,14 @@ def pisir(nesne, kopya, dg, malzeme, ad):
     ag = bpy.data.meshes.new_from_object(degerlendirilmis, preserve_all_data_layers=True, depsgraph=dg)
     ag.name = ad
 
-    # Köşe renkleri: her yüzün malzeme yuvasından doku sınıfı.
-    yuva_rengi = [SINIF_RENGI[malzeme_sinifi(m.name if m else None)] for m in ag.materials] or [SINIF_RENGI[VARSAYILAN_SINIF]]
-    siniflar = sorted({malzeme_sinifi(m.name if m else None) for m in ag.materials} or {VARSAYILAN_SINIF})
+    # Köşe renkleri: her yüzün malzeme yuvasından doku sınıfı. Kaynakta yanlış malzeme
+    # taşıyan nesnede (MALZEME_DUZELTMESI) bütün yuvalar düzeltilmiş sınıfı alır.
+    duzeltme = MALZEME_DUZELTMESI.get(yansiz_ad(nesne.name))
+    if duzeltme:
+        DUZELTILEN.add(nesne.name)
+    yuva_sinifi = [duzeltme or malzeme_sinifi(m.name if m else None) for m in ag.materials] or [duzeltme or VARSAYILAN_SINIF]
+    yuva_rengi = [SINIF_RENGI[s] for s in yuva_sinifi]
+    siniflar = sorted(set(yuva_sinifi))
     yuz_sayisi = len(ag.polygons)
     yuva = np.zeros(yuz_sayisi, dtype=np.int32)
     kose_sayisi = np.zeros(yuz_sayisi, dtype=np.int32)
@@ -462,6 +480,7 @@ def main():
         "paylasimli_cift": sum(1 for r in rapor if r["paylasimli"] and r["taraf"] == "sag"),
         "doku_siniflari": dict(sorted(sinif_sayimi.items())),
         "taninmayan_malzemeler": sorted(TANINMAYAN),
+        "malzemesi_duzeltilen": sorted(DUZELTILEN),
         "adi_ek_bilgide": sorted(uzun_adlar),
         "uyarilar": uyarilar,
         "yan_soneki_ters": sorted(yan_duzeltilen),

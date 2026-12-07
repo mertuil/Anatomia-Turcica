@@ -12,10 +12,14 @@
 #   -vp 16  konumlar 16 bit: bütün vücut tek ızgarada, adım yaklaşık 0,03 mm.
 #           14 bitte kulak kemikçikleri gibi küçük yapılar basamaklı görünür.
 #   -si R   üçgen sayısını R oranına indirir
+#   -slb    sadeleştirmede açık kenarları kilitler. Yan yana duran yüzey parçalarından
+#           (beyin korteksinin bölgeleri) oluşan modelde parçalar arasında çatlak açılmaz.
+#           Yalnız "kenar" seçeneğiyle eklenir; kapalı ağlarda etkisi yoktur.
 #
 # Kullanım (depo kökünde):
-#   bash veri-hatti/sikistir.sh <ad> [hafif oranı] [ayrıntılı oranı]
+#   bash veri-hatti/sikistir.sh <ad> [hafif oranı] [ayrıntılı oranı] [kenar]
 #   Örnek: bash veri-hatti/sikistir.sh iskelet 0.5
+#          bash veri-hatti/sikistir.sh beyin 0.25 1 kenar
 # Oran verilmezse hafif düzey 0.5, ayrıntılı düzey 1 (sadeleştirme yok) alınır.
 #
 # Ham dosyalar (ham/) depoya girmez. Betik bir çalışma kopyasında (git worktree)
@@ -24,12 +28,17 @@
 set -euo pipefail
 
 if [ $# -lt 1 ]; then
-  echo "Kullanım: bash veri-hatti/sikistir.sh <ad> [hafif oranı] [ayrıntılı oranı]" >&2
+  echo "Kullanım: bash veri-hatti/sikistir.sh <ad> [hafif oranı] [ayrıntılı oranı] [kenar]" >&2
   exit 2
 fi
 AD="$1"
 HAFIF_ORAN="${2:-0.5}"
 AYRINTILI_ORAN="${3:-1}"
+KENAR="${4:-}"
+if [ -n "$KENAR" ] && [ "$KENAR" != "kenar" ]; then
+  echo "4. seçenek yalnız 'kenar' olabilir (verilen: $KENAR)" >&2
+  exit 2
+fi
 
 KOK="$(cd "$(dirname "$0")/.." && pwd)"
 if [ -z "${HAM:-}" ]; then
@@ -54,10 +63,12 @@ fi
 
 mkdir -p "$HEDEF"
 ORTAK=(-kn -ke -cc -vp 16)
+SADELESTIRME=()
+if [ "$KENAR" = "kenar" ]; then SADELESTIRME=(-slb); fi
 
 sikistir() { # <çıktı> <oran>
   if [ "$2" = "1" ]; then "$GLTFPACK" -i "$GIRDI" -o "$1" "${ORTAK[@]}"
-  else "$GLTFPACK" -i "$GIRDI" -o "$1" "${ORTAK[@]}" -si "$2"; fi
+  else "$GLTFPACK" -i "$GIRDI" -o "$1" "${ORTAK[@]}" -si "$2" ${SADELESTIRME[@]+"${SADELESTIRME[@]}"}; fi
 }
 sikistir "$HEDEF/$AD-ayrintili.glb" "$AYRINTILI_ORAN"
 sikistir "$HEDEF/$AD-hafif.glb" "$HAFIF_ORAN"

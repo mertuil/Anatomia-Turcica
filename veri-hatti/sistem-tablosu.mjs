@@ -22,8 +22,8 @@
 // ve bölgeyi kurallardan çıkarır. Tabloda karşılığı olmayan nesneye ad uydurulmaz; eşleme
 // tablosuna "disarida" olarak yazılır (belgeler/KARARLAR.md, 47). Tek istisna kural dosyasındaki
 // "kalip" kurallarıdır: TA2'de tekil terimi olmayan, sıralı yapılar (omurlar arası diskler gibi)
-// TA2 kimliği olmadan kaydedilir; adları sahibinin onayladığı kalıpla kurulur ve bu tabloya değil
-// site/veri/adlar.json dosyasına yazılır.
+// TA2 kimliği olmadan kaydedilir; adları site/veri/adlar.json içindeki kalıpla kurulur ve bu
+// tabloya değil o dosyaya yazılır. Kalıp sahibi onaylayana kadar taslaktır (belgeler/KARARLAR.md).
 //
 // Kural dosyası:
 //   sistem, model       Kayıtların sistemi ve varsayılan model dosyası
@@ -33,8 +33,10 @@
 //   ustKok              Ağacın tepesindeki kaydın üstü (başka bir tablodaki kimlik); isteğe bağlı
 //   grupTuru, tur       Sıralı kurallar; ilk uyan geçerlidir. Koşullar: ta2 (kimlik listesi), la, en
 //                       (düzenli ifade), malzeme (nesnenin malzemelerinden biri), yalnizMalzeme
-//                       (malzemelerin tamamı bu listede), ustTur, nesne (MESH | CURVE).
-//                       Sonuç: tur; isteğe bağlı sistem, model
+//                       (malzemelerin tamamı bu listede), ustTur, nesne (MESH | CURVE), altinda
+//                       (kaynaktaki başlık adları: nesne bunlardan birinin altında durur).
+//                       Sonuç: tur; isteğe bağlı sistem, model. Bir yapının bütün nesneleri aynı
+//                       model dosyasına düşmelidir; düşmezse betik hata verir
 //   tekYapi             Kaynakta iki yarım (sağ, sol) olarak modellenmiş orta hat yapıları: tek
 //                       yapı sayılır, iki nesne tek ağda birleştirilir
 //   ortaHat             TA2 kimlikleri: orta hatta tek olan, sağ ve sol bölümleri ayrı kayıtta duran
@@ -42,7 +44,9 @@
 //   bolge               TA2 kimliği -> "bolge" ya da "bolge/alt-bolge"; en yakın üst başlık geçerlidir
 //   esle                Nesne adı -> { ta2, not }: adı tablodaki terimle birebir aynı olmayan nesneler.
 //                       Aynı terime bağlanan nesneler tek ağda birleştirilir; başlığının terimine
-//                       bağlanan nesne başlık kaydının ağı olur (eklem kapsülü -> eklemin kaydı)
+//                       bağlanan nesne başlık kaydının ağı olur (eklem kapsülü -> eklemin kaydı).
+//                       Nesne başka bir başlığın terimine bağlanmışsa ve o başlık sonra gelirse
+//                       kayıt ağaçta başlığın yerine taşınır
 //   disarida            Nesne adı -> gerekçe
 //   kimlik              TA2 kimliği -> yapı kimliği (çakışmaları çözmek için)
 //   yanAdi              Nesne adı -> yan sonekli ad ("Left renal artery" -> "Renal artery.l"): yanı
@@ -57,7 +61,8 @@
 //                       bölümleri) modellenmiş yapının kendi kaydı. Kayıt yoksa modelsiz olarak, ilk
 //                       alt kaydın yerinde ve onun üstüne (ust verilmişse o TA2 kimlikli kayda) bağlı
 //                       açılır; sayılan alt kayıtlar ve verilen kalıbın kayıtları ona bağlanır. Kayıt
-//                       zaten varsa alt kayıtlar yalnızca ona bağlanır. Liste sırayla işlenir (iç içe
+//                       zaten varsa (bir nesneyle açılmışsa) alt kayıtlar ona bağlanır; ust verilmişse
+//                       kaydın kendisi de o kayda taşınır, tur değişmez. Liste sırayla işlenir (iç içe
 //                       yapılarda önce içteki yazılır). Parçaları iki yanda ayrı modellenmişse kayıt
 //                       çift yapıdır (başlıktan açılan modelsiz yapılarda da böyle)
 //
@@ -78,7 +83,7 @@ const ESLEME_BASLIKLARI = ['z_anatomy_adi', 'islem', 'yapi_id', 'taraf', 'z_anat
 /**
  * @typedef {{ ad: string, tur: string, ust: string | null, koleksiyonlar: string[], ucgen: number, malzemeler: (string | null)[] }} Nesne
  * @typedef {{ ta2?: number[], la?: string, en?: string, malzeme?: string | string[], yalnizMalzeme?: string[], ustTur?: string | string[],
- *             nesne?: string, tur: string, sistem?: string, model?: string }} TurKurali
+ *             nesne?: string, altinda?: string | string[], tur: string, sistem?: string, model?: string }} TurKurali
  * @typedef {{ sistem: string, model: string, koleksiyon: string, kokler?: string[], disKokler?: string[], ustKok?: string,
  *             grupTuru?: TurKurali[], tur: TurKurali[], bolge?: Record<string, string>,
  *             esle?: Record<string, { ta2: number, not?: string }>, disarida?: Record<string, string>,
@@ -253,6 +258,10 @@ function kuralBul(kurallar, d, ustTur) {
     if (k.malzeme && ![k.malzeme].flat().some((m) => d.malzemeler.has(m))) continue;
     if (k.yalnizMalzeme && !(d.malzemeler.size > 0 && [...d.malzemeler].every((m) => k.yalnizMalzeme?.includes(m)))) continue;
     if (k.ustTur && !(ustTur && [k.ustTur].flat().includes(ustTur))) continue;
+    if (k.altinda) {
+      const basliklar = [k.altinda].flat();
+      if (!zincir(d).some((u) => u.baslik && basliklar.includes(u.ad))) continue;
+    }
     return k;
   }
   return null;
@@ -338,6 +347,12 @@ function gez(d, ust, bolge) {
     const mevcut = d.ta2 ? yapiSatirlari.find((y) => y.id === ta2denKimlik.get(/** @type {number} */ (d.ta2))) : undefined;
     if (mevcut) {
       // Başlığın terimi daha önce bir nesneyle kaydedildi ("esle" ile başka bir başlığın altından).
+      // Kayıt ağaçta başlığın yerine taşınır (kendi altına taşınmaz).
+      const yeniUst = ust?.id ?? kural.ustKok ?? '';
+      if (!ustZincirinde(yeniUst, mevcut.id)) {
+        const [b, alt = ''] = buBolge.split('/');
+        Object.assign(mevcut, { ust: yeniUst, bolge: b ?? '', alt_bolge: alt });
+      }
       kayit = { id: mevcut.id, tur: mevcut.tur };
     } else if (d.ta2) {
       const k = kuralBul(kural.grupTuru ?? [], d, ust?.tur ?? null);
@@ -381,6 +396,8 @@ function gez(d, ust, bolge) {
         eslemeEkle(model, { z_anatomy_adi: d.ad, islem: 'al', yapi_id: mevcut, taraf: taraf(d), z_anatomy_ta2: String(d.ta2), not: [d.not, yanNotu(d)].filter(Boolean).join('; ') }, d);
       } else if (mevcut) {
         // Aynı terime bağlanan ikinci nesne: tek ağda birleştirilir.
+        const kayitModeli = yapiSatirlari.find((y) => y.id === mevcut)?.model;
+        if (kayitModeli && kayitModeli !== model) hatalar.push(`"${d.ad}": ${mevcut} kaydının ağı "${kayitModeli}" dosyasında, bu nesne "${model}" dosyasına düşüyor; ikisi aynı dosyada olmalı`);
         eslemeEkle(model, { z_anatomy_adi: d.ad, islem: 'birlestir', yapi_id: mevcut, taraf: taraf(d), z_anatomy_ta2: String(d.ta2), not: d.not || 'Aynı TA2 terimine bağlı ikinci nesne' }, d);
         for (const s of [...eslemeSatirlari.values()].flat()) if (s.yapi_id === mevcut && s.islem === 'al') s.islem = 'birlestir';
         // Birleştirilen nesnenin alt dalları, kaynak ağaçtaki gibi birleştirildiği kaydın altına bağlanır.
@@ -392,6 +409,19 @@ function gez(d, ust, bolge) {
     }
   }
   for (const c of sirala(cocuklar.get(d.anahtar) ?? [])) gez(c, kayit, buBolge);
+}
+
+/**
+ * Kayıt, verilen kaydın kendisi ya da üst zincirinde mi (taşımada döngüyü önler).
+ * @param {string} baslangic Zincirin başladığı kayıt @param {string} aranan
+ */
+function ustZincirinde(baslangic, aranan) {
+  const gorulen = new Set();
+  for (let id = baslangic; id && !gorulen.has(id); id = yapiSatirlari.find((y) => y.id === id)?.ust ?? '') {
+    if (id === aranan) return true;
+    gorulen.add(id);
+  }
+  return false;
 }
 
 /**
@@ -491,6 +521,15 @@ for (const u of kural.ustYapi ?? []) {
     yapiSatirlari.splice(yapiSatirlari.indexOf(ilk), 0, {
       id: ustKimlik, ta2: String(u.ta2), tur: u.tur ?? 'grup', sistem: ilk.sistem, bolge: ilk.bolge, alt_bolge: ilk.alt_bolge, ust, taraf: 'tek', model: '',
     });
+  } else if (u.ust !== undefined) {
+    // Kayıt zaten var (bir nesneyle açılmış) ve üstü verilmiş: kayıt o üste taşınır.
+    const ust = ta2denKimlik.get(u.ust);
+    const kayit = yapiSatirlari.find((y) => y.id === ustKimlik);
+    if (ust === undefined || !kayit) {
+      hatalar.push(`ustYapi ${u.ta2}: üst kayıt bulunamadı (${u.ust})`);
+      continue;
+    }
+    kayit.ust = ust;
   }
   for (const a of altlar) /** @type {Record<string, string>} */ (a).ust = ustKimlik;
 }

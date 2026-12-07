@@ -23,6 +23,8 @@ Sıra, her adımın sonunda sayfada görülür bir yenilik olacak biçimdedir:
 2. **Sistemler tek tek eklenir:** kaslar; eklemler ve bağlar; arterler ve venler; sinirler; lenfatikler; solunum, sindirim, ürogenital, endokrin ve duyu organları. Katman paneli ikinci sistemle birlikte gelir. Her sistem eklendiğinde sayfa gösterilir.
 3. **Keşif araçları:** sistem ve bölge sahneleri, aramadan yapı ekleme, karşılaştırma, sahnedeki yapıların listesi, sahne quizi, açık ve koyu görünüm, hata bildirme.
 
+**Durum (7 Aralık 2026):** 1. adım bitti. 2. adımda kaslar, eklemler ve bağlar, dolaşım, lenf sistemi ve sinir sistemi (beyin dahil) eklendi; katman paneli kaslarla birlikte geldi. Sırada iç organlar ve duyu organları var. Keşif araçlarından aramadan yapı ekleme ve sahne quizi kuruldu.
+
 Faz şu durumda bitmiş sayılır:
 
 - İskelet dahil bütün sistemlerin yapıları sahnede; her yapı Latince ve İngilizce adıyla seçilebiliyor, aranabiliyor ve quizde sorulabiliyor.
@@ -40,3 +42,4 @@ Faz şu durumda bitmiş sayılır:
 - **Görüntüleme deneyimi var.** Baş-Boyun Anatomi Atlası'nda modele kayıtlı MR kesitleri ve etiket plakaları üretilmiştir. 6. fazda aynı yöntem bütün vücut için değerlendirilir.
 - **Atıf ve arşiv.** İlk kararlı sürümde atıf biçimi belirlenir. Atıf dosyası ve arşiv kaydı sahibinin kararına bağlıdır.
 - **Boyut bütçesi.** Her fazda model ve veri boyutu ölçülür. Sınırlar ve taşıma seçeneği `YAYIN.md` dosyasındadır.
+- **Terim dili.** Sahibinin kararıyla terim dili seçimindeki Latince ve Türkçe birleşecek, Türkçe ve İngilizce ayrımı kalacak ve düğme bayrak gibi bir simgeyle gösterilecek; acelesi yok, uygulanışı sonraya kaldı (`KARARLAR.md`, 100. karar).

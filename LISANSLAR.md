@@ -2,7 +2,7 @@
 
 Anatomia Turcica, lisansları farklı parçalardan oluşan bir derlemedir. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; üçüncü taraf kaynaklardan türetilen dosyalar o kaynakların lisansını taşır. Bu dosya her parçanın lisansını ve istenen atfı tutar. Depoya yeni bir kaynak girmeden önce buraya yazılır.
 
-**Durum (6 Aralık 2026):** Depoya giren üçüncü taraf kaynakları: Z-Anatomy'den türetilen iskelet modeli (3. bölüm); Z-Anatomy'nin TA2 tablosundan türetilen yapı dosyası, yapı tablosu, terim tabloları ve eşleme tablosu ile TA2'den okunarak geçirilen terim tablosu (4. bölüm); three.js (5. bölüm). İndirilen sürümler ve dosya özetleri `veri-hatti/KAYNAK-SURUM.md` dosyasındadır. Öbür satırlar planlanan kaynaklar içindir; her biri kullanıldığı anda "Değişiklikler" notuyla güncellenir.
+**Durum (7 Aralık 2026):** Depoya giren üçüncü taraf kaynakları: Z-Anatomy'den türetilen iskelet, eklem, kas, dolaşım, lenf, sinir ve beyin modelleri (3. bölüm; beyin modeli Z-Anatomy'nin başka kaynaklardan uyarladığı parçaları taşır); Z-Anatomy'nin modelinden ve TA2 tablosundan türetilen yapı dosyası, yapı tabloları, eşleme tabloları, kural dosyaları ve terim tabloları ile FIPAT'ın TA2 belgesinden okunarak geçirilen terim tablosu ve dizgi tablosu (4. bölüm); three.js (5. bölüm). Eklem, kas, dolaşım, lenf, sinir ve beyin modelleri iskeletle aynı Z-Anatomy sürümünden türetildi; bu adımlarda depoya yeni bir indirme girmedi. Dolaşım ve lenf terimleri TA2'nin Part 4, sinir sistemi terimleri Part 5 belgesinden okundu (aşağıda, 4. bölüm). İndirilen sürümler ve dosya özetleri `veri-hatti/KAYNAK-SURUM.md` dosyasındadır. Öbür satırlar planlanan kaynaklar içindir; her biri kullanıldığı anda "Değişiklikler" notuyla güncellenir.
 
 ## 1. Kendi içeriğimiz ve kodumuz
 
@@ -21,12 +21,13 @@ Lisans sınırı dosya sınırıdır: CC BY-SA lisanslı veri ya da kod ile koru
 | Dosyalar | Lisans |
 |---|---|
 | `site/modeller/`: Z-Anatomy'den türetilen modeller ve bunlardan üretilen görüntüler | CC BY-SA 4.0 |
+| `site/modeller/beyin-hafif.glb` ve `beyin-ayrintili.glb`: beyin korteksi ("Brain for Blender", CC BY-SA 3.0) ve beyaz cevher parçaları, Z-Anatomy'den | Z-Anatomy'nin lisansıyla (CC BY-SA 4.0) paylaşılır; beyaz cevher parçalarının özgün kaynağı ve lisansı belirsizdir, sahibinin kararıyla alındı (`belgeler/KARARLAR.md`, 52 ve 55. kararlar; 3. bölüm) |
 | `site/veri/yapilar.json`: yapıların temel bilgisi (kimlik, TA2 kimliği, tür, sistem, bölge, taraf, model eşlemesi) ile Latince ve İngilizce TA2 adları; Z-Anatomy'nin TA2 tablosundan türetilir | CC BY-SA 4.0 |
-| `veri-hatti/` altında, Z-Anatomy'nin modelinden ve TA2 tablosundan türetilen tablolar: eşleme tabloları (`veri-hatti/esleme/`), yapı tabloları (`veri-hatti/yapilar/`), `veri-hatti/terimler/ta2-zanatomy.csv` ve `veri-hatti/terimler/ta2-duzeltme.csv` | CC BY-SA 4.0 |
-| `veri-hatti/terimler/ta2-fipat.csv`: FIPAT'ın TA2 belgesinden okunarak geçirilen terimler | Tek tek terimler kamu malıdır; atıf 4. bölümdedir |
+| `veri-hatti/` altında, Z-Anatomy'nin modelinden ve TA2 tablosundan türetilen tablolar: eşleme tabloları (`veri-hatti/esleme/`), yapı tabloları (`veri-hatti/yapilar/`), bu tabloları üreten kural dosyaları (`veri-hatti/kurallar/`; Z-Anatomy'nin nesne adlarını ve TA2 kimliklerini içerir), `veri-hatti/terimler/ta2-zanatomy.csv` ve `veri-hatti/terimler/ta2-duzeltme.csv` | CC BY-SA 4.0 |
+| `veri-hatti/terimler/ta2-fipat.csv`: FIPAT'ın TA2 belgesinden okunarak geçirilen terimler; `veri-hatti/terimler/ta2-dizgi.csv`: bu belgedeki dizgi hataları ve yayında kullanılan biçim | Tek tek terimler kamu malıdır; atıf 4. bölümdedir |
 | `site/kitaplik/`: three.js | MIT |
 | Kodumuz: `site/index.html`, `site/css/`, `site/js/`, `sema/`, `sinama/`, `tipler/`, `veri-hatti/` içindeki betikler, `package.json` ve yapılandırma dosyaları | CC BY-SA 4.0 (1. bölüm) |
-| İçeriğimiz: `site/veri/adlar.json` (Türkçe adlar, kalıpla kurulmuş adlar), `site/veri/kartlar.json` (kart metinleri), quiz içeriği, `site/gorsel/`, `belgeler/` ve kökteki belgeler | © Tüm hakları saklıdır |
+| İçeriğimiz: `site/veri/adlar.json` (Türkçe adlar, kalıpla kurulmuş adlar), `site/veri/kartlar.json` (kart metinleri), quiz içeriği, `site/gorsel/`, `belgeler/` ile `veri-hatti/` altındaki belgeler (`.md`) ve kökteki belgeler | © Tüm hakları saklıdır |
 
 ## 3. 3B modeller
 
@@ -37,31 +38,39 @@ Lisans sınırı dosya sınırıdır: CC BY-SA lisanslı veri ya da kod ile koru
 
 **Kullanılan sürüm:** `Models-of-human-anatomy` deposundaki `Z-Anatomy.zip` (Blender şablonu), işleme `d999282f4d96cc2a478b985a2ce0689c022ac9da` (5 Aralık 2026). İndirme tarihi 6 Aralık 2026.
 
-**Değişiklikler (iskelet modeli, `site/modeller/iskelet-hafif.glb` ve `iskelet-ayrintili.glb`):**
+**Değişiklikler (iskelet, eklem, kas, dolaşım, lenf, sinir ve beyin modelleri: `site/modeller/` altında `iskelet-`, `eklem-`, `kas-`, `dolasim-`, `lenf-`, `sinir-` ve `beyin-` ile başlayan hafif ve ayrıntılı dosyalar):**
 
-- Kemikler, kaburga kıkırdakları ve dişler seçildi (eşleme tablosundaki 160 satırın 147'si); gırtlak ve burun kıkırdakları ile sinüs ve etmoid hücre hacimleri alınmadı. Seçim tablosu: `veri-hatti/esleme/iskelet-esleme.csv`.
+- İskelet modeli için kemikler, kaburga kıkırdakları ve dişler; eklem modeli için eklem kapsülleri, bağlar, zarlar, eklem diskleri, menisküsler, eklem dudakları ve corpus adiposum infrapatellare; kas modeli için kaslar, tendonlar, fasyalar, bursalar ve tendon kılıfları; dolaşım modeli için kalbin odacıkları, papiller kasları ve kapak yaprakçıkları, arterler ve venler; lenf modeli için lenf düğümleri ve lenfoid organlar (Thymus, Splen, Tonsilla palatina); sinir modeli için beyin sapı, beyincik, omurilik, beynin iç yapıları ve boşlukları, beyin ve omurilik zarları ile sinirler; beyin modeli için kaynakta ayrı malzemeyle ayırt edilen beyin parçaları (beyin korteksi, beyaz cevher yolları, komissürler, beyin sapı ve omuriliğin bazı parçaları) seçildi. Öbür yapılar bu sürüme alınmadı (örneğin gırtlak ve burun kıkırdakları, sinüs ve etmoid hücre hacimleri, gırtlağın eklemleri). Seçim tabloları: `veri-hatti/esleme/` altında her model için bir tablo.
 - Nesneler yeniden adlandırıldı: her yapıya Latince temelli bir kimlik verildi, sağ ve sol `_sag` ve `_sol` ekleriyle ayrıldı.
 - Kaynaktaki değiştiriciler (yüzey yumuşatma, ayna, mantıksal kesme) ağlara uygulandı; nesne dönüşümleri ağın içine işlendi.
-- Malzemeler kaldırıldı; doku türü (kemik, kıkırdak, diş tacı, diş kökü) köşe rengi olarak yazıldı.
+- Orta hatta iki yarım olarak modellenmiş birkaç yapı tek yapı olarak birleştirildi.
+- Omurlar arası disklerin seviye seviye modellenmiş çekirdekleri (nucleus pulposus) tek yapı olarak birleştirildi.
+- Kaynakta sağ ve sol adı ters verilmiş bir bağın (Ligamentum temporomandibulare laterale) adları, konumuna göre düzeltildi.
+- Kaynakta eğri olarak çizilmiş damarlar ve sinirler ağa çevrildi; eğrilerin çözünürlüğü (boyunca ve kesitte) düşürüldü.
+- Beyin korteksi kaynakta Destrieux atlasının bölgelerine ayrılmıştır. TA2'de birebir terimi olan bölgeler o terimle alındı; terimi olmayanlar içinde durdukları en küçük TA2 yapısında birleştirildi (örneğin Gyrus cinguli'nin dört bölümü). TA2'de karşılığı bulunamayan iki bölge bu sürüme alınmadı.
+- Kaynakta sağ ve sol adıyla iki ayrı yapı olarak verilen damarlar ve timus lobları (örneğin Arteria carotis communis, Lobus thymi), TA2'deki tek terimin iki yanı olarak alındı.
+- Arteria media cerebri'nin TA2'de ayrı terimi olmayan bölümleri ve dalları, TA2'deki kayıtlarında birleştirildi.
+- Kaynakta başka bir başlığın altına konmuş bir kapak yaprakçığı (Cuspis posterior valvae atrioventricularis sinistrae) TA2'deki yerine bağlandı.
+- Malzemeler kaldırıldı; doku türü (kemik, kıkırdak, diş, bağ, eklem kapsülü, kas, tendon, fasya, bursa, arter, ven, lenf düğümü, sinir, beyin dokusu ve benzerleri) köşe rengi olarak yazıldı. Kaynakta kemik malzemesi taşıyan bir sinir (Nervus hypoglossus) sinir rengini aldı.
 - Sağ ve sol eş ağlar tek ağ olarak saklandı; sol taraf aynalanarak çizilir.
-- Ağlar gltfpack ile sıkıştırıldı (meshopt, 16 bit konum). Hafif modelde üçgen sayısı ayrıca yaklaşık yarıya indirildi.
-- Etiketler, yazı nesneleri, eğriler ve öbür sistemler bu dosyalarda yoktur.
+- Ağlar gltfpack ile sıkıştırıldı (meshopt, 16 bit konum). Hafif modellerde üçgen sayısı ayrıca azaltıldı: iskelette, eklemlerde ve lenf modelinde yaklaşık yarıya; kaslarda, damarlarda, sinirlerde ve beyin modelinde yaklaşık dörtte bire. Sinir ve beyin modellerinde komşu parçaların ortak kenarları sadeleştirmede yerinde tutuldu.
+- Etiketler, yazı nesneleri ve öbür sistemler bu dosyalarda yoktur. Eğriler yalnız dolaşım ve sinir modellerinde, ağa çevrilmiş olarak bulunur.
 
-Bu sürümde aşağıdaki tabloda sayılan, başka kaynaklardan uyarlanmış parçaların hiçbiri kullanılmadı.
+Aşağıdaki tabloda sayılan, başka kaynaklardan uyarlanmış parçalardan beyin korteksi ve beyaz cevher parçaları beyin modelindedir (`beyin-hafif.glb`, `beyin-ayrintili.glb`; `belgeler/KARARLAR.md`, 52, 55 ve 119. kararlar). Kraniyal sinirlerin bir bölümü, Z-Anatomy'ye göre, Dundee'nin modelinden uyarlanmıştır; Z-Anatomy hangi nesneler olduğunu yazmadığı için bu atıf sinir modelinin atıflarıyla birlikte verilir (`sinir-hafif.glb`, `sinir-ayrintili.glb`). İç kulak ve böbrek parçaları bu sürümde kullanılmadı.
 
 Z-Anatomy'nin başka kaynaklardan uyarladığı parçalar vardır. Bunlar kullanılmadan önce tek tek denetlenir:
 
 | Parça | Kaynak | Lisans | Not |
 |---|---|---|---|
-| Beyin korteksi ("Brainder") | "Brain for Blender", Anderson M. Winkler ([brainder.org](https://brainder.org/brain-for-blender)) | CC BY-SA 3.0 | Z-Anatomy belgelerinde lisans yazmaz; ad ve korteks nesnelerinin Destrieux adları bu kaynağı gösterir. Uyarlamaları CC BY-SA 4.0 ile paylaşılabilir. Atıf: "Brain for Blender, Anderson M. Winkler, brainder.org, CC BY-SA 3.0" |
-| Beyaz cevher ("White matter") | Z-Anatomy'ye göre University of Washington; kaynağı bulunamadı | Belirtilmemiş | Sahibinin kararıyla alınır (`belgeler/KARARLAR.md`, 52 ve 55. kararlar); ayrı dosyada tutulur, bir itirazda çıkarılır ya da değiştirilir |
-| Kraniyal sinirler ve foramenler | University of Dundee, CAHID | CC BY 4.0 | |
+| Beyin korteksi ("Brainder") | "Brain for Blender", Anderson M. Winkler ([brainder.org](https://brainder.org/brain-for-blender)) | CC BY-SA 3.0 | Z-Anatomy belgelerinde lisans yazmaz; ad ve korteks nesnelerinin Destrieux adları bu kaynağı gösterir. Uyarlamaları CC BY-SA 4.0 ile paylaşılabilir. Atıf: "Brain for Blender, Anderson M. Winkler, brainder.org, CC BY-SA 3.0". Z-Anatomy'nin istediği atıf: "Brainder" and "White matter" from the University of Washington. Beyin modelinde kullanıldı |
+| Beyaz cevher ("White matter") | Z-Anatomy'ye göre University of Washington; kaynağı bulunamadı | Belirtilmemiş | Sahibinin kararıyla alındı (`belgeler/KARARLAR.md`, 52 ve 55. kararlar); beyin modelinde, ayrı dosyada tutulur, bir itirazda çıkarılır ya da değiştirilir. Atıf korteksle aynıdır |
+| Kraniyal sinirler ve foramenler | University of Dundee, CAHID | CC BY 4.0 | Z-Anatomy'nin istediği atıf: "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0". Hangi nesneler olduğu kaynakta yazmaz; atıf sinir modeliyle birlikte verilir |
 | İç kulak | University of Dundee School of Medicine | CC BY-NC-SA 4.0 | Yalnız ticari olmayan kullanım |
 | Böbrek | Lissie Cowley | CC BY-NC 4.0 | Yalnız ticari olmayan kullanım |
 
 Z-Anatomy'deki yapı tanımları Wikipedia'dan (CC BY-SA 3.0) alınmıştır. Bu tanımlar kullanılmaz; kart metinleri özgün yazılır.
 
-**Z-Anatomy'nin lisans belgesi.** Z-Anatomy'nin güncel lisans belgesi ("Z-LICENSE"; bağlantısı proje deposundaki sorun kayıtlarında verilir) BodyParts3D için CC BY 4.0 yazar. Aynı belge, modeli okumak için yapılan bir uygulamanın değiştirilmiş modelle birlikte kodunu da paylaşmasını ister. Bunun bu depodaki karşılığı açık karardır (`belgeler/KARARLAR.md`, açık karar 18).
+**Z-Anatomy'nin lisans belgesi.** Z-Anatomy'nin güncel lisans belgesi ("Z-LICENSE"; bağlantısı proje deposundaki sorun kayıtlarında verilir) BodyParts3D için CC BY 4.0 yazar. Aynı belge, modeli okumak için yapılan bir uygulamanın değiştirilmiş modelle birlikte kodunu da paylaşmasını ister. Bu yüzden bu deponun kodu da CC BY-SA 4.0 ile paylaşılır (1. bölüm; `belgeler/KARARLAR.md`, 56. karar).
 
 ## 4. Terimler
 
@@ -70,13 +79,25 @@ Z-Anatomy'deki yapı tanımları Wikipedia'dan (CC BY-SA 3.0) alınmıştır. Bu
 
 **Depodaki durum:**
 
-- `veri-hatti/yapilar/iskelet.csv` ve `veri-hatti/esleme/iskelet-esleme.csv`: Yapı tablosu ile Z-Anatomy nesne adlarını yapı kimliklerine bağlayan eşleme tablosu. Z-Anatomy'nin nesne adlarından ve tablosundaki TA2 kimliklerinden türetildikleri için CC BY-SA 4.0 ile paylaşılır.
-- `veri-hatti/terimler/ta2-zanatomy.csv`: Yapı tablolarında geçen TA2 kimliklerinin Z-Anatomy tablosundaki Latince ve İngilizce adları, yazımı değiştirilmeden (iskelet için 87 terim). CC BY-SA 4.0.
-- `veri-hatti/terimler/ta2-fipat.csv`: FIPAT'ın belgesinden okunan satırlar (iskelet için 114 satır: kimlik, Latince terim, Latince eş anlamlı, İngilizce karşılık, farklıysa ABD yazımı, İngilizce eş anlamlı, sayfa). FIPAT'ın PDF'leri kopyalamaya karşı korumalı olduğu için terimler belgeden okunarak elle yazıldı; koruma kaldırılmadı. Kaynak: TA2 Part 2 (Chapter 2: Bones), `fipat.library.dal.ca` üzerinden indirilen belge.
-- `veri-hatti/terimler/ta2-duzeltme.csv`: İki kaynak arasındaki farklar (iskelet için 87 ortak terimde 7 fark). Z-Anatomy'nin yazımını içerdiği için CC BY-SA 4.0 ile paylaşılır.
-- `site/veri/yapilar.json`: Yapı tablolarından ve terim tablolarından üretilir. FIPAT belgesiyle karşılaştırılmış adlar FIPAT'taki yazımla yer alır; henüz karşılaştırılmamış adlar Z-Anatomy'nin tablosundaki yazımla durur ve yayın kopyasına girmez. CC BY-SA 4.0; dosyanın içinde Z-Anatomy'ye atıf yazar.
+- `veri-hatti/yapilar/` ve `veri-hatti/esleme/`: Her sistemin (iskelet, eklem, kas, dolaşım, lenf, sinir) yapı tablosu ile her model dosyasının, Z-Anatomy nesne adlarını yapı kimliklerine bağlayan eşleme tablosu (sinir sisteminin iki model dosyası vardır: sinir ve beyin). İskelet dışındaki tablolar `veri-hatti/kurallar/` altındaki kural dosyalarından betikle üretilir. Z-Anatomy'nin nesne adlarından ve tablosundaki TA2 kimliklerinden türetildikleri için hepsi CC BY-SA 4.0 ile paylaşılır.
+- `veri-hatti/terimler/ta2-zanatomy.csv`: Yapı tablolarında geçen TA2 kimliklerinin Z-Anatomy tablosundaki Latince ve İngilizce adları, yazımı değiştirilmeden. CC BY-SA 4.0.
+- `veri-hatti/terimler/ta2-fipat.csv`: FIPAT'ın belgesinden okunan satırlar (kimlik, Latince terim, Latince eş anlamlı, İngilizce karşılık, farklıysa ABD yazımı, İngilizce eş anlamlı, öbür ilgili terimler, bölüm, sayfa). FIPAT'ın PDF'leri kopyalamaya karşı korumalı olduğu için terimler satırların görüntüsünden okunarak yazıldı; koruma kaldırılmadı, belgeden araçla metin çıkarılmadı. Kaslardan başlayarak her satırı iki ayrı okuyucu birbirinden bağımsız okur ve iki okuma karşılaştırılır (`belgeler/KARARLAR.md`, 69. karar; yönerge `veri-hatti/terimler/OKUMA-YONERGESI.md`). Kaynak: iskelet, eklem ve kas için TA2 Part 2 (sürüm 2.07), `fipat.library.dal.ca` üzerinden indirilen belge; dolaşım ve lenf için Part 4'ün, sinir sistemi için Part 5'in sahibinin dosyalarından alınan 2.06 sürümü, Errata belgesinin (sürüm 2.07) okunan terimlerdeki düzeltmeleriyle; Tonsilla palatina için Part 3 (sürüm 2.07). Lenfteki bir başlık satırı (5150) sonradan gerekti ve tek okuyucuyla okundu. Sürümler, Errata düzeltmelerinin listesi ve dosya özetleri `veri-hatti/KAYNAK-SURUM.md` içindedir.
+- `veri-hatti/terimler/ta2-dizgi.csv`: FIPAT belgesinin kendi dizgi hataları; belgede basılan biçim ile yayında kullanılan biçim yan yana durur (70. karar).
+- `veri-hatti/terimler/ta2-duzeltme.csv`: İki kaynak arasındaki farklar. Z-Anatomy'nin yazımını içerdiği için CC BY-SA 4.0 ile paylaşılır.
+- `site/veri/yapilar.json`: Yapı tablolarından ve terim tablolarından üretilir. FIPAT belgesiyle karşılaştırılmış adlar FIPAT'taki yazımla yer alır; henüz karşılaştırılmamış adlar Z-Anatomy'nin tablosundaki yazımla durur, sayfada yalnız taslak görünümünde (`?taslak=1`) gösterilir ve yayın kopyasına girmez. CC BY-SA 4.0; dosyanın içinde Z-Anatomy'ye atıf yazar.
 - `site/veri/adlar.json`: Türkçe adlar ile TA2'de tekil terimi olmayan yapıların TA2'deki kalıba göre kurulmuş Latince ve İngilizce adları. Kendi içeriğimizdir.
-- TA2 belgesinin lisans notu ayrıca şunu söyler: çeviri yayımlama yetkisi IFAA üyesi derneklere verilmiştir; türev sayılabilecek çalışmaların yazarları FIPAT başkanına yazıp izin ister. Bunun bu proje için gerekip gerekmediği açık karardır (`belgeler/KARARLAR.md`, açık kararlar 13).
+- TA2 belgesinin lisans notu ayrıca şunu söyler: çeviri yayımlama yetkisi IFAA üyesi derneklere verilmiştir; türev sayılabilecek çalışmaların yazarları FIPAT başkanına yazıp izin ister. Bunun bu proje için gerekip gerekmediği açık karardır (`belgeler/KARARLAR.md`, açık karar 13).
+
+**Terim sayıları** (her yapı tablosundaki TA2 kimlikleri; dosya özetleri ve sürümler `veri-hatti/KAYNAK-SURUM.md` dosyasındadır):
+
+| Sistem | TA2 terimi | FIPAT tablosunda | Z-Anatomy yazımından farklı | Belgenin dizgi hatası |
+|---|---|---|---|---|
+| İskelet | 87 | 87 | 4 terimde 7 satır | yok |
+| Eklemler | 229 | 229 | 6 terimde 8 satır | 1 satır |
+| Kaslar | 444 | 444 | 29 terimde 32 satır | 7 satır |
+| Dolaşım | 422 | 422 | 44 terimde 45 satır | 2 satır |
+| Lenf | 148 | 148 | 26 terimde 27 satır | 2 satır |
+| Sinir sistemi (sinir ve beyin modelleri) | 350 | 350 | 18 terimde 30 satır | 1 satır |
 
 ## 5. Yazılım ve yazı tipleri
 

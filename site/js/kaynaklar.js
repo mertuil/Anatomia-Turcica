@@ -11,6 +11,11 @@ import { el } from './dom.js';
 
 const ATIF_Z_ANATOMY = 'Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0';
 const ATIF_BODYPARTS3D = 'BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan';
+// Z-Anatomy'nin lisans belgesinde, başka kaynaklardan uyarladığı parçalar için istenen atıflar
+// (sinir ve beyin modelleri; LISANSLAR.md 3. bölüm). Korteks için kaynağın kendi atfı ayrıca yazılır.
+const ATIF_BRAINDER_Z = '"Brainder" and "White matter" from the University of Washington';
+const ATIF_DUNDEE = 'Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0';
+const ATIF_BRAINDER = 'Brain for Blender, Anderson M. Winkler, brainder.org, CC BY-SA 3.0';
 const ATIF_TA2 = 'FIPAT. Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca. Federative International Programme for Anatomical Terminology, 2019.';
 const ATIF_KOD = 'Anatomia Turcica, Mert Ocak, CC BY-SA 4.0';
 
@@ -34,24 +39,28 @@ const METIN = {
   tr: {
     giris: 'Anatomia Turcica, lisansları farklı parçalardan oluşur. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; başka kaynaklardan türetilen dosyalar o kaynakların lisansını taşır.',
     modelBaslik: '3B modeller',
-    model1: 'İskelet, eklem, kas, dolaşım ve lenf modelleri Z-Anatomy\'den türetilmiştir. Z-Anatomy modelleri de BodyParts3D\'den türetilmiştir. İstenen atıflar:',
+    model1: 'İskelet, eklem, kas, dolaşım, lenf, sinir ve beyin modelleri Z-Anatomy\'den türetilmiştir. Z-Anatomy modelleri de BodyParts3D\'den türetilmiştir. İstenen atıflar:',
     modelNot: 'Z-Anatomy\'nin güncel lisans belgesi BodyParts3D\'nin lisansını CC BY 4.0 olarak yazar; veri tabanının sahibi (DBCLS) lisansını 27 Şubat 2025\'te CC BY 4.0 olarak güncellemiştir.',
+    model2: 'Sinir ve beyin modellerindeki bazı parçaları Z-Anatomy başka kaynaklardan uyarlamıştır. Z-Anatomy\'nin bunlar için istediği atıflar:',
+    model3: 'Beyin korteksi Anderson M. Winkler\'in "Brain for Blender" modellerinden uyarlanmıştır:',
+    modelNot2: 'Z-Anatomy, beyaz cevher parçalarının özgün kaynağını ve lisansını belirtmez. Bu parçalar beyin korteksiyle birlikte ayrı bir model dosyasında (beyin) tutulur.',
     modelLisans: ['Bu sayfadaki model dosyaları (', 'modeller/', ' klasörü) ', ' lisansıyla paylaşılır. Kaynak: '],
     degisiklikBaslik: 'Yapılan değişiklikler',
     degisiklikler: [
-      'İskelet modeli için kemikler, kaburga kıkırdakları ve dişler; eklem modeli için eklem kapsülleri, bağlar, zarlar, eklem diskleri, menisküsler, eklem dudakları ve corpus adiposum infrapatellare; kas modeli için kaslar, tendonlar, fasyalar, bursalar ve tendon kılıfları; dolaşım modeli için kalbin odacıkları, papiller kasları ve kapak yaprakçıkları, arterler ve venler; lenf modeli için lenf düğümleri ve lenfoid organlar (Thymus, Splen, Tonsilla palatina) seçildi. Öbür yapılar bu sürüme alınmadı.',
+      'İskelet modeli için kemikler, kaburga kıkırdakları ve dişler; eklem modeli için eklem kapsülleri, bağlar, zarlar, eklem diskleri, menisküsler, eklem dudakları ve corpus adiposum infrapatellare; kas modeli için kaslar, tendonlar, fasyalar, bursalar ve tendon kılıfları; dolaşım modeli için kalbin odacıkları, papiller kasları ve kapak yaprakçıkları, arterler ve venler; lenf modeli için lenf düğümleri ve lenfoid organlar (Thymus, Splen, Tonsilla palatina); sinir modeli için beyin sapı, beyincik, omurilik, beynin iç yapıları ve boşlukları, beyin ve omurilik zarları ile sinirler; beyin modeli için kaynakta ayrı malzemeyle ayırt edilen beyin parçaları (beyin korteksi, beyaz cevher yolları, komissürler, beyin sapı ve omuriliğin bazı parçaları) seçildi. Öbür yapılar bu sürüme alınmadı.',
       'Nesneler yeniden adlandırıldı: her yapıya Latince temelli bir kimlik verildi, sağ ve sol ayrıldı.',
-      'Kaynaktaki düzenleyiciler (yüzey yumuşatma, ayna, mantıksal kesme) ağlara uygulandı.',
+      'Kaynaktaki değiştiriciler (yüzey yumuşatma, ayna, mantıksal kesme) ağlara uygulandı.',
       'Orta hatta iki yarım olarak modellenmiş birkaç yapı tek yapı olarak birleştirildi.',
       'Omurlar arası disklerin seviye seviye modellenmiş çekirdekleri (nucleus pulposus) tek yapı olarak birleştirildi.',
       'Kaynakta sağ ve sol adı ters verilmiş bir bağın (Ligamentum temporomandibulare laterale) adları, konumuna göre düzeltildi.',
-      'Kaynakta eğri olarak çizilmiş damarlar ağa çevrildi; eğrilerin çözünürlüğü (boyunca ve kesitte) düşürüldü.',
+      'Kaynakta eğri olarak çizilmiş damarlar ve sinirler ağa çevrildi; eğrilerin çözünürlüğü (boyunca ve kesitte) düşürüldü.',
+      'Beyin korteksi kaynakta Destrieux atlasının bölgelerine ayrılmıştır. TA2\'de birebir terimi olan bölgeler o terimle alındı; terimi olmayanlar içinde durdukları en küçük TA2 yapısında birleştirildi (örneğin Gyrus cinguli\'nin dört bölümü). TA2\'de karşılığı bulunamayan iki bölge bu sürüme alınmadı.',
       'Kaynakta sağ ve sol adıyla iki ayrı yapı olarak verilen damarlar ve timus lobları (örneğin Arteria carotis communis, Lobus thymi), TA2\'deki tek terimin iki yanı olarak alındı.',
       'Arteria media cerebri\'nin TA2\'de ayrı terimi olmayan bölümleri ve dalları, TA2\'deki kayıtlarında birleştirildi.',
       'Kaynakta başka bir başlığın altına konmuş bir kapak yaprakçığı (Cuspis posterior valvae atrioventricularis sinistrae) TA2\'deki yerine bağlandı.',
-      'Malzemeler kaldırıldı; doku türü (kemik, kıkırdak, diş, bağ, eklem kapsülü, kas, tendon, fasya, bursa, arter, ven, lenf düğümü ve benzerleri) köşe rengi olarak yazıldı.',
+      'Malzemeler kaldırıldı; doku türü (kemik, kıkırdak, diş, bağ, eklem kapsülü, kas, tendon, fasya, bursa, arter, ven, lenf düğümü, sinir, beyin dokusu ve benzerleri) köşe rengi olarak yazıldı.',
       'Sağ ve sol eş ağlar tek ağ olarak saklandı; sol taraf aynalanarak çizilir.',
-      'Ağlar sıkıştırıldı. Hafif modellerde üçgen sayısı ayrıca azaltıldı: iskelette, eklemlerde ve lenf modelinde yaklaşık yarıya, kaslarda ve damarlarda yaklaşık dörtte bire.',
+      'Ağlar sıkıştırıldı. Hafif modellerde üçgen sayısı ayrıca azaltıldı: iskelette, eklemlerde ve lenf modelinde yaklaşık yarıya; kaslarda, damarlarda, sinirlerde ve beyin modelinde yaklaşık dörtte bire.',
     ],
     terimBaslik: 'Terimler ve yapı verisi',
     terim1: 'Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy\'nin Terminologia Anatomica (2. baskı, TA2) tablosundan alınır ve FIPAT\'ın TA2 belgesiyle terim terim karşılaştırılır; yazımda FIPAT\'ın belgesi esastır:',
@@ -79,24 +88,28 @@ const METIN = {
   en: {
     giris: 'Anatomia Turcica is made of parts under different licences. The platform\'s own content is protected and its code is shared under CC BY-SA 4.0; files derived from other sources carry the licences of those sources.',
     modelBaslik: '3D models',
-    model1: 'The skeleton, joint, muscle, circulatory and lymphatic models are derived from Z-Anatomy. The Z-Anatomy models are in turn derived from BodyParts3D. Requested attributions:',
+    model1: 'The skeleton, joint, muscle, circulatory, lymphatic, nervous system and brain models are derived from Z-Anatomy. The Z-Anatomy models are in turn derived from BodyParts3D. Requested attributions:',
     modelNot: 'Z-Anatomy\'s current licence document states the licence of BodyParts3D as CC BY 4.0; the owner of the database (DBCLS) updated its licence to CC BY 4.0 on 27 February 2025.',
+    model2: 'Some parts of the nervous system and brain models were adapted by Z-Anatomy from other sources. The attributions Z-Anatomy requests for them:',
+    model3: 'The cerebral cortex is adapted from Anderson M. Winkler\'s "Brain for Blender" models:',
+    modelNot2: 'Z-Anatomy does not state the original source or the licence of the white matter parts. These parts are kept, together with the cerebral cortex, in a separate model file (beyin).',
     modelLisans: ['The model files on this page (the ', 'modeller/', ' folder) are shared under ', '. Source: '],
     degisiklikBaslik: 'Changes made',
     degisiklikler: [
-      'For the skeleton model bones, costal cartilages and teeth were selected; for the joint model joint capsules, ligaments, membranes, articular discs, menisci, labra and the infrapatellar fat pad; for the muscle model muscles, tendons, fasciae, bursae and tendon sheaths; for the circulatory model the chambers, papillary muscles and valve leaflets of the heart, the arteries and the veins; for the lymphatic model the lymph nodes and the lymphoid organs (Thymus, Splen, Tonsilla palatina). Other structures are not included in this version.',
+      'For the skeleton model bones, costal cartilages and teeth were selected; for the joint model joint capsules, ligaments, membranes, articular discs, menisci, labra and the infrapatellar fat pad; for the muscle model muscles, tendons, fasciae, bursae and tendon sheaths; for the circulatory model the chambers, papillary muscles and valve leaflets of the heart, the arteries and the veins; for the lymphatic model the lymph nodes and the lymphoid organs (Thymus, Splen, Tonsilla palatina); for the nervous system model the brainstem, the cerebellum, the spinal cord, the inner structures and cavities of the brain, the meninges and the nerves; for the brain model the brain parts set apart in the source by their own materials (the cerebral cortex, white matter tracts, commissures and some parts of the brainstem and the spinal cord). Other structures are not included in this version.',
       'Objects were renamed: each structure received a Latin-based identifier, and right and left were separated.',
       'Modifiers in the source (surface subdivision, mirror, boolean cuts) were applied to the meshes.',
       'A few midline structures modelled as two halves were joined into single structures.',
       'The nuclei pulposi of the intervertebral discs, modelled level by level, were joined into a single structure.',
       'In one ligament (Ligamentum temporomandibulare laterale) whose right and left names were swapped in the source, the names were corrected according to its position.',
-      'The vessels, drawn as curves in the source, were converted to meshes at a lower curve resolution (along the curve and across its section).',
+      'The vessels and nerves, drawn as curves in the source, were converted to meshes at a lower curve resolution (along the curve and across its section).',
+      'In the source the cerebral cortex is divided into the regions of the Destrieux atlas. Regions with an exact TA2 term were taken with that term; those without one were merged into the smallest TA2 structure that contains them (for example the four parts of Gyrus cinguli). Two regions with no counterpart in TA2 are not included in this version.',
       'Vessels and thymic lobes given in the source as two separate structures named right and left (for example Arteria carotis communis, Lobus thymi) were taken as the two sides of the single TA2 term.',
       'The parts and branches of Arteria media cerebri that have no separate term in TA2 were merged into their TA2 records.',
       'A valve leaflet placed under another heading in the source (Cuspis posterior valvae atrioventricularis sinistrae) was attached to its place in TA2.',
-      'Materials were removed; tissue type (bone, cartilage, tooth, ligament, joint capsule, muscle, tendon, fascia, bursa, artery, vein, lymph node and the like) is stored as vertex colour.',
+      'Materials were removed; tissue type (bone, cartilage, tooth, ligament, joint capsule, muscle, tendon, fascia, bursa, artery, vein, lymph node, nerve, brain tissue and the like) is stored as vertex colour.',
       'Matching right and left meshes are stored once; the left side is drawn mirrored.',
-      'Meshes were compressed. In the light models the triangle count was also reduced: to about half in the skeleton, the joints and the lymphatic model, and to about a quarter in the muscles and the vessels.',
+      'Meshes were compressed. In the light models the triangle count was also reduced: to about half in the skeleton, the joints and the lymphatic model; to about a quarter in the muscles, the vessels, the nerves and the brain model.',
     ],
     terimBaslik: 'Terms and structure data',
     terim1: 'Latin and English names and TA2 identifiers are taken from Z-Anatomy\'s table of Terminologia Anatomica (2nd edition, TA2) and compared term by term with FIPAT\'s TA2 document; where they differ, the spelling of the FIPAT document is used:',
@@ -145,6 +158,12 @@ export function kaynaklarSayfasi(dil, t) {
     atif(ATIF_Z_ANATOMY),
     atif(ATIF_BODYPARTS3D),
     el('p', { sinif: 'soluk kucuk' }, m.modelNot),
+    el('p', {}, m.model2),
+    atif(ATIF_BRAINDER_Z),
+    atif(ATIF_DUNDEE),
+    el('p', {}, m.model3),
+    atif(ATIF_BRAINDER),
+    el('p', { sinif: 'soluk kucuk' }, m.modelNot2),
     el('p', {}, m.modelLisans[0], kod(m.modelLisans[1]), m.modelLisans[2], bag(ADRES_CC_BY_SA, 'CC BY-SA 4.0'), m.modelLisans[3], bag(ADRES_Z_ANATOMY), '.'),
     el('h3', {}, m.degisiklikBaslik),
     liste(m.degisiklikler),

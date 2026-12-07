@@ -1,0 +1,101 @@
+z_anatomy_adi,islem,yapi_id,taraf,z_anatomy_ta2,not
+Central sulcus,al,sulcus_centralis,cift,5435,
+Parieto-occipital sulcus,al,sulcus_parietooccipitalis,cift,5437,
+Subparietal sulcus,al,sulcus_subparietalis,cift,5441,
+ Posterior transverse collateral sulcus,birlestir,sulcus_collateralis,cift,5442,"Destrieux atlasının sulcus collateralis transversus posterior bölgesi; TA2'de ayrı terimi yok, sulcus collateralis'in dalı olarak onunla birleştirildi"
+Collateral sulcus,birlestir,sulcus_collateralis,cift,5442,Aynı TA2 terimine bağlı ikinci nesne
+Circular sulcus of insula,al,sulcus_circularis_insulae,cift,5444,
+Sulcus interm_prim-Jensen,al,lobulus_parietalis_inferior,cift,5471,"Destrieux atlasının sulcus intermedius primus (Jensen) bölgesi; TA2'de ayrı terimi yok, içinde durduğu lobulus parietalis inferior'un ağı oldu"
+Lat_Fis-post,al,ramus_posterior_sulci_lateralis,cift,5474,Destrieux atlasında sulcus lateralis'in arka bölümü: TA2'de ramus posterior
+Transverse frontopolar gyrus and sulcus*,al,polus_frontalis,cift,5419,"Destrieux atlasının enine frontopolar kıvrım ve oluk bölgesi; TA2'de ayrı terimi yok, durduğu yer olan polus frontalis'e bağlandı"
+Orbital part of  inferior frontal gyrus,al,pars_orbitalis_gyri_frontalis_inferioris,cift,5448,
+Lat_Fis-ant-Horizont,al,ramus_anterior_sulci_lateralis,cift,5449,Destrieux atlasında sulcus lateralis ön bölümünün yatay dalı: TA2'de ramus anterior
+Triangular part of inferior frontal gyrus,al,pars_triangularis_gyri_frontalis_inferioris,cift,5450,
+Lat_Fis-ant-Vertical,al,ramus_ascendens_sulci_lateralis,cift,5451,Destrieux atlasında sulcus lateralis ön bölümünün dikey dalı: TA2'de ramus ascendens
+Opercular part of inferior frontal gyrus,al,pars_opercularis_gyri_frontalis_inferioris,cift,5452,
+Inferior frontal sulcus,al,sulcus_frontalis_inferior,cift,5453,
+Middle frontal gyrus,al,gyrus_frontalis_medius,cift,5454,
+Superior frontal sulcus,al,sulcus_frontalis_superior,cift,5455,
+Superior frontal gyrus,al,gyrus_frontalis_superior,cift,5456,
+Precentral sulcus (inferior part)*,birlestir,sulcus_precentralis,cift,5457,Kaynakta oluğun alt bölümü; üst bölümle birlikte sulcus precentralis
+Precentral sulcus (Superior part)*,birlestir,sulcus_precentralis,cift,5457,Kaynakta oluğun üst bölümü; alt bölümle birlikte sulcus precentralis
+Precentral gyrus,al,gyrus_precentralis,cift,5458,
+Paracentral sulcus,al,sulcus_paracentralis,cift,5460,
+Straight gyrus (Gyrus rectus),al,gyrus_rectus,cift,5462,
+Olfactory sulcus,al,sulcus_olfactorius,cift,5463,
+Orbital gyri,birlestir,gyri_orbitales,cift,5464,
+Orbital gyri (Frontomarginal gyrus and sulcus*),birlestir,gyri_orbitales,cift,5464,Aynı TA2 terimine bağlı ikinci nesne
+Orbital sulci (H-shaped orbital sulci*),birlestir,sulci_orbitales,cift,5465,
+Orbital sulci (Lateral Orbital sulcus*),birlestir,sulci_orbitales,cift,5465,Aynı TA2 terimine bağlı ikinci nesne
+Paracentral gyrus and sulcus*,al,lobulus_paracentralis,cift,5466,Destrieux atlasında parasantral kıvrım ve oluk bölgesi: TA2'de lobulus paracentralis
+Postcentral gyrus,al,gyrus_postcentralis,cift,5469,
+Postcentral sulcus,al,sulcus_postcentralis,cift,5470,
+Angular gyrus,al,gyrus_angularis,cift,5472,
+Supramarginal gyrus,al,gyrus_supramarginalis,cift,5473,
+Intraparietal sulcus,al,sulcus_intraparietalis,cift,5475,
+Superior parietal lobule,al,lobulus_parietalis_superior,cift,5476,
+Precuneus,al,precuneus,cift,5479,
+Occipital pole,al,polus_occipitalis,cift,5421,
+Superior occipital gyri,al,gyri_occipitales_superiores,cift,5481,
+Inferior occipital gyrus and sulcus*,birlestir,gyri_occipitales_laterales,cift,5482,Destrieux atlasının alt oksipital kıvrım ve oluk bölgesi; TA2 yan yüzdeki oksipital kıvrımları gyri occipitales laterales adıyla birlikte sayar
+Lateral occipital gyrus (Middle occipital gyrus*),birlestir,gyri_occipitales_laterales,cift,5482,Destrieux atlasının orta oksipital kıvrım bölgesi; TA2 yan yüzdeki oksipital kıvrımları gyri occipitales laterales adıyla birlikte sayar
+Lunate sulcus,al,sulcus_lunatus,cift,5483,
+Transverse occipital sulcus,al,sulcus_occipitalis_transversus,cift,5484,
+Cuneus,al,cuneus,cift,5485,
+Calcarine sulcus,al,sulcus_calcarinus,cift,5486,
+Lingual gyrus,al,gyrus_lingualis,cift,5487,
+Temporal pole,al,polus_temporalis,cift,5420,
+Superior temporal gyrus (Lateral part),al,gyrus_temporalis_superior,cift,5489,
+Transverse temporal gyri,al,gyri_temporales_transversi,cift,5491,
+Temporal plane,al,planum_temporale,cift,5493,
+Superior temporal sulcus,al,sulcus_temporalis_superior,cift,5494,
+Middle temporal gyrus,al,gyrus_temporalis_medius,cift,5495,
+Inferior temporal sulcus,al,sulcus_temporalis_inferior,cift,5496,
+Inferior temporal gyrus,al,gyrus_temporalis_inferior,cift,5497,
+Occipitotemporal sulcus (Lateral part*),al,sulcus_occipitotemporalis,cift,5498,
+Lateral occipitotemporal gyrus,al,gyrus_occipitotemporalis_lateralis,cift,5500,
+Medial occipitotemporal gyrus (Parahippocampal*),al,gyrus_occipitotemporalis_medialis,cift,5501,
+Cingulate sulcus (Marginal part*),al,ramus_marginalis_sulci_cinguli,cift,5478,Kaynakta oluğun kenar bölümü: TA2'de ramus marginalis sulci cinguli
+Cingulate gyrus (Posteroventral part*),birlestir,gyrus_cinguli,cift,5513,Destrieux atlasında gyrus cinguli'nin arka-alt bölümü; gyrus cinguli'nin öbür bölümleriyle birleştirildi
+Cingulate gyrus and sulcus (Middle anterior part),birlestir,gyrus_cinguli,cift,5513,Destrieux atlasında gyrus cinguli'nin orta-ön bölümü (oluğun bitişik bölümüyle); gyrus cinguli'nin öbür bölümleriyle birleştirildi
+Cingulate gyrus and sulcus (Middle posterior part),birlestir,gyrus_cinguli,cift,5513,Destrieux atlasında gyrus cinguli'nin orta-arka bölümü (oluğun bitişik bölümüyle); gyrus cinguli'nin öbür bölümleriyle birleştirildi
+Cingulate gyrus and sulcus (Posterior dorsal part),birlestir,gyrus_cinguli,cift,5513,Destrieux atlasında gyrus cinguli'nin arka-üst bölümü; gyrus cinguli'nin öbür bölümleriyle birleştirildi
+White matter of telencephalon,al,substantia_alba_telencephali,cift,5573,
+Anterior commissure,al,commissura_anterior,tek,5613,
+Hippocampal commissure,al,commissura_hippocampi,tek,5616,
+Fornix,al,fornix,cift,5633,
+Septum pellucidum,al,septum_pellucidum,tek,5647,
+Hypothalamus,al,hypothalamus,tek,5714,
+Stria medullaris thalami,al,stria_medullaris_thalami,cift,5747,
+Posterior commissure,al,commissura_posterior,tek,5749,
+Interpeduncular fossa,al,fossa_interpeduncularis,tek,5875,Orta hat yapısı: kaynaktaki iki yarım tek ağda birleştirildi
+Base of peduncle,al,basis_pedunculi,cift,5879,
+Pons,al,pons,tek,5921,Orta hat yapısı: kaynaktaki iki yarım tek ağda birleştirildi
+Medulla oblongata,al,medulla_oblongata,tek,5983,Orta hat yapısı: kaynaktaki iki yarım tek ağda birleştirildi
+Posterior horn of spinal cord,al,cornu_posterius_medullae_spinalis,tek,6064,
+Nucleus proprius,al,nucleus_proprius,tek,6068,
+Spinal reticular process,al,processus_reticularis_spinalis,tek,6071,
+Lateral intermediate substance,al,substantia_intermedia_lateralis,tek,6075,
+Intermediolateral nucleus,al,nucleus_intermediolateralis,tek,6078,
+Anterior horn of spinal cord,al,cornu_anterius_medullae_spinalis,tek,6079,
+Nucleus of accessory nerve,al,nucleus_nervi_accessorii,cift,6082,
+White matter of spinal cord,al,substantia_alba_medullae_spinalis,tek,6085,
+Posterior fasciculus proprius,al,fasciculus_proprius_posterior,tek,6087,
+Gracile fasciculus,al,fasciculus_gracilis,tek,6088,
+Cuneate fasciculus,al,fasciculus_cuneatus,tek,6089,
+Posterolateral tract,al,fasciculus_posterolateralis,tek,6092,
+Lateral fasciculus proprius,al,fasciculus_proprius_lateralis,tek,6094,
+Lateral corticospinal tract,al,tractus_corticospinalis_lateralis,tek,6095,
+Lateral reticulospinal tract,al,tractus_reticulospinalis_lateralis,tek,6096,
+Rubrospinal tract,al,tractus_rubrospinalis,tek,6097,
+Posterior spinocerebellar tract,al,tractus_spinocerebellaris_posterior,tek,6099,
+Anterior spinocerebellar tract,al,tractus_spinocerebellaris_anterior,tek,6100,
+Anterior spinothalamic tract,al,tractus_spinothalamicus_anterior,tek,6103,
+Lateral spinothalamic tract,al,tractus_spinothalamicus_lateralis,tek,6104,
+Spinotectal tract,al,tractus_spinotectalis,tek,6107,
+Anterior fasciculus proprius,al,fasciculus_proprius_anterior,tek,6111,
+Anterior corticospinal tract,al,tractus_corticospinalis_anterior,tek,6112,
+Lateral vestibulospinal tract,al,tractus_vestibulospinalis_lateralis,tek,6113,
+Medial vestibulospinal tract,al,tractus_vestibulospinalis_medialis,tek,6114,
+Medial reticulospinal tract,al,tractus_reticulospinalis_medialis,tek,6118,
+Tectospinal tract,al,tractus_tectospinalis,tek,6119,

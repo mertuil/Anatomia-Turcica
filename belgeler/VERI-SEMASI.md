@@ -35,15 +35,63 @@ Dosya elle düzenlenmez; `npm run uret` ile `veri-hatti/yapilar/*.csv` tablolar�
 |---|---|---|
 | `id` | evet | Kimlik. Küçük harf, rakam ve alt çizgi; Latince ada dayanır; taraf içermez. Örnek: `femur`, `levator_scapulae` |
 | `ta2` | evet | TA2 kimliği (sayı). TA2'de tekil terimi yoksa `null` |
-| `tur` | evet | `kemik`, `kemik-bolumu`, `kikirdak`, `dis`, `eklem`, `bag`, `kas`, `arter`, `ven`, `sinir`, `lenf`, `organ`, `bez`, `bolge`, `grup`, `diger`. `grup`, modeli olmayan üst başlıktır (örnek: Costae verae) |
+| `tur` | evet | Aşağıdaki tür tablosundaki değerlerden biri |
 | `sistem` | evet | `iskelet`, `eklem`, `kas`, `dolasim`, `sinir`, `solunum`, `sindirim`, `urogenital`, `endokrin`, `lenf`, `duyu`, `deri` |
-| `bolge`, `altBolge` | hayır | Kısa çizgili bölge adları. Örnek: `alt-ekstremite`, `uyluk` |
+| `bolge`, `altBolge` | hayır | Küçük harf, rakam ve kısa çizgiden oluşan bölge adları. Örnek: `alt-ekstremite`, `uyluk`, `dirsek`. Her bölge adının iki dildeki etiketi `site/js/dil.js` içindedir (`bolge.dirsek` gibi) |
 | `ust` | hayır | Üst yapının kimliği ya da `null` |
-| `taraf` | evet | `cift` (sağ ve sol ayrı ağ) ya da `tek` |
+| `taraf` | evet | `cift` (sağda ve solda ayrı yapı; modeli varsa sağ ve sol ayrı ağ) ya da `tek` |
 | `ad` | hayır | TA2 terimi: `la` ve `en`. `ta2` boşsa bu alan yoktur (ad kalıpla kurulur ve `adlar.json` içinde durur). İngilizce ad TA2'nin Birleşik Krallık sütunudur |
 | `esanlam` | hayır | TA2 satırındaki eş anlamlılar: `la`, `en` listeleri. ABD yazımı farklıysa İngilizce listenin başındadır |
+| `degisken` | hayır | Yalnız `true` olarak yazılır: yapı her bireyde bulunmaz. TA2 böyle yapıların terimini parantez içinde verir (FIPAT'ta "(Musculus opponens digiti minimi pedis)"); üretim betiği parantezi atar ve bu alanı yazar. Kartta "Her bireyde bulunmaz" rozeti görünür |
 | `model` | hayır | `dosya` (model adı; `site/modeller/<dosya>-hafif.glb` ve `-ayrintili.glb`) ve `aglar` (o dosyadaki ağ adları) |
 | `denetlendi` | evet | Ad FIPAT belgesiyle karşılaştırıldıysa `true`. Yalnız TA2 kimliği `veri-hatti/terimler/ta2-fipat.csv` tablosunda bulunan kayıtlarda `true` olur |
+
+**Türler.** Şemadaki liste (`sema/yapilar.schema.json`) budur; arayüzdeki adları `site/js/dil.js` içindedir (`tur.<değer>`).
+
+| Değer | Ne |
+|---|---|
+| `kemik`, `kemik-bolumu` | Kemik; ayrı seçilen kemik parçası (Manubrium sterni) |
+| `kikirdak` | Kıkırdak; eklemlerde eklem diskleri, omurlar arası diskler, menisküsler ve eklem dudakları (labrum) |
+| `dis` | Diş |
+| `eklem` | Eklem. Ağı çoğunlukla eklem kapsülüdür, çünkü TA2'de bu eklemlerin kapsülü için ayrı terim yoktur; Symphysis pubica gibi eklemlerde ağ eklemin kendisidir |
+| `bag` | Bağ |
+| `zar` | Kemikler arası zarlar ile interkostal ve obturator zarları (Membrana interossea antebrachii); sinir sisteminde beyin ve omurilik zarları (Falx cerebri, Dura spinalis) ve TA2'de pia mater'in altında sayılan Plexus chorioideus |
+| `kas`, `kas-bolumu` | Kas; kasın ayrı modellenmiş bölümü ya da başı (Caput longum musculi bicipitis brachii) |
+| `tendon` | Tendon, aponevroz (Galea aponeurotica) |
+| `fasya` | Fasya |
+| `bursa`, `tendon-kilifi` | Bursa; tendon kılıfı |
+| `arter`, `ven`, `sinir` | Arter, ven, sinir. Dallanan türlerdir: alt kayıtları damarın ya da sinirin parçası değil, dallarıdır (`KARARLAR.md`, 109 ve 123. kararlar) |
+| `lenf` | Lenf düğümü ya da adı olan düğüm öbeği (Nodi axillares) |
+| `organ`, `organ-bolumu` | Organ (Cor, Splen, Encephalon); organın ayrı modellenmiş bölümü (kalbin odacıkları ve kapak yaprakçıkları, timusun lobları, beynin ve omuriliğin bölümleri) |
+| `bez`, `bolge` | Sonraki sistemler için ayrılmış |
+| `grup` | Modeli olmayan üst başlık (Costae verae, Musculi capitis) |
+| `diger` | Başka türe oturmayan yapı (Nucleus pulposus, Corpus adiposum infrapatellare); arayüzde "Yapı" |
+
+**Modeli olmayan kayıtlar.** İki türlüdür. `grup`, birkaç yapıyı bir araya toplayan üst başlıktır. Öbürü kendi türünü taşıyan bütün bir yapıdır: yapının kendisi kaynakta tek ağ olarak yoktur, parçaları ayrı modellenmiştir (Musculus biceps brachii ve iki başı; Discus intervertebralis ve seviye seviye diskler). İkisinde de kayıt seçilince altındaki modelli kayıtların hepsi birlikte vurgulanır. Kartta `grup` için yapı sayısı, bütün yapı için bölüm sayısı yazar; aramada "Grup" rozeti yalnız `grup` kayıtlarında görünür.
+
+**Katmanlar türden türer.** Katman panelindeki sistemler `sistem` alanından, alt katmanlar `tur` alanından çıkar; veride ayrı bir katman alanı yoktur (`site/js/katman.js`, `ALT_KATMANLAR`):
+
+| Sistem | Alt katman | Türler | Sistem açılınca |
+|---|---|---|---|
+| İskelet | Kemikler | `kemik`, `kemik-bolumu` | açık |
+| İskelet | Kıkırdaklar | `kikirdak` | açık |
+| İskelet | Dişler | `dis` | açık |
+| Eklemler | Eklem kapsülleri | `eklem` | açık |
+| Eklemler | Bağlar ve zarlar | `bag`, `zar` | açık |
+| Eklemler | Diskler, menisküsler, dudaklar | `kikirdak` | açık |
+| Kaslar | Kaslar ve tendonlar | `kas`, `kas-bolumu`, `tendon` | açık |
+| Kaslar | Fasyalar | `fasya` | kapalı |
+| Kaslar | Bursalar ve tendon kılıfları | `bursa`, `tendon-kilifi` | kapalı |
+| Dolaşım | Kalp | `organ`, `organ-bolumu` | açık |
+| Dolaşım | Arterler | `arter` | açık |
+| Dolaşım | Venler | `ven` | açık |
+| Lenf | Lenfoid organlar | `organ`, `organ-bolumu` | açık |
+| Lenf | Lenf düğümleri | `lenf` | açık |
+| Sinir sistemi | Beyin ve omurilik | `organ`, `organ-bolumu` | açık |
+| Sinir sistemi | Sinirler | `sinir` | açık |
+| Sinir sistemi | Beyin ve omurilik zarları | `zar` | kapalı |
+
+Tabloda olmayan bir tür, sisteminin "Diğer" alt katmanına düşer (eklemlerde `diger` türündeki iki yapı). Birkaç fasya, kasın kirişi gibi çalıştığı için türünden ayrılıp kaslarla gösterilir (`ALT_KATMAN_AYRIKSILARI`): Tractus iliotibialis, Linea alba, Ligamentum inguinale, Retinaculum mediale patellae ve Retinaculum laterale patellae. Öbür sistemlerin alt katmanları sistem eklendikçe bu tabloya yazılır.
 
 ## adlar.json
 
@@ -55,7 +103,7 @@ Dosya elle düzenlenmez; `npm run uret` ile `veri-hatti/yapilar/*.csv` tablolar�
 
 | Alan | Zorunlu | Açıklama |
 |---|---|---|
-| `id` | evet | Kalıbın kimliği; küçük harf ve kısa çizgi. Örnek: `costa`, `vertebra-thoracica` |
+| `id` | evet | Kalıbın kimliği; küçük harf ve kısa çizgi. Örnek: `costa`, `vertebra-thoracica`, `discus-intervertebralis` |
 | `ad`, `ornek`, `aciklama` | depoda evet | Başlık, örnek ad ve kalıbın dayandığı TA2 terimi. Onay tablosu içindir; yayın kopyasına çıkmaz |
 | `dogrulandi` | evet | Kalıbın sahibince onaylandığını gösterir |
 
@@ -100,8 +148,8 @@ Bölümler Baş-Boyun Anatomi Atlası'ndaki kartlarla aynıdır. Her bölüm `tr
 - **Yayın görünümü** (`KARARLAR.md`, 48. karar): adı yayınlanabilen her yapı seçilebilir, aranabilir ve quizde sorulabilir. Ad yayınlanabilir sayılır: TA2 terimi denetlenmişse (`denetlendi: true`) ya da kalıbı onaylanmışsa. Öbür yapılar gri bağlam olarak çizilir. Türkçe ad yalnız onaylıysa görünür; değilse terim dili Türkçe seçiliyken Latince ad gösterilir. Taslakların hepsi yalnız `?taslak=1` ile görünür.
 - **Yayın kopyası** (42. karar): `veri-hatti/yayin-verisi.mjs` üç dosyayı süzer. Denetlenmemiş adlar, onaylanmamış Türkçe adlar, onaylanmamış kalıpla kurulmuş adlar, onaylanmamış kartlar ve düzenleme notları kopyaya girmez; yapı kaydı ve model eşlemesi kalır.
 - Onaylı kartta en az bir `kaynak` bulunur.
-- `taraf: "cift"` olan kayıtta `model.aglar` içinde `<id>_sag` ve `<id>_sol` bulunur; tek yapıda ağın adı kimliğin kendisidir.
-- Kimlik bir kez verildikten sonra değişmez; ilerleme kayıtları ve bağlantılar kimliğe dayanır.
+- `taraf: "cift"` olan ve modeli bulunan kayıtta `model.aglar` içinde `<id>_sag` ve `<id>_sol` bulunur; tek yapıda ağın adı kimliğin kendisidir.
+- Kimlik Latince addan türer; terim FIPAT tablosundaysa oradaki addan (`VERI-HATTI.md`, terim hattı 1. adım). Bu yüzden kimlik, ad FIPAT belgesiyle denetlenince kesinleşir. Kesinleştikten sonra değişmez; ilerleme kayıtları ve bağlantılar kimliğe dayanır.
 - `ad.la` TA2'nin terimidir. Yerleşik kullanım farklıysa eş anlamlılarda tutulur (örnek: `ad.la` Os femoris, eş anlamlı Femur) ve aramada, quiz cevaplarında kabul edilir (19 ve 38. kararlar).
 - Her kaydın adı bulunur: ya `yapilar.json` içinde TA2 terimi, ya `adlar.json` içinde kalıpla kurulmuş ad. Tabloda karşılığı olmayan ve bir kalıba oturmayan nesneye ad uydurulmaz (47. karar).
 

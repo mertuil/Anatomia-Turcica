@@ -23,7 +23,9 @@ export const AYAR = Object.freeze({
     eklem: Object.freeze({ hafif: 638756, ayrintili: 1024164 }),
     kas: Object.freeze({ hafif: 2216156, ayrintili: 5778760 }),
     dolasim: Object.freeze({ hafif: 904824, ayrintili: 2175264 }),
-    lenf: Object.freeze({ hafif: 301088, ayrintili: 482528 }),
+    lenf: Object.freeze({ hafif: 301212, ayrintili: 482536 }),
+    sinir: Object.freeze({ hafif: 621860, ayrintili: 1418000 }),
+    beyin: Object.freeze({ hafif: 635052, ayrintili: 2013312 }),
   }),
   /** İlk açılışta yüklenen modeller. Öbür modeller kullanıcı istediğinde (katman panelinden) yüklenir. */
   ilkModeller: Object.freeze(['iskelet']),

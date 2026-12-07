@@ -179,9 +179,40 @@ test('lenf: düğümler ve lenfoid organlar modelleriyle yayında; timus tek, lo
   assert.deepEqual(kapsananAglar(timus, d.cocuklar).sort(), ['lobus_thymi_sag', 'lobus_thymi_sol']);
 });
 
+test('sinir: beyin, omurilik ve sinirler modelleriyle yayında; özel malzemeli beyin parçaları ayrı dosyada', () => {
+  const d = dizinKur(yapilar, false);
+  const sinir = temel.filter((y) => y.sistem === 'sinir');
+  assert.ok(sinir.filter((y) => y.tur === 'sinir' && y.model).length >= 100);
+  assert.ok(sinir.filter((y) => y.model?.dosya === 'beyin').length >= 80);
+  for (const y of sinir) {
+    assert.ok(d.kimlikten.has(y.id), `${y.id} yayın görünümünde yok`);
+    assert.ok(['sinir', 'beyin'].includes(y.model?.dosya ?? 'sinir'), y.id);
+    assert.notEqual(y.tur, 'diger', `${y.id}: türü belirlenmemiş`);
+  }
+  // Encephalon orta hatta tek bir organdır; modeli yoktur, iki model dosyasındaki parçalarını kapsar.
+  const beyin = /** @type {any} */ (d.gorunur.find((y) => y.ta2 === 5415));
+  assert.ok(beyin && !beyin.model && beyin.taraf === 'tek');
+  const beyinAglari = kapsananAglar(beyin, d.cocuklar);
+  assert.ok(beyinAglari.length >= 200);
+  assert.deepEqual([...new Set(beyinAglari.map((ag) => d.agdan.get(ag)?.yapi.model?.dosya))].sort(), ['beyin', 'sinir']);
+  // Gyrus cinguli: Destrieux atlasının dört bölgesi tek kayıtta, iki yanı ayrı ağ.
+  const cinguli = /** @type {any} */ (d.gorunur.find((y) => y.ta2 === 5513));
+  assert.equal(cinguli?.model?.dosya, 'beyin');
+  assert.deepEqual(kapsananAglar(cinguli, d.cocuklar).map((ag) => ag.replace(/_(sag|sol)$/u, '')), [cinguli.id, cinguli.id]);
+  // Sinir dallanan türdür: Plexus brachialis seçilince sinirleri, bir sinir seçilince yalnız kendisi gelir.
+  const pleksus = /** @type {any} */ (d.gorunur.find((y) => y.ta2 === 6395));
+  const medianus = /** @type {any} */ (d.gorunur.find((y) => y.ta2 === 6459));
+  assert.ok(medianus?.model && kapsananAglar(pleksus, d.cocuklar, 'sag').includes(`${medianus.id}_sag`));
+  assert.deepEqual(kapsananAglar(medianus, d.cocuklar, 'sag'), [`${medianus.id}_sag`]);
+});
+
 test('katmanlar: her ağ tek bir alt katmandadır; ilk açılışta yalnız ilk modeller gerekir', () => {
   const katmanlar = katmanlariKur(temel);
-  assert.deepEqual(katmanlar.map((k) => k.sistem), ['iskelet', 'eklem', 'kas', 'dolasim', 'lenf']);
+  assert.deepEqual(katmanlar.map((k) => k.sistem), ['iskelet', 'eklem', 'kas', 'dolasim', 'lenf', 'sinir']);
+  // Sinir: beyin ve omurilik (iki model dosyası), sinirler, zarlar. Zarlar beyni örter, kapalı gelir.
+  const sinir = katmanlar.find((k) => k.sistem === 'sinir');
+  assert.deepEqual(sinir?.altlar.map((a) => a.id), ['sinir/merkez', 'sinir/sinir', 'sinir/zar']);
+  assert.deepEqual([...(sinir?.altlar.find((a) => a.id === 'sinir/merkez')?.modeller ?? [])].sort(), ['beyin', 'sinir']);
   // Lenf: lenfoid organlar (timus, dalak, tonsilla palatina) ve lenf düğümleri.
   const lenf = katmanlar.find((k) => k.sistem === 'lenf');
   assert.deepEqual(lenf?.altlar.map((a) => a.id), ['lenf/organ', 'lenf/dugum']);
@@ -193,7 +224,7 @@ test('katmanlar: her ağ tek bir alt katmandadır; ilk açılışta yalnız ilk 
   const eklem = katmanlar.find((k) => k.sistem === 'eklem');
   assert.deepEqual(eklem?.altlar.map((a) => a.id), ['eklem/eklem', 'eklem/bag', 'eklem/kikirdak', 'eklem/diger']);
   const bagAglari = new Set(eklem?.altlar.find((a) => a.id === 'eklem/bag')?.aglar);
-  for (const y of temel.filter((t) => t.tur === 'zar' && t.model)) {
+  for (const y of temel.filter((t) => t.sistem === 'eklem' && t.tur === 'zar' && t.model)) {
     for (const ag of y.model?.aglar ?? []) assert.ok(bagAglari.has(ag), `${y.id}: zar bağlarla birlikte gösterilir`);
   }
   const aglar = katmanlar.flatMap((k) => k.altlar.flatMap((a) => a.aglar));
@@ -207,7 +238,8 @@ test('katmanlar: her ağ tek bir alt katmandadır; ilk açılışta yalnız ilk 
   assert.deepEqual([...ilk.acik], ['iskelet']);
   assert.deepEqual(gerekenModeller(katmanlar, ilk).sort(), [...AYAR.ilkModeller].sort());
   // Fasyalar kasları örter, bursalar altlarında kalır: kas katmanı açıldığında ikisi kapalı gelir.
-  assert.deepEqual([...ilk.altKapali].sort(), ['kas/bursa', 'kas/fasya']);
+  // Beyin ve omurilik zarları da sinir katmanı açıldığında kapalı gelir.
+  assert.deepEqual([...ilk.altKapali].sort(), ['kas/bursa', 'kas/fasya', 'sinir/zar']);
   for (const [id, alt] of Object.entries(ALT_KATMAN_AYRIKSILARI)) {
     const y = temel.find((k) => k.id === id);
     assert.ok(y?.model, `${id}: ayrıksı listesindeki yapı veride yok ya da modeli yok`);

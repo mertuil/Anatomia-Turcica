@@ -267,10 +267,10 @@ export function cocukDizini(yapilar) {
 
 /**
  * TA2'de altındaki kayıtları yapının parçası değil, dalı olan türler: arterin altında
- * dalları, venin altında ona açılan venler durur. Eklemin altındaki bağlar ya da kasın
- * altındaki başlar ise yapının parçasıdır.
+ * dalları, venin altında ona açılan venler, sinirin altında dalları durur. Eklemin
+ * altındaki bağlar ya da kasın altındaki başlar ise yapının parçasıdır.
  */
-export const DALLANAN_TURLER = Object.freeze(new Set(['arter', 'ven']));
+export const DALLANAN_TURLER = Object.freeze(new Set(['arter', 'ven', 'sinir']));
 
 /**
  * Bir kaydın kapsadığı, modelde karşılığı olan yapılar: kendisi (modeli varsa)

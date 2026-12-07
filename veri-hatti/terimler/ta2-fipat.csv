@@ -1228,7 +1228,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 5158,Organa lymphoidea secundaria,,Secondary lymphoid organs,,,,4,48
 5159,Splen,Lien,Spleen,,,,4,48
 5178,Anulus lymphoideus pharyngis,,Pharyngeal lymphoid ring,,,Waldeyer's ring,4,49
-5191,Nodi lymphoidei,Nodi lymphatici; Lymphonodi,Lymph nodes,,,,4,49
+5191,Nodi lymphoidei,Nodi lymphatici; Lymphonodi,Lymph nodes,,Lymphatic nodes,,4,49
 5198,Nodi lymphoidei capitis,Nodi lymphatici capitis,Lymph nodes of head,,,,4,49
 5199,Nodi occipitales,,Occipital nodes,,,,4,49
 5200,Nodi mastoidei,,Mastoid nodes,,Postauricular nodes,,4,49
@@ -1236,7 +1236,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 5202,Nodi parotidei profundi,,Deep parotid nodes,,,,4,49
 5203,Nodi preauriculares,Nodi praeauriculares,Pre-auricular nodes,Preauricular nodes,,,4,49
 5204,Nodi infraauriculares,,Infra-auricular nodes,Infraauricular nodes,,,4,49
-5205,Nodi intraglandulares,,Intraglandular nodes,,,,4,49
+5205,Nodi parotidei intraglandulares,,Intraglandular parotid nodes,,,,4,49
 5206,Nodi faciales,,Facial nodes,,,Nodi buccales; Lymphonodi faciales profundi,4,49
 5207,Nodus bucinatorius,Nodus buccinatorius,Bucinator node,,Buccinator node,,4,49
 5208,Nodus nasolabialis,,Nasolabial node,,,,4,49
@@ -1293,7 +1293,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 5270,Nodi lumbales sinistri,,Left lumbar nodes,,,Nodi lumbares sinistri,4,51
 5271,Nodi aortici laterales,,Lateral aortic nodes,,,,4,51
 5272,Nodi preaortici,Nodi praeaortici,Pre-aortic nodes,Preaortic nodes,,,4,51
-5273,Nodi retroaortici,Nodi postaortici,Retroaortic nodes,,Postaortic nodes,,4,51
+5273,Nodi retroaortici,Nodi postaortici,Retro-aortic nodes,Retroaortic nodes,Postaortic nodes,,4,51
 5274,Nodi lumbales intermedii,,Intermediate lumbar nodes,,,Nodi lumbares intermedii,4,51
 5275,Nodi lumbales dextri,,Right lumbar nodes,,,Nodi lumbares dextri,4,51
 5276,Nodi cavales laterales,,Lateral caval nodes,,,,4,51
@@ -1319,12 +1319,12 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 5300,Nodus cysticus,,Cystic node,,,,4,52
 5302,Nodi mesenterici superiores,,Superior mesenteric nodes,,,Lymphonodi mesosteniales,4,52
 5303,Nodi juxtaintestinales,,Juxta-intestinal mesenteric nodes,Juxtaintestinal mesenteric nodes,,,4,52
-5304,Nodi superiores centrales,,Central superior mesenteric nodes,,,,4,52
+5304,Nodi mesenterici superiores centrales,,Central superior mesenteric nodes,,,,4,52
 5305,Nodi ileocolici,,Ileocolic nodes,,,,4,52
 5306,Nodi precaecales,Nodi praecaecales,Precaecal nodes,Prececal nodes,,,4,52
 5307,Nodi retrocaecales,,Retrocaecal nodes,Retrocecal nodes,,,4,52
 5308,Nodi appendiculares,,Appendicular nodes,,,,4,52
-5309,Nodi mesenterici superiories paracolici,,Paracolic superior mesenteric nodes,,,,4,52
+5309,Nodi mesenterici superiores paracolici,,Paracolic superior mesenteric nodes,,,,4,52
 5310,Nodi colici dextri,,Right colic nodes,,,,4,52
 5311,Nodi colici medii,,Middle colic nodes,,,Mesocolic nodes; Lymphonodi mesocolici,4,52
 5312,Nodi mesenterici inferiores,,Inferior mesenteric nodes,,,,4,52
@@ -1368,3 +1368,353 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 5360,(Nodus tibialis anterior),,(Anterior tibial node),,,,4,54
 5361,(Nodus tibialis posterior),,(Posterior tibial node),,,,4,54
 5362,(Nodus fibularis),Nodus peroneus,(Fibular node),,Peroneal node,,4,54
+5363,Systema nervosum,,Nervous system,,,Systema nervorum; Neurologia,5,2
+5364,Systema nervosum centrale,Pars centralis systematis nervosi,Central nervous system,,,Systema nervorum centrale,5,2
+5369,Meninges,,Meninges,,,,5,2
+5370,Dura,Dura mater; Pachymeninx,Dura,,Dura mater; Pachymeninx,,5,2
+5371,Dura cranialis,Dura mater cranialis,Cranial dura,,Cranial dura mater,Dura mater encephali; Dura encephali,5,2
+5374,Falx cerebri,,Falx cerebri,,Cerebral falx,,5,2
+5375,Tentorium cerebelli,,Tentorium cerebelli,,Cerebellar tentorium,,5,2
+5382,Dura spinalis,Dura mater spinalis,Spinal dura,,Spinal dura mater,,5,2
+5385,Leptomeninges,,Leptomeninges,,,,5,2
+5405,Pia,Pia mater,Pia,,Pia mater,,5,3
+5406,Pia cranialis,Pia mater cranialis,Cranial pia,,Cranial pia mater,Pia mater encephali; Pia encephali,5,3
+5409,Plexus chorioideus,Plexus choroideus,Choroid plexus,,,,5,3
+5415,Encephalon,,Brain,,,,5,3
+5416,Cerebrum,Prosencephalon,Cerebrum,,Forebrain,,5,3
+5419,Polus frontalis,,Frontal pole,,,,5,3
+5420,Polus temporalis,,Temporal pole,,,,5,3
+5421,Polus occipitalis,,Occipital pole,,,,5,3
+5430,Telencephalon,,Telencephalon,,,,5,4
+5434,Sulci interlobares,,Interlobar sulci,,,,5,4
+5435,Sulcus centralis,,Central sulcus,,,Fissure of Rolando; Sulcus Rolandi,5,4
+5437,Sulcus parietooccipitalis,,Parieto-occipital sulcus,Parietooccipital sulcus,,,5,4
+5441,Sulcus subparietalis,,Subparietal sulcus,,,,5,4
+5442,Sulcus collateralis,,Collateral sulcus,,,,5,4
+5444,Sulcus circularis insulae,,Circular sulcus of insula,,,Sulcus Reili,5,4
+5445,Lobus frontalis,,Frontal lobe,,,,5,4
+5448,Pars orbitalis gyri frontalis inferioris,,Orbital part of inferior frontal gyrus,,,,5,4
+5449,Ramus anterior sulci lateralis,,Anterior ramus of lateral sulcus,,,,5,4
+5450,Pars triangularis gyri frontalis inferioris,,Triangular part of inferior frontal gyrus,,,,5,4
+5451,Ramus ascendens sulci lateralis,,Ascending ramus of lateral sulcus,,,,5,4
+5452,Pars opercularis gyri frontalis inferioris,,Opercular part of inferior frontal gyrus,,,,5,4
+5453,Sulcus frontalis inferior,,Inferior frontal sulcus,,,,5,4
+5454,Gyrus frontalis medius,,Middle frontal gyrus,,,,5,4
+5455,Sulcus frontalis superior,,Superior frontal sulcus,,,,5,4
+5456,Gyrus frontalis superior,,Superior frontal gyrus,,,,5,4
+5457,Sulcus precentralis,Sulcus praecentralis,Precentral sulcus,,,,5,4
+5458,Gyrus precentralis,Gyrus praecentralis,Precentral gyrus,,,,5,4
+5460,Sulcus paracentralis,,Paracentral sulcus,,,,5,4
+5462,Gyrus rectus,,Straight gyrus,,,,5,4
+5463,Sulcus olfactorius,,Olfactory sulcus,,,,5,4
+5464,Gyri orbitales,,Orbital gyri,,,,5,4
+5465,Sulci orbitales,,Orbital sulci,,,,5,4
+5466,Lobulus paracentralis,,Paracentral lobule,,,,5,4
+5467,Lobus parietalis,,Parietal lobe,,,,5,4
+5469,Gyrus postcentralis,,Postcentral gyrus,,,,5,4
+5470,Sulcus postcentralis,,Postcentral sulcus,,,,5,5
+5471,Lobulus parietalis inferior,,Inferior parietal lobule,,,,5,5
+5472,Gyrus angularis,,Angular gyrus,,,,5,5
+5473,Gyrus supramarginalis,,Supramarginal gyrus,,,,5,5
+5474,Ramus posterior sulci lateralis,,Posterior ramus of lateral sulcus,,,,5,5
+5475,Sulcus intraparietalis,,Intraparietal sulcus,,,,5,5
+5476,Lobulus parietalis superior,,Superior parietal lobule,,,,5,5
+5478,Ramus marginalis sulci cinguli,Sulcus marginalis,Marginal branch of cingulate sulcus,,,,5,5
+5479,Precuneus,Praecuneus,Precuneus,,,,5,5
+5480,Lobus occipitalis,,Occipital lobe,,,,5,5
+5481,Gyri occipitales superiores,,Superior occipital gyri,,,,5,5
+5482,Gyri occipitales laterales,,Lateral occipital gyri,,,,5,5
+5483,(Sulcus lunatus),,(Lunate sulcus),,,,5,5
+5484,Sulcus occipitalis transversus,,Transverse occipital sulcus,,,,5,5
+5485,Cuneus,,Cuneus,,,,5,5
+5486,Sulcus calcarinus,,Calcarine sulcus,,,,5,5
+5487,Gyrus lingualis,,Lingual gyrus,,,,5,5
+5488,Lobus temporalis,,Temporal lobe,,,,5,5
+5489,Gyrus temporalis superior,,Superior temporal gyrus,,,,5,5
+5491,Gyri temporales transversi,,Transverse temporal gyri,,,Heschl’s transverse convolutions,5,5
+5493,Planum temporale,,Temporal plane,,,,5,5
+5494,Sulcus temporalis superior,,Superior temporal sulcus,,,,5,5
+5495,Gyrus temporalis medius,,Middle temporal gyrus,,,,5,5
+5496,Sulcus temporalis inferior,,Inferior temporal sulcus,,,,5,5
+5497,Gyrus temporalis inferior,,Inferior temporal gyrus,,,,5,5
+5498,Sulcus occipitotemporalis,,Occipitotemporal sulcus,,,,5,5
+5500,Gyrus occipitotemporalis lateralis,,Lateral occipitotemporal gyrus,,,,5,5
+5501,Gyrus occipitotemporalis medialis,,Medial occipitotemporal gyrus,,,,5,5
+5507,Lobus limbicus,,Limbic lobe,,,,5,5
+5513,Gyrus cinguli,,Cingulate gyrus,,,,5,6
+5518,Hippocampus,,Hippocampus,,Hippocampal formation,,5,6
+5536,Pars basalis telencephali,,Basal forebrain,,,,5,6
+5548,Nuclei septales,,Septal nuclei,,,Septal area; Septal region; Septum verum; Precommissural septum; Cholinergic cell group Ch1,5,7
+5549,Corpus amygdaloideum,Amygdala,Amygdaloid body,,Amygdaloid complex; Amygdala,Nucleus amygdalae,5,7
+5559,Corpus striatum,Nuclei basales telencephali,Corpus striatum,,Basal nuclei of telencephalon,Basal ganglia,5,7
+5560,Striatum dorsale,,Dorsal striatum,,,Neostriatum,5,7
+5561,Nucleus caudatus,,Caudate nucleus,,,,5,7
+5566,Putamen,,Putamen,,,,5,7
+5567,Nucleus lentiformis,,Lentiform nucleus,,Lenticular nucleus,,5,7
+5569,Globus pallidus,Pallidum dorsale,Globus pallidus,,Dorsal pallidum,Paleostriatum,5,7
+5573,Substantia alba telencephali,,White matter of telencephalon,,,,5,7
+5592,Stria terminalis,,Stria terminalis,,,,5,8
+5603,Fibrae commissurales telencephali,,Commissural fibres of telencephalon,Commissural fibers of telencephalon,,,5,8
+5604,Corpus callosum,,Corpus callosum,,,,5,8
+5613,Commissura anterior,,Anterior commissure,,,,5,9
+5616,Commissura hippocampi,Commissura fornicis,Hippocampal commissure,,Commissure of fornix,Fornix transversus; Psaltarium; Lyre of David,5,9
+5617,Fibrae projectionis telencephali,,Projection fibres of telencephalon,Projection fibers of telencephalon,,,5,9
+5633,Fornix,,Fornix,,,,5,9
+5639,Ventriculus lateralis,,Lateral ventricle,,,,5,9
+5646,Parietes ventriculi lateralis,,Walls of lateral ventricle,,,,5,9
+5647,Septum pellucidum,,Septum pellucidum,,,,5,10
+5661,Diencephalon,,Diencephalon,,,,5,10
+5662,Habenula,,Habenula,,,,5,10
+5666,Corpus geniculatum laterale,,Lateral geniculate body,,,,5,10
+5667,Corpus geniculatum mediale,,Medial geniculate body,,,,5,10
+5668,Chiasma opticum,,Optic chiasm,,Optic chiasma,,5,10
+5669,Tractus opticus,,Optic tract,,,,5,10
+5674,Corpus mamillare,,Mamillary body,Mammillary body,,,5,10
+5678,Thalamus,Thalamus dorsalis,Thalamus,,Dorsal thalamus,Thalamencephalon,5,10
+5714,Hypothalamus,,Hypothalamus,,,Floor of third ventricle,5,11
+5746,Substantia alba diencephali,,White matter of diencephalon,,,,5,12
+5747,Stria medullaris thalami,,Stria medullaris thalami,,,,5,12
+5749,Commissura posterior,,Posterior commissure,,,Commissura epithalamica,5,13
+5769,Ventriculus tertius,,Third ventricle,,,,5,13
+5788,Cerebellum,,Cerebellum,,,,5,14
+5805,Ala lobuli centralis,,Wing of central lobule,,,,5,14
+5808,Lobulus quadrangularis anterior,,Anterior quadrangular lobule,,,,5,14
+5811,Lobulus quadrangularis posterior,Lobulus VI hemisphaerii cerebelli; Lobulus simplex,Posterior quadrangular lobule,,Lobule VI of cerebellar hemisphere; Simple lobule,Lobule H VI,5,14
+5813,Lobulus semilunaris superior,Crus I lobuli ansiformis,Superior semilunar lobule,,Crus I of ansiform lobule,Lobulus semilunaris cranialis; Lobulus semilunaris rostralis,5,14
+5814,Lobulus semilunaris inferior,Crus II lobuli ansiformis,Inferior semilunar lobule,,Crus II of ansiform lobule,Lobulus semilunaris caudalis,5,14
+5815,Lobulus gracilis,Lobulus VIIB hemisphaerii cerebelli; Lobulus paramedianus,Gracile lobule,,Lobule VIIB of cerebellar hemisphere; Paramedian lobule,Lobule H VIIB,5,15
+5816,Lobulus biventer,Lobulus VIII hemisphaerii cerebelli,Biventral lobule,,Lobule VIII of cerebellar hemisphere,Lobule H VIII,5,15
+5817,Tonsilla cerebelli,Lobulus IX hemisphaerii cerebelli,Tonsil of cerebellum,,Lobule IX of cerebellar hemisphere,Lobule H IX,5,15
+5818,Flocculus,Lobulus X hemisphaerii cerebelli,Flocculus,,Lobule X of cerebellar hemisphere,Lobule H X,5,15
+5820,Lingula cerebelli,Lobulus I vermis,Lingula of cerebellum,,Lobule I of vermis,,5,15
+5821,Lobulus centralis vermis,,Central lobule,,,Lobus centralis vermis,5,15
+5824,Culmen,,Culmen,,,,5,15
+5827,Declive,Lobulus VI vermis,Declive,,Lobule VI of vermis,,5,15
+5828,Folium vermis,Lobulus VIIA vermis,Folium of vermis,,Lobule VIIA of vermis,,5,15
+5829,Tuber vermis,Lobulus VIIB vermis,Tuber of vermis,,Lobule VIIB of vermis,,5,15
+5830,Pyramis vermis,Lobulus VIII vermis,Pyramis of vermis,,Lobule VIII of vermis,,5,15
+5831,Uvula vermis,Lobulus IX vermis,Uvula of vermis,,Lobule IX of vermis,,5,15
+5832,Nodulus vermis,Lobulus X vermis,Nodule of vermis,,Lobule X of vermis,,5,15
+5844,Pedunculus flocculi,,Peduncle of flocculus,,,Tract of Loewy; Stalk of flocculus,5,15
+5846,Pedunculus cerebellaris superior,,Superior cerebellar peduncle,,,Brachium conjunctivum; Pedunculus cerebellaris cranialis; Pedunculus cerebellaris rostralis,5,15
+5856,Truncus encephali,Truncus encephalicus,Brainstem,,,,5,16
+5874,Mesencephalon,,Midbrain,,,,5,16
+5875,Fossa interpeduncularis,,Interpeduncular fossa,,,Fossa intercruralis; Fossa Tarini,5,16
+5878,Pedunculus cerebri,,Cerebral peduncle,,,Pedunculus cerebralis,5,16
+5879,Basis pedunculi,Pars anterior pedunculi cerebri,Base of peduncle,,,Pars ventralis pedunculi cerebri,5,16
+5885,Tegmentum mesencephali,Pars posterior pedunculi cerebri,Tegmentum of midbrain,,Mesencephalic tegmentum,Pars dorsalis pedunculi cerebri,5,17
+5886,Substantia grisea tegmenti mesencephali,,Grey matter of tegmentum of midbrain,Gray matter of tegmentum of midbrain,,,5,17
+5890,Nucleus nervi trochlearis,,Nucleus of trochlear nerve,,Trochlear nucleus,Nucleus trochlearis; Nucleus of cranial nerve IV,5,17
+5891,Complexus oculomotorius,,Oculomotor complex,,,,5,17
+5892,Nucleus nervi oculomotorius,Nucleus principalis nervi oculomotorius,Nucleus of oculomotor nerve,,Oculomotor nucleus,Nucleus oculomotorius; Nucleus of cranial nerve III,5,17
+5893,Nucleus accessorius nervi oculomotorii,,Accessory nucleus of oculomotor nucleus,,Accessory oculomotor nucleus,Nucleus oculomotorius accessorius; Nucleus oculomotorius autonomicus; Edinger-Westphal nucleus,5,17
+5898,Nucleus ruber,,Red nucleus,,,,5,17
+5908,Structurae centrales mesencephali,,Central mesencephalic structures,,Central stuctures of midbrain,,5,18
+5910,Aquaeductus mesencephali,Aqueductus mesencephali; Aquaeductus cerebri; Aqueductus cerebri,Aqueduct of midbrain,,Cerebral aqueduct,Aquaeductus Sylvii,5,18
+5911,Tectum mesencephali,Lamina tecti; Lamina quadrigemina,Tectum of midbrain,,Tectal plate; Quadrigeminal plate,,5,18
+5912,Colliculus superior,,Superior colliculus,,,Colliculus rostralis; Colliculus cranialis; Optic tectum,5,18
+5916,Colliculus inferior,,Inferior colliculus,,,Colliculus caudalis,5,18
+5921,Pons,,Pons,,,,5,18
+5929,Tegmentum pontis,Pars dorsalis pontis,Tegmentum of pons,,Pontine tegmentum,,5,18
+5930,Substantia grisea tegmenti pontis,,Grey matter of pontine tegmentum,Gray matter of pontine tegmentum,,,5,18
+5933,Nuclei vestibulares,,Vestibular nuclei,,,,5,19
+5939,Nucleus nervi facialis,,Motor nucleus of facial nerve,,Nucleus of facial nerve; Facial nucleus,Motor nucleus of cranial nerve VII; Nucleus facialis,5,19
+5941,Nucleus nervi abducentis,,Nucleus of abducens nerve,,Abducens nucleus,Nucleus of cranial nerve VI; Nucleus abducens,5,19
+5942,Nucleus salivatorius superior,,Superior salivatory nucleus,,,Nucleus salivatorius cranialis; Nucleus salivatorius rostralis,5,19
+5966,Ventriculus quartus,,Fourth ventricle,,,,5,20
+5983,Medulla oblongata,Myelencephalon; Bulbus,Medulla oblongata,,Myelencephalon; Bulb,,5,20
+5985,Pyramis medullae oblongatae,Pyramis bulbi,Pyramid of medulla oblongata,,,,5,20
+5988,Oliva,,Olive,,,,5,20
+6006,Nucleus cochlearis anterior,,Anterior cochlear nucleus,,Ventral cochlear nucleus,Nucleus cochlearis ventralis,5,21
+6007,Nucleus cochlearis posterior,,Posterior cochlear nucleus,,Dorsal cochlear nucleus,Nucleus cochlearis dorsalis,5,21
+6010,Nucleus nervi hypoglossi,,Nucleus of hypoglossal nerve,,Hypoglossal nucleus,Nucleus hypoglossalis; Nucleus of cranial nerve XII,5,21
+6011,Nucleus ambiguus,,Nucleus ambiguus,,,,5,21
+6013,Nucleus posterior nervi vagi,Nucleus dorsalis nervi vagi; Nucleus vagalis dorsalis,Posterior nucleus of vagus nerve,,Dorsal nucleus of vagus nerve; Dorsal vagal nucleus,Dorsal motor nucleus of vagus nerve; Posterior nucleus of cranial nerve X,5,21
+6014,Nucleus salivatorius inferior,,Inferior salivatory nucleus,,,Nucleus dorsalis nervi glossopharyngei; Nucleus salivatorius caudalis,5,22
+6049,Medulla spinalis,,Spinal cord,,,,5,23
+6063,Substantia grisea medullae spinalis,Columnae griseae medullae spinalis,Grey matter of spinal cord,Gray matter of spinal cord,Grey columns of spinal cord; Gray columns of spinal cord,,5,23
+6064,Cornu posterius medullae spinalis,Columna grisea posterior,Posterior horn of spinal cord,,Dorsal horn of spinal cord,Posterior gray column,5,23
+6068,Nucleus proprius,,Nucleus proprius,,,Spinal laminae III and IV,5,24
+6071,Processus reticularis spinalis,Formatio reticularis spinalis,Spinal reticular process,,Spinal reticular formation,,5,24
+6072,Zona intermedia medullae spinalis,Columna grisea intermedia,Intermediate zone of spinal cord,,,Intermediate gray column; Spinal laminae VII,5,24
+6075,Substantia intermedia lateralis,,Lateral intermediate substance,,,,5,24
+6078,Nucleus intermediolateralis,,Intermediolateral nucleus,,,Columna intermediolateralis,5,24
+6079,Cornu anterius medullae spinalis,Columna grisea anterior,Anterior horn of spinal cord,,Ventral horn of spinal cord,Anterior gray column; Spinal laminae VIII and IX,5,24
+6082,Nucleus nervi accessorii,,Nucleus of accessory nerve,,Accessory nucleus,,5,24
+6085,Substantia alba medullae spinalis,,White matter of spinal cord,,White columns of spinal cord,,5,24
+6086,Funiculus posterior,,Posterior funiculus,,Dorsal funiculus,Dorsal white column; Dorsal fasciculus,5,24
+6087,Fasciculus proprius posterior,,Posterior fasciculus proprius,,Dorsal fasciculus proprius,,5,24
+6088,Fasciculus gracilis,,Gracile fasciculus,,,Pars medialis fasciculi dorsalis; Funiculus gracilis; Tract of Goll; Fasciculus Golli,5,24
+6089,Fasciculus cuneatus,,Cuneate fasciculus,,,Tract of Burdach; Funiculus cuneatus; Fasciculus Burdachi,5,24
+6092,Fasciculus posterolateralis,Tractus posterolateralis,Posterolateral tract,,Dorsolateral tract,Tractus dorsolateralis; Lissauer’s tract; Zone of Lissauer,5,25
+6093,Funiculus lateralis,,Lateral funiculus,,,Lateral white column; Lateral fasciculus,5,25
+6094,Fasciculus proprius lateralis,,Lateral fasciculus proprius,,,Fasciculus lateralis Fleschsigi,5,25
+6095,Tractus corticospinalis lateralis,,Lateral corticospinal tract,,,Tractus pyramidalis lateralis,5,25
+6096,Tractus reticulospinalis lateralis,Tractus bulboreticulospinalis,Lateral reticulospinal tract,,Bulboreticulospinal tract; Medullary reticulospinal tract,,5,25
+6097,Tractus rubrospinalis,,Rubrospinal tract,,,Tract of von Monakow,5,25
+6099,Tractus spinocerebellaris posterior,,Posterior spinocerebellar tract,,Dorsal spinocerebellar tract,Tract of Flechsig,5,25
+6100,Tractus spinocerebellaris anterior,,Anterior spinocerebellar tract,,Ventral spinocerebellar tract,Tract of Gowers; Fasciculus anterolateralis superficialis; Fasciculus Gowersi,5,25
+6101,Fasciculus anterolateralis,Tractus anterolaterales,Anterolateral fasciculus,,Anterolateral tracts; Ventrolateral fasciculus; Ventrolateral tracts,Anterolateral system; Anterolateral funiculus; Ventrolateral funiculus,5,25
+6103,Tractus spinothalamicus anterior,,Anterior spinothalamic tract,,Ventral spinothalamic tract,Tract of Dejerine,5,25
+6104,Tractus spinothalamicus lateralis,,Lateral spinothalamic tract,,,Tract of Edinger,5,25
+6107,Tractus spinotectalis,,Spinotectal tract,,,Bundle of Held,5,25
+6110,Funiculus anterior,,Anterior funiculus,,Ventral funiculus,Ventral white column; Ventral fasciculus,5,25
+6111,Fasciculus proprius anterior,,Anterior fasciculus proprius,,Ventral fasciculus proprius,Fasciculus anterior Flechsigi,5,25
+6112,Tractus corticospinalis anterior,,Anterior corticospinal tract,,,Tractus pyramidalis anterior; Tract of Türck,5,25
+6113,Tractus vestibulospinalis lateralis,,Lateral vestibulospinal tract,,,,5,25
+6114,Tractus vestibulospinalis medialis,,Medial vestibulospinal tract,,,Fasciculus longitudinalis medialis,5,25
+6118,Tractus reticulospinalis medialis,Tractus pontoreticulospinalis,Medial reticulospinal tract,,Pontoreticulospinal tract,,5,25
+6119,Tractus tectospinalis,,Tectospinal tract,,,,5,25
+6120,Structurae centrales medullae spinalis,,Central structures of spinal cord,,,Central cord structures,5,25
+6127,Canalis centralis,,Central canal,,,,5,26
+6145,Radix anterior nervi spinalis,Radix motoria nervi spinalis; Radix ventralis nervi spinalis,Anterior root of spinal nerve,,Motor root of spinal nerve; Ventral root of spinal nerve,,5,26
+6146,Radix posterior nervi spinalis,Radix sensoria nervi spinalis; Radix dorsalis nervi spinalis,Posterior root of spinal nerve,,Sensory root of spinal nerve; Dorsal root of spinal nerve,,5,26
+6160,Radices nervorum,,Roots of nerves,,,,5,26
+6163,Cauda equina,,Cauda equina,,,,5,27
+6164,Ganglia,,Ganglia,,,,5,27
+6167,Ganglion spinale,Ganglion sensorium nervi spinalis,Spinal ganglion,,Sensory ganglion of spinal nerve; Dorsal root ganglion,Ganglion spinale sensoriale,5,27
+6178,Nervi craniales,,Cranial nerves,,,Nervi cerebrales; Nervi capitales,5,27
+6181,Nervus olfactorius,Nervus cranialis I,Olfactory nerve,,Cranial nerve I,Nervi olfactorii; Fila olfactoria; Olfactory nerves; Olfactory fibre bundles; Olfactory fiber bundles,5,27
+6183,Nervus opticus,Nervus cranialis II,Optic nerve,,Cranial nerve II,Fasciculus opticus,5,27
+6187,Nervus oculomotorius,Nervus cranialis III,Oculomotor nerve,,Cranial nerve III,,5,27
+6191,Nervus trochlearis,Nervus cranialis IV,Trochlear nerve,,Cranial nerve IV,,5,27
+6192,Nervus trigeminus,Nervus cranialis V,Trigeminal nerve,,Cranial nerve V,,5,27
+6193,Radix sensoria nervi trigemini,,Sensory root of trigeminal nerve,,,Portio major nervi trigemini,5,28
+6195,Radix motoria nervi trigemini,,Motor root of trigeminal nerve,,,Portio minor nervi trigemini,5,28
+6196,Nervus ophthalmicus,Nervus cranialis V1,Ophthalmic nerve,,Cranial nerve V1; Ophthalmic division of trigeminal nerve,,5,28
+6216,Nervus maxillaris,Nervus cranialis V2,Maxillary nerve,,Cranial nerve V2; Maxillary division of trigeminal nerve,,5,28
+6217,Ramus meningeus nervi maxillaris,,Meningeal branch of maxillary nerve,,,Ramus meningeus medius nervi maxillaris; Ramus meningicus nervi maxillaris,5,28
+6246,Nervus mandibularis,Nervus cranialis V3,Mandibular nerve,,Cranial nerve V3; Mandibular division of trigeminal nerve,,5,30
+6249,Divisio anterior nervi mandibularis,,Anterior division of mandibular nerve,,,,5,30
+6258,Nervus buccalis,,Buccal nerve,,,Nervus buccinatorius,5,30
+6260,Divisio posterior nervi mandibularis,,Posterior division of mandibular nerve,,,,5,30
+6267,Nervus lingualis,,Lingual nerve,,,,5,30
+6274,Nervus alveolaris inferior,,Inferior alveolar nerve,,,Nervus alveolaris mandibularis,5,31
+6275,Nervus mylohyoideus,,Nerve to mylohyoid muscle,,,,5,31
+6279,Nervus mentalis,,Mental nerve,,,,5,31
+6283,Nervus abducens,Nervus cranialis VI,Abducens nerve,,Cranial nerve VI; Abducent nerve,,5,31
+6284,Nervus facialis,Nervus cranialis VII,Facial nerve,,Cranial nerve VII,Nervus intermediofacialis,5,31
+6292,Chorda tympani,,Chorda tympani,,,Ramus communicans lingualis nervi facialis,5,32
+6307,Nervus vestibulocochlearis,Nervus cranialis VIII,Vestibulocochlear nerve,,Cranial nerve VIII,Nervus acusticus; Nervus statoacusticus; Nervus octavus,5,32
+6308,Nervus vestibularis,,Vestibular nerve,,,Nervus staticus; Pars vestibularis nervi octavi,5,32
+6318,Nervus cochlearis,,Cochlear nerve,,,Nervus cochleae; Nervus acusticus; Pars cochlearis nervi octavi,5,33
+6320,Nervus glossopharyngeus,Nervus cranialis IX,Glossopharyngeal nerve,,Cranial nerve IX,,5,33
+6332,Nervus vagus,Nervus cranialis X,Vagus nerve,,Cranial nerve X,"For the Anterior and Posterior vagal trunks, see Divisio autonomica",5,33
+6352,Nervus accessorius,Nervus cranialis XI,Accessory nerve,,Cranial nerve XI,Nerve of Willis,5,34
+6357,Nervus hypoglossus,Nervus cranialis XII,Hypoglossal nerve,,Cranial nerve XII,,5,34
+6362,Nervi spinales,,Spinal nerves,,,,5,34
+6363,Nervi cervicales,Nervi spinales C1-C8,Cervical nerves,,Spinal nerves C1-C8,,5,34
+6395,Plexus brachialis,,Brachial plexus,,,,5,36
+6396,Pars supraclavicularis plexus brachialis,,Supraclavicular part of brachial plexus,,,,5,36
+6397,Radices plexus brachialis,,Roots of brachial plexus,,,,5,36
+6398,Truncus superior plexus brachialis,,Superior trunk of brachial plexus,,Upper trunk,Truncus cranialis plexus brachialis,5,36
+6399,Divisio anterior trunci superioris plexus brachialis,,Anterior division of superior trunk of brachial plexus,,,Divisio ventralis trunci superioris plexus brachialis,5,36
+6400,Divisio posterior trunci superioris plexus brachialis,,Posterior division of superior trunk of brachial plexus,,,Divisio dorsalis trunci superioris plexus brachialis,5,36
+6401,Truncus medius plexus brachialis,,Middle trunk of brachial plexus,,,Truncus intermedius plexus brachialis,5,36
+6402,Divisio anterior trunci medii plexus brachialis,,Anterior division of middle trunk of brachial plexus,,,Divisio ventralis trunci medii plexus brachialis,5,36
+6403,Divisio posterior trunci medii plexus brachialis,,Posterior division of middle trunk of brachial plexus,,,Divisio dorsalis trunci medii plexus brachialis,5,36
+6404,Truncus inferior plexus brachialis,,Inferior trunk of brachial plexus,,Lower trunk,Truncus caudalis plexus brachialis,5,36
+6405,Divisio anterior trunci inferioris plexus brachialis,,Anterior division of inferior trunk of brachial plexus,,,Divisio ventralis trunci inferioris plexus brachialis,5,36
+6406,Divisio posterior trunci inferioris plexus brachialis,,Posterior division of inferior trunk of brachial plexus,,,Divisio dorsalis trunci inferioris plexus brachialis,5,36
+6407,Rami supraclaviculares plexus brachialis,,Supraclavicular branches of brachial plexus,,,,5,36
+6409,Nervus dorsalis scapulae,,Dorsal scapular nerve,,,,5,36
+6410,Nervus thoracicus longus,,Long thoracic nerve,,,Bell’s external respiratory nerve,5,36
+6411,Nervus suprascapularis,,Suprascapular nerve,,,,5,36
+6412,Nervus subclavius,,Subclavian nerve,,Nerve to subclavius muscle,,5,36
+6414,Pars infraclavicularis plexus brachialis,,Infraclavicular part of brachial plexus,,,,5,36
+6416,Fasciculus posterior plexus brachialis,,Posterior cord of brachial plexus,,,Fasciculus dorsalis plexus brachialis,5,36
+6418,Rami fasciculi lateralis plexus brachialis,,Branches of lateral cord of brachial plexus,,,,5,37
+6419,Nervus pectoralis lateralis,,Lateral pectoral nerve,,,,5,37
+6421,Nervus musculocutaneus,,Musculocutaneous nerve,,,Nerve of Casserio,5,37
+6423,Nervus cutaneus lateralis antebrachii,Nervus cutaneus antebrachii lateralis,Lateral antebrachial cutaneous nerve,,Lateral cutaneous nerve of forearm,Nervus cutaneus antibrachii lateralis; Nervus cutaneus antebrachii radialis,5,37
+6426,Rami fasciculi posterioris plexus brachialis,,Branches of posterior cord of brachial plexus,,,,5,37
+6428,Nervus subscapularis superior,,Superior subscapular nerve,,,,5,37
+6429,Nervus subscapularis inferior,,Inferior subscapular nerve,,,,5,37
+6430,Nervus thoracodorsalis,Nervus subscapularis medius,Thoracodorsal nerve,,Middle subscapular nerve,,5,37
+6431,Nervus radialis,,Radial nerve,,,,5,37
+6433,Nervus cutaneus lateralis inferior brachii,Nervus cutaneus brachii lateralis inferior,Inferior lateral brachial cutaneous nerve,,Inferior lateral cutaneous nerve of arm,,5,37
+6434,Nervus cutaneus posterior antebrachii,Nervus cutaneus antebrachii posterior,Posterior antebrachial cutaneous nerve,,Posterior cutaneous nerve of forearm,Nervus cutaneus antebrachii dorsalis,5,37
+6435,Rami musculares nervi radialis,,Muscular branches of radial nerve,,,,5,37
+6436,Ramus profundus nervi radialis,,Deep branch of radial nerve,,,,5,37
+6437,Nervus interosseus posterior antebrachii,Nervus interosseus posterior,Posterior interosseous nerve of forearm,,Posterior antebrachial interosseous nerve,Nervus interosseus antebrachii dorsalis,5,37
+6438,Ramus superficialis nervi radialis,,Superficial branch of radial nerve,,,,5,37
+6439,Rami digitales dorsales nervi radialis,Nervi digitales dorsales radiales manus,Dorsal digital branches of radial nerve,,Radial dorsal digital nerves of hand,Nervi digitales dorsales; Dorsal digital nerves,5,37
+6440,Nervus axillaris,,Axillary nerve,,,Nervus circumflexus,5,37
+6441,Rami musculares nervi axillaris,,Muscular branches of axillary nerve,,,,5,37
+6442,Nervus cutaneus lateralis superior brachii,Nervus cutaneus brachii lateralis superior,Superior lateral brachial cutaneous nerve,,Superior lateral cutaneous nerve of arm,Nervus cutaneus brachii lateralis; Nervus cutaneus brachii radialis,5,37
+6443,Rami fasciculi medialis plexus brachialis,,Branches of medial cord of brachial plexus,,,,5,37
+6444,Nervus pectoralis medialis,,Medial pectoral nerve,,,,5,37
+6445,Nervus cutaneus medialis brachii,Nervus cutaneus brachii medialis,Medial brachial cutaneous nerve,,Medial cutaneous nerve of arm,Nervus cutaneus brachii ulnaris; Nerve of Wrisberg,5,37
+6446,Nervus cutaneus medialis antebrachii,Nervus cutaneus antebrachii medialis,Medial antebrachial cutaneous nerve,,Medial cutaneous nerve of forearm,Nervus cutaneus antebrachii ulnaris,5,37
+6447,Ramus anterior nervi cutanei medialis antebrachii,,Anterior branch of medial antebrachial cutaneous nerve,,Anterior branch of medial cutaneous nerve of forearm,Ramus volaris nervi cutanei antebrachii medialis,5,38
+6448,Ramus posterior nervi cutanei medialis antebrachii,,Posterior branch of medial antebrachial cutaneous nerve,,Posterior branch of medial cutaneous nerve of forearm,Ramus ulnaris nervi cutanei antebrachii medialis,5,38
+6449,Nervus ulnaris,,Ulnar nerve,,,,5,38
+6450,Rami musculares nervi ulnaris,,Muscular branches of ulnar nerve,,,,5,38
+6451,Ramus dorsalis nervi ulnaris,,Dorsal branch of ulnar nerve,,,Ramus dorsalis manus,5,38
+6452,Rami digitales dorsales nervi ulnaris,Nervi digitales dorsales ulnares manus,Dorsal digital branches of ulnar nerve,,Ulnar dorsal digital nerves of hand,Nervi digitales dorsales; Dorsal digital nerves,5,38
+6453,Ramus palmaris nervi ulnaris,,Palmar branch of ulnar nerve,,Palmar cutaneous branch of ulnar nerve,Ramus cutaneus palmaris nervi ulnaris; Ramus palmaris manus,5,38
+6454,Ramus superficialis nervi ulnaris,,Superficial branch of ulnar nerve,,,,5,38
+6455,Rami digitales palmares communes nervi ulnaris,Nervi digitales palmares mediales communes,Common palmar digital branches of ulnar nerve,,Common medial palmar digital nerves,Nervi digitales palmares communes; Nervi digitales volares communes,5,38
+6456,Rami digitales palmares proprii nervi ulnaris,Nervi digitales palmares mediales proprii,Proper palmar digital branches of ulnar nerve,,Proper medial palmar digital nerves,Nervi digitales palmares proprii; Nervi digitales volares proprii,5,38
+6457,Ramus profundus nervi ulnaris,,Deep branch of ulnar nerve,,,Rami musculares,5,38
+6459,Nervus medianus,,Median nerve,,,,5,38
+6460,Nervus interosseus anterior antebrachii,Nervus interosseus anterior,Anterior interosseous nerve of forearm,,Anterior antebrachial interosseous nerve,Nervus interosseus antebrachii volaris,5,38
+6461,Rami musculares nervi mediani,,Muscular branches of median nerve,,,,5,38
+6462,Ramus palmaris nervi mediani,,Palmar branch of median nerve,,,,5,38
+6463,(Ramus communicans ulnaris nervi mediani),Ramus communicans nervi mediani cum nervo ulnari,(Communicating branch of median nerve with ulnar nerve),,,Ramus anastomoticus cum nervo ulnari; Martin-Gruber anastomosis,5,38
+6465,Rami digitales palmares communes nervi mediani,Nervi digitales palmares laterales communes,Common palmar digital branches of median nerve,,Common lateral palmar digital nerves,Nervi digitales palmares communes; Nervi digitales volares communes,5,38
+6466,Rami digitales palmares proprii nervi mediani,Nervi digitales palmares laterales proprii,Proper palmar digital branches of median nerve,,Proper lateral palmar digital nerves,Nervi digitales palmares proprii; Nervi digitales volares proprii,5,38
+6467,Nervi thoracici,Nervi spinales T1-T12,Thoracic nerves,,Spinal nerves T1-T12,Nervi thoracales,5,38
+6471,Nervi intercostales,,Intercostal nerves,,,,5,38
+6489,Nervi lumbales,Nervi spinales L1-L5,Lumbar nerves,,Spinal nerves L1-L5,,5,39
+6495,Rami anteriores nervorum lumbalium,Rami ventrales nervorum lumbalium,Anterior rami of lumbar nerves,,Ventral rami of lumbar nerves,,5,39
+6496,Nervus iliohypogastricus,,Iliohypogastric nerve,,,Nervus iliopubicus; Iliopubic nerve,5,39
+6499,Nervus ilioinguinalis,,Ilio-inguinal nerve,Ilioinguinal nerve,,,5,40
+6516,Plexus lumbosacralis,,Lumbosacral plexus,,,,5,40
+6517,Plexus lumbalis,,Lumbar plexus,,,,5,40
+6520,Rami partis posterioris plexus lumbalis,,Branches of posterior part of lumbar plexus,,,,5,40
+6521,Nervus cutaneus lateralis femoris,Nervus cutaneus femoris lateralis,Lateral femoral cutaneous nerve,,Lateral cutaneous nerve of thigh,Nervus cutaneus femoris fibularis,5,40
+6522,Nervus femoralis,,Femoral nerve,,,,5,40
+6524,Rami cutanei anteriores nervi femoralis,Nervi cutanei anteriores femoris,Anterior cutaneous branches of femoral nerve,,Anterior femoral cutaneous nerves; Anterior cutaneous nerves of thigh,Rami cutanei femoris anteriores; Rami cutanei ventrales,5,41
+6525,Nervus saphenus,,Saphenous nerve,,,,5,41
+6526,Ramus infrapatellaris nervi sapheni,,Infrapatellar branch of saphenous nerve,,,,5,41
+6527,Rami cutanei mediales cruris nervi sapheni,Nervi cutanei mediales cruris,Medial crural cutaneous branches of saphenous nerve,,Medial cutaneous nerve of leg; Medial crural cutaneous nerve,Rami cutanei cruris mediales,5,41
+6528,Rami partis anterioris plexus lumbalis,,Branches of anterior part of lumbar plexus,,,,5,41
+6529,Nervus genitofemoralis,,Genitofemoral nerve,,,,5,41
+6530,Ramus genitalis nervi genitofemoralis,,Genital branch of genitofemoral nerve,,,Nervus spermaticus externus,5,41
+6531,Ramus femoralis nervi genitofemoralis,,Femoral branch of genitofemoral nerve,,,Nervus lumboinguinalis,5,41
+6532,Nervus obturatorius,,Obturator nerve,,,,5,41
+6533,Ramus anterior nervi obturatorii,,Anterior branch of obturator nerve,,,Ramus superficialis nervi obturatorii,5,41
+6536,Ramus posterior nervi obturatorii,,Posterior branch of obturator nerve,,,Ramus profundus nervi obturatorii,5,41
+6539,Plexus sacralis,,Sacral plexus,,,Plexus ischiadicus,5,41
+6543,Nervus gluteus superior,,Superior gluteal nerve,,,Nervus glutaeus superior; Nervus glutaeus cranialis,5,41
+6545,Nervus musculi piriformis,,Nerve to piriformis muscle,,,,5,41
+6547,Radix posterior nervi cutanei posterioris femoris,Radix posterior nervi cutanei femoris posterioris,Posterior root of posterior femoral cutaneous nerve,,,,5,41
+6551,Nervus musculi quadrati femoris,,Nerve to quadratus femoris muscle,,,,5,41
+6554,Nervus pudendalis,,Pudendal nerve,,,Nervus pudendus; Plexus pudendus; Plexus pudendalis,5,42
+6564,Radix anterior nervi cutanei posterioris femoris,Radix anterior nervi cutanei femoris posterioris,Anterior root of posterior femoral cutaneous nerve,,,,5,42
+6566,Nervus cutaneus posterior femoris,Nervus cutaneus femoris posterior,Posterior femoral cutaneous nerve,,Posterior cutaneous nerve of thigh,Nervus cutaneus femoris dorsalis,5,42
+6569,Nervus ischiadicus,,Sciatic nerve,,,,5,42
+6571,Nervus fibularis communis,Nervus peroneus communis,Common fibular nerve,,Common peroneal nerve,Nervus peronaeus commune,5,42
+6573,Ramus communicans suralis nervi fibularis communis,,Sural communicating branch of common fibular nerve,,Sural communicating branch of common peroneal nerve,Ramus communicans fibularis; Ramus communicans peroneus,5,42
+6574,Nervus fibularis superficialis,Nervus peroneus superficialis,Superficial fibular nerve,,Superficial peroneal nerve,Nervus peronaeus superficialis,5,42
+6576,Nervus cutaneus medialis dorsalis pedis,Nervus cutaneus dorsalis medialis,Medial dorsal cutaneous nerve of foot,,Medial cutaneous nerve of dorsum of foot,Nervus cutaneus dorsi pedis tibialis,5,42
+6577,Nervus cutaneus intermedius dorsalis pedis,Nervus cutaneus dorsalis intermedius,Intermediate dorsal cutaneous nerve of foot,,Intermediate cutaneous nerve of dorsum of foot,Nervus cutaneus dorsi pedis medius,5,42
+6578,Rami digitales dorsales nervi fibularis superficialis,Nervi digitales dorsales pedis,Dorsal digital branches of superficial fibular nerve,,Dorsal digital nerves of foot,,5,42
+6579,Nervus fibularis profundus,Nervus peroneus profundus,Deep fibular nerve,,Deep peroneal nerve,Nervus peronaeus profundus,5,42
+6580,Rami musculares nervi fibularis profundi,,Muscular branches of deep fibular nerve,,Muscular branches of deep peroneal nerve,,5,42
+6581,Rami digitales dorsales nervi fibularis profundi,Nervi digitales dorsales pedis,Dorsal digital branches of deep fibular nerve,,Dorsal digital nerves of foot,Nervi digitales dorsales hallucis lateralis et digiti secundi medialis,5,43
+6582,Nervus tibialis,,Tibial nerve,,,,5,43
+6585,Nervus cutaneus medialis surae,Nervus cutaneus surae medialis,Medial sural cutaneous nerve,,Medial cutaneous nerve of calf,,5,43
+6586,Nervus suralis,,Sural nerve,,,,5,43
+6590,Nervus plantaris medialis,,Medial plantar nerve,,,Nervus plantaris tibialis,5,43
+6591,Rami digitales plantares communes nervi plantaris medialis,Nervi digitales plantares mediales communes,Common plantar digital branches of medial plantar nerve,,Common medial plantar digital nerves,Nervi digitales plantares communes,5,43
+6592,Rami digitales plantares proprii nervi plantaris medialis,Nervi digitales plantares mediales proprii,Proper plantar digital branches of medial plantar nerve,,Proper medial plantar digital nerves,Nervi digitales plantares proprii,5,43
+6593,Nervus plantaris lateralis,,Lateral plantar nerve,,,Nervus plantaris fibularis,5,43
+6595,Rami digitales plantares communes nervi plantaris lateralis,Nervi digitales plantares laterales communes,Common plantar digital branches of lateral plantar nerve,,Common lateral plantar digital nerves,Nervi digitales plantares communes,5,43
+6596,Rami digitales plantares proprii nervi plantaris lateralis,Nervi digitales plantares laterales proprii,Proper plantar digital branches of lateral plantar nerve,,Proper lateral plantar digital nerves,Nervi digitales plantares proprii,5,43
+6600,Divisio autonomica systematis nervosi peripherici,,Autonomic division of peripheral nervous system,,,Systema nervosum autonomicum; Autonomic nervous system; Systema nervorum sympathicum,5,43
+6601,Pars thoracolumbalis divisionis autonomicae,Pars sympathica divisionis autonomicae,Thoracolumbar part of autonomic division,,Sympathetic part of autonomic division,Thoracolumbar outflow; Sympathetic nervous system; Systema nervosum sympathicum,5,43
+6602,Truncus sympathicus,,Sympathetic trunk,,,Sympathetic chain,5,43
+6606,Ganglia trunci sympathici,,Ganglia of sympathetic trunk,,,,5,43
+6617,Nervi sympathici,,Sympathetic nerves,,,,5,44

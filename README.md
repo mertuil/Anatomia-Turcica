@@ -2,7 +2,7 @@
 
 Tüm vücudu kapsayan, ücretsiz, Türkçe etkileşimli 3B anatomi platformu. Her yapının adı üç dilde gösterilir: Latince (Terminologia Anatomica), Türkçe ve İngilizce. Tıp, diş hekimliği, fizyoterapi ve sağlık bilimleri öğrencileri için hazırlanıyor.
 
-**Durum:** Geliştirme aşamasında, henüz yayında değil. Yayın adresi https://turcica.mertocak.com olacak. İlk dilim (iskelet sahnesi, üç dilli ad kartı, "Göster" quizi) depoda kuruludur ve iskelet Latince ve İngilizce adlarıyla seçilebilir; Türkçe adlar ve kart metinleri onay bekler. Öbür sistemler eklenmektedir.
+**Durum:** Geliştirme aşamasında, henüz yayında değil. Yayın adresi https://turcica.mertocak.com olacak. Depoda iskelet, eklemler ve bağlar, kaslar, dolaşım (kalp, arterler, venler), lenf sistemi ve beyinle birlikte sinir sistemi kuruludur; yapılar Latince ve İngilizce adlarıyla seçilebilir. Katman paneli (sistemler, alt katmanlar, saydamlık), üç dilli ad kartı ve sahnedeki yapılardan soran "Göster" quizi çalışır. Türkçe adlar ve kart metinleri onay bekler. Öbür sistemler ve keşif araçları eklenmektedir.
 
 ## Hedeflenen içerik
 
@@ -20,7 +20,7 @@ Platform eğitim amaçlıdır; tanı ve tedavi kararlarında kullanılamaz.
 |---|---|
 | `site/` | Sayfanın kendisi: kod ve arayüz (`js/`, `css/`), veri (`veri/`: yapılar, adlar, kartlar), modeller (`modeller/`), three.js (`kitaplik/`) |
 | `sema/` | Veri şemaları ve örnek kayıtlar |
-| `veri-hatti/` | Model ve terim verisini üreten betikler, yapı, eşleme ve terim tabloları, kullanılan kaynak sürümleri |
+| `veri-hatti/` | Model ve terim verisini üreten betikler ve kural dosyaları, yapı, eşleme ve terim tabloları, kullanılan kaynak sürümleri |
 | `sinama/` | Sınamalar |
 | `tipler/` | Tip denetimi için bildirimler (yalnız geliştirme) |
 | `belgeler/` | Kararlar, yol haritası, ilk dilim planı, veri şeması, veri hattı, yayın, ad onay tablosu |

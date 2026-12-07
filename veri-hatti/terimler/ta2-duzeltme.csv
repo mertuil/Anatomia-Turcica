@@ -94,8 +94,6 @@ ta2,alan,zanatomy,fipat,fark
 5150,la,Systema lymphoidea,Organa lymphoidea primaria,yazim
 5150,en,Lymphoid system,Primary lymphoid organs,yazim
 5159,la,Lien,Splen,esanlamli
-5205,la,Nodi parotidei intraglandulares,Nodi intraglandulares,yazim
-5205,en,Intraglandular parotid nodes,Intraglandular nodes,yazim
 5222,la,Nodi paratrachéales colli,Nodi paratracheales colli,yazim
 5223,la,Nodi cervicales latérales,Nodi cervicales laterales,yazim
 5224,la,Nodi cervicales latérales superficiales,Nodi cervicales laterales superficiales,yazim
@@ -110,16 +108,43 @@ ta2,alan,zanatomy,fipat,fark
 5265,la,Nodi lymphoideipulmonales,Nodi lymphoidei pulmonales,yazim
 5269,la,Nodi lymphoideiparietaies abdominis,Nodi lymphoidei parietales abdominis,yazim
 5271,la,Nodi aortici latérales,Nodi aortici laterales,yazim
-5273,en,Retro-aortic nodes,Retroaortic nodes,yazim
 5276,la,Nodi cavales latérales,Nodi cavales laterales,yazim
 5281,la,Nodi lymphoidei visceraies abdominis,Nodi lymphoidei viscerales abdominis,yazim
 5283,la,Nodi gastrici dextri caudales,Nodi gastrici dextri,yazim
 5292,la,Nodi pancreatic,Nodi pancreatici,yazim
-5304,la,Nodi mesenterici superiores centrales,Nodi superiores centrales,yazim
-5309,la,Nodi mesenterici superiores paracolici,Nodi mesenterici superiories paracolici,yazim
 5318,la,Nodi lymphoidei pariétales pelvis,Nodi lymphoidei parietales pelvis,yazim
 5322,la,Nodi iliaci communes latérales,Nodi iliaci communes laterales,yazim
 5338,la,Nodi sacrales latérales,Nodi sacrales laterales,yazim
 5339,la,Nodi iymphoidei viscérales,Nodi lymphoidei viscerales pelvis,yazim
 5343,la,Nodi vesicales latérales,Nodi vesicales laterales,yazim
 5349,la,Nodi inguinales superfciales,Nodi inguinales superficiales,yazim
+5674,la,Corpus mammillare,Corpus mamillare,yazim
+5856,la,Trucus encephali,Truncus encephali,yazim
+5893,en,Accessory nucleus of oculomotor nerve,Accessory nucleus of oculomotor nucleus,yazim
+6118,la,Tractus reticulospinalis medialis tractus,Tractus reticulospinalis medialis,yazim
+6181,la,Nervus olfactorius (I),Nervus olfactorius,parantez
+6181,en,Olfactory nerve (I),Olfactory nerve,parantez
+6183,la,Nervus opticus (II),Nervus opticus,parantez
+6183,en,Optic nerve (II),Optic nerve,parantez
+6187,la,Nervus oculomotorius (III),Nervus oculomotorius,parantez
+6187,en,Oculomotor nerve (III),Oculomotor nerve,parantez
+6191,la,Nervus trochlearis (IV),Nervus trochlearis,parantez
+6191,en,Trochlear nerve (IV),Trochlear nerve,parantez
+6192,la,Nervus trigeminus (V),Nervus trigeminus,parantez
+6192,en,Trigeminal nerve (V),Trigeminal nerve,parantez
+6283,la,Nervus abducens (VI),Nervus abducens,parantez
+6283,en,Abducens nerve (VI),Abducens nerve,parantez
+6284,la,Nervus facialis (VII),Nervus facialis,parantez
+6284,en,Facial nerve (VII),Facial nerve,parantez
+6307,la,Nervus vestibulocochlearis (VIII),Nervus vestibulocochlearis,parantez
+6307,en,Vestibulocochlear nerve (VIII),Vestibulocochlear nerve,parantez
+6320,la,Nervus glossopharyngeus (IX),Nervus glossopharyngeus,parantez
+6320,en,Glossopharyngeal nerve (IX),Glossopharyngeal nerve,parantez
+6332,la,Nervus vagus (X),Nervus vagus,parantez
+6332,en,Vagus nerve (X),Vagus nerve,parantez
+6352,la,Nervus accessorius (XI),Nervus accessorius,parantez
+6352,en,Accessory nerve (XI),Accessory nerve,parantez
+6357,la,Nervus hypoglossus (XII),Nervus hypoglossus,parantez
+6357,en,Hypoglossal nerve (XII),Hypoglossal nerve,parantez
+6442,la,Nervus cutaneus lateralis posterioris femoris,Nervus cutaneus lateralis superior brachii,yazim
+6564,la,Radix anterior nervi cutanei femoris,Radix anterior nervi cutanei posterioris femoris,yazim

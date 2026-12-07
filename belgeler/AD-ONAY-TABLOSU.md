@@ -2,10 +2,10 @@
 
 Bu dosya `npm run ad-tablosu` ile `site/veri/yapilar.json` ve `site/veri/adlar.json` dosyalarından üretilir; elle düzenlenmez. Düzeltmeler veri dosyalarında yapılır, tablo yeniden üretilir.
 
-**Durum:** 1441 kayıt (1266 yapı, 175 grup başlığı).
+**Durum:** 1791 kayıt (1569 yapı, 222 grup başlığı).
 
-- Latince ve İngilizce ad: 1330 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 111 kayıt kalıpla kuruldu.
-- Türkçe ad: 0 onaylı, 175 taslak, 1266 kayıtta henüz yok.
+- Latince ve İngilizce ad: 1680 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 111 kayıt kalıpla kuruldu.
+- Türkçe ad: 0 onaylı, 175 taslak, 1616 kayıtta henüz yok.
 
 ## Neye bakılacak
 
@@ -1440,7 +1440,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1299 | `splen` | Organ | 5159 | Splen | Spleen |  | LA: Lien |  |
 | 1300 | `anulus_lymphoideus_pharyngis` | Grup | 5178 | Anulus lymphoideus pharyngis | Pharyngeal lymphoid ring |  |  |  |
 | 1301 | `tonsilla_palatina` | Organ, çift | 2853 | Tonsilla palatina | Palatine tonsil |  |  |  |
-| 1302 | `nodi_lymphoidei` | Grup | 5191 | Nodi lymphoidei | Lymph nodes |  | LA: Nodi lymphatici; Lymphonodi |  |
+| 1302 | `nodi_lymphoidei` | Grup | 5191 | Nodi lymphoidei | Lymph nodes |  | LA: Nodi lymphatici; Lymphonodi · EN: Lymphatic nodes |  |
 | 1303 | `nodi_lymphoidei_capitis` | Grup | 5198 | Nodi lymphoidei capitis | Lymph nodes of head |  | LA: Nodi lymphatici capitis |  |
 | 1304 | `nodi_occipitales` | Lenf düğümü, çift | 5199 | Nodi occipitales | Occipital nodes |  |  |  |
 | 1305 | `nodi_mastoidei` | Lenf düğümü, çift | 5200 | Nodi mastoidei | Mastoid nodes |  | EN: Postauricular nodes |  |
@@ -1448,7 +1448,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1307 | `nodi_parotidei_profundi` | Lenf düğümü, çift | 5202 | Nodi parotidei profundi | Deep parotid nodes |  |  |  |
 | 1308 | `nodi_preauriculares` | Lenf düğümü, çift | 5203 | Nodi preauriculares | Pre-auricular nodes |  | LA: Nodi praeauriculares · EN: Preauricular nodes |  |
 | 1309 | `nodi_infraauriculares` | Lenf düğümü, çift | 5204 | Nodi infraauriculares | Infra-auricular nodes |  | EN: Infraauricular nodes |  |
-| 1310 | `nodi_intraglandulares` | Lenf düğümü, çift | 5205 | Nodi intraglandulares | Intraglandular nodes |  |  |  |
+| 1310 | `nodi_parotidei_intraglandulares` | Lenf düğümü, çift | 5205 | Nodi parotidei intraglandulares | Intraglandular parotid nodes |  |  |  |
 | 1311 | `nodi_faciales` | Lenf düğümü, çift | 5206 | Nodi faciales | Facial nodes |  |  |  |
 | 1312 | `nodus_bucinatorius` | Lenf düğümü, çift | 5207 | Nodus bucinatorius | Bucinator node |  | LA: Nodus buccinatorius · EN: Buccinator node |  |
 | 1313 | `nodus_nasolabialis` | Lenf düğümü, çift | 5208 | Nodus nasolabialis | Nasolabial node |  |  |  |
@@ -1505,7 +1505,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1364 | `nodi_lumbales_sinistri` | Lenf düğümü | 5270 | Nodi lumbales sinistri | Left lumbar nodes |  |  |  |
 | 1365 | `nodi_aortici_laterales` | Lenf düğümü | 5271 | Nodi aortici laterales | Lateral aortic nodes |  |  |  |
 | 1366 | `nodi_preaortici` | Lenf düğümü | 5272 | Nodi preaortici | Pre-aortic nodes |  | LA: Nodi praeaortici · EN: Preaortic nodes |  |
-| 1367 | `nodi_retroaortici` | Lenf düğümü | 5273 | Nodi retroaortici | Retroaortic nodes |  | LA: Nodi postaortici · EN: Postaortic nodes |  |
+| 1367 | `nodi_retroaortici` | Lenf düğümü | 5273 | Nodi retroaortici | Retro-aortic nodes |  | LA: Nodi postaortici · EN: Retroaortic nodes; Postaortic nodes |  |
 | 1368 | `nodi_lumbales_dextri` | Lenf düğümü | 5275 | Nodi lumbales dextri | Right lumbar nodes |  |  |  |
 | 1369 | `nodi_cavales_laterales` | Lenf düğümü | 5276 | Nodi cavales laterales | Lateral caval nodes |  |  |  |
 | 1370 | `nodi_precavales` | Lenf düğümü | 5277 | Nodi precavales | Precaval nodes |  | LA: Nodi praecavales |  |
@@ -1531,7 +1531,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1390 | `nodus_cysticus` | Lenf düğümü | 5300 | Nodus cysticus | Cystic node |  |  |  |
 | 1391 | `nodi_mesenterici_superiores` | Lenf düğümü | 5302 | Nodi mesenterici superiores | Superior mesenteric nodes |  |  |  |
 | 1392 | `nodi_juxtaintestinales` | Lenf düğümü | 5303 | Nodi juxtaintestinales | Juxta-intestinal mesenteric nodes |  | EN: Juxtaintestinal mesenteric nodes |  |
-| 1393 | `nodi_superiores_centrales` | Lenf düğümü | 5304 | Nodi superiores centrales | Central superior mesenteric nodes |  |  |  |
+| 1393 | `nodi_mesenterici_superiores_centrales` | Lenf düğümü | 5304 | Nodi mesenterici superiores centrales | Central superior mesenteric nodes |  |  |  |
 | 1394 | `nodi_ileocolici` | Lenf düğümü | 5305 | Nodi ileocolici | Ileocolic nodes |  |  |  |
 | 1395 | `nodi_precaecales` | Lenf düğümü | 5306 | Nodi precaecales | Precaecal nodes |  | LA: Nodi praecaecales · EN: Prececal nodes |  |
 | 1396 | `nodi_retrocaecales` | Lenf düğümü | 5307 | Nodi retrocaecales | Retrocaecal nodes |  | EN: Retrocecal nodes |  |
@@ -1580,3 +1580,358 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1439 | `nodus_tibialis_anterior` | Lenf düğümü, çift | 5360 | Nodus tibialis anterior | Anterior tibial node |  |  |  |
 | 1440 | `nodus_tibialis_posterior` | Lenf düğümü, çift | 5361 | Nodus tibialis posterior | Posterior tibial node |  |  |  |
 | 1441 | `nodus_fibularis` | Lenf düğümü, çift | 5362 | Nodus fibularis | Fibular node |  | LA: Nodus peroneus · EN: Peroneal node |  |
+
+## Systema nervosum
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1442 | `systema_nervosum` | Grup | 5363 | Systema nervosum | Nervous system |  |  |  |
+| 1443 | `systema_nervosum_centrale` | Grup | 5364 | Systema nervosum centrale | Central nervous system |  | LA: Pars centralis systematis nervosi |  |
+| 1444 | `meninges` | Grup | 5369 | Meninges | Meninges |  |  |  |
+| 1445 | `dura` | Grup | 5370 | Dura | Dura |  | LA: Dura mater; Pachymeninx · EN: Dura mater; Pachymeninx |  |
+| 1446 | `dura_cranialis` | Grup | 5371 | Dura cranialis | Cranial dura |  | LA: Dura mater cranialis · EN: Cranial dura mater |  |
+| 1447 | `falx_cerebri` | Zar | 5374 | Falx cerebri | Falx cerebri |  | EN: Cerebral falx |  |
+| 1448 | `tentorium_cerebelli` | Zar | 5375 | Tentorium cerebelli | Tentorium cerebelli |  | EN: Cerebellar tentorium |  |
+| 1449 | `dura_spinalis` | Zar | 5382 | Dura spinalis | Spinal dura |  | LA: Dura mater spinalis · EN: Spinal dura mater |  |
+| 1450 | `leptomeninges` | Grup | 5385 | Leptomeninges | Leptomeninges |  |  |  |
+| 1451 | `pia` | Grup | 5405 | Pia | Pia |  | LA: Pia mater · EN: Pia mater |  |
+| 1452 | `pia_cranialis` | Grup | 5406 | Pia cranialis | Cranial pia |  | LA: Pia mater cranialis · EN: Cranial pia mater |  |
+| 1453 | `plexus_chorioideus` | Zar, çift | 5409 | Plexus chorioideus | Choroid plexus |  | LA: Plexus choroideus |  |
+| 1454 | `encephalon` | Organ | 5415 | Encephalon | Brain |  |  |  |
+| 1455 | `cerebrum` | Organ bölümü | 5416 | Cerebrum | Cerebrum |  | LA: Prosencephalon · EN: Forebrain |  |
+| 1456 | `telencephalon` | Organ bölümü | 5430 | Telencephalon | Telencephalon |  |  |  |
+| 1457 | `sulci_interlobares` | Grup | 5434 | Sulci interlobares | Interlobar sulci |  |  |  |
+| 1458 | `sulcus_centralis` | Organ bölümü, çift | 5435 | Sulcus centralis | Central sulcus |  |  |  |
+| 1459 | `sulcus_parietooccipitalis` | Organ bölümü, çift | 5437 | Sulcus parietooccipitalis | Parieto-occipital sulcus |  | EN: Parietooccipital sulcus |  |
+| 1460 | `sulcus_subparietalis` | Organ bölümü, çift | 5441 | Sulcus subparietalis | Subparietal sulcus |  |  |  |
+| 1461 | `sulcus_collateralis` | Organ bölümü, çift | 5442 | Sulcus collateralis | Collateral sulcus |  |  |  |
+| 1462 | `sulcus_circularis_insulae` | Organ bölümü, çift | 5444 | Sulcus circularis insulae | Circular sulcus of insula |  |  |  |
+| 1463 | `lobulus_parietalis_inferior` | Organ bölümü, çift | 5471 | Lobulus parietalis inferior | Inferior parietal lobule |  |  |  |
+| 1464 | `ramus_posterior_sulci_lateralis` | Organ bölümü, çift | 5474 | Ramus posterior sulci lateralis | Posterior ramus of lateral sulcus |  |  |  |
+| 1465 | `lobus_frontalis` | Organ bölümü, çift | 5445 | Lobus frontalis | Frontal lobe |  |  |  |
+| 1466 | `polus_frontalis` | Organ bölümü, çift | 5419 | Polus frontalis | Frontal pole |  |  |  |
+| 1467 | `pars_orbitalis_gyri_frontalis_inferioris` | Organ bölümü, çift | 5448 | Pars orbitalis gyri frontalis inferioris | Orbital part of inferior frontal gyrus |  |  |  |
+| 1468 | `ramus_anterior_sulci_lateralis` | Organ bölümü, çift | 5449 | Ramus anterior sulci lateralis | Anterior ramus of lateral sulcus |  |  |  |
+| 1469 | `pars_triangularis_gyri_frontalis_inferioris` | Organ bölümü, çift | 5450 | Pars triangularis gyri frontalis inferioris | Triangular part of inferior frontal gyrus |  |  |  |
+| 1470 | `ramus_ascendens_sulci_lateralis` | Organ bölümü, çift | 5451 | Ramus ascendens sulci lateralis | Ascending ramus of lateral sulcus |  |  |  |
+| 1471 | `pars_opercularis_gyri_frontalis_inferioris` | Organ bölümü, çift | 5452 | Pars opercularis gyri frontalis inferioris | Opercular part of inferior frontal gyrus |  |  |  |
+| 1472 | `sulcus_frontalis_inferior` | Organ bölümü, çift | 5453 | Sulcus frontalis inferior | Inferior frontal sulcus |  |  |  |
+| 1473 | `gyrus_frontalis_medius` | Organ bölümü, çift | 5454 | Gyrus frontalis medius | Middle frontal gyrus |  |  |  |
+| 1474 | `sulcus_frontalis_superior` | Organ bölümü, çift | 5455 | Sulcus frontalis superior | Superior frontal sulcus |  |  |  |
+| 1475 | `gyrus_frontalis_superior` | Organ bölümü, çift | 5456 | Gyrus frontalis superior | Superior frontal gyrus |  |  |  |
+| 1476 | `sulcus_precentralis` | Organ bölümü, çift | 5457 | Sulcus precentralis | Precentral sulcus |  | LA: Sulcus praecentralis |  |
+| 1477 | `gyrus_precentralis` | Organ bölümü, çift | 5458 | Gyrus precentralis | Precentral gyrus |  | LA: Gyrus praecentralis |  |
+| 1478 | `sulcus_paracentralis` | Organ bölümü, çift | 5460 | Sulcus paracentralis | Paracentral sulcus |  |  |  |
+| 1479 | `gyrus_rectus` | Organ bölümü, çift | 5462 | Gyrus rectus | Straight gyrus |  |  |  |
+| 1480 | `sulcus_olfactorius` | Organ bölümü, çift | 5463 | Sulcus olfactorius | Olfactory sulcus |  |  |  |
+| 1481 | `gyri_orbitales` | Organ bölümü, çift | 5464 | Gyri orbitales | Orbital gyri |  |  |  |
+| 1482 | `sulci_orbitales` | Organ bölümü, çift | 5465 | Sulci orbitales | Orbital sulci |  |  |  |
+| 1483 | `lobulus_paracentralis` | Organ bölümü, çift | 5466 | Lobulus paracentralis | Paracentral lobule |  |  |  |
+| 1484 | `lobus_parietalis` | Organ bölümü, çift | 5467 | Lobus parietalis | Parietal lobe |  |  |  |
+| 1485 | `gyrus_postcentralis` | Organ bölümü, çift | 5469 | Gyrus postcentralis | Postcentral gyrus |  |  |  |
+| 1486 | `sulcus_postcentralis` | Organ bölümü, çift | 5470 | Sulcus postcentralis | Postcentral sulcus |  |  |  |
+| 1487 | `gyrus_angularis` | Organ bölümü, çift | 5472 | Gyrus angularis | Angular gyrus |  |  |  |
+| 1488 | `gyrus_supramarginalis` | Organ bölümü, çift | 5473 | Gyrus supramarginalis | Supramarginal gyrus |  |  |  |
+| 1489 | `sulcus_intraparietalis` | Organ bölümü, çift | 5475 | Sulcus intraparietalis | Intraparietal sulcus |  |  |  |
+| 1490 | `lobulus_parietalis_superior` | Organ bölümü, çift | 5476 | Lobulus parietalis superior | Superior parietal lobule |  |  |  |
+| 1491 | `precuneus` | Organ bölümü, çift | 5479 | Precuneus | Precuneus |  | LA: Praecuneus |  |
+| 1492 | `lobus_occipitalis` | Organ bölümü, çift | 5480 | Lobus occipitalis | Occipital lobe |  |  |  |
+| 1493 | `polus_occipitalis` | Organ bölümü, çift | 5421 | Polus occipitalis | Occipital pole |  |  |  |
+| 1494 | `gyri_occipitales_superiores` | Organ bölümü, çift | 5481 | Gyri occipitales superiores | Superior occipital gyri |  |  |  |
+| 1495 | `gyri_occipitales_laterales` | Organ bölümü, çift | 5482 | Gyri occipitales laterales | Lateral occipital gyri |  |  |  |
+| 1496 | `sulcus_lunatus` | Organ bölümü, çift | 5483 | Sulcus lunatus | Lunate sulcus |  |  |  |
+| 1497 | `sulcus_occipitalis_transversus` | Organ bölümü, çift | 5484 | Sulcus occipitalis transversus | Transverse occipital sulcus |  |  |  |
+| 1498 | `cuneus` | Organ bölümü, çift | 5485 | Cuneus | Cuneus |  |  |  |
+| 1499 | `sulcus_calcarinus` | Organ bölümü, çift | 5486 | Sulcus calcarinus | Calcarine sulcus |  |  |  |
+| 1500 | `gyrus_lingualis` | Organ bölümü, çift | 5487 | Gyrus lingualis | Lingual gyrus |  |  |  |
+| 1501 | `lobus_temporalis` | Organ bölümü, çift | 5488 | Lobus temporalis | Temporal lobe |  |  |  |
+| 1502 | `polus_temporalis` | Organ bölümü, çift | 5420 | Polus temporalis | Temporal pole |  |  |  |
+| 1503 | `gyrus_temporalis_superior` | Organ bölümü, çift | 5489 | Gyrus temporalis superior | Superior temporal gyrus |  |  |  |
+| 1504 | `gyri_temporales_transversi` | Organ bölümü, çift | 5491 | Gyri temporales transversi | Transverse temporal gyri |  |  |  |
+| 1505 | `planum_temporale` | Organ bölümü, çift | 5493 | Planum temporale | Temporal plane |  |  |  |
+| 1506 | `sulcus_temporalis_superior` | Organ bölümü, çift | 5494 | Sulcus temporalis superior | Superior temporal sulcus |  |  |  |
+| 1507 | `gyrus_temporalis_medius` | Organ bölümü, çift | 5495 | Gyrus temporalis medius | Middle temporal gyrus |  |  |  |
+| 1508 | `sulcus_temporalis_inferior` | Organ bölümü, çift | 5496 | Sulcus temporalis inferior | Inferior temporal sulcus |  |  |  |
+| 1509 | `gyrus_temporalis_inferior` | Organ bölümü, çift | 5497 | Gyrus temporalis inferior | Inferior temporal gyrus |  |  |  |
+| 1510 | `sulcus_occipitotemporalis` | Organ bölümü, çift | 5498 | Sulcus occipitotemporalis | Occipitotemporal sulcus |  |  |  |
+| 1511 | `gyrus_occipitotemporalis_lateralis` | Organ bölümü, çift | 5500 | Gyrus occipitotemporalis lateralis | Lateral occipitotemporal gyrus |  |  |  |
+| 1512 | `gyrus_occipitotemporalis_medialis` | Organ bölümü, çift | 5501 | Gyrus occipitotemporalis medialis | Medial occipitotemporal gyrus |  |  |  |
+| 1513 | `lobus_limbicus` | Organ bölümü, çift | 5507 | Lobus limbicus | Limbic lobe |  |  |  |
+| 1514 | `ramus_marginalis_sulci_cinguli` | Organ bölümü, çift | 5478 | Ramus marginalis sulci cinguli | Marginal branch of cingulate sulcus |  | LA: Sulcus marginalis |  |
+| 1515 | `gyrus_cinguli` | Organ bölümü, çift | 5513 | Gyrus cinguli | Cingulate gyrus |  |  |  |
+| 1516 | `hippocampus` | Organ bölümü, çift | 5518 | Hippocampus | Hippocampus |  | EN: Hippocampal formation |  |
+| 1517 | `pars_basalis_telencephali` | Grup | 5536 | Pars basalis telencephali | Basal forebrain |  |  |  |
+| 1518 | `nuclei_septales` | Organ bölümü | 5548 | Nuclei septales | Septal nuclei |  |  |  |
+| 1519 | `corpus_amygdaloideum` | Organ bölümü, çift | 5549 | Corpus amygdaloideum | Amygdaloid body |  | LA: Amygdala · EN: Amygdaloid complex; Amygdala |  |
+| 1520 | `corpus_striatum` | Grup | 5559 | Corpus striatum | Corpus striatum |  | LA: Nuclei basales telencephali · EN: Basal nuclei of telencephalon |  |
+| 1521 | `striatum_dorsale` | Grup | 5560 | Striatum dorsale | Dorsal striatum |  |  |  |
+| 1522 | `nucleus_caudatus` | Organ bölümü, çift | 5561 | Nucleus caudatus | Caudate nucleus |  |  |  |
+| 1523 | `putamen` | Organ bölümü, çift | 5566 | Putamen | Putamen |  |  |  |
+| 1524 | `nucleus_lentiformis` | Organ bölümü, çift | 5567 | Nucleus lentiformis | Lentiform nucleus |  | EN: Lenticular nucleus |  |
+| 1525 | `globus_pallidus` | Organ bölümü, çift | 5569 | Globus pallidus | Globus pallidus |  | LA: Pallidum dorsale · EN: Dorsal pallidum |  |
+| 1526 | `substantia_alba_telencephali` | Organ bölümü, çift | 5573 | Substantia alba telencephali | White matter of telencephalon |  |  |  |
+| 1527 | `stria_terminalis` | Organ bölümü, çift | 5592 | Stria terminalis | Stria terminalis |  |  |  |
+| 1528 | `fibrae_commissurales_telencephali` | Grup | 5603 | Fibrae commissurales telencephali | Commissural fibres of telencephalon |  | EN: Commissural fibers of telencephalon |  |
+| 1529 | `corpus_callosum` | Organ bölümü | 5604 | Corpus callosum | Corpus callosum |  |  |  |
+| 1530 | `commissura_anterior` | Organ bölümü | 5613 | Commissura anterior | Anterior commissure |  |  |  |
+| 1531 | `commissura_hippocampi` | Organ bölümü | 5616 | Commissura hippocampi | Hippocampal commissure |  | LA: Commissura fornicis · EN: Commissure of fornix |  |
+| 1532 | `fibrae_projectionis_telencephali` | Grup | 5617 | Fibrae projectionis telencephali | Projection fibres of telencephalon |  | EN: Projection fibers of telencephalon |  |
+| 1533 | `fornix` | Organ bölümü, çift | 5633 | Fornix | Fornix |  |  |  |
+| 1534 | `ventriculus_lateralis` | Organ bölümü, çift | 5639 | Ventriculus lateralis | Lateral ventricle |  |  |  |
+| 1535 | `parietes_ventriculi_lateralis` | Grup | 5646 | Parietes ventriculi lateralis | Walls of lateral ventricle |  |  |  |
+| 1536 | `septum_pellucidum` | Organ bölümü | 5647 | Septum pellucidum | Septum pellucidum |  |  |  |
+| 1537 | `diencephalon` | Organ bölümü | 5661 | Diencephalon | Diencephalon |  |  |  |
+| 1538 | `habenula` | Organ bölümü | 5662 | Habenula | Habenula |  |  |  |
+| 1539 | `corpus_geniculatum_laterale` | Organ bölümü, çift | 5666 | Corpus geniculatum laterale | Lateral geniculate body |  |  |  |
+| 1540 | `corpus_geniculatum_mediale` | Organ bölümü, çift | 5667 | Corpus geniculatum mediale | Medial geniculate body |  |  |  |
+| 1541 | `chiasma_opticum` | Organ bölümü, çift | 5668 | Chiasma opticum | Optic chiasm |  | EN: Optic chiasma |  |
+| 1542 | `tractus_opticus` | Organ bölümü, çift | 5669 | Tractus opticus | Optic tract |  |  |  |
+| 1543 | `corpus_mamillare` | Organ bölümü, çift | 5674 | Corpus mamillare | Mamillary body |  | EN: Mammillary body |  |
+| 1544 | `thalamus` | Organ bölümü, çift | 5678 | Thalamus | Thalamus |  | LA: Thalamus dorsalis · EN: Dorsal thalamus |  |
+| 1545 | `hypothalamus` | Organ bölümü | 5714 | Hypothalamus | Hypothalamus |  |  |  |
+| 1546 | `substantia_alba_diencephali` | Grup | 5746 | Substantia alba diencephali | White matter of diencephalon |  |  |  |
+| 1547 | `stria_medullaris_thalami` | Organ bölümü, çift | 5747 | Stria medullaris thalami | Stria medullaris thalami |  |  |  |
+| 1548 | `commissura_posterior` | Organ bölümü | 5749 | Commissura posterior | Posterior commissure |  |  |  |
+| 1549 | `ventriculus_tertius` | Organ bölümü | 5769 | Ventriculus tertius | Third ventricle |  |  |  |
+| 1550 | `cerebellum` | Organ bölümü | 5788 | Cerebellum | Cerebellum |  |  |  |
+| 1551 | `ala_lobuli_centralis` | Organ bölümü, çift | 5805 | Ala lobuli centralis | Wing of central lobule |  |  |  |
+| 1552 | `lobulus_quadrangularis_anterior` | Organ bölümü, çift | 5808 | Lobulus quadrangularis anterior | Anterior quadrangular lobule |  |  |  |
+| 1553 | `lobulus_quadrangularis_posterior` | Organ bölümü, çift | 5811 | Lobulus quadrangularis posterior | Posterior quadrangular lobule |  | LA: Lobulus VI hemisphaerii cerebelli; Lobulus simplex · EN: Lobule VI of cerebellar hemisphere; Simple lobule |  |
+| 1554 | `lobulus_semilunaris_superior` | Organ bölümü, çift | 5813 | Lobulus semilunaris superior | Superior semilunar lobule |  | LA: Crus I lobuli ansiformis · EN: Crus I of ansiform lobule |  |
+| 1555 | `lobulus_semilunaris_inferior` | Organ bölümü, çift | 5814 | Lobulus semilunaris inferior | Inferior semilunar lobule |  | LA: Crus II lobuli ansiformis · EN: Crus II of ansiform lobule |  |
+| 1556 | `lobulus_gracilis` | Organ bölümü, çift | 5815 | Lobulus gracilis | Gracile lobule |  | LA: Lobulus VIIB hemisphaerii cerebelli; Lobulus paramedianus · EN: Lobule VIIB of cerebellar hemisphere; Paramedian lobule |  |
+| 1557 | `lobulus_biventer` | Organ bölümü, çift | 5816 | Lobulus biventer | Biventral lobule |  | LA: Lobulus VIII hemisphaerii cerebelli · EN: Lobule VIII of cerebellar hemisphere |  |
+| 1558 | `tonsilla_cerebelli` | Organ bölümü, çift | 5817 | Tonsilla cerebelli | Tonsil of cerebellum |  | LA: Lobulus IX hemisphaerii cerebelli · EN: Lobule IX of cerebellar hemisphere |  |
+| 1559 | `flocculus` | Organ bölümü, çift | 5818 | Flocculus | Flocculus |  | LA: Lobulus X hemisphaerii cerebelli · EN: Lobule X of cerebellar hemisphere |  |
+| 1560 | `lingula_cerebelli` | Organ bölümü | 5820 | Lingula cerebelli | Lingula of cerebellum |  | LA: Lobulus I vermis · EN: Lobule I of vermis |  |
+| 1561 | `lobulus_centralis_vermis` | Organ bölümü | 5821 | Lobulus centralis vermis | Central lobule |  |  |  |
+| 1562 | `culmen` | Organ bölümü | 5824 | Culmen | Culmen |  |  |  |
+| 1563 | `declive` | Organ bölümü | 5827 | Declive | Declive |  | LA: Lobulus VI vermis · EN: Lobule VI of vermis |  |
+| 1564 | `folium_vermis` | Organ bölümü | 5828 | Folium vermis | Folium of vermis |  | LA: Lobulus VIIA vermis · EN: Lobule VIIA of vermis |  |
+| 1565 | `tuber_vermis` | Organ bölümü | 5829 | Tuber vermis | Tuber of vermis |  | LA: Lobulus VIIB vermis · EN: Lobule VIIB of vermis |  |
+| 1566 | `pyramis_vermis` | Organ bölümü | 5830 | Pyramis vermis | Pyramis of vermis |  | LA: Lobulus VIII vermis · EN: Lobule VIII of vermis |  |
+| 1567 | `uvula_vermis` | Organ bölümü | 5831 | Uvula vermis | Uvula of vermis |  | LA: Lobulus IX vermis · EN: Lobule IX of vermis |  |
+| 1568 | `nodulus_vermis` | Organ bölümü | 5832 | Nodulus vermis | Nodule of vermis |  | LA: Lobulus X vermis · EN: Lobule X of vermis |  |
+| 1569 | `pedunculus_flocculi` | Organ bölümü, çift | 5844 | Pedunculus flocculi | Peduncle of flocculus |  |  |  |
+| 1570 | `pedunculus_cerebellaris_superior` | Organ bölümü, çift | 5846 | Pedunculus cerebellaris superior | Superior cerebellar peduncle |  |  |  |
+| 1571 | `truncus_encephali` | Organ bölümü | 5856 | Truncus encephali | Brainstem |  | LA: Truncus encephalicus |  |
+| 1572 | `mesencephalon` | Organ bölümü | 5874 | Mesencephalon | Midbrain |  |  |  |
+| 1573 | `fossa_interpeduncularis` | Organ bölümü | 5875 | Fossa interpeduncularis | Interpeduncular fossa |  |  |  |
+| 1574 | `pedunculus_cerebri` | Grup | 5878 | Pedunculus cerebri | Cerebral peduncle |  |  |  |
+| 1575 | `basis_pedunculi` | Organ bölümü, çift | 5879 | Basis pedunculi | Base of peduncle |  | LA: Pars anterior pedunculi cerebri |  |
+| 1576 | `tegmentum_mesencephali` | Grup | 5885 | Tegmentum mesencephali | Tegmentum of midbrain |  | LA: Pars posterior pedunculi cerebri · EN: Mesencephalic tegmentum |  |
+| 1577 | `substantia_grisea_tegmenti_mesencephali` | Grup | 5886 | Substantia grisea tegmenti mesencephali | Grey matter of tegmentum of midbrain |  | EN: Gray matter of tegmentum of midbrain |  |
+| 1578 | `nucleus_nervi_trochlearis` | Organ bölümü, çift | 5890 | Nucleus nervi trochlearis | Nucleus of trochlear nerve |  | EN: Trochlear nucleus |  |
+| 1579 | `complexus_oculomotorius` | Grup | 5891 | Complexus oculomotorius | Oculomotor complex |  |  |  |
+| 1580 | `nucleus_nervi_oculomotorius` | Organ bölümü, çift | 5892 | Nucleus nervi oculomotorius | Nucleus of oculomotor nerve |  | LA: Nucleus principalis nervi oculomotorius · EN: Oculomotor nucleus |  |
+| 1581 | `nucleus_accessorius_nervi_oculomotorii` | Organ bölümü, çift | 5893 | Nucleus accessorius nervi oculomotorii | Accessory nucleus of oculomotor nerve |  | EN: Accessory oculomotor nucleus |  |
+| 1582 | `nucleus_ruber` | Organ bölümü, çift | 5898 | Nucleus ruber | Red nucleus |  |  |  |
+| 1583 | `structurae_centrales_mesencephali` | Grup | 5908 | Structurae centrales mesencephali | Central mesencephalic structures |  | EN: Central stuctures of midbrain |  |
+| 1584 | `aquaeductus_mesencephali` | Organ bölümü | 5910 | Aquaeductus mesencephali | Aqueduct of midbrain |  | LA: Aqueductus mesencephali; Aquaeductus cerebri; Aqueductus cerebri · EN: Cerebral aqueduct |  |
+| 1585 | `tectum_mesencephali` | Grup | 5911 | Tectum mesencephali | Tectum of midbrain |  | LA: Lamina tecti; Lamina quadrigemina · EN: Tectal plate; Quadrigeminal plate |  |
+| 1586 | `colliculus_superior` | Organ bölümü, çift | 5912 | Colliculus superior | Superior colliculus |  |  |  |
+| 1587 | `colliculus_inferior` | Organ bölümü, çift | 5916 | Colliculus inferior | Inferior colliculus |  |  |  |
+| 1588 | `pons` | Organ bölümü | 5921 | Pons | Pons |  |  |  |
+| 1589 | `tegmentum_pontis` | Grup | 5929 | Tegmentum pontis | Tegmentum of pons |  | LA: Pars dorsalis pontis · EN: Pontine tegmentum |  |
+| 1590 | `substantia_grisea_tegmenti_pontis` | Grup | 5930 | Substantia grisea tegmenti pontis | Grey matter of pontine tegmentum |  | EN: Gray matter of pontine tegmentum |  |
+| 1591 | `nuclei_vestibulares` | Organ bölümü, çift | 5933 | Nuclei vestibulares | Vestibular nuclei |  |  |  |
+| 1592 | `nucleus_nervi_facialis` | Organ bölümü, çift | 5939 | Nucleus nervi facialis | Motor nucleus of facial nerve |  | EN: Nucleus of facial nerve; Facial nucleus |  |
+| 1593 | `nucleus_nervi_abducentis` | Organ bölümü, çift | 5941 | Nucleus nervi abducentis | Nucleus of abducens nerve |  | EN: Abducens nucleus |  |
+| 1594 | `nucleus_salivatorius_superior` | Organ bölümü, çift | 5942 | Nucleus salivatorius superior | Superior salivatory nucleus |  |  |  |
+| 1595 | `ventriculus_quartus` | Organ bölümü | 5966 | Ventriculus quartus | Fourth ventricle |  |  |  |
+| 1596 | `medulla_oblongata` | Organ bölümü | 5983 | Medulla oblongata | Medulla oblongata |  | LA: Myelencephalon; Bulbus · EN: Myelencephalon; Bulb |  |
+| 1597 | `pyramis_medullae_oblongatae` | Organ bölümü, çift | 5985 | Pyramis medullae oblongatae | Pyramid of medulla oblongata |  | LA: Pyramis bulbi |  |
+| 1598 | `oliva` | Organ bölümü, çift | 5988 | Oliva | Olive |  |  |  |
+| 1599 | `nucleus_cochlearis_anterior` | Organ bölümü, çift | 6006 | Nucleus cochlearis anterior | Anterior cochlear nucleus |  | EN: Ventral cochlear nucleus |  |
+| 1600 | `nucleus_cochlearis_posterior` | Organ bölümü, çift | 6007 | Nucleus cochlearis posterior | Posterior cochlear nucleus |  | EN: Dorsal cochlear nucleus |  |
+| 1601 | `nucleus_nervi_hypoglossi` | Organ bölümü, çift | 6010 | Nucleus nervi hypoglossi | Nucleus of hypoglossal nerve |  | EN: Hypoglossal nucleus |  |
+| 1602 | `nucleus_ambiguus` | Organ bölümü, çift | 6011 | Nucleus ambiguus | Nucleus ambiguus |  |  |  |
+| 1603 | `nucleus_posterior_nervi_vagi` | Organ bölümü, çift | 6013 | Nucleus posterior nervi vagi | Posterior nucleus of vagus nerve |  | LA: Nucleus dorsalis nervi vagi; Nucleus vagalis dorsalis · EN: Dorsal nucleus of vagus nerve; Dorsal vagal nucleus |  |
+| 1604 | `nucleus_salivatorius_inferior` | Organ bölümü, çift | 6014 | Nucleus salivatorius inferior | Inferior salivatory nucleus |  |  |  |
+| 1605 | `medulla_spinalis` | Organ | 6049 | Medulla spinalis | Spinal cord |  |  |  |
+| 1606 | `substantia_grisea_medullae_spinalis` | Grup | 6063 | Substantia grisea medullae spinalis | Grey matter of spinal cord |  | LA: Columnae griseae medullae spinalis · EN: Gray matter of spinal cord; Grey columns of spinal cord; Gray columns of spinal cord |  |
+| 1607 | `cornu_posterius_medullae_spinalis` | Organ bölümü | 6064 | Cornu posterius medullae spinalis | Posterior horn of spinal cord |  | LA: Columna grisea posterior · EN: Dorsal horn of spinal cord |  |
+| 1608 | `nucleus_proprius` | Organ bölümü | 6068 | Nucleus proprius | Nucleus proprius |  |  |  |
+| 1609 | `processus_reticularis_spinalis` | Organ bölümü | 6071 | Processus reticularis spinalis | Spinal reticular process |  | LA: Formatio reticularis spinalis · EN: Spinal reticular formation |  |
+| 1610 | `zona_intermedia_medullae_spinalis` | Grup | 6072 | Zona intermedia medullae spinalis | Intermediate zone of spinal cord |  | LA: Columna grisea intermedia |  |
+| 1611 | `substantia_intermedia_lateralis` | Organ bölümü | 6075 | Substantia intermedia lateralis | Lateral intermediate substance |  |  |  |
+| 1612 | `nucleus_intermediolateralis` | Organ bölümü | 6078 | Nucleus intermediolateralis | Intermediolateral nucleus |  |  |  |
+| 1613 | `cornu_anterius_medullae_spinalis` | Organ bölümü | 6079 | Cornu anterius medullae spinalis | Anterior horn of spinal cord |  | LA: Columna grisea anterior · EN: Ventral horn of spinal cord |  |
+| 1614 | `nucleus_nervi_accessorii` | Organ bölümü, çift | 6082 | Nucleus nervi accessorii | Nucleus of accessory nerve |  | EN: Accessory nucleus |  |
+| 1615 | `substantia_alba_medullae_spinalis` | Organ bölümü | 6085 | Substantia alba medullae spinalis | White matter of spinal cord |  | EN: White columns of spinal cord |  |
+| 1616 | `funiculus_posterior` | Grup | 6086 | Funiculus posterior | Posterior funiculus |  | EN: Dorsal funiculus |  |
+| 1617 | `fasciculus_proprius_posterior` | Organ bölümü | 6087 | Fasciculus proprius posterior | Posterior fasciculus proprius |  | EN: Dorsal fasciculus proprius |  |
+| 1618 | `fasciculus_gracilis` | Organ bölümü | 6088 | Fasciculus gracilis | Gracile fasciculus |  |  |  |
+| 1619 | `fasciculus_cuneatus` | Organ bölümü | 6089 | Fasciculus cuneatus | Cuneate fasciculus |  |  |  |
+| 1620 | `fasciculus_posterolateralis` | Organ bölümü | 6092 | Fasciculus posterolateralis | Posterolateral tract |  | LA: Tractus posterolateralis · EN: Dorsolateral tract |  |
+| 1621 | `funiculus_lateralis` | Grup | 6093 | Funiculus lateralis | Lateral funiculus |  |  |  |
+| 1622 | `fasciculus_proprius_lateralis` | Organ bölümü | 6094 | Fasciculus proprius lateralis | Lateral fasciculus proprius |  |  |  |
+| 1623 | `tractus_corticospinalis_lateralis` | Organ bölümü | 6095 | Tractus corticospinalis lateralis | Lateral corticospinal tract |  |  |  |
+| 1624 | `tractus_reticulospinalis_lateralis` | Organ bölümü | 6096 | Tractus reticulospinalis lateralis | Lateral reticulospinal tract |  | LA: Tractus bulboreticulospinalis · EN: Bulboreticulospinal tract; Medullary reticulospinal tract |  |
+| 1625 | `tractus_rubrospinalis` | Organ bölümü | 6097 | Tractus rubrospinalis | Rubrospinal tract |  |  |  |
+| 1626 | `tractus_spinocerebellaris_posterior` | Organ bölümü | 6099 | Tractus spinocerebellaris posterior | Posterior spinocerebellar tract |  | EN: Dorsal spinocerebellar tract |  |
+| 1627 | `tractus_spinocerebellaris_anterior` | Organ bölümü | 6100 | Tractus spinocerebellaris anterior | Anterior spinocerebellar tract |  | EN: Ventral spinocerebellar tract |  |
+| 1628 | `fasciculus_anterolateralis` | Grup | 6101 | Fasciculus anterolateralis | Anterolateral fasciculus |  | LA: Tractus anterolaterales · EN: Anterolateral tracts; Ventrolateral fasciculus; Ventrolateral tracts |  |
+| 1629 | `tractus_spinothalamicus_anterior` | Organ bölümü | 6103 | Tractus spinothalamicus anterior | Anterior spinothalamic tract |  | EN: Ventral spinothalamic tract |  |
+| 1630 | `tractus_spinothalamicus_lateralis` | Organ bölümü | 6104 | Tractus spinothalamicus lateralis | Lateral spinothalamic tract |  |  |  |
+| 1631 | `tractus_spinotectalis` | Organ bölümü | 6107 | Tractus spinotectalis | Spinotectal tract |  |  |  |
+| 1632 | `funiculus_anterior` | Grup | 6110 | Funiculus anterior | Anterior funiculus |  | EN: Ventral funiculus |  |
+| 1633 | `fasciculus_proprius_anterior` | Organ bölümü | 6111 | Fasciculus proprius anterior | Anterior fasciculus proprius |  | EN: Ventral fasciculus proprius |  |
+| 1634 | `tractus_corticospinalis_anterior` | Organ bölümü | 6112 | Tractus corticospinalis anterior | Anterior corticospinal tract |  |  |  |
+| 1635 | `tractus_vestibulospinalis_lateralis` | Organ bölümü | 6113 | Tractus vestibulospinalis lateralis | Lateral vestibulospinal tract |  |  |  |
+| 1636 | `tractus_vestibulospinalis_medialis` | Organ bölümü | 6114 | Tractus vestibulospinalis medialis | Medial vestibulospinal tract |  |  |  |
+| 1637 | `tractus_reticulospinalis_medialis` | Organ bölümü | 6118 | Tractus reticulospinalis medialis | Medial reticulospinal tract |  | LA: Tractus pontoreticulospinalis · EN: Pontoreticulospinal tract |  |
+| 1638 | `tractus_tectospinalis` | Organ bölümü | 6119 | Tractus tectospinalis | Tectospinal tract |  |  |  |
+| 1639 | `structurae_centrales_medullae_spinalis` | Grup | 6120 | Structurae centrales medullae spinalis | Central structures of spinal cord |  |  |  |
+| 1640 | `canalis_centralis` | Organ bölümü | 6127 | Canalis centralis | Central canal |  |  |  |
+| 1641 | `radices_nervorum` | Grup | 6160 | Radices nervorum | Roots of nerves |  |  |  |
+| 1642 | `cauda_equina` | Sinir | 6163 | Cauda equina | Cauda equina |  |  |  |
+| 1643 | `ganglia` | Grup | 6164 | Ganglia | Ganglia |  |  |  |
+| 1644 | `ganglion_spinale` | Sinir, çift | 6167 | Ganglion spinale | Spinal ganglion |  | LA: Ganglion sensorium nervi spinalis · EN: Sensory ganglion of spinal nerve; Dorsal root ganglion |  |
+| 1645 | `nervi_craniales` | Grup | 6178 | Nervi craniales | Cranial nerves |  |  |  |
+| 1646 | `nervus_olfactorius` | Sinir, çift | 6181 | Nervus olfactorius | Olfactory nerve |  | LA: Nervus cranialis I · EN: Cranial nerve I |  |
+| 1647 | `nervus_opticus` | Sinir, çift | 6183 | Nervus opticus | Optic nerve |  | LA: Nervus cranialis II · EN: Cranial nerve II |  |
+| 1648 | `nervus_oculomotorius` | Sinir, çift | 6187 | Nervus oculomotorius | Oculomotor nerve |  | LA: Nervus cranialis III · EN: Cranial nerve III |  |
+| 1649 | `nervus_trochlearis` | Sinir, çift | 6191 | Nervus trochlearis | Trochlear nerve |  | LA: Nervus cranialis IV · EN: Cranial nerve IV |  |
+| 1650 | `nervus_trigeminus` | Sinir, çift | 6192 | Nervus trigeminus | Trigeminal nerve |  | LA: Nervus cranialis V · EN: Cranial nerve V |  |
+| 1651 | `radix_sensoria_nervi_trigemini` | Sinir, çift | 6193 | Radix sensoria nervi trigemini | Sensory root of trigeminal nerve |  |  |  |
+| 1652 | `radix_motoria_nervi_trigemini` | Sinir, çift | 6195 | Radix motoria nervi trigemini | Motor root of trigeminal nerve |  |  |  |
+| 1653 | `nervus_ophthalmicus` | Sinir, çift | 6196 | Nervus ophthalmicus | Ophthalmic nerve |  | LA: Nervus cranialis V1 · EN: Cranial nerve V1; Ophthalmic division of trigeminal nerve |  |
+| 1654 | `nervus_maxillaris` | Sinir, çift | 6216 | Nervus maxillaris | Maxillary nerve |  | LA: Nervus cranialis V2 · EN: Cranial nerve V2; Maxillary division of trigeminal nerve |  |
+| 1655 | `ramus_meningeus_nervi_maxillaris` | Sinir, çift | 6217 | Ramus meningeus nervi maxillaris | Meningeal branch of maxillary nerve |  |  |  |
+| 1656 | `nervus_mandibularis` | Sinir, çift | 6246 | Nervus mandibularis | Mandibular nerve |  | LA: Nervus cranialis V3 · EN: Cranial nerve V3; Mandibular division of trigeminal nerve |  |
+| 1657 | `divisio_anterior_nervi_mandibularis` | Sinir, çift | 6249 | Divisio anterior nervi mandibularis | Anterior division of mandibular nerve |  |  |  |
+| 1658 | `nervus_buccalis` | Sinir, çift | 6258 | Nervus buccalis | Buccal nerve |  |  |  |
+| 1659 | `divisio_posterior_nervi_mandibularis` | Sinir, çift | 6260 | Divisio posterior nervi mandibularis | Posterior division of mandibular nerve |  |  |  |
+| 1660 | `nervus_lingualis` | Sinir, çift | 6267 | Nervus lingualis | Lingual nerve |  |  |  |
+| 1661 | `nervus_alveolaris_inferior` | Sinir, çift | 6274 | Nervus alveolaris inferior | Inferior alveolar nerve |  |  |  |
+| 1662 | `nervus_mylohyoideus` | Sinir, çift | 6275 | Nervus mylohyoideus | Nerve to mylohyoid muscle |  |  |  |
+| 1663 | `nervus_mentalis` | Sinir, çift | 6279 | Nervus mentalis | Mental nerve |  |  |  |
+| 1664 | `nervus_abducens` | Sinir, çift | 6283 | Nervus abducens | Abducens nerve |  | LA: Nervus cranialis VI · EN: Cranial nerve VI; Abducent nerve |  |
+| 1665 | `nervus_facialis` | Sinir, çift | 6284 | Nervus facialis | Facial nerve |  | LA: Nervus cranialis VII · EN: Cranial nerve VII |  |
+| 1666 | `chorda_tympani` | Sinir, çift | 6292 | Chorda tympani | Chorda tympani |  |  |  |
+| 1667 | `nervus_vestibulocochlearis` | Sinir, çift | 6307 | Nervus vestibulocochlearis | Vestibulocochlear nerve |  | LA: Nervus cranialis VIII · EN: Cranial nerve VIII |  |
+| 1668 | `nervus_vestibularis` | Sinir, çift | 6308 | Nervus vestibularis | Vestibular nerve |  |  |  |
+| 1669 | `nervus_cochlearis` | Sinir, çift | 6318 | Nervus cochlearis | Cochlear nerve |  |  |  |
+| 1670 | `nervus_glossopharyngeus` | Sinir, çift | 6320 | Nervus glossopharyngeus | Glossopharyngeal nerve |  | LA: Nervus cranialis IX · EN: Cranial nerve IX |  |
+| 1671 | `nervus_vagus` | Sinir, çift | 6332 | Nervus vagus | Vagus nerve |  | LA: Nervus cranialis X · EN: Cranial nerve X |  |
+| 1672 | `nervus_hypoglossus` | Sinir, çift | 6357 | Nervus hypoglossus | Hypoglossal nerve |  | LA: Nervus cranialis XII · EN: Cranial nerve XII |  |
+| 1673 | `nervi_spinales` | Grup | 6362 | Nervi spinales | Spinal nerves |  |  |  |
+| 1674 | `radix_anterior_nervi_spinalis` | Sinir, çift | 6145 | Radix anterior nervi spinalis | Anterior root of spinal nerve |  | LA: Radix motoria nervi spinalis; Radix ventralis nervi spinalis · EN: Motor root of spinal nerve; Ventral root of spinal nerve |  |
+| 1675 | `radix_posterior_nervi_spinalis` | Sinir, çift | 6146 | Radix posterior nervi spinalis | Posterior root of spinal nerve |  | LA: Radix sensoria nervi spinalis; Radix dorsalis nervi spinalis · EN: Sensory root of spinal nerve; Dorsal root of spinal nerve |  |
+| 1676 | `nervi_cervicales` | Grup | 6363 | Nervi cervicales | Cervical nerves |  | LA: Nervi spinales C1-C8 · EN: Spinal nerves C1-C8 |  |
+| 1677 | `nervus_accessorius` | Sinir, çift | 6352 | Nervus accessorius | Accessory nerve |  | LA: Nervus cranialis XI · EN: Cranial nerve XI |  |
+| 1678 | `plexus_brachialis` | Sinir, çift | 6395 | Plexus brachialis | Brachial plexus |  |  |  |
+| 1679 | `pars_supraclavicularis_plexus_brachialis` | Sinir, çift | 6396 | Pars supraclavicularis plexus brachialis | Supraclavicular part of brachial plexus |  |  |  |
+| 1680 | `radices_plexus_brachialis` | Sinir, çift | 6397 | Radices plexus brachialis | Roots of brachial plexus |  |  |  |
+| 1681 | `truncus_superior_plexus_brachialis` | Sinir, çift | 6398 | Truncus superior plexus brachialis | Superior trunk of brachial plexus |  | EN: Upper trunk |  |
+| 1682 | `divisio_anterior_trunci_superioris_plexus_brachialis` | Sinir, çift | 6399 | Divisio anterior trunci superioris plexus brachialis | Anterior division of superior trunk of brachial plexus |  |  |  |
+| 1683 | `divisio_posterior_trunci_superioris_plexus_brachialis` | Sinir, çift | 6400 | Divisio posterior trunci superioris plexus brachialis | Posterior division of superior trunk of brachial plexus |  |  |  |
+| 1684 | `truncus_medius_plexus_brachialis` | Sinir, çift | 6401 | Truncus medius plexus brachialis | Middle trunk of brachial plexus |  |  |  |
+| 1685 | `divisio_anterior_trunci_medii_plexus_brachialis` | Sinir, çift | 6402 | Divisio anterior trunci medii plexus brachialis | Anterior division of middle trunk of brachial plexus |  |  |  |
+| 1686 | `divisio_posterior_trunci_medii_plexus_brachialis` | Sinir, çift | 6403 | Divisio posterior trunci medii plexus brachialis | Posterior division of middle trunk of brachial plexus |  |  |  |
+| 1687 | `truncus_inferior_plexus_brachialis` | Sinir, çift | 6404 | Truncus inferior plexus brachialis | Inferior trunk of brachial plexus |  | EN: Lower trunk |  |
+| 1688 | `divisio_anterior_trunci_inferioris_plexus_brachialis` | Sinir, çift | 6405 | Divisio anterior trunci inferioris plexus brachialis | Anterior division of inferior trunk of brachial plexus |  |  |  |
+| 1689 | `divisio_posterior_trunci_inferioris_plexus_brachialis` | Sinir, çift | 6406 | Divisio posterior trunci inferioris plexus brachialis | Posterior division of inferior trunk of brachial plexus |  |  |  |
+| 1690 | `rami_supraclaviculares_plexus_brachialis` | Grup | 6407 | Rami supraclaviculares plexus brachialis | Supraclavicular branches of brachial plexus |  |  |  |
+| 1691 | `nervus_dorsalis_scapulae` | Sinir, çift | 6409 | Nervus dorsalis scapulae | Dorsal scapular nerve |  |  |  |
+| 1692 | `nervus_thoracicus_longus` | Sinir, çift | 6410 | Nervus thoracicus longus | Long thoracic nerve |  |  |  |
+| 1693 | `nervus_suprascapularis` | Sinir, çift | 6411 | Nervus suprascapularis | Suprascapular nerve |  |  |  |
+| 1694 | `nervus_subclavius` | Sinir, çift | 6412 | Nervus subclavius | Subclavian nerve |  | EN: Nerve to subclavius muscle |  |
+| 1695 | `pars_infraclavicularis_plexus_brachialis` | Sinir, çift | 6414 | Pars infraclavicularis plexus brachialis | Infraclavicular part of brachial plexus |  |  |  |
+| 1696 | `fasciculus_posterior_plexus_brachialis` | Sinir, çift | 6416 | Fasciculus posterior plexus brachialis | Posterior cord of brachial plexus |  |  |  |
+| 1697 | `rami_fasciculi_lateralis_plexus_brachialis` | Grup | 6418 | Rami fasciculi lateralis plexus brachialis | Branches of lateral cord of brachial plexus |  |  |  |
+| 1698 | `nervus_pectoralis_lateralis` | Sinir, çift | 6419 | Nervus pectoralis lateralis | Lateral pectoral nerve |  |  |  |
+| 1699 | `nervus_musculocutaneus` | Sinir, çift | 6421 | Nervus musculocutaneus | Musculocutaneous nerve |  |  |  |
+| 1700 | `nervus_cutaneus_lateralis_antebrachii` | Sinir, çift | 6423 | Nervus cutaneus lateralis antebrachii | Lateral antebrachial cutaneous nerve |  | LA: Nervus cutaneus antebrachii lateralis · EN: Lateral cutaneous nerve of forearm |  |
+| 1701 | `rami_fasciculi_posterioris_plexus_brachialis` | Grup | 6426 | Rami fasciculi posterioris plexus brachialis | Branches of posterior cord of brachial plexus |  |  |  |
+| 1702 | `nervus_subscapularis_superior` | Sinir, çift | 6428 | Nervus subscapularis superior | Superior subscapular nerve |  |  |  |
+| 1703 | `nervus_subscapularis_inferior` | Sinir, çift | 6429 | Nervus subscapularis inferior | Inferior subscapular nerve |  |  |  |
+| 1704 | `nervus_thoracodorsalis` | Sinir, çift | 6430 | Nervus thoracodorsalis | Thoracodorsal nerve |  | LA: Nervus subscapularis medius · EN: Middle subscapular nerve |  |
+| 1705 | `nervus_radialis` | Sinir, çift | 6431 | Nervus radialis | Radial nerve |  |  |  |
+| 1706 | `nervus_cutaneus_lateralis_inferior_brachii` | Sinir, çift | 6433 | Nervus cutaneus lateralis inferior brachii | Inferior lateral brachial cutaneous nerve |  | LA: Nervus cutaneus brachii lateralis inferior · EN: Inferior lateral cutaneous nerve of arm |  |
+| 1707 | `nervus_cutaneus_posterior_antebrachii` | Sinir, çift | 6434 | Nervus cutaneus posterior antebrachii | Posterior antebrachial cutaneous nerve |  | LA: Nervus cutaneus antebrachii posterior · EN: Posterior cutaneous nerve of forearm |  |
+| 1708 | `rami_musculares_nervi_radialis` | Sinir, çift | 6435 | Rami musculares nervi radialis | Muscular branches of radial nerve |  |  |  |
+| 1709 | `ramus_profundus_nervi_radialis` | Sinir, çift | 6436 | Ramus profundus nervi radialis | Deep branch of radial nerve |  |  |  |
+| 1710 | `nervus_interosseus_posterior_antebrachii` | Sinir, çift | 6437 | Nervus interosseus posterior antebrachii | Posterior interosseous nerve of forearm |  | LA: Nervus interosseus posterior · EN: Posterior antebrachial interosseous nerve |  |
+| 1711 | `ramus_superficialis_nervi_radialis` | Sinir, çift | 6438 | Ramus superficialis nervi radialis | Superficial branch of radial nerve |  |  |  |
+| 1712 | `rami_digitales_dorsales_nervi_radialis` | Sinir, çift | 6439 | Rami digitales dorsales nervi radialis | Dorsal digital branches of radial nerve |  | LA: Nervi digitales dorsales radiales manus · EN: Radial dorsal digital nerves of hand |  |
+| 1713 | `nervus_axillaris` | Sinir, çift | 6440 | Nervus axillaris | Axillary nerve |  |  |  |
+| 1714 | `rami_musculares_nervi_axillaris` | Sinir, çift | 6441 | Rami musculares nervi axillaris | Muscular branches of axillary nerve |  |  |  |
+| 1715 | `nervus_cutaneus_lateralis_superior_brachii` | Sinir, çift | 6442 | Nervus cutaneus lateralis superior brachii | Superior lateral brachial cutaneous nerve |  | LA: Nervus cutaneus brachii lateralis superior · EN: Superior lateral cutaneous nerve of arm |  |
+| 1716 | `rami_fasciculi_medialis_plexus_brachialis` | Grup | 6443 | Rami fasciculi medialis plexus brachialis | Branches of medial cord of brachial plexus |  |  |  |
+| 1717 | `nervus_pectoralis_medialis` | Sinir, çift | 6444 | Nervus pectoralis medialis | Medial pectoral nerve |  |  |  |
+| 1718 | `nervus_cutaneus_medialis_brachii` | Sinir, çift | 6445 | Nervus cutaneus medialis brachii | Medial brachial cutaneous nerve |  | LA: Nervus cutaneus brachii medialis · EN: Medial cutaneous nerve of arm |  |
+| 1719 | `nervus_cutaneus_medialis_antebrachii` | Sinir, çift | 6446 | Nervus cutaneus medialis antebrachii | Medial antebrachial cutaneous nerve |  | LA: Nervus cutaneus antebrachii medialis · EN: Medial cutaneous nerve of forearm |  |
+| 1720 | `ramus_anterior_nervi_cutanei_medialis_antebrachii` | Sinir, çift | 6447 | Ramus anterior nervi cutanei medialis antebrachii | Anterior branch of medial antebrachial cutaneous nerve |  | EN: Anterior branch of medial cutaneous nerve of forearm |  |
+| 1721 | `ramus_posterior_nervi_cutanei_medialis_antebrachii` | Sinir, çift | 6448 | Ramus posterior nervi cutanei medialis antebrachii | Posterior branch of medial antebrachial cutaneous nerve |  | EN: Posterior branch of medial cutaneous nerve of forearm |  |
+| 1722 | `nervus_ulnaris` | Sinir, çift | 6449 | Nervus ulnaris | Ulnar nerve |  |  |  |
+| 1723 | `rami_musculares_nervi_ulnaris` | Sinir, çift | 6450 | Rami musculares nervi ulnaris | Muscular branches of ulnar nerve |  |  |  |
+| 1724 | `ramus_dorsalis_nervi_ulnaris` | Sinir, çift | 6451 | Ramus dorsalis nervi ulnaris | Dorsal branch of ulnar nerve |  |  |  |
+| 1725 | `rami_digitales_dorsales_nervi_ulnaris` | Sinir, çift | 6452 | Rami digitales dorsales nervi ulnaris | Dorsal digital branches of ulnar nerve |  | LA: Nervi digitales dorsales ulnares manus · EN: Ulnar dorsal digital nerves of hand |  |
+| 1726 | `ramus_palmaris_nervi_ulnaris` | Sinir, çift | 6453 | Ramus palmaris nervi ulnaris | Palmar branch of ulnar nerve |  | EN: Palmar cutaneous branch of ulnar nerve |  |
+| 1727 | `ramus_superficialis_nervi_ulnaris` | Sinir, çift | 6454 | Ramus superficialis nervi ulnaris | Superficial branch of ulnar nerve |  |  |  |
+| 1728 | `rami_digitales_palmares_communes_nervi_ulnaris` | Sinir, çift | 6455 | Rami digitales palmares communes nervi ulnaris | Common palmar digital branches of ulnar nerve |  | LA: Nervi digitales palmares mediales communes · EN: Common medial palmar digital nerves |  |
+| 1729 | `rami_digitales_palmares_proprii_nervi_ulnaris` | Sinir, çift | 6456 | Rami digitales palmares proprii nervi ulnaris | Proper palmar digital branches of ulnar nerve |  | LA: Nervi digitales palmares mediales proprii · EN: Proper medial palmar digital nerves |  |
+| 1730 | `ramus_profundus_nervi_ulnaris` | Sinir, çift | 6457 | Ramus profundus nervi ulnaris | Deep branch of ulnar nerve |  |  |  |
+| 1731 | `nervus_medianus` | Sinir, çift | 6459 | Nervus medianus | Median nerve |  |  |  |
+| 1732 | `nervus_interosseus_anterior_antebrachii` | Sinir, çift | 6460 | Nervus interosseus anterior antebrachii | Anterior interosseous nerve of forearm |  | LA: Nervus interosseus anterior · EN: Anterior antebrachial interosseous nerve |  |
+| 1733 | `rami_musculares_nervi_mediani` | Sinir, çift | 6461 | Rami musculares nervi mediani | Muscular branches of median nerve |  |  |  |
+| 1734 | `ramus_palmaris_nervi_mediani` | Sinir, çift | 6462 | Ramus palmaris nervi mediani | Palmar branch of median nerve |  |  |  |
+| 1735 | `ramus_communicans_ulnaris_nervi_mediani` | Sinir, çift | 6463 | Ramus communicans ulnaris nervi mediani | Communicating branch of median nerve with ulnar nerve |  | LA: Ramus communicans nervi mediani cum nervo ulnari |  |
+| 1736 | `rami_digitales_palmares_communes_nervi_mediani` | Sinir, çift | 6465 | Rami digitales palmares communes nervi mediani | Common palmar digital branches of median nerve |  | LA: Nervi digitales palmares laterales communes · EN: Common lateral palmar digital nerves |  |
+| 1737 | `rami_digitales_palmares_proprii_nervi_mediani` | Sinir, çift | 6466 | Rami digitales palmares proprii nervi mediani | Proper palmar digital branches of median nerve |  | LA: Nervi digitales palmares laterales proprii · EN: Proper lateral palmar digital nerves |  |
+| 1738 | `nervi_thoracici` | Grup | 6467 | Nervi thoracici | Thoracic nerves |  | LA: Nervi spinales T1-T12 · EN: Spinal nerves T1-T12 |  |
+| 1739 | `nervi_intercostales` | Sinir, çift | 6471 | Nervi intercostales | Intercostal nerves |  |  |  |
+| 1740 | `nervi_lumbales` | Grup | 6489 | Nervi lumbales | Lumbar nerves |  | LA: Nervi spinales L1-L5 · EN: Spinal nerves L1-L5 |  |
+| 1741 | `rami_anteriores_nervorum_lumbalium` | Grup | 6495 | Rami anteriores nervorum lumbalium | Anterior rami of lumbar nerves |  | LA: Rami ventrales nervorum lumbalium · EN: Ventral rami of lumbar nerves |  |
+| 1742 | `nervus_iliohypogastricus` | Sinir, çift | 6496 | Nervus iliohypogastricus | Iliohypogastric nerve |  |  |  |
+| 1743 | `nervus_ilioinguinalis` | Sinir, çift | 6499 | Nervus ilioinguinalis | Ilio-inguinal nerve |  | EN: Ilioinguinal nerve |  |
+| 1744 | `plexus_lumbosacralis` | Sinir, çift | 6516 | Plexus lumbosacralis | Lumbosacral plexus |  |  |  |
+| 1745 | `plexus_lumbalis` | Sinir, çift | 6517 | Plexus lumbalis | Lumbar plexus |  |  |  |
+| 1746 | `rami_partis_posterioris_plexus_lumbalis` | Grup | 6520 | Rami partis posterioris plexus lumbalis | Branches of posterior part of lumbar plexus |  |  |  |
+| 1747 | `nervus_cutaneus_lateralis_femoris` | Sinir, çift | 6521 | Nervus cutaneus lateralis femoris | Lateral femoral cutaneous nerve |  | LA: Nervus cutaneus femoris lateralis · EN: Lateral cutaneous nerve of thigh |  |
+| 1748 | `nervus_femoralis` | Sinir, çift | 6522 | Nervus femoralis | Femoral nerve |  |  |  |
+| 1749 | `rami_cutanei_anteriores_nervi_femoralis` | Sinir, çift | 6524 | Rami cutanei anteriores nervi femoralis | Anterior cutaneous branches of femoral nerve |  | LA: Nervi cutanei anteriores femoris · EN: Anterior femoral cutaneous nerves; Anterior cutaneous nerves of thigh |  |
+| 1750 | `nervus_saphenus` | Sinir, çift | 6525 | Nervus saphenus | Saphenous nerve |  |  |  |
+| 1751 | `ramus_infrapatellaris_nervi_sapheni` | Sinir, çift | 6526 | Ramus infrapatellaris nervi sapheni | Infrapatellar branch of saphenous nerve |  |  |  |
+| 1752 | `rami_cutanei_mediales_cruris_nervi_sapheni` | Sinir, çift | 6527 | Rami cutanei mediales cruris nervi sapheni | Medial crural cutaneous branches of saphenous nerve |  | LA: Nervi cutanei mediales cruris · EN: Medial cutaneous nerve of leg; Medial crural cutaneous nerve |  |
+| 1753 | `rami_partis_anterioris_plexus_lumbalis` | Grup | 6528 | Rami partis anterioris plexus lumbalis | Branches of anterior part of lumbar plexus |  |  |  |
+| 1754 | `nervus_genitofemoralis` | Sinir, çift | 6529 | Nervus genitofemoralis | Genitofemoral nerve |  |  |  |
+| 1755 | `ramus_genitalis_nervi_genitofemoralis` | Sinir, çift | 6530 | Ramus genitalis nervi genitofemoralis | Genital branch of genitofemoral nerve |  |  |  |
+| 1756 | `ramus_femoralis_nervi_genitofemoralis` | Sinir, çift | 6531 | Ramus femoralis nervi genitofemoralis | Femoral branch of genitofemoral nerve |  |  |  |
+| 1757 | `nervus_obturatorius` | Sinir, çift | 6532 | Nervus obturatorius | Obturator nerve |  |  |  |
+| 1758 | `ramus_anterior_nervi_obturatorii` | Sinir, çift | 6533 | Ramus anterior nervi obturatorii | Anterior branch of obturator nerve |  |  |  |
+| 1759 | `ramus_posterior_nervi_obturatorii` | Sinir, çift | 6536 | Ramus posterior nervi obturatorii | Posterior branch of obturator nerve |  |  |  |
+| 1760 | `plexus_sacralis` | Sinir, çift | 6539 | Plexus sacralis | Sacral plexus |  |  |  |
+| 1761 | `nervus_gluteus_superior` | Sinir, çift | 6543 | Nervus gluteus superior | Superior gluteal nerve |  |  |  |
+| 1762 | `nervus_musculi_piriformis` | Sinir, çift | 6545 | Nervus musculi piriformis | Nerve to piriformis muscle |  |  |  |
+| 1763 | `radix_posterior_nervi_cutanei_posterioris_femoris` | Sinir, çift | 6547 | Radix posterior nervi cutanei posterioris femoris | Posterior root of posterior femoral cutaneous nerve |  | LA: Radix posterior nervi cutanei femoris posterioris |  |
+| 1764 | `nervus_musculi_quadrati_femoris` | Sinir, çift | 6551 | Nervus musculi quadrati femoris | Nerve to quadratus femoris muscle |  |  |  |
+| 1765 | `nervus_pudendalis` | Sinir, çift | 6554 | Nervus pudendalis | Pudendal nerve |  |  |  |
+| 1766 | `radix_anterior_nervi_cutanei_posterioris_femoris` | Sinir, çift | 6564 | Radix anterior nervi cutanei posterioris femoris | Anterior root of posterior femoral cutaneous nerve |  | LA: Radix anterior nervi cutanei femoris posterioris |  |
+| 1767 | `nervus_cutaneus_posterior_femoris` | Sinir, çift | 6566 | Nervus cutaneus posterior femoris | Posterior femoral cutaneous nerve |  | LA: Nervus cutaneus femoris posterior · EN: Posterior cutaneous nerve of thigh |  |
+| 1768 | `nervus_ischiadicus` | Sinir, çift | 6569 | Nervus ischiadicus | Sciatic nerve |  |  |  |
+| 1769 | `nervus_fibularis_communis` | Sinir, çift | 6571 | Nervus fibularis communis | Common fibular nerve |  | LA: Nervus peroneus communis · EN: Common peroneal nerve |  |
+| 1770 | `ramus_communicans_suralis_nervi_fibularis_communis` | Sinir, çift | 6573 | Ramus communicans suralis nervi fibularis communis | Sural communicating branch of common fibular nerve |  | EN: Sural communicating branch of common peroneal nerve |  |
+| 1771 | `nervus_fibularis_superficialis` | Sinir, çift | 6574 | Nervus fibularis superficialis | Superficial fibular nerve |  | LA: Nervus peroneus superficialis · EN: Superficial peroneal nerve |  |
+| 1772 | `nervus_cutaneus_medialis_dorsalis_pedis` | Sinir, çift | 6576 | Nervus cutaneus medialis dorsalis pedis | Medial dorsal cutaneous nerve of foot |  | LA: Nervus cutaneus dorsalis medialis · EN: Medial cutaneous nerve of dorsum of foot |  |
+| 1773 | `nervus_cutaneus_intermedius_dorsalis_pedis` | Sinir, çift | 6577 | Nervus cutaneus intermedius dorsalis pedis | Intermediate dorsal cutaneous nerve of foot |  | LA: Nervus cutaneus dorsalis intermedius · EN: Intermediate cutaneous nerve of dorsum of foot |  |
+| 1774 | `rami_digitales_dorsales_nervi_fibularis_superficialis` | Sinir, çift | 6578 | Rami digitales dorsales nervi fibularis superficialis | Dorsal digital branches of superficial fibular nerve |  | LA: Nervi digitales dorsales pedis · EN: Dorsal digital nerves of foot |  |
+| 1775 | `nervus_fibularis_profundus` | Sinir, çift | 6579 | Nervus fibularis profundus | Deep fibular nerve |  | LA: Nervus peroneus profundus · EN: Deep peroneal nerve |  |
+| 1776 | `rami_musculares_nervi_fibularis_profundi` | Sinir, çift | 6580 | Rami musculares nervi fibularis profundi | Muscular branches of deep fibular nerve |  | EN: Muscular branches of deep peroneal nerve |  |
+| 1777 | `rami_digitales_dorsales_nervi_fibularis_profundi` | Sinir, çift | 6581 | Rami digitales dorsales nervi fibularis profundi | Dorsal digital branches of deep fibular nerve |  | LA: Nervi digitales dorsales pedis · EN: Dorsal digital nerves of foot |  |
+| 1778 | `nervus_tibialis` | Sinir, çift | 6582 | Nervus tibialis | Tibial nerve |  |  |  |
+| 1779 | `nervus_cutaneus_medialis_surae` | Sinir, çift | 6585 | Nervus cutaneus medialis surae | Medial sural cutaneous nerve |  | LA: Nervus cutaneus surae medialis · EN: Medial cutaneous nerve of calf |  |
+| 1780 | `nervus_suralis` | Sinir, çift | 6586 | Nervus suralis | Sural nerve |  |  |  |
+| 1781 | `nervus_plantaris_medialis` | Sinir, çift | 6590 | Nervus plantaris medialis | Medial plantar nerve |  |  |  |
+| 1782 | `rami_digitales_plantares_communes_nervi_plantaris_medialis` | Sinir, çift | 6591 | Rami digitales plantares communes nervi plantaris medialis | Common plantar digital branches of medial plantar nerve |  | LA: Nervi digitales plantares mediales communes · EN: Common medial plantar digital nerves |  |
+| 1783 | `rami_digitales_plantares_proprii_nervi_plantaris_medialis` | Sinir, çift | 6592 | Rami digitales plantares proprii nervi plantaris medialis | Proper plantar digital branches of medial plantar nerve |  | LA: Nervi digitales plantares mediales proprii · EN: Proper medial plantar digital nerves |  |
+| 1784 | `nervus_plantaris_lateralis` | Sinir, çift | 6593 | Nervus plantaris lateralis | Lateral plantar nerve |  |  |  |
+| 1785 | `rami_digitales_plantares_communes_nervi_plantaris_lateralis` | Sinir, çift | 6595 | Rami digitales plantares communes nervi plantaris lateralis | Common plantar digital branches of lateral plantar nerve |  | LA: Nervi digitales plantares laterales communes · EN: Common lateral plantar digital nerves |  |
+| 1786 | `rami_digitales_plantares_proprii_nervi_plantaris_lateralis` | Sinir, çift | 6596 | Rami digitales plantares proprii nervi plantaris lateralis | Proper plantar digital branches of lateral plantar nerve |  | LA: Nervi digitales plantares laterales proprii · EN: Proper lateral plantar digital nerves |  |
+| 1787 | `divisio_autonomica_systematis_nervosi_peripherici` | Grup | 6600 | Divisio autonomica systematis nervosi peripherici | Autonomic division of peripheral nervous system |  |  |  |
+| 1788 | `pars_thoracolumbalis_divisionis_autonomicae` | Grup | 6601 | Pars thoracolumbalis divisionis autonomicae | Thoracolumbar part of autonomic division |  | LA: Pars sympathica divisionis autonomicae · EN: Sympathetic part of autonomic division |  |
+| 1789 | `truncus_sympathicus` | Sinir, çift | 6602 | Truncus sympathicus | Sympathetic trunk |  |  |  |
+| 1790 | `ganglia_trunci_sympathici` | Sinir, çift | 6606 | Ganglia trunci sympathici | Ganglia of sympathetic trunk |  |  |  |
+| 1791 | `nervi_sympathici` | Sinir, çift | 6617 | Nervi sympathici | Sympathetic nerves |  |  |  |
