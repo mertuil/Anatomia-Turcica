@@ -26,7 +26,7 @@ Baş-Boyun Anatomi Atlası aynı yöntemle `atlas.mertocak.com` adresinde yayın
 
 - GitHub Pages: yayınlanan site en çok 1 GB olabilir; ayda 100 GB'lık esnek bir bant genişliği sınırı vardır.
 - GitHub 100 MiB'den büyük dosyayı kabul etmez.
-- Bütçe önerisi: tek bir model dosyası 10 MB'ı, bir fazın yayına eklediği toplam 50 MB'ı geçmesin. Görüntüleme fazındaki veriler (BT, MR) bu bütçeye sığmayacağı için ayrı bir sunucuda tutulabilir; varlıkların taban adresi bu yüzden tek yerden ayarlanır. İlk görüntüleme seti (16,4 MB) şimdilik depoda durur; `npm run dogrula` görüntüleme dosyalarında tek dosyayı 25 MB, toplamı 100 MB ile sınırlar (`KARARLAR.md`, 229; açık karar 59).
+- Bütçe önerisi: tek bir model dosyası 10 MB'ı, bir fazın yayına eklediği toplam 50 MB'ı geçmesin. Görüntüleme fazındaki veriler (BT, MR) bu bütçeye sığmayacağı için ayrı bir sunucuda tutulabilir; varlıkların taban adresi bu yüzden tek yerden ayarlanır. Görüntüleme setleri (üç set, 26,3 MB) şimdilik depoda durur; `npm run dogrula` görüntüleme dosyalarında tek dosyayı 25 MB, toplamı 100 MB ile sınırlar (`KARARLAR.md`, 229; açık karar 59).
 
 ## Sitedeki araç kartı
 

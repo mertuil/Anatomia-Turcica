@@ -39,7 +39,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 
 - [x] Etiketli BT: bölgeler, üç düzlem, pencere seçenekleri, renkli etiket katmanı, kesitteki yapıların listesi, yapı arama (`KARARLAR.md`, 227-234; şimdilik bir bölge: karın ve pelvis)
 - [x] Karttan kesite geçiş
-- [ ] Etiketli MR: beyin, omurga, diz
+- [ ] Etiketli MR: beyin, omurga, diz (omurga kuruldu: bel omurgası sagital T2; ayrıca karın MR; `KARARLAR.md`, 235-236. Beyin ve diz için veri setinde ayrıntılı etiket yok)
 - [ ] Etiketsiz normal incelemeler (eklem bölgeleri)
 - [ ] Gerçek kesitler (kadavra kesit fotoğrafları) ve BT, MR ile üst üste gösterim
 

@@ -5,8 +5,8 @@
 // yapının kartına geçiş ve görüntüleme quizi. Saf mantık goruntu.js'tedir.
 import { doldur, el } from './dom.js';
 import {
-  BT_PENCERELERI, DUZLEMLER, dilimAl, dilimBoya, dilimEtiketleri, duzlemOlcusu, griTablosu, huTablosu,
-  merkezDilimi, quizSorulari, rgb, voksel,
+  DUZLEMLER, dilimAl, dilimBoya, dilimEtiketleri, duzlemOlcusu, griTablosu, huTablosu,
+  merkezDilimi, pencereleri, quizSorulari, rgb, uygunDuzlemler, voksel,
 } from './goruntu.js';
 import { gzIndir } from './veri.js';
 
@@ -42,7 +42,7 @@ export function goruntuEkraniKur(g) {
   /** @type {Duzlem} */
   let duzlem = 'aksiyel';
   const dilimler = { aksiyel: 0, koronal: 0, sagital: 0 };
-  let pencere = BT_PENCERELERI[0];
+  let pencere = pencereleri(set)[0];
   let etiketAcik = true;
   let saydamlik = 0.45;
   /** @type {number | null} */
@@ -87,6 +87,8 @@ export function goruntuEkraniKur(g) {
 
   function setHazirla() {
     hu = huTablosu(set.kodlama);
+    if (!pencereleri(set).includes(pencere)) pencere = pencereleri(set)[0];
+    if (!uygunDuzlemler(set).includes(duzlem)) duzlem = uygunDuzlemler(set)[0];
     gri = griTablosu(hu, pencere);
     renkler = Array(256).fill(null);
     etiketler = new Map(set.etiketler.map((e) => [e.no, e]));
@@ -264,7 +266,7 @@ export function goruntuEkraniKur(g) {
       type: 'range', min: 0, max: 0.9, step: 0.05, value: saydamlik, 'aria-label': m('saydamlik'), disabled: !etiketAcik,
       oninput: (/** @type {Event} */ e) => { saydamlik = Number(/** @type {HTMLInputElement} */ (e.target).value); tuvalCiz(); },
     });
-    const pencereler = set.tur === 'BT' ? BT_PENCERELERI : [];
+    const pencereler = pencereleri(set);
     doldur(denetimler,
       dugmeGrubu(m('duzlem'), DUZLEMLER.map((d) => secDugme(m(d), d === duzlem, () => { duzlem = d; ciz(); bildir(); }))),
       el('label', { sinif: 'goruntuKaydirac' }, el('span', { sinif: 'dilimYazi' }, m('dilim', { n: dilimler[duzlem] + 1, toplam: dilim })), kaydirac),

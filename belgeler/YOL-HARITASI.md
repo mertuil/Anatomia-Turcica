@@ -10,7 +10,7 @@ Hedef, `HEDEF-OZELLIKLER.md` içindeki listenin tamamıdır. Fazlar aşağıdaki
 | 3. Kartlar ve kas ayrıntısı | Kemik, kas, damar, sinir, organ ve diş kartları; kas yapışma haritaları; kemik işaretleri | Bitti (7 Aralık 2026); yayın bekliyor. Öbür kartların metni sahibinin metinleriyle koşut yürür |
 | 4. Quiz | Ünitelere bölünmüş yol, serbest ve süreli mod, günlük quiz, puan, günlük hedef ve seri | Bitti (7 Aralık 2026); yayın bekliyor |
 | 5. Kesit ve hareket | Üç düzlemde kesit görünümü; eklem hareketleri ve katılan kaslar | Bitti (7 Aralık 2026); yayın ve açıklık değerlerinin onayı bekliyor |
-| 6. Görüntüleme | Etiketli BT ve MR; etiketsiz normal incelemeler; gerçek kesitler; görüntüleme quizleri | En az bir bölge için etiketli kesit seti var. Bitiş ölçütü sağlandı (7 Aralık 2026): karın ve pelvis için etiketli BT seti, karttan kesite geçiş ve görüntüleme quizi var (`KARARLAR.md`, 227-234). Etiketli MR, etiketsiz incelemeler ve gerçek kesitler sırada |
+| 6. Görüntüleme | Etiketli BT ve MR; etiketsiz normal incelemeler; gerçek kesitler; görüntüleme quizleri | En az bir bölge için etiketli kesit seti var. Bitiş ölçütü sağlandı (7 Aralık 2026): karın ve pelvis için etiketli BT seti, bel omurgası ve karın için etiketli MR setleri, karttan kesite geçiş ve görüntüleme quizi var (`KARARLAR.md`, 227-236). Beyin ve diz MR'ı, etiketsiz incelemeler ve gerçek kesitler sırada |
 | 7. Levhalar ve voksel | 2B levhalar (keşfet, adlandır, bul); voksel görünümü | En az bir bölgenin levhaları oynanabiliyor |
 
 İçerik işi (Türkçe adların onayı, kart metinleri) bu sıraya koşut yürür.

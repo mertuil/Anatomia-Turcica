@@ -6,7 +6,7 @@ import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
 import { adresCoz, adresKur } from '../site/js/adres.js';
 import {
-  dilimAl, dilimBoya, dilimEtiketleri, duzlemOlcusu, griTablosu, huTablosu, merkezDilimi, quizSorulari, rgb, tohumlu, voksel, yapiEtiketleri,
+  dilimAl, dilimBoya, dilimEtiketleri, duzlemOlcusu, griTablosu, huTablosu, merkezDilimi, quizSorulari, rgb, tohumlu, uygunDuzlemler, voksel, yapiEtiketleri,
 } from '../site/js/goruntu.js';
 import { GORUNTU_METINLERI } from '../site/js/goruntu-dil.js';
 
@@ -67,6 +67,11 @@ test('dilim boyama: seçili etiketin sınırı tam renkle çizilir, öbürleri s
   assert.equal(cikti[24 * 4 + 3], 255);
 });
 
+test('kalın kesitli sette yalnız çekim düzlemi uygun sayılır', () => {
+  assert.deepEqual(uygunDuzlemler({ aralik: [1.5, 1.5, 1.5] }), ['aksiyel', 'koronal', 'sagital']);
+  assert.deepEqual(uygunDuzlemler({ aralik: [4.4, 0.55, 0.55] }), ['sagital']);
+});
+
 test('dilimdeki etiketler çoktan aza sıralanır', () => {
   assert.deepEqual(dilimEtiketleri(Uint8Array.from([0, 3, 3, 1, 3, 1, 2])), [{ no: 3, piksel: 3 }, { no: 1, piksel: 2 }, { no: 2, piksel: 1 }]);
 });
@@ -103,7 +108,9 @@ test('veri: her setin etiket hacmi ve etiketleri tutarlı; quiz on soru kurabili
       assert.equal(merkezDilimi(e, 'aksiyel'), z);
     }
     const sorular = quizSorulari(set, { sayi: 10, rastgele: tohumlu(7), etiketDilimi: (d, n) => dilimAl(etiket, set.boyut, d, n) });
-    assert.equal(sorular.length, 10);
+    const yapiSayisi = new Set(set.etiketler.map((/** @type {any} */ e) => e.yapi)).size;
+    assert.equal(sorular.length, Math.min(10, yapiSayisi), set.ad);
+    for (const s of sorular) assert.ok(uygunDuzlemler(set).includes(s.duzlem));
     for (const s of sorular) {
       assert.equal(s.secenekler.length, 4);
       assert.ok(s.secenekler.includes(s.etiket));

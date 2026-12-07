@@ -28,6 +28,35 @@ export const BT_PENCERELERI = Object.freeze(/** @type {Pencere[]} */ ([
   { ad: 'karaciger', merkez: 60, genislik: 160 },
 ]));
 
+/** MR pencereleri: kod 0-255 birimsiz sinyaldir (kodlama tablosu kodu kendisine eşler). */
+export const MR_PENCERELERI = Object.freeze(/** @type {Pencere[]} */ ([
+  { ad: 'tamAralik', merkez: 127.5, genislik: 255 },
+  { ad: 'parlak', merkez: 90, genislik: 180 },
+  { ad: 'yuksekKontrast', merkez: 120, genislik: 140 },
+]));
+
+/**
+ * Kesit kalın olduğu için görüntüsü bulanık çıkmayan düzlemler: düzlemin iki eksenindeki voksel
+ * aralıklarının oranı en çok 2. Kalın kesitli MR'da (ör. yalnız sagital çekim) yalnız çekim düzlemi kalır.
+ * @param {{ aralik: [number, number, number] }} set
+ * @returns {Duzlem[]}
+ */
+export function uygunDuzlemler(set) {
+  const [ax, ay, az] = set.aralik;
+  const eksen = { aksiyel: [ax, ay], koronal: [ax, az], sagital: [ay, az] };
+  const uygun = DUZLEMLER.filter((d) => Math.max(...eksen[d]) / Math.min(...eksen[d]) <= 2);
+  return uygun.length ? uygun : [...DUZLEMLER];
+}
+
+/**
+ * Setin türüne göre pencere seçenekleri.
+ * @param {{ tur: string }} set
+ * @returns {readonly Pencere[]}
+ */
+export function pencereleri(set) {
+  return set.tur === 'MR' ? MR_PENCERELERI : BT_PENCERELERI;
+}
+
 /**
  * Kodlama tablosundan 256 kodun HU değeri (parçalı doğrusal; kırılma noktaları arasında ara değer).
  * @param {[number, number][]} kodlama [kod, HU] kırılma noktaları, kod sırasıyla
@@ -225,7 +254,7 @@ export function quizSorulari(set, s) {
   for (const e of adaylar) {
     if (sorular.length >= s.sayi) break;
     if (sorulan.has(anahtar(e))) continue;
-    const duzlemler = karistir([...DUZLEMLER], s.rastgele);
+    const duzlemler = karistir(uygunDuzlemler(set), s.rastgele);
     let bulunan = null;
     for (const d of duzlemler) {
       const dilim = merkezDilimi(e, d);

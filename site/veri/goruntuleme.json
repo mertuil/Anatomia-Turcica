@@ -1509,6 +1509,1215 @@
      "voksel": 253
     }
    ]
+  },
+  {
+   "ad": "mr-bel-omurgasi",
+   "tur": "MR",
+   "bolge": "bel-omurgasi",
+   "baslik": {
+    "tr": "Bel omurgası MR (sagital T2)",
+    "en": "Lumbar spine MRI (sagittal T2)"
+   },
+   "inceleme": "s0100",
+   "boyut": [
+    14,
+    378,
+    512
+   ],
+   "aralik": [
+    4.4,
+    0.5469,
+    0.5469
+   ],
+   "kodlama": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ],
+   "egim": 2.8,
+   "dosyalar": {
+    "hacim": {
+     "dosya": "mr-bel-omurgasi/hacim.u8.gz",
+     "bayt": 1373761
+    },
+    "etiket": {
+     "dosya": "mr-bel-omurgasi/etiket.u8.gz",
+     "bayt": 27756
+    }
+   },
+   "kaynak": {
+    "ad": "TotalSegmentator MRI veri seti, sürüm 3.0.0 (inceleme s0100)",
+    "yazar": "Jakob Wasserthal, Tugba Akinci D'Antonoli ve ark., University Hospital Basel",
+    "adres": "https://doi.org/10.5281/zenodo.22688334",
+    "lisans": "CC BY 4.0",
+    "degisiklik": "Görüntü 8 bite kodlandı (vücuttaki sinyalin %0,5 ve %99,5 yüzdelikleri arası), kenarlar kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi."
+   },
+   "etiketler": [
+    {
+     "no": 1,
+     "sinif": "aorta",
+     "yapi": "aorta",
+     "kategori": "arter",
+     "renk": "#e0302e",
+     "merkez": [
+      8,
+      168,
+      126
+     ],
+     "kutu": [
+      5,
+      134,
+      1,
+      11,
+      214,
+      278
+     ],
+     "voksel": 21507
+    },
+    {
+     "no": 2,
+     "sinif": "autochthon_left",
+     "yapi": "erector_spinae",
+     "kategori": "kas",
+     "renk": "#a85a40",
+     "merkez": [
+      10,
+      297,
+      214
+     ],
+     "kutu": [
+      8,
+      263,
+      36,
+      13,
+      327,
+      488
+     ],
+     "taraf": "sol",
+     "yaklasik": true,
+     "voksel": 57887
+    },
+    {
+     "no": 3,
+     "sinif": "autochthon_right",
+     "yapi": "erector_spinae",
+     "kategori": "kas",
+     "renk": "#a85a40",
+     "merkez": [
+      1,
+      284,
+      328
+     ],
+     "kutu": [
+      0,
+      262,
+      171,
+      3,
+      320,
+      436
+     ],
+     "taraf": "sag",
+     "yaklasik": true,
+     "voksel": 9937
+    },
+    {
+     "no": 4,
+     "sinif": "iliopsoas_left",
+     "yapi": "iliopsoas",
+     "kategori": "kas",
+     "renk": "#c46a8a",
+     "merkez": [
+      13,
+      208,
+      232
+     ],
+     "kutu": [
+      12,
+      173,
+      139,
+      13,
+      252,
+      325
+     ],
+     "taraf": "sol",
+     "voksel": 7555
+    },
+    {
+     "no": 5,
+     "sinif": "iliopsoas_right",
+     "yapi": "iliopsoas",
+     "kategori": "kas",
+     "renk": "#c46a8a",
+     "merkez": [
+      0,
+      193,
+      232
+     ],
+     "kutu": [
+      0,
+      161,
+      102,
+      1,
+      249,
+      401
+     ],
+     "taraf": "sag",
+     "voksel": 12610
+    },
+    {
+     "no": 6,
+     "sinif": "intervertebral_discs",
+     "yapi": "discus_intervertebralis",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      7,
+      202,
+      219
+     ],
+     "kutu": [
+      2,
+      157,
+      31,
+      12,
+      264,
+      424
+     ],
+     "voksel": 50752
+    },
+    {
+     "no": 7,
+     "sinif": "sacrum",
+     "yapi": "os_sacrum",
+     "kategori": "kemik",
+     "renk": "#d8b890",
+     "merkez": [
+      7,
+      262,
+      439
+     ],
+     "kutu": [
+      0,
+      202,
+      402,
+      13,
+      346,
+      504
+     ],
+     "voksel": 44683
+    },
+    {
+     "no": 8,
+     "sinif": "spinal_cord",
+     "yapi": "medulla_spinalis",
+     "kategori": "sinir",
+     "renk": "#f2d23c",
+     "merkez": [
+      6,
+      244,
+      197
+     ],
+     "kutu": [
+      4,
+      214,
+      0,
+      9,
+      291,
+      431
+     ],
+     "voksel": 31653
+    },
+    {
+     "no": 9,
+     "sinif": "vertebrae",
+     "yapi": "columna_vertebralis",
+     "kategori": "kemik",
+     "renk": "#e8d8b0",
+     "merkez": [
+      6,
+      206,
+      193
+     ],
+     "kutu": [
+      1,
+      161,
+      0,
+      12,
+      271,
+      407
+     ],
+     "yaklasik": true,
+     "voksel": 120189
+    }
+   ]
+  },
+  {
+   "ad": "mr-karin",
+   "tur": "MR",
+   "bolge": "karin",
+   "baslik": {
+    "tr": "Karın MR (gradyan eko)",
+    "en": "Abdomen MRI (gradient echo)"
+   },
+   "inceleme": "s0167",
+   "boyut": [
+    260,
+    144,
+    320
+   ],
+   "aralik": [
+    1.4063,
+    1.5,
+    1.4063
+   ],
+   "kodlama": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ],
+   "dosyalar": {
+    "hacim": {
+     "dosya": "mr-karin/hacim.u8.gz",
+     "bayt": 8164670
+    },
+    "etiket": {
+     "dosya": "mr-karin/etiket.u8.gz",
+     "bayt": 287304
+    }
+   },
+   "kaynak": {
+    "ad": "TotalSegmentator MRI veri seti, sürüm 3.0.0 (inceleme s0167)",
+    "yazar": "Jakob Wasserthal, Tugba Akinci D'Antonoli ve ark., University Hospital Basel",
+    "adres": "https://doi.org/10.5281/zenodo.22688334",
+    "lisans": "CC BY 4.0",
+    "degisiklik": "Görüntü 8 bite kodlandı (vücuttaki sinyalin %0,5 ve %99,5 yüzdelikleri arası), vücut dışı kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi."
+   },
+   "etiketler": [
+    {
+     "no": 1,
+     "sinif": "adrenal_gland_left",
+     "yapi": "glandula_suprarenalis",
+     "kategori": "organ",
+     "renk": "#f0e040",
+     "merkez": [
+      153,
+      90,
+      140
+     ],
+     "kutu": [
+      150,
+      86,
+      136,
+      156,
+      97,
+      145
+     ],
+     "taraf": "sol",
+     "voksel": 242
+    },
+    {
+     "no": 2,
+     "sinif": "adrenal_gland_right",
+     "yapi": "glandula_suprarenalis",
+     "kategori": "organ",
+     "renk": "#f0e040",
+     "merkez": [
+      110,
+      90,
+      139
+     ],
+     "kutu": [
+      106,
+      85,
+      134,
+      113,
+      96,
+      144
+     ],
+     "taraf": "sag",
+     "voksel": 369
+    },
+    {
+     "no": 3,
+     "sinif": "aorta",
+     "yapi": "aorta",
+     "kategori": "arter",
+     "renk": "#e0302e",
+     "merkez": [
+      131,
+      85,
+      63
+     ],
+     "kutu": [
+      110,
+      54,
+      9,
+      144,
+      119,
+      210
+     ],
+     "voksel": 46820
+    },
+    {
+     "no": 4,
+     "sinif": "autochthon_left",
+     "yapi": "erector_spinae",
+     "kategori": "kas",
+     "renk": "#a85a40",
+     "merkez": [
+      151,
+      128,
+      196
+     ],
+     "kutu": [
+      133,
+      108,
+      128,
+      184,
+      143,
+      264
+     ],
+     "taraf": "sol",
+     "yaklasik": true,
+     "voksel": 71708
+    },
+    {
+     "no": 5,
+     "sinif": "autochthon_right",
+     "yapi": "erector_spinae",
+     "kategori": "kas",
+     "renk": "#a85a40",
+     "merkez": [
+      107,
+      127,
+      196
+     ],
+     "kutu": [
+      75,
+      107,
+      129,
+      124,
+      143,
+      263
+     ],
+     "taraf": "sag",
+     "yaklasik": true,
+     "voksel": 68441
+    },
+    {
+     "no": 6,
+     "sinif": "colon",
+     "yapi": "colon",
+     "kategori": "organ",
+     "renk": "#9c7b4f",
+     "merkez": [
+      132,
+      57,
+      206
+     ],
+     "kutu": [
+      46,
+      11,
+      128,
+      227,
+      120,
+      318
+     ],
+     "voksel": 148564
+    },
+    {
+     "no": 7,
+     "sinif": "duodenum",
+     "yapi": "duodenum",
+     "kategori": "organ",
+     "renk": "#d96c6c",
+     "merkez": [
+      117,
+      62,
+      190
+     ],
+     "kutu": [
+      104,
+      47,
+      163,
+      157,
+      72,
+      208
+     ],
+     "voksel": 10261
+    },
+    {
+     "no": 8,
+     "sinif": "esophagus",
+     "yapi": "oesophagus",
+     "kategori": "organ",
+     "renk": "#e89a9a",
+     "merkez": [
+      133,
+      93,
+      90
+     ],
+     "kutu": [
+      127,
+      75,
+      39,
+      144,
+      100,
+      121
+     ],
+     "voksel": 3273
+    },
+    {
+     "no": 9,
+     "sinif": "femur_left",
+     "yapi": "femur",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      179,
+      84,
+      317
+     ],
+     "kutu": [
+      167,
+      80,
+      313,
+      188,
+      88,
+      318
+     ],
+     "taraf": "sol",
+     "voksel": 538
+    },
+    {
+     "no": 10,
+     "sinif": "femur_right",
+     "yapi": "femur",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      71,
+      82,
+      314
+     ],
+     "kutu": [
+      59,
+      76,
+      306,
+      83,
+      87,
+      319
+     ],
+     "taraf": "sag",
+     "voksel": 2097
+    },
+    {
+     "no": 11,
+     "sinif": "gallbladder",
+     "yapi": "vesica_biliaris",
+     "kategori": "organ",
+     "renk": "#4caf50",
+     "merkez": [
+      95,
+      36,
+      179
+     ],
+     "kutu": [
+      81,
+      10,
+      159,
+      110,
+      61,
+      191
+     ],
+     "voksel": 14214
+    },
+    {
+     "no": 12,
+     "sinif": "gluteus_maximus_left",
+     "yapi": "gluteus_maximus",
+     "kategori": "kas",
+     "renk": "#b5473f",
+     "merkez": [
+      184,
+      115,
+      289
+     ],
+     "kutu": [
+      133,
+      96,
+      237,
+      223,
+      138,
+      319
+     ],
+     "taraf": "sol",
+     "voksel": 69421
+    },
+    {
+     "no": 13,
+     "sinif": "gluteus_maximus_right",
+     "yapi": "gluteus_maximus",
+     "kategori": "kas",
+     "renk": "#b5473f",
+     "merkez": [
+      68,
+      115,
+      286
+     ],
+     "kutu": [
+      24,
+      90,
+      235,
+      121,
+      139,
+      319
+     ],
+     "taraf": "sag",
+     "voksel": 67862
+    },
+    {
+     "no": 14,
+     "sinif": "gluteus_medius_left",
+     "yapi": "gluteus_medius",
+     "kategori": "kas",
+     "renk": "#d0675c",
+     "merkez": [
+      210,
+      91,
+      279
+     ],
+     "kutu": [
+      173,
+      63,
+      231,
+      230,
+      114,
+      319
+     ],
+     "taraf": "sol",
+     "voksel": 53041
+    },
+    {
+     "no": 15,
+     "sinif": "gluteus_medius_right",
+     "yapi": "gluteus_medius",
+     "kategori": "kas",
+     "renk": "#d0675c",
+     "merkez": [
+      44,
+      89,
+      270
+     ],
+     "kutu": [
+      23,
+      62,
+      225,
+      79,
+      114,
+      318
+     ],
+     "taraf": "sag",
+     "voksel": 51119
+    },
+    {
+     "no": 16,
+     "sinif": "gluteus_minimus_left",
+     "yapi": "gluteus_minimus",
+     "kategori": "kas",
+     "renk": "#e08a7c",
+     "merkez": [
+      199,
+      83,
+      289
+     ],
+     "kutu": [
+      185,
+      65,
+      266,
+      213,
+      97,
+      319
+     ],
+     "taraf": "sol",
+     "voksel": 10643
+    },
+    {
+     "no": 17,
+     "sinif": "gluteus_minimus_right",
+     "yapi": "gluteus_minimus",
+     "kategori": "kas",
+     "renk": "#e08a7c",
+     "merkez": [
+      53,
+      79,
+      286
+     ],
+     "kutu": [
+      43,
+      63,
+      260,
+      66,
+      94,
+      313
+     ],
+     "taraf": "sag",
+     "voksel": 9102
+    },
+    {
+     "no": 18,
+     "sinif": "heart",
+     "yapi": "cor",
+     "kategori": "organ",
+     "renk": "#c0392b",
+     "merkez": [
+      142,
+      60,
+      87
+     ],
+     "kutu": [
+      96,
+      33,
+      33,
+      177,
+      95,
+      114
+     ],
+     "voksel": 99200
+    },
+    {
+     "no": 19,
+     "sinif": "hip_left",
+     "yapi": "os_coxae",
+     "kategori": "kemik",
+     "renk": "#d8c8a0",
+     "merkez": [
+      181,
+      90,
+      268
+     ],
+     "kutu": [
+      136,
+      47,
+      158,
+      222,
+      129,
+      319
+     ],
+     "taraf": "sol",
+     "voksel": 30119
+    },
+    {
+     "no": 20,
+     "sinif": "hip_right",
+     "yapi": "os_coxae",
+     "kategori": "kemik",
+     "renk": "#d8c8a0",
+     "merkez": [
+      72,
+      91,
+      263
+     ],
+     "kutu": [
+      39,
+      52,
+      221,
+      99,
+      130,
+      318
+     ],
+     "taraf": "sag",
+     "voksel": 30789
+    },
+    {
+     "no": 21,
+     "sinif": "iliac_artery_left",
+     "yapi": "arteria_iliaca_communis",
+     "kategori": "arter",
+     "renk": "#e0302e",
+     "merkez": [
+      141,
+      70,
+      235
+     ],
+     "kutu": [
+      135,
+      66,
+      212,
+      167,
+      75,
+      315
+     ],
+     "taraf": "sol",
+     "yaklasik": true,
+     "voksel": 1719
+    },
+    {
+     "no": 22,
+     "sinif": "iliac_artery_right",
+     "yapi": "arteria_iliaca_communis",
+     "kategori": "arter",
+     "renk": "#e0302e",
+     "merkez": [
+      119,
+      69,
+      240
+     ],
+     "kutu": [
+      80,
+      63,
+      212,
+      133,
+      78,
+      318
+     ],
+     "taraf": "sag",
+     "yaklasik": true,
+     "voksel": 2196
+    },
+    {
+     "no": 23,
+     "sinif": "iliac_vena_left",
+     "yapi": "vena_iliaca_communis",
+     "kategori": "ven",
+     "renk": "#3a63d1",
+     "merkez": [
+      147,
+      79,
+      249
+     ],
+     "kutu": [
+      127,
+      69,
+      220,
+      165,
+      88,
+      309
+     ],
+     "taraf": "sol",
+     "yaklasik": true,
+     "voksel": 4185
+    },
+    {
+     "no": 24,
+     "sinif": "iliac_vena_right",
+     "yapi": "vena_iliaca_communis",
+     "kategori": "ven",
+     "renk": "#3a63d1",
+     "merkez": [
+      107,
+      78,
+      247
+     ],
+     "kutu": [
+      89,
+      68,
+      221,
+      121,
+      86,
+      291
+     ],
+     "taraf": "sag",
+     "yaklasik": true,
+     "voksel": 3419
+    },
+    {
+     "no": 25,
+     "sinif": "iliopsoas_left",
+     "yapi": "iliopsoas",
+     "kategori": "kas",
+     "renk": "#c46a8a",
+     "merkez": [
+      165,
+      86,
+      240
+     ],
+     "kutu": [
+      145,
+      63,
+      153,
+      207,
+      120,
+      303
+     ],
+     "taraf": "sol",
+     "voksel": 37861
+    },
+    {
+     "no": 26,
+     "sinif": "iliopsoas_right",
+     "yapi": "iliopsoas",
+     "kategori": "kas",
+     "renk": "#c46a8a",
+     "merkez": [
+      88,
+      86,
+      238
+     ],
+     "kutu": [
+      53,
+      60,
+      157,
+      114,
+      112,
+      309
+     ],
+     "taraf": "sag",
+     "voksel": 36486
+    },
+    {
+     "no": 27,
+     "sinif": "inferior_vena_cava",
+     "yapi": "vena_cava_inferior",
+     "kategori": "ven",
+     "renk": "#3a63d1",
+     "merkez": [
+      117,
+      73,
+      157
+     ],
+     "kutu": [
+      102,
+      63,
+      105,
+      130,
+      85,
+      220
+     ],
+     "voksel": 18447
+    },
+    {
+     "no": 28,
+     "sinif": "intervertebral_discs",
+     "yapi": "discus_intervertebralis",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      127,
+      96,
+      161
+     ],
+     "kutu": [
+      108,
+      75,
+      0,
+      148,
+      138,
+      258
+     ],
+     "voksel": 27783
+    },
+    {
+     "no": 29,
+     "sinif": "kidney_left",
+     "yapi": "ren",
+     "kategori": "organ",
+     "renk": "#d9a441",
+     "merkez": [
+      181,
+      107,
+      172
+     ],
+     "kutu": [
+      151,
+      83,
+      142,
+      202,
+      128,
+      209
+     ],
+     "taraf": "sol",
+     "voksel": 40879
+    },
+    {
+     "no": 30,
+     "sinif": "kidney_right",
+     "yapi": "ren",
+     "kategori": "organ",
+     "renk": "#d9a441",
+     "merkez": [
+      88,
+      98,
+      171
+     ],
+     "kutu": [
+      68,
+      72,
+      137,
+      111,
+      121,
+      209
+     ],
+     "taraf": "sag",
+     "voksel": 42823
+    },
+    {
+     "no": 31,
+     "sinif": "liver",
+     "yapi": "hepar",
+     "kategori": "organ",
+     "renk": "#a0522d",
+     "merkez": [
+      86,
+      57,
+      144
+     ],
+     "kutu": [
+      37,
+      15,
+      108,
+      180,
+      124,
+      191
+     ],
+     "voksel": 375965
+    },
+    {
+     "no": 32,
+     "sinif": "lung_left",
+     "yapi": "pulmo_sinister",
+     "kategori": "akciger",
+     "renk": "#7fb7d9",
+     "merkez": [
+      170,
+      93,
+      64
+     ],
+     "kutu": [
+      131,
+      26,
+      1,
+      213,
+      143,
+      127
+     ],
+     "voksel": 522494
+    },
+    {
+     "no": 33,
+     "sinif": "lung_right",
+     "yapi": "pulmo_dexter",
+     "kategori": "akciger",
+     "renk": "#7fd9c9",
+     "merkez": [
+      84,
+      90,
+      76
+     ],
+     "kutu": [
+      40,
+      21,
+      1,
+      129,
+      143,
+      144
+     ],
+     "voksel": 681905
+    },
+    {
+     "no": 34,
+     "sinif": "pancreas",
+     "yapi": "pancreas",
+     "kategori": "organ",
+     "renk": "#e8b07a",
+     "merkez": [
+      148,
+      60,
+      151
+     ],
+     "kutu": [
+      112,
+      44,
+      137,
+      184,
+      95,
+      193
+     ],
+     "voksel": 13306
+    },
+    {
+     "no": 35,
+     "sinif": "portal_vein_and_splenic_vein",
+     "yapi": "vena_portae_hepatis",
+     "kategori": "ven",
+     "renk": "#5b4fd1",
+     "merkez": [
+      139,
+      58,
+      157
+     ],
+     "kutu": [
+      103,
+      55,
+      152,
+      149,
+      62,
+      161
+     ],
+     "ekYapilar": [
+      "vena_splenica"
+     ],
+     "voksel": 456
+    },
+    {
+     "no": 36,
+     "sinif": "sacrum",
+     "yapi": "os_sacrum",
+     "kategori": "kemik",
+     "renk": "#d8b890",
+     "merkez": [
+      126,
+      121,
+      266
+     ],
+     "kutu": [
+      88,
+      85,
+      258,
+      165,
+      142,
+      316
+     ],
+     "voksel": 24188
+    },
+    {
+     "no": 37,
+     "sinif": "small_bowel",
+     "yapi": "intestinum_tenue",
+     "kategori": "organ",
+     "renk": "#f2a07b",
+     "merkez": [
+      176,
+      56,
+      221
+     ],
+     "kutu": [
+      64,
+      25,
+      149,
+      228,
+      104,
+      304
+     ],
+     "voksel": 204863
+    },
+    {
+     "no": 38,
+     "sinif": "spinal_cord",
+     "yapi": "medulla_spinalis",
+     "kategori": "sinir",
+     "renk": "#f2d23c",
+     "merkez": [
+      127,
+      121,
+      139
+     ],
+     "kutu": [
+      117,
+      92,
+      1,
+      138,
+      143,
+      254
+     ],
+     "voksel": 26166
+    },
+    {
+     "no": 39,
+     "sinif": "spleen",
+     "yapi": "splen",
+     "kategori": "organ",
+     "renk": "#8e3a8e",
+     "merkez": [
+      192,
+      112,
+      134
+     ],
+     "kutu": [
+      158,
+      87,
+      111,
+      220,
+      136,
+      160
+     ],
+     "voksel": 46879
+    },
+    {
+     "no": 40,
+     "sinif": "stomach",
+     "yapi": "gaster",
+     "kategori": "organ",
+     "renk": "#e07fa8",
+     "merkez": [
+      163,
+      54,
+      138
+     ],
+     "kutu": [
+      117,
+      24,
+      115,
+      187,
+      97,
+      188
+     ],
+     "voksel": 43437
+    },
+    {
+     "no": 41,
+     "sinif": "urinary_bladder",
+     "yapi": "vesica_urinaria",
+     "kategori": "organ",
+     "renk": "#f5d76e",
+     "merkez": [
+      127,
+      69,
+      315
+     ],
+     "kutu": [
+      117,
+      61,
+      308,
+      138,
+      75,
+      319
+     ],
+     "voksel": 1830
+    },
+    {
+     "no": 42,
+     "sinif": "vertebrae",
+     "yapi": "columna_vertebralis",
+     "kategori": "kemik",
+     "renk": "#e8d8b0",
+     "merkez": [
+      127,
+      105,
+      145
+     ],
+     "kutu": [
+      109,
+      75,
+      0,
+      148,
+      139,
+      250
+     ],
+     "yaklasik": true,
+     "voksel": 64141
+    }
+   ]
   }
  ]
 }

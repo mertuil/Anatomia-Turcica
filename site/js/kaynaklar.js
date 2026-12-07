@@ -27,6 +27,7 @@ const ATIF_DAVID = 'David R, Stoessel A, Berthoz A, Spoor F, Bennequin D. Assess
 const ADRES_CC_BY = 'https://creativecommons.org/licenses/by/4.0/';
 // Görüntüleme setlerinin kaynağı (LISANSLAR.md 6. bölüm; belgeler/KARARLAR.md 227).
 const ATIF_TOTALSEG = 'Wasserthal J, Breit HC, Meyer MT, Pradella M, Hinck D, Sauter AW, Heye T, Boll DT, Cyriac J, Yang S, Bach M, Segeroth M. TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images. Radiology: Artificial Intelligence 2023;5(5):e230024. doi:10.1148/ryai.230024. Dataset: TotalSegmentator v2.0.1, doi:10.5281/zenodo.10047292. CC BY 4.0';
+const ATIF_TOTALSEG_MR = "Akinci D'Antonoli T, Berger LK, Indrakanti AK, Vishwanathan N, Weiss J, Jung M, Berkarda Z, Rau A, Reisert M, Küstner T, Walter A, Merkle EM, Boll DT, Breit HC, Nicoli AP, Segeroth M, Cyriac J, Yang S, Wasserthal J. TotalSegmentator MRI: Robust Sequence-independent Segmentation of Multiple Anatomic Structures in MRI. Radiology 2025;314(2):e241613. doi:10.1148/radiol.241613. Dataset: TotalSegmentator MRI v3.0.0, doi:10.5281/zenodo.22688334. CC BY 4.0";
 const ATIF_TA2 = 'FIPAT. Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca. Federative International Programme for Anatomical Terminology, 2019.';
 const ATIF_ATLAS = 'Baş-Boyun Anatomi Atlası, Mert Ocak, CC BY-SA 4.0, atlas.mertocak.com, doi:10.5281/zenodo.23773573';
 const ATIF_KOD = 'Anatomia Turcica, Mert Ocak, CC BY-SA 4.0';
@@ -52,7 +53,7 @@ const METIN = {
     giris: 'Anatomia Turcica, lisansları farklı parçalardan oluşur. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; başka kaynaklardan türetilen dosyalar o kaynakların lisansını taşır.',
     modelBaslik: '3B modeller',
     goruntuBaslik: 'Görüntüleme',
-    goruntu: ['Görüntüleme ekranındaki kesit görüntüleri ve etiketleri kimliksizleştirilmiş, herkese açık araştırma verisinden alınmıştır. Karın ve pelvis BT seti TotalSegmentator veri setinin bir incelemesidir. Görüntü dosyaları (', 'goruntuleme/', ') ', ' lisansıyla, aşağıdaki atıfla paylaşılır. Değişiklikler: görüntü 8 bite kodlandı, vücut dışındaki hava kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi. Eşleme ve setlerin listesi (', 'veri/goruntuleme.json', ') CC BY-SA 4.0 ile paylaşılır.'],
+    goruntu: ['Görüntüleme ekranındaki kesit görüntüleri ve etiketleri kimliksizleştirilmiş, herkese açık araştırma verisinden alınmıştır. Karın ve pelvis BT seti TotalSegmentator veri setinden, bel omurgası ve karın MR setleri TotalSegmentator MRI veri setinden birer incelemedir. Görüntü dosyaları (', 'goruntuleme/', ') ', ' lisansıyla, aşağıdaki atıflarla paylaşılır. Değişiklikler: görüntü 8 bite kodlandı, vücut dışındaki hava kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi. Eşleme ve setlerin listesi (', 'veri/goruntuleme.json', ') CC BY-SA 4.0 ile paylaşılır.'],
     atlasBaslik: 'Baş-Boyun Anatomi Atlası',
     atlas: ['Baş ve boyun yapılarının bir kısmının kart metinleri Baş-Boyun Anatomi Atlası\'ndan alınmıştır. Bu kartlar ve onlara eklenen bilgiler ayrı bir veri dosyasında (', 'veri/atlas-kartlari.json', ') ', ' lisansıyla, şu atıfla paylaşılır:'],
     model1: 'İskelet, eklem, kas, dolaşım, lenf, sinir, beyin, solunum, sindirim, ürogenital, endokrin ve duyu organları modelleri, kas yapışma alanları ve kemik işaretleri Z-Anatomy\'den türetilmiştir. Z-Anatomy modelleri de BodyParts3D\'den türetilmiştir. İstenen atıflar:',
@@ -113,7 +114,7 @@ const METIN = {
     giris: 'Anatomia Turcica is made of parts under different licences. The platform\'s own content is protected and its code is shared under CC BY-SA 4.0; files derived from other sources carry the licences of those sources.',
     modelBaslik: '3D models',
     goruntuBaslik: 'Imaging',
-    goruntu: ['The cross-sectional images and labels on the imaging screen are taken from de-identified, publicly available research data. The abdomen and pelvis CT set is one study of the TotalSegmentator dataset. The image files (', 'goruntuleme/', ') are shared under ', ' with the attribution below. Changes: the image was encoded to 8 bits, the air outside the body was cropped and the axes were reoriented; the classes were mapped to this platform\'s structure records and merged into one label volume. The mapping and the list of sets (', 'veri/goruntuleme.json', ') are shared under CC BY-SA 4.0.'],
+    goruntu: ['The cross-sectional images and labels on the imaging screen are taken from de-identified, publicly available research data. The abdomen and pelvis CT set is one study from the TotalSegmentator dataset; the lumbar spine and abdomen MRI sets are one study each from the TotalSegmentator MRI dataset. The image files (', 'goruntuleme/', ') are shared under ', ' with the attributions below. Changes: the image was encoded to 8 bits, the air outside the body was cropped and the axes were reoriented; the classes were mapped to this platform\'s structure records and merged into one label volume. The mapping and the list of sets (', 'veri/goruntuleme.json', ') are shared under CC BY-SA 4.0.'],
     atlasBaslik: 'Head and Neck Anatomy Atlas',
     atlas: ['Card texts for some head and neck structures are taken from the Head and Neck Anatomy Atlas (Baş-Boyun Anatomi Atlası). These cards and the information added to them are kept in a separate data file (', 'veri/atlas-kartlari.json', ') and shared under ', ' with this attribution:'],
     model1: 'The skeleton, joint, muscle, circulatory, lymphatic, nervous system, brain, respiratory, digestive, urogenital, endocrine and sense organ models, the muscle attachment areas and the bony landmarks are derived from Z-Anatomy. The Z-Anatomy models are in turn derived from BodyParts3D. Requested attributions:',
@@ -215,6 +216,7 @@ export function kaynaklarSayfasi(dil, t) {
     el('h2', {}, m.goruntuBaslik),
     el('p', {}, m.goruntu[0], kod(m.goruntu[1]), m.goruntu[2], bag(ADRES_CC_BY, 'CC BY 4.0'), m.goruntu[3], kod(m.goruntu[4]), m.goruntu[5]),
     atif(ATIF_TOTALSEG),
+    atif(ATIF_TOTALSEG_MR),
 
     el('h2', {}, m.atlasBaslik),
     el('p', {}, m.atlas[0], kod(m.atlas[1]), m.atlas[2], bag(ADRES_CC_BY_SA, 'CC BY-SA 4.0'), m.atlas[3]),
