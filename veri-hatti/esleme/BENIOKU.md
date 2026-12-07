@@ -22,6 +22,7 @@ Her model dosyasının bir tablosu vardır ve tablonun adı model adıyla başla
 | `yapisma-esleme.csv` | yapisma | `node veri-hatti/yapisma-tablosu.mjs` (kurallar: `veri-hatti/kurallar/yapisma.json`). Kas yapışma alanlarının tablosudur; sütunları ötekilerden farklıdır (aşağıda) |
 | `isaret-esleme.csv` | (yok) | `node veri-hatti/isaret-tablosu.mjs` (kurallar: `veri-hatti/kurallar/isaret.json`). Kemik işaretlerinin tablosudur; işaretlerin ayrı modeli yoktur, noktalar kemiklerin modeline göredir. Sütunları ötekilerden farklıdır (aşağıda) |
 | `kas-karti-esleme.csv` | (yok) | `node veri-hatti/kas-kartlari.mjs` (kurallar: `veri-hatti/kurallar/kas-karti.json`). Sahibinin kas simülatöründeki kasları ve sinirleri bizdeki kayıtlara bağlar; Z-Anatomy nesnesi taşımaz. Sütunları ötekilerden farklıdır (aşağıda) |
+| `atlas-kart-esleme.csv` | (yok) | `node veri-hatti/atlas-kartlari.mjs` (kurallar: `veri-hatti/kurallar/atlas-kartlari.json`). Baş-Boyun Anatomi Atlası'nın kartlarını bizdeki kayıtlara bağlar (CC BY-SA 4.0, atlasın lisansı); Z-Anatomy nesnesi taşımaz. Sütunları ötekilerden farklıdır (aşağıda) |
 
 Model dosyası ticari olmayan lisanslı olsa da (`-nc`) eşleme tablosu yalnız nesne adlarını ve kimlikleri taşır; öbür tablolar gibi CC BY-SA 4.0 ile paylaşılır.
 
@@ -182,3 +183,16 @@ Kas kartlarının tablosudur (`belgeler/KARARLAR.md`, 158 ve 169; `belgeler/VERI
 | `not` | Kural dosyasındaki gerekçe |
 
 142 satır: 102 kas (67 `ayni-kimlik`, 27 `ad`, 4 `esanlam`, 1 `elle`, 3 `kaydi-yok`) ve 40 sinir (32 `ad`, 8 `kaydi-yok`).
+
+## atlas-kart-esleme.csv
+
+Atlasın her kartı için bir satır.
+
+| Sütun | İçerik |
+|---|---|
+| `atlas_kimlik` | Kartın atlastaki anahtarı |
+| `atlas_la` | Kartın atlastaki Latince adı |
+| `islem` | `al` (kart bir kayda bağlandı) ya da `disarida` |
+| `yapi_id` | Bağlandığı kaydın kimliği (`disarida` satırında boş) |
+| `yontem` | `ad`, `esanlam`, `kalip`, `kimlik` ya da `elle` (`belgeler/VERI-HATTI.md`, "Atlas kartları") |
+| `not` | Elle eşlemenin ya da dışarıda bırakmanın gerekçesi |

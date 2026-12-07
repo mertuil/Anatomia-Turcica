@@ -17,6 +17,7 @@ Sistemler (iskelet, eklemler, kaslar ...) tek tek eklenir. Her sistemin kendi ya
 | HRA, 3B referans organları (HuBMAP) | cdn.humanatlas.io/digital-objects/ref-organ/ | Ek kaynak: kadın iç genital organları ("Ek kaynaklar"). CC BY 4.0 |
 | IE-Map | gin.g-node.org/SpaceGinny/IEMap | Ek kaynak: iç kulak ("Ek kaynaklar"). CC BY 4.0 |
 | Sahibinin kas simülatörü | `mertuil/mertocak.com` deposu, `araclar/kaslar/veri/` | Kas kartlarının bilgileri (`KARARLAR.md`, 158 ve 169). Sahibinin kendi içeriğidir (tüm hakları saklıdır); o depo yalnız okunur |
+| Baş-Boyun Anatomi Atlası | `mertuil/bas-boyun-anatomi-atlasi` deposu, `index.html` | Baş ve boyun yapılarının atlas kartları ("Atlas kartları"; `KARARLAR.md`, 221). CC BY-SA 4.0 |
 
 FIPAT'tan indirilen Part 2 ve Part 3 belgeleri 2.07 sürümüdür. Errata belgesi sürümleri sayar: 2.00 (6 Ağustos 2019) ile 2.06 (25 Ağustos 2020) arası ve Part II-V'in düzeltildiği 2.07 (16 Ağustos 2021). İskelet, eklem ve kas terimleri Part 2'de, iç organ terimleri Part 3'te, dolaşım ve lenf terimleri Part 4'te, sinir sistemi ve duyu organı terimleri Part 5'tedir. Part 1, Part 4 ve Part 5'in elde yalnız 2020 tarihli 2.06 kopyaları vardır (`ham/ta2/`, adlarında `-v2.06`); Part 4 ve Part 5'in güncel sürümünün indirilip indirilmeyeceği açık karardır (`KARARLAR.md`, açık karar 22). Bu kopyalardan okunan terimlere Errata'nın 2.07 düzeltmeleri işlenir. Errata belgesi sürüm sürüm bölümlere ayrılmıştır: 2.07 düzeltmeleri son bölümdedir (PDF s. 13-25); önceki bölümlerdeki düzeltmeler 2.06 kopyalarında zaten basılıdır.
 
@@ -328,6 +329,30 @@ Kas kartlarının bilgileri (origo, insersiyo, sinir, hareket, klinik not ve kay
 
    Kas kartları ilk açılışta inen kart dosyasındadır (yaklaşık 0,1 MB). Kart metinleri çoğaldıkça ilk gerektiğinde inen ayrı bir dosyaya taşınır (169. karar).
 
+## Atlas kartları
+
+Baş ve boyun yapılarının bir kısmının kart metni sahibinin Baş-Boyun Anatomi Atlası'ndan gelir (`KARARLAR.md`, 221-226). Kartlar atlasın lisansıyla (CC BY-SA 4.0) ayrı dosyada durur. Metin değiştirilmez; bölüm etiketleri koda çevrilir. Komutlar depo kökünde çalıştırılır.
+
+1. **İndir.** Atlasın deposundaki (`github.com/mertuil/bas-boyun-anatomi-atlasi`) `index.html` dosyası, işleme kimliğiyle, `ham/bas-boyun-atlasi/index.html` yoluna konur. Kartlar sayfanın `atlas-data` bölümündedir. İşleme kimliği ve dosya özeti `veri-hatti/KAYNAK-SURUM.md` dosyasına yazılır:
+
+   ```bash
+   gh api -H 'Accept: application/vnd.github.raw' "repos/mertuil/bas-boyun-anatomi-atlasi/contents/index.html?ref=<işleme>" > ham/bas-boyun-atlasi/index.html
+   ```
+
+2. **Kartlar.** Betik atlasın sayfasını, kural dosyasını (`veri-hatti/kurallar/atlas-kartlari.json`), yapı dosyasını ve var olan kart dosyasını okur. Eşleme tablosunu (`veri-hatti/esleme/atlas-kart-esleme.csv`) ve kart dosyasını (`site/veri/atlas-kartlari.json`) yazar. `--rapor` dosya yazmadan özeti gösterir, `--liste` dışarıda kalan kartları da sayar, `--kaynak <dosya>` başka bir `index.html` okur.
+
+   ```bash
+   node veri-hatti/atlas-kartlari.mjs
+   ```
+
+   - Kart kayda Latince adla bağlanır: kaydın Latince adı, Latince eş anlamlısı, TA2 yazım kalıbı, Latince adın kimlik biçimi; bağlanamayan kart kural dosyasına yazılır (`elle` ya da gerekçesiyle `disarida`). Kuralda olmayan ve bağlanamayan kart tabloya "sahibine sorulacak" notuyla girer.
+   - Bir kayda iki kart düşerse ya da kartta kural dosyasında kodu olmayan bir bölüm etiketi varsa betik durur.
+   - Sahibinin onay bayrağı (`dogrulandi`), eklenen bölümler (`ekler`), kaynaklar ve not, betik yeniden çalıştığında var olan dosyadan korunur. Kartın atlastan gelen metni elle düzeltilmez; düzeltme atlasta yapılır ve kart yeniden aktarılır.
+
+3. **Denetle.** `npm run dogrula` (15. denetim) her kartın kaydı olduğuna, kimliklerin tekil olduğuna, kart dosyasının eşleme tablosuyla uyuştuğuna, atlas kartı olan yapıya `kartlar.json`'da metin yazılmadığına ve onaylı kartın kaynağı olduğuna bakar.
+
+   Atlas kart dosyası (yaklaşık 0,7 MB) sayfa açıldıktan sonra arka planda iner; ilk açılış bütçesine sayılmaz. Yayın kopyasına yalnız onaylı kartlar, notları olmadan girer.
+
 ## Terim ve yapı verisi hattı
 
 Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan alınır. Bir sistemin adları yayına girmeden önce FIPAT'ın TA2 belgesiyle terim terim karşılaştırılır; iki kaynak ayrıştığında FIPAT'taki yazım geçerlidir (`KARARLAR.md`, 36 ve 46. kararlar). Yapı dosyası (`site/veri/yapilar.json`) tablolardan üretilir ve elle düzenlenmez.
@@ -468,4 +493,4 @@ node veri-hatti/yayin-verisi.mjs /tmp/anatomia-turcica-yayin
 
 ## Dosyaların lisansı
 
-Z-Anatomy modellerinden türetilen dosyalar ile Z-Anatomy'nin modelinden ve `TA2.csv` tablosundan türetilen tablolar (kural dosyaları, eşleme tabloları, yapı tabloları, Z-Anatomy terim tablosu, düzeltme tablosu ve yapı dosyası) CC BY-SA 4.0 ile paylaşılır ve kendi içeriğimizle aynı dosyada bulunmaz. Kas simülatörünün metinleri yalnız korumalı kart dosyasına (`site/veri/kartlar.json`) geçer; kas kartı betiği, kural dosyası ve eşleme tablosu yalnız kimlik ve gerekçe taşır. Betikler de CC BY-SA 4.0 lisanslıdır (`KARARLAR.md`, 56. karar). FIPAT'tan okunan terimlerin her biri tek tek kamu malıdır. `belgeler/` ve `veri-hatti/` altındaki belgeler (`.md`) korumalıdır. Ayrıntı ve yapılan değişiklikler `LISANSLAR.md` dosyasındadır.
+Z-Anatomy modellerinden türetilen dosyalar ile Z-Anatomy'nin modelinden ve `TA2.csv` tablosundan türetilen tablolar (kural dosyaları, eşleme tabloları, yapı tabloları, Z-Anatomy terim tablosu, düzeltme tablosu ve yapı dosyası) CC BY-SA 4.0 ile paylaşılır ve kendi içeriğimizle aynı dosyada bulunmaz. Kas simülatörünün metinleri yalnız korumalı kart dosyasına (`site/veri/kartlar.json`) geçer; kas kartı betiği, kural dosyası ve eşleme tablosu yalnız kimlik ve gerekçe taşır. Atlas kartları atlasın lisansıyla (CC BY-SA 4.0) ayrı dosyada durur (`site/veri/atlas-kartlari.json`); atlas kart betiği, kural dosyası ve eşleme tablosu da CC BY-SA 4.0 lisanslıdır. Betikler de CC BY-SA 4.0 lisanslıdır (`KARARLAR.md`, 56. karar). FIPAT'tan okunan terimlerin her biri tek tek kamu malıdır. `belgeler/` ve `veri-hatti/` altındaki belgeler (`.md`) korumalıdır. Ayrıntı ve yapılan değişiklikler `LISANSLAR.md` dosyasındadır.

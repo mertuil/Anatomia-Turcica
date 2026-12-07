@@ -28,12 +28,18 @@ Lisans sınırı dosya sınırıdır: CC BY-SA lisanslı veri ya da kod ile koru
 | `site/modeller/kulak-iemap-*.glb`: iç kulak (kemik ve zar labirent), IE-Map'ten | CC BY 4.0; IE-Map ve David ve ark. atıflarıyla paylaşılır (3. bölüm, "Ek kaynaklar") |
 | `site/veri/yapilar.json`: yapıların temel bilgisi (kimlik, TA2 kimliği, tür, sistem, bölge, taraf, model eşlemesi) ile Latince ve İngilizce TA2 adları; Z-Anatomy'nin TA2 tablosundan türetilir | CC BY-SA 4.0 |
 | `site/veri/yapisma.json`: kas yapışma alanlarının listesi (alanın ağ adı, bağlı olduğu kas ya da bağ, origo ya da insersiyo, taraf, üzerinde durduğu kemik); Z-Anatomy'nin "2: Muscular insertions" koleksiyonundan türetilir | CC BY-SA 4.0 |
+| `site/veri/atlas-kartlari.json`: Baş-Boyun Anatomi Atlası'nın yapı kartları (bölüm etiketleriyle metinler, "Kısaca" özetleri) ve bu platforma eklenen ekleri; `veri-hatti/esleme/atlas-kart-esleme.csv`: atlas kartlarının yapı kayıtlarımızla eşlemesi | CC BY-SA 4.0; Baş-Boyun Anatomi Atlası atfıyla paylaşılır (aşağıda, "Baş-Boyun Anatomi Atlası") |
 | `site/veri/isaretler.json`: kemik işaretlerinin listesi (TA2 kimliği, Latince ve İngilizce ad, üzerinde durduğu kemik, kemiğin yüzeyindeki noktası ve normali); Z-Anatomy'nin iskelet etiketlerinden ve TA2 tablosundan türetilir | CC BY-SA 4.0 |
 | `veri-hatti/` altında, Z-Anatomy'nin modelinden ve TA2 tablosundan türetilen tablolar: eşleme tabloları (`veri-hatti/esleme/`), yapı tabloları (`veri-hatti/yapilar/`), bu tabloları üreten kural dosyaları (`veri-hatti/kurallar/`; Z-Anatomy'nin nesne adlarını ve TA2 kimliklerini içerir), `veri-hatti/terimler/ta2-zanatomy.csv` ve `veri-hatti/terimler/ta2-duzeltme.csv` | CC BY-SA 4.0 |
 | `veri-hatti/terimler/ta2-fipat.csv`: FIPAT'ın TA2 belgesinden okunarak geçirilen terimler; `veri-hatti/terimler/ta2-dizgi.csv`: bu belgedeki dizgi hataları ve yayında kullanılan biçim | Tek tek terimler kamu malıdır; atıf 4. bölümdedir |
 | `site/kitaplik/`: three.js | MIT |
 | Kodumuz: `site/index.html`, `site/css/`, `site/js/`, `sema/`, `sinama/`, `tipler/`, `veri-hatti/` içindeki betikler, `package.json` ve yapılandırma dosyaları | CC BY-SA 4.0 (1. bölüm) |
 | İçeriğimiz: `site/veri/adlar.json` (Türkçe adlar, kalıpla kurulmuş adlar), `site/veri/kartlar.json` (kart metinleri), quiz içeriği, `site/gorsel/`, `belgeler/` ile `veri-hatti/` altındaki belgeler (`.md`) ve kökteki belgeler | © Tüm hakları saklıdır |
+
+## Baş-Boyun Anatomi Atlası
+
+- **Baş-Boyun Anatomi Atlası**: Mert Ocak. [atlas.mertocak.com](https://atlas.mertocak.com), doi:10.5281/zenodo.23773573. Atlasın yapı kartları ve "Kısaca" özetleri [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) lisanslıdır. Kartlar atlasın deposundaki (`mertuil/bas-boyun-anatomi-atlasi`) `index.html` dosyasının `atlas-data` bölümünden bir betikle alınır (`veri-hatti/atlas-kartlari.mjs`; kaynak sürümü `veri-hatti/KAYNAK-SURUM.md`). Atlas kartları ve bu platformda onlara eklenen bilgiler ayrı bir veri dosyasında, atlasın lisansıyla durur (`site/veri/atlas-kartlari.json`); korumalı kart dosyasıyla (`site/veri/kartlar.json`) karışmaz. Atıf: Baş-Boyun Anatomi Atlası, Mert Ocak, CC BY-SA 4.0, atlas.mertocak.com, doi:10.5281/zenodo.23773573.
+- Değişiklikler: kartların bölüm etiketleri bu platformun bölüm kodlarına çevrildi; atlasın Türkçe adları ve arama eş anlamlıları kartla birlikte durur, ama sayfada ad olarak kullanılmaz (Türkçe adlar sahibinin onayıyla kesinleşir). Kartlar sahibinin onayına kadar yalnız taslak görünümünde görünür.
 
 ## 3. 3B modeller
 

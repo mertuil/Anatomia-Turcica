@@ -37,6 +37,9 @@
 // 14. Quiz yolu: ünite ve bölüm kimlikleri tekil mi; her ünitenin sahnesi kurulabiliyor mu;
 //     ünitedeki her yapının kaydı var mı, adı yayında mı, sorulabilir mi (grup, ağsız ya da
 //     quiz dışı değil) ve sahnede çizilen bir ağı var mı
+// 15. Atlas kartları: kimlikler tekil mi ve kaydı var mı; dosya eşleme tablosuyla
+//     (atlas-kartlari.mjs) uyuşuyor mu; atlas kartı olan yapının kartlar.json'da metni var mı
+//     (bir yapıya ikinci kart yazılmaz); onaylı kart kaynak taşıyor mu
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -44,7 +47,8 @@ import { sahneMetniCoz } from '../site/js/adres.js';
 import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
 import { agKatmanlari, katmanlariKur } from '../site/js/katman.js';
 import { sahneKur } from '../site/js/sahneler.js';
-import { yapilariBirlestir } from '../site/js/veri.js';
+import { KART_BOLUMLERI, yapilariBirlestir } from '../site/js/veri.js';
+import { ATLAS_ESLEME } from './atlas-kartlari.mjs';
 import { csvOku, glbJson } from './ortak.mjs';
 import { semaDogrula } from './sema-dogrula.mjs';
 import { ISARET_DOSYASI, ISARET_TABLOSU, isaretVerisi } from './isaret-tablosu.mjs';
@@ -65,10 +69,11 @@ export const VERI_DOSYALARI = /** @type {const} */ ([
   { ad: 'isaretler', yol: ISARET_DOSYASI, sema: 'sema/isaretler.schema.json', ornek: 'sema/ornek/isaretler.ornek.json' },
   { ad: 'quizYolu', yol: `site/veri/${AYAR.quizYolu}`, sema: 'sema/quiz-yolu.schema.json', ornek: 'sema/ornek/quiz-yolu.ornek.json' },
   { ad: 'hareketler', yol: `site/veri/${AYAR.hareket.veri}`, sema: 'sema/hareketler.schema.json', ornek: 'sema/ornek/hareketler.ornek.json' },
+  { ad: 'atlasKartlari', yol: `site/veri/${AYAR.atlasKartlari}`, sema: 'sema/atlas-kartlari.schema.json', ornek: 'sema/ornek/atlas-kartlari.ornek.json' },
 ]);
 
 /** İlk açılışta inmeyen veri dosyaları (site/ klasörüne göre): ilk gerektiğinde indirilir. */
-export const SONRADAN_INEN_VERI = [`veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`];
+export const SONRADAN_INEN_VERI = [`veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`, `veri/${AYAR.atlasKartlari}`];
 
 /**
  * İlk açılışta inmeyen kod dosyaları (site/ klasörüne göre): kesit ve hareket araçları, panelleri
@@ -359,8 +364,8 @@ export function tumDenetimler() {
   // 8. Eşleme tabloları
   const eslemeKlasoru = path.join(kok, 'veri-hatti/esleme');
   for (const tablo of readdirSync(eslemeKlasoru).filter((d) => d.endsWith('.csv')).sort()) {
-    // Alan, işaret ve kas kartı tabloları model tablosu değildir (11., 12. ve 13. denetim).
-    if ([YAPISMA_TABLOSU, ISARET_TABLOSU, KAS_KARTI_TABLOSU].includes(`veri-hatti/esleme/${tablo}`)) continue;
+    // Alan, işaret, kas kartı ve atlas kartı tabloları model tablosu değildir (11., 12., 13. ve 15. denetim).
+    if ([YAPISMA_TABLOSU, ISARET_TABLOSU, KAS_KARTI_TABLOSU, ATLAS_ESLEME].includes(`veri-hatti/esleme/${tablo}`)) continue;
     for (const s of csvOku(readFileSync(path.join(eslemeKlasoru, tablo), 'utf8'))) {
       if (s.islem === 'disarida') continue;
       const y = kayit.get(s.yapi_id);
@@ -581,6 +586,30 @@ export function tumDenetimler() {
         }
       }
     }
+  }
+
+  // 15. Atlas kartları
+  {
+    const atlas = Array.isArray(dosya.atlasKartlari?.kartlar) ? dosya.atlasKartlari.kartlar : [];
+    const ad = `site/veri/${AYAR.atlasKartlari}`;
+    const esleme = existsSync(path.join(kok, ATLAS_ESLEME))
+      ? csvOku(readFileSync(path.join(kok, ATLAS_ESLEME), 'utf8')).filter((s) => s.islem === 'al')
+      : [];
+    const eslemeden = new Map(esleme.map((s) => [s.yapi_id, s.atlas_kimlik]));
+    const gorulen = new Set();
+    // Kas simülatöründen gelen hafıza kancası ve kaynak farkı notları kas kartının parçasıdır;
+    // kas kartı atlas kartıyla birlikte gösterilir (223. karar), bu yüzden ikinci metin sayılmaz.
+    const KAS_KARTI_BOLUMLERI = new Set(['kanca', 'farklar']);
+    const metinli = new Map(kartlar.map((k) => [k.id, KART_BOLUMLERI.some((b) => !KAS_KARTI_BOLUMLERI.has(b) && (k[b]?.tr ?? k[b]?.en ?? '').trim())]));
+    for (const k of atlas) {
+      if (gorulen.has(k.id)) hatalar.push(`${ad}: "${k.id}" kaydı yineleniyor`);
+      gorulen.add(k.id);
+      if (!kayit.has(k.id)) hatalar.push(`${ad}: "${k.id}" için yapı kaydı yok`);
+      if (eslemeden.get(k.id) !== k.atlas) hatalar.push(`${ad}: "${k.id}" eşleme tablosunda "${k.atlas}" kartına bağlı değil; dosya node veri-hatti/atlas-kartlari.mjs ile üretilir`);
+      if (metinli.get(k.id)) hatalar.push(`${ad}: "${k.id}" yapısının atlas kartı var; kartlar.json'da ikinci bir kart metni yazılmaz`);
+      if (k.dogrulandi === true && !k.kaynak?.length) hatalar.push(`${ad}: "${k.id}" onaylı ama kaynak yazılmamış`);
+    }
+    for (const s of esleme) if (!gorulen.has(s.yapi_id)) hatalar.push(`${ATLAS_ESLEME}: "${s.atlas_kimlik}" kartı (${s.yapi_id}) atlas kart dosyasında yok`);
   }
 
   // 10. Boyut bütçesi

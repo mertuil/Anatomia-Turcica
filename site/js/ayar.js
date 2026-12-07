@@ -63,6 +63,8 @@ export const AYAR = Object.freeze({
   sonradanInenKod: Object.freeze(['arac-dil.js', 'kesit.js', 'kesit-arayuz.js', 'hareket.js', 'hareket-arayuz.js']),
   /** Quiz yolunun dosyası (site/veri/ altında; quize ilk girilince iner). */
   quizYolu: 'quiz-yolu.json',
+  /** Baş-Boyun Anatomi Atlası'ndan gelen kartlar (site/veri/ altında; açılıştan sonra iner). */
+  atlasKartlari: 'atlas-kartlari.json',
   /** Bir quiz turundaki soru sayısı. */
   quizSoruSayisi: 10,
   /**

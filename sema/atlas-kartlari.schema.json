@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mertuil/Anatomia-Turcica/blob/main/sema/atlas-kartlari.schema.json",
+  "title": "Anatomia Turcica atlas kart dosyası",
+  "description": "Baş-Boyun Anatomi Atlası'nın yapı kartları (CC BY-SA 4.0) ve bu platformda onlara eklenen bölümler. Yapı dosyasına (yapilar.json) kimlikle bağlanır. veri-hatti/atlas-kartlari.mjs üretir; sahibinin onay bayrağı, kaynaklar ve ekler yeniden üretimde korunur. Açıklaması belgeler/VERI-SEMASI.md dosyasındadır.",
+  "type": "object",
+  "required": ["surum", "lisans", "atif", "kartlar"],
+  "additionalProperties": false,
+  "properties": {
+    "surum": { "type": "integer", "minimum": 1 },
+    "lisans": { "const": "CC BY-SA 4.0" },
+    "atif": { "type": "string", "minLength": 1 },
+    "kartlar": { "type": "array", "items": { "$ref": "#/$defs/kart" } }
+  },
+  "$defs": {
+    "kimlik": { "type": "string", "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
+    "bolumKodu": {
+      "enum": ["kisaca", "konum", "onemliYapilar", "yapisi", "bolumleri", "bolumleriYapisi", "sinirlari", "icerigi", "kron", "kokKanal", "gelisimSurme", "origo", "insersiyo", "innervasyon", "kokenLif", "dallari", "besledigiAlan", "seyirAcildigi", "kanalAcildigi", "salgiTipi", "akisYonu", "drenaj", "drenajAlani", "baglantilar", "komsuluk", "sinirDamar", "beslenme", "beslenmeLenf", "gorev", "varyasyonlar", "kesitte", "kibt", "klinik"]
+    },
+    "bolum": {
+      "type": "object",
+      "required": ["tur"],
+      "additionalProperties": false,
+      "properties": {
+        "tur": { "$ref": "#/$defs/bolumKodu" },
+        "tr": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "kart": {
+      "type": "object",
+      "required": ["id", "atlas", "bolumler", "dogrulandi"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/kimlik" },
+        "atlas": { "description": "Kartın atlastaki anahtarı", "type": "string", "minLength": 1 },
+        "atlasAdi": {
+          "description": "Kartın atlastaki adları ve arama eş anlamlıları; sayfada ad olarak kullanılmaz",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tr": { "type": "string" },
+            "la": { "type": "string" },
+            "en": { "type": "string" },
+            "esanlam": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "kisaca": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "tr": { "type": "string" }, "en": { "type": "string" } }
+        },
+        "bolumler": { "type": "array", "items": { "$ref": "#/$defs/bolum" } },
+        "ekler": { "description": "Bu platformda karta eklenen bölümler (sahibinin onayıyla)", "type": "array", "items": { "$ref": "#/$defs/bolum" } },
+        "kaynak": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["eser"],
+            "additionalProperties": false,
+            "properties": { "eser": { "type": "string", "minLength": 1 }, "sayfa": { "type": "string" } }
+          }
+        },
+        "dogrulandi": { "description": "Kartın sahibince onaylandığını gösterir.", "type": "boolean" },
+        "not": { "description": "Düzenleme notu; yayınlanmaz.", "type": "string" }
+      }
+    }
+  }
+}

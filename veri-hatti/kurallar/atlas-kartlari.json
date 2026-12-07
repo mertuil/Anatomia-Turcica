@@ -1,0 +1,153 @@
+{
+  "aciklama": "Baş-Boyun Anatomi Atlası'nın yapı kartlarını bu platformun kayıtlarıyla eşleme kuralları (veri-hatti/atlas-kartlari.mjs). etiketler: atlas kartındaki bölüm etiketi -> bölüm kodu (kod site/js/veri.js içindeki KART_BOLUMLERI listesindedir; arayüzdeki adı site/js/dil.js'te bolum.<kod>). elle: Latince adı kayıtlarımızdaki hiçbir adla birebir tutmayan atlas kartının bağlandığı kayıt. disarida: bağlanmayan kartın gerekçesi. Kuralda olmayan ve eşleşmeyen kart eşleme tablosuna 'disarida' olarak, 'sahibine sorulacak' notuyla yazılır.",
+  "etiketler": {
+    "Konum": "konum",
+    "Önemli yapılar": "onemliYapilar",
+    "Yapısı": "yapisi",
+    "Bölümleri": "bolumleri",
+    "Bölümleri ve yapısı": "bolumleriYapisi",
+    "Sınırları": "sinirlari",
+    "İçeriği": "icerigi",
+    "Kron": "kron",
+    "Kök ve kanal": "kokKanal",
+    "Gelişim ve sürme": "gelisimSurme",
+    "Origo": "origo",
+    "İnsersiyo": "insersiyo",
+    "İnnervasyon": "innervasyon",
+    "Köken ve lif tipi": "kokenLif",
+    "Dalları": "dallari",
+    "Beslediği alan": "besledigiAlan",
+    "Seyri ve açıldığı yer": "seyirAcildigi",
+    "Kanalı / Açıldığı yer": "kanalAcildigi",
+    "Salgı tipi": "salgiTipi",
+    "Akış yönü": "akisYonu",
+    "Drenaj": "drenaj",
+    "Drenaj alanı": "drenajAlani",
+    "Bağlantılar": "baglantilar",
+    "Komşuluklar": "komsuluk",
+    "İnnervasyon ve beslenme": "sinirDamar",
+    "Beslenme": "beslenme",
+    "Beslenme ve lenf": "beslenmeLenf",
+    "Görevi": "gorev",
+    "Varyasyonlar": "varyasyonlar",
+    "Kesitte tanıma": "kesitte",
+    "KIBT'de görünümü": "kibt",
+    "Klinik": "klinik"
+  },
+  "elle": {
+    "pterygoideus_lat_ust": {
+      "yapi": "caput_superius_musculi_pterygoidei_lateralis",
+      "not": "TA2'de Caput superius musculi pterygoidei lateralis"
+    },
+    "pterygoideus_lat_alt": {
+      "yapi": "caput_inferius_musculi_pterygoidei_lateralis",
+      "not": "TA2'de Caput inferius musculi pterygoidei lateralis"
+    },
+    "digastricus_on": {
+      "yapi": "venter_anterior_musculi_digastrici",
+      "not": "TA2'de Venter anterior musculi digastrici"
+    },
+    "digastricus_arka": {
+      "yapi": "venter_posterior_musculi_digastrici",
+      "not": "TA2'de Venter posterior musculi digastrici"
+    },
+    "constrictor_pharyngis_superior": {
+      "yapi": "constrictor_superior_pharyngis",
+      "not": "TA2 yazımı: Constrictor superior pharyngis"
+    },
+    "constrictor_pharyngis_medius": {
+      "yapi": "constrictor_medius_pharyngis",
+      "not": "TA2 yazımı: Constrictor medius pharyngis"
+    },
+    "constrictor_pharyngis_inferior": {
+      "yapi": "constrictor_inferior_pharyngis",
+      "not": "TA2 yazımı: Constrictor inferior pharyngis"
+    },
+    "tme_disk": {
+      "yapi": "discus_articulationis_temporomandibularis",
+      "not": "TA2'de Discus articulationis temporomandibularis"
+    },
+    "n_maxillaris": {
+      "yapi": "nervus_maxillaris",
+      "not": "Atlas kartı sinirin Ramus meningeus'unu da anlatır; ayrı kaydı yok"
+    },
+    "a_meningea_media": {
+      "yapi": "arteria_meningea_media",
+      "not": "Atlas kartı Ramus accessorius'u da anlatır; ayrı kaydı yok"
+    },
+    "obliquus_superior": {
+      "yapi": "obliquus_superior_bulbi_oculi",
+      "not": "Atlas kartı trochlea'yı da anlatır; trochlea'nın ayrı kaydı yok"
+    },
+    "fascia_temporalis": {
+      "yapi": "lamina_superficialis_fasciae_temporalis",
+      "not": "Atlas kartının adı Fascia temporalis, lamina superficialis"
+    },
+    "nodi_retropharyngeales": {
+      "yapi": "nodi_retropharyngei",
+      "not": "TA2 yazımı: Nodi retropharyngei"
+    },
+    "nodus_jugularis_lateralis_superior": {
+      "yapi": "nodus_jugularis_superior_lateralis",
+      "not": "TA2 yazımı: Nodus jugularis superior lateralis"
+    },
+    "nodi_paratracheales": {
+      "yapi": "nodi_paratracheales_colli",
+      "not": "Atlas baş-boyun atlasıdır; boyundaki düğümler (Nodi paratracheales colli)"
+    },
+    "frontalis": {
+      "yapi": "frontalis",
+      "not": "TA2'de Musculus frontalis (Venter frontalis musculi occipitofrontalis)"
+    },
+    "occipitalis": {
+      "yapi": "occipitalis",
+      "not": "TA2'de Musculus occipitalis (Venter occipitalis musculi occipitofrontalis)"
+    },
+    "rotatores": {
+      "yapi": "rotatores",
+      "not": "Atlas kartı boyundaki rotatores kaslarını anlatır; bizde rotatores tek kayıttır"
+    },
+    "truncus_sympathicus": {
+      "yapi": "truncus_sympathicus",
+      "not": "Atlas kartı gövdenin boyun bölümünü anlatır"
+    },
+    "apparatus_lacrimalis": {
+      "yapi": "apparatus_lacrimalis",
+      "not": "Atlas kartı Canaliculi lacrimales, Saccus lacrimalis ve Ductus nasolacrimalis'i birlikte anlatır; bizde bunların başlığı Apparatus lacrimalis'tir"
+    },
+    "nodi_parotidei_intraglandulares": {
+      "yapi": "nodi_parotidei_intraglandulares",
+      "not": "TA2 yazımı: Nodi parotidei intraglandulares"
+    }
+  },
+  "disarida": {
+    "n_trigeminus_kok": "Kart iki kayda düşer (Radix sensoria ve Radix motoria nervi trigemini); bölünmesi sahibine sorulacak",
+    "a_temporalis_profunda": "Kart iki kayda düşer (Arteria temporalis profunda anterior ve posterior); bölünmesi sahibine sorulacak",
+    "a_sphenopalatina": "Kart iki kayda düşer (Rami septales posteriores ve Rami nasales laterales posteriores arteriae sphenopalatinae); Arteria sphenopalatina'nın kendi kaydı yok",
+    "aa_ciliares_posteriores": "Kart iki kayda düşer (Arteriae ciliares posteriores longae ve breves); bölünmesi sahibine sorulacak",
+    "sinus_intercavernosi": "Kart iki kayda düşer (Sinus intercavernosus anterior ve posterior); bölünmesi sahibine sorulacak",
+    "spinalis_cervicis": "Kart iki kası birlikte anlatır (M. spinalis cervicis ve capitis); bizde Spinalis colli ve Spinalis capitis ayrı kayıttır",
+    "apex_pulmonis": "Kart Apex pulmonis ile Cupula pleurae'yı birlikte anlatır; ikisinin de ayrı kaydı yok (Pleura kaydı var)",
+    "tarsus": "Tarsus superior ve inferior'un kaydı yok",
+    "tme_kapsul": "Eklem kapsülünün ayrı kaydı yok; kapsüller eklemin kaydına bağlıdır (91. karar). Articulatio temporomandibularis'e bağlanması sahibine sorulacak",
+    "arytenoideus_obliquus": "M. arytenoideus obliquus'un kendi kaydı yok; yalnız Pars aryepiglottica'sı var",
+    "ust_8": "Dens molaris tertius superior'un kaydı yok (modelde üçüncü azı yok)",
+    "alt_8": "Dens molaris tertius inferior'un kaydı yok (modelde üçüncü azı yok)",
+    "dis_pulpa": "Cavitas dentis'in kaydı yok",
+    "pulpa_cbct": "Cavitas dentis'in kaydı yok; atlasın KIBT görünümüne ait kart",
+    "canalis_mandibulae": "Canalis mandibulae'nin kaydı yok",
+    "canalis_incisivus_mandibulae": "Canalis incisivus mandibulae'nin kaydı yok",
+    "canalis_lingualis": "Canalis lingualis medianus'un kaydı yok",
+    "sinus_maxillaris": "Paranasal sinüslerin kaydı yok (açık karar 39)",
+    "sinus_frontalis": "Paranasal sinüslerin kaydı yok (açık karar 39)",
+    "sinus_sphenoidalis": "Paranasal sinüslerin kaydı yok (açık karar 39)",
+    "vertebra_cervicalis": "Genel kart (tipik boyun omuru); bizde her omurun ayrı kaydı ve Vertebrae cervicales başlığı var. Hangisine bağlanacağı sahibine sorulacak",
+    "vertebra_thoracica": "Genel kart (tipik göğüs omuru); bizde her omurun ayrı kaydı ve Vertebrae thoracicae başlığı var. Hangisine bağlanacağı sahibine sorulacak",
+    "costa": "Genel kart (tipik kaburga); bizde her kaburganın ayrı kaydı ve Costae başlığı var. Hangisine bağlanacağı sahibine sorulacak",
+    "a_cerebri_media": "Arteria cerebri media'nın Pars sphenoidalis'inin ayrı kaydı yok; arterin kaydına bağlanması sahibine sorulacak",
+    "lamina_superficialis_cervicalis": "Lamina superficialis fasciae cervicalis'in kaydı yok",
+    "ligg_intertransversaria": "Ligamenta intertransversaria'nın kaydı yok",
+    "nodi_jugulares_anteriores_inferiores": "Kartın parantezdeki adı Nodi cervicales laterales profundi inferiores'tir; o kayda atlasın kendi kartı bağlı. İki kartın birleştirilmesi sahibine sorulacak",
+    "pharynx": "Cavitas pharyngis'in kaydı yok (yalnız yutak kaslarının kayıtları var)"
+  }
+}

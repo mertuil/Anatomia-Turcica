@@ -24,6 +24,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  * @typedef {import('./veri.js').KasYeri} KasYeri
  * @typedef {import('./veri.js').KartTablolari} KartTablolari
  * @typedef {import('./veri.js').KodTablosu} KodTablosu
+ * @typedef {import('./veri.js').AtlasKarti} AtlasKarti
  * @typedef {import('./isaret.js').Isaret} Isaret
  * @typedef {import('./isaret.js').IsaretGrubu} IsaretGrubu
  * @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri
@@ -31,7 +32,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  *   yapi: Yapi, taraf: 'sag' | 'sol' | null, terimDili: TerimDili, arayuzDili: 'tr' | 'en', t: Ceviri,
  *   taslak: boolean, kimlikten: Map<string, Yapi>, altYapilar?: Yapi[], uyeSayisi: number, gizli: boolean, daraltilmis: boolean,
  *   hataAdresi: string | null, yapisma?: YapismaBolumu | null, isaret?: IsaretBolumu | null,
- *   tablolar?: KartTablolari,
+ *   tablolar?: KartTablolari, atlasKart?: AtlasKarti | null,
  *   olay: { kapat: () => void, odakla: () => void, izole: () => void, gizle: () => void,
  *           karsilastir: () => void, yapiSec: (yapi: Yapi) => void, daralt: () => void,
  *           isaretSec?: (id: string) => void }
@@ -42,6 +43,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  *   yapisma: kas yapışma alanları bölümü; null ise bölüm yok
  *   isaret: kemik işaretleri bölümü; null ise bölüm yok
  *   tablolar: kart dosyasının kas terimleri ve sinir tablosu (kas kartları için)
+ *   atlasKart: Baş-Boyun Anatomi Atlası'ndan gelen kart (gösterilebilecekse; ana.js süzer)
  */
 
 /**
@@ -257,6 +259,37 @@ function kasBolumleri(g, kas) {
 }
 
 /**
+ * Baş-Boyun Anatomi Atlası'ndan gelen kartın bölümleri (220. karar): özet, atlastaki sırayla
+ * bölümler, bu platformda eklenenler ve atıf. Kart onaylı değilse (taslak görünümü) taslak
+ * rozeti üstte durur. İngilizce arayüzde yalnız Türkçesi olan metin gösterilmez (177. karar).
+ * @param {KartGirdisi} g
+ * @param {AtlasKarti} atlas
+ * @returns {HTMLElement[]}
+ */
+function atlasBolumleri(g, atlas) {
+  const { t } = g;
+  /** @type {HTMLElement[]} */
+  const ogeler = [];
+  if (!atlas.dogrulandi) ogeler.push(el('p', { sinif: 'rozet rozetTaslak tekSatir' }, t('kart.taslak')));
+  const bolumler = [...(atlas.kisaca ? [{ tur: 'kisaca', ...atlas.kisaca }] : []), ...atlas.bolumler, ...(atlas.ekler ?? [])];
+  for (const b of bolumler) {
+    const kendi = (/** @type {Record<string, any>} */ (b)[g.arayuzDili] ?? '').trim();
+    const metin = kendi || (b.tr ?? '').trim();
+    if (!metin) continue;
+    const dil = kendi ? null : 'tr';
+    ogeler.push(el('section', { sinif: 'kartBolum' }, el('h3', {}, t(`bolum.${b.tur}`)), ...metin.split(/\n{2,}/).map((/** @type {string} */ p) => el('p', dil ? { lang: dil } : {}, p))));
+  }
+  if (atlas.kaynak?.length) {
+    const liste = el('ul', {});
+    for (const k of atlas.kaynak) liste.append(el('li', {}, k.sayfa ? `${k.eser}, ${t('kart.sayfa')} ${k.sayfa}` : k.eser));
+    ogeler.push(el('section', { sinif: 'kartKaynak' }, el('h3', {}, t('kart.kaynak')), liste));
+  }
+  ogeler.push(el('p', { sinif: 'soluk kucuk kartAtif' }, t('kart.atlasAtif')));
+  if (g.taslak && atlas.not) ogeler.push(el('section', { sinif: 'kartNot' }, el('h3', {}, t('kart.not')), el('p', {}, atlas.not)));
+  return ogeler;
+}
+
+/**
  * Kartı kurar.
  * @param {KartGirdisi} g
  * @returns {HTMLElement}
@@ -381,11 +414,12 @@ export function kartOlustur(g) {
       const metin = kendi || (g.arayuzDili === 'en' ? '' : (iki?.tr ?? iki?.en ?? '').trim());
       if (!metin) continue;
       const dil = kendi ? null : (iki?.tr ?? '').trim() ? 'tr' : 'en';
-      govde.append(el('section', { sinif: 'kartBolum' }, el('h3', {}, t(`bolum.${bolum}`)), ...metin.split(/\n{2,}/).map((p) => el('p', dil ? { lang: dil } : {}, p))));
+      govde.append(el('section', { sinif: 'kartBolum' }, el('h3', {}, t(`bolum.${bolum}`)), ...metin.split(/\n{2,}/).map((/** @type {string} */ p) => el('p', dil ? { lang: dil } : {}, p))));
     }
-  } else if (!grup) {
-    govde.append(el('p', { sinif: 'soluk kucuk' }, t('kart.metinYok')));
   }
+  const atlas = g.atlasKart ?? null;
+  if (atlas) govde.append(...atlasBolumleri(g, atlas));
+  if (!kart && !atlas && !grup) govde.append(el('p', { sinif: 'soluk kucuk' }, t('kart.metinYok')));
 
   const kaynaklar = kart?.kaynak ?? [];
   if (kaynaklar.length) {

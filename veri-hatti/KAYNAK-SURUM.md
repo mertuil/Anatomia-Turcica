@@ -57,6 +57,18 @@ Part 1, 4 ve 5'in elde yalnız 2020 tarihli 2.06 sürümü vardır. Bu kopyalar 
 | `sinirler.js` | 21.223 | `76a7c3d7c46cb33fa40b45a7ada52ec2a21da9cfa52713e1def1fd05a4f0fc07` |
 | `terimler.js` | 5.261 | `555b84280d38f63ad7481d91f05b028db7132387fe5a5afbd76b14e7c607f219` |
 
+### Baş-Boyun Anatomi Atlası
+
+- Depo: `github.com/mertuil/bas-boyun-anatomi-atlasi`, dosya `index.html` (kartlar `atlas-data` bölümünde)
+- İşleme: `ef08b69` (indirildiği sırada deponun ana dalı)
+- İndirme tarihi: 7 Aralık 2026
+- Lisans: CC BY-SA 4.0. Atıf: Baş-Boyun Anatomi Atlası, Mert Ocak, CC BY-SA 4.0, atlas.mertocak.com, doi:10.5281/zenodo.23773573 (`LISANSLAR.md`)
+- Kart sayısı: 324 (296'sı bağlandı; `belgeler/KARARLAR.md`, 221)
+
+| Dosya | sha256 |
+|---|---|
+| `index.html` | `7d6bffccc2716275249671319ac43abd371be79b42448cc49ab056451c1fd04f` |
+
 ### Yazılım
 
 | Araç | Sürüm | Kaynak | Not |

@@ -26,6 +26,7 @@ const ATIF_IEMAP = 'Ahmadi SA, Raiser TM, Rühl RM, Flanagin V, zu Eulenburg P. 
 const ATIF_DAVID = 'David R, Stoessel A, Berthoz A, Spoor F, Bennequin D. Assessing morphology and function of the semicircular duct system: introducing new in-situ visualization and software toolbox. Sci Rep 6, 32772 (2016). doi:10.1038/srep32772. CC BY 4.0';
 const ADRES_CC_BY = 'https://creativecommons.org/licenses/by/4.0/';
 const ATIF_TA2 = 'FIPAT. Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca. Federative International Programme for Anatomical Terminology, 2019.';
+const ATIF_ATLAS = 'Baş-Boyun Anatomi Atlası, Mert Ocak, CC BY-SA 4.0, atlas.mertocak.com, doi:10.5281/zenodo.23773573';
 const ATIF_KOD = 'Anatomia Turcica, Mert Ocak, CC BY-SA 4.0';
 
 const ADRES_CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
@@ -48,6 +49,8 @@ const METIN = {
   tr: {
     giris: 'Anatomia Turcica, lisansları farklı parçalardan oluşur. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; başka kaynaklardan türetilen dosyalar o kaynakların lisansını taşır.',
     modelBaslik: '3B modeller',
+    atlasBaslik: 'Baş-Boyun Anatomi Atlası',
+    atlas: ['Baş ve boyun yapılarının bir kısmının kart metinleri Baş-Boyun Anatomi Atlası\'ndan alınmıştır. Bu kartlar ve onlara eklenen bilgiler ayrı bir veri dosyasında (', 'veri/atlas-kartlari.json', ') ', ' lisansıyla, şu atıfla paylaşılır:'],
     model1: 'İskelet, eklem, kas, dolaşım, lenf, sinir, beyin, solunum, sindirim, ürogenital, endokrin ve duyu organları modelleri, kas yapışma alanları ve kemik işaretleri Z-Anatomy\'den türetilmiştir. Z-Anatomy modelleri de BodyParts3D\'den türetilmiştir. İstenen atıflar:',
     modelNot: 'Veri tabanının sahibi (DBCLS) BodyParts3D\'nin lisansını 27 Şubat 2025\'te CC BY 4.0 olarak güncellemiştir; Z-Anatomy\'nin güncel lisans belgesi de CC BY 4.0 yazar. Z-Anatomy şablonuyla gelen lisans dosyası atfı eski biçimiyle verir: "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan".',
     model2: 'Sinir ve beyin modellerindeki bazı parçaları Z-Anatomy başka kaynaklardan uyarlamıştır. Z-Anatomy\'nin bunlar için istediği atıflar:',
@@ -105,6 +108,8 @@ const METIN = {
   en: {
     giris: 'Anatomia Turcica is made of parts under different licences. The platform\'s own content is protected and its code is shared under CC BY-SA 4.0; files derived from other sources carry the licences of those sources.',
     modelBaslik: '3D models',
+    atlasBaslik: 'Head and Neck Anatomy Atlas',
+    atlas: ['Card texts for some head and neck structures are taken from the Head and Neck Anatomy Atlas (Baş-Boyun Anatomi Atlası). These cards and the information added to them are kept in a separate data file (', 'veri/atlas-kartlari.json', ') and shared under ', ' with this attribution:'],
     model1: 'The skeleton, joint, muscle, circulatory, lymphatic, nervous system, brain, respiratory, digestive, urogenital, endocrine and sense organ models, the muscle attachment areas and the bony landmarks are derived from Z-Anatomy. The Z-Anatomy models are in turn derived from BodyParts3D. Requested attributions:',
     modelNot: 'The owner of the database (DBCLS) updated the licence of BodyParts3D to CC BY 4.0 on 27 February 2025; Z-Anatomy\'s current licence document also states CC BY 4.0. The licence file that comes with the Z-Anatomy template gives the attribution in its earlier form: "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan".',
     model2: 'Some parts of the nervous system and brain models were adapted by Z-Anatomy from other sources. The attributions Z-Anatomy requests for them:',
@@ -200,6 +205,10 @@ export function kaynaklarSayfasi(dil, t) {
     atif(ATIF_HRA),
     atif(ATIF_IEMAP),
     atif(ATIF_DAVID),
+
+    el('h2', {}, m.atlasBaslik),
+    el('p', {}, m.atlas[0], kod(m.atlas[1]), m.atlas[2], bag(ADRES_CC_BY_SA, 'CC BY-SA 4.0'), m.atlas[3]),
+    el('blockquote', { sinif: 'atif' }, ATIF_ATLAS),
 
     el('h2', {}, m.terimBaslik),
     el('p', {}, m.terim1),

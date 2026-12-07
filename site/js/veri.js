@@ -14,9 +14,9 @@
  * @typedef {'la' | 'tr' | 'en'} TerimDili
  * @typedef {{ tr?: string, en?: string }} IkiDil
  * @typedef {{ eser: string, sayfa?: string }} Kaynak
- * @typedef {{ kisaca?: IkiDil, konum?: IkiDil, komsuluk?: IkiDil, sinirDamar?: IkiDil, gorev?: IkiDil,
- *             kesitte?: IkiDil, klinik?: IkiDil, kanca?: IkiDil, farklar?: IkiDil, kas?: KasBilgisi, kaynak?: Kaynak[], dogrulandi: boolean,
+ * @typedef {{ [bolum in KartBolumu]?: IkiDil } & { kas?: KasBilgisi, kaynak?: Kaynak[], dogrulandi: boolean,
  *             not?: string }} Kart
+ * @typedef {typeof KART_BOLUMLERI[number]} KartBolumu
  *
  * Kas kartının bilgileri (KARARLAR 158 ve 169; sahibinin kas simülatöründen). Yerlerin "la"
  * yazımı Türkçe arayüzde, "en" yazımı İngilizcede görünür; "aciklama" Türkçe kısa nottur.
@@ -83,8 +83,54 @@
 /** @type {TerimDili[]} */
 export const TERIM_DILLERI = ['la', 'tr', 'en'];
 
-/** Kartın bölümleri, gösterim sırasıyla. */
-export const KART_BOLUMLERI = /** @type {const} */ (['kisaca', 'konum', 'komsuluk', 'sinirDamar', 'gorev', 'kesitte', 'klinik', 'kanca', 'farklar']);
+/**
+ * Kartın bölümleri, gösterim sırasıyla. İlk yedisi kartın ilk iskeletidir (168. karar); öbürleri
+ * Baş-Boyun Anatomi Atlası'nın bölüm etiketleridir ve yeni kartlarda da kullanılabilir (220. karar).
+ * Arayüzdeki adları dil.js'te bolum.<kod>.
+ */
+export const KART_BOLUMLERI = /** @type {const} */ ([
+  'kisaca', 'konum', 'onemliYapilar', 'yapisi', 'bolumleri', 'bolumleriYapisi', 'sinirlari', 'icerigi',
+  'kron', 'kokKanal', 'gelisimSurme', 'origo', 'insersiyo', 'innervasyon', 'kokenLif', 'dallari',
+  'besledigiAlan', 'seyirAcildigi', 'kanalAcildigi', 'salgiTipi', 'akisYonu', 'drenaj', 'drenajAlani',
+  'baglantilar', 'komsuluk', 'sinirDamar', 'beslenme', 'beslenmeLenf', 'gorev', 'varyasyonlar',
+  'kesitte', 'kibt', 'klinik', 'kanca', 'farklar',
+]);
+
+/**
+ * Baş-Boyun Anatomi Atlası'ndan gelen kart (atlas-kartlari.json; CC BY-SA 4.0, ayrı dosyada durur).
+ * bolumler atlastaki sırayla gelir; tur, KART_BOLUMLERI'ndeki koddur. ekler: bu platformda karta
+ * eklenen bölümler (aynı lisansla). atlasAdi gösterilmez (Türkçe adlar sahibinin onayıyla kesinleşir).
+ * @typedef {{ tur: string, tr?: string, en?: string }} AtlasBolumu
+ * @typedef {{
+ *   id: string, atlas: string, atlasAdi?: { tr?: string, la?: string, en?: string, esanlam?: string[] },
+ *   kisaca?: { tr?: string, en?: string }, bolumler: AtlasBolumu[], ekler?: AtlasBolumu[],
+ *   kaynak?: { eser: string, sayfa?: string }[], dogrulandi: boolean, not?: string
+ * }} AtlasKarti
+ * @typedef {{ surum: number, lisans: string, atif: string, kartlar: AtlasKarti[] }} AtlasKartDosyasi
+ */
+
+/**
+ * Gösterilecek atlas kartları, kayıt kimliğine göre: yayın görünümünde yalnız onaylılar.
+ * @param {AtlasKartDosyasi} dosya
+ * @param {boolean} taslak
+ * @returns {Map<string, AtlasKarti>}
+ */
+export function atlasKartDizini(dosya, taslak) {
+  return new Map((dosya.kartlar ?? []).filter((k) => taslak || k.dogrulandi === true).map((k) => [k.id, k]));
+}
+
+/**
+ * Yayına çıkacak atlas kart dosyası: yalnız onaylı kartlar, düzenleme notu olmadan.
+ * @param {AtlasKartDosyasi} dosya
+ * @returns {AtlasKartDosyasi}
+ */
+export function yayinAtlasKartlari(dosya) {
+  const kartlar = dosya.kartlar.filter((k) => k.dogrulandi === true).map((k) => {
+    const { not: _not, ...gerisi } = k;
+    return gerisi;
+  });
+  return { surum: dosya.surum, lisans: dosya.lisans, atif: dosya.atif, kartlar };
+}
 
 /**
  * Yapının verilen dildeki adı. O dilde ad yoksa Latince ad döner.

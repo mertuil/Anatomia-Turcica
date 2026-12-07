@@ -28,7 +28,7 @@ import { Sahne } from './sahne.js';
 import { BOLGELER, bolgeCesitleri, bolgeDisi, bolgeTanimi, sahneKur } from './sahneler.js';
 import { sahnePaneliKur } from './sahneler-arayuz.js';
 import { cihazTercihiniIzle, gecerliTema, temaSec } from './tema.js';
-import { cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
+import { atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
 import { gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from './yapisma.js';
 import { YapismaGorunumu } from './yapisma-arayuz.js';
 
@@ -213,6 +213,19 @@ async function basla() {
   const dizin = dizinKur(yapilar, taslak);
   const aramaVerisi = aramaDizini(dizin.gorunur);
   const quizDisi = new Set(AYAR.quizDisi);
+  /**
+   * Baş-Boyun Anatomi Atlası'ndan gelen kartlar (220. karar): açılıştan sonra iner, gelince açık
+   * kart yeniden çizilir. Yayın görünümünde yalnız onaylılar.
+   * @type {Map<string, import('./veri.js').AtlasKarti>}
+   */
+  let atlasKartlari = new Map();
+  jsonIndir(veriAdresi(AYAR.atlasKartlari)).then(
+    (dosya) => {
+      atlasKartlari = atlasKartDizini(dosya, taslak);
+      if (atlasKartlari.size) panelCiz();
+    },
+    (hata) => console.error(hata),
+  );
 
   // Katmanlar: sistemler ve alt katmanları. Adı yayınlanmayan yapıların ağları da
   // katmanındadır (bağlam olarak çizilir), bu yüzden yapı dosyasının ham kayıtlarından kurulur.
@@ -1270,6 +1283,7 @@ async function basla() {
         hataAdresi: hataBagi(s),
         yapisma: yapismaKarti(s),
         isaret: isaretKarti(s),
+        atlasKart: atlasKartlari.get(s.yapi.id) ?? null,
         tablolar,
         olay: {
           kapat: () => secimiKaldir(),

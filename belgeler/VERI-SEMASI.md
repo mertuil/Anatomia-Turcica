@@ -156,6 +156,7 @@ Metin bölümleri Baş-Boyun Anatomi Atlası'ndaki kartlarla aynıdır. Her böl
 | `gorev` | Görev |
 | `kesitte` | Kesitte tanıma |
 | `klinik` | Klinik |
+| öbür bölüm kodları | Atlas kartlarındaki bölümler (`onemliYapilar`, `dallari`, `kron` gibi; tam liste ve sıra `site/js/veri.js`, `KART_BOLUMLERI`; 222. karar) |
 | `kas` | Kas kartının bilgileri (aşağıda) |
 | `kaynak` | Dayanılan kaynaklar: `eser` ve `sayfa` |
 | `dogrulandi` | Kart metninin sahibince onaylandığını gösterir (zorunlu) |
@@ -177,6 +178,28 @@ Metin bölümleri Baş-Boyun Anatomi Atlası'ndaki kartlarla aynıdır. Her böl
 |---|---|
 | `kasTerimleri` | `roller`, `eklemler`, `hareketler`: koddan `tr` ve `en` adına (yalnız kullanılan kodlar) |
 | `sinirler` | Simülatördeki sinir kimliğinden `tam` (tam Latince adı), `en` ve `yapi` alanlarına. `yapi` bizdeki sinir kaydıdır; varsa kartta o kaydın bağlantısı olur, yoksa sinir simülatördeki adıyla yazılır |
+
+## atlas-kartlari.json
+
+```json
+{ "surum": 1, "lisans": "CC BY-SA 4.0", "atif": "...", "kartlar": [] }
+```
+
+Baş-Boyun Anatomi Atlası'nın kartları (221-226. kararlar). Atlasın lisansıyla paylaşılır; kendi içeriğimiz bu dosyaya yazılmaz. `veri-hatti/atlas-kartlari.mjs` üretir (`VERI-HATTI.md`, "Atlas kartları"). Şema: `sema/atlas-kartlari.schema.json`.
+
+| Alan | İçerik |
+|---|---|
+| `id` | Bağlandığı kaydın kimliği (zorunlu, tekil) |
+| `atlas` | Kartın atlastaki anahtarı (zorunlu) |
+| `atlasAdi` | Kartın atlastaki adları (`tr`, `la`, `en`, `esanlam`); sayfada ad olarak kullanılmaz |
+| `kisaca` | Kısaca (`tr`, isteğe bağlı `en`) |
+| `bolumler` | Atlastaki bölümler, atlastaki sırasıyla: `tur` (bölüm kodu), `tr`, isteğe bağlı `en` (zorunlu) |
+| `ekler` | Bu platformda sahibinin onayıyla eklenen bölümler; biçimi `bolumler` gibi |
+| `kaynak` | Dayanılan kaynaklar: `eser` ve `sayfa` |
+| `dogrulandi` | Kartın sahibince onaylandığını gösterir (zorunlu); atlastan gelen kart taslak başlar |
+| `not` | Düzenleme notu; yayınlanmaz |
+
+Atlas kartı olan yapıya `kartlar.json`'da metin yazılmaz (223. karar). `dogrulandi`, `ekler`, `kaynak` ve `not` betik yeniden çalıştığında korunur.
 
 ## yapisma.json
 

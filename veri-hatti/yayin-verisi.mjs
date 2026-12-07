@@ -17,7 +17,8 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { yayinAdlari, yayinKartlari, yayinYapilari } from '../site/js/veri.js';
+import { AYAR } from '../site/js/ayar.js';
+import { yayinAdlari, yayinAtlasKartlari, yayinKartlari, yayinYapilari } from '../site/js/veri.js';
 import { semaDogrula } from './sema-dogrula.mjs';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -25,7 +26,7 @@ const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ATLANAN = new Set(['.DS_Store', 'Thumbs.db']);
 
 /** Yayın kopyasında yeniden yazılan dosyalar (site/ klasörüne göre) */
-export const SUZULEN_DOSYALAR = ['veri/yapilar.json', 'veri/adlar.json', 'veri/kartlar.json'];
+export const SUZULEN_DOSYALAR = ['veri/yapilar.json', 'veri/adlar.json', 'veri/kartlar.json', `veri/${AYAR.atlasKartlari}`];
 
 /**
  * @param {string} hedef Yayın kopyasının yazılacağı klasör
@@ -49,8 +50,9 @@ export function yayinKopyasi(hedef) {
     'veri/yapilar.json': { ...yapiDosyasi, yapilar: yayinYapi },
     'veri/adlar.json': yayinAdlari(oku('site/veri/adlar.json')),
     'veri/kartlar.json': yayinKartlari(oku('site/veri/kartlar.json')),
+    [`veri/${AYAR.atlasKartlari}`]: yayinAtlasKartlari(oku(`site/veri/${AYAR.atlasKartlari}`)),
   };
-  const semalar = { 'veri/yapilar.json': 'sema/yapilar.schema.json', 'veri/adlar.json': 'sema/adlar.schema.json', 'veri/kartlar.json': 'sema/kartlar.schema.json' };
+  const semalar = { 'veri/yapilar.json': 'sema/yapilar.schema.json', 'veri/adlar.json': 'sema/adlar.schema.json', 'veri/kartlar.json': 'sema/kartlar.schema.json', [`veri/${AYAR.atlasKartlari}`]: 'sema/atlas-kartlari.schema.json' };
   for (const [dosya, sema] of Object.entries(semalar)) {
     const hatalar = semaDogrula(oku(sema), /** @type {Record<string, unknown>} */ (cikti)[dosya]);
     if (hatalar.length) throw new Error(`Yayın verisi şemaya uymuyor (${dosya}):\n  ${hatalar.join('\n  ')}`);
