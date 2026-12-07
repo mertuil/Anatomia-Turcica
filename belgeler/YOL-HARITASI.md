@@ -65,7 +65,7 @@ Sıra, 2. fazdaki gibi her adımın sonunda sayfada görülür bir yenilik olaca
 
 Sahibinin bu faz için verdiği iki iş:
 - **Türkçe taslaklar.** Yerleşik Türkçe adı olan 179 yapıya taslak yazıldı; Türkçe taslak sayısı 354 oldu (`KARARLAR.md`, 160 ve 170). Taslaklar onay bekler; yalnız taslak görünümünde görünür.
-- **Eksik yapılar.** Z-Anatomy'de olmayan yapılar için açık kaynak araştırması (162. karar) sırada.
+- **Eksik yapılar.** Z-Anatomy'de olmayan yapılar için açık kaynaklar araştırıldı (`KARARLAR.md`, 162 ve 171; rapor: `belgeler/EKSIK-YAPILAR.md`). Ileum, Rectum ve Corona ciliaris (BodyParts3D), kadın iç genital organları ve Caecum (HRA), yarım daire sistemi (IE-Map) ve Ligamentum patellae (SPL diz atlası) için lisansı uygun kaynak var; hiçbiri depoya alınmadı. Canalis analis, dış genital organlar, koku bölgesi ve lenf damarları için uygun kaynak bulunamadı. Hangi kaynakların alınacağı sahibinin kararını bekler (açık karar 47).
 
 Öbür kartların metni (5. adım) sahibinin metinleriyle koşut yürür.
 

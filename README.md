@@ -23,7 +23,7 @@ Platform eğitim amaçlıdır; tanı ve tedavi kararlarında kullanılamaz.
 | `veri-hatti/` | Model ve terim verisini üreten betikler ve kural dosyaları, yapı, eşleme ve terim tabloları, kullanılan kaynak sürümleri |
 | `sinama/` | Sınamalar |
 | `tipler/` | Tip denetimi için bildirimler (yalnız geliştirme) |
-| `belgeler/` | Kararlar, yol haritası, ilk dilim planı, veri şeması, veri hattı, yayın, ad onay tablosu |
+| `belgeler/` | Kararlar, yol haritası, ilk dilim planı, veri şeması, veri hattı, yayın, ad onay tablosu, eksik yapılar için kaynak raporu |
 | `LISANSLAR.md` | Kaynaklar, lisans yükümlülükleri ve atıflar |
 
 Başlamak için sırayla: [belgeler/KARARLAR.md](belgeler/KARARLAR.md), [belgeler/YOL-HARITASI.md](belgeler/YOL-HARITASI.md), [belgeler/ILK-DILIM.md](belgeler/ILK-DILIM.md).
