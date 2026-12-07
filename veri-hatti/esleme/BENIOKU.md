@@ -21,6 +21,7 @@ Her model dosyasının bir tablosu vardır ve tablonun adı model adıyla başla
 | `duyu-esleme.csv`, `ic-kulak-nc-esleme.csv` | duyu, ic-kulak-nc | `node veri-hatti/sistem-tablosu.mjs duyu` (kurallar: `veri-hatti/kurallar/duyu.json`). Vestibulum ve Cochlea ticari olmayan lisanslı ayrı model dosyasındadır (137. karar). Dışarıda bırakılan nesneler `duyu-esleme.csv` içindedir |
 | `yapisma-esleme.csv` | yapisma | `node veri-hatti/yapisma-tablosu.mjs` (kurallar: `veri-hatti/kurallar/yapisma.json`). Kas yapışma alanlarının tablosudur; sütunları ötekilerden farklıdır (aşağıda) |
 | `isaret-esleme.csv` | (yok) | `node veri-hatti/isaret-tablosu.mjs` (kurallar: `veri-hatti/kurallar/isaret.json`). Kemik işaretlerinin tablosudur; işaretlerin ayrı modeli yoktur, noktalar kemiklerin modeline göredir. Sütunları ötekilerden farklıdır (aşağıda) |
+| `kas-karti-esleme.csv` | (yok) | `node veri-hatti/kas-kartlari.mjs` (kurallar: `veri-hatti/kurallar/kas-karti.json`). Sahibinin kas simülatöründeki kasları ve sinirleri bizdeki kayıtlara bağlar; Z-Anatomy nesnesi taşımaz. Sütunları ötekilerden farklıdır (aşağıda) |
 
 Model dosyası ticari olmayan lisanslı olsa da (`-nc`) eşleme tablosu yalnız nesne adlarını ve kimlikleri taşır; öbür tablolar gibi CC BY-SA 4.0 ile paylaşılır.
 
@@ -162,3 +163,19 @@ Kemik işaretlerinin tablosudur (`belgeler/KARARLAR.md`, 163-166; `belgeler/VERI
 | `not` | Dışarıda bırakma gerekçesi ya da kural notu |
 
 1.217 satır: 283 `al`, 243 `aynala`, 691 `disarida`. Dışarıda kalanların gerekçeleri: 343 sol etiket, 265 konumu belirsiz etiket (çizginin ucu da etiket de kemikten 5 mm'den uzak), 63 grup başlığının etiketi, 18 kendi kaydı olan yapının etiketi, 2 üst nesnesinin kaydı olmayan etiket.
+
+## kas-karti-esleme.csv
+
+Kas kartlarının tablosudur (`belgeler/KARARLAR.md`, 158 ve 169; `belgeler/VERI-HATTI.md`, "Kas kartları"). Sahibinin kas simülatöründeki her kas ve kasların andığı her sinir için bir satır vardır. Betik (`veri-hatti/kas-kartlari.mjs`) tabloyu simülatörün dosyalarından, kurallardan ve yapı dosyasından üretir; tablo elle düzeltilmez. Tablo simülatörün metnini taşımaz, yalnız kimlikleri, bizdeki kaydın TA2 kimliğini ve Latince adını, eşlemenin gerekçesini taşır. Kartların metni korumalı kart dosyasındadır (`site/veri/kartlar.json`).
+
+| Sütun | İçerik |
+|---|---|
+| `tur` | `kas` ya da `sinir` |
+| `simulator_id` | Simülatördeki kimlik |
+| `yapi_id` | Bizdeki kayıt; boşsa karşılığı yok |
+| `yontem` | `ayni-kimlik`: kimlik bizdeki kas kaydının kimliğiyle aynı. `ad`: Latince ad bizdeki kaydın Latince adıyla aynı sözcüklerden oluşur. `esanlam`: TA2 eş anlamlısıyla aynı sözcüklerden oluşur. `elle`: kural dosyasında yazılı. `kaydi-yok`: bizde karşılığı yok; kasın kartı açılmaz, sinir kartta simülatördeki adıyla yazılır |
+| `ta2` | Bizdeki kaydın TA2 kimliği |
+| `yapi_la` | Bizdeki kaydın Latince adı |
+| `not` | Kural dosyasındaki gerekçe |
+
+142 satır: 102 kas (67 `ayni-kimlik`, 27 `ad`, 4 `esanlam`, 1 `elle`, 3 `kaydi-yok`) ve 40 sinir (32 `ad`, 8 `kaydi-yok`).

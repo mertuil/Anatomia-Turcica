@@ -6,7 +6,7 @@ Sayfanın verisi `site/veri/` altında beş dosyada durur. Ayrımın nedeni lisa
 |---|---|---|---|
 | `yapilar.json` | Yapının temel bilgisi: kimlik, TA2 kimliği, tür, sistem, bölge, taraf, Latince ve İngilizce ad, model eşlemesi | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/yapilar.schema.json` |
 | `adlar.json` | Türkçe adlar, ad kalıpları, kalıpla kurulmuş Latince ve İngilizce adlar, TA2 satırında olmayan yerleşik eş anlamlılar | © Tüm hakları saklıdır | `sema/adlar.schema.json` |
-| `kartlar.json` | Kart metinleri ve kaynakları | © Tüm hakları saklıdır | `sema/kartlar.schema.json` |
+| `kartlar.json` | Kart metinleri, kas kartlarının bilgileri (origo, insersiyo, sinir, hareket) ve kaynakları | © Tüm hakları saklıdır | `sema/kartlar.schema.json` |
 | `yapisma.json` | Kas yapışma alanları: alanın ağ adı, bağlı olduğu kayıtlar, tür (origo, insersiyo, tutunma, belirsiz), taraf, üzerinde durduğu kemik | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/yapisma.schema.json` |
 | `isaretler.json` | Kemik işaretleri: TA2 kimliği, Latince ve İngilizce ad, üzerinde durduğu kemik, kemiğin yüzeyindeki noktası ya da noktaları | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/isaretler.schema.json` |
 
@@ -139,10 +139,10 @@ Endokrin sistemin alt katmanı yoktur. Tabloda olmayan bir tür, sisteminin "Di�
 ## kartlar.json
 
 ```json
-{ "surum": 1, "haklar": "...", "kartlar": [] }
+{ "surum": 2, "haklar": "...", "kasTerimleri": {}, "sinirler": {}, "kartlar": [] }
 ```
 
-Bölümler Baş-Boyun Anatomi Atlası'ndaki kartlarla aynıdır. Her bölüm `tr` ve isteğe bağlı `en` metni taşır.
+Metin bölümleri Baş-Boyun Anatomi Atlası'ndaki kartlarla aynıdır. Her bölüm `tr` ve isteğe bağlı `en` metni taşır; İngilizce arayüzde İngilizcesi yoksa Türkçesi görünür (27. karar). Kas kartlarında bunlara kasın bilgileri (`kas`) eklenir (158 ve 169. kararlar). Sürüm 2 kas bilgisini ve iki tabloyu getirdi.
 
 | Alan | Bölüm |
 |---|---|
@@ -154,9 +154,27 @@ Bölümler Baş-Boyun Anatomi Atlası'ndaki kartlarla aynıdır. Her bölüm `tr
 | `gorev` | Görev |
 | `kesitte` | Kesitte tanıma |
 | `klinik` | Klinik |
+| `kas` | Kas kartının bilgileri (aşağıda) |
 | `kaynak` | Dayanılan kaynaklar: `eser` ve `sayfa` |
 | `dogrulandi` | Kart metninin sahibince onaylandığını gösterir (zorunlu) |
 | `not` | Düzenleme notu; yayınlanmaz |
+
+**Kas bilgisi.** Sahibinin kas simülatöründeki onaylı kayıtlardan `veri-hatti/kas-kartlari.mjs` ile üretilir; metin değiştirilmez, elle düzenlenmez (`VERI-HATTI.md`, "Kas kartları"). Dört alanın her biri en az bir değer taşır:
+
+| Alan | Değer |
+|---|---|
+| `kas.origo`, `kas.insersiyo` | `la`: Latince yazımı, Türkçe arayüzde görünür (Türkçe bağlaç ve kısa açıklama taşıyabilir); `en`: İngilizce yazımı; `kemik`: yerin bulunduğu kemiğin adı (gösterilmez); `aciklama` |
+| `kas.sinir` | `id`: sinir tablosundaki kimlik; `kok`: kök değeri (C5–C6 gibi); `aciklama` |
+| `kas.hareket` | `eklem`, `hareket`, `rol`: kodlar (adları `kasTerimleri` tablosunda); `aciklama` |
+
+`aciklama` değerin yanında görünen kısa nottur, yalnız Türkçedir ve yayınlanır. Simülatördeki adı `not`'tur; kart düzeyindeki yayınlanmayan `not` ile karışmasın diye bu adla taşınır.
+
+**Tablolar.** Kas kartlarının çizimi için iki tablo dosyanın kökünde durur:
+
+| Alan | İçerik |
+|---|---|
+| `kasTerimleri` | `roller`, `eklemler`, `hareketler`: koddan `tr` ve `en` adına (yalnız kullanılan kodlar) |
+| `sinirler` | Simülatördeki sinir kimliğinden `tam` (tam Latince adı), `en` ve `yapi` alanlarına. `yapi` bizdeki sinir kaydıdır; varsa kartta o kaydın bağlantısı olur, yoksa sinir simülatördeki adıyla yazılır |
 
 ## yapisma.json
 
@@ -219,7 +237,7 @@ Dosya elle düzenlenmez; `node veri-hatti/isaret-tablosu.mjs` ile `veri-hatti/es
 ## Kurallar
 
 - **Yayın görünümü** (`KARARLAR.md`, 48. karar): adı yayınlanabilen her yapı seçilebilir, aranabilir ve quizde sorulabilir. Ad yayınlanabilir sayılır: TA2 terimi denetlenmişse (`denetlendi: true`) ya da kalıbı onaylanmışsa. Öbür yapılar gri bağlam olarak çizilir. Türkçe ad yalnız onaylıysa görünür. Türkçe arayüzde başlıkta her zaman Latince ad durur, onaylı Türkçe ad varsa altında çıkar (159 ve 167. kararlar). Taslakların hepsi yalnız `?taslak=1` ile görünür.
-- **Yayın kopyası** (42. karar): `veri-hatti/yayin-verisi.mjs` üç dosyayı süzer. Denetlenmemiş adlar, onaylanmamış Türkçe adlar, onaylanmamış kalıpla kurulmuş adlar, onaylanmamış kartlar ve düzenleme notları kopyaya girmez; yapı kaydı ve model eşlemesi kalır.
+- **Yayın kopyası** (42. karar): `veri-hatti/yayin-verisi.mjs` üç dosyayı süzer. Denetlenmemiş adlar, onaylanmamış Türkçe adlar, onaylanmamış kalıpla kurulmuş adlar, onaylanmamış kartlar ve düzenleme notları kopyaya girmez; yapı kaydı, model eşlemesi ve kart dosyasının tabloları kalır.
 - Onaylı kartta en az bir `kaynak` bulunur.
 - `taraf: "cift"` olan ve modeli bulunan kayıtta `model.aglar` içinde `<id>_sag` ve `<id>_sol` bulunur; tek yapıda ağın adı kimliğin kendisidir.
 - Kimlik Latince addan türer; terim FIPAT tablosundaysa oradaki addan (`VERI-HATTI.md`, terim hattı 1. adım). Bu yüzden kimlik, ad FIPAT belgesiyle denetlenince kesinleşir. Kesinleştikten sonra değişmez; ilerleme kayıtları ve bağlantılar kimliğe dayanır.
@@ -232,4 +250,4 @@ Dosya elle düzenlenmez; `node veri-hatti/isaret-tablosu.mjs` ile `veri-hatti/es
 npm run dogrula
 ```
 
-Betik (`veri-hatti/dogrula.mjs`) beş dosyayı şemalarına karşı denetler (bağımlılık gerektirmeyen `veri-hatti/sema-dogrula.mjs` ile), `yapilar.json` dosyasının üretim betiğinin çıktısıyla aynı olduğuna, kimliklere, üst bağlantılara, ağ adlarına, terim tablolarına, model dosyalarına ve boyut bütçesine bakar. Yapışma dosyasının eşleme tablosundan yeniden üretilen hâliyle aynı olduğunu, kayıtlarını ve kemiklerini, modeldeki alanlarla aynı olduğunu da denetler. İşaret dosyasında da tablodan yeniden üretilen hâliyle aynı olduğuna, kimliklere, kemiklere, noktaların yanına ve normallerine, denetlenmiş adların terim tablosuyla aynı olduğuna bakar. Aynı denetimler `npm test` içinde de çalışır.
+Betik (`veri-hatti/dogrula.mjs`) beş dosyayı şemalarına karşı denetler (bağımlılık gerektirmeyen `veri-hatti/sema-dogrula.mjs` ile), `yapilar.json` dosyasının üretim betiğinin çıktısıyla aynı olduğuna, kimliklere, üst bağlantılara, ağ adlarına, terim tablolarına, model dosyalarına ve boyut bütçesine bakar. Yapışma dosyasının eşleme tablosundan yeniden üretilen hâliyle aynı olduğunu, kayıtlarını ve kemiklerini, modeldeki alanlarla aynı olduğunu da denetler. İşaret dosyasında da tablodan yeniden üretilen hâliyle aynı olduğuna, kimliklere, kemiklere, noktaların yanına ve normallerine, denetlenmiş adların terim tablosuyla aynı olduğuna bakar. Kas kartlarında kartın bir kas kaydında durduğunu, andığı sinirlerin ve hareket kodlarının tablolarda bulunduğunu, sinir tablosunun bağlandığı kayıtların sinir olduğunu ve kart dosyasının kas kartı eşleme tablosuyla uyuştuğunu denetler. Simülatör dosyaları depoda olmadığı için kas kartlarının simülatörle aynı olduğu burada değil, üretim betiğinde denetlenir. Aynı denetimler `npm test` içinde de çalışır.

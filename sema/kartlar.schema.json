@@ -2,13 +2,39 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/mertuil/Anatomia-Turcica/blob/main/sema/kartlar.schema.json",
   "title": "Anatomia Turcica kart dosyası",
-  "description": "Kendi içeriğimiz: yapı kartlarının metinleri ve dayandıkları kaynaklar. Yapı dosyasına (yapilar.json) kimlikle bağlanır. Açıklaması belgeler/VERI-SEMASI.md dosyasındadır.",
+  "description": "Kendi içeriğimiz: yapı kartlarının metinleri, kas kartlarının bilgileri ve dayandıkları kaynaklar. Yapı dosyasına (yapilar.json) kimlikle bağlanır. Açıklaması belgeler/VERI-SEMASI.md dosyasındadır.",
   "type": "object",
   "required": ["surum", "haklar", "kartlar"],
   "additionalProperties": false,
   "properties": {
     "surum": { "type": "integer", "minimum": 1 },
     "haklar": { "type": "string", "minLength": 1 },
+    "kasTerimleri": {
+      "description": "Kas kartlarındaki hareket kayıtlarının kodlarına karşılık gelen adlar (sahibinin kas simülatöründen).",
+      "type": "object",
+      "required": ["roller", "eklemler", "hareketler"],
+      "additionalProperties": false,
+      "properties": {
+        "roller": { "$ref": "#/$defs/kodTablosu" },
+        "eklemler": { "$ref": "#/$defs/kodTablosu" },
+        "hareketler": { "$ref": "#/$defs/kodTablosu" }
+      }
+    },
+    "sinirler": {
+      "description": "Kas kartlarının andığı sinirler (sahibinin kas simülatöründen), simülatördeki kimlikle.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/kimlik" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["tam"],
+        "additionalProperties": false,
+        "properties": {
+          "tam": { "description": "Tam Latince adı", "type": "string", "minLength": 1 },
+          "en": { "type": "string", "minLength": 1 },
+          "yapi": { "description": "Bizdeki sinir kaydı; varsa kartta bağlantı olur", "$ref": "#/$defs/kimlik" }
+        }
+      }
+    },
     "kartlar": {
       "type": "array",
       "items": { "$ref": "#/$defs/kart" }
@@ -27,6 +53,75 @@
         "en": { "type": "string" }
       }
     },
+    "kod": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "kodTablosu": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/kod" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["tr"],
+        "additionalProperties": false,
+        "properties": {
+          "tr": { "type": "string", "minLength": 1 },
+          "en": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "aciklama": { "description": "Değerin yanında görünen kısa not (Türkçe); yayınlanır", "type": "string", "minLength": 1 },
+    "kasYeri": {
+      "description": "Origo ya da insersiyo yeri.",
+      "type": "object",
+      "required": ["la"],
+      "additionalProperties": false,
+      "properties": {
+        "la": { "description": "Latince yazımı; Türkçe arayüzde görünür (Türkçe bağlaç ve açıklama taşıyabilir)", "type": "string", "minLength": 1 },
+        "en": { "description": "İngilizce yazımı; İngilizce arayüzde görünür", "type": "string", "minLength": 1 },
+        "kemik": { "description": "Yerin bulunduğu kemiğin adı (gösterilmez)", "type": "string", "minLength": 1 },
+        "aciklama": { "$ref": "#/$defs/aciklama" }
+      }
+    },
+    "kas": {
+      "description": "Kas kartının bilgileri (sahibinin kas simülatöründen, 158. karar).",
+      "type": "object",
+      "required": ["origo", "insersiyo", "sinir", "hareket"],
+      "additionalProperties": false,
+      "properties": {
+        "origo": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/kasYeri" } },
+        "insersiyo": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/kasYeri" } },
+        "sinir": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "description": "Sinir tablosundaki (sinirler) kimlik", "$ref": "#/$defs/kimlik" },
+              "kok": { "description": "Kök değeri (C5–C6 gibi)", "type": "string", "minLength": 1 },
+              "aciklama": { "$ref": "#/$defs/aciklama" }
+            }
+          }
+        },
+        "hareket": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["eklem", "hareket", "rol"],
+            "additionalProperties": false,
+            "properties": {
+              "eklem": { "$ref": "#/$defs/kod" },
+              "hareket": { "$ref": "#/$defs/kod" },
+              "rol": { "$ref": "#/$defs/kod" },
+              "aciklama": { "$ref": "#/$defs/aciklama" }
+            }
+          }
+        }
+      }
+    },
     "kart": {
       "type": "object",
       "required": ["id", "dogrulandi"],
@@ -40,6 +135,7 @@
         "gorev": { "$ref": "#/$defs/ikiDil" },
         "kesitte": { "$ref": "#/$defs/ikiDil" },
         "klinik": { "$ref": "#/$defs/ikiDil" },
+        "kas": { "$ref": "#/$defs/kas" },
         "kaynak": {
           "type": "array",
           "items": {

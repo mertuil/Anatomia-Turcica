@@ -25,7 +25,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 - [x] Ad kartı (üç dil, bölge, üst ve alt yapılar; `KARARLAR.md`, 168)
 - [ ] Kemik kartı: özet, eklemler, klinik notlar, kaynaklar
 - [x] Kemik işaretleri: kemik üzerinde etiketli noktalar ve listesi; varyantlar ayrı gösterilir (28 kemikte 283 işaret, çoğu ekstremite kemiklerinde ve os sacrum'da; kafatasının ve omurların işaretlerinin çoğu kaynakta konumu belirsiz olduğu için henüz yok: `KARARLAR.md`, 163-166)
-- [ ] Kas kartı: origo, insersiyo, innervasyon, fonksiyon, klinik
+- [x] Kas kartı: origo, insersiyo, innervasyon, fonksiyon, klinik (üst ve alt ekstremitenin 99 kasında, sahibinin kas simülatöründen; öbür kasların kartı yok: `KARARLAR.md`, 158 ve 169)
 - [ ] Damar, sinir ve organ kartları
 - [ ] Diş kartı: numaralandırma, sürme yaşı, morfoloji
 - [ ] Karttan ilgili görüntüleme kesitine geçiş
@@ -61,7 +61,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 ## 7. Bizi öne geçirecekler
 
 - [ ] Onaylı Türkçe adlar ve Türkçe kartlar
-- [ ] Kas kartlarında onaylı origo, insersiyo, sinir ve hareket verisi (sahibinin kas simülatöründen)
+- [x] Kas kartlarında onaylı origo, insersiyo, sinir ve hareket verisi (sahibinin kas simülatöründen; `KARARLAR.md`, 169)
 - [ ] Türkiye'deki sınavlara dönük soru biçimleri
 - [ ] İlk açılıştan sonra internetsiz çalışma
 - [ ] Diş ve baş-boyun ayrıntısı

@@ -213,6 +213,51 @@ test('onaylı kart en az bir kaynak taşır', () => {
   assert.deepEqual(kartHatalari({ ...kart, dogrulandi: false }), [], 'taslak kart kaynaksız olabilir');
 });
 
+/** Şemaya uyan en küçük kas bilgisi; metinler yer tutucudur. */
+const gecerliKas = () => ({
+  origo: [{ la: 'Örnek yer', en: 'Sample site', kemik: 'Örnek kemik', aciklama: 'Örnek not' }],
+  insersiyo: [{ la: 'Örnek yer' }],
+  sinir: [{ id: 'n_ornek', kok: 'C5', aciklama: 'Örnek not' }],
+  hareket: [{ eklem: 'dirsek', hareket: 'fleksiyon', rol: 'ana', aciklama: 'Örnek not' }],
+});
+
+test('kas kartı: dört alan zorunlu, değerler şemadaki alanlarla sınırlı', () => {
+  const kart = { id: 'biceps_brachii', kas: gecerliKas(), kaynak: [{ eser: 'Kaynak', sayfa: '1' }], dogrulandi: true };
+  assert.deepEqual(kartHatalari(kart), []);
+  assert.deepEqual(kartHatalari({ ...kart, klinik: { tr: 'Örnek metin.' } }), [], 'klinik bölümü kas kartında da durur');
+  for (const alan of ['origo', 'insersiyo', 'sinir', 'hareket']) {
+    const kas = /** @type {any} */ (gecerliKas());
+    delete kas[alan];
+    assert.ok(kartHatalari({ ...kart, kas }).length > 0, `${alan} yok`);
+    assert.ok(kartHatalari({ ...kart, kas: { ...gecerliKas(), [alan]: [] } }).length > 0, `${alan} boş`);
+  }
+  assert.ok(kartHatalari({ ...kart, kas: { ...gecerliKas(), origo: [{ en: 'Sample' }] } }).length > 0, 'Latince yazım zorunlu');
+  assert.ok(kartHatalari({ ...kart, kas: { ...gecerliKas(), origo: [{ la: 'x', not: 'y' }] } }).length > 0, 'değerde "not" değil "aciklama"');
+  assert.ok(kartHatalari({ ...kart, kas: { ...gecerliKas(), origo: [{ la: 'x', aciklama: '' }] } }).length > 0, 'boş açıklama yazılmaz');
+  assert.ok(kartHatalari({ ...kart, kas: { ...gecerliKas(), sinir: [{ kok: 'C5' }] } }).length > 0, 'sinirin kimliği zorunlu');
+  assert.ok(kartHatalari({ ...kart, kas: { ...gecerliKas(), hareket: [{ eklem: 'dirsek', hareket: 'fleksiyon' }] } }).length > 0, 'rol zorunlu');
+  assert.ok(kartHatalari({ ...kart, kas: { ...gecerliKas(), hareket: [{ eklem: 'Dirsek', hareket: 'fleksiyon', rol: 'ana' }] } }).length > 0, 'kod küçük harf ve tireli');
+  assert.ok(kartHatalari({ ...kart, kas: { ...gecerliKas(), baska: [] } }).length > 0);
+});
+
+test('kart dosyasının tabloları: kas terimleri ve sinirler', () => {
+  const kasTerimleri = {
+    roller: { ana: { tr: 'Örnek', en: 'Sample' } },
+    eklemler: { dirsek: { tr: 'Örnek' } },
+    hareketler: { 'plantar-fleksiyon': { tr: 'Örnek', en: 'Sample' } },
+  };
+  const sinirler = { n_ornek: { tam: 'Örnek ad', en: 'Sample name', yapi: 'nervus_medianus' }, rr_ornek: { tam: 'Örnek ad' } };
+  const kok = (/** @type {any} */ ek) => semaDogrula(kartSemasi, { ...kartKoku([]), ...ek });
+  assert.deepEqual(kok({ kasTerimleri, sinirler }), []);
+  assert.ok(kok({ kasTerimleri: { roller: {}, eklemler: {} } }).length > 0, 'üç tablo zorunlu');
+  assert.ok(kok({ kasTerimleri: { ...kasTerimleri, roller: { ana: { en: 'Sample' } } } }).length > 0, 'Türkçe adı zorunlu');
+  assert.ok(kok({ kasTerimleri: { ...kasTerimleri, roller: { Ana: { tr: 'Örnek' } } } }).length > 0, 'kod kalıba uymuyor');
+  assert.ok(kok({ sinirler: { n_ornek: { en: 'Sample' } } }).length > 0, 'tam ad zorunlu');
+  assert.ok(kok({ sinirler: { 'n-ornek': { tam: 'Örnek' } } }).length > 0, 'sinir kimliği kalıba uymuyor');
+  assert.ok(kok({ sinirler: { n_ornek: { tam: 'Örnek', yapi: 'Nervus' } } }).length > 0, 'bağlı kaydın kimliği kalıba uymuyor');
+  assert.ok(kok({ sinirler: { n_ornek: { tam: 'Örnek', la: 'n. ornek' } } }).length > 0, 'şemada olmayan alan');
+});
+
 test('doğrulayıcı, tanımadığı şema kuralını sessizce geçmez', () => {
   assert.throws(() => semaDogrula({ type: 'string', maxLength: 3 }, 'abc'), /maxLength/);
   assert.throws(() => semaDogrula({ $ref: 'baska.json#/x' }, 1), /\$ref/);
@@ -232,4 +277,12 @@ test('doğrulayıcının temel kuralları', () => {
   assert.equal(semaDogrula({ type: 'array', contains: { const: 1 } }, [2, 3]).length, 1);
   assert.deepEqual(semaDogrula({ type: 'array', minItems: 1, maxItems: 2 }, [1, 2]), []);
   assert.equal(semaDogrula({ type: 'array', maxItems: 2 }, [1, 2, 3]).length, 1);
+});
+
+test('doğrulayıcı: sözlük biçimli nesneler (additionalProperties şeması, propertyNames)', () => {
+  const sema = { type: 'object', properties: { sabit: { type: 'integer' } }, additionalProperties: { type: 'string' }, propertyNames: { pattern: '^[a-z]+$' } };
+  assert.deepEqual(semaDogrula(sema, { sabit: 1, a: 'x', b: 'y' }), []);
+  assert.equal(semaDogrula(sema, { sabit: 1, a: 2 }).length, 1, 'ek alan şemaya uymuyor');
+  assert.equal(semaDogrula(sema, { sabit: 'x' }).length, 1, 'tanımlı alan kendi şemasıyla denetlenir');
+  assert.equal(semaDogrula(sema, { B: 'x' }).length, 1, 'alan adı kalıba uymuyor');
 });

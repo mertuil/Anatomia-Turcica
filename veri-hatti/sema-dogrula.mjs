@@ -4,14 +4,14 @@
 // JSON Schema 2020-12'nin yalnız sema/ altındaki şemalarda kullanılan anahtar
 // sözcüklerini tanır: $ref (belge içi), type, enum, const, pattern, minLength,
 // minimum, minItems, maxItems, uniqueItems, items, contains, required, properties,
-// additionalProperties (false), allOf, oneOf, if / then / else.
+// additionalProperties (false ya da şema), propertyNames, allOf, oneOf, if / then / else.
 // Tanımadığı bir anahtar sözcük görürse sessizce geçmez, hata verir; şemaya yeni
 // bir kural eklendiğinde burası da güncellenir.
 
 const TANINAN = new Set([
   '$schema', '$id', '$defs', '$ref', 'title', 'description', 'type', 'enum', 'const', 'pattern', 'minLength',
   'minimum', 'minItems', 'maxItems', 'uniqueItems', 'items', 'contains', 'required', 'properties', 'additionalProperties',
-  'allOf', 'oneOf', 'if', 'then', 'else',
+  'propertyNames', 'allOf', 'oneOf', 'if', 'then', 'else',
 ]);
 
 /** @param {unknown} v */
@@ -89,6 +89,16 @@ export function semaDogrula(sema, veri) {
       if (s.additionalProperties === false) {
         for (const alan of Object.keys(v)) {
           if (!(alan in (s.properties ?? {}))) h.push(`${yol}: "${alan}" alanı şemada yok`);
+        }
+      } else if (s.additionalProperties && typeof s.additionalProperties === 'object') {
+        // Sözlük biçimli nesneler: properties dışındaki her alan bu şemaya uyar
+        for (const [alan, deger] of Object.entries(v)) {
+          if (!(alan in (s.properties ?? {}))) h.push(...denetle(s.additionalProperties, deger, `${yol}.${alan}`));
+        }
+      }
+      if (s.propertyNames) {
+        for (const alan of Object.keys(v)) {
+          for (const hata of denetle(s.propertyNames, alan, `${yol}.${alan}`)) h.push(`${hata} (alan adı)`);
         }
       }
     }

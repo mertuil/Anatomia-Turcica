@@ -6,15 +6,29 @@
 // Veri üç dosyadadır (belgeler/VERI-SEMASI.md):
 //   yapilar.json  Yapının temel bilgisi, Latince ve İngilizce adı (CC BY-SA 4.0)
 //   adlar.json    Türkçe adlar ve kalıpla kurulmuş adlar (kendi içeriğimiz)
-//   kartlar.json  Kart metinleri (kendi içeriğimiz)
-// Üçü yapı kimliğiyle bağlanır ve sayfada tek bir kayıtta birleştirilir.
+//   kartlar.json  Kart metinleri ve kas kartlarının bilgileri (kendi içeriğimiz)
+// Üçü yapı kimliğiyle bağlanır ve sayfada tek bir kayıtta birleştirilir. Kart dosyasındaki
+// tablolar (kas terimleri, sinirler) kayıtlara değil kartın çizimine gider (KartTablolari).
 
 /**
  * @typedef {'la' | 'tr' | 'en'} TerimDili
  * @typedef {{ tr?: string, en?: string }} IkiDil
  * @typedef {{ eser: string, sayfa?: string }} Kaynak
  * @typedef {{ kisaca?: IkiDil, konum?: IkiDil, komsuluk?: IkiDil, sinirDamar?: IkiDil, gorev?: IkiDil,
- *             kesitte?: IkiDil, klinik?: IkiDil, kaynak?: Kaynak[], dogrulandi: boolean, not?: string }} Kart
+ *             kesitte?: IkiDil, klinik?: IkiDil, kas?: KasBilgisi, kaynak?: Kaynak[], dogrulandi: boolean,
+ *             not?: string }} Kart
+ *
+ * Kas kartının bilgileri (KARARLAR 158 ve 169; sahibinin kas simülatöründen). Yerlerin "la"
+ * yazımı Türkçe arayüzde, "en" yazımı İngilizcede görünür; "aciklama" Türkçe kısa nottur.
+ * @typedef {{ la: string, en?: string, kemik?: string, aciklama?: string }} KasYeri
+ * @typedef {{ id: string, kok?: string, aciklama?: string }} KasSiniri
+ * @typedef {{ eklem: string, hareket: string, rol: string, aciklama?: string }} KasHareketi
+ * @typedef {{ origo: KasYeri[], insersiyo: KasYeri[], sinir: KasSiniri[], hareket: KasHareketi[] }} KasBilgisi
+ * @typedef {Record<string, IkiDil>} KodTablosu
+ * @typedef {{ roller: KodTablosu, eklemler: KodTablosu, hareketler: KodTablosu }} KasTerimleri
+ * @typedef {{ tam: string, en?: string, yapi?: string }} KasSinirKaydi
+ *   tam: tam Latince adı; yapi: bizdeki sinir kaydı (varsa kartta bağlantı olur)
+ * @typedef {{ kasTerimleri?: KasTerimleri, sinirler?: Record<string, KasSinirKaydi> }} KartTablolari
  * @typedef {{ dosya: string, aglar: string[] }} ModelEslemesi
  * @typedef {'sag' | 'sol' | 'tek'} Taraf
  */
@@ -42,7 +56,7 @@
  * @typedef {{ id: string, ad?: string, ornek?: string, aciklama?: string, dogrulandi: boolean }} Kalip
  * @typedef {{ surum: number, haklar: string, kaliplar: Kalip[], adlar: AdKaydi[] }} AdDosyasi
  * @typedef {{ id: string } & Kart} KartKaydi
- * @typedef {{ surum: number, haklar: string, kartlar: KartKaydi[] }} KartDosyasi
+ * @typedef {{ surum: number, haklar: string, kartlar: KartKaydi[] } & KartTablolari} KartDosyasi
  */
 
 /**
@@ -236,13 +250,14 @@ export function gorunurYapilar(yapilar, taslak) {
 }
 
 /**
- * Kart metni gösterilebilir mi: kart var ve onaylı (ya da taslak görünümü).
+ * Kartın içeriği (metin bölümleri ya da kas bilgisi) gösterilebilir mi: kart var, içi dolu
+ * ve onaylı (ya da taslak görünümü).
  * @param {Yapi} yapi
  * @param {boolean} taslak
  */
 export function kartGorunur(yapi, taslak) {
   if (!yapi.kart) return false;
-  const dolu = KART_BOLUMLERI.some((b) => (yapi.kart?.[b]?.tr ?? yapi.kart?.[b]?.en ?? '').trim() !== '');
+  const dolu = KART_BOLUMLERI.some((b) => (yapi.kart?.[b]?.tr ?? yapi.kart?.[b]?.en ?? '').trim() !== '') || !!yapi.kart.kas;
   return dolu && (taslak || yapi.kart.dogrulandi === true);
 }
 
@@ -405,7 +420,8 @@ export function yayinAdlari(dosya) {
 }
 
 /**
- * Yayına çıkacak kart dosyası: yalnız onaylı kartlar, düzenleme notu olmadan.
+ * Yayına çıkacak kart dosyası: yalnız onaylı kartlar, düzenleme notu olmadan. Kas terimleri
+ * ve sinir tablosu kas kartlarının çizimi için olduğu gibi kalır.
  * @param {KartDosyasi} dosya
  * @returns {KartDosyasi}
  */
@@ -414,7 +430,11 @@ export function yayinKartlari(dosya) {
     const { not: _not, ...gerisi } = k;
     return gerisi;
   });
-  return { surum: dosya.surum, haklar: dosya.haklar, kartlar };
+  /** @type {KartDosyasi} */
+  const sonuc = { surum: dosya.surum, haklar: dosya.haklar, kartlar };
+  if (dosya.kasTerimleri) sonuc.kasTerimleri = dosya.kasTerimleri;
+  if (dosya.sinirler) sonuc.sinirler = dosya.sinirler;
+  return sonuc;
 }
 
 /**
@@ -463,8 +483,9 @@ export async function jsonIndir(adres) {
 /**
  * Üç veri dosyasını indirir ve birleştirir.
  * @param {{ yapilar: string, adlar: string, kartlar: string }} adresler
- * @returns {Promise<{ temel: TemelYapi[], yapilar: Yapi[] }>} temel: yapı dosyasındaki kayıtlar (adı
- *   yayınlanmayanlar dahil; katmanlar bunlardan kurulur); yapilar: birleştirilmiş kayıtlar
+ * @returns {Promise<{ temel: TemelYapi[], yapilar: Yapi[], tablolar: KartTablolari }>} temel: yapı
+ *   dosyasındaki kayıtlar (adı yayınlanmayanlar dahil; katmanlar bunlardan kurulur); yapilar:
+ *   birleştirilmiş kayıtlar; tablolar: kart dosyasının kas terimleri ve sinir tablosu
  */
 export async function veriYukle(adresler) {
   const [yapiDosyasi, adDosyasi, kartDosyasi] = await Promise.all([
@@ -473,5 +494,9 @@ export async function veriYukle(adresler) {
   if (!yapiDosyasi || !Array.isArray(yapiDosyasi.yapilar)) throw new Error('Yapı dosyası beklenen biçimde değil');
   if (!adDosyasi || !Array.isArray(adDosyasi.adlar) || !Array.isArray(adDosyasi.kaliplar)) throw new Error('Ad dosyası beklenen biçimde değil');
   if (!kartDosyasi || !Array.isArray(kartDosyasi.kartlar)) throw new Error('Kart dosyası beklenen biçimde değil');
-  return { temel: yapiDosyasi.yapilar, yapilar: yapilariBirlestir(yapiDosyasi.yapilar, adDosyasi, kartDosyasi.kartlar) };
+  return {
+    temel: yapiDosyasi.yapilar,
+    yapilar: yapilariBirlestir(yapiDosyasi.yapilar, adDosyasi, kartDosyasi.kartlar),
+    tablolar: { kasTerimleri: kartDosyasi.kasTerimleri, sinirler: kartDosyasi.sinirler },
+  };
 }

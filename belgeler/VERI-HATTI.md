@@ -13,6 +13,7 @@ Sistemler (iskelet, eklemler, kaslar ...) tek tek eklenir. Her sistemin kendi ya
 | Z-Anatomy, Models-of-human-anatomy | github.com/Z-Anatomy/Models-of-human-anatomy | **Kullanılan kaynak.** Blender şablonu (`Z-Anatomy.zip`) ve TA2 tablosu (`TA2.csv`). Baş-Boyun Anatomi Atlası'nda da bu depo kullanılmıştı |
 | Z-Anatomy, The-blend | github.com/Z-Anatomy/The-blend | Aynı şablonun geliştirme deposu; biyomekanik dosyası (`Z-Biomechanics.7z`) buradadır. Şimdilik kullanılmadı |
 | TA2 (FIPAT) | fipat.library.dal.ca | Terimlerin resmî kaynağı. Belgeler (Front Matter, Part 2, Part 3, Errata) bu sayfadaki bağlantılardan iner; dosyalar `cdn.dal.ca` üzerinden gelir |
+| Sahibinin kas simülatörü | `mertuil/mertocak.com` deposu, `araclar/kaslar/veri/` | Kas kartlarının bilgileri (`KARARLAR.md`, 158 ve 169). Sahibinin kendi içeriğidir (tüm hakları saklıdır); o depo yalnız okunur |
 
 FIPAT'tan indirilen Part 2 ve Part 3 belgeleri 2.07 sürümüdür. Errata belgesi sürümleri sayar: 2.00 (6 Ağustos 2019) ile 2.06 (25 Ağustos 2020) arası ve Part II-V'in düzeltildiği 2.07 (16 Ağustos 2021). İskelet, eklem ve kas terimleri Part 2'de, iç organ terimleri Part 3'te, dolaşım ve lenf terimleri Part 4'te, sinir sistemi ve duyu organı terimleri Part 5'tedir. Part 1, Part 4 ve Part 5'in elde yalnız 2020 tarihli 2.06 kopyaları vardır (`ham/ta2/`, adlarında `-v2.06`); Part 4 ve Part 5'in güncel sürümünün indirilip indirilmeyeceği açık karardır (`KARARLAR.md`, açık karar 22). Bu kopyalardan okunan terimlere Errata'nın 2.07 düzeltmeleri işlenir. Errata belgesi sürüm sürüm bölümlere ayrılmıştır: 2.07 düzeltmeleri son bölümdedir (PDF s. 13-25); önceki bölümlerdeki düzeltmeler 2.06 kopyalarında zaten basılıdır.
 
@@ -26,6 +27,7 @@ FIPAT'tan indirilen Part 2 ve Part 3 belgeleri 2.07 sürümüdür. Errata belges
 | `ham/z-anatomy/disa-aktarim/` | Sıkıştırılmamış modeller (`iskelet.glb`, `eklem.glb`, `kas.glb`, `dolasim.glb`, `lenf.glb`, `sinir.glb`, `beyin.glb`, `solunum.glb`, `sindirim.glb`, `urogenital.glb`, `bobrek-nc.glb`, `endokrin.glb`, `duyu.glb`, `ic-kulak-nc.glb`) ve dışa aktarım raporları (`iskelet-rapor.json` gibi) |
 | `ham/ta2/` | FIPAT'ın TA2 belgeleri; okumak için çizilen sayfa ve satır görüntüleri (`sayfalar/`, `satirlar/`); bölüm bölüm okumalar (`okuma/<bölüm>/`: iki okuyucunun dosyaları, `karar.csv`, `ek.csv`, okuyuculara verilen görüntüler ve ayrışmaya bakılan görüntüler) |
 | `ham/npm/` | three.js paketi (`three-0.187.0.tgz`) |
+| `ham/kas-simulator/` | Kas simülatörünün veri dosyaları (`kaslar.js`, `sinirler.js`, `terimler.js`) |
 
 ## Kaynaklarda görülenler (6 Aralık 2026)
 
@@ -251,6 +253,32 @@ Kemik işaretleri Z-Anatomy'nin iskelet etiketlerinden ayrı bir veri dosyasına
 
    İşaret dosyası ilk açılış hesabına girmez; sayfa onu ilk gerektiğinde indirir.
 
+## Kas kartları
+
+Kas kartlarının bilgileri (origo, insersiyo, sinir, hareket, klinik not ve kaynak) sahibinin kas simülatöründeki onaylı kayıtlardan gelir (`KARARLAR.md`, 158 ve 169). Metin değiştirilmez; simülatörün oyun alanları (setler, bulmacalar, kurallar, yanılgılar) alınmaz. Komutlar depo kökünde çalıştırılır.
+
+1. **İndir.** Üç veri dosyası simülatörün deposundan, işleme kimliğiyle, yalnız okunarak indirilir ve `ham/kas-simulator/` altına konur. İşleme kimliği ve dosya özetleri `veri-hatti/KAYNAK-SURUM.md` dosyasına yazılır:
+
+   ```bash
+   for f in kaslar sinirler terimler; do gh api -H 'Accept: application/vnd.github.raw' "repos/mertuil/mertocak.com/contents/araclar/kaslar/veri/$f.js?ref=<işleme>" > ham/kas-simulator/$f.js; done
+   ```
+
+2. **Kartlar.** Betik simülatör dosyalarını, kural dosyasını (`veri-hatti/kurallar/kas-karti.json`), yapı dosyasını ve var olan kart dosyasını okur. Eşleme tablosunu (`veri-hatti/esleme/kas-karti-esleme.csv`) ve kart dosyasını (`site/veri/kartlar.json`) yazar. `--rapor` dosya yazmadan özeti ve uyarıları gösterir.
+
+   ```bash
+   node veri-hatti/kas-kartlari.mjs
+   ```
+
+   - Simülatördeki kas bizdeki kayda kimlikle, yoksa Latince adıyla, o da yoksa TA2 eş anlamlısıyla bağlanır; adlar sözcük sözcük karşılaştırılır ("musculus" sayılmaz, sıra önemsizdir). Kendiliğinden bağlanamayan kas kural dosyasına yazılır (`kas`); bizde kaydı olmayan kasın kartı açılmaz.
+   - Kasların andığı sinirler de tam Latince adlarıyla bizdeki sinir kayıtlarına bağlanır. Bağlanan sinir kartta o kaydın bağlantısı olur; bağlanamayan simülatördeki adıyla yazılır.
+   - Hareketlerin eklem, hareket ve rol kodlarının adları ile sinirlerin adları kart dosyasının kökündeki tablolara (`kasTerimleri`, `sinirler`) geçer.
+   - Kas bilgisi taşımayan kartlara dokunulmaz. Bir kasın kaydında elle yazılmış alanlar taşıyan bir kart varsa betik onu ezmez, durur.
+   - Kart dosyası ve tablo elle düzeltilmez; kural değiştirilip yeniden üretilir. Tablonun sütunları `veri-hatti/esleme/BENIOKU.md` dosyasındadır.
+
+3. **Denetle.** `npm run dogrula` (13. denetim) kartların kas kayıtlarında durduğuna, andıkları sinirlerin ve kodların tablolarda bulunduğuna, sinir bağlantılarının sinir kayıtlarına gittiğine ve kart dosyasının eşleme tablosuyla uyuştuğuna bakar. Simülatör dosyaları depoda olmadığı için kartların simülatörle aynı olduğu yalnız betik yeniden çalıştırılınca görülür: betik aynı girdilerle aynı dosyayı üretir.
+
+   Kas kartları ilk açılışta inen kart dosyasındadır (yaklaşık 0,1 MB). Kart metinleri çoğaldıkça ilk gerektiğinde inen ayrı bir dosyaya taşınır (169. karar).
+
 ## Terim ve yapı verisi hattı
 
 Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan alınır. Bir sistemin adları yayına girmeden önce FIPAT'ın TA2 belgesiyle terim terim karşılaştırılır; iki kaynak ayrıştığında FIPAT'taki yazım geçerlidir (`KARARLAR.md`, 36 ve 46. kararlar). Yapı dosyası (`site/veri/yapilar.json`) tablolardan üretilir ve elle düzenlenmez.
@@ -391,4 +419,4 @@ node veri-hatti/yayin-verisi.mjs /tmp/anatomia-turcica-yayin
 
 ## Dosyaların lisansı
 
-Z-Anatomy modellerinden türetilen dosyalar ile Z-Anatomy'nin modelinden ve `TA2.csv` tablosundan türetilen tablolar (kural dosyaları, eşleme tabloları, yapı tabloları, Z-Anatomy terim tablosu, düzeltme tablosu ve yapı dosyası) CC BY-SA 4.0 ile paylaşılır ve kendi içeriğimizle aynı dosyada bulunmaz. Betikler de CC BY-SA 4.0 lisanslıdır (`KARARLAR.md`, 56. karar). FIPAT'tan okunan terimlerin her biri tek tek kamu malıdır. `belgeler/` ve `veri-hatti/` altındaki belgeler (`.md`) korumalıdır. Ayrıntı ve yapılan değişiklikler `LISANSLAR.md` dosyasındadır.
+Z-Anatomy modellerinden türetilen dosyalar ile Z-Anatomy'nin modelinden ve `TA2.csv` tablosundan türetilen tablolar (kural dosyaları, eşleme tabloları, yapı tabloları, Z-Anatomy terim tablosu, düzeltme tablosu ve yapı dosyası) CC BY-SA 4.0 ile paylaşılır ve kendi içeriğimizle aynı dosyada bulunmaz. Kas simülatörünün metinleri yalnız korumalı kart dosyasına (`site/veri/kartlar.json`) geçer; kas kartı betiği, kural dosyası ve eşleme tablosu yalnız kimlik ve gerekçe taşır. Betikler de CC BY-SA 4.0 lisanslıdır (`KARARLAR.md`, 56. karar). FIPAT'tan okunan terimlerin her biri tek tek kamu malıdır. `belgeler/` ve `veri-hatti/` altındaki belgeler (`.md`) korumalıdır. Ayrıntı ve yapılan değişiklikler `LISANSLAR.md` dosyasındadır.

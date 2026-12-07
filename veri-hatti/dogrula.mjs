@@ -31,6 +31,9 @@
 //     TA2 kimliği tekil mi ve bir yapıya ait değil mi; kemiği var mı ve modelli mi; noktaların
 //     yanı kemiğin yanına uyuyor mu; normaller birim mi; denetlenmiş işaretin adları terim
 //     tablosuyla aynı mı
+// 13. Kas kartları: kas bilgisi taşıyan kart bir kas kaydında mı; andığı sinirler ve hareket
+//     kodları kart dosyasının tablolarında var mı; sinir tablosunun bağlandığı kayıtlar sinir mi;
+//     kart dosyası kas kartı eşleme tablosuyla (kas-kartlari.mjs) uyuşuyor mu
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -39,6 +42,7 @@ import { yapilariBirlestir } from '../site/js/veri.js';
 import { csvOku, glbJson } from './ortak.mjs';
 import { semaDogrula } from './sema-dogrula.mjs';
 import { ISARET_DOSYASI, ISARET_TABLOSU, isaretVerisi } from './isaret-tablosu.mjs';
+import { KAS_KARTI_TABLOSU } from './kas-kartlari.mjs';
 import { DUZELTME_TABLOSU, duzeltmeTablosu } from './terim-karsilastir.mjs';
 import { YAPISMA_DOSYASI, YAPISMA_KAYIT_TURLERI, YAPISMA_TABLOSU, yapismaVerisi } from './yapisma-tablosu.mjs';
 import { FIPAT_TABLOSU, YAPI_DOSYASI, ZANATOMY_TABLOSU, fipatTablosu, tablolariOku, yapilariUret } from './yapilar-uret.mjs';
@@ -335,8 +339,8 @@ export function tumDenetimler() {
   // 8. Eşleme tabloları
   const eslemeKlasoru = path.join(kok, 'veri-hatti/esleme');
   for (const tablo of readdirSync(eslemeKlasoru).filter((d) => d.endsWith('.csv')).sort()) {
-    // Alan ve işaret tabloları model tablosu değildir (11. ve 12. denetim).
-    if (`veri-hatti/esleme/${tablo}` === YAPISMA_TABLOSU || `veri-hatti/esleme/${tablo}` === ISARET_TABLOSU) continue;
+    // Alan, işaret ve kas kartı tabloları model tablosu değildir (11., 12. ve 13. denetim).
+    if ([YAPISMA_TABLOSU, ISARET_TABLOSU, KAS_KARTI_TABLOSU].includes(`veri-hatti/esleme/${tablo}`)) continue;
     for (const s of csvOku(readFileSync(path.join(eslemeKlasoru, tablo), 'utf8'))) {
       if (s.islem === 'disarida') continue;
       const y = kayit.get(s.yapi_id);
@@ -472,6 +476,53 @@ export function tumDenetimler() {
     hatalar.push(`site/js/ayar.js: isaret.veri "${AYAR.isaret.veri}" yazıyor, veri dosyası ${ISARET_DOSYASI}`);
   }
 
+  // 13. Kas kartları
+  const kasTerimleri = dosya.kartlar.kasTerimleri ?? {};
+  /** @type {Record<string, any>} */
+  const kartSinirleri = dosya.kartlar.sinirler ?? {};
+  const kasKartlari = kartlar.filter((k) => k.kas);
+  /** @type {Set<string>} */
+  const anilanSinir = new Set();
+  /** @type {Record<string, Set<string>>} */
+  const kullanilanKod = { eklemler: new Set(), hareketler: new Set(), roller: new Set() };
+  for (const k of kasKartlari) {
+    const ad = `kartlar.json: "${k.id}"`;
+    const y = kayit.get(k.id);
+    if (y && y.sistem !== 'kas') hatalar.push(`${ad} kas bilgisi taşıyor ama kaydı ${y.sistem} sisteminde`);
+    for (const s of k.kas.sinir ?? []) {
+      anilanSinir.add(s.id);
+      if (!(s.id in kartSinirleri)) hatalar.push(`${ad}: "${s.id}" siniri sinir tablosunda yok`);
+    }
+    for (const h of k.kas.hareket ?? []) {
+      for (const [alan, tablo] of /** @type {const} */ ([['eklem', 'eklemler'], ['hareket', 'hareketler'], ['rol', 'roller']])) {
+        kullanilanKod[tablo].add(h[alan]);
+        if (!kasTerimleri[tablo]?.[h[alan]]) hatalar.push(`${ad}: "${h[alan]}" kodunun adı kasTerimleri.${tablo} tablosunda yok`);
+      }
+    }
+  }
+  for (const [id, s] of Object.entries(kartSinirleri)) {
+    if (!anilanSinir.has(id)) uyarilar.push(`kartlar.json: sinir tablosundaki "${id}" hiçbir kartta anılmıyor`);
+    if (s.yapi) {
+      const y = kayit.get(s.yapi);
+      if (!y) hatalar.push(`kartlar.json: "${id}" sinirinin bağlandığı "${s.yapi}" kaydı yok`);
+      else if (y.sistem !== 'sinir') hatalar.push(`kartlar.json: "${id}" siniri ${y.sistem} sistemindeki "${s.yapi}" kaydına bağlı`);
+    }
+  }
+  for (const [tablo, kodlar] of Object.entries(kullanilanKod)) {
+    for (const kod of Object.keys(kasTerimleri[tablo] ?? {})) if (!kodlar.has(kod)) uyarilar.push(`kartlar.json: kasTerimleri.${tablo} içindeki "${kod}" kullanılmıyor`);
+  }
+  const kasKartiSatirlari = existsSync(path.join(kok, KAS_KARTI_TABLOSU)) ? csvOku(readFileSync(path.join(kok, KAS_KARTI_TABLOSU), 'utf8')) : [];
+  const tablodakiKaslar = new Set(kasKartiSatirlari.filter((s) => s.tur === 'kas' && s.yapi_id).map((s) => s.yapi_id));
+  for (const s of kasKartiSatirlari) {
+    if (s.yapi_id && !kayit.has(s.yapi_id)) hatalar.push(`${KAS_KARTI_TABLOSU}: "${s.simulator_id}" için "${s.yapi_id}" kaydı yok`);
+    if (s.tur === 'sinir' && (kartSinirleri[s.simulator_id]?.yapi ?? '') !== s.yapi_id) {
+      hatalar.push(`${KAS_KARTI_TABLOSU}: "${s.simulator_id}" sinirinin kaydı kart dosyasındakiyle aynı değil`);
+    }
+    if (!s.yapi_id && !['kaydi-yok'].includes(s.yontem)) hatalar.push(`${KAS_KARTI_TABLOSU}: "${s.simulator_id}" eşlenmemiş ama yöntemi "${s.yontem}"`);
+  }
+  for (const k of kasKartlari) if (!tablodakiKaslar.has(k.id)) hatalar.push(`kartlar.json: "${k.id}" kas kartı ${KAS_KARTI_TABLOSU} tablosunda yok`);
+  for (const id of tablodakiKaslar) if (!kasKartlari.some((k) => k.id === id)) hatalar.push(`${KAS_KARTI_TABLOSU}: "${id}" eşlenmiş ama kas kartı yok`);
+
   // 10. Boyut bütçesi
   const ilk = ilkYukleme();
   if (ilk.toplam > ILK_YUKLEME_SINIRI) {
@@ -502,6 +553,9 @@ export function tumDenetimler() {
       kalipOnayli: kaliplar.filter((k) => k.dogrulandi === true).length,
       kart: kartlar.length,
       kartOnayli: kartlar.filter((k) => k.dogrulandi === true).length,
+      kasKarti: kasKartlari.length,
+      kasKartiSiniri: Object.keys(kartSinirleri).length,
+      kasKartiSinirBagli: Object.values(kartSinirleri).filter((s) => s.yapi).length,
       modelBoyutlari,
       ilkYukleme: ilk.toplam,
       yapismaAlani: alanlar.length,
@@ -526,6 +580,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   console.log(`Kas yapışma alanı: ${ozet.yapismaAlani} (${Object.entries(/** @type {Record<string, number>} */ (ozet.yapismaTuru)).map(([tur, n]) => `${tur} ${n}`).join(', ')})`);
   console.log(`Kemik işareti: ${ozet.isaret} (FIPAT'la denetlenmiş ${ozet.isaretDenetlenmis}), ${ozet.isaretKemigi} kemikte ${ozet.isaretNoktasi} nokta`);
+  console.log(`Kas kartı: ${ozet.kasKarti}; andıkları sinir ${ozet.kasKartiSiniri} (bizdeki kayda bağlı ${ozet.kasKartiSinirBagli})`);
   console.log(`İlk açılışta inen toplam (sıkıştırılmamış): ${(Number(ozet.ilkYukleme) / 1e6).toFixed(2)} MB; sınır ${(ILK_YUKLEME_SINIRI / 1e6).toFixed(0)} MB`);
   for (const u of uyarilar) console.log(`uyarı: ${u}`);
   for (const h of hatalar) console.error(`HATA: ${h}`);

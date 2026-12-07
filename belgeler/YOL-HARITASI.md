@@ -58,7 +58,12 @@ Sıra, 2. fazdaki gibi her adımın sonunda sayfada görülür bir yenilik olaca
 - **Sonraki adımlar.** Kasa özgü bölümler 4. adımda, öbür kartların metinleri 5. adımda gelir.
 - **İndirme.** İlk açılış 4,50 MB.
 
-Sırada 4. adım (kas kartlarının içeriği) var.
+4. adım da bitti (`KARARLAR.md`, 169).
+- **Kaynak.** Sahibinin kas simülatöründeki 102 onaylı kaydın origo, insersiyo, sinir, hareket, klinik ve kaynak bilgisi metni değiştirilmeden kart dosyasına aktarıldı ve onaylı işaretlendi. Kayıtların 99'u bu depodaki kas kayıtlarına bağlandı. Üç kasın (m. palmaris brevis, m. psoas minor, m. articularis genus) Z-Anatomy modelinde de bizde de kaydı olmadığı için kartı açılmadı (açık karar 46).
+- **Kart.** Kas kartında künyeden sonra Origo, İnsersiyo, Sinir ve Hareket bölümleri gelir; etiketler ve gösterim simülatördekini izler. Kasların andığı 40 sinirin 32'si bizdeki sinir kaydına bağlantıdır. Kartlar onaylı olduğu için yayın görünümünde de görünür.
+- **İndirme.** Kas bilgisi kart dosyasındadır; ilk açılış 4,61 MB.
+
+Sırada sahibinin bu faz için verdiği iki iş var: yerleşik Türkçe adı olan yapılar için taslaklar (160. karar) ve eksik yapılar için açık kaynak araştırması (162. karar). Öbür kartların metni (5. adım) sahibinin metinleriyle koşut yürür.
 
 Faz şu durumda bitmiş sayılır:
 

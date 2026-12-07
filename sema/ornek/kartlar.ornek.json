@@ -1,6 +1,15 @@
 {
-  "surum": 1,
+  "surum": 2,
   "haklar": "Örnek dosya. Buradaki metinler yalnız biçimi göstermek içindir.",
+  "kasTerimleri": {
+    "roller": { "ana": { "tr": "örnek rol", "en": "sample role" } },
+    "eklemler": { "dirsek": { "tr": "örnek eklem", "en": "sample joint" } },
+    "hareketler": { "fleksiyon": { "tr": "örnek hareket", "en": "sample movement" } }
+  },
+  "sinirler": {
+    "n_ornek": { "tam": "örnek sinir adı", "en": "sample nerve name", "yapi": "nervus_musculocutaneus" },
+    "r_ornek": { "tam": "bizde kaydı olmayan örnek sinir" }
+  },
   "kartlar": [
     {
       "id": "femur",
@@ -14,6 +23,18 @@
       "kisaca": { "tr": "Örnek taslak metin: taslak kart kaynaksız olabilir." },
       "dogrulandi": false,
       "not": "Örnek düzenleme notu; yayınlanmaz."
+    },
+    {
+      "id": "biceps_brachii",
+      "kas": {
+        "origo": [{ "la": "örnek yer", "en": "sample site", "kemik": "örnek kemik", "aciklama": "örnek açıklama" }],
+        "insersiyo": [{ "la": "örnek yer", "en": "sample site" }],
+        "sinir": [{ "id": "n_ornek", "kok": "C5–C6" }, { "id": "r_ornek", "aciklama": "örnek açıklama" }],
+        "hareket": [{ "eklem": "dirsek", "hareket": "fleksiyon", "rol": "ana", "aciklama": "örnek açıklama" }]
+      },
+      "klinik": { "tr": "Örnek klinik not." },
+      "kaynak": [{ "eser": "Örnek kaynak", "sayfa": "34" }],
+      "dogrulandi": true
     }
   ]
 }

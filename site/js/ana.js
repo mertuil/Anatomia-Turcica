@@ -205,7 +205,7 @@ async function basla() {
   cihazTercihiniIzle((tema) => gorunum.temaYap(tema));
 
   const veriAdresi = (/** @type {string} */ dosya) => surumlu(varlikAdresi(AYAR.veriTabani, dosya));
-  const { temel, yapilar } = await veriYukle({ yapilar: veriAdresi('yapilar.json'), adlar: veriAdresi('adlar.json'), kartlar: veriAdresi('kartlar.json') });
+  const { temel, yapilar, tablolar } = await veriYukle({ yapilar: veriAdresi('yapilar.json'), adlar: veriAdresi('adlar.json'), kartlar: veriAdresi('kartlar.json') });
   const dizin = dizinKur(yapilar, taslak);
   const aramaVerisi = aramaDizini(dizin.gorunur);
   const quizDisi = new Set(AYAR.quizDisi);
@@ -1092,6 +1092,7 @@ async function basla() {
         hataAdresi: hataBagi(s),
         yapisma: yapismaKarti(s),
         isaret: isaretKarti(s),
+        tablolar,
         olay: {
           kapat: () => secimiKaldir(),
           odakla: () => {

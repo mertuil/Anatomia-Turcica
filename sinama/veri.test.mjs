@@ -213,6 +213,15 @@ test('kartGorunur: onaylanmamış kart metni yayın görünümünde görünmez',
   assert.equal(kartGorunur(yalnizEn, false), true);
 });
 
+test('kartGorunur: metni olmayan kas kartı kas bilgisiyle görünür; onay kuralı aynıdır', () => {
+  const kas = { origo: [{ la: 'Örnek yer' }], insersiyo: [{ la: 'Örnek yer' }], sinir: [{ id: 'n_ornek' }], hareket: [{ eklem: 'dirsek', hareket: 'fleksiyon', rol: 'ana' }] };
+  const onayli = yapi('x', { la: 'X' }, { kart: { kas, kaynak, dogrulandi: true } });
+  assert.equal(kartGorunur(onayli, false), true);
+  const onaysiz = yapi('x', { la: 'X' }, { kart: { kas, dogrulandi: false } });
+  assert.equal(kartGorunur(onaysiz, false), false, 'onaysız kas kartı yayın görünümünde görünmez');
+  assert.equal(kartGorunur(onaysiz, true), true, 'taslak görünümünde görünür');
+});
+
 test('dizinKur: yayın görünümünde adı yayınlanamayan yapı seçilemez, aranamaz', () => {
   const y = birlesik();
   const d = dizinKur(y, false);
@@ -397,4 +406,12 @@ test('yayinKartlari: yalnız onaylı kartlar, düzenleme notu olmadan', () => {
   const yayin = yayinKartlari({ surum: 1, haklar: 'Örnek', kartlar });
   assert.deepEqual(yayin.kartlar, [{ id: 'femur', kisaca: { tr: 'Onaylı metin.' }, kaynak, dogrulandi: true }]);
   assert.equal(kartlar.length, 2, 'girdi değişmez');
+  assert.equal('kasTerimleri' in yayin || 'sinirler' in yayin, false, 'tablo yoksa eklenmez');
+});
+
+test('yayinKartlari: kas terimleri ve sinir tablosu olduğu gibi kalır', () => {
+  const kasTerimleri = { roller: { ana: { tr: 'Örnek', en: 'Sample' } }, eklemler: {}, hareketler: {} };
+  const sinirler = { n_ornek: { tam: 'Örnek ad', yapi: 'nervus_ornek' } };
+  const yayin = yayinKartlari({ surum: 2, haklar: 'Örnek', kasTerimleri, sinirler, kartlar: [] });
+  assert.deepEqual(yayin, { surum: 2, haklar: 'Örnek', kasTerimleri, sinirler, kartlar: [] });
 });

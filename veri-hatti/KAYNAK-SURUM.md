@@ -44,6 +44,19 @@ Part 1, 4 ve 5'in elde yalnız 2020 tarihli 2.06 sürümü vardır. Bu kopyalar 
 | `FIPAT-TA2-Part-4-v2.06.pdf` | 1.493.729 | `3e01b6b8b0c85a39354ca6b3bdd68f13a6aea5e8d32117d433c4f81af3ede671` |
 | `FIPAT-TA2-Part-5-v2.06.pdf` | 1.366.572 | `b18a5626142479b84eccefe0330dd110f6f6db4e5893557a6cf060a8e84cda21` |
 
+### Sahibinin kas simülatörü
+
+- Depo: `github.com/mertuil/mertocak.com` (yalnız okunur), klasör `araclar/kaslar/veri/`
+- İşleme: `38c2c79424d0f35ea54831a9b5fdde673b4f02b2` (26 Kasım 2026, 06:38 UTC; üç dosyayı değiştiren tek işleme). İndirme sırasında deponun ana dalı `f2294b98ba5e4ce0ce27af8fa86d3b70925d10ba` işlemesindeydi; dosyalar o işlemede de aynıydı.
+- İndirme tarihi: 7 Aralık 2026
+- Lisans: sahibinin kendi içeriği, tüm hakları saklıdır (dosyaların başlığı). Kart dosyasına yalnız onaylı kayıtların bilgileri geçer (`belgeler/KARARLAR.md`, 158 ve 169).
+
+| Dosya | Boyut (bayt) | sha256 |
+|---|---|---|
+| `kaslar.js` | 190.384 | `4381675e0f242b179abd5fa294e1886aa2acf70ec71c984699e2d09a0ba2d8ee` |
+| `sinirler.js` | 21.223 | `76a7c3d7c46cb33fa40b45a7ada52ec2a21da9cfa52713e1def1fd05a4f0fc07` |
+| `terimler.js` | 5.261 | `555b84280d38f63ad7481d91f05b028db7132387fe5a5afbd76b14e7c607f219` |
+
 ### Yazılım
 
 | Araç | Sürüm | Kaynak | Not |
@@ -164,8 +177,11 @@ Kemik işaretleri 7 Aralık 2026'da aynı kaynak dosyadan, kendi betiğiyle (`ve
 | `site/modeller/yapisma-ayrintili.glb` | 518.984 | `c286ec1c0cee094ce7e34df75112d7c0cd52005dcc7552b79cc8242545eb169d` |
 | `site/veri/yapisma.json` | 94.206 | `097e4ee8d938baae14cb97458828492257028f6f9e3f4361fcf227462f5c3c41` |
 | `site/veri/isaretler.json` | 92.895 | `548fc1bc908b795b5d9f9052a6f705ef641eaecc608231d3221df1084ea17623` |
+| `site/veri/kartlar.json` | 101.508 | `ad9fdbb7745fa1d56343a6eee7b60b8249c05d6287858f2184748b1433096758` |
 
 `bobrek-nc` ve `ic-kulak-nc` ile başlayan dosyalar ticari olmayan lisanslı parçaları taşır (`LISANSLAR.md`, 2. ve 3. bölüm).
+
+Kart dosyasının kas kartları simülatör dosyalarından üretilir (`veri-hatti/kas-kartlari.mjs`); dosyada elle yazılan kart da durabileceği için özeti yalnız bu üretimin anındaki hâlini gösterir.
 
 Model boyutları `site/js/ayar.js` içindeki `modelBoyutu` ile aynı olmalıdır; `npm run dogrula` denetler.
 

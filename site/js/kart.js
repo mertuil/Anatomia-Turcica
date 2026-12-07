@@ -1,12 +1,13 @@
 // @ts-check
-// Yapı kartı. Bölümlerin sırası (KARARLAR 168; adlar için 159 ve 167):
+// Yapı kartı. Bölümlerin sırası (KARARLAR 168 ve 169; adlar için 159 ve 167):
 //   1. Adlar: başlık adların dilinde (Türkçe arayüzde Latince, İngilizcede İngilizce);
 //      Türkçe arayüzde onaylı Türkçe ad başlığın altında; öbür dillerdeki adlar altta.
 //   2. Eylemler: odakla, izole et, gizle, karşılaştır.
 //   3. Künye: TA2 kimliği, bölge, üst başlıklar, alt yapılar.
-//   4. Veriden çıkan bölümler: kemik işaretleri, yapışma yerleri ya da tutunan kaslar.
-//   5. Kart metni (yalnız onaylıysa) ve kaynakları.
-// Kart metni onaylı değilse yalnız adlar, künye ve veriden çıkan bölümler görünür.
+//   4. Kas kartında kasın bilgileri: origo, insersiyo, sinir, hareket (yalnız onaylıysa).
+//   5. Veriden çıkan bölümler: kemik işaretleri, yapışma yerleri ya da tutunan kaslar.
+//   6. Kart metni (yalnız onaylıysa) ve kaynakları.
+// Kart onaylı değilse yalnız adlar, künye ve veriden çıkan bölümler görünür.
 //
 // Modeli olmayan kayıt iki türlüdür: başlık (tur: grup; "Ossa carpi") üyelerini,
 // bölümleri ayrı modellenmiş yapı ("Musculus biceps brachii") bölümlerini kapsar.
@@ -17,6 +18,10 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
  * @typedef {import('./veri.js').TerimDili} TerimDili
+ * @typedef {import('./veri.js').KasBilgisi} KasBilgisi
+ * @typedef {import('./veri.js').KasYeri} KasYeri
+ * @typedef {import('./veri.js').KartTablolari} KartTablolari
+ * @typedef {import('./veri.js').KodTablosu} KodTablosu
  * @typedef {import('./isaret.js').Isaret} Isaret
  * @typedef {import('./isaret.js').IsaretGrubu} IsaretGrubu
  * @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri
@@ -24,6 +29,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  *   yapi: Yapi, taraf: 'sag' | 'sol' | null, terimDili: TerimDili, arayuzDili: 'tr' | 'en', t: Ceviri,
  *   taslak: boolean, kimlikten: Map<string, Yapi>, altYapilar?: Yapi[], uyeSayisi: number, gizli: boolean, daraltilmis: boolean,
  *   hataAdresi: string | null, yapisma?: YapismaBolumu | null, isaret?: IsaretBolumu | null,
+ *   tablolar?: KartTablolari,
  *   olay: { kapat: () => void, odakla: () => void, izole: () => void, gizle: () => void,
  *           karsilastir: () => void, yapiSec: (yapi: Yapi) => void, daralt: () => void,
  *           isaretSec?: (id: string) => void }
@@ -33,6 +39,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  *   hataAdresi: "Hata bildir" bağlantısının adresi (hata-bildir.js); null ise bağlantı yok
  *   yapisma: kas yapışma alanları bölümü; null ise bölüm yok
  *   isaret: kemik işaretleri bölümü; null ise bölüm yok
+ *   tablolar: kart dosyasının kas terimleri ve sinir tablosu (kas kartları için)
  */
 
 /**
@@ -181,6 +188,71 @@ function isaretBolumu(g) {
 }
 
 /**
+ * Kas kartının dört bölümü (KARARLAR 158 ve 169): origo, insersiyo, sinir ve hareket. Bilgiler
+ * sahibinin kas simülatöründen gelir ve simülatördeki gibi gösterilir: her değerin ana metni,
+ * ardından " · " ile ikincil bilgisi (sinirde kök, harekette rol, sonra açıklama). Türkçe
+ * arayüzde yerlerin Latince yazımı, İngilizcede İngilizcesi ve ikincil bilgide Latince
+ * karşılığı görünür. Açıklamalar yalnız
+ * Türkçedir; 27. karar gereği İngilizce arayüzde de Türkçe görünür. Bizde kaydı olan sinir o
+ * kaydın bağlantısıdır; kaydı olmayan simülatördeki adıyla yazılır.
+ * @param {KartGirdisi} g
+ * @param {KasBilgisi} kas
+ * @returns {HTMLElement[]}
+ */
+function kasBolumleri(g, kas) {
+  const { t } = g;
+  const en = g.arayuzDili === 'en';
+  const terimler = g.tablolar?.kasTerimleri;
+  const sinirler = g.tablolar?.sinirler ?? {};
+  /** Kodun arayüz dilindeki adı; yoksa Türkçesi, o da yoksa kodun kendisi */
+  const ad = (/** @type {KodTablosu | undefined} */ tablo, /** @type {string} */ kod) => {
+    const iki = tablo?.[kod];
+    return (iki?.[g.arayuzDili] ?? iki?.tr ?? '').trim() || kod;
+  };
+  /**
+   * @param {(Node | string)[]} ana
+   * @param {(Node | string | undefined)[]} ikincil
+   * @param {string | undefined} aciklama
+   */
+  const deger = (ana, ikincil, aciklama) => {
+    const li = el('li', {}, ...ana);
+    const parcalar = ikincil.filter((p) => (typeof p === 'string' ? !!p.trim() : !!p));
+    if (parcalar.length || aciklama) {
+      const ek = el('span', { sinif: 'ek' });
+      for (const p of parcalar) ek.append(' · ', /** @type {Node | string} */ (p));
+      if (aciklama) ek.append(' · ', en ? el('span', { lang: 'tr' }, aciklama) : aciklama);
+      li.append(ek);
+    }
+    return li;
+  };
+  // İngilizce arayüzde yerin adı İngilizcedir; Latince karşılığı, simülatördeki gibi parantez
+  // içindeki Türkçe ayrıntılar olmadan ve "ve" yerine "et" ile ikincil bilgide durur (169. karar).
+  const latince = (/** @type {string} */ la) => la.replace(/\([^)]*\)/g, ' ').replace(/ ve /g, ' et ').replace(/\s+/g, ' ').trim();
+  const yer = (/** @type {KasYeri} */ y) =>
+    en && y.en ? deger([y.en], [el('span', { lang: 'la' }, latince(y.la))], y.aciklama) : deger([y.la], [], y.aciklama);
+  const sinir = (/** @type {import('./veri.js').KasSiniri} */ s) => {
+    const kayit = sinirler[s.id];
+    const hedef = kayit?.yapi ? g.kimlikten.get(kayit.yapi) : undefined;
+    /** @type {Node | string} */
+    let adi;
+    if (hedef) adi = yapiBagi(hedef, g);
+    else if (en && kayit?.en) adi = kayit.en;
+    else adi = terimOgesi('span', kayit?.tam ?? s.id, 'la');
+    return deger([adi], [s.kok], s.aciklama);
+  };
+  const hareket = (/** @type {import('./veri.js').KasHareketi} */ h) =>
+    deger([`${ad(terimler?.eklemler, h.eklem)} · ${ad(terimler?.hareketler, h.hareket)}`], [ad(terimler?.roller, h.rol)], h.aciklama);
+  const bolum = (/** @type {string} */ baslik, /** @type {HTMLElement[]} */ ogeler) =>
+    el('section', { sinif: 'kartBolum kasBolum' }, el('h3', {}, baslik), el('ul', { sinif: 'kasDegerler' }, ...ogeler));
+  return [
+    bolum(t('kas.origo'), kas.origo.map(yer)),
+    bolum(t('kas.insersiyo'), kas.insersiyo.map(yer)),
+    bolum(t('kas.sinir'), kas.sinir.map(sinir)),
+    bolum(t('kas.hareket'), kas.hareket.map(hareket)),
+  ];
+}
+
+/**
  * Kartı kurar.
  * @param {KartGirdisi} g
  * @returns {HTMLElement}
@@ -274,25 +346,39 @@ export function kartOlustur(g) {
   if (altSatir) kunye.append(altSatir);
 
   const govde = el('div', { sinif: 'kartGovde' }, kunye);
+  // Kartın içeriği (kasın bilgileri ve kart metni): yalnız onaylıysa (ya da taslak görünümünde).
+  // Taslak rozeti içeriğin ilk bölümünün üstünde durur.
+  const kart = kartGorunur(yapi, g.taslak) ? yapi.kart ?? null : null;
+  let rozet = !!kart && !kart.dogrulandi;
+  const taslakRozeti = () => {
+    if (rozet) govde.append(el('p', { sinif: 'rozet rozetTaslak tekSatir' }, t('kart.taslak')));
+    rozet = false;
+  };
+  if (kart?.kas) {
+    taslakRozeti();
+    govde.append(...kasBolumleri(g, kart.kas));
+  }
   const isaret = isaretBolumu(g);
   if (isaret) govde.append(isaret);
   const yapisma = yapismaBolumu(g);
   if (yapisma) govde.append(yapisma);
 
-  // Kart metni: yalnız onaylıysa (ya da taslak görünümünde)
-  if (kartGorunur(yapi, g.taslak) && yapi.kart) {
-    if (!yapi.kart.dogrulandi) govde.append(el('p', { sinif: 'rozet rozetTaslak tekSatir' }, t('kart.taslak')));
+  if (kart) {
+    taslakRozeti();
     for (const bolum of KART_BOLUMLERI) {
-      const iki = yapi.kart[bolum];
-      const metin = (iki?.[g.arayuzDili] ?? iki?.tr ?? iki?.en ?? '').trim();
+      // Arayüz dilinde metin yoksa Türkçesi (27. karar); başka dildeki metin dil işaretini taşır
+      const iki = kart[bolum];
+      const kendi = (iki?.[g.arayuzDili] ?? '').trim();
+      const metin = kendi || (iki?.tr ?? iki?.en ?? '').trim();
       if (!metin) continue;
-      govde.append(el('section', { sinif: 'kartBolum' }, el('h3', {}, t(`bolum.${bolum}`)), ...metin.split(/\n{2,}/).map((p) => el('p', {}, p))));
+      const dil = kendi ? null : (iki?.tr ?? '').trim() ? 'tr' : 'en';
+      govde.append(el('section', { sinif: 'kartBolum' }, el('h3', {}, t(`bolum.${bolum}`)), ...metin.split(/\n{2,}/).map((p) => el('p', dil ? { lang: dil } : {}, p))));
     }
   } else if (!grup) {
     govde.append(el('p', { sinif: 'soluk kucuk' }, t('kart.metinYok')));
   }
 
-  const kaynaklar = kartGorunur(yapi, g.taslak) ? yapi.kart?.kaynak ?? [] : [];
+  const kaynaklar = kart?.kaynak ?? [];
   if (kaynaklar.length) {
     const liste = el('ul', {});
     for (const k of kaynaklar) liste.append(el('li', {}, k.sayfa ? `${k.eser}, ${t('kart.sayfa')} ${k.sayfa}` : k.eser));
