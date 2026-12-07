@@ -2,10 +2,10 @@
 
 Bu dosya `npm run ad-tablosu` ile `site/veri/yapilar.json` ve `site/veri/adlar.json` dosyalarından üretilir; elle düzenlenmez. Düzeltmeler veri dosyalarında yapılır, tablo yeniden üretilir.
 
-**Durum:** 1293 kayıt (1137 yapı, 156 grup başlığı).
+**Durum:** 1441 kayıt (1266 yapı, 175 grup başlığı).
 
-- Latince ve İngilizce ad: 1182 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 111 kayıt kalıpla kuruldu.
-- Türkçe ad: 0 onaylı, 175 taslak, 1118 kayıtta henüz yok.
+- Latince ve İngilizce ad: 1330 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 111 kayıt kalıpla kuruldu.
+- Türkçe ad: 0 onaylı, 175 taslak, 1266 kayıtta henüz yok.
 
 ## Neye bakılacak
 
@@ -1427,3 +1427,156 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1291 | `vena_gastroomentalis_sinistra` | Ven | 5126 | Vena gastroomentalis sinistra | Left gastro-omental vein |  | LA: Vena gastroepiploica sinistra · EN: Left gastroomental vein; Left gastroepiploic vein; Left gastro-epiploic vein |  |
 | 1292 | `vena_mesenterica_inferior` | Ven | 5127 | Vena mesenterica inferior | Inferior mesenteric vein |  |  |  |
 | 1293 | `venae_sigmoideae` | Ven | 5129 | Venae sigmoideae | Sigmoid veins |  |  |  |
+
+## Organa lymphoidea
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1294 | `organa_lymphoidea` | Grup | 5149 | Organa lymphoidea | Lymphoid organs |  | LA: Systema lymphoideum · EN: Lymphoid system |  |
+| 1295 | `organa_lymphoidea_primaria` | Grup | 5150 | Organa lymphoidea primaria | Primary lymphoid organs |  |  |  |
+| 1296 | `thymus` | Organ | 5152 | Thymus | Thymus |  |  |  |
+| 1297 | `lobus_thymi` | Organ bölümü, çift | 5153 | Lobus thymi | Lobe of thymus |  |  |  |
+| 1298 | `organa_lymphoidea_secundaria` | Grup | 5158 | Organa lymphoidea secundaria | Secondary lymphoid organs |  |  |  |
+| 1299 | `splen` | Organ | 5159 | Splen | Spleen |  | LA: Lien |  |
+| 1300 | `anulus_lymphoideus_pharyngis` | Grup | 5178 | Anulus lymphoideus pharyngis | Pharyngeal lymphoid ring |  |  |  |
+| 1301 | `tonsilla_palatina` | Organ, çift | 2853 | Tonsilla palatina | Palatine tonsil |  |  |  |
+| 1302 | `nodi_lymphoidei` | Grup | 5191 | Nodi lymphoidei | Lymph nodes |  | LA: Nodi lymphatici; Lymphonodi |  |
+| 1303 | `nodi_lymphoidei_capitis` | Grup | 5198 | Nodi lymphoidei capitis | Lymph nodes of head |  | LA: Nodi lymphatici capitis |  |
+| 1304 | `nodi_occipitales` | Lenf düğümü, çift | 5199 | Nodi occipitales | Occipital nodes |  |  |  |
+| 1305 | `nodi_mastoidei` | Lenf düğümü, çift | 5200 | Nodi mastoidei | Mastoid nodes |  | EN: Postauricular nodes |  |
+| 1306 | `nodi_parotidei_superficiales` | Lenf düğümü, çift | 5201 | Nodi parotidei superficiales | Superficial parotid nodes |  |  |  |
+| 1307 | `nodi_parotidei_profundi` | Lenf düğümü, çift | 5202 | Nodi parotidei profundi | Deep parotid nodes |  |  |  |
+| 1308 | `nodi_preauriculares` | Lenf düğümü, çift | 5203 | Nodi preauriculares | Pre-auricular nodes |  | LA: Nodi praeauriculares · EN: Preauricular nodes |  |
+| 1309 | `nodi_infraauriculares` | Lenf düğümü, çift | 5204 | Nodi infraauriculares | Infra-auricular nodes |  | EN: Infraauricular nodes |  |
+| 1310 | `nodi_intraglandulares` | Lenf düğümü, çift | 5205 | Nodi intraglandulares | Intraglandular nodes |  |  |  |
+| 1311 | `nodi_faciales` | Lenf düğümü, çift | 5206 | Nodi faciales | Facial nodes |  |  |  |
+| 1312 | `nodus_bucinatorius` | Lenf düğümü, çift | 5207 | Nodus bucinatorius | Bucinator node |  | LA: Nodus buccinatorius · EN: Buccinator node |  |
+| 1313 | `nodus_nasolabialis` | Lenf düğümü, çift | 5208 | Nodus nasolabialis | Nasolabial node |  |  |  |
+| 1314 | `nodus_mandibularis` | Lenf düğümü, çift | 5210 | Nodus mandibularis | Mandibular node |  |  |  |
+| 1315 | `nodi_lymphoidei_colli` | Grup | 5212 | Nodi lymphoidei colli | Lymph nodes of neck |  | LA: Nodi lymphatici cervicales · EN: Cervical lymph nodes |  |
+| 1316 | `nodi_submentales` | Lenf düğümü, çift | 5213 | Nodi submentales | Submental nodes |  |  |  |
+| 1317 | `nodi_submandibulares` | Lenf düğümü, çift | 5214 | Nodi submandibulares | Submandibular nodes |  |  |  |
+| 1318 | `nodi_cervicales_anteriores` | Lenf düğümü, çift | 5215 | Nodi cervicales anteriores | Anterior cervical nodes |  | LA: Nodi anteriores colli |  |
+| 1319 | `nodi_cervicales_anteriores_superficiales` | Lenf düğümü | 5216 | Nodi cervicales anteriores superficiales | Superficial anterior cervical nodes |  | LA: Nodi jugulares anteriores · EN: Anterior jugular nodes |  |
+| 1320 | `nodi_cervicales_anteriores_profundi` | Lenf düğümü, çift | 5217 | Nodi cervicales anteriores profundi | Deep anterior cervical nodes |  |  |  |
+| 1321 | `nodi_thyreoidei` | Lenf düğümü, çift | 5220 | Nodi thyreoidei | Thyroid nodes |  | LA: Nodi thyroidei |  |
+| 1322 | `nodi_pretracheales` | Lenf düğümü, çift | 5221 | Nodi pretracheales | Pretracheal nodes |  | LA: Nodi praetracheales |  |
+| 1323 | `nodi_paratracheales_colli` | Lenf düğümü | 5222 | Nodi paratracheales colli | Paratracheal cervical nodes |  | EN: Paratracheal nodes of neck |  |
+| 1324 | `nodi_cervicales_laterales` | Lenf düğümü, çift | 5223 | Nodi cervicales laterales | Lateral cervical nodes |  | LA: Nodi laterales colli |  |
+| 1325 | `nodi_cervicales_laterales_superficiales` | Lenf düğümü, çift | 5224 | Nodi cervicales laterales superficiales | Superficial lateral cervical nodes |  |  |  |
+| 1326 | `nodi_cervicales_laterales_profundi_inferiores` | Lenf düğümü, çift | 5229 | Nodi cervicales laterales profundi inferiores | Inferior deep lateral cervical nodes |  |  |  |
+| 1327 | `nodi_jugulares_inferiores_anteriores` | Lenf düğümü, çift | 5232 | Nodi jugulares inferiores anteriores | Anterior inferior jugular nodes |  |  |  |
+| 1328 | `nodus_jugulodigastricus` | Lenf düğümü, çift | 5226 | Nodus jugulodigastricus | Jugulodigastric node |  |  |  |
+| 1329 | `nodus_jugularis_superior_lateralis` | Lenf düğümü, çift | 5227 | Nodus jugularis superior lateralis | Lateral superior jugular node |  |  |  |
+| 1330 | `nodi_supraclaviculares` | Lenf düğümü, çift | 5233 | Nodi supraclaviculares | Supraclavicular nodes |  |  |  |
+| 1331 | `nodi_retropharyngei` | Lenf düğümü, çift | 5234 | Nodi retropharyngei | Retropharyngeal nodes |  |  |  |
+| 1332 | `nodi_lymphoidei_membri_superioris` | Grup | 5235 | Nodi lymphoidei membri superioris | Lymph nodes of upper limb |  | LA: Nodi lymphatici membri superioris |  |
+| 1333 | `nodi_axillares` | Lenf düğümü, çift | 5236 | Nodi axillares | Axillary nodes |  |  |  |
+| 1334 | `nodi_axillares_apicales` | Lenf düğümü, çift | 5237 | Nodi axillares apicales | Apical axillary nodes |  |  |  |
+| 1335 | `nodi_axillares_centrales` | Lenf düğümü, çift | 5238 | Nodi axillares centrales | Central axillary nodes |  |  |  |
+| 1336 | `nodi_axillares_laterales` | Lenf düğümü, çift | 5239 | Nodi axillares laterales | Lateral axillary nodes |  | LA: Nodi humerales · EN: Humeral nodes |  |
+| 1337 | `nodi_axillares_posteriores` | Lenf düğümü, çift | 5240 | Nodi axillares posteriores | Posterior axillary nodes |  | LA: Nodi subscapulares · EN: Subscapular nodes |  |
+| 1338 | `nodi_axillares_anteriores` | Lenf düğümü, çift | 5241 | Nodi axillares anteriores | Anterior axillary nodes |  | LA: Nodi pectorales · EN: Pectoral nodes |  |
+| 1339 | `nodi_interpectorales` | Lenf düğümü, çift | 5242 | Nodi interpectorales | Interpectoral nodes |  |  |  |
+| 1340 | `nodi_infraclaviculares` | Lenf düğümü, çift | 5243 | Nodi infraclaviculares | Infraclavicular nodes |  | LA: Nodi deltopectorales · EN: Deltopectoral nodes |  |
+| 1341 | `nodi_brachiales` | Lenf düğümü, çift | 5244 | Nodi brachiales | Brachial nodes |  |  |  |
+| 1342 | `nodi_cubitales` | Lenf düğümü, çift | 5245 | Nodi cubitales | Cubital nodes |  |  |  |
+| 1343 | `nodi_supratrochleares` | Lenf düğümü, çift | 5246 | Nodi supratrochleares | Supratrochlear nodes |  |  |  |
+| 1344 | `nodi_lymphoidei_thoracis` | Grup | 5247 | Nodi lymphoidei thoracis | Thoracic lymph nodes |  | LA: Nodi lymphatici thoracis |  |
+| 1345 | `nodi_lymphoidei_parietales_thoracis` | Grup | 5248 | Nodi lymphoidei parietales thoracis | Parietal thoracic lymph nodes |  |  |  |
+| 1346 | `nodi_parasternales` | Lenf düğümü, çift | 5250 | Nodi parasternales | Parasternal nodes |  |  |  |
+| 1347 | `nodi_intercostales` | Lenf düğümü, çift | 5251 | Nodi intercostales | Intercostal nodes |  |  |  |
+| 1348 | `nodi_prevertebrales` | Lenf düğümü | 5252 | Nodi prevertebrales | Prevertebral nodes |  | LA: Nodi praevertebrales |  |
+| 1349 | `nodi_phrenici_superiores` | Lenf düğümü | 5253 | Nodi phrenici superiores | Superior diaphragmatic nodes |  |  |  |
+| 1350 | `nodi_lymphoidei_mediastinales` | Grup | 5254 | Nodi lymphoidei mediastinales | Mediastinal lymph nodes |  |  |  |
+| 1351 | `nodi_brachiocephalici` | Lenf düğümü | 5255 | Nodi brachiocephalici | Brachiocephalic nodes |  |  |  |
+| 1352 | `nodus_ligamenti_arteriosi` | Lenf düğümü | 5256 | Nodus ligamenti arteriosi | Node of ligamentum arteriosum |  |  |  |
+| 1353 | `nodus_arcus_venae_azygae` | Lenf düğümü | 5257 | Nodus arcus venae azygae | Node of arch of azygos vein |  |  |  |
+| 1354 | `nodi_prepericardiaci` | Lenf düğümü | 5258 | Nodi prepericardiaci | Prepericardial nodes |  | LA: Nodi praepericardiaci |  |
+| 1355 | `nodi_pericardiaci_laterales` | Lenf düğümü | 5259 | Nodi pericardiaci laterales | Lateral pericardial nodes |  |  |  |
+| 1356 | `nodi_paratracheales_thoracis` | Lenf düğümü | 5260 | Nodi paratracheales thoracis | Paratracheal thoracic nodes |  | EN: Paratracheal nodes of thorax |  |
+| 1357 | `nodi_tracheobronchiales_superiores` | Lenf düğümü | 5262 | Nodi tracheobronchiales superiores | Superior tracheobronchial nodes |  |  |  |
+| 1358 | `nodi_tracheobronchiales_inferiores` | Lenf düğümü | 5263 | Nodi tracheobronchiales inferiores | Inferior tracheobronchial nodes |  |  |  |
+| 1359 | `nodi_juxtaoesophagei` | Lenf düğümü | 5264 | Nodi juxtaoesophagei | Juxta-oesophageal nodes |  | EN: Juxtaesophageal nodes |  |
+| 1360 | `nodi_lymphoidei_pulmonales` | Grup | 5265 | Nodi lymphoidei pulmonales | Pulmonary lymph nodes |  |  |  |
+| 1361 | `nodi_intrapulmonales` | Lenf düğümü | 5267 | Nodi intrapulmonales | Intrapulmonary nodes |  |  |  |
+| 1362 | `nodi_lymphoidei_abdominis` | Grup | 5268 | Nodi lymphoidei abdominis | Abdominal lymph nodes |  | LA: Nodi lymphatici abdominis |  |
+| 1363 | `nodi_lymphoidei_parietales_abdominis` | Grup | 5269 | Nodi lymphoidei parietales abdominis | Parietal abdominal lymph nodes |  | LA: Nodi lymphatici parietales abdominis |  |
+| 1364 | `nodi_lumbales_sinistri` | Lenf düğümü | 5270 | Nodi lumbales sinistri | Left lumbar nodes |  |  |  |
+| 1365 | `nodi_aortici_laterales` | Lenf düğümü | 5271 | Nodi aortici laterales | Lateral aortic nodes |  |  |  |
+| 1366 | `nodi_preaortici` | Lenf düğümü | 5272 | Nodi preaortici | Pre-aortic nodes |  | LA: Nodi praeaortici · EN: Preaortic nodes |  |
+| 1367 | `nodi_retroaortici` | Lenf düğümü | 5273 | Nodi retroaortici | Retroaortic nodes |  | LA: Nodi postaortici · EN: Postaortic nodes |  |
+| 1368 | `nodi_lumbales_dextri` | Lenf düğümü | 5275 | Nodi lumbales dextri | Right lumbar nodes |  |  |  |
+| 1369 | `nodi_cavales_laterales` | Lenf düğümü | 5276 | Nodi cavales laterales | Lateral caval nodes |  |  |  |
+| 1370 | `nodi_precavales` | Lenf düğümü | 5277 | Nodi precavales | Precaval nodes |  | LA: Nodi praecavales |  |
+| 1371 | `nodi_retrocavales` | Lenf düğümü | 5278 | Nodi retrocavales | Retrocaval nodes |  | LA: Nodi postcavales · EN: Postcaval nodes |  |
+| 1372 | `nodi_phrenici_inferiores` | Lenf düğümü | 5279 | Nodi phrenici inferiores | Inferior diaphragmatic nodes |  |  |  |
+| 1373 | `nodi_epigastrici_inferiores` | Lenf düğümü, çift | 5280 | Nodi epigastrici inferiores | Inferior epigastric nodes |  |  |  |
+| 1374 | `nodi_lymphoidei_viscerales_abdominis` | Grup | 5281 | Nodi lymphoidei viscerales abdominis | Visceral abdominal lymph nodes |  | LA: Nodi lymphatici viscerales abdominis |  |
+| 1375 | `nodi_lumbales_intermedii` | Lenf düğümü | 5274 | Nodi lumbales intermedii | Intermediate lumbar nodes |  |  |  |
+| 1376 | `nodi_coeliaci` | Lenf düğümü | 5282 | Nodi coeliaci | Coeliac nodes |  | EN: Celiac nodes |  |
+| 1377 | `nodi_gastrici_dextri` | Lenf düğümü | 5283 | Nodi gastrici dextri | Right gastric nodes |  |  |  |
+| 1378 | `nodi_gastroomentales_dextri` | Lenf düğümü | 5286 | Nodi gastroomentales dextri | Right gastro-omental nodes |  | EN: Right gastroomental nodes |  |
+| 1379 | `nodi_pylorici` | Lenf düğümü | 5288 | Nodi pylorici | Pyloric nodes |  |  |  |
+| 1380 | `nodus_suprapyloricus` | Lenf düğümü | 5289 | Nodus suprapyloricus | Suprapyloric node |  |  |  |
+| 1381 | `nodi_subpylorici` | Lenf düğümü | 5290 | Nodi subpylorici | Subpyloric nodes |  |  |  |
+| 1382 | `nodi_retropylorici` | Lenf düğümü | 5291 | Nodi retropylorici | Retropyloric nodes |  |  |  |
+| 1383 | `nodi_pancreatici` | Lenf düğümü | 5292 | Nodi pancreatici | Pancreatic nodes |  |  |  |
+| 1384 | `nodi_pancreatici_superiores` | Lenf düğümü | 5293 | Nodi pancreatici superiores | Superior pancreatic nodes |  |  |  |
+| 1385 | `nodi_pancreatici_inferiores` | Lenf düğümü | 5294 | Nodi pancreatici inferiores | Inferior pancreatic nodes |  |  |  |
+| 1386 | `nodi_splenici` | Lenf düğümü | 5295 | Nodi splenici | Splenic nodes |  | LA: Nodi lienales · EN: Pancreaticosplenic nodes |  |
+| 1387 | `nodi_pancreaticoduodenales` | Lenf düğümü | 5296 | Nodi pancreaticoduodenales | Pancreaticoduodenal nodes |  |  |  |
+| 1388 | `nodi_pancreaticoduodenales_superiores` | Lenf düğümü | 5297 | Nodi pancreaticoduodenales superiores | Superior pancreaticoduodenal nodes |  |  |  |
+| 1389 | `nodi_hepatici` | Lenf düğümü | 5299 | Nodi hepatici | Hepatic nodes |  |  |  |
+| 1390 | `nodus_cysticus` | Lenf düğümü | 5300 | Nodus cysticus | Cystic node |  |  |  |
+| 1391 | `nodi_mesenterici_superiores` | Lenf düğümü | 5302 | Nodi mesenterici superiores | Superior mesenteric nodes |  |  |  |
+| 1392 | `nodi_juxtaintestinales` | Lenf düğümü | 5303 | Nodi juxtaintestinales | Juxta-intestinal mesenteric nodes |  | EN: Juxtaintestinal mesenteric nodes |  |
+| 1393 | `nodi_superiores_centrales` | Lenf düğümü | 5304 | Nodi superiores centrales | Central superior mesenteric nodes |  |  |  |
+| 1394 | `nodi_ileocolici` | Lenf düğümü | 5305 | Nodi ileocolici | Ileocolic nodes |  |  |  |
+| 1395 | `nodi_precaecales` | Lenf düğümü | 5306 | Nodi precaecales | Precaecal nodes |  | LA: Nodi praecaecales · EN: Prececal nodes |  |
+| 1396 | `nodi_retrocaecales` | Lenf düğümü | 5307 | Nodi retrocaecales | Retrocaecal nodes |  | EN: Retrocecal nodes |  |
+| 1397 | `nodi_appendiculares` | Lenf düğümü | 5308 | Nodi appendiculares | Appendicular nodes |  |  |  |
+| 1398 | `nodi_mesenterici_superiores_paracolici` | Lenf düğümü | 5309 | Nodi mesenterici superiores paracolici | Paracolic superior mesenteric nodes |  |  |  |
+| 1399 | `nodi_colici_dextri` | Lenf düğümü | 5310 | Nodi colici dextri | Right colic nodes |  |  |  |
+| 1400 | `nodi_colici_medii` | Lenf düğümü | 5311 | Nodi colici medii | Middle colic nodes |  |  |  |
+| 1401 | `nodi_mesenterici_inferiores` | Lenf düğümü | 5312 | Nodi mesenterici inferiores | Inferior mesenteric nodes |  |  |  |
+| 1402 | `nodi_colici_sinistri` | Lenf düğümü | 5314 | Nodi colici sinistri | Left colic nodes |  |  |  |
+| 1403 | `nodi_sigmoidei` | Lenf düğümü | 5315 | Nodi sigmoidei | Sigmoid nodes |  |  |  |
+| 1404 | `nodi_lymphoidei_pelvis` | Grup | 5317 | Nodi lymphoidei pelvis | Pelvic lymph nodes |  | LA: Nodi lymphatici pelvis |  |
+| 1405 | `nodi_lymphoidei_parietales_pelvis` | Grup | 5318 | Nodi lymphoidei parietales pelvis | Parietal pelvic lymph nodes |  | LA: Nodi lymphatici parietales pelvis |  |
+| 1406 | `nodi_iliaci_communes` | Lenf düğümü | 5319 | Nodi iliaci communes | Common iliac nodes |  |  |  |
+| 1407 | `nodi_iliaci_communes_mediales` | Lenf düğümü | 5320 | Nodi iliaci communes mediales | Medial common iliac nodes |  |  |  |
+| 1408 | `nodi_iliaci_communes_intermedii` | Lenf düğümü | 5321 | Nodi iliaci communes intermedii | Intermediate common iliac nodes |  |  |  |
+| 1409 | `nodi_iliaci_communes_laterales` | Lenf düğümü | 5322 | Nodi iliaci communes laterales | Lateral common iliac nodes |  |  |  |
+| 1410 | `nodi_subaortici` | Lenf düğümü | 5323 | Nodi subaortici | Subaortic nodes |  |  |  |
+| 1411 | `nodi_iliaci_externi` | Lenf düğümü, çift | 5325 | Nodi iliaci externi | External iliac nodes |  |  |  |
+| 1412 | `nodi_iliaci_externi_mediales` | Lenf düğümü, çift | 5326 | Nodi iliaci externi mediales | Medial external iliac nodes |  |  |  |
+| 1413 | `nodi_iliaci_externi_intermedii` | Lenf düğümü, çift | 5327 | Nodi iliaci externi intermedii | Intermediate external iliac nodes |  |  |  |
+| 1414 | `nodus_lacunaris_lateralis` | Lenf düğümü, çift | 5331 | Nodus lacunaris lateralis | Lateral lacunar node |  |  |  |
+| 1415 | `nodi_obturatorii` | Lenf düğümü, çift | 5333 | Nodi obturatorii | Obturator nodes |  |  |  |
+| 1416 | `nodi_iliaci_interni` | Lenf düğümü, çift | 5334 | Nodi iliaci interni | Internal iliac nodes |  |  |  |
+| 1417 | `nodi_glutei` | Lenf düğümü, çift | 5335 | Nodi glutei | Gluteal nodes |  | LA: Nodi gluteales |  |
+| 1418 | `nodi_glutei_superiores` | Lenf düğümü, çift | 5336 | Nodi glutei superiores | Superior gluteal nodes |  | LA: Nodi gluteales superiores |  |
+| 1419 | `nodi_glutei_inferiores` | Lenf düğümü, çift | 5337 | Nodi glutei inferiores | Inferior gluteal nodes |  | LA: Nodi gluteales inferiores |  |
+| 1420 | `nodi_sacrales_laterales` | Lenf düğümü, çift | 5338 | Nodi sacrales laterales | Lateral sacral nodes |  |  |  |
+| 1421 | `nodi_lymphoidei_viscerales_pelvis` | Grup | 5339 | Nodi lymphoidei viscerales pelvis | Visceral pelvic lymph nodes |  | LA: Nodi lymphatici viscerales pelvis |  |
+| 1422 | `nodi_paravesicales` | Lenf düğümü, çift | 5340 | Nodi paravesicales | Paravesical nodes |  |  |  |
+| 1423 | `nodi_prevesicales` | Lenf düğümü | 5341 | Nodi prevesicales | Prevesical nodes |  | LA: Nodi praevesicales |  |
+| 1424 | `nodi_postvesicales` | Lenf düğümü | 5342 | Nodi postvesicales | Postvesical nodes |  | LA: Nodi retrovesicales · EN: Retrovesical nodes |  |
+| 1425 | `nodi_vesicales_laterales` | Lenf düğümü, çift | 5343 | Nodi vesicales laterales | Lateral vesical nodes |  |  |  |
+| 1426 | `nodi_pararectales` | Lenf düğümü | 5346 | Nodi pararectales | Pararectal nodes |  | LA: Nodi anorectales medii · EN: Middle anorectal nodes |  |
+| 1427 | `nodi_lymphoidei_membri_inferioris` | Grup | 5347 | Nodi lymphoidei membri inferioris | Lymph nodes of lower limb |  | LA: Nodi lymphatici membri inferioris |  |
+| 1428 | `nodi_inguinales` | Lenf düğümü, çift | 5348 | Nodi inguinales | Inguinal nodes |  |  |  |
+| 1429 | `nodi_inguinales_superficiales` | Lenf düğümü, çift | 5349 | Nodi inguinales superficiales | Superficial inguinal nodes |  |  |  |
+| 1430 | `nodi_inguinales_superficiales_superomediales` | Lenf düğümü, çift | 5350 | Nodi inguinales superficiales superomediales | Superomedial superficial inguinal nodes |  |  |  |
+| 1431 | `nodi_inguinales_superficiales_superolaterales` | Lenf düğümü, çift | 5351 | Nodi inguinales superficiales superolaterales | Superolateral superficial inguinal nodes |  |  |  |
+| 1432 | `nodi_inguinales_superficiales_inferiores` | Lenf düğümü, çift | 5352 | Nodi inguinales superficiales inferiores | Inferior superficial inguinal nodes |  |  |  |
+| 1433 | `nodi_inguinales_profundi` | Lenf düğümü, çift | 5353 | Nodi inguinales profundi | Deep inguinal nodes |  |  |  |
+| 1434 | `nodus_inguinalis_profundus_proximalis` | Lenf düğümü, çift | 5354 | Nodus inguinalis profundus proximalis | Proximal deep inguinal node |  |  |  |
+| 1435 | `nodus_inguinalis_profundus_intermedius` | Lenf düğümü, çift | 5355 | Nodus inguinalis profundus intermedius | Intermediate deep inguinal node |  |  |  |
+| 1436 | `nodi_poplitei` | Lenf düğümü, çift | 5357 | Nodi poplitei | Popliteal nodes |  |  |  |
+| 1437 | `nodi_poplitei_superficiales` | Lenf düğümü, çift | 5358 | Nodi poplitei superficiales | Superficial popliteal nodes |  |  |  |
+| 1438 | `nodi_poplitei_profundi` | Lenf düğümü, çift | 5359 | Nodi poplitei profundi | Deep popliteal nodes |  |  |  |
+| 1439 | `nodus_tibialis_anterior` | Lenf düğümü, çift | 5360 | Nodus tibialis anterior | Anterior tibial node |  |  |  |
+| 1440 | `nodus_tibialis_posterior` | Lenf düğümü, çift | 5361 | Nodus tibialis posterior | Posterior tibial node |  |  |  |
+| 1441 | `nodus_fibularis` | Lenf düğümü, çift | 5362 | Nodus fibularis | Fibular node |  | LA: Nodus peroneus · EN: Peroneal node |  |

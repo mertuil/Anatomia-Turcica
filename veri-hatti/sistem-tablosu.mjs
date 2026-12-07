@@ -37,6 +37,8 @@
 //                       Sonuç: tur; isteğe bağlı sistem, model
 //   tekYapi             Kaynakta iki yarım (sağ, sol) olarak modellenmiş orta hat yapıları: tek
 //                       yapı sayılır, iki nesne tek ağda birleştirilir
+//   ortaHat             TA2 kimlikleri: orta hatta tek olan, sağ ve sol bölümleri ayrı kayıtta duran
+//                       yapılar (Thymus: Lobus thymi sağ ve sol). Altında çift kayıt olsa da tek kalır
 //   bolge               TA2 kimliği -> "bolge" ya da "bolge/alt-bolge"; en yakın üst başlık geçerlidir
 //   esle                Nesne adı -> { ta2, not }: adı tablodaki terimle birebir aynı olmayan nesneler.
 //                       Aynı terime bağlanan nesneler tek ağda birleştirilir; başlığının terimine
@@ -80,7 +82,7 @@ const ESLEME_BASLIKLARI = ['z_anatomy_adi', 'islem', 'yapi_id', 'taraf', 'z_anat
  * @typedef {{ sistem: string, model: string, koleksiyon: string, kokler?: string[], disKokler?: string[], ustKok?: string,
  *             grupTuru?: TurKurali[], tur: TurKurali[], bolge?: Record<string, string>,
  *             esle?: Record<string, { ta2: number, not?: string }>, disarida?: Record<string, string>,
- *             kimlik?: Record<string, string>, tekYapi?: string[], yanAdi?: Record<string, string>,
+ *             kimlik?: Record<string, string>, tekYapi?: string[], ortaHat?: number[], yanAdi?: Record<string, string>,
  *             kalip?: { nesne: string, kimlik: string, tur: string, kalip: string, bolge?: string }[],
  *             ustYapi?: { ta2: number, tur?: string, altlar?: number[], kalip?: string, ust?: number }[] }} Kurallar
  * @typedef {{ anahtar: string, baslik: boolean, ad: string, ta2: number | null, yanlar: Set<string>, nesneTuru: string,
@@ -519,7 +521,11 @@ for (const t of kural.tekYapi ?? []) if (!dugumler.has(`n:${t}`)) uyarilar.push(
   for (const s of yapiSatirlari) if (s.ust) cocuklar.set(s.ust, [...(cocuklar.get(s.ust) ?? []), s]);
   /** @param {string} id @returns {boolean} */
   const ciftAltVar = (id) => (cocuklar.get(id) ?? []).some((c) => c.taraf === 'cift' || ciftAltVar(c.id));
-  for (const s of yapiSatirlari) if (s.tur !== 'grup' && !s.model && s.taraf === 'tek' && ciftAltVar(s.id)) s.taraf = 'cift';
+  const ortaHat = new Set((kural.ortaHat ?? []).map(String));
+  for (const s of yapiSatirlari) {
+    if (s.tur !== 'grup' && !s.model && s.taraf === 'tek' && !ortaHat.has(s.ta2) && ciftAltVar(s.id)) s.taraf = 'cift';
+  }
+  for (const t of ortaHat) if (!yapiSatirlari.some((s) => s.ta2 === t)) uyarilar.push(`kural dosyasındaki ortaHat kaydı tabloda yok: ${t}`);
 }
 
 // ---------------------------------------------------------------------------

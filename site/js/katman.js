@@ -60,6 +60,10 @@ export const ALT_KATMANLAR = Object.freeze({
     { id: 'arter', turler: ['arter'] },
     { id: 'ven', turler: ['ven'] },
   ],
+  lenf: [
+    { id: 'organ', turler: ['organ', 'organ-bolumu'] },
+    { id: 'dugum', turler: ['lenf'] },
+  ],
 });
 
 /**

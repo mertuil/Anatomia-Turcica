@@ -759,6 +759,7 @@ ta2,la,en
 2763,Vaginae tarseae fibulares tendinum,Fibular tarsal tendon sheaths
 2764,Vagina communis tendinum musculorum fibularium,Common tendon sheath of fibularis muscles
 2765,Vagina plantaris tendinis musculi fibularis longi,Plantar tendon sheath of fibularis longus muscle
+2853,Tonsilla palatina,Palatine tonsil
 3932,Cor,Heart
 3973,Complexus valvularis cordis,Valvular complex of heart
 3982,Valva atrioventricularis dextra,Right atrioventricular valve
@@ -1180,3 +1181,150 @@ ta2,la,en
 5126,Vena gastroomentalis sinistra,Left gastro-omental vein
 5127,Vena mesenterica inferior,Inferior mesenteric vein
 5129,Venae sigmoideae,Sigmoid veins
+5149,Organa lymphoidea,Lymphoid organs
+5150,Systema lymphoidea,Lymphoid system
+5152,Thymus,Thymus
+5153,Lobus thymi,Lobe of thymus
+5158,Organa lymphoidea secundaria,Secondary lymphoid organs
+5159,Lien,Spleen
+5178,Anulus lymphoideus pharyngis,Pharyngeal lymphoid ring
+5191,Nodi lymphoidei,Lymph nodes
+5198,Nodi lymphoidei capitis,Lymph nodes of head
+5199,Nodi occipitales,Occipital nodes
+5200,Nodi mastoidei,Mastoid nodes
+5201,Nodi parotidei superficiales,Superficial parotid nodes
+5202,Nodi parotidei profundi,Deep parotid nodes
+5203,Nodi preauriculares,Pre-auricular nodes
+5204,Nodi infraauriculares,Infra-auricular nodes
+5205,Nodi parotidei intraglandulares,Intraglandular parotid nodes
+5206,Nodi faciales,Facial nodes
+5207,Nodus bucinatorius,Bucinator node
+5208,Nodus nasolabialis,Nasolabial node
+5210,Nodus mandibularis,Mandibular node
+5212,Nodi lymphoidei colli,Lymph nodes of neck
+5213,Nodi submentales,Submental nodes
+5214,Nodi submandibulares,Submandibular nodes
+5215,Nodi cervicales anteriores,Anterior cervical nodes
+5216,Nodi cervicales anteriores superficiales,Superficial anterior cervical nodes
+5217,Nodi cervicales anteriores profundi,Deep anterior cervical nodes
+5220,Nodi thyreoidei,Thyroid nodes
+5221,Nodi pretracheales,Pretracheal nodes
+5222,Nodi paratrachéales colli,Paratracheal cervical nodes
+5223,Nodi cervicales latérales,Lateral cervical nodes
+5224,Nodi cervicales latérales superficiales,Superficial lateral cervical nodes
+5226,Nodus jugulodigastricus,Jugulodigastric node
+5227,Nodus jugularis superior lateralis,Lateral superior jugular node
+5229,Nodi cervicales latérales profundi inferiores,Inferior deep lateral cervical nodes
+5232,Nodi jugulares inferiores anteriores,Anterior inferior jugular nodes
+5233,Nodi supraclaviculares,Supraclavicular nodes
+5234,Nodi retropharyngei,Retropharyngeal nodes
+5235,Nodi lymphoidei membri superioris,Lymph nodes of upper limb
+5236,Nodi axillares,Axillary nodes
+5237,Nodi axillares apicales,Apical axillary nodes
+5238,Nodi axillares centrales,Central axillary nodes
+5239,Nodi axillares latérales nodi humerales,Lateral axillary nodes
+5240,Nodi axillares posteriores nodi subscapulares,Posterior axillary nodes
+5241,Nodi axillares anteriores nodi pectorales,Anterior axillary nodes
+5242,Nodi interpectorales,Interpectoral nodes
+5243,Nodi infraclaviculares nodi deltopectorales,Infraclavicular nodes
+5244,Nodi brachiales,Brachial nodes
+5245,Nodi cubitales,Cubital nodes
+5246,Nodi supratrochleares,Supratrochlear nodes
+5247,Nodi lymphoidei thoracis,Thoracic lymph nodes
+5248,Nodi lymphoidei parietaies thoracis,Parietal thoracic lymph nodes
+5250,Nodi parasternales,Parasternal nodes
+5251,Nodi intercostales,Intercostal nodes
+5252,Nodi prevertebrales,Prevertebral nodes
+5253,Nodi phrenici superiores,Superior diaphragmatic nodes
+5254,Nodi lymphoidei mediastinaies,Mediastinal lymph nodes
+5255,Nodi brachiocephalici,Brachiocephalic nodes
+5256,(Nodus ligamenti arteriosi),(Node of ligamentum arteriosum)
+5257,(Nodus arcus venae azygae),(Node of arch of azygos vein)
+5258,Nodi prepericadiaci,Prepericardial nodes
+5259,Nodi pericardiaci latérales,Lateral pericardial nodes
+5260,Nodi paratracheales thoracis,Paratracheal thoracic nodes
+5262,Nodi tracheobronchiales superiores,Superior tracheobronchial nodes
+5263,Nodi tracheobronchiales inferiores,Inferior tracheobronchial nodes
+5264,Nodi juxtaoesophagei,Juxta-oesophageal nodes
+5265,Nodi lymphoideipulmonales,Pulmonary lymph nodes
+5267,Nodi intrapulmonales,Intrapulmonary nodes
+5268,Nodi lymphoidei abdominis,Abdominal lymph nodes
+5269,Nodi lymphoideiparietaies abdominis,Parietal abdominal lymph nodes
+5270,Nodi lumbales sinistri,Left lumbar nodes
+5271,Nodi aortici latérales,Lateral aortic nodes
+5272,Nodi preaortici,Pre-aortic nodes
+5273,Nodi retroaortici,Retro-aortic nodes
+5274,Nodi lumbales intermedii,Intermediate lumbar nodes
+5275,Nodi lumbales dextri,Right lumbar nodes
+5276,Nodi cavales latérales,Lateral caval nodes
+5277,Nodi precavales,Precaval nodes
+5278,Nodi retrocavales,Retrocaval nodes
+5279,Nodi phrenici inferiores,Inferior diaphragmatic nodes
+5280,Nodi epigastrici inferiores,Inferior epigastric nodes
+5281,Nodi lymphoidei visceraies abdominis,Visceral abdominal lymph nodes
+5282,Nodi coeliaci,Coeliac nodes
+5283,Nodi gastrici dextri caudales,Right gastric nodes
+5286,Nodi gastroomentales dextri,Right gastro-omental nodes
+5288,Nodi pylorici,Pyloric nodes
+5289,(Nodus suprapyloricus),(Suprapyloric node)
+5290,(Nodi subpylorici),(Subpyloric nodes)
+5291,(Nodi retropylorici),(Retropyloric nodes)
+5292,Nodi pancreatic,Pancreatic nodes
+5293,Nodi pancreatici superiores,Superior pancreatic nodes
+5294,Nodi pancreatici inferiores,Inferior pancreatic nodes
+5295,Nodi splenici,Splenic nodes
+5296,Nodi pancreaticoduodenales,Pancreaticoduodenal nodes
+5297,Nodi pancreaticoduodenales superiores,Superior pancreaticoduodenal nodes
+5299,Nodi hepatici,Hepatic nodes
+5300,Nodus cysticus,Cystic node
+5302,Nodi mesenterici superiores,Superior mesenteric nodes
+5303,Nodi juxtaintestinales,Juxta-intestinal mesenteric nodes
+5304,Nodi mesenterici superiores centrales,Central superior mesenteric nodes
+5305,Nodi ileocolici,Ileocolic nodes
+5306,Nodi precaecales,Precaecal nodes
+5307,Nodi retrocaecales,Retrocaecal nodes
+5308,Nodi appendiculares,Appendicular nodes
+5309,Nodi mesenterici superiores paracolici,Paracolic superior mesenteric nodes
+5310,Nodi colici dextri,Right colic nodes
+5311,Nodi colici medii,Middle colic nodes
+5312,Nodi mesenterici inferiores,Inferior mesenteric nodes
+5314,Nodi colici sinistri,Left colic nodes
+5315,Nodi sigmoidei,Sigmoid nodes
+5317,Nodi lymphoidei pelvis,Pelvic lymph nodes
+5318,Nodi lymphoidei pariétales pelvis,Parietal pelvic lymph nodes
+5319,Nodi iliaci communes,Common iliac nodes
+5320,Nodi iliaci communes mediales,Medial common iliac nodes
+5321,Nodi iliaci communes intermedii,Intermediate common iliac nodes
+5322,Nodi iliaci communes latérales,Lateral common iliac nodes
+5323,Nodi subaortici,Subaortic nodes
+5325,Nodi iliaci externi,External iliac nodes
+5326,Nodi iliaci externi mediales,Medial external iliac nodes
+5327,Nodi iliaci externi intermedii,Intermediate external iliac nodes
+5331,(Nodus lacunaris lateralis),(Lateral lacunar node)
+5333,Nodi obturatorii,Obturator nodes
+5334,Nodi iliaci interni,Internal iliac nodes
+5335,Nodi glutei,Gluteal nodes
+5336,Nodi glutei superiores,Superior gluteal nodes
+5337,Nodi glutei inferiores,Inferior gluteal nodes
+5338,Nodi sacrales latérales,Lateral sacral nodes
+5339,Nodi iymphoidei viscérales,Visceral pelvic lymph nodes
+5340,Nodi paravesicales,Paravesical nodes
+5341,Nodi prevesicales,Prevesical nodes
+5342,Nodi postvesicales,Postvesical nodes
+5343,Nodi vesicales latérales,Lateral vesical nodes
+5346,Nodi pararectales,Pararectal nodes
+5347,Nodi lymphoidei membri inferioris,Lymph nodes of lower limb
+5348,Nodi inguinales,Inguinal nodes
+5349,Nodi inguinales superfciales,Superficial inguinal nodes
+5350,Nodi inguinales superficiales superomediales,Superomedial superficial inguinal nodes
+5351,Nodi inguinales superficiales superolaterales,Superolateral superficial inguinal nodes
+5352,Nodi inguinales superficiales inferiores,Inferior superficial inguinal nodes
+5353,Nodi inguinales profundi,Deep inguinal nodes
+5354,(Nodus inguinalis profundus proximalis),(Proximal deep inguinal node)
+5355,(Nodus inguinalis profundus intermedius),(Intermediate deep inguinal node)
+5357,Nodi poplitei,Popliteal nodes
+5358,Nodi poplitei superficiales,Superficial popliteal nodes
+5359,Nodi poplitei profundi,Deep popliteal nodes
+5360,(Nodus tibialis anterior),(Anterior tibial node)
+5361,(Nodus tibialis posterior),(Posterior tibial node)
+5362,(Nodus fibularis),(Fibular node)

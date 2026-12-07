@@ -1,0 +1,45 @@
+{
+  "aciklama": "Lenf sistemi: lenfoid organlar ve lenf düğümleri (Z-Anatomy koleksiyonu \"6: Lymphoid organs\").",
+  "sistem": "lenf",
+  "model": "lenf",
+  "koleksiyon": "6:",
+  "grupTuru": [
+    {"ta2": [5152], "tur": "organ"},
+    {"ta2": [5202, 5206, 5215, 5217, 5223, 5236, 5270, 5275, 5288, 5292, 5296, 5299, 5302, 5312, 5319, 5325, 5334, 5335, 5340, 5348, 5349, 5353, 5357], "tur": "lenf"}
+  ],
+  "tur": [
+    {"ta2": [5159, 2853], "tur": "organ"},
+    {"ustTur": ["organ", "organ-bolumu"], "tur": "organ-bolumu"},
+    {"tur": "lenf"}
+  ],
+  "yanAdi": {
+    "Right lobe of thymus": "Lobe of thymus.r",
+    "Left lobe of thymus": "Lobe of thymus.l"
+  },
+  "ortaHat": [5152],
+  "ustYapi": [
+    {"ta2": 5150, "altlar": [5152], "ust": 5149}
+  ],
+  "bolge": {
+    "5152": "govde/gogus",
+    "5159": "govde/karin",
+    "5178": "bas",
+    "5198": "bas",
+    "5212": "boyun",
+    "5235": "ust-ekstremite",
+    "5236": "ust-ekstremite/omuz",
+    "5242": "ust-ekstremite/omuz",
+    "5243": "ust-ekstremite/omuz",
+    "5244": "ust-ekstremite/kol",
+    "5245": "ust-ekstremite/dirsek",
+    "5247": "govde/gogus",
+    "5268": "govde/karin",
+    "5317": "govde/pelvis",
+    "5347": "alt-ekstremite",
+    "5348": "alt-ekstremite/uyluk",
+    "5357": "alt-ekstremite/diz",
+    "5360": "alt-ekstremite/bacak",
+    "5361": "alt-ekstremite/bacak",
+    "5362": "alt-ekstremite/bacak"
+  }
+}

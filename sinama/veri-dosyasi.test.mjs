@@ -164,9 +164,27 @@ test('damarlar modelleriyle yayında; sağ ve sol adlı damarlar tek yapının i
   assert.equal(testis?.cinsiyet, 'erkek');
 });
 
+test('lenf: düğümler ve lenfoid organlar modelleriyle yayında; timus tek, lobları sağ ve sol', () => {
+  const d = dizinKur(yapilar, false);
+  const lenf = temel.filter((y) => y.sistem === 'lenf');
+  assert.ok(lenf.filter((y) => y.tur === 'lenf' && y.model).length >= 80);
+  for (const y of lenf) {
+    assert.ok(d.kimlikten.has(y.id), `${y.id} yayın görünümünde yok`);
+    assert.equal(y.model?.dosya ?? 'lenf', 'lenf', y.id);
+  }
+  // Thymus orta hatta tek bir organdır; sağ ve sol lobu (Lobus thymi) ayrı ağdır.
+  const timus = /** @type {any} */ (d.gorunur.find((y) => y.ta2 === 5152));
+  assert.equal(timus?.taraf, 'tek');
+  assert.equal(timus?.ust, 'organa_lymphoidea_primaria');
+  assert.deepEqual(kapsananAglar(timus, d.cocuklar).sort(), ['lobus_thymi_sag', 'lobus_thymi_sol']);
+});
+
 test('katmanlar: her ağ tek bir alt katmandadır; ilk açılışta yalnız ilk modeller gerekir', () => {
   const katmanlar = katmanlariKur(temel);
-  assert.deepEqual(katmanlar.map((k) => k.sistem), ['iskelet', 'eklem', 'kas', 'dolasim']);
+  assert.deepEqual(katmanlar.map((k) => k.sistem), ['iskelet', 'eklem', 'kas', 'dolasim', 'lenf']);
+  // Lenf: lenfoid organlar (timus, dalak, tonsilla palatina) ve lenf düğümleri.
+  const lenf = katmanlar.find((k) => k.sistem === 'lenf');
+  assert.deepEqual(lenf?.altlar.map((a) => a.id), ['lenf/organ', 'lenf/dugum']);
   // Dolaşım: kalp (odacıklar, kapaklar), arterler, venler; pulmoner damarlar da arter ve ven alt katmanındadır.
   const dolasim = katmanlar.find((k) => k.sistem === 'dolasim');
   assert.deepEqual(dolasim?.altlar.map((a) => a.id), ['dolasim/kalp', 'dolasim/arter', 'dolasim/ven']);
