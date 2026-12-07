@@ -1,0 +1,18 @@
+{
+  "surum": 1,
+  "haklar": "Tüm hakları saklıdır (LISANSLAR.md, 1. bölüm).",
+  "eklemler": [
+    {
+      "id": "dirsek",
+      "dogrulandi": false,
+      "hareketler": [
+        {
+          "hareket": "fleksiyon",
+          "aci": 150,
+          "not": { "tr": "Örnek not.", "en": "Sample note." },
+          "kaynak": { "eser": "Örnek eser, 1. baskı (2000)", "sayfa": "1" }
+        }
+      ]
+    }
+  ]
+}

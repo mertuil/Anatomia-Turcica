@@ -1,0 +1,170 @@
+{
+  "surum": 1,
+  "haklar": "Tüm hakları saklıdır (LISANSLAR.md, 1. bölüm). Değerler kaynaklarından öğrenilip kendi cümlelerimizle yazılmıştır; kaynak ve sayfa her değerin yanındadır.",
+  "eklemler": [
+    {
+      "id": "omuz",
+      "dogrulandi": false,
+      "hareketler": [
+        {
+          "hareket": "fleksiyon",
+          "aci": 120,
+          "not": {
+            "tr": "Yalnız glenohumeral eklemdeki bölüm. Kol 180° kaldırıldığında bunun yaklaşık 120°'si glenohumeral eklemde, 60°'si skapulanın göğüs duvarı üzerindeki hareketiyle olur; sahnede skapula hareket etmez.",
+            "en": "Glenohumeral part only. When the arm is raised through 180°, about 120° takes place at the glenohumeral joint and 60° through movement of the scapula on the chest wall; the scapula does not move in the scene."
+          },
+          "kaynak": { "eser": "Moore's Clinically Oriented Anatomy, 10. baskı (2027)", "sayfa": "270" }
+        },
+        {
+          "hareket": "abduksiyon",
+          "aci": 120,
+          "not": {
+            "tr": "Yalnız glenohumeral eklemdeki bölüm. Kol 180° kaldırıldığında bunun yaklaşık 120°'si glenohumeral eklemde, 60°'si skapulanın göğüs duvarı üzerindeki hareketiyle olur; sahnede skapula hareket etmez.",
+            "en": "Glenohumeral part only. When the arm is raised through 180°, about 120° takes place at the glenohumeral joint and 60° through movement of the scapula on the chest wall; the scapula does not move in the scene."
+          },
+          "kaynak": { "eser": "Moore's Clinically Oriented Anatomy, 10. baskı (2027)", "sayfa": "270" }
+        }
+      ]
+    },
+    {
+      "id": "dirsek",
+      "dogrulandi": false,
+      "hareketler": [
+        {
+          "hareket": "fleksiyon",
+          "aci": 150,
+          "not": {
+            "tr": "Fleksiyon ve ekstansiyonun toplam yayı yaklaşık 150°; tam ekstansiyondan ölçülür.",
+            "en": "The total arc of flexion and extension is about 150°, measured from full extension."
+          },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1003" }
+        }
+      ]
+    },
+    {
+      "id": "on-kol",
+      "dogrulandi": false,
+      "hareketler": [
+        {
+          "hareket": "pronasyon",
+          "aci": 180,
+          "not": {
+            "tr": "Pronasyon ve supinasyonun toplam yayı yaklaşık 180°; proksimal ve distal radioulnar eklemlerin birlikte hareketiyle olur. Sahnede anatomik duruştan (tam supinasyon) ölçülür.",
+            "en": "The total arc of pronation and supination is about 180°, produced by the proximal and distal radio-ulnar joints moving together. In the scene it is measured from the anatomical position (full supination)."
+          },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1004" }
+        }
+      ]
+    },
+    {
+      "id": "el-bilegi",
+      "dogrulandi": false,
+      "hareketler": [
+        {
+          "hareket": "fleksiyon",
+          "aci": 85,
+          "not": { "tr": "Yaklaşık değer; aktif hareket. Radiokarpal ve interkarpal eklemler birlikte.", "en": "Approximate value; active movement. Radiocarpal and intercarpal joints together." },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1034" }
+        },
+        {
+          "hareket": "ekstansiyon",
+          "aci": 85,
+          "not": { "tr": "Yaklaşık değer; aktif hareket.", "en": "Approximate value; active movement." },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1034" }
+        },
+        {
+          "hareket": "adduksiyon",
+          "aci": 45,
+          "not": { "tr": "Ulnar deviasyon; yaklaşık değer, aktif hareket.", "en": "Ulnar deviation; approximate value, active movement." },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1034" }
+        },
+        {
+          "hareket": "abduksiyon",
+          "aci": 15,
+          "not": { "tr": "Radial deviasyon; yaklaşık değer, aktif hareket.", "en": "Radial deviation; approximate value, active movement." },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1034" }
+        }
+      ]
+    },
+    {
+      "id": "kalca",
+      "dogrulandi": false,
+      "hareketler": [
+        {
+          "hareket": "fleksiyon",
+          "aci": 120,
+          "not": { "tr": "Yaklaşık değer; uyluk göğüs duvarına doğru.", "en": "Approximate value; the thigh towards the chest wall." },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1462" }
+        },
+        {
+          "hareket": "ekstansiyon",
+          "aci": 20,
+          "aralik": "10–20",
+          "not": { "tr": "Gövdenin düzleminin 10–20° ötesine.", "en": "10–20° beyond the plane of the trunk." },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1462" }
+        },
+        {
+          "hareket": "abduksiyon",
+          "aci": 40,
+          "not": { "tr": "Pelvis sabitken; yaklaşık değer.", "en": "With the pelvis fixed; approximate value." },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1462" }
+        },
+        {
+          "hareket": "ic-rotasyon",
+          "aci": 35,
+          "not": { "tr": "Pelvis sabitken; yaklaşık değer.", "en": "With the pelvis fixed; approximate value." },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1462" }
+        },
+        {
+          "hareket": "dis-rotasyon",
+          "aci": 45,
+          "not": { "tr": "Kalça ekstansiyondayken; yaklaşık değer.", "en": "With the hip extended; approximate value." },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1462" }
+        }
+      ]
+    },
+    {
+      "id": "diz",
+      "dogrulandi": false,
+      "hareketler": [
+        {
+          "hareket": "fleksiyon",
+          "aci": 120,
+          "not": {
+            "tr": "Aktif fleksiyon kalça ekstansiyondayken yaklaşık 120°, kalça fleksiyondayken 140°; pasif olarak (topuklar üstüne oturunca) 160°. Sahnede kalça ekstansiyondadır.",
+            "en": "Active flexion is about 120° with the hip extended and 140° with the hip flexed; passively (sitting on the heels) 160°. In the scene the hip is extended."
+          },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1502" }
+        },
+        {
+          "hareket": "ekstansiyon",
+          "aci": 10,
+          "aralik": "5–10",
+          "not": { "tr": "Düz konumun 5–10° ötesine.", "en": "5–10° beyond the straight position." },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1502" }
+        }
+      ]
+    },
+    {
+      "id": "ayak-bilegi",
+      "dogrulandi": false,
+      "hareketler": [
+        {
+          "hareket": "dorsifleksiyon",
+          "aci": 10,
+          "not": {
+            "tr": "Diz düzken yaklaşık 10°; diz fleksiyondayken (kalkaneal tendon gevşekken) 30°. Sahnede diz düzdür. Değerler yaklaşıktır.",
+            "en": "About 10° with the knee straight; 30° with the knee flexed (calcaneal tendon relaxed). In the scene the knee is straight. The values are approximate."
+          },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1536" }
+        },
+        {
+          "hareket": "plantar-fleksiyon",
+          "aci": 30,
+          "not": { "tr": "Yaklaşık değer.", "en": "Approximate value." },
+          "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1536" }
+        }
+      ]
+    }
+  ]
+}

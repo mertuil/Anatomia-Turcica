@@ -262,6 +262,36 @@ Elle düzenlenir. Bölümler ve üniteler yoldaki sırayla durur; ünitenin yap�
 | `sahne` | Ünitenin kurduğu hazır sahne, adresteki yazımıyla (`#/sahne/` sonrası): `sistem/kas`, `bolge/el/kemik/sag` |
 | `yapilar` | Sorulabilecek yapıların kimlikleri (en az 4). Her biri adı yayında, sorulabilir (grup, ağsız ya da quiz dışı değil) ve o sahnede çizilen bir kayıt olmalıdır; `npm run dogrula` denetler. Sahnede başka yapıların altında kalıp tıklanamayan yapı sorulmaz |
 
+## hareketler.json
+
+Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Hareket sahnesindeki eklemlerin hareket açıklıkları, her değerin kaynağı ve sayfasıyla (203. karar). Dosya ilk açılışta inmez; hareket paneli ilk açılınca iner. Şeması `sema/hareketler.schema.json`.
+
+```json
+{
+  "surum": 1,
+  "haklar": "Tüm hakları saklıdır (LISANSLAR.md, 1. bölüm).",
+  "eklemler": [
+    {
+      "id": "diz", "dogrulandi": false,
+      "hareketler": [
+        { "hareket": "fleksiyon", "aci": 120, "not": { "tr": "…", "en": "…" }, "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1502" } },
+        { "hareket": "ekstansiyon", "aci": 10, "aralik": "5–10", "kaynak": { "eser": "Gray's Anatomy, 43. baskı (2026)", "sayfa": "1502" } }
+      ]
+    }
+  ]
+}
+```
+
+| Alan | İçerik |
+|---|---|
+| `id` | Eklemin kimliği; kas kartlarındaki eklem kimliğidir (`kartlar.json`, `kasTerimleri.eklemler`) ve `site/js/hareket.js` içindeki tariflerden birine karşılık gelir |
+| `dogrulandi` | Sahibinin onayı. Onaysız eklemin sahnesi yalnız taslak görünümünde görünür. Yalnız sahibi çevirir |
+| `hareket` | Hareketin kimliği (`kasTerimleri.hareketler`); eklem tarifindeki bir eksenin artı ya da eksi ucu olmalıdır |
+| `aci` | Anatomik duruştan derece (1-180); sürgünün o yöndeki ucu |
+| `aralik` | Kaynak bir aralık veriyorsa yazıldığı gibi; `aci` aralığın üst ucudur |
+| `not` | İsteğe bağlı açıklama, Türkçe ve İngilizce |
+| `kaynak` | Eser ve sayfa |
+
 ## Kurallar
 
 - **Yayın görünümü** (`KARARLAR.md`, 48. karar): adı yayınlanabilen her yapı seçilebilir, aranabilir ve quizde sorulabilir. Ad yayınlanabilir sayılır: TA2 terimi denetlenmişse (`denetlendi: true`) ya da kalıbı onaylanmışsa. Öbür yapılar gri bağlam olarak çizilir. Türkçe ad yalnız onaylıysa görünür. Türkçe arayüzde başlıkta her zaman Latince ad durur, onaylı Türkçe ad varsa altında çıkar (159 ve 167. kararlar). Taslakların hepsi yalnız `?taslak=1` ile görünür.

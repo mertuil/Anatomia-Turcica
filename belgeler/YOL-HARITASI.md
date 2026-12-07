@@ -9,7 +9,7 @@ Hedef, `HEDEF-OZELLIKLER.md` içindeki listenin tamamıdır. Fazlar aşağıdaki
 | 2. Bütün sistemler ve keşif araçları | Kaslar, eklemler ve bağlar, arterler, venler, sinirler, lenfatikler, organ sistemleri; katman paneli ve saydamlık; sistem ve bölge sahneleri; aramadan yapı ekleme; iki yapıyı karşılaştırma; sahnedeki yapıların listesi; sahne quizi; açık ve koyu görünüm; hata bildirme | Bitti (7 Aralık 2026); yayın bekliyor |
 | 3. Kartlar ve kas ayrıntısı | Kemik, kas, damar, sinir, organ ve diş kartları; kas yapışma haritaları; kemik işaretleri | Bitti (7 Aralık 2026); yayın bekliyor. Öbür kartların metni sahibinin metinleriyle koşut yürür |
 | 4. Quiz | Ünitelere bölünmüş yol, serbest ve süreli mod, günlük quiz, puan, günlük hedef ve seri | Bitti (7 Aralık 2026); yayın bekliyor |
-| 5. Kesit ve hareket | Üç düzlemde kesit görünümü; eklem hareketleri ve katılan kaslar | Model üç düzlemde kesilebiliyor; en az bir eklem için hareket sahnesi var |
+| 5. Kesit ve hareket | Üç düzlemde kesit görünümü; eklem hareketleri ve katılan kaslar | Bitti (7 Aralık 2026); yayın ve açıklık değerlerinin onayı bekliyor |
 | 6. Görüntüleme | Etiketli BT ve MR; etiketsiz normal incelemeler; gerçek kesitler; görüntüleme quizleri | En az bir bölge için etiketli kesit seti var |
 | 7. Levhalar ve voksel | 2B levhalar (keşfet, adlandır, bul); voksel görünümü | En az bir bölgenin levhaları oynanabiliyor |
 
@@ -93,6 +93,20 @@ Faz şu durumda bitmiş sayılır:
 - Yol baştan sona oynanabiliyor: her ünite kuruluyor, soruları sahnede tıklanabiliyor, geçilince sıradaki açılıyor.
 - Serbest ve süreli tur, günlük quiz, puan, düzey, günlük hedef ve seri çalışıyor; sayfa yenilenince kaybolmuyor.
 - Sınamalar ve veri doğrulaması geçiyor (yolun her yapısı sahnesinde çiziliyor).
+
+## 5. faz: kesit ve hareket
+
+**Durum (7 Aralık 2026):** Bitti; yayın ve hareket açıklıklarının onayı sahibini bekler (`KARARLAR.md`, 201-208; açık kararlar 55-58).
+
+- **Kesit.** Model transvers, koronal ve sagital düzlemde kesilir; düzlemin yeri sürgüyle değişir, öbür yarı gösterilebilir, kamera kesit yüzüne döndürülebilir. Kesilen yüzler açık renkle görünür.
+- **Eklem hareketleri.** Omuz, dirsek, ön kol, el bileği, kalça, diz ve ayak bileği; sağ ve sol. Sürgü ya da "Oynat" ile kemikler eklemin ekseni çevresinde döner. Panelde hareketin açıklığı kaynak ve sayfasıyla, hareketi yapan kaslar rolüyle (kas kartlarından) ve eklemi sağlamlaştıranlar durur; sahnede kas çizgileri kemikle birlikte uzayıp kısalır.
+- **İndirme.** Kodu ve verisi panel ilk açılınca iner; ilk açılış 4,70 MB.
+
+Faz şu durumda bitmiş sayılır:
+
+- Model üç düzlemde kesilebiliyor (sağlandı).
+- En az bir eklem için hareket sahnesi var (yedi eklem; yayında görünmeleri açıklık değerlerinin onayına bağlı).
+- Sınamalar, tip denetimi ve veri doğrulaması geçiyor; ilk açılış 5 MB'ın altında.
 
 ## Fazlar arası notlar
 

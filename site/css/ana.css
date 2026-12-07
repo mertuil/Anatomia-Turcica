@@ -34,6 +34,11 @@
   /* Kemik işaretlerinin imi; modeldeki imle aynıdır (js/isaret-arayuz.js). */
   --renk-isaret: #ffd23f;
   --renk-isaret-kenar: #1d2430;
+  /* Hareket sahnesinde kas çizgilerinin rol renkleri; modeldeki çizgilerle aynıdır (js/hareket-arayuz.js). */
+  --renk-rol-ana: #e8a33a;
+  --renk-rol-baslatici: #9b7cf2;
+  --renk-rol-yardimci: #46b3c9;
+  --renk-rol-stabilizator: #98a2ad;
   --panel: rgb(15, 27, 39);
   --panel-saydam: rgba(15, 27, 39, 0.96);
   --yuzen: rgba(17, 31, 44, 0.86);
@@ -672,4 +677,31 @@ ul { padding: 0; list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- Kesit ve eklem hareketleri (5. faz) ---------- */
+.simgeDugme.etkin { border-color: var(--vurgu); color: var(--vurgu); }
+.aracDugmeleri { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.aracDugmeleri .dugme { min-height: 36px; }
+.aracNot { font-size: 13px; color: var(--metin-3); padding: 4px 0 8px; }
+.aracSoluk { font-size: 13px; color: var(--metin-3); }
+.hareketAciYazi { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.aciklikListesi { display: grid; gap: 8px; padding: 0; list-style: none; }
+.aciklikListesi p { font-size: 13px; color: var(--metin-2); margin-top: 2px; }
+.aciklikListesi .aracSoluk { color: var(--metin-3); }
+.taslakNotu { font-size: 13px; color: var(--kehribar); }
+.kasListesi { display: grid; padding: 0; list-style: none; }
+.kasSatir { width: 100%; display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 6px; border: 0; border-radius: 7px; background: none; text-align: left; font-size: 14px; }
+.kasSatir:hover { background: var(--zemin-4); }
+.kasSatir.vurgulu { background: var(--zemin-4); font-weight: 600; }
+.kasAd { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.kasSatir .aracSoluk { flex: none; }
+.rolOrnegi { flex: none; width: 14px; height: 4px; border-radius: 2px; background: var(--renk-rol-stabilizator); }
+.rol-ana { background: var(--renk-rol-ana); }
+.rol-baslatici { background: var(--renk-rol-baslatici); }
+.rol-yardimci { background: var(--renk-rol-yardimci); }
+.rol-stabilizator { background: var(--renk-rol-stabilizator); }
+@media (hover: none) {
+  .kasSatir { min-height: 44px; }
+  .aracDugmeleri .dugme { min-height: 44px; }
 }

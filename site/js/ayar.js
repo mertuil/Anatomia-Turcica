@@ -51,6 +51,16 @@ export const AYAR = Object.freeze({
    * kıkırdak, diş) ilk seçildiğinde gelir (js/isaret-arayuz.js, belgeler/KARARLAR.md 164).
    */
   isaret: Object.freeze({ veri: 'isaretler.json' }),
+  /**
+   * Eklem hareketlerinin açıklıkları (kendi içeriğimiz, kaynak ve sayfasıyla). İlk açılışta inmez;
+   * hareket paneli ilk açılınca gelir (js/hareket-arayuz.js, belgeler/KARARLAR.md 201-205).
+   */
+  hareket: Object.freeze({ veri: 'hareketler.json' }),
+  /**
+   * İlk açılışta inmeyen kod dosyaları (js/ altında): kesit ve hareket araçları panelleri ilk
+   * açılınca import() ile yüklenir. veri-hatti/dogrula.mjs ilk açılış ölçüsünde bunları saymaz.
+   */
+  sonradanInenKod: Object.freeze(['arac-dil.js', 'kesit.js', 'kesit-arayuz.js', 'hareket.js', 'hareket-arayuz.js']),
   /** Quiz yolunun dosyası (site/veri/ altında; quize ilk girilince iner). */
   quizYolu: 'quiz-yolu.json',
   /** Bir quiz turundaki soru sayısı. */

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   ALT_KATMANLAR, DERINLIK_SIRASI, OBUR_ALT, SISTEM_SIRASI, agKatmanlari, altAcik, altAyarla, altKatmanKimligi, gerekenModeller,
-  ilkDurum, kapaliAglar, katmanlariKur, modelBoyutu, modelsizKapat, opaklikAyarla, sistemAyarla,
+  altGorunur, ilkDurum, kapaliAglar, katmanlariKur, modelBoyutu, modelsizKapat, opaklikAyarla, ortenAltlar, sistemAyarla,
 } from '../site/js/katman.js';
 import { kisayolTusu } from '../site/js/katman-arayuz.js';
 
@@ -109,6 +109,39 @@ test('kapaliAglar: "yerine" alt katmanı açıkken bütün ağ çizilmez, kapal�
   assert.equal(kapaliAglar(katmanlar, segmentli, new Set(['hepar'])).size, 0);
   // Sistem kapalıyken hepsi kapalıdır.
   assert.equal(kapaliAglar(katmanlar, sistemAyarla(segmentli, 'sindirim', false)).size, 4);
+});
+
+test('kapaliAglar: kapalı alt katmanın yapısı tek başına eklenince de "yerine" kuralı işler', () => {
+  /** @type {TemelYapi[]} */
+  const temel = [
+    kayit('systemata_genitalia', 'urogenital', 'grup', { dosya: null }),
+    { ...kayit('systema_genitale_masculinum', 'urogenital', 'grup', { dosya: null }), ust: 'systemata_genitalia' },
+    { ...kayit('systema_genitale_femininum', 'urogenital', 'grup', { dosya: null }), ust: 'systemata_genitalia' },
+    { ...kayit('prostata', 'urogenital', 'organ'), ust: 'systema_genitale_masculinum' },
+    { ...kayit('ductus_deferens', 'urogenital', 'organ', { cift: true }), ust: 'systema_genitale_masculinum' },
+    { ...kayit('uterus', 'urogenital', 'organ', { dosya: 'genital-hra' }), ust: 'systema_genitale_femininum' },
+  ];
+  const katmanlar = katmanlariKur(temel);
+  const altlar = katmanlar[0].altlar;
+  const erkek = altlar.find((a) => a.id === 'urogenital/genital');
+  const kadin = altlar.find((a) => a.id === 'urogenital/kadin');
+  assert.ok(erkek && kadin);
+  assert.deepEqual(kadin.yerine.sort(), ['ductus_deferens_sag', 'ductus_deferens_sol', 'prostata']);
+  const durum = sistemAyarla(ilkDurum(katmanlar, []), 'urogenital', true, katmanlar);
+  // Kadın alt katmanı kapalı; uterus aramadan tek başına eklenince erkek organları çizilmez.
+  assert.deepEqual([...kapaliAglar(katmanlar, durum)], ['uterus']);
+  const ekli = kapaliAglar(katmanlar, durum, new Set(['uterus']));
+  assert.deepEqual([...ekli].sort(), ['ductus_deferens_sag', 'ductus_deferens_sol', 'prostata']);
+  // Panel kutusu gerçek durumu gösterir: erkek alt katmanı açık ama çizilmiyor.
+  assert.equal(altAcik(erkek, durum), true);
+  assert.equal(altGorunur(erkek, durum, ekli), false);
+  assert.equal(altGorunur(erkek, durum, kapaliAglar(katmanlar, durum)), true);
+  const kadinli = altAyarla(katmanlar, durum, 'urogenital/kadin', true);
+  assert.equal(altGorunur(erkek, kadinli, kapaliAglar(katmanlar, kadinli)), false);
+  assert.equal(altGorunur(kadin, kadinli, kapaliAglar(katmanlar, kadinli)), true);
+  // Prostat istenince yerine geçen alt katman bulunur (ana.js onu kapatır).
+  assert.deepEqual(ortenAltlar(katmanlar, ['prostata']).map((a) => a.id), ['urogenital/kadin']);
+  assert.deepEqual(ortenAltlar(katmanlar, ['uterus']), []);
 });
 
 test('altKatmanKimligi: tür alt katmanı belirler; tanımsız tür "diğer"e düşer; ayrıksılar kaslarla birliktedir', () => {

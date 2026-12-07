@@ -17,7 +17,7 @@ import { IsaretGorunumu } from './isaret-arayuz.js';
 import { kartOlustur } from './kart.js';
 import { karsilastirmaPaneli } from './karsilastirma-arayuz.js';
 import {
-  agKatmanlari, altAyarla, gerekenModeller, ilkDurum, kapaliAglar, katmanlariKur, modelBoyutu, modelsizKapat, opaklikAyarla, sistemAyarla,
+  agKatmanlari, altAyarla, gerekenModeller, ortenAltlar, ilkDurum, kapaliAglar, katmanlariKur, modelBoyutu, modelsizKapat, opaklikAyarla, sistemAyarla,
 } from './katman.js';
 import { katmanPaneliKur } from './katman-arayuz.js';
 import { kaynaklarSayfasi } from './kaynaklar.js';
@@ -28,7 +28,7 @@ import { Sahne } from './sahne.js';
 import { BOLGELER, bolgeCesitleri, bolgeDisi, bolgeTanimi, sahneKur } from './sahneler.js';
 import { sahnePaneliKur } from './sahneler-arayuz.js';
 import { cihazTercihiniIzle, gecerliTema, temaSec } from './tema.js';
-import { dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
+import { cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
 import { gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from './yapisma.js';
 import { YapismaGorunumu } from './yapisma-arayuz.js';
 
@@ -68,8 +68,10 @@ const bolgeCipi = bul('bolgeCipi');
 const sahnelerKabi = bul('sahnePaneli');
 const katmanKabi = bul('katmanPaneli');
 const listeKabi = bul('listePaneli');
+const kesitKabi = bul('kesitPaneli');
+const hareketKabi = bul('hareketPaneli');
 /** Yan panellerin kapları (sahneler, katmanlar, sahnedeki yapılar): aynı anda yalnız biri açıktır. */
-const yanKaplar = [sahnelerKabi, katmanKabi, listeKabi];
+const yanKaplar = [sahnelerKabi, katmanKabi, listeKabi, kesitKabi, hareketKabi];
 const panel = bul('panel');
 const yukleme = bul('yukleme');
 const yuklemeMetin = bul('yuklemeMetin');
@@ -115,6 +117,8 @@ async function basla() {
   sahnelerKabi.setAttribute('aria-label', t('sahne.baslik'));
   katmanKabi.setAttribute('aria-label', t('katman.baslik'));
   listeKabi.setAttribute('aria-label', t('liste.baslik'));
+  kesitKabi.setAttribute('aria-label', t('arac.kesit'));
+  hareketKabi.setAttribute('aria-label', t('arac.hareket'));
 
   /**
    * Adların dili arayüz dilini izler (159. karar): Türkçe arayüzde Latince (onaylı Türkçe ad
@@ -351,7 +355,7 @@ async function basla() {
   const aracDugmesi = (simgeAdi, ad, tikla) => el('button', { type: 'button', sinif: 'simgeDugme', 'aria-label': ad, title: ad, onclick: tikla }, simge(simgeAdi));
   /**
    * Yan paneli açıp kapatan araç düğmesi.
-   * @param {'sahne' | 'katman' | 'liste'} ad
+   * @param {'sahne' | 'katman' | 'liste' | 'kesit' | 'hareket'} ad
    * @param {Parameters<typeof simge>[0]} simgeAdi
    * @param {string} baslik
    * @param {string} kapKimligi
@@ -366,16 +370,160 @@ async function basla() {
   const dugmeSahne = yanDugmesi('sahne', 'sahne', t('sahne.baslik'), 'sahnePaneli');
   const dugmeKatman = yanDugmesi('katman', 'katman', t('katman.baslik'), 'katmanPaneli');
   const dugmeListe = yanDugmesi('liste', 'liste', t('liste.baslik'), 'listePaneli');
+  const dugmeKesit = yanDugmesi('kesit', 'kesit', t('arac.kesit'), 'kesitPaneli');
+  const dugmeHareket = yanDugmesi('hareket', 'hareket', t('arac.hareket'), 'hareketPaneli');
   const dugmeOn = aracDugmesi('on', t('arac.onGorunum'), () => sahne.ondenBak(gorunum.kutu(gorunum.gorunenler())));
   const dugmeTumu = /** @type {HTMLButtonElement} */ (aracDugmesi('goster', t('arac.tumu'), () => { gorunum.tumunuGoster(); gorunurlukDegisti(); }));
   const dugmeGeri = /** @type {HTMLButtonElement} */ (aracDugmesi('geri', t('arac.geriAl'), () => { gorunum.geriAl(); gorunurlukDegisti(); }));
-  doldur(araclar, dugmeSahne, dugmeKatman, dugmeListe, dugmeOn, dugmeTumu, dugmeGeri);
+  doldur(araclar, dugmeSahne, dugmeKatman, dugmeListe, dugmeKesit, dugmeHareket, dugmeOn, dugmeTumu, dugmeGeri);
+
+  // -------------------------------------------------------------------------
+  // Kesit ve eklem hareketleri (5. faz): kodları ve verileri ilk açılışta inmez, panel ilk
+  // açılınca yüklenir (belgeler/KARARLAR.md, 201).
+  // -------------------------------------------------------------------------
+
+  /**
+   * İsteğe bağlı yüklenen yan panel: ilk açılışta modülünü yükler, o sırada "Yükleniyor" yazar.
+   * @template {{ ac: (acik: boolean) => void, acik: () => boolean, ciz: () => void, birak: () => void, etkin: () => boolean }} P
+   * @param {HTMLElement} kap
+   * @param {() => Promise<P>} yukle
+   */
+  function tembelPanel(kap, yukle) {
+    /** @type {P | null} */
+    let gercek = null;
+    /** @type {Promise<P> | null} */
+    let yukleniyor = null;
+    return {
+      /** @param {boolean} acik */
+      ac(acik) {
+        if (gercek) {
+          gercek.ac(acik);
+          return;
+        }
+        kap.hidden = !acik;
+        if (!acik) return;
+        doldur(kap, el('p', { sinif: 'listeBos' }, t('arac.yukleniyor')));
+        if (!yukleniyor) {
+          const y = yukle();
+          yukleniyor = y;
+          y.catch(() => {
+            if (yukleniyor === y) yukleniyor = null;
+          });
+        }
+        yukleniyor.then(
+          (p) => {
+            gercek = p;
+            if (!kap.hidden) p.ac(true);
+          },
+          (hata) => {
+            console.error(hata);
+            if (!kap.hidden) doldur(kap, el('p', { sinif: 'listeBos' }, t('arac.yuklenemedi')));
+          },
+        );
+      },
+      acik: () => !kap.hidden,
+      ciz: () => gercek?.ciz(),
+      birak: () => gercek?.birak(),
+      etkin: () => gercek?.etkin() ?? false,
+    };
+  }
+
+  /** Araç panellerinin metinleri (arac-dil.js), panellerle birlikte yüklenir. */
+  const aracMetinleri = () => import('./arac-dil.js').then((md) => md.aracCevirisi(arayuzDili));
+
+  const kesitPaneli = tembelPanel(kesitKabi, async () => {
+    const [{ kesitPaneliKur }, m] = await Promise.all([import('./kesit-arayuz.js'), aracMetinleri()]);
+    return kesitPaneliKur({
+      kap: kesitKabi, m, sahne, gorunum,
+      kapat: () => {
+        yanPanelAc('kesit', false);
+        dugmeKesit.focus({ preventScroll: true });
+      },
+      degisti: araclariGuncelle,
+    });
+  });
+
+  /** Yapı dosyasının ham kayıtlarından alt kayıt dizini (hareket eden kemiklerin ağları için). */
+  /** @type {{ kimlikten: Map<string, Yapi>, cocuklar: Map<string, Yapi[]> } | null} */
+  let temelDizin = null;
+  const temelDizini = () => {
+    if (!temelDizin) {
+      const kayitlar = /** @type {Yapi[]} */ (/** @type {unknown} */ (temel));
+      temelDizin = { kimlikten: new Map(kayitlar.map((y) => [y.id, y])), cocuklar: cocukDizini(kayitlar) };
+    }
+    return temelDizin;
+  };
+  /** @type {WeakMap<object, YapismaDizini>} */
+  const yapismaDizinleri = new WeakMap();
+
+  const hareketPaneli = tembelPanel(hareketKabi, async () => {
+    const [{ hareketPaneliKur }, m] = await Promise.all([import('./hareket-arayuz.js'), aracMetinleri()]);
+    return hareketPaneliKur({
+      kap: hareketKabi, m, dil: arayuzDili, sahne, gorunum, taslak,
+      kasTerimleri: tablolar.kasTerimleri ?? { roller: {}, eklemler: {}, hareketler: {} },
+      kayitlar: dizin.gorunur,
+      yapiAdi: (yapi) => yapiAdi(yapi, terimDili),
+      kimlikten: (id) => dizin.kimlikten.get(id),
+      kemikAglari: (id, taraf) => {
+        const d = temelDizini();
+        const yapi = d.kimlikten.get(id);
+        return yapi ? kapsananAglar(yapi, d.cocuklar, taraf) : [];
+      },
+      altKimlikler: (id) => {
+        const d = temelDizini();
+        const sonuc = new Set([id]);
+        const yigin = [id];
+        while (yigin.length) for (const c of d.cocuklar.get(/** @type {string} */ (yigin.pop())) ?? []) if (!sonuc.has(c.id)) { sonuc.add(c.id); yigin.push(c.id); }
+        return sonuc;
+      },
+      kasAlanlari: (kas, taraf, dosya) => {
+        let yd = yapismaDizinleri.get(dosya);
+        if (!yd) {
+          yd = yapisma.durum === 'hazir' ? yapisma.dizin : yapismaDizini(dosya);
+          yapismaDizinleri.set(dosya, yd);
+        }
+        return gosterilecekAlanlar(yd, kas, taraf, dizin.kimlikten, dizin.cocuklar);
+      },
+      hareketVerisi: () => jsonIndir(veriAdresi(AYAR.hareket.veri)),
+      isaretVerisi: () => {
+        if (isaret.durum === 'bekliyor' || isaret.durum === 'hata') isaretIndir();
+        return isaretCizimi.yukle(veriAdresi(AYAR.isaret.veri));
+      },
+      yapismaVerisi: () => {
+        if (yapisma.durum === 'bekliyor' || yapisma.durum === 'hata') yapismaIndir();
+        return yapismaCizimi.yukle(veriAdresi(AYAR.yapisma.veri), modelAdresi(AYAR.yapisma.model, duzey));
+      },
+      yapismaCizimi,
+      iskeletSahnesi: async () => {
+        if (kip !== 'gezinti') return;
+        if (!(sahneKimligi?.tur === 'sistem' && sahneKimligi.sistem === 'iskelet') || bolgeSuzgeci) sahneUygula({ tur: 'sistem', sistem: 'iskelet' });
+        await katmanModelleriniGetir();
+      },
+      kapat: () => {
+        yanPanelAc('hareket', false);
+        dugmeHareket.focus({ preventScroll: true });
+      },
+      degisti: () => {
+        araclariGuncelle();
+        yapismaGuncelle();
+        isaretGuncelle();
+      },
+    });
+  });
 
   function araclariGuncelle() {
     const quizde = kip === 'quiz';
     dugmeSahne.hidden = quizde;
     dugmeKatman.hidden = quizde;
     dugmeListe.hidden = quizde;
+    dugmeKesit.hidden = quizde;
+    dugmeHareket.hidden = quizde;
+    // Kesit panel kapalıyken de kalır: düğme modelin kesili olduğunu gösterir.
+    const kesili = kesitPaneli.etkin();
+    dugmeKesit.classList.toggle('etkin', kesili);
+    const kesitAdi = t(kesili ? 'arac.kesitAcik' : 'arac.kesit');
+    dugmeKesit.title = kesitAdi;
+    dugmeKesit.setAttribute('aria-label', kesitAdi);
     dugmeTumu.hidden = quizde;
     dugmeGeri.hidden = quizde;
     dugmeTumu.disabled = gorunum.gizli.size === 0;
@@ -522,8 +670,7 @@ async function basla() {
    * @param {string} ag
    */
   function katmanAcik(ag) {
-    const k = agKatmani.get(ag);
-    const katmanda = !k || (katmanDurumu.acik.has(k.sistem) && !katmanDurumu.altKapali.has(k.alt));
+    const katmanda = !kapaliAglar(katmanlar, katmanDurumu).has(ag);
     return katmanda && (!bolgeSuzgeci || bolgeSuzgeci.aglar.has(ag));
   }
 
@@ -594,6 +741,9 @@ async function basla() {
   function altDegistir(alt, acik) {
     katmanDurumu = altAyarla(katmanlar, katmanDurumu, alt, acik);
     ekliBirak((k) => k.alt === alt);
+    // Açılan alt katmanın yerine geçen alt katmanlar kapanır (kadın iç genital organları açıkken
+    // "Erkek genital organları" işaretlenirse kadın organları kapanır).
+    if (acik) yerineGecenleriKapat(katmanlar.flatMap((k) => k.altlar).find((a) => a.id === alt)?.aglar ?? []);
     sahneBozuldu();
     katmanUygula();
     katmanModelleriniGetir();
@@ -605,15 +755,35 @@ async function basla() {
    * @param {string[]} aglar
    */
   function gorunurYap(aglar) {
+    // İstenen yapının yerine geçen alt katman (karaciğer için segmentler, prostat için kadın
+    // organları) açıksa ya da tek tek eklenmişse kapanır; yoksa istenen yapı çizilmez.
+    const degisti = yerineGecenleriKapat(aglar);
     const eklenecek = aglar.filter((a) => !katmanAcik(a) && !ekli.has(a));
-    if (eklenecek.length) {
-      ekli = new Set([...ekli, ...eklenecek]);
-      katmanUygula();
-    }
+    if (eklenecek.length) ekli = new Set([...ekli, ...eklenecek]);
+    if (degisti || eklenecek.length) katmanUygula();
     if (gorunum.gizli.size) {
       gorunum.goster(aglar);
       araclariGuncelle();
     }
+  }
+
+  /**
+   * Verilen ağların yerine geçen alt katmanları kapatır ve onlardan tek tek eklenmiş ağları
+   * bırakır (katman.js, ortenAltlar). Bir şey değiştiyse true döner.
+   * @param {string[]} aglar
+   */
+  function yerineGecenleriKapat(aglar) {
+    let degisti = false;
+    for (const a of ortenAltlar(katmanlar, aglar)) {
+      if (katmanDurumu.acik.has(a.sistem) && !katmanDurumu.altKapali.has(a.id)) {
+        katmanDurumu = altAyarla(katmanlar, katmanDurumu, a.id, false);
+        degisti = true;
+      }
+      const once = ekli.size;
+      ekliBirak((k) => k.alt === a.id);
+      if (ekli.size !== once) degisti = true;
+    }
+    return degisti;
   }
 
   const katmanPaneli = katmanPaneliKur({
@@ -622,6 +792,7 @@ async function basla() {
     arayuzDili,
     katmanlar,
     durum: () => katmanDurumu,
+    kapali: () => kapaliAglar(katmanlar, katmanDurumu, ekli),
     indirilecek: (modeller) => modelBoyutu(modeller.filter((m) => !gorunum.modelVar(m)), AYAR.modelBoyutu, duzey),
     ekliSayisi: () => new Set([...ekli].map((ag) => dizin.agdan.get(ag)?.yapi.id ?? ag)).size,
     olay: {
@@ -716,6 +887,8 @@ async function basla() {
     sahne: { panel: sahnePaneli, dugme: dugmeSahne, kap: sahnelerKabi },
     katman: { panel: katmanPaneli, dugme: dugmeKatman, kap: katmanKabi },
     liste: { panel: listePaneli, dugme: dugmeListe, kap: listeKabi },
+    kesit: { panel: kesitPaneli, dugme: dugmeKesit, kap: kesitKabi },
+    hareket: { panel: hareketPaneli, dugme: dugmeHareket, kap: hareketKabi },
   });
 
   /** @param {keyof typeof yanPaneller} ad */
@@ -922,6 +1095,8 @@ async function basla() {
    * (yapisma.js, yapismaAdayi) ilk seçildiğinde indirilir.
    */
   function yapismaGuncelle() {
+    // Hareket sahnesinde alanları hareket paneli gösterir (vurgulanan kasınkileri).
+    if (hareketPaneli.etkin()) return;
     const s = kip === 'gezinti' && !karsi ? secim : null;
     if (s && yapisma.durum === 'hazir') {
       yapismaCizimi.goster(gosterilecekAlanlar(yapisma.dizin, s.yapi, s.taraf, dizin.kimlikten, dizin.cocuklar));
@@ -985,7 +1160,8 @@ async function basla() {
    * aday bir yapı (isaret.js, isaretAdayi) ilk seçildiğinde indirilir.
    */
   function isaretGuncelle() {
-    const s = kip === 'gezinti' && !karsi ? secim : null;
+    // Hareket sahnesinde kemikler döner; işaretler anatomik duruştaki yerlerinde kalacağı için gösterilmez.
+    const s = kip === 'gezinti' && !karsi && !hareketPaneli.etkin() ? secim : null;
     if (s && isaret.durum === 'hazir') {
       const noktalar = gosterilecekIsaretler(isaret.dizin, s.yapi, s.taraf, dizin.cocuklar)
         .flatMap((g) => g.noktalar.map((nokta) => ({ isaret: g.isaret, nokta })))
@@ -1326,6 +1502,16 @@ async function basla() {
       atlas.inert = false;
     }
     kip = yeni;
+    // Kesit ve hareket sahnesi yalnız gezintidedir: quizde ve kaynaklar sayfasında kalkar.
+    if (kip !== 'gezinti') {
+      const yan = acikYanPanel();
+      if (yan === 'kesit' || yan === 'hareket') yanPanelAc(yan, false);
+      kesitPaneli.birak();
+      hareketPaneli.birak();
+    }
+    // Kullanım ipucu yalnız gezintide görünür; quizde kartın arkasında soluk kalıyordu
+    // (görüldü sayılmaz, gezintiye dönülünce kart açık değilse yine çıkar).
+    if (ilkIpucu.textContent && !depoOku('ipucuGoruldu', false)) ilkIpucu.hidden = kip !== 'gezinti' || secim !== null;
     if (kip === 'quiz') {
       // Quiz sahnede o an duran yapılardan sorar; katmanlar ve gizlenenler olduğu gibi kalır.
       karsiBirak();

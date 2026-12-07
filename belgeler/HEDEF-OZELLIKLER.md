@@ -16,7 +16,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 - [x] İki yapının konumunu karşılaştırma
 - [x] Sahnedeki yapıların listesi
 - [x] Sahneye özel quiz (o an ekranda olan yapılardan)
-- [ ] Kesit görünümü: modelin aksiyel, koronal ve sagital düzlemde kesilmesi, düzey kaydırıcısı
+- [x] Kesit görünümü: modelin aksiyel, koronal ve sagital düzlemde kesilmesi, düzey kaydırıcısı (`KARARLAR.md`, 202)
 - [x] Açık ve koyu görünüm
 - [x] Hata bildirme yolu (varsayılan: deponun sorun kayıtları; `KARARLAR.md`, açık karar 16)
 
@@ -33,7 +33,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 ## 3. Kaslar: yapışma ve hareket
 
 - [x] Yapışma haritaları: kemik üzerinde origo ve insersiyo alanları; kemiğin kartında ona tutunan kaslar ve bağlar (kaynakta alanı olmayan birkaç kas eksik; 57 alanın türü onay bekliyor: `KARARLAR.md`, 154-157 ve açık karar 45)
-- [ ] Eklem hareketleri: omuz, dirsek, el bileği, kalça, diz, ayak bileği; hareket türü, açı kaydırıcısı, katılan kaslar
+- [x] Eklem hareketleri: omuz, dirsek, el bileği, kalça, diz, ayak bileği; hareket türü, açı kaydırıcısı, katılan kaslar (`KARARLAR.md`, 203-206; açıklık değerleri onay bekliyor)
 
 ## 4. Görüntüleme
 

@@ -473,7 +473,9 @@ export class Sahne {
     const w = this.tuval.clientWidth || 1;
     const h = this.tuval.clientHeight || 1;
     this.isin.setFromCamera(new THREE.Vector2((x / w) * 2 - 1, -(y / h) * 2 + 1), this.kamera);
-    const carpan = this.isin.intersectObjects(nesneler, false);
+    // Kesit varken (kesit-arayuz.js) kesilip atılan yarıdaki yüzeyler tıklanmaz.
+    const duzlemler = this.cizici.clippingPlanes;
+    const carpan = this.isin.intersectObjects(nesneler, false).filter((/** @type {{ point: THREE.Vector3 }} */ c) => duzlemler.every((/** @type {THREE.Plane} */ d) => d.distanceToPoint(c.point) >= 0));
     return carpan.length ? carpan[0].object : null;
   }
 }

@@ -4,7 +4,7 @@
 // ana modül tutar; panel her değişiklikte olay bildirir ve yeniden çizilir.
 import { boyutYaz } from './dil.js';
 import { doldur, el, simge } from './dom.js';
-import { OBUR_ALT } from './katman.js';
+import { OBUR_ALT, altGorunur } from './katman.js';
 
 /**
  * @typedef {import('./katman.js').Katman} Katman
@@ -22,6 +22,7 @@ export function kisayolTusu(sira) {
  * @param {{
  *   kap: HTMLElement, t: Ceviri, arayuzDili: 'tr' | 'en', katmanlar: Katman[],
  *   durum: () => KatmanDurumu,
+ *   kapali: () => ReadonlySet<string>,
  *   indirilecek: (modeller: string[]) => number,
  *   ekliSayisi: () => number,
  *   olay: {
@@ -29,6 +30,7 @@ export function kisayolTusu(sira) {
  *     opaklik: (sistem: string, deger: number) => void, ekliKaldir: () => void, kapat: () => void
  *   }
  * }} g
+ *   kapali: katman durumuna ve tek tek eklenenlere göre çizilmeyen ağlar (katman.js, kapaliAglar);
  *   indirilecek: verilen model dosyalarından henüz yüklenmemiş olanların toplam boyutu (bayt);
  *   ekliSayisi: katmanı kapalıyken tek tek eklenmiş (aramadan seçilmiş) yapıların sayısı
  */
@@ -54,6 +56,7 @@ export function katmanPaneliKur(g) {
   /** @param {Katman} katman @param {number} sira */
   function satir(katman, sira) {
     const durum = g.durum();
+    const kapali = g.kapali();
     const acik = durum.acik.has(katman.sistem);
     const ad = t(`sistem.${katman.sistem}`);
     // Sistem açıldığında gerekecek dosyalar: kapatılmamış alt katmanlarınkiler
@@ -104,7 +107,8 @@ export function katmanPaneliKur(g) {
       for (const alt of katman.altlar) {
         const altKutu = el('input', { type: 'checkbox', id: `alt-${alt.id}`, onchange: (/** @type {Event} */ e) => g.olay.alt(alt.id, /** @type {HTMLInputElement} */ (e.target).checked) });
         // Kapalı sistemin alt katmanı işaretlenirse sistem yalnız o alt katmanla açılır (katman.js, altAyarla).
-        /** @type {HTMLInputElement} */ (altKutu).checked = acik && !durum.altKapali.has(alt.id);
+        // Kutu gerçek durumu gösterir: yerini başka bir alt katman aldıysa boştur (altGorunur).
+        /** @type {HTMLInputElement} */ (altKutu).checked = altGorunur(alt, durum, kapali);
         liste.append(el('li', {}, el('label', { sinif: 'katmanEtiket' }, altKutu, el('span', {}, altAdi(alt)))));
       }
       ayar.append(liste);

@@ -260,11 +260,39 @@ export function kapaliAglar(katmanlar, durum, ekli = new Set()) {
   const kapali = new Set();
   for (const k of katmanlar) {
     for (const a of k.altlar) {
-      const cizilmeyen = altAcik(a, durum) ? a.yerine : a.aglar;
-      for (const ag of cizilmeyen) if (!ekli.has(ag)) kapali.add(ag);
+      const acik = altAcik(a, durum);
+      if (!acik) for (const ag of a.aglar) if (!ekli.has(ag)) kapali.add(ag);
+      // "yerine" kuralı alt katmanın ağları çizildiği her durumda geçerlidir: katmanı açıkken
+      // de, katmanı kapalıyken yapılarından biri tek başına eklenmişken de (aramadan ya da
+      // #/yapi/uterus adresiyle açılan uterus erkek genital organlarıyla birlikte çizilmez).
+      if (acik || a.aglar.some((ag) => ekli.has(ag))) for (const ag of a.yerine) if (!ekli.has(ag)) kapali.add(ag);
     }
   }
   return kapali;
+}
+
+/**
+ * Verilen ağların yerine geçen alt katmanlar: "yerine" listesi bu ağlardan birini taşıyanlar.
+ * Tek başına açılan karaciğer ya da prostat görünsün diye bu alt katmanlar kapatılır.
+ * @param {Katman[]} katmanlar
+ * @param {Iterable<string>} aglar
+ * @returns {AltKatman[]}
+ */
+export function ortenAltlar(katmanlar, aglar) {
+  const istenen = new Set(aglar);
+  return katmanlar.flatMap((k) => k.altlar.filter((a) => a.yerine.some((ag) => istenen.has(ag))));
+}
+
+/**
+ * Alt katman sahnede görünüyor mu: açık ve ağlarının hepsi başka bir alt katmanın yerine
+ * geçmesiyle gizlenmemiş. Paneldeki kutu bunu gösterir (kadın iç genital organları açıkken
+ * "Erkek genital organları" kutusu boş görünür).
+ * @param {AltKatman} alt
+ * @param {KatmanDurumu} durum
+ * @param {ReadonlySet<string>} kapali kapaliAglar'ın sonucu
+ */
+export function altGorunur(alt, durum, kapali) {
+  return altAcik(alt, durum) && !(alt.aglar.length > 0 && alt.aglar.every((ag) => kapali.has(ag)));
 }
 
 /**

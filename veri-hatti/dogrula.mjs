@@ -64,10 +64,18 @@ export const VERI_DOSYALARI = /** @type {const} */ ([
   { ad: 'yapisma', yol: YAPISMA_DOSYASI, sema: 'sema/yapisma.schema.json', ornek: 'sema/ornek/yapisma.ornek.json' },
   { ad: 'isaretler', yol: ISARET_DOSYASI, sema: 'sema/isaretler.schema.json', ornek: 'sema/ornek/isaretler.ornek.json' },
   { ad: 'quizYolu', yol: `site/veri/${AYAR.quizYolu}`, sema: 'sema/quiz-yolu.schema.json', ornek: 'sema/ornek/quiz-yolu.ornek.json' },
+  { ad: 'hareketler', yol: `site/veri/${AYAR.hareket.veri}`, sema: 'sema/hareketler.schema.json', ornek: 'sema/ornek/hareketler.ornek.json' },
 ]);
 
 /** İlk açılışta inmeyen veri dosyaları (site/ klasörüne göre): ilk gerektiğinde indirilir. */
-export const SONRADAN_INEN_VERI = [`veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`];
+export const SONRADAN_INEN_VERI = [`veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`];
+
+/**
+ * İlk açılışta inmeyen kod dosyaları (site/ klasörüne göre): kesit ve hareket araçları, panelleri
+ * ilk açılınca import() ile yüklenir (belgeler/KARARLAR.md, 201). Bu dosyaları ilk açılışta
+ * inen bir modülün durağan olarak içe aktarmadığı sinama/site.test.mjs ile sınanır.
+ */
+export const SONRADAN_INEN_KOD = AYAR.sonradanInenKod.map((ad) => `js/${ad}`);
 
 export const MODEL_DUZEYLERI = [...AYAR.duzeyler];
 
@@ -117,7 +125,7 @@ export function veriOku() {
  */
 export function ilkYukleme() {
   const ilk = new Set(AYAR.ilkModeller.map((ad) => `modeller/${modelDosyaAdi(ad, AYAR.ilkDuzey)}`));
-  const sonradan = new Set(SONRADAN_INEN_VERI);
+  const sonradan = new Set([...SONRADAN_INEN_VERI, ...SONRADAN_INEN_KOD]);
   const site = path.join(kok, 'site');
   const dosyalar = dosyaListesi(site)
     .filter((ad) => (!ad.startsWith('modeller/') || ilk.has(ad)) && !sonradan.has(ad))

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dosyaListesi } from '../veri-hatti/dogrula.mjs';
+import { SONRADAN_INEN_KOD, dosyaListesi } from '../veri-hatti/dogrula.mjs';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const site = path.join(kok, 'site');
@@ -87,6 +87,32 @@ test('kendi modüllerimiz yalnız göreli dosyaları ve depodaki three.js\'i iç
     }
   }
   assert.ok(sayi > 20);
+});
+
+test('sonradan inen modüller (kesit, eklem hareketleri) ilk açılışın içe aktarmalarına girmez', () => {
+  // ana.js'ten durağan içe aktarmalarla (import ... from) ulaşılan dosyalar ilk açılışta iner.
+  // Sonradan inenler yalnız import() ile yüklenir; açılış ölçüsü onları saymaz (dogrula.mjs).
+  const durgun = (/** @type {string} */ kaynak) => [
+    ...[...kaynak.matchAll(/^\s*(?:import|export)\b[^'"`;]*?\bfrom\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]),
+    ...[...kaynak.matchAll(/^\s*import\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]),
+  ];
+  const ulasilan = new Set(['js/ana.js']);
+  const yigin = ['js/ana.js'];
+  while (yigin.length) {
+    const dosya = /** @type {string} */ (yigin.pop());
+    for (const adres of durgun(oku(dosya))) {
+      const hedef = coz(adres, dosya);
+      if (hedef && hedef.startsWith('js/') && !ulasilan.has(hedef)) {
+        ulasilan.add(hedef);
+        yigin.push(hedef);
+      }
+    }
+  }
+  assert.ok(ulasilan.size > 10);
+  for (const dosya of SONRADAN_INEN_KOD) {
+    assert.ok(existsSync(path.join(site, dosya)), `${dosya} yok`);
+    assert.ok(!ulasilan.has(dosya), `${dosya} ilk açılışta iner`);
+  }
 });
 
 test('depodaki kitaplık kendi içinde tamdır: eksik dosyaya ya da dış adrese başvurmaz', () => {

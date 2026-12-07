@@ -67,6 +67,10 @@ const SIMGELER = /** @type {const} */ ({
   karsilastir: 'M3 5h8v14H3V5Zm10 0h8v14h-8V5Zm2 2v10h4V7h-4Z',
   /** Sahneler: dört kare */
   sahne: 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z',
+  /** Kesit: yarısı dolu kutu ve onu kesen düzlem */
+  kesit: 'M4 4h16v16H4V4Zm2 2v5.1L17.1 6H6Zm12 1.9L6 13.5V18h12V7.9ZM2 12.6l20-9.3.8 1.8-20 9.3-.8-1.8Z',
+  /** Eklem hareketi: dönme oku */
+  hareket: 'M12 4a8 8 0 0 1 7.7 5.8l1.8-1 1 1.7-4.5 2.6-2.6-4.5 1.7-1 .7 1.1A6 6 0 0 0 6 12H4a8 8 0 0 1 8-8Zm-1.5 9.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM4.6 15l1.8-.9A6 6 0 0 0 18 12h2a8 8 0 0 1-15.4 3Z',
 });
 
 /**
