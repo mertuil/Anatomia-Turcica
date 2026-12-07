@@ -141,7 +141,15 @@ test('kaslar Latince ve İngilizce adlarıyla yayında; bölümleri ayrı modell
 
 test('katmanlar: her ağ tek bir alt katmandadır; ilk açılışta yalnız ilk modeller gerekir', () => {
   const katmanlar = katmanlariKur(temel);
-  assert.deepEqual(katmanlar.map((k) => k.sistem), ['iskelet', 'kas']);
+  assert.deepEqual(katmanlar.map((k) => k.sistem), ['iskelet', 'eklem', 'kas']);
+  // Eklemler: kapsüller, bağlar ile zarlar, kıkırdaklar; tanımda sayılmayan türler (nucleus pulposus,
+  // yağ yastığı) "diğer" alt katmanına düşer.
+  const eklem = katmanlar.find((k) => k.sistem === 'eklem');
+  assert.deepEqual(eklem?.altlar.map((a) => a.id), ['eklem/eklem', 'eklem/bag', 'eklem/kikirdak', 'eklem/diger']);
+  const bagAglari = new Set(eklem?.altlar.find((a) => a.id === 'eklem/bag')?.aglar);
+  for (const y of temel.filter((t) => t.tur === 'zar' && t.model)) {
+    for (const ag of y.model?.aglar ?? []) assert.ok(bagAglari.has(ag), `${y.id}: zar bağlarla birlikte gösterilir`);
+  }
   const aglar = katmanlar.flatMap((k) => k.altlar.flatMap((a) => a.aglar));
   assert.equal(new Set(aglar).size, aglar.length, 'bir ağ iki alt katmanda olamaz');
   assert.equal(aglar.length, temel.reduce((t, y) => t + (y.model?.aglar.length ?? 0), 0));

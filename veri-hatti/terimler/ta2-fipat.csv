@@ -113,6 +113,235 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1511,Phalanx media pedis,Os phalangeum medium pedis,Middle phalanx of foot,,Middle phalangeal bone of foot,Phalanx secunda pedis,2,55
 1512,Phalanx distalis pedis,Os phalangeum distale pedis,Distal phalanx of foot,,Distal phalangeal bone of foot,Phalanx tertia pedis,2,55
 1514,Ossa sesamoidea pedis,,Sesamoid bones of foot,,,,2,55
+1515,Juncturae,Juncturae ossium,Joints,,Bony joints,Arthrologia; Systema articulare; Articular system; Syndesmologia,2,36
+1563,Juncturae cranii,,Joints of skull,,,,2,37
+1564,Juncturae fibrosae cranii,,Cranial fibrous joints,,,,2,37
+1565,Syndesmoses cranii,,Cranial syndesmoses,,,Ligamenta cranii,2,37
+1566,Ligamentum pterygospinale,,Pterygospinous ligament,,,Ligamentum pterygospinosum; Ligament of Civinini,2,37
+1567,Ligamentum stylohyoideum,,Stylohyoid ligament,,,,2,37
+1568,Ligamentum sphenomandibulare,,Sphenomandibular ligament,,,,2,37
+1569,Ligamentum stylomandibulare,,Stylomandibular ligament,,,,2,37
+1622,Articulatio temporomandibularis,,Temporomandibular joint,,,Articulatio mandibularis; Articulus mandibularis,2,38
+1623,Discus articulationis temporomandibularis,Discus articularis temporomandibularis,Articular disc of temporomandibular joint,,,,2,39
+1624,Ligamentum temporomandibulare laterale,Ligamentum laterale articulationis temporomandibularis,Lateral temporomandibular ligament,,Lateral ligament of temporomandibular joint,Ligamentum temporomandibulare,2,39
+1670,Juncturae columnae vertebralis,,Joints of vertebral column,,Vertebral joints,,2,40
+1671,Juncturae fibrosae columnae vertebralis,,Fibrous joints of vertebral column,,,Syndesmoses of vertebral column,2,40
+1674,Ligamenta interspinalia,,Interspinous ligaments,,,,2,40
+1675,Ligamenta flava,,Ligamenta flava,,,Ligamenta interarcualia,2,40
+1677,Ligamentum supraspinale,,Supraspinous ligament,,,,2,41
+1678,Ligamentum nuchae,,Nuchal ligament,,,Septum nuchae,2,41
+1679,Ligamentum longitudinale anterius,,Anterior longitudinal ligament,,,Ligamentum longitudinale commune ventrale,2,41
+1680,Ligamentum longitudinale posterius,,Posterior longitudinal ligament,,,Ligamentum longitudinale commune dorsale,2,41
+1681,Ligamentum intercornuale,,Intercornual ligament,,,,2,41
+1682,Juncturae cartilagineae columnae vertebralis,,Cartilaginous joints of vertebral column,,,Synchondroses of vertebral column,2,41
+1683,Symphysis intervertebralis,,Intervertebral symphysis,,,,2,41
+1684,Discus intervertebralis,,Intervertebral disc,,,Fibrocartilago intervertebralis,2,41
+1686,Nucleus pulposus,,Nucleus pulposus,,,,2,41
+1688,Junctura sacrococcygea,,Sacrococcygeal joint,,,Articulatio sacrococcygea,2,41
+1708,Juncturae thoracis,,Thoracic joints,,,,2,42
+1709,Juncturae fibrosae thoracis,,Fibrous joints of thorax,,,Syndesmoses of thorax,2,42
+1710,Membrana intercostalis externa,,External intercostal membrane,,,Ligamenta intercostalia externa,2,42
+1711,Membrana intercostalis interna,,Internal intercostal membrane,,,Ligamenta intercostalia interna,2,42
+1719,Articulationes thoracis,Juncturae synoviales thoracis,Synovial joints of thorax,,,,2,42
+1720,Articulationes costovertebrales,,Costovertebral joints,,,,2,42
+1721,Articulatio capitis costae,,Joint of head of rib,,,Articulatio capituli costae; Articulus capituli costae,2,42
+1722,Ligamentum radiatum capitis costae,Ligamentum capitis costae radiatum,Radiate ligament of head of rib,,,,2,42
+1723,Ligamentum intraarticulare capitis costae,Ligamentum capitis costae intraarticulare,Intra-articular ligament of head of rib,Intraarticular ligament of head of rib,,,2,42
+1724,Articulatio costotransversaria,,Costotransverse joint,,,Articulus costotranversarius,2,42
+1725,Ligamentum costotransversarium,,Costotransverse ligament,,,Ligamentum colli costae,2,42
+1737,Juncturae membri superioris,,Joints of upper limb,,,Juncturae extremitatis superioris; Juncturae extremitatis thoracicae,2,43
+1738,Juncturae cinguli pectoralis,Juncturae cinguli membrorum superiorum,Joints of pectoral girdle,,Joints of shoulder girdle,Juncturae cinguli extremitatum superiorum; Juncturae cinguli extremitatum thoracicarum,2,43
+1739,Juncturae fibrosae cinguli pectoralis,Juncturae fibrosae cinguli membrorum superiorum,Fibrous joints of pectoral girdle,,Fibrous joints of shoulder girdle,Syndesmoses cinguli pectoralis; Syndesmoses cinguli membri superioris; Syndesmoses of upper limb girdle; Syndesmoses of pectoral girdle; Syndesmoses of shoulder girdle,2,43
+1740,Ligamentum coracoacromiale,,Coraco-acromial ligament,Coracoacromial ligament,,,2,43
+1741,Ligamentum transversum superius scapulae,Ligamentum transversum scapulae superius,Superior transverse scapular ligament,,,,2,43
+1742,(Ligamentum transversum inferius scapulae),(Ligamentum transversum scapulae inferius),(Inferior transverse scapular ligament),,,,2,43
+1743,Articulationes cinguli pectoralis,Juncturae synoviales cinguli pectoralis,Synovial joints of pectoral girdle,,Synovial joints of upper limb girdle; Synovial joints of shoulder girdle,Articulationes cinguli membrorum superiorum; Juncturae synoviales cinguli membrorum superiorum,2,43
+1744,Articulatio acromioclavicularis,,Acromioclavicular joint,,,Articulus acromioclavicularis,2,43
+1745,Ligamentum acromioclaviculare,,Acromioclavicular ligament,,,,2,43
+1746,Discus articulationis acromioclavicularis,Discus articularis acromioclavicularis,Articular disc of acromioclavicular joint,,,,2,43
+1747,Ligamentum coracoclaviculare,,Coracoclavicular ligament,,,,2,43
+1748,Ligamentum trapezoideum,,Trapezoid ligament,,,Pars trapezoides ligamenti coracoclavicularis,2,43
+1749,Ligamentum conoideum,,Conoid ligament,,,Pars conoides ligamenti coracoclavicularis,2,43
+1750,Articulatio sternoclavicularis,,Sternoclavicular joint,,,Articulus sternoclavicularis,2,43
+1751,Discus articulationis sternoclavicularis,Discus articularis sternoclavicularis,Articular disc of sternoclavicular joint,,,,2,43
+1754,Ligamentum sternoclaviculare anterius,,Anterior sternoclavicular ligament,,,,2,44
+1755,Ligamentum sternoclaviculare posterius,,Posterior sternoclavicular ligament,,,,2,44
+1756,Ligamentum costoclaviculare,,Costoclavicular ligament,,,,2,44
+1757,Ligamentum interclaviculare,,Interclavicular ligament,,,,2,44
+1758,Juncturae partis liberae membri superioris,Juncturae membri superioris liberi,Joints of free upper limb,,,Juncturae extremitatis superioris liberae; Juncturae extremitatis thoracicae liberae,2,44
+1759,Juncturae fibrosae partis liberae membri superioris,Juncturae fibrosae membri superioris liberi,Fibrous joints of free upper limb,,,,2,44
+1760,Syndesmoses radioulnares,,Radio-ulnar syndesmoses,Radioulnar syndesmoses,,,2,44
+1761,Membrana interossea antebrachii,,Interosseous membrane of forearm,,,,2,44
+1762,Chorda obliqua,,Oblique cord,,,Ligament of Weitbrecht,2,44
+1763,Articulationes partis liberae membri superioris,Juncturae synoviales partis liberae membri superioris,Synovial joints of free upper limb,,,Articulationes membri superioris liberi; Juncturae synoviales membri superioris liberi,2,44
+1764,Articulatio glenohumeralis,Articulatio humeri,Glenohumeral joint,,Shoulder joint,Articulus humeri; Articulatio capitis humeri,2,44
+1765,Labrum glenoideum,Labrum glenoidale,Glenoid labrum,,,Labium articulare; Ligament of Macalister,2,44
+1766,Ligamenta glenohumeralia,,Glenohumeral ligaments,,Glenohumeral bands,Ligamenta labiohumeralia; Ligamentum glenohumerale; Flood's ligament,2,44
+1767,Ligamentum glenohumerale superius,,Superior glenohumeral ligament,,Superior glenohumeral band,,2,44
+1768,Ligamentum glenohumerale medium,,Middle glenohumeral ligament,,Middle glenohumeral band,,2,44
+1769,Ligamentum glenohumerale inferius,,Inferior glenohumeral ligament,,Inferior glenohumeral band,,2,44
+1770,Ligamentum coracohumerale,,Coracohumeral ligament,,,,2,44
+1771,Ligamentum transversum humeri,,Transverse humeral ligament,,,Ligament of Brodie,2,44
+1772,Articulatio cubiti,,Elbow joint,,,Articulus cubiti,2,44
+1776,Ligamentum collaterale ulnare cubiti,,Ulnar collateral ligament,,,,2,45
+1777,Ligamentum collaterale radiale cubiti,,Radial collateral ligament,,,,2,45
+1778,Ligamentum anulare radii,,Annular ligament of radius,,Anular ligament of radius,,2,45
+1779,Ligamentum quadratum,,Quadrate ligament,,,,2,45
+1781,Articulatio radioulnaris distalis,,Distal radio-ulnar joint,Distal radioulnar joint,,Articulus radioulnaris distalis,2,45
+1782,Discus articulationis radioulnaris distalis,Discus articularis radioulnaris,Articular disc of distal radio-ulnar joint,Articular disc of distal radioulnar joint,,,2,45
+1784,Ligamentum radioulnare dorsale,,Dorsal radio-ulnar ligament,Dorsal radioulnar ligament,,,2,45
+1785,Ligamentum radioulnare palmare,,Palmar radio-ulnar ligament,Palmar radioulnar ligament,,,2,45
+1786,Articulatio radiocarpea,Articulatio radiocarpalis,Radiocarpal joint,,Wrist joint,Articulus radiocarpicus; Articulatio manus; Articulus manus,2,45
+1787,Ligamentum radiocarpeum dorsale,Ligamentum radiocarpale dorsale,Dorsal radiocarpal ligament,,Dorsal radiotriquetral ligament,Ligamentum radiocarpicum dorsale,2,45
+1789,Ligamentum radioscaphocapitatum,,Radioscaphocapitate ligament,,,Radiocapitate ligament,2,45
+1790,(Ligamentum radiocapitatum),,(Radiocapitate ligament),,,,2,45
+1794,Ligamentum ulnocarpeum dorsale,Ligamentum ulnocarpale dorsale,Dorsal ulnocarpal ligament,,,Ligamentum ulnocarpicum dorsale,2,45
+1796,Ligamentum ulnocapitatum,,Ulnocapitate ligament,,,,2,45
+1797,Ligamentum ulnolunatum,,Ulnolunate ligament,,,,2,45
+1798,Ligamentum ulnotriquetrum,,Ulnotriquetral ligament,,,,2,45
+1799,Ligamentum ulnopisiforme,,Ulnopisiform ligament,,,,2,45
+1800,Ligamentum collaterale ulnare carpi,,Ulnar collateral ligament of wrist joint,,Ulnotriquetral ligament,,2,45
+1801,Ligamentum collaterale radiale carpi,,Radial collateral ligament of wrist joint,,,,2,45
+1802,Articulationes manus,,Joints of hand,,,,2,45
+1803,Articulationes intercarpeae,Articulationes intercarpales; Articulationes carpi,Intercarpal joints,,Carpal joints,Articuli intercarpici,2,45
+1805,Ligamentum radiatum carpi,,Radiate carpal ligament,,,Ligamentum volare radiatum carpi,2,45
+1806,Ligamenta intercarpea dorsalia,Ligamenta intercarpalia dorsalia,Dorsal intercarpal ligaments,,,Ligamenta intercarpica dorsalia,2,45
+1807,Ligamentum scaphotriquetrum dorsale,,Dorsal scaphotriquetral ligament,,,,2,45
+1809,Ligamentum scaphotrapeziotrapezoideum,,Scaphotrapeziotrapezoidal ligament,,,,2,46
+1810,Ligamentum scaphocapitatum,,Scaphocapitate ligament,,,,2,46
+1811,Ligamentum scaphotriquetrum palmare,,Palmar scaphotriquetral ligament,,,,2,46
+1812,Ligamentum triquetrocapitatum,,Triquetrocapitate ligament,,,,2,46
+1813,Ligamentum triquetrohamatum,,Triquetrohamate ligament,,,,2,46
+1814,Ligamentum pisotriquetrum,,Pisotriquetral ligament,,,,2,46
+1815,Ligamentum capitohamatum palmare,,Palmar capitohamate ligament,,,,2,46
+1816,Ligamentum trapezoideocapitatum palmare,Ligamentum trapezocapitatum palmare,Palmar trapezoideocapitate ligament,,Palmar trapezocapitate ligament,Ligamentum trapeziocapitatum palmare; Palmar trapeziocapitate ligament,2,46
+1817,Ligamentum lunotriquetrum palmare,,Palmar lunotriquetral ligament,,,,2,46
+1819,Ligamentum scapholunatum interosseum,,Scapholunate interosseous ligament,,,,2,46
+1820,Ligamentum trapeziotrapezoideum interosseum,,Trapeziotrapezoidal interosseous ligament,,,,2,46
+1821,Ligamentum capitohamatum interosseum,,Capitohamate interosseous ligament,,,,2,46
+1822,Ligamentum trapezoideocapitatum interosseum,Ligamentum trapezocapitatum interosseum,Trapezoideocapitate interosseous ligament,,Trapezocapitate interosseous ligament,Ligamentum trapeziocapitatum interosseum; Trapeziocapitate interosseous ligament,2,46
+1823,Ligamentum lunotriquetrum interosseum,,Lunotriquetral interosseous ligament,,,,2,46
+1825,Ligamentum pisohamatum,,Pisohamate ligament,,,Ligament of Barkow,2,46
+1826,Ligamentum pisometacarpeum,Ligamentum pisometacarpale,Pisometacarpal ligament,,,Ligamentum pisometacarpicum,2,46
+1827,Articulationes carpometacarpeae,Articulationes carpometacarpales,Carpometacarpal joints,,,Articulus carpometacarpicus communis,2,46
+1828,Ligamenta carpometacarpea dorsalia,Ligamenta carpometacarpalia dorsalia,Dorsal carpometacarpal ligaments,,,Ligamenta carpometacarpica dorsalia,2,46
+1829,Ligamenta carpometacarpea palmaria,Ligamenta carpometacarpalia palmaria,Palmar carpometacarpal ligaments,,,Ligamenta carpometacarpica volaria,2,46
+1831,Articulationes intermetacarpeae,Articulationes intermetacarpales,Intermetacarpal joints,,,,2,46
+1832,Ligamenta metacarpea dorsalia,Ligamenta metacarpalia dorsalia,Dorsal metacarpal ligaments,,,Ligamenta dorsalia basium ossium metacarpi,2,46
+1833,Ligamenta metacarpea palmaria,Ligamenta metacarpalia palmaria,Palmar metacarpal ligaments,,,Ligamenta volaria basium ossium metacarpi,2,46
+1834,Ligamenta metacarpea interossea,Ligamenta metacarpalia interossea,Interosseous metacarpal ligaments,,,Ligamenta interossea basium ossium metacarpi,2,46
+1835,Articulationes metacarpophalangeae,,Metacarpophalangeal joints,,,Articuli metacarpophalangici,2,47
+1836,Ligamenta metacarpophalangea collateralia,,Collateral metacarpophalangeal ligaments,,,,2,47
+1838,Ligamentum metacarpeum transversum profundum,Ligamentum metacarpale transversum profundum,Deep transverse metacarpal ligament,,,Ligamenta transversa capitulorum ossium metacarpi,2,47
+1839,Articulationes interphalangeae manus,,Interphalangeal joints of hand,,,Articulationes digitorum manus; Articuli digitorum manus,2,47
+1840,Articulationes interphalangeae proximales manus,,Proximal interphalangeal joints of hand,,,,2,47
+1841,Articulationes interphalangeae distales manus,,Distal interphalangeal joints of hand,,,,2,47
+1843,Ligamenta interphalangea collateralia manus,,Collateral interphalangeal ligaments of hand,,,Ligamenta collateralia,2,47
+1844,Ligamenta interphalangea palmaria,,Palmar interphalangeal ligaments,,,Ligamenta palmaria,2,47
+1845,Juncturae membri inferioris,,Joints of lower limb,,,Juncturae extremitatis inferioris; Juncturae extremitatis pelvinae; Juncturae extremitatis pelvicae,2,47
+1846,Juncturae cinguli pelvici,Juncturae cinguli membrorum inferiorum,Joints of pelvic girdle,,,Juncturae cinguli extremitatum inferiorum; Juncturae cinguli extremitatum pelvinarum,2,47
+1847,Juncturae fibrosae cinguli pelvici,Juncturae fibrosae cinguli membrorum inferiorum,Fibrous joints of pelvic girdle,,,,2,47
+1848,Membrana obturatoria,,Obturator membrane,,,Membrana obturans,2,47
+1850,Ligamentum sacrotuberale,,Sacrotuberous ligament,,Sacrotuberal ligament,Ligamentum sacrotuberosum,2,47
+1852,Ligamentum sacrospinale,,Sacrospinous ligament,,Sacrospinal ligament,Ligamentum sacrospinosum,2,47
+1853,Ligamentum iliolumbale,,Iliolumbar ligament,,,,2,47
+1854,Juncturae cartilagineae cinguli pelvici,Juncturae cartilagineae cinguli membrorum inferiorum,Cartilaginous joints of pelvic girdle,,,,2,47
+1855,Symphysis pubica,,Pubic symphysis,,,Symphysis ossium pubis,2,47
+1856,Discus interpubicus,Fibrocartilago interpubica,Interpubic disc,,Interpubic fibrocartilage,Lamina fibrocartilaginea interpubica,2,47
+1857,Ligamentum pubicum superius,,Superior pubic ligament,,,Ligamentum pubicum,2,47
+1858,Ligamentum pubicum inferius,,Inferior pubic ligament,,Arcuate pubic ligament,Ligamentum arcuatum pubis,2,47
+1860,Articulationes cinguli pelvici,Juncturae synoviales cinguli pelvici,Synovial joints of pelvic girdle,,,Articulationes cinguli membrorum inferiorum; Juncturae synoviales cinguli membrorum inferiorum,2,47
+1861,Articulatio sacroiliaca,,Sacro-iliac joint,Sacroiliac joint,,Articulus sacroilicus,2,47
+1862,Ligamentum sacroiliacum anterius,,Anterior sacro-iliac ligament,Anterior sacroiliac ligament,,Ligamenta sacroiliaca anteriora; Ligamenta sacroilica ventralia,2,48
+1863,Ligamentum sacroiliacum interosseum,,Interosseous sacro-iliac ligament,Interosseous sacroiliac ligament,,Ligamenta sacroiliaca interossea; Ligamenta sacroilica interossea,2,48
+1864,Ligamentum sacroiliacum posterius,,Posterior sacro-iliac ligament,Posterior sacroiliac ligament,,Ligamenta sacroiliaca posteriora; Ligamenta sacroilica dorsalia,2,48
+1865,Juncturae partis liberae membri inferioris,Juncturae membri inferioris liberi,Joints of free lower limb,,,Juncturae extremitatis inferioris liberae; Juncturae extremitatis pelvinae liberae; Juncturae extremitatis pelvicae liberae,2,48
+1866,Juncturae fibrosae partis liberae membri inferioris,Juncturae fibrosae membri inferioris liberi,Fibrous joints of free lower limb,,,Syndesmoses tibiofibulares,2,48
+1867,Membrana interossea cruris,Junctura tibiofibularis intermedia,Interosseous membrane of leg,,Middle tibiofibular joint,,2,48
+1868,Syndesmosis tibiofibularis,Junctura tibiofibularis inferior,Tibiofibular syndesmosis,,Inferior tibiofibular joint,Articulatio tibiofibularis inferior,2,48
+1869,Ligamentum tibiofibulare anterius,,Anterior tibiofibular ligament,,,Ligamentum anterius malleoli lateralis,2,48
+1870,Ligamentum tibiofibulare posterius,,Posterior tibiofibular ligament,,,Ligamentum posterius malleoli lateralis,2,48
+1871,Ligamentum tibiofibulare transversum,,Transverse tibiofibular ligament,,,,2,48
+1872,Articulationes partis liberae membri inferioris,Juncturae synoviales partis liberae membri inferioris,Synovial joints of free lower limb,,,Articulationes membri inferioris liberi; Juncturae synoviales membri inferioris liberi,2,48
+1873,Articulatio coxae,Articulatio coxofemoralis,Hip joint,,,Articulus coxae,2,48
+1875,Ligamentum iliofemorale,,Iliofemoral ligament,,,Y ligament of Bigelow; Ligament of Bertin,2,48
+1876,Pars transversa ligamenti iliofemoralis,,Transverse part of iliofemoral ligament,,,,2,48
+1877,Pars descendens ligamenti iliofemoralis,,Descending part of iliofemoral ligament,,,,2,48
+1878,Ligamentum ischiofemorale,,Ischiofemoral ligament,,,Ligamentum ischiocapsulare,2,48
+1879,Ligamentum pubofemorale,,Pubofemoral ligament,,,Ligamentum pubocapsulare,2,48
+1880,Labrum acetabuli,,Acetabular labrum,,Glenoid labrum of hip,Labrum acetabulare; Labrum glenoidale; Labium articulare,2,48
+1881,Ligamentum transversum acetabuli,,Transverse acetabular ligament,,,,2,48
+1882,Ligamentum capitis femoris,Ligamentum capitis ossis femoris,Ligament of head of femur,,Ligamentum teres of femur,Ligamentum teres femoris,2,48
+1883,Articulatio genus,,Knee joint,,,Articulus genus,2,48
+1885,Meniscus lateralis,,Lateral meniscus,,,Meniscus fibularis,2,48
+1888,Meniscus medialis,,Medial meniscus,,,Meniscus tibialis,2,49
+1889,Ligamentum transversum genus,,Transverse ligament of knee,,Transverse genicular ligament,Ligament of Weber,2,49
+1890,Ligamentum cruciatum anterius,,Anterior cruciate ligament,,,Ligamentum decussatum anterius,2,49
+1891,Ligamentum cruciatum posterius,,Posterior cruciate ligament,,,Ligamentum decussatum posterius,2,49
+1895,Ligamentum collaterale fibulare,,Fibular collateral ligament,,Lateral collateral ligament of knee,,2,49
+1896,Ligamentum collaterale tibiale,,Tibial collateral ligament,,Medial collateral ligament of knee,,2,49
+1897,Pars superficialis ligamenti collateralis tibialis,,Superficial part of tibial collateral ligament,,Superficial part of medial collateral ligament of knee,,2,49
+1898,Pars profunda ligamenti collateralis tibialis,,Deep part of tibial collateral ligament,,Deep part of medial collateral ligament of knee,,2,49
+1899,Ligamentum popliteum obliquum,,Oblique popliteal ligament,,,Ligament of Bourgery; Ligament of Winslow,2,49
+1900,Ligamentum popliteum arcuatum,,Arcuate popliteal ligament,,,,2,49
+1904,Ligamentum meniscopatellare,,Meniscopatellar ligament,,,,2,49
+1906,Ligamentum popliteofibulare,,Popliteofibular ligament,,,,2,49
+1908,Corpus adiposum infrapatellare,,Infrapatellar fat pad,,,Corpus adiposum genus; Fat pad of Hoffa,2,49
+1909,Articulatio tibiofibularis,Junctura tibiofibularis superior,Superior tibiofibular joint,,,Articulus tibiofibularis,2,49
+1910,Ligamentum anterius capitis fibulae,,Anterior ligament of fibular head,,,Ligamentum anterius capituli fibulae,2,49
+1911,Ligamentum posterius capitis fibulae,,Posterior ligament of fibular head,,,Ligamentum posterius capituli fibulae,2,49
+1912,Articulatio talocruralis,,Ankle joint,,,Articulus talocruralis,2,49
+1913,Ligamentum collaterale mediale articulationis talocruralis,Ligamentum deltoideum,Medial collateral ligament of ankle,,Deltoid ligament,Ligamentum deltoides; Ligamentum mediale,2,49
+1914,Ligamentum tibionaviculare,Pars tibionavicularis,Tibionavicular ligament,,Tibionavicular part,,2,49
+1915,Ligamentum calcaneotibiale,Pars tibiocalcanea,Tibiocalcaneal ligament,,Tibiocalcaneal part,,2,49
+1917,Ligamentum talotibiale posterius,Pars tibiotalaris posterior,Posterior tibiotalar ligament,,Posterior tibiotalar part,,2,50
+1918,Ligamentum collaterale laterale articulationis talocruralis,,Lateral collateral ligament of ankle,,,,2,50
+1919,Ligamentum talofibulare anterius,,Anterior talofibular ligament,,,Ligamentum fibulotalare anterius,2,50
+1920,Ligamentum talofibulare posterius,,Posterior talofibular ligament,,,Ligamentum fibulotalare posterius; Oblique ligament of Walther,2,50
+1921,Ligamentum calcaneofibulare,,Calcaneofibular ligament,,,Ligamentum fibulocalcaneare,2,50
+1922,Articulationes pedis,,Joints of foot,,,Articuli pedis,2,50
+1923,Articulationes intertarseae,Articulationes intertarsales; Articulationes tarsi,Intertarsal joints,,Tarsal joints,,2,50
+1925,Ligamentum talocalcaneum laterale,,Lateral talocalcaneal ligament,,,Ligamentum talocalcaneare fibulare,2,50
+1926,Ligamentum talocalcaneum mediale,,Medial talocalcaneal ligament,,,Ligamentum talocalcaneare tibiale,2,50
+1927,Ligamentum talocalcaneum posterius,,Posterior talocalcaneal ligament,,,,2,50
+1928,Ligamentum talocalcaneum interosseum,,Talocalcaneal interosseous ligament,,,,2,50
+1929,Ligamentum talocalcaneum anterius,Ligamentum cervicale,Anterior talocalcaneal ligament,,Cervical ligament,,2,50
+1932,Ligamentum calcaneonaviculare,,Calcaneonavicular ligament,,,Pars calcaneonavicularis,2,50
+1933,Ligamentum calcaneocuboideum,,Calcaneocuboid ligament,,,Pars calcaneocuboidea,2,50
+1934,Ligamentum plantare longum,,Long plantar ligament,,,,2,50
+1936,Ligamentum talonaviculare,,Talonavicular ligament,,,Ligamentum talonaviculare dorsale,2,50
+1937,Ligamentum calcaneonaviculare plantare,,Plantar calcaneonavicular ligament,,Spring ligament,Ligamentum calcaneonaviculare,2,50
+1939,Ligamentum calcaneocuboideum dorsale,,Dorsal calcaneocuboid ligament,,,,2,50
+1940,Ligamentum calcaneocuboideum plantare,,Plantar calcaneocuboid ligament,,Short plantar ligament,Ligamenta calcaneocuboidea plantaria,2,50
+1942,Ligamenta cuneonavicularia dorsalia,,Dorsal cuneonavicular ligaments,,,Ligamenta navicularicuneiformia dorsalia,2,50
+1943,Ligamenta cuneonavicularia plantaria,,Plantar cuneonavicular ligaments,,,Ligamenta navicularicuneiformia plantaria,2,51
+1945,Ligamentum cuneocuboideum interosseum,,Cuneocuboid interosseous ligament,,,,2,51
+1946,Ligamentum cuneocuboideum dorsale,,Dorsal cuneocuboid ligament,,,,2,51
+1947,Ligamentum cuneocuboideum plantare,,Plantar cuneocuboid ligament,,,,2,51
+1949,Ligamentum cuboideonaviculare dorsale,,Dorsal cuboideonavicular ligament,,,,2,51
+1950,Ligamentum cuboideonaviculare plantare,,Plantar cuboideonavicular ligament,,,,2,51
+1952,Ligamenta intercuneiformia interossea,,Intercuneiform interosseous ligaments,,,,2,51
+1953,Ligamenta intercuneiformia dorsalia,,Dorsal intercuneiform ligaments,,,,2,51
+1954,Ligamenta intercuneiformia plantaria,,Plantar intercuneiform ligaments,,,,2,51
+1955,Articulationes tarsometatarseae,Articulationes tarsometatarsales,Tarsometatarsal joints,,,Articuli tarsometatarsei; Lisfranc's joint,2,51
+1956,Ligamenta tarsometatarsea dorsalia,Ligamenta tarsometatarsalia dorsalia,Dorsal tarsometatarsal ligaments,,,,2,51
+1957,Ligamenta tarsometatarsea plantaria,Ligamenta tarsometatarsalia plantaria,Plantar tarsometatarsal ligaments,,,,2,51
+1958,Ligamenta cuneometatarsea interossea,Ligamenta cuneometatarsalia interossea,Cuneometatarsal interosseous ligaments,,,Lisfranc's ligament (medial),2,51
+1959,Articulationes intermetatarseae,Articulationes intermetatarsales,Intermetatarsal joints,,,Articuli intermetatarsei,2,51
+1960,Ligamenta metatarsea interossea,Ligamenta metatarsalia interossea,Metatarsal interosseous ligaments,,,Ligamenta interossea basium ossium metatarsi,2,51
+1961,Ligamenta metatarsea dorsalia,Ligamenta metatarsalia dorsalia,Dorsal metatarsal ligaments,,,Ligamenta dorsalia basium ossium metatarsi,2,51
+1962,Ligamenta metatarsea plantaria,Ligamenta metatarsalia plantaria,Plantar metatarsal ligaments,,,Ligamenta plantaria basium ossium metatarsi,2,51
+1963,Ligamentum intersesamoideum,,Intersesamoid ligament,,,,2,51
+1964,Articulationes metatarsophalangeae,,Metatarsophalangeal joints,,,Articuli metatarsophalangici,2,51
+1965,Ligamenta metatarsophalangea collateralia,,Collateral metatarsophalangeal ligaments,,,Ligamenta collateralia,2,51
+1966,Ligamenta metatarsophalangea plantaria,,Plantar metatarsophalangeal ligaments,,,Ligamenta accessoria plantaria; Ligamentum plantaria,2,51
+1967,Ligamentum metatarseum transversum profundum,Ligamentum metatarsale transversum profundum,Deep transverse metatarsal ligament,,,Ligamenta transversa capitulorum ossium metatarsi,2,51
+1968,Articulationes interphalangeae pedis,,Interphalangeal joints of foot,,,Articulationes digitorum pedis; Articuli digitorum pedis,2,52
+1969,Articulationes interphalangeae proximales pedis,,Proximal interphalangeal joints of foot,,,,2,52
+1970,Articulationes interphalangeae distales pedis,,Distal interphalangeal joints of foot,,,,2,52
+1971,Articulatio interphalangea hallucis,,Interphalageal joint of great toe,,,,2,52
+1972,Ligamenta interphalangea collateralia pedis,,Collateral interphalangeal ligaments of foot,,,Ligamenta collateralia,2,52
+1973,Ligamenta interphalangea plantaria,,Plantar interphalangeal ligaments,,,Ligamenta plantaria,2,52
 1974,Systema musculare,,Muscular system,,,,2,53
 1975,Musculi,,Muscles,,,Myologia,2,53
 2015,Fasciae,,Fasciae,,Fascia,,2,54

@@ -11,7 +11,8 @@
     {"id":"os-metacarpi","ad":"El tarak kemikleri","ornek":"Os primum metacarpi","aciklama":"Ad, TA2'deki 1269 Os tertium metacarpi (eş anlamlısı Os III metacarpi; İngilizce Third metacarpal bone, Metacarpal 3) örneğine göre kuruldu.","dogrulandi":true},
     {"id":"phalanx-manus","ad":"El parmak kemikleri","ornek":"Phalanx proximalis pollicis; Phalanx media digiti III manus","aciklama":"Ad, TA2'nin 1277 Phalanx proximalis manus, 1278 Phalanx media manus ve 1279 Phalanx distalis manus terimlerine parmağın adı ya da sırası eklenerek kuruldu.","dogrulandi":true},
     {"id":"os-metatarsi","ad":"Ayak tarak kemikleri","ornek":"Os secundum metatarsi","aciklama":"Ad, TA2'deki 1500 Os primum metatarsi (eş anlamlısı Os I metatarsi; İngilizce First metatarsal bone) örneğine göre kuruldu.","dogrulandi":true},
-    {"id":"phalanx-pedis","ad":"Ayak parmak kemikleri","ornek":"Phalanx proximalis hallucis; Phalanx distalis digiti V pedis","aciklama":"Ad, TA2'nin 1510 Phalanx proximalis pedis, 1511 Phalanx media pedis ve 1512 Phalanx distalis pedis terimlerine parmağın adı ya da sırası eklenerek kuruldu.","dogrulandi":true}
+    {"id":"phalanx-pedis","ad":"Ayak parmak kemikleri","ornek":"Phalanx proximalis hallucis; Phalanx distalis digiti V pedis","aciklama":"Ad, TA2'nin 1510 Phalanx proximalis pedis, 1511 Phalanx media pedis ve 1512 Phalanx distalis pedis terimlerine parmağın adı ya da sırası eklenerek kuruldu.","dogrulandi":true},
+    {"id":"discus-intervertebralis","ad":"Omurlar arası diskler","ornek":"Discus intervertebralis C2-C3; Discus intervertebralis L5-S1","aciklama":"Ad, TA2'nin 1684 Discus intervertebralis terimine diskin üstündeki ve altındaki omurun kısa adı eklenerek kuruldu. Kısa adlar TA2'deki Vertebra C6 (1055) ve Vertebrae L1-L5 (1067) eş anlamlılarının yazımına göre; sakrumun ilk omuru S1 olarak yazıldı.","dogrulandi":false}
   ],
   "adlar": [
     {"id":"cranium","tr":"Kafatası","dogrulandi":false},
@@ -188,6 +189,29 @@
     {"id":"phalanx_distalis_pedis_3","kalip":"phalanx-pedis","la":"Phalanx distalis digiti III pedis","en":"Distal phalanx of third toe","yakinTa2":1512,"tr":"Ayak 3. parmağının distal falanksı","dogrulandi":false},
     {"id":"phalanx_distalis_pedis_4","kalip":"phalanx-pedis","la":"Phalanx distalis digiti IV pedis","en":"Distal phalanx of fourth toe","yakinTa2":1512,"tr":"Ayak 4. parmağının distal falanksı","dogrulandi":false},
     {"id":"phalanx_distalis_pedis_5","kalip":"phalanx-pedis","la":"Phalanx distalis digiti V pedis","en":"Distal phalanx of fifth toe","yakinTa2":1512,"tr":"Ayak 5. parmağının distal falanksı","dogrulandi":false},
-    {"id":"ossa_sesamoidea_pedis","tr":"Ayağın sesamoid kemikleri","dogrulandi":false}
+    {"id":"ossa_sesamoidea_pedis","tr":"Ayağın sesamoid kemikleri","dogrulandi":false},
+    {"id":"discus_intervertebralis_c2_c3","kalip":"discus-intervertebralis","la":"Discus intervertebralis C2-C3","en":"Intervertebral disc C2-C3","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_c3_c4","kalip":"discus-intervertebralis","la":"Discus intervertebralis C3-C4","en":"Intervertebral disc C3-C4","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_c4_c5","kalip":"discus-intervertebralis","la":"Discus intervertebralis C4-C5","en":"Intervertebral disc C4-C5","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_c5_c6","kalip":"discus-intervertebralis","la":"Discus intervertebralis C5-C6","en":"Intervertebral disc C5-C6","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_c6_c7","kalip":"discus-intervertebralis","la":"Discus intervertebralis C6-C7","en":"Intervertebral disc C6-C7","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_c7_t1","kalip":"discus-intervertebralis","la":"Discus intervertebralis C7-T1","en":"Intervertebral disc C7-T1","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_t1_t2","kalip":"discus-intervertebralis","la":"Discus intervertebralis T1-T2","en":"Intervertebral disc T1-T2","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_t2_t3","kalip":"discus-intervertebralis","la":"Discus intervertebralis T2-T3","en":"Intervertebral disc T2-T3","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_t3_t4","kalip":"discus-intervertebralis","la":"Discus intervertebralis T3-T4","en":"Intervertebral disc T3-T4","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_t4_t5","kalip":"discus-intervertebralis","la":"Discus intervertebralis T4-T5","en":"Intervertebral disc T4-T5","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_t5_t6","kalip":"discus-intervertebralis","la":"Discus intervertebralis T5-T6","en":"Intervertebral disc T5-T6","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_t6_t7","kalip":"discus-intervertebralis","la":"Discus intervertebralis T6-T7","en":"Intervertebral disc T6-T7","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_t7_t8","kalip":"discus-intervertebralis","la":"Discus intervertebralis T7-T8","en":"Intervertebral disc T7-T8","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_t8_t9","kalip":"discus-intervertebralis","la":"Discus intervertebralis T8-T9","en":"Intervertebral disc T8-T9","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_t9_t10","kalip":"discus-intervertebralis","la":"Discus intervertebralis T9-T10","en":"Intervertebral disc T9-T10","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_t10_t11","kalip":"discus-intervertebralis","la":"Discus intervertebralis T10-T11","en":"Intervertebral disc T10-T11","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_t11_t12","kalip":"discus-intervertebralis","la":"Discus intervertebralis T11-T12","en":"Intervertebral disc T11-T12","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_t12_l1","kalip":"discus-intervertebralis","la":"Discus intervertebralis T12-L1","en":"Intervertebral disc T12-L1","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_l1_l2","kalip":"discus-intervertebralis","la":"Discus intervertebralis L1-L2","en":"Intervertebral disc L1-L2","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_l2_l3","kalip":"discus-intervertebralis","la":"Discus intervertebralis L2-L3","en":"Intervertebral disc L2-L3","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_l3_l4","kalip":"discus-intervertebralis","la":"Discus intervertebralis L3-L4","en":"Intervertebral disc L3-L4","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_l4_l5","kalip":"discus-intervertebralis","la":"Discus intervertebralis L4-L5","en":"Intervertebral disc L4-L5","yakinTa2":1684,"dogrulandi":false},
+    {"id":"discus_intervertebralis_l5_s1","kalip":"discus-intervertebralis","la":"Discus intervertebralis L5-S1","en":"Intervertebral disc L5-S1","yakinTa2":1684,"dogrulandi":false}
   ]
 }

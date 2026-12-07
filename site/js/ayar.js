@@ -20,6 +20,7 @@ export const AYAR = Object.freeze({
    */
   modelBoyutu: Object.freeze({
     iskelet: Object.freeze({ hafif: 1040548, ayrintili: 1848904 }),
+    eklem: Object.freeze({ hafif: 638756, ayrintili: 1024164 }),
     kas: Object.freeze({ hafif: 2216156, ayrintili: 5778760 }),
   }),
   /** İlk açılışta yüklenen modeller. Öbür modeller kullanıcı istediğinde (katman panelinden) yüklenir. */

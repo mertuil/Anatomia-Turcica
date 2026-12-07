@@ -1,0 +1,232 @@
+z_anatomy_adi,islem,yapi_id,taraf,z_anatomy_ta2,not
+Pterygospinous ligament,al,ligamentum_pterygospinale,cift,1566,
+Stylohyoid ligament,al,ligamentum_stylohyoideum,cift,1567,
+Sphenomandibular ligament,al,ligamentum_sphenomandibulare,cift,1568,
+Stylomandibular ligament,al,ligamentum_stylomandibulare,cift,1569,
+Articular capsule of temporomandibular joint,al,articulatio_temporomandibularis,cift,1622,Eklem kapsülü. TA2'de bu eklemin kapsülü için ayrı terim yok; ağ eklemin kendi kaydına bağlandı
+Articular disc of temporomandibular joint,al,discus_articulationis_temporomandibularis,cift,1623,
+Lateral temporomandibular ligament,al,ligamentum_temporomandibulare_laterale,cift,1624,
+Interspinous ligaments,al,ligamenta_interspinalia,tek,1674,
+Ligamenta flava,al,ligamenta_flava,tek,1675,
+Intertransverse ligaments,disarida,,cift,1676,Kaynak modelde ağı boş
+Supraspinous ligament,al,ligamentum_supraspinale,tek,1677,
+Nuchal ligament,al,ligamentum_nuchae,tek,1678,
+Anterior longitudinal ligament,al,ligamentum_longitudinale_anterius,tek,1679,
+Posterior longitudinal ligament,al,ligamentum_longitudinale_posterius,tek,1680,
+Intercornual ligament,al,ligamentum_intercornuale,cift,1681,
+Nucleus pulposus C2-C3,birlestir,nucleus_pulposus,tek,1686,Seviyelere göre ayrı nesneler tek terimde birleştirildi
+Nucleus pulposus C3-C4,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus C4-C5,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus C5-C6,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus C6-C7,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus C7-T1,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus T1-T2,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus T2-T3,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus T3-T4,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus T4-T5,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus T5-T6,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus T6-T7,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus T7-T8,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus T8-T9,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus T9-T10,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus T10-T11,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus T11-T12,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus T12-L1,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus L1-L2,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus L2-L3,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus L3-L4,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus L4-L5,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Nucleus pulposus L5-S1,birlestir,nucleus_pulposus,tek,1686,Aynı TA2 terimine bağlı ikinci nesne
+Sacrococcygeal symphysis,al,junctura_sacrococcygea,tek,1688,Sakrum ile koksiks arasındaki eklem; tablodaki İngilizce ad: Sacrococcygeal joint
+Intervertebral disc C2-C3,al,discus_intervertebralis_c2_c3,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc C3-C4,al,discus_intervertebralis_c3_c4,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc C4-C5,al,discus_intervertebralis_c4_c5,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc C5-C6,al,discus_intervertebralis_c5_c6,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc C6-C7,al,discus_intervertebralis_c6_c7,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc C7-T1,al,discus_intervertebralis_c7_t1,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc T1-T2,al,discus_intervertebralis_t1_t2,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc T2-T3,al,discus_intervertebralis_t2_t3,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc T3-T4,al,discus_intervertebralis_t3_t4,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc T4-T5,al,discus_intervertebralis_t4_t5,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc T5-T6,al,discus_intervertebralis_t5_t6,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc T6-T7,al,discus_intervertebralis_t6_t7,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc T7-T8,al,discus_intervertebralis_t7_t8,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc T8-T9,al,discus_intervertebralis_t8_t9,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc T9-T10,al,discus_intervertebralis_t9_t10,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc T10-T11,al,discus_intervertebralis_t10_t11,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc T11-T12,al,discus_intervertebralis_t11_t12,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc T12-L1,al,discus_intervertebralis_t12_l1,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc L1-L2,al,discus_intervertebralis_l1_l2,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc L2-L3,al,discus_intervertebralis_l2_l3,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc L3-L4,al,discus_intervertebralis_l3_l4,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc L4-L5,al,discus_intervertebralis_l4_l5,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+Intervertebral disc L5-S1,al,discus_intervertebralis_l5_s1,tek,,"TA2'de tekil terimi yok; adı ""discus-intervertebralis"" kalıbıyla kurulur"
+External intercostal membrane,al,membrana_intercostalis_externa,cift,1710,
+Internal intercostal membrane,al,membrana_intercostalis_interna,cift,1711,
+Radiate ligament of head of rib,al,ligamentum_radiatum_capitis_costae,cift,1722,
+Intra-articular ligament of head of rib,al,ligamentum_intraarticulare_capitis_costae,cift,1723,Kaynakta sol nesnenin yan soneki yok
+Costotransverse ligament,al,ligamentum_costotransversarium,cift,1725,
+Coraco-acromial ligament,al,ligamentum_coracoacromiale,cift,1740,
+Superior transverse scapular ligament,al,ligamentum_transversum_superius_scapulae,cift,1741,
+Inferior transverse scapular ligament,al,ligamentum_transversum_inferius_scapulae,cift,1742,
+Articular capsule of acromioclavicular joint,al,articulatio_acromioclavicularis,cift,1744,Eklem kapsülü. TA2'de bu eklemin kapsülü için ayrı terim yok; ağ eklemin kendi kaydına bağlandı
+Acromioclavicular ligament,al,ligamentum_acromioclaviculare,cift,1745,
+Articular disc of acromioclavicular joint,al,discus_articulationis_acromioclavicularis,cift,1746,
+Trapezoid ligament,al,ligamentum_trapezoideum,cift,1748,
+Conoid ligament,al,ligamentum_conoideum,cift,1749,
+Articular capsule of sternoclavicular joint,al,articulatio_sternoclavicularis,cift,1750,Eklem kapsülü. TA2'de bu eklemin kapsülü için ayrı terim yok; ağ eklemin kendi kaydına bağlandı
+Articular disc of sternoclavicular joint,al,discus_articulationis_sternoclavicularis,cift,1751,
+Anterior sternoclavicular ligament,al,ligamentum_sternoclaviculare_anterius,cift,1754,
+Posterior sternoclavicular ligament,al,ligamentum_sternoclaviculare_posterius,cift,1755,
+Costoclavicular ligament,al,ligamentum_costoclaviculare,cift,1756,
+Interclavicular ligament,al,ligamentum_interclaviculare,cift,1757,
+Interosseous membrane of forearm,al,membrana_interossea_antebrachii,cift,1761,
+Oblique cord,al,chorda_obliqua,cift,1762,
+Articular capsule of glenohumeral joint,al,articulatio_glenohumeralis,cift,1764,Eklem kapsülü. TA2'de bu eklemin kapsülü için ayrı terim yok; ağ eklemin kendi kaydına bağlandı
+Glenoid labrum,al,labrum_glenoideum,cift,1765,
+Superior glenohumeral ligament,al,ligamentum_glenohumerale_superius,cift,1767,
+Middle glenohumeral ligament,al,ligamentum_glenohumerale_medium,cift,1768,
+Inferior glenohumeral ligament,al,ligamentum_glenohumerale_inferius,cift,1769,
+Coracohumeral ligament,al,ligamentum_coracohumerale,cift,1770,
+Transverse humeral ligament,al,ligamentum_transversum_humeri,cift,1771,
+Articular capsule of elbow joint,al,articulatio_cubiti,cift,1772,Eklem kapsülü. TA2'de bu eklemin kapsülü için ayrı terim yok; ağ eklemin kendi kaydına bağlandı
+Ulnar collateral ligament,al,ligamentum_collaterale_ulnare_cubiti,cift,1776,
+Radial collateral ligament,al,ligamentum_collaterale_radiale_cubiti,cift,1777,
+Annular ligament of radius,al,ligamentum_anulare_radii,cift,1778,
+Quadrate ligament,al,ligamentum_quadratum,cift,1779,
+Articular disc of distal radio-ulnar joint,al,discus_articulationis_radioulnaris_distalis,cift,1782,
+Dorsal radio-ulnar ligament,al,ligamentum_radioulnare_dorsale,cift,1784,
+Palmar radio-ulnar ligament,al,ligamentum_radioulnare_palmare,cift,1785,
+Articular capsule of radiocarpal joint,al,articulatio_radiocarpea,cift,1786,Eklem kapsülü. TA2'de bu eklemin kapsülü için ayrı terim yok; ağ eklemin kendi kaydına bağlandı
+Dorsal radiocarpal ligament,al,ligamentum_radiocarpeum_dorsale,cift,1787,
+Radioscaphocapitate ligament,al,ligamentum_radioscaphocapitatum,cift,1789,
+Radiocapitate ligament,al,ligamentum_radiocapitatum,cift,1790,
+Ulnocapitate ligament,al,ligamentum_ulnocapitatum,cift,1796,
+Ulnolunate ligament,al,ligamentum_ulnolunatum,cift,1797,
+Ulnotriquetral ligament,al,ligamentum_ulnotriquetrum,cift,1798,
+Ulnopisiform ligament,al,ligamentum_ulnopisiforme,cift,1799,Kaynakta sağ nesnenin yan soneki yok
+Ulnar collateral ligament of wrist joint,al,ligamentum_collaterale_ulnare_carpi,cift,1800,
+Radial collateral ligament of wrist joint,al,ligamentum_collaterale_radiale_carpi,cift,1801,
+Dorsal ulnocarpal ligament,al,ligamentum_ulnocarpeum_dorsale,cift,1794,
+Radiate carpal ligament,al,ligamentum_radiatum_carpi,cift,1805,
+Dorsal intercarpal ligaments,al,ligamenta_intercarpea_dorsalia,cift,1806,
+Dorsal scaphotriquetral ligament,al,ligamentum_scaphotriquetrum_dorsale,cift,1807,
+Scaphotrapeziotrapezoidal ligament,al,ligamentum_scaphotrapeziotrapezoideum,cift,1809,
+Scaphocapitate ligament,al,ligamentum_scaphocapitatum,cift,1810,
+Palmar scaphotriquetral ligament,al,ligamentum_scaphotriquetrum_palmare,cift,1811,
+Triquetrocapitate ligament,al,ligamentum_triquetrocapitatum,cift,1812,
+Triquetrohamate ligament,al,ligamentum_triquetrohamatum,cift,1813,
+Pisotriquetral ligament,al,ligamentum_pisotriquetrum,cift,1814,
+Palmar capitohamate ligament,al,ligamentum_capitohamatum_palmare,cift,1815,
+Palmar trapezoideocapitate ligament,al,ligamentum_trapezoideocapitatum_palmare,cift,1816,
+Palmar lunotriquetral ligament,al,ligamentum_lunotriquetrum_palmare,cift,1817,
+Scapholunate interosseous ligament,al,ligamentum_scapholunatum_interosseum,cift,1819,
+Trapeziotrapezoidal interosseous ligament,al,ligamentum_trapeziotrapezoideum_interosseum,cift,1820,
+Capitohamate interosseous ligament,al,ligamentum_capitohamatum_interosseum,cift,1821,
+Trapezoideocapitate interosseous ligament,al,ligamentum_trapezoideocapitatum_interosseum,cift,1822,
+Lunotriquetral interosseous ligament,al,ligamentum_lunotriquetrum_interosseum,cift,1823,
+Pisohamate ligament,al,ligamentum_pisohamatum,cift,1825,
+Pisometacarpal ligament,al,ligamentum_pisometacarpeum,cift,1826,
+Dorsal carpometacarpal ligaments,al,ligamenta_carpometacarpea_dorsalia,cift,1828,
+Palmar carpometacarpal ligaments,al,ligamenta_carpometacarpea_palmaria,cift,1829,
+Dorsal metacarpal ligaments,al,ligamenta_metacarpea_dorsalia,cift,1832,
+Palmar metacarpal ligaments,al,ligamenta_metacarpea_palmaria,cift,1833,
+Interosseous metacarpal ligaments,al,ligamenta_metacarpea_interossea,cift,1834,
+Articular capsules of metacarpophalangeal joints,al,articulationes_metacarpophalangeae,cift,1835,Eklem kapsülleri. TA2'de bu eklemlerin kapsülü için ayrı terim yok; ağ eklemlerin kendi kaydına bağlandı
+Collateral metacarpophalangeal ligaments,al,ligamenta_metacarpophalangea_collateralia,cift,1836,
+Deep transverse metacarpal ligament,al,ligamentum_metacarpeum_transversum_profundum,cift,1838,
+Articular capsules of proximal interphalangeal joints,al,articulationes_interphalangeae_proximales_manus,cift,1840,Eklem kapsülleri. TA2'de bu eklemlerin kapsülü için ayrı terim yok; ağ eklemlerin kendi kaydına bağlandı
+Articular capsules of distal interphalangeal joints,al,articulationes_interphalangeae_distales_manus,cift,1841,Eklem kapsülleri. TA2'de bu eklemlerin kapsülü için ayrı terim yok; ağ eklemlerin kendi kaydına bağlandı
+Collateral interphalangeal ligaments of hand,al,ligamenta_interphalangea_collateralia_manus,cift,1843,
+Palmar interphalangeal ligaments,al,ligamenta_interphalangea_palmaria,cift,1844,
+Obturator membrane,al,membrana_obturatoria,cift,1848,
+Sacrotuberous ligament,al,ligamentum_sacrotuberale,cift,1850,
+Sacrospinous ligament,al,ligamentum_sacrospinale,cift,1852,
+Iliolumbar ligament,al,ligamentum_iliolumbale,cift,1853,
+Pubic symphysis,al,symphysis_pubica,tek,1855,
+Interpubic disc,al,discus_interpubicus,tek,1856,
+Superior pubic ligament,al,ligamentum_pubicum_superius,tek,1857,
+Inferior pubic ligament,al,ligamentum_pubicum_inferius,tek,1858,
+Triradiate cartilage,disarida,,cift,1859,Erişkinde kemikleşmiş olan büyüme kıkırdağı; erişkin iskeletinde gösterilmez. Sahibine sorulacak
+Anterior sacro-iliac ligament,al,ligamentum_sacroiliacum_anterius,cift,1862,
+Interosseous sacro-iliac ligament,al,ligamentum_sacroiliacum_interosseum,cift,1863,
+Posterior sacro-iliac ligament,al,ligamentum_sacroiliacum_posterius,cift,1864,
+Interosseous membrane of leg,al,membrana_interossea_cruris,cift,1867,
+Anterior tibiofibular ligament,al,ligamentum_tibiofibulare_anterius,cift,1869,
+Posterior tibiofibular ligament,al,ligamentum_tibiofibulare_posterius,cift,1870,
+Transverse tibiofibular ligament,al,ligamentum_tibiofibulare_transversum,cift,1871,
+Articular capsule of hip joint,al,articulatio_coxae,cift,1873,Eklem kapsülü. TA2'de bu eklemin kapsülü için ayrı terim yok; ağ eklemin kendi kaydına bağlandı
+Zona orbicularis,disarida,,cift,1874,Kaynak modelde ağı boş
+Transverse part of iliofemoral ligament,al,pars_transversa_ligamenti_iliofemoralis,cift,1876,
+Descending part of iliofemoral ligament,al,pars_descendens_ligamenti_iliofemoralis,cift,1877,
+Ischiofemoral ligament,al,ligamentum_ischiofemorale,cift,1878,
+Pubofemoral ligament,al,ligamentum_pubofemorale,cift,1879,
+Acetabular labrum,al,labrum_acetabuli,cift,1880,
+Transverse acetabular ligament,al,ligamentum_transversum_acetabuli,cift,1881,
+Ligament of head of femur,al,ligamentum_capitis_femoris,cift,1882,
+Frenula capsulae,disarida,,cift,,TA2'de karşılığı yok
+Articular capsule of knee joint,al,articulatio_genus,cift,1883,Eklem kapsülü. TA2'de bu eklemin kapsülü için ayrı terim yok; ağ eklemin kendi kaydına bağlandı
+Lateral meniscus,al,meniscus_lateralis,cift,1885,
+Medial meniscus,al,meniscus_medialis,cift,1888,
+Transverse ligament of knee,al,ligamentum_transversum_genus,cift,1889,
+Anterior cruciate ligament,al,ligamentum_cruciatum_anterius,cift,1890,
+Posterior cruciate ligament,al,ligamentum_cruciatum_posterius,cift,1891,
+Fibular collateral ligament,al,ligamentum_collaterale_fibulare,cift,1895,
+Superficial part of tibial collateral ligament,al,pars_superficialis_ligamenti_collateralis_tibialis,cift,1897,
+Deep part of tibial collateral ligament,al,pars_profunda_ligamenti_collateralis_tibialis,cift,1898,
+Oblique popliteal ligament,al,ligamentum_popliteum_obliquum,cift,1899,
+Arcuate popliteal ligament,al,ligamentum_popliteum_arcuatum,cift,1900,
+Meniscopatellar ligament,al,ligamentum_meniscopatellare,cift,1904,
+Popliteofibular ligament,al,ligamentum_popliteofibulare,cift,1906,
+Infrapatellar fat pad,al,corpus_adiposum_infrapatellare,cift,1908,
+Anterior meniscotibial ligament (Lateral meniscus),disarida,,cift,,TA2'deki Ligamentum meniscotibiale laterale ile aynı yapı olduğu kesin değil; sahibine sorulacak
+Anterior meniscotibial ligament (Medial meniscus),disarida,,cift,,TA2'deki Ligamentum meniscotibiale mediale ile aynı yapı olduğu kesin değil; sahibine sorulacak
+Posterior meniscotibial ligament (Lateral meniscus),disarida,,cift,,TA2'deki Ligamentum meniscotibiale laterale ile aynı yapı olduğu kesin değil; sahibine sorulacak
+Posterior meniscotibial ligament (Medial meniscus),disarida,,cift,,TA2'deki Ligamentum meniscotibiale mediale ile aynı yapı olduğu kesin değil; sahibine sorulacak
+Articular capsule of superior tibiofibular joint,al,articulatio_tibiofibularis,cift,1909,Eklem kapsülü. TA2'de bu eklemin kapsülü için ayrı terim yok; ağ eklemin kendi kaydına bağlandı
+Anterior ligament of fibular head,al,ligamentum_anterius_capitis_fibulae,cift,1910,
+Posterior ligament of fibular head,al,ligamentum_posterius_capitis_fibulae,cift,1911,
+Tibionavicular ligament,al,ligamentum_tibionaviculare,cift,1914,
+Tibiocalcaneal ligament,al,ligamentum_calcaneotibiale,cift,1915,
+Posterior tibiotalar ligament,al,ligamentum_talotibiale_posterius,cift,1917,
+Anterior talofibular ligament,al,ligamentum_talofibulare_anterius,cift,1919,
+Posterior talofibular ligament,al,ligamentum_talofibulare_posterius,cift,1920,
+Calcaneofibular ligament,al,ligamentum_calcaneofibulare,cift,1921,
+Lateral talocalcaneal ligament,al,ligamentum_talocalcaneum_laterale,cift,1925,
+Medial talocalcaneal ligament,al,ligamentum_talocalcaneum_mediale,cift,1926,
+Posterior talocalcaneal ligament,al,ligamentum_talocalcaneum_posterius,cift,1927,
+Talocalcaneal interosseous ligament,al,ligamentum_talocalcaneum_interosseum,cift,1928,
+Anterior talocalcaneal ligament,al,ligamentum_talocalcaneum_anterius,cift,1929,
+Calcaneonavicular ligament,al,ligamentum_calcaneonaviculare,cift,1932,
+Calcaneocuboid ligament,al,ligamentum_calcaneocuboideum,cift,1933,
+Long plantar ligament,al,ligamentum_plantare_longum,cift,1934,
+Talonavicular ligament,al,ligamentum_talonaviculare,cift,1936,
+Plantar calcaneonavicular ligament,al,ligamentum_calcaneonaviculare_plantare,cift,1937,
+Dorsal calcaneocuboid ligament,al,ligamentum_calcaneocuboideum_dorsale,cift,1939,
+Plantar calcaneocuboid ligament,al,ligamentum_calcaneocuboideum_plantare,cift,1940,
+Dorsal cuneonavicular ligaments,al,ligamenta_cuneonavicularia_dorsalia,cift,1942,
+Plantar cuneonavicular ligaments,al,ligamenta_cuneonavicularia_plantaria,cift,1943,
+Cuneocuboid interosseous ligament,al,ligamentum_cuneocuboideum_interosseum,cift,1945,
+Dorsal cuneocuboid ligament,al,ligamentum_cuneocuboideum_dorsale,cift,1946,
+Plantar cuneocuboid ligament,al,ligamentum_cuneocuboideum_plantare,cift,1947,
+Dorsal cuboideonavicular ligament,al,ligamentum_cuboideonaviculare_dorsale,cift,1949,
+Plantar cuboideonavicular ligament,al,ligamentum_cuboideonaviculare_plantare,cift,1950,
+Intercuneiform interosseous ligaments,al,ligamenta_intercuneiformia_interossea,cift,1952,
+Dorsal intercuneiform ligaments,al,ligamenta_intercuneiformia_dorsalia,cift,1953,
+Plantar intercuneiform ligaments,al,ligamenta_intercuneiformia_plantaria,cift,1954,
+Dorsal tarsometatarsal ligaments,al,ligamenta_tarsometatarsea_dorsalia,cift,1956,
+Plantar tarsometatarsal ligaments,al,ligamenta_tarsometatarsea_plantaria,cift,1957,
+Cuneometatarsal interosseous ligaments,al,ligamenta_cuneometatarsea_interossea,cift,1958,
+Metatarsal interosseous ligaments,al,ligamenta_metatarsea_interossea,cift,1960,
+Dorsal metatarsal ligaments,al,ligamenta_metatarsea_dorsalia,cift,1961,
+Plantar metatarsal ligaments,al,ligamenta_metatarsea_plantaria,cift,1962,
+Intersesamoid ligament,al,ligamentum_intersesamoideum,cift,1963,
+Articular capsules of metatarsophalangeal joints,al,articulationes_metatarsophalangeae,cift,1964,Eklem kapsülleri. TA2'de bu eklemlerin kapsülü için ayrı terim yok; ağ eklemlerin kendi kaydına bağlandı
+Collateral metatarsophalangeal ligaments,al,ligamenta_metatarsophalangea_collateralia,cift,1965,
+Plantar metatarsophalangeal ligaments,al,ligamenta_metatarsophalangea_plantaria,cift,1966,
+Deep transverse metatarsal ligament,al,ligamentum_metatarseum_transversum_profundum,cift,1967,
+Articular capsules of proximal interphalangeal joints of foot,al,articulationes_interphalangeae_proximales_pedis,cift,1969,Eklem kapsülleri. TA2'de bu eklemlerin kapsülü için ayrı terim yok; ağ eklemlerin kendi kaydına bağlandı
+Articular capsules of distal interphalangeal joints of foot,al,articulationes_interphalangeae_distales_pedis,cift,1970,Eklem kapsülleri. TA2'de bu eklemlerin kapsülü için ayrı terim yok; ağ eklemlerin kendi kaydına bağlandı
+Articular capsule of interphalangeal joint of great toe,al,articulatio_interphalangea_hallucis,cift,1971,Eklem kapsülü. TA2'de bu eklemin kapsülü için ayrı terim yok; ağ eklemin kendi kaydına bağlandı
+Collateral interphalangeal ligaments of foot,al,ligamenta_interphalangea_collateralia_pedis,cift,1972,
+Plantar interphalangeal ligaments,al,ligamenta_interphalangea_plantaria,cift,1973,

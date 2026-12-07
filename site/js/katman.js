@@ -34,6 +34,9 @@ export const OBUR_ALT = 'diger';
 /**
  * Alt katmanlar: sistemin yapıları türlerine göre öbeklenir. varsayilan: false olan alt
  * katman, sistem açıldığında kapalı gelir (fasyalar kasları örter; bursalar kasların altında kalır).
+ * Eklemler sisteminde "eklem" türündeki kayıtların ağı eklem kapsülüdür; bağlar ile zarlar
+ * (kemikler arası zarlar) birlikte, diskler, menisküsler ve dudaklar (labrum) kıkırdak
+ * alt katmanında durur.
  * @type {Readonly<Record<string, AltTanim[]>>}
  */
 export const ALT_KATMANLAR = Object.freeze({
@@ -44,7 +47,8 @@ export const ALT_KATMANLAR = Object.freeze({
   ],
   eklem: [
     { id: 'eklem', turler: ['eklem'] },
-    { id: 'bag', turler: ['bag'] },
+    { id: 'bag', turler: ['bag', 'zar'] },
+    { id: 'kikirdak', turler: ['kikirdak'] },
   ],
   kas: [
     { id: 'kas', turler: ['kas', 'kas-bolumu', 'tendon'] },

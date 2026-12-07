@@ -54,7 +54,7 @@ import sys
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 
 def secenek(ad, varsayilan=None):
@@ -321,6 +321,12 @@ def main():
     rapor = []
     uyarilar = []
     uzun_adlar = []
+    yan_duzeltilen = []
+
+    def orta_x(nesne):
+        """Nesnenin sınır kutusunun dünya uzayındaki x ortası."""
+        koseler = [nesne.matrix_world @ Vector(k) for k in nesne.bound_box]
+        return (min(k.x for k in koseler) + max(k.x for k in koseler)) / 2
 
     def nesne_ekle(ad, ag, yid, taraf, donusum=None, paylasimli=False, siniflar=()):
         o = bpy.data.objects.new(ad, ag)
@@ -379,6 +385,11 @@ def main():
                     sol = (z, "")
             if sag is None or sol is None:
                 raise SystemExit(f"{yid}: çift yapıda sağ ve sol nesne beklenirdi: {z}")
+            # Kaynakta birkaç nesnenin yan soneki ters verilmiştir (".l" nesnesi sağdadır).
+            # Blender'da +X hastanın soludur: iki nesne açıkça ters taraftaysa yer değiştirilir.
+            if orta_x(kaynak[sag][0]) > 0.002 and orta_x(kaynak[sol][0]) < -0.002:
+                sag, sol = sol, sag
+                yan_duzeltilen.append(z)
             saglar.append(kaynak[sag])
             sollar.append(kaynak[sol])
 
@@ -443,6 +454,7 @@ def main():
         "taninmayan_malzemeler": sorted(TANINMAYAN),
         "adi_ek_bilgide": sorted(uzun_adlar),
         "uyarilar": uyarilar,
+        "yan_soneki_ters": sorted(yan_duzeltilen),
         "atlanan_secenekler": atlanan,
     }
     with open(rapor_yolu, "w", encoding="utf-8") as f:

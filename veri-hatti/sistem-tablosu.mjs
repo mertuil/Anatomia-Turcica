@@ -1,8 +1,10 @@
 // @ts-check
 // Bir sistemin yapı tablosunu ve eşleme tablolarını Z-Anatomy envanterinden üretir.
 //
-// Kullanım (depo kökünde):  node veri-hatti/sistem-tablosu.mjs <kural adı> [--rapor]
+// Kullanım (depo kökünde):  node veri-hatti/sistem-tablosu.mjs <kural adı> [--rapor] [--eksik]
 //   Örnek: node veri-hatti/sistem-tablosu.mjs kas
+//   --rapor   Dosya yazmaz, yalnız özeti ve uyarıları gösterir
+//   --eksik   FIPAT tablosunda henüz bulunmayan TA2 kimliklerini de listeler (okunacak satırlar)
 //
 // Girdi:
 //   veri-hatti/kurallar/<ad>.json           Sistemin kuralları (aşağıda)
@@ -18,7 +20,10 @@
 // başlık nesnelerine (".g" sonekli) bağlıdır ve başlıkların adları da TA2 terimidir. Betik bu
 // ağacı izler: nesneyi ve başlıklarını TA2 kimliğine eşler, kimliği Latince addan üretir, türü
 // ve bölgeyi kurallardan çıkarır. Tabloda karşılığı olmayan nesneye ad uydurulmaz; eşleme
-// tablosuna "disarida" olarak yazılır (belgeler/KARARLAR.md, 47).
+// tablosuna "disarida" olarak yazılır (belgeler/KARARLAR.md, 47). Tek istisna kural dosyasındaki
+// "kalip" kurallarıdır: TA2'de tekil terimi olmayan, sıralı yapılar (omurlar arası diskler gibi)
+// TA2 kimliği olmadan kaydedilir; adları sahibinin onayladığı kalıpla kurulur ve bu tabloya değil
+// site/veri/adlar.json dosyasına yazılır.
 //
 // Kural dosyası:
 //   sistem, model       Kayıtların sistemi ve varsayılan model dosyası
@@ -33,17 +38,23 @@
 //   tekYapi             Kaynakta iki yarım (sağ, sol) olarak modellenmiş orta hat yapıları: tek
 //                       yapı sayılır, iki nesne tek ağda birleştirilir
 //   bolge               TA2 kimliği -> "bolge" ya da "bolge/alt-bolge"; en yakın üst başlık geçerlidir
-//   esle                Nesne adı -> { ta2, not }: adı tablodaki terimle birebir aynı olmayan nesneler
+//   esle                Nesne adı -> { ta2, not }: adı tablodaki terimle birebir aynı olmayan nesneler.
+//                       Aynı terime bağlanan nesneler tek ağda birleştirilir; başlığının terimine
+//                       bağlanan nesne başlık kaydının ağı olur (eklem kapsülü -> eklemin kaydı)
 //   disarida            Nesne adı -> gerekçe
 //   kimlik              TA2 kimliği -> yapı kimliği (çakışmaları çözmek için)
-//   ustYapi             [{ ta2, tur?, altlar: [ta2...] }]: kaynakta yalnız parçaları (başları, bölümleri)
-//                       modellenmiş yapının kendi kaydı. Kayıt yoksa modelsiz olarak, ilk alt kaydın
-//                       yerinde ve onun üstüne bağlı açılır; sayılan alt kayıtlar ona bağlanır. Kayıt
-//                       zaten varsa alt kayıtlar yalnızca ona bağlanır. Liste sırayla işlenir (iç içe
-//                       yapılarda önce içteki yazılır).
+//   kalip               [{ nesne, kimlik, tur, kalip, bolge? }]: TA2'de tekil terimi olmayan sıralı
+//                       yapılar. nesne: nesne adına uygulanan düzenli ifade (ilk uyan geçerlidir);
+//                       kimlik: yapı kimliği ($1, $2... yakalanan gruplar; küçük harfe çevrilir);
+//                       kalip: adlar.json içindeki kalıbın kimliği. Kayıt TA2 kimliği olmadan açılır
+//   ustYapi             [{ ta2, tur?, altlar?: [ta2...], kalip? }]: kaynakta yalnız parçaları (başları,
+//                       bölümleri) modellenmiş yapının kendi kaydı. Kayıt yoksa modelsiz olarak, ilk
+//                       alt kaydın yerinde ve onun üstüne bağlı açılır; sayılan alt kayıtlar ve verilen
+//                       kalıbın kayıtları ona bağlanır. Kayıt zaten varsa alt kayıtlar yalnızca ona
+//                       bağlanır. Liste sırayla işlenir (iç içe yapılarda önce içteki yazılır).
 //
 // Çıktılar Z-Anatomy'den türetilir ve CC BY-SA 4.0 ile paylaşılır.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { csvOku, csvYaz, hamKlasoru, kimlikUret } from './ortak.mjs';
@@ -64,7 +75,8 @@ const ESLEME_BASLIKLARI = ['z_anatomy_adi', 'islem', 'yapi_id', 'taraf', 'z_anat
  *             grupTuru?: TurKurali[], tur: TurKurali[], bolge?: Record<string, string>,
  *             esle?: Record<string, { ta2: number, not?: string }>, disarida?: Record<string, string>,
  *             kimlik?: Record<string, string>, tekYapi?: string[],
- *             ustYapi?: { ta2: number, tur?: string, altlar: number[] }[] }} Kurallar
+ *             kalip?: { nesne: string, kimlik: string, tur: string, kalip: string, bolge?: string }[],
+ *             ustYapi?: { ta2: number, tur?: string, altlar?: number[], kalip?: string }[] }} Kurallar
  * @typedef {{ anahtar: string, baslik: boolean, ad: string, ta2: number | null, yanlar: Set<string>, nesneTuru: string,
  *             malzemeler: Set<string>, ucgen: number, ust: string | null, not: string }} Dugum
  */
@@ -155,6 +167,8 @@ function ta2Bul(ad) {
   return ingilizceden.get(yalin) ?? [];
 }
 
+/** @type {{ d: Dugum, adaylar: number[] }[]} */
+const cokEslesen = [];
 for (const d of dugumler.values()) {
   const elle = kural.esle?.[d.ad];
   if (elle) {
@@ -164,7 +178,7 @@ for (const d of dugumler.values()) {
   }
   const adaylar = ta2Bul(d.ad);
   if (adaylar.length === 1) d.ta2 = adaylar[0];
-  else if (adaylar.length > 1) uyarilar.push(`"${d.ad}": Z-Anatomy tablosunda ${adaylar.length} terimle eşleşiyor (${adaylar.join(', ')}); kural dosyasında "esle" ile seçilmeli`);
+  else if (adaylar.length > 1) cokEslesen.push({ d, adaylar });
 }
 
 // ---------------------------------------------------------------------------
@@ -191,6 +205,9 @@ function kapsamda(d) {
   const yol = [d, ...zincir(d)].map((x) => x.anahtar);
   if (yol.some((a) => disKokler.has(a))) return false;
   return kokler.size === 0 || yol.some((a) => kokler.has(a));
+}
+for (const { d, adaylar } of cokEslesen) {
+  if (kapsamda(d)) uyarilar.push(`"${d.ad}": Z-Anatomy tablosunda ${adaylar.length} terimle eşleşiyor (${adaylar.join(', ')}); kural dosyasında "esle" ile seçilmeli`);
 }
 
 // ---------------------------------------------------------------------------
@@ -245,7 +262,17 @@ for (const d of dugumler.values()) {
   liste.push(d);
   cocuklar.set(d.ust ?? '', liste);
 }
-const sirala = (/** @type {Dugum[]} */ liste) => liste.sort((a, b) => (a.ta2 ?? 1e9) - (b.ta2 ?? 1e9) || a.ad.localeCompare(b.ad, 'en'));
+/**
+ * Addaki omur seviyesinin sırası (C2 < C7 < T1 < T12 < L1 < S1); seviye yoksa 0.
+ * Seviyeye göre adlandırılmış nesneler (Intervertebral disc T10-T11) abece sırasıyla değil
+ * yukarıdan aşağı dizilir.
+ * @param {string} ad
+ */
+function seviye(ad) {
+  const m = /\b([CTLS])(\d{1,2})\b/u.exec(ad);
+  return m ? 'CTLS'.indexOf(m[1]) * 100 + Number(m[2]) : 0;
+}
+const sirala = (/** @type {Dugum[]} */ liste) => liste.sort((a, b) => (a.ta2 ?? 1e9) - (b.ta2 ?? 1e9) || seviye(a.ad) - seviye(b.ad) || a.ad.localeCompare(b.ad, 'en'));
 
 /** @type {Record<string, string>[]} */
 const yapiSatirlari = [];
@@ -257,6 +284,17 @@ const ta2denKimlik = new Map();
 const kimlikSahibi = new Map();
 /** @type {string[]} */
 const hatalar = [];
+/** Kalıpla adlandırılan kayıtlar, kalıbın kimliğine göre. @type {Map<string, Record<string, string>[]>} */
+const kalipSatirlari = new Map();
+
+/** @param {Dugum} d Kalıp kurallarından ilk uyanı ve yapı kimliğini bulur */
+function kalipBul(d) {
+  for (const k of kural.kalip ?? []) {
+    const m = new RegExp(k.nesne, 'u').exec(d.ad);
+    if (m) return { k, id: k.kimlik.replace(/\$(\d)/gu, (_, n) => m[Number(n)] ?? '').toLocaleLowerCase('en') };
+  }
+  return null;
+}
 
 /** @param {string} model @param {Record<string, string>} satir */
 function eslemeEkle(model, satir) {
@@ -277,7 +315,11 @@ function gez(d, ust, bolge) {
   if (d.ta2 && kural.bolge?.[String(d.ta2)]) buBolge = kural.bolge[String(d.ta2)];
 
   if (d.baslik) {
-    if (d.ta2) {
+    const mevcut = d.ta2 ? yapiSatirlari.find((y) => y.id === ta2denKimlik.get(/** @type {number} */ (d.ta2))) : undefined;
+    if (mevcut) {
+      // Başlığın terimi daha önce bir nesneyle kaydedildi ("esle" ile başka bir başlığın altından).
+      kayit = { id: mevcut.id, tur: mevcut.tur };
+    } else if (d.ta2) {
       const k = kuralBul(kural.grupTuru ?? [], d, ust?.tur ?? null);
       kayit = kayitEkle(d, k?.tur ?? 'grup', k?.sistem ?? kural.sistem, '', ust, buBolge);
     } else {
@@ -287,6 +329,18 @@ function gez(d, ust, bolge) {
     eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'disarida', yapi_id: '', taraf: taraf(d), z_anatomy_ta2: d.ta2 ? String(d.ta2) : '', not: neden });
   } else if (d.nesneTuru === 'MESH' && d.ucgen === 0) {
     eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'disarida', yapi_id: '', taraf: taraf(d), z_anatomy_ta2: d.ta2 ? String(d.ta2) : '', not: 'Kaynak modelde ağı boş' });
+  } else if (!d.ta2 && kalipBul(d)) {
+    const { k, id } = /** @type {NonNullable<ReturnType<typeof kalipBul>>} */ (kalipBul(d));
+    if (!taraf(d)) hatalar.push(`"${d.ad}": yan sonekleri çözülemedi (${[...d.yanlar].join(', ')})`);
+    if (kimlikSahibi.has(id)) hatalar.push(`kimlik çakışması: ${id} ("${kimlikSahibi.get(id)}" ve "${d.ad}")`);
+    if (oburKimlikler.has(id)) hatalar.push(`kimlik çakışması: ${id}, ${oburKimlikler.get(id)}.csv tablosunda da var ("${d.ad}")`);
+    kimlikSahibi.set(id, d.ad);
+    const [b, alt = ''] = (k.bolge ?? buBolge).split('/');
+    const satir = { id, ta2: '', tur: k.tur, sistem: kural.sistem, bolge: b ?? '', alt_bolge: alt, ust: ust?.id ?? kural.ustKok ?? '', taraf: taraf(d), model: kural.model };
+    yapiSatirlari.push(satir);
+    kalipSatirlari.set(k.kalip, [...(kalipSatirlari.get(k.kalip) ?? []), satir]);
+    kayit = { id, tur: k.tur };
+    eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'al', yapi_id: id, taraf: taraf(d), z_anatomy_ta2: '', not: [`TA2'de tekil terimi yok; adı "${k.kalip}" kalıbıyla kurulur`, yanNotu(d)].filter(Boolean).join('; ') });
   } else if (!d.ta2) {
     eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'disarida', yapi_id: '', taraf: taraf(d), z_anatomy_ta2: '', not: 'Z-Anatomy tablosunda karşılığı yok; sahibine sorulacak' });
   } else if (!taraf(d)) {
@@ -378,9 +432,20 @@ for (const [ustAnahtar, liste] of cocuklar) {
 
 // Parçalarından oluşan yapılar (kural dosyasındaki ustYapi).
 for (const u of kural.ustYapi ?? []) {
-  const altlar = u.altlar.map((t) => yapiSatirlari.find((y) => y.ta2 === String(t)));
-  if (altlar.some((a) => !a)) {
-    hatalar.push(`ustYapi ${u.ta2}: alt kayıt bulunamadı (${u.altlar.filter((_, i) => !altlar[i]).join(', ')})`);
+  const sayilan = (u.altlar ?? []).map((t) => yapiSatirlari.find((y) => y.ta2 === String(t)));
+  if (sayilan.some((a) => !a)) {
+    hatalar.push(`ustYapi ${u.ta2}: alt kayıt bulunamadı (${(u.altlar ?? []).filter((_, i) => !sayilan[i]).join(', ')})`);
+    continue;
+  }
+  const kaliptan = u.kalip ? kalipSatirlari.get(u.kalip) ?? [] : [];
+  if (u.kalip && !kaliptan.length) {
+    hatalar.push(`ustYapi ${u.ta2}: "${u.kalip}" kalıbıyla açılmış kayıt yok`);
+    continue;
+  }
+  // Tablodaki sırayla: yeni kayıt ilk alt kaydın yerinde açılır.
+  const altlar = [...sayilan, ...kaliptan].sort((a, b) => yapiSatirlari.indexOf(/** @type {any} */ (a)) - yapiSatirlari.indexOf(/** @type {any} */ (b)));
+  if (!altlar.length) {
+    hatalar.push(`ustYapi ${u.ta2}: alt kayıt verilmemiş`);
     continue;
   }
   const ilk = /** @type {Record<string, string>} */ (altlar[0]);
@@ -446,5 +511,7 @@ for (const [model, satirlar] of eslemeSatirlari) {
   console.log(`${ESLEME}/${model}-esleme.csv: ${satirlar.length} satır (${say(satirlar, 'islem')})`);
   for (const s of satirlar.filter((x) => x.islem === 'disarida')) console.log(`  dışarıda: ${s.z_anatomy_adi} — ${s.not}`);
 }
-const denetlenmemis = yapiSatirlari.filter((s) => !fipat.has(Number(s.ta2))).length;
-console.log(`FIPAT tablosunda olmayan terim: ${denetlenmemis} / ${yapiSatirlari.length}${existsSync(path.join(kok, yapiYolu)) ? '' : ''}`);
+const terimli = yapiSatirlari.filter((s) => s.ta2 !== '');
+const denetlenmemis = terimli.filter((s) => !fipat.has(Number(s.ta2)));
+console.log(`FIPAT tablosunda olmayan terim: ${denetlenmemis.length} / ${terimli.length}; kalıpla adlandırılan kayıt: ${yapiSatirlari.length - terimli.length}`);
+if (secenekler.includes('--eksik')) console.log(denetlenmemis.map((s) => s.ta2).sort((a, b) => Number(a) - Number(b)).join(' '));
