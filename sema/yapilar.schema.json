@@ -47,7 +47,7 @@
           "enum": [
             "kemik", "kemik-bolumu", "kikirdak", "dis", "eklem", "bag", "kas",
             "kas-bolumu", "tendon", "fasya", "bursa", "tendon-kilifi",
-            "arter", "ven", "sinir", "lenf", "organ", "bez", "bolge", "grup", "zar",
+            "arter", "ven", "sinir", "lenf", "organ", "organ-bolumu", "bez", "bolge", "grup", "zar",
             "diger"
           ]
         },
@@ -89,6 +89,10 @@
         "degisken": {
           "description": "TA2 terimi parantez içinde verir: yapı her bireyde bulunmaz. Yalnız doğruysa yazılır.",
           "const": true
+        },
+        "cinsiyet": {
+          "description": "TA2 terimin sonuna ♂ ya da ♀ basar: yapı yalnız erkekte ya da yalnız kadında bulunur. İşaret addan atılır, burada tutulur.",
+          "enum": ["erkek", "kadin"]
         },
         "model": {
           "type": "object",

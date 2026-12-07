@@ -2,10 +2,10 @@
 
 Bu dosya `npm run ad-tablosu` ile `site/veri/yapilar.json` ve `site/veri/adlar.json` dosyalarından üretilir; elle düzenlenmez. Düzeltmeler veri dosyalarında yapılır, tablo yeniden üretilir.
 
-**Durum:** 871 kayıt (731 yapı, 140 grup başlığı).
+**Durum:** 1293 kayıt (1137 yapı, 156 grup başlığı).
 
-- Latince ve İngilizce ad: 760 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 111 kayıt kalıpla kuruldu.
-- Türkçe ad: 0 onaylı, 175 taslak, 696 kayıtta henüz yok.
+- Latince ve İngilizce ad: 1182 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 111 kayıt kalıpla kuruldu.
+- Türkçe ad: 0 onaylı, 175 taslak, 1118 kayıtta henüz yok.
 
 ## Neye bakılacak
 
@@ -308,10 +308,10 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 227 | `membrana_intercostalis_interna` | Zar, çift | 1711 | Membrana intercostalis interna | Internal intercostal membrane |  |  |  |
 | 228 | `articulationes_thoracis` | Grup | 1719 | Articulationes thoracis | Synovial joints of thorax |  | LA: Juncturae synoviales thoracis |  |
 | 229 | `articulationes_costovertebrales` | Grup | 1720 | Articulationes costovertebrales | Costovertebral joints |  |  |  |
-| 230 | `articulatio_capitis_costae` | Eklem | 1721 | Articulatio capitis costae | Joint of head of rib |  |  |  |
+| 230 | `articulatio_capitis_costae` | Eklem, çift | 1721 | Articulatio capitis costae | Joint of head of rib |  |  |  |
 | 231 | `ligamentum_radiatum_capitis_costae` | Bağ, çift | 1722 | Ligamentum radiatum capitis costae | Radiate ligament of head of rib |  | LA: Ligamentum capitis costae radiatum |  |
 | 232 | `ligamentum_intraarticulare_capitis_costae` | Bağ, çift | 1723 | Ligamentum intraarticulare capitis costae | Intra-articular ligament of head of rib |  | LA: Ligamentum capitis costae intraarticulare · EN: Intraarticular ligament of head of rib |  |
-| 233 | `articulatio_costotransversaria` | Eklem | 1724 | Articulatio costotransversaria | Costotransverse joint |  |  |  |
+| 233 | `articulatio_costotransversaria` | Eklem, çift | 1724 | Articulatio costotransversaria | Costotransverse joint |  |  |  |
 | 234 | `ligamentum_costotransversarium` | Bağ, çift | 1725 | Ligamentum costotransversarium | Costotransverse ligament |  |  |  |
 | 235 | `juncturae_membri_superioris` | Grup | 1737 | Juncturae membri superioris | Joints of upper limb |  |  |  |
 | 236 | `juncturae_cinguli_pectoralis` | Grup | 1738 | Juncturae cinguli pectoralis | Joints of pectoral girdle |  | LA: Juncturae cinguli membrorum superiorum · EN: Joints of shoulder girdle |  |
@@ -323,7 +323,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 242 | `articulatio_acromioclavicularis` | Eklem, çift | 1744 | Articulatio acromioclavicularis | Acromioclavicular joint |  |  |  |
 | 243 | `ligamentum_acromioclaviculare` | Bağ, çift | 1745 | Ligamentum acromioclaviculare | Acromioclavicular ligament |  |  |  |
 | 244 | `discus_articulationis_acromioclavicularis` | Kıkırdak, çift | 1746 | Discus articulationis acromioclavicularis | Articular disc of acromioclavicular joint |  | LA: Discus articularis acromioclavicularis |  |
-| 245 | `ligamentum_coracoclaviculare` | Bağ | 1747 | Ligamentum coracoclaviculare | Coracoclavicular ligament |  |  |  |
+| 245 | `ligamentum_coracoclaviculare` | Bağ, çift | 1747 | Ligamentum coracoclaviculare | Coracoclavicular ligament |  |  |  |
 | 246 | `ligamentum_trapezoideum` | Bağ, çift | 1748 | Ligamentum trapezoideum | Trapezoid ligament |  |  |  |
 | 247 | `ligamentum_conoideum` | Bağ, çift | 1749 | Ligamentum conoideum | Conoid ligament |  |  |  |
 | 248 | `articulatio_sternoclavicularis` | Eklem, çift | 1750 | Articulatio sternoclavicularis | Sternoclavicular joint |  |  |  |
@@ -334,7 +334,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 253 | `ligamentum_interclaviculare` | Bağ, çift | 1757 | Ligamentum interclaviculare | Interclavicular ligament |  |  |  |
 | 254 | `juncturae_partis_liberae_membri_superioris` | Grup | 1758 | Juncturae partis liberae membri superioris | Joints of free upper limb |  | LA: Juncturae membri superioris liberi |  |
 | 255 | `juncturae_fibrosae_partis_liberae_membri_superioris` | Grup | 1759 | Juncturae fibrosae partis liberae membri superioris | Fibrous joints of free upper limb |  | LA: Juncturae fibrosae membri superioris liberi |  |
-| 256 | `syndesmoses_radioulnares` | Eklem | 1760 | Syndesmoses radioulnares | Radio-ulnar syndesmoses |  | EN: Radioulnar syndesmoses |  |
+| 256 | `syndesmoses_radioulnares` | Eklem, çift | 1760 | Syndesmoses radioulnares | Radio-ulnar syndesmoses |  | EN: Radioulnar syndesmoses |  |
 | 257 | `membrana_interossea_antebrachii` | Zar, çift | 1761 | Membrana interossea antebrachii | Interosseous membrane of forearm |  |  |  |
 | 258 | `chorda_obliqua` | Bağ, çift | 1762 | Chorda obliqua | Oblique cord |  |  |  |
 | 259 | `articulationes_partis_liberae_membri_superioris` | Grup | 1763 | Articulationes partis liberae membri superioris | Synovial joints of free upper limb |  | LA: Juncturae synoviales partis liberae membri superioris |  |
@@ -351,7 +351,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 270 | `ligamentum_collaterale_radiale_cubiti` | Bağ, çift | 1777 | Ligamentum collaterale radiale cubiti | Radial collateral ligament |  |  |  |
 | 271 | `ligamentum_anulare_radii` | Bağ, çift | 1778 | Ligamentum anulare radii | Annular ligament of radius |  | EN: Anular ligament of radius |  |
 | 272 | `ligamentum_quadratum` | Bağ, çift | 1779 | Ligamentum quadratum | Quadrate ligament |  |  |  |
-| 273 | `articulatio_radioulnaris_distalis` | Eklem | 1781 | Articulatio radioulnaris distalis | Distal radio-ulnar joint |  | EN: Distal radioulnar joint |  |
+| 273 | `articulatio_radioulnaris_distalis` | Eklem, çift | 1781 | Articulatio radioulnaris distalis | Distal radio-ulnar joint |  | EN: Distal radioulnar joint |  |
 | 274 | `discus_articulationis_radioulnaris_distalis` | Kıkırdak, çift | 1782 | Discus articulationis radioulnaris distalis | Articular disc of distal radio-ulnar joint |  | LA: Discus articularis radioulnaris · EN: Articular disc of distal radioulnar joint |  |
 | 275 | `ligamentum_radioulnare_dorsale` | Bağ, çift | 1784 | Ligamentum radioulnare dorsale | Dorsal radio-ulnar ligament |  | EN: Dorsal radioulnar ligament |  |
 | 276 | `ligamentum_radioulnare_palmare` | Bağ, çift | 1785 | Ligamentum radioulnare palmare | Palmar radio-ulnar ligament |  | EN: Palmar radioulnar ligament |  |
@@ -366,7 +366,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 285 | `ligamentum_collaterale_ulnare_carpi` | Bağ, çift | 1800 | Ligamentum collaterale ulnare carpi | Ulnar collateral ligament of wrist joint |  | EN: Ulnotriquetral ligament |  |
 | 286 | `ligamentum_collaterale_radiale_carpi` | Bağ, çift | 1801 | Ligamentum collaterale radiale carpi | Radial collateral ligament of wrist joint |  |  |  |
 | 287 | `articulationes_manus` | Grup | 1802 | Articulationes manus | Joints of hand |  |  |  |
-| 288 | `articulationes_intercarpeae` | Eklem | 1803 | Articulationes intercarpeae | Intercarpal joints |  | LA: Articulationes intercarpales; Articulationes carpi · EN: Carpal joints |  |
+| 288 | `articulationes_intercarpeae` | Eklem, çift | 1803 | Articulationes intercarpeae | Intercarpal joints |  | LA: Articulationes intercarpales; Articulationes carpi · EN: Carpal joints |  |
 | 289 | `ligamentum_ulnocarpeum_dorsale` | Bağ, çift | 1794 | Ligamentum ulnocarpeum dorsale | Dorsal ulnocarpal ligament |  | LA: Ligamentum ulnocarpale dorsale |  |
 | 290 | `ligamentum_radiatum_carpi` | Bağ, çift | 1805 | Ligamentum radiatum carpi | Radiate carpal ligament |  |  |  |
 | 291 | `ligamenta_intercarpea_dorsalia` | Bağ, çift | 1806 | Ligamenta intercarpea dorsalia | Dorsal intercarpal ligaments |  | LA: Ligamenta intercarpalia dorsalia |  |
@@ -387,17 +387,17 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 306 | `ligamentum_lunotriquetrum_interosseum` | Bağ, çift | 1823 | Ligamentum lunotriquetrum interosseum | Lunotriquetral interosseous ligament |  |  |  |
 | 307 | `ligamentum_pisohamatum` | Bağ, çift | 1825 | Ligamentum pisohamatum | Pisohamate ligament |  |  |  |
 | 308 | `ligamentum_pisometacarpeum` | Bağ, çift | 1826 | Ligamentum pisometacarpeum | Pisometacarpal ligament |  | LA: Ligamentum pisometacarpale |  |
-| 309 | `articulationes_carpometacarpeae` | Eklem | 1827 | Articulationes carpometacarpeae | Carpometacarpal joints |  | LA: Articulationes carpometacarpales |  |
+| 309 | `articulationes_carpometacarpeae` | Eklem, çift | 1827 | Articulationes carpometacarpeae | Carpometacarpal joints |  | LA: Articulationes carpometacarpales |  |
 | 310 | `ligamenta_carpometacarpea_dorsalia` | Bağ, çift | 1828 | Ligamenta carpometacarpea dorsalia | Dorsal carpometacarpal ligaments |  | LA: Ligamenta carpometacarpalia dorsalia |  |
 | 311 | `ligamenta_carpometacarpea_palmaria` | Bağ, çift | 1829 | Ligamenta carpometacarpea palmaria | Palmar carpometacarpal ligaments |  | LA: Ligamenta carpometacarpalia palmaria |  |
-| 312 | `articulationes_intermetacarpeae` | Eklem | 1831 | Articulationes intermetacarpeae | Intermetacarpal joints |  | LA: Articulationes intermetacarpales |  |
+| 312 | `articulationes_intermetacarpeae` | Eklem, çift | 1831 | Articulationes intermetacarpeae | Intermetacarpal joints |  | LA: Articulationes intermetacarpales |  |
 | 313 | `ligamenta_metacarpea_dorsalia` | Bağ, çift | 1832 | Ligamenta metacarpea dorsalia | Dorsal metacarpal ligaments |  | LA: Ligamenta metacarpalia dorsalia |  |
 | 314 | `ligamenta_metacarpea_palmaria` | Bağ, çift | 1833 | Ligamenta metacarpea palmaria | Palmar metacarpal ligaments |  | LA: Ligamenta metacarpalia palmaria |  |
 | 315 | `ligamenta_metacarpea_interossea` | Bağ, çift | 1834 | Ligamenta metacarpea interossea | Interosseous metacarpal ligaments |  | LA: Ligamenta metacarpalia interossea |  |
 | 316 | `articulationes_metacarpophalangeae` | Eklem, çift | 1835 | Articulationes metacarpophalangeae | Metacarpophalangeal joints |  |  |  |
 | 317 | `ligamenta_metacarpophalangea_collateralia` | Bağ, çift | 1836 | Ligamenta metacarpophalangea collateralia | Collateral metacarpophalangeal ligaments |  |  |  |
 | 318 | `ligamentum_metacarpeum_transversum_profundum` | Bağ, çift | 1838 | Ligamentum metacarpeum transversum profundum | Deep transverse metacarpal ligament |  | LA: Ligamentum metacarpale transversum profundum |  |
-| 319 | `articulationes_interphalangeae_manus` | Eklem | 1839 | Articulationes interphalangeae manus | Interphalangeal joints of hand |  |  |  |
+| 319 | `articulationes_interphalangeae_manus` | Eklem, çift | 1839 | Articulationes interphalangeae manus | Interphalangeal joints of hand |  |  |  |
 | 320 | `articulationes_interphalangeae_proximales_manus` | Eklem, çift | 1840 | Articulationes interphalangeae proximales manus | Proximal interphalangeal joints of hand |  |  |  |
 | 321 | `articulationes_interphalangeae_distales_manus` | Eklem, çift | 1841 | Articulationes interphalangeae distales manus | Distal interphalangeal joints of hand |  |  |  |
 | 322 | `ligamenta_interphalangea_collateralia_manus` | Bağ, çift | 1843 | Ligamenta interphalangea collateralia manus | Collateral interphalangeal ligaments of hand |  |  |  |
@@ -415,20 +415,20 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 334 | `ligamentum_pubicum_superius` | Bağ | 1857 | Ligamentum pubicum superius | Superior pubic ligament |  |  |  |
 | 335 | `ligamentum_pubicum_inferius` | Bağ | 1858 | Ligamentum pubicum inferius | Inferior pubic ligament |  | EN: Arcuate pubic ligament |  |
 | 336 | `articulationes_cinguli_pelvici` | Grup | 1860 | Articulationes cinguli pelvici | Synovial joints of pelvic girdle |  | LA: Juncturae synoviales cinguli pelvici |  |
-| 337 | `articulatio_sacroiliaca` | Eklem | 1861 | Articulatio sacroiliaca | Sacro-iliac joint |  | EN: Sacroiliac joint |  |
+| 337 | `articulatio_sacroiliaca` | Eklem, çift | 1861 | Articulatio sacroiliaca | Sacro-iliac joint |  | EN: Sacroiliac joint |  |
 | 338 | `ligamentum_sacroiliacum_anterius` | Bağ, çift | 1862 | Ligamentum sacroiliacum anterius | Anterior sacro-iliac ligament |  | EN: Anterior sacroiliac ligament |  |
 | 339 | `ligamentum_sacroiliacum_interosseum` | Bağ, çift | 1863 | Ligamentum sacroiliacum interosseum | Interosseous sacro-iliac ligament |  | EN: Interosseous sacroiliac ligament |  |
 | 340 | `ligamentum_sacroiliacum_posterius` | Bağ, çift | 1864 | Ligamentum sacroiliacum posterius | Posterior sacro-iliac ligament |  | EN: Posterior sacroiliac ligament |  |
 | 341 | `juncturae_partis_liberae_membri_inferioris` | Grup | 1865 | Juncturae partis liberae membri inferioris | Joints of free lower limb |  | LA: Juncturae membri inferioris liberi |  |
 | 342 | `juncturae_fibrosae_partis_liberae_membri_inferioris` | Grup | 1866 | Juncturae fibrosae partis liberae membri inferioris | Fibrous joints of free lower limb |  | LA: Juncturae fibrosae membri inferioris liberi |  |
 | 343 | `membrana_interossea_cruris` | Zar, çift | 1867 | Membrana interossea cruris | Interosseous membrane of leg |  | LA: Junctura tibiofibularis intermedia · EN: Middle tibiofibular joint |  |
-| 344 | `syndesmosis_tibiofibularis` | Eklem | 1868 | Syndesmosis tibiofibularis | Tibiofibular syndesmosis |  | LA: Junctura tibiofibularis inferior · EN: Inferior tibiofibular joint |  |
+| 344 | `syndesmosis_tibiofibularis` | Eklem, çift | 1868 | Syndesmosis tibiofibularis | Tibiofibular syndesmosis |  | LA: Junctura tibiofibularis inferior · EN: Inferior tibiofibular joint |  |
 | 345 | `ligamentum_tibiofibulare_anterius` | Bağ, çift | 1869 | Ligamentum tibiofibulare anterius | Anterior tibiofibular ligament |  |  |  |
 | 346 | `ligamentum_tibiofibulare_posterius` | Bağ, çift | 1870 | Ligamentum tibiofibulare posterius | Posterior tibiofibular ligament |  |  |  |
 | 347 | `ligamentum_tibiofibulare_transversum` | Bağ, çift | 1871 | Ligamentum tibiofibulare transversum | Transverse tibiofibular ligament |  |  |  |
 | 348 | `articulationes_partis_liberae_membri_inferioris` | Grup | 1872 | Articulationes partis liberae membri inferioris | Synovial joints of free lower limb |  | LA: Juncturae synoviales partis liberae membri inferioris |  |
 | 349 | `articulatio_coxae` | Eklem, çift | 1873 | Articulatio coxae | Hip joint |  | LA: Articulatio coxofemoralis |  |
-| 350 | `ligamentum_iliofemorale` | Bağ | 1875 | Ligamentum iliofemorale | Iliofemoral ligament |  |  |  |
+| 350 | `ligamentum_iliofemorale` | Bağ, çift | 1875 | Ligamentum iliofemorale | Iliofemoral ligament |  |  |  |
 | 351 | `pars_transversa_ligamenti_iliofemoralis` | Bağ, çift | 1876 | Pars transversa ligamenti iliofemoralis | Transverse part of iliofemoral ligament |  |  |  |
 | 352 | `pars_descendens_ligamenti_iliofemoralis` | Bağ, çift | 1877 | Pars descendens ligamenti iliofemoralis | Descending part of iliofemoral ligament |  |  |  |
 | 353 | `ligamentum_ischiofemorale` | Bağ, çift | 1878 | Ligamentum ischiofemorale | Ischiofemoral ligament |  |  |  |
@@ -443,7 +443,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 362 | `ligamentum_cruciatum_anterius` | Bağ, çift | 1890 | Ligamentum cruciatum anterius | Anterior cruciate ligament |  |  |  |
 | 363 | `ligamentum_cruciatum_posterius` | Bağ, çift | 1891 | Ligamentum cruciatum posterius | Posterior cruciate ligament |  |  |  |
 | 364 | `ligamentum_collaterale_fibulare` | Bağ, çift | 1895 | Ligamentum collaterale fibulare | Fibular collateral ligament |  | EN: Lateral collateral ligament of knee |  |
-| 365 | `ligamentum_collaterale_tibiale` | Bağ | 1896 | Ligamentum collaterale tibiale | Tibial collateral ligament |  | EN: Medial collateral ligament of knee |  |
+| 365 | `ligamentum_collaterale_tibiale` | Bağ, çift | 1896 | Ligamentum collaterale tibiale | Tibial collateral ligament |  | EN: Medial collateral ligament of knee |  |
 | 366 | `pars_superficialis_ligamenti_collateralis_tibialis` | Bağ, çift | 1897 | Pars superficialis ligamenti collateralis tibialis | Superficial part of tibial collateral ligament |  | EN: Superficial part of medial collateral ligament of knee |  |
 | 367 | `pars_profunda_ligamenti_collateralis_tibialis` | Bağ, çift | 1898 | Pars profunda ligamenti collateralis tibialis | Deep part of tibial collateral ligament |  | EN: Deep part of medial collateral ligament of knee |  |
 | 368 | `ligamentum_popliteum_obliquum` | Bağ, çift | 1899 | Ligamentum popliteum obliquum | Oblique popliteal ligament |  |  |  |
@@ -454,17 +454,17 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 373 | `articulatio_tibiofibularis` | Eklem, çift | 1909 | Articulatio tibiofibularis | Superior tibiofibular joint |  | LA: Junctura tibiofibularis superior |  |
 | 374 | `ligamentum_anterius_capitis_fibulae` | Bağ, çift | 1910 | Ligamentum anterius capitis fibulae | Anterior ligament of fibular head |  |  |  |
 | 375 | `ligamentum_posterius_capitis_fibulae` | Bağ, çift | 1911 | Ligamentum posterius capitis fibulae | Posterior ligament of fibular head |  |  |  |
-| 376 | `articulatio_talocruralis` | Eklem | 1912 | Articulatio talocruralis | Ankle joint |  |  |  |
-| 377 | `ligamentum_collaterale_mediale_articulationis_talocruralis` | Bağ | 1913 | Ligamentum collaterale mediale articulationis talocruralis | Medial collateral ligament of ankle |  | LA: Ligamentum deltoideum · EN: Deltoid ligament |  |
+| 376 | `articulatio_talocruralis` | Eklem, çift | 1912 | Articulatio talocruralis | Ankle joint |  |  |  |
+| 377 | `ligamentum_collaterale_mediale_articulationis_talocruralis` | Bağ, çift | 1913 | Ligamentum collaterale mediale articulationis talocruralis | Medial collateral ligament of ankle |  | LA: Ligamentum deltoideum · EN: Deltoid ligament |  |
 | 378 | `ligamentum_tibionaviculare` | Bağ, çift | 1914 | Ligamentum tibionaviculare | Tibionavicular ligament |  | LA: Pars tibionavicularis · EN: Tibionavicular part |  |
 | 379 | `ligamentum_calcaneotibiale` | Bağ, çift | 1915 | Ligamentum calcaneotibiale | Tibiocalcaneal ligament |  | LA: Pars tibiocalcanea · EN: Tibiocalcaneal part |  |
 | 380 | `ligamentum_talotibiale_posterius` | Bağ, çift | 1917 | Ligamentum talotibiale posterius | Posterior tibiotalar ligament |  | LA: Pars tibiotalaris posterior · EN: Posterior tibiotalar part |  |
-| 381 | `ligamentum_collaterale_laterale_articulationis_talocruralis` | Bağ | 1918 | Ligamentum collaterale laterale articulationis talocruralis | Lateral collateral ligament of ankle |  |  |  |
+| 381 | `ligamentum_collaterale_laterale_articulationis_talocruralis` | Bağ, çift | 1918 | Ligamentum collaterale laterale articulationis talocruralis | Lateral collateral ligament of ankle |  |  |  |
 | 382 | `ligamentum_talofibulare_anterius` | Bağ, çift | 1919 | Ligamentum talofibulare anterius | Anterior talofibular ligament |  |  |  |
 | 383 | `ligamentum_talofibulare_posterius` | Bağ, çift | 1920 | Ligamentum talofibulare posterius | Posterior talofibular ligament |  |  |  |
 | 384 | `ligamentum_calcaneofibulare` | Bağ, çift | 1921 | Ligamentum calcaneofibulare | Calcaneofibular ligament |  |  |  |
 | 385 | `articulationes_pedis` | Grup | 1922 | Articulationes pedis | Joints of foot |  |  |  |
-| 386 | `articulationes_intertarseae` | Eklem | 1923 | Articulationes intertarseae | Intertarsal joints |  | LA: Articulationes intertarsales; Articulationes tarsi · EN: Tarsal joints |  |
+| 386 | `articulationes_intertarseae` | Eklem, çift | 1923 | Articulationes intertarseae | Intertarsal joints |  | LA: Articulationes intertarsales; Articulationes tarsi · EN: Tarsal joints |  |
 | 387 | `ligamentum_talocalcaneum_laterale` | Bağ, çift | 1925 | Ligamentum talocalcaneum laterale | Lateral talocalcaneal ligament |  |  |  |
 | 388 | `ligamentum_talocalcaneum_mediale` | Bağ, çift | 1926 | Ligamentum talocalcaneum mediale | Medial talocalcaneal ligament |  |  |  |
 | 389 | `ligamentum_talocalcaneum_posterius` | Bağ, çift | 1927 | Ligamentum talocalcaneum posterius | Posterior talocalcaneal ligament |  |  |  |
@@ -487,11 +487,11 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 406 | `ligamenta_intercuneiformia_interossea` | Bağ, çift | 1952 | Ligamenta intercuneiformia interossea | Intercuneiform interosseous ligaments |  |  |  |
 | 407 | `ligamenta_intercuneiformia_dorsalia` | Bağ, çift | 1953 | Ligamenta intercuneiformia dorsalia | Dorsal intercuneiform ligaments |  |  |  |
 | 408 | `ligamenta_intercuneiformia_plantaria` | Bağ, çift | 1954 | Ligamenta intercuneiformia plantaria | Plantar intercuneiform ligaments |  |  |  |
-| 409 | `articulationes_tarsometatarseae` | Eklem | 1955 | Articulationes tarsometatarseae | Tarsometatarsal joints |  | LA: Articulationes tarsometatarsales |  |
+| 409 | `articulationes_tarsometatarseae` | Eklem, çift | 1955 | Articulationes tarsometatarseae | Tarsometatarsal joints |  | LA: Articulationes tarsometatarsales |  |
 | 410 | `ligamenta_tarsometatarsea_dorsalia` | Bağ, çift | 1956 | Ligamenta tarsometatarsea dorsalia | Dorsal tarsometatarsal ligaments |  | LA: Ligamenta tarsometatarsalia dorsalia |  |
 | 411 | `ligamenta_tarsometatarsea_plantaria` | Bağ, çift | 1957 | Ligamenta tarsometatarsea plantaria | Plantar tarsometatarsal ligaments |  | LA: Ligamenta tarsometatarsalia plantaria |  |
 | 412 | `ligamenta_cuneometatarsea_interossea` | Bağ, çift | 1958 | Ligamenta cuneometatarsea interossea | Cuneometatarsal interosseous ligaments |  | LA: Ligamenta cuneometatarsalia interossea |  |
-| 413 | `articulationes_intermetatarseae` | Eklem | 1959 | Articulationes intermetatarseae | Intermetatarsal joints |  | LA: Articulationes intermetatarsales |  |
+| 413 | `articulationes_intermetatarseae` | Eklem, çift | 1959 | Articulationes intermetatarseae | Intermetatarsal joints |  | LA: Articulationes intermetatarsales |  |
 | 414 | `ligamenta_metatarsea_interossea` | Bağ, çift | 1960 | Ligamenta metatarsea interossea | Metatarsal interosseous ligaments |  | LA: Ligamenta metatarsalia interossea |  |
 | 415 | `ligamenta_metatarsea_dorsalia` | Bağ, çift | 1961 | Ligamenta metatarsea dorsalia | Dorsal metatarsal ligaments |  | LA: Ligamenta metatarsalia dorsalia |  |
 | 416 | `ligamenta_metatarsea_plantaria` | Bağ, çift | 1962 | Ligamenta metatarsea plantaria | Plantar metatarsal ligaments |  | LA: Ligamenta metatarsalia plantaria |  |
@@ -500,7 +500,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 419 | `ligamenta_metatarsophalangea_collateralia` | Bağ, çift | 1965 | Ligamenta metatarsophalangea collateralia | Collateral metatarsophalangeal ligaments |  |  |  |
 | 420 | `ligamenta_metatarsophalangea_plantaria` | Bağ, çift | 1966 | Ligamenta metatarsophalangea plantaria | Plantar metatarsophalangeal ligaments |  |  |  |
 | 421 | `ligamentum_metatarseum_transversum_profundum` | Bağ, çift | 1967 | Ligamentum metatarseum transversum profundum | Deep transverse metatarsal ligament |  | LA: Ligamentum metatarsale transversum profundum |  |
-| 422 | `articulationes_interphalangeae_pedis` | Eklem | 1968 | Articulationes interphalangeae pedis | Interphalangeal joints of foot |  |  |  |
+| 422 | `articulationes_interphalangeae_pedis` | Eklem, çift | 1968 | Articulationes interphalangeae pedis | Interphalangeal joints of foot |  |  |  |
 | 423 | `articulationes_interphalangeae_proximales_pedis` | Eklem, çift | 1969 | Articulationes interphalangeae proximales pedis | Proximal interphalangeal joints of foot |  |  |  |
 | 424 | `articulationes_interphalangeae_distales_pedis` | Eklem, çift | 1970 | Articulationes interphalangeae distales pedis | Distal interphalangeal joints of foot |  |  |  |
 | 425 | `articulatio_interphalangea_hallucis` | Eklem, çift | 1971 | Articulatio interphalangea hallucis | Interphalangeal joint of great toe |  |  |  |
@@ -525,7 +525,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 439 | `obliquus_inferior_bulbi_oculi` | Kas, çift | 2051 | Musculus obliquus inferior bulbi oculi | Inferior oblique muscle |  | LA: Musculus obliquus inferior |  |
 | 440 | `levator_palpebrae_superioris` | Kas, çift | 2052 | Levator palpebrae superioris | Levator palpebrae superioris |  | LA: Musculus levator palpebrae superioris · EN: Levator palpebrae superioris muscle |  |
 | 441 | `musculi_superficiales_capitis` | Grup | 2053 | Musculi superficiales capitis | Superficial muscles of head |  |  |  |
-| 442 | `epicranius` | Kas | 2054 | Musculus epicranius | Epicranius muscle |  |  |  |
+| 442 | `epicranius` | Kas, çift | 2054 | Musculus epicranius | Epicranius muscle |  |  |  |
 | 443 | `frontalis` | Kas, çift | 2056 | Musculus frontalis | Frontalis muscle |  | LA: Venter frontalis musculi occipitofrontalis; Venter frontalis musculi epicranii · EN: Frontal belly of occipitofrontalis muscle; Frontal belly of epicranius muscle |  |
 | 444 | `occipitalis` | Kas, çift | 2057 | Musculus occipitalis | Occipitalis muscle |  | LA: Venter occipitalis musculi occipitofrontalis; Venter occipitalis musculi epicranii · EN: Occipital belly of occipitofrontalis muscle; Occipital belly of epicranius muscle |  |
 | 445 | `temporoparietalis` | Kas, çift | 2058 | Musculus temporoparietalis | Temporoparietalis muscle |  |  |  |
@@ -534,7 +534,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 448 | `procerus` | Kas, çift | 2061 | Musculus procerus | Procerus muscle |  |  |  |
 | 449 | `nasalis` | Kas, çift | 2062 | Musculus nasalis | Nasalis muscle |  |  |  |
 | 450 | `depressor_septi_nasi` | Kas, çift | 2065 | Depressor septi nasi | Depressor septi nasi |  | LA: Musculus depressor septi nasi · EN: Depressor septi nasi muscle |  |
-| 451 | `orbicularis_oculi` | Kas | 2066 | Musculus orbicularis oculi | Orbicularis oculi muscle |  |  |  |
+| 451 | `orbicularis_oculi` | Kas, çift | 2066 | Musculus orbicularis oculi | Orbicularis oculi muscle |  |  |  |
 | 452 | `pars_palpebralis_musculi_orbicularis_oculi` | Kas bölümü, çift | 2067 | Pars palpebralis musculi orbicularis oculi | Palpebral part of orbicularis oculi |  |  |  |
 | 453 | `pars_orbitalis_musculi_orbicularis_oculi` | Kas bölümü, çift | 2070 | Pars orbitalis musculi orbicularis oculi | Orbital part of orbicularis oculi |  |  |  |
 | 454 | `corrugator_supercilii` | Kas, çift | 2071 | Corrugator supercilii | Corrugator supercilii |  | LA: Musculus corrugator supercilii · EN: Corrugator supercilii muscle |  |
@@ -550,11 +550,11 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 464 | `bucinator` | Kas, çift | 2086 | Bucinator | Bucinator |  | LA: Musculus bucinator; Musculus buccinator · EN: Bucinator muscle; Buccinator muscle |  |
 | 465 | `mentalis` | Kas, çift | 2087 | Musculus mentalis | Mentalis muscle |  |  |  |
 | 466 | `musculi_masticatorii` | Grup | 2104 | Musculi masticatorii | Masticatory muscles |  | EN: Muscles of mastication |  |
-| 467 | `masseter` | Kas | 2105 | Masseter | Masseter |  | LA: Musculus masseter · EN: Masseter muscle |  |
+| 467 | `masseter` | Kas, çift | 2105 | Masseter | Masseter |  | LA: Musculus masseter · EN: Masseter muscle |  |
 | 468 | `pars_superficialis_masseteris` | Kas bölümü, çift | 2106 | Pars superficialis masseteris | Superficial part of masseter |  |  |  |
 | 469 | `pars_profunda_masseteris` | Kas bölümü, çift | 2107 | Pars profunda masseteris | Deep part of masseter |  |  |  |
 | 470 | `temporalis` | Kas, çift | 2108 | Musculus temporalis | Temporalis muscle |  | EN: Temporal muscle |  |
-| 471 | `pterygoideus_lateralis` | Kas | 2109 | Musculus pterygoideus lateralis | Lateral pterygoid muscle |  |  |  |
+| 471 | `pterygoideus_lateralis` | Kas, çift | 2109 | Musculus pterygoideus lateralis | Lateral pterygoid muscle |  |  |  |
 | 472 | `caput_superius_musculi_pterygoidei_lateralis` | Kas bölümü, çift | 2110 | Caput superius musculi pterygoidei lateralis | Superior head of lateral pterygoid muscle |  | EN: Upper head of lateral pterygoid muscle; Sphenomeniscus muscle |  |
 | 473 | `caput_inferius_musculi_pterygoidei_lateralis` | Kas bölümü, çift | 2111 | Caput inferius musculi pterygoidei lateralis | Inferior head of lateral pterygoid muscle |  | EN: Lower head of lateral pterygoid muscle |  |
 | 474 | `pterygoideus_medialis` | Kas, çift | 2113 | Musculus pterygoideus medialis | Medial pterygoid muscle |  |  |  |
@@ -575,7 +575,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 489 | `scalenus_posterior` | Kas, çift | 2154 | Musculus scalenus posterior | Scalenus posterior muscle |  | EN: Posterior scalene muscle |  |
 | 490 | `sternocleidomastoideus` | Kas, çift | 2156 | Musculus sternocleidomastoideus | Sternocleidomastoid muscle |  |  |  |
 | 491 | `musculi_suprahyoidei` | Grup | 2159 | Musculi suprahyoidei | Suprahyoid muscles |  |  |  |
-| 492 | `digastricus` | Kas | 2160 | Musculus digastricus | Digastric muscle |  |  |  |
+| 492 | `digastricus` | Kas, çift | 2160 | Musculus digastricus | Digastric muscle |  |  |  |
 | 493 | `venter_anterior_musculi_digastrici` | Kas bölümü, çift | 2161 | Venter anterior musculi digastrici | Anterior belly of digastric muscle |  |  |  |
 | 494 | `tendo_intermedius_musculi_digastrici` | Tendon, çift | 2162 | Tendo intermedius musculi digastrici | Intermediate tendon of digastric muscle |  |  |  |
 | 495 | `venter_posterior_musculi_digastrici` | Kas bölümü, çift | 2163 | Venter posterior musculi digastrici | Posterior belly of digastric muscle |  |  |  |
@@ -593,19 +593,19 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 507 | `constrictor_inferior_pharyngis` | Kas, çift | 2187 | Constrictor inferior pharyngis | Inferior pharyngeal constrictor |  | LA: Musculus constrictor inferior pharyngis · EN: Inferior constrictor muscle of pharynx |  |
 | 508 | `stylopharyngeus` | Kas, çift | 2190 | Musculus stylopharyngeus | Stylopharyngeus muscle |  |  |  |
 | 509 | `musculi_laryngis` | Grup | 2192 | Musculi laryngis | Laryngeal muscles |  |  |  |
-| 510 | `cricothyreoideus` | Kas | 2193 | Musculus cricothyreoideus | Cricothyroid muscle |  | LA: Musculus cricothyroideus |  |
+| 510 | `cricothyreoideus` | Kas, çift | 2193 | Musculus cricothyreoideus | Cricothyroid muscle |  | LA: Musculus cricothyroideus |  |
 | 511 | `pars_recta_musculi_cricothyreoidei` | Kas bölümü, çift | 2194 | Pars recta musculi cricothyreoidei | Straight part of cricothyroid muscle |  |  |  |
 | 512 | `pars_obliqua_musculi_cricothyreoidei` | Kas bölümü, çift | 2195 | Pars obliqua musculi cricothyreoidei | Oblique part of cricothyroid muscle |  |  |  |
 | 513 | `cricoarytenoideus_posterior` | Kas, çift | 2196 | Musculus cricoarytenoideus posterior | Posterior crico-arytenoid muscle |  | EN: Posterior cricoarytenoid muscle |  |
 | 514 | `cricoarytenoideus_lateralis` | Kas, çift | 2198 | Musculus cricoarytenoideus lateralis | Lateral crico-arytenoid muscle |  | EN: Lateral cricoarytenoid muscle |  |
-| 515 | `thyreoarytenoideus` | Kas | 2199 | Musculus thyreoarytenoideus | Thyro-arytenoid muscle |  | LA: Musculus thyroarytenoideus · EN: Thyroarytenoid muscle |  |
+| 515 | `thyreoarytenoideus` | Kas, çift | 2199 | Musculus thyreoarytenoideus | Thyro-arytenoid muscle |  | LA: Musculus thyroarytenoideus · EN: Thyroarytenoid muscle |  |
 | 516 | `pars_externa_musculi_thyreoarytenoidei` | Kas bölümü, çift | 2200 | Pars externa musculi thyreoarytenoidei | External part of thyro-arytenoid muscle |  | EN: External part of thyroarytenoid muscle; Lateral part of thyroarytenoid muscle |  |
 | 517 | `pars_thyreoepiglottica_musculi_thyreoarytenoidei` | Kas bölümü, çift | 2201 | Pars thyreoepiglottica musculi thyreoarytenoidei | Thyro-epiglottic part of thyro-arytenoid muscle |  | LA: Pars thyroepiglottica musculi thyroarytenoidei · EN: Thyroepiglottic part of thyroarytenoid muscle |  |
 | 518 | `pars_aryepiglottica_musculi_arytenoidei_obliqui` | Kas bölümü, çift | 2204 | Pars aryepiglottica musculi arytenoidei obliqui | Ary-epiglottic part of oblique arytenoid muscle |  | EN: Aryepiglottic part of oblique arytenoid muscle |  |
 | 519 | `arytenoideus_transversus` | Kas | 2205 | Musculus arytenoideus transversus | Transverse arytenoid muscle |  |  |  |
 | 520 | `pars_dorsalis_systematis_muscularis` | Grup | 2224 | Pars dorsalis systematis muscularis | Dorsal part of muscular system |  |  |  |
 | 521 | `musculi_hypaxiales_dorsi` | Grup | 2225 | Musculi hypaxiales dorsi | Hypaxial muscles of back |  |  |  |
-| 522 | `trapezius` | Kas | 2226 | Musculus trapezius | Trapezius muscle |  |  |  |
+| 522 | `trapezius` | Kas, çift | 2226 | Musculus trapezius | Trapezius muscle |  |  |  |
 | 523 | `pars_descendens_musculi_trapezii` | Kas bölümü, çift | 2227 | Pars descendens musculi trapezii | Descending part of trapezius muscle |  | EN: Superior part of trapezius muscle |  |
 | 524 | `pars_transversa_musculi_trapezii` | Kas bölümü, çift | 2228 | Pars transversa musculi trapezii | Transverse part of trapezius muscle |  | EN: Middle part of trapezius muscle |  |
 | 525 | `pars_ascendens_musculi_trapezii` | Kas bölümü, çift | 2229 | Pars ascendens musculi trapezii | Ascending part of trapezius muscle |  | EN: Inferior part of trapezius muscle |  |
@@ -623,7 +623,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 537 | `rectus_posterior_minor_capitis` | Kas, çift | 2250 | Musculus rectus posterior minor capitis | Rectus posterior minor capitis muscle |  | LA: Musculus rectus capitis posterior minor · EN: Rectus capitis posterior minor muscle |  |
 | 538 | `obliquus_superior_capitis` | Kas, çift | 2251 | Musculus obliquus superior capitis | Obliquus superior capitis muscle |  | LA: Musculus obliquus capitis superior · EN: Obliquus capitis superior muscle |  |
 | 539 | `obliquus_inferior_capitis` | Kas, çift | 2252 | Musculus obliquus inferior capitis | Obliquus inferior capitis muscle |  | LA: Musculus obliquus capitis inferior · EN: Obliquus capitis inferior muscle |  |
-| 540 | `erector_spinae` | Kas | 2254 | Erector spinae | Erector spinae |  | LA: Musculus erector spinae · EN: Erector spinae muscle; Sacrospinalis muscle |  |
+| 540 | `erector_spinae` | Kas, çift | 2254 | Erector spinae | Erector spinae |  | LA: Musculus erector spinae · EN: Erector spinae muscle; Sacrospinalis muscle |  |
 | 541 | `musculi_iliocostales` | Grup | 2257 | Musculi iliocostales | Iliocostalis muscles |  | LA: Musculus iliocostalis · EN: Iliocostalis muscle |  |
 | 542 | `iliocostalis_lumborum` | Kas, çift | 2258 | Musculus iliocostalis lumborum | Iliocostalis lumborum muscle |  | LA: Divisio lateralis erectoris spinae lumborum · EN: Lateral division of lumbar erector spinae |  |
 | 543 | `iliocostalis_thoracis` | Kas, çift | 2260 | Musculus iliocostalis thoracis | Iliocostalis thoracis muscle |  |  |  |
@@ -655,7 +655,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 569 | `musculi_interspinales_colli` | Kas, çift | 2293 | Musculi interspinales colli | Interspinales colli muscles |  | LA: Musculi interspinales cervicis · EN: Interspinales cervicis muscles |  |
 | 570 | `pars_thoracica_systematis_muscularis` | Grup | 2298 | Pars thoracica systematis muscularis | Thoracic part of muscular system |  |  |  |
 | 571 | `musculi_thoracis` | Grup | 2299 | Musculi thoracis | Muscles of thorax |  |  |  |
-| 572 | `pectoralis_major` | Kas | 2301 | Musculus pectoralis major | Pectoralis major muscle |  |  |  |
+| 572 | `pectoralis_major` | Kas, çift | 2301 | Musculus pectoralis major | Pectoralis major muscle |  |  |  |
 | 573 | `pars_clavicularis_musculi_pectoralis_majoris` | Kas bölümü, çift | 2302 | Pars clavicularis musculi pectoralis majoris | Clavicular head of pectoralis major muscle |  |  |  |
 | 574 | `pars_sternocostalis_musculi_pectoralis_majoris` | Kas bölümü, çift | 2303 | Pars sternocostalis musculi pectoralis majoris | Sternocostal head of pectoralis major muscle |  |  |  |
 | 575 | `pars_abdominalis_musculi_pectoralis_majoris` | Kas bölümü, çift | 2304 | Pars abdominalis musculi pectoralis majoris | Abdominal part of pectoralis major muscle |  |  |  |
@@ -683,7 +683,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 597 | `pars_pelvica_systematis_muscularis` | Grup | 2396 | Pars pelvica systematis muscularis | Pelvic part of muscular system |  |  |  |
 | 598 | `musculi_pelvis` | Grup | 2397 | Musculi pelvis | Muscles of pelvis |  |  |  |
 | 599 | `diaphragma_pelvis` | Grup | 2402 | Diaphragma pelvis | Pelvic diaphragm |  | EN: Pelvic floor |  |
-| 600 | `levator_ani` | Kas | 2403 | Levator ani | Levator ani |  | LA: Musculus levator ani · EN: Levator ani muscle |  |
+| 600 | `levator_ani` | Kas, çift | 2403 | Levator ani | Levator ani |  | LA: Musculus levator ani · EN: Levator ani muscle |  |
 | 601 | `iliococcygeus` | Kas, çift | 2404 | Musculus iliococcygeus | Iliococcygeus muscle |  |  |  |
 | 602 | `pubococcygeus` | Kas, çift | 2405 | Musculus pubococcygeus | Pubococcygeus muscle |  |  |  |
 | 603 | `puboanalis` | Kas, çift | 2406 | Musculus puboanalis | Pubo-analis muscle |  | LA: Musculus puborectalis · EN: Puboanalis muscle; Puborectalis muscle |  |
@@ -694,7 +694,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 608 | `systema_musculare_membri_superioris` | Grup | 2449 | Systema musculare membri superioris | Muscular system of upper limb |  |  |  |
 | 609 | `musculi_membri_superioris` | Grup | 2450 | Musculi membri superioris | Muscles of upper limb |  |  |  |
 | 610 | `musculi_scapulohumerales` | Grup | 2451 | Musculi scapulohumerales | Scapulohumeral muscles |  |  |  |
-| 611 | `deltoideus` | Kas | 2452 | Musculus deltoideus | Deltoid muscle |  |  |  |
+| 611 | `deltoideus` | Kas, çift | 2452 | Musculus deltoideus | Deltoid muscle |  |  |  |
 | 612 | `pars_clavicularis_musculi_deltoidei` | Kas bölümü, çift | 2453 | Pars clavicularis musculi deltoidei | Clavicular part of deltoid muscle |  |  |  |
 | 613 | `pars_acromialis_musculi_deltoidei` | Kas bölümü, çift | 2454 | Pars acromialis musculi deltoidei | Acromial part of deltoid muscle |  |  |  |
 | 614 | `pars_spinalis_scapularis_musculi_deltoidei` | Kas bölümü, çift | 2455 | Pars spinalis scapularis musculi deltoidei | Scapular spinal part of deltoid muscle |  | LA: Pars spinalis musculi deltoidei · EN: Spinal part of deltoid muscle |  |
@@ -705,27 +705,27 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 619 | `subscapularis` | Kas, çift | 2460 | Musculus subscapularis | Subscapularis muscle |  |  |  |
 | 620 | `teres_major` | Kas, çift | 2462 | Musculus teres major | Teres major muscle |  |  |  |
 | 621 | `compartimentum_anterius_brachii` | Grup | 2463 | Compartimentum anterius brachii | Anterior compartment of arm |  | LA: Compartimentum flexorium brachii · EN: Flexor compartment of arm |  |
-| 622 | `biceps_brachii` | Kas | 2464 | Musculus biceps brachii | Biceps brachii muscle |  |  |  |
+| 622 | `biceps_brachii` | Kas, çift | 2464 | Musculus biceps brachii | Biceps brachii muscle |  |  |  |
 | 623 | `caput_longum_musculi_bicipitis_brachii` | Kas bölümü, çift | 2465 | Caput longum musculi bicipitis brachii | Long head of biceps brachii |  |  |  |
 | 624 | `caput_breve_musculi_bicipitis_brachii` | Kas bölümü, çift | 2466 | Caput breve musculi bicipitis brachii | Short head of biceps brachii |  |  |  |
 | 625 | `coracobrachialis` | Kas, çift | 2468 | Musculus coracobrachialis | Coracobrachialis muscle |  |  |  |
 | 626 | `brachialis` | Kas, çift | 2469 | Musculus brachialis | Brachialis muscle |  |  |  |
 | 627 | `compartimentum_posterius_brachii` | Grup | 2470 | Compartimentum posterius brachii | Posterior compartment of arm |  | LA: Compartimentum extensorium brachii · EN: Extensor compartment of arm |  |
-| 628 | `triceps_brachii` | Kas | 2471 | Musculus triceps brachii | Triceps brachii muscle |  |  |  |
+| 628 | `triceps_brachii` | Kas, çift | 2471 | Musculus triceps brachii | Triceps brachii muscle |  |  |  |
 | 629 | `caput_longum_musculi_tricipitis_brachii` | Kas bölümü, çift | 2472 | Caput longum musculi tricipitis brachii | Long head of triceps brachii |  |  |  |
 | 630 | `caput_laterale_musculi_tricipitis_brachii` | Kas bölümü, çift | 2473 | Caput laterale musculi tricipitis brachii | Lateral head of triceps brachii |  |  |  |
 | 631 | `caput_mediale_musculi_tricipitis_brachii` | Kas bölümü, çift | 2474 | Caput mediale musculi tricipitis brachii | Medial head of triceps brachii |  | LA: Caput profundum musculi tricipitis brachii · EN: Deep head of triceps brachii |  |
 | 632 | `compartimentum_anterius_antebrachii` | Grup | 2476 | Compartimentum anterius antebrachii | Anterior compartment of forearm |  | LA: Compartimentum flexorium antebrachii · EN: Flexor compartment of forearm |  |
 | 633 | `pars_superficialis_compartimenti_anterioris_antebrachii` | Grup | 2477 | Pars superficialis compartimenti anterioris antebrachii | Superficial part of anterior compartment of forearm |  |  |  |
-| 634 | `pronator_teres` | Kas | 2478 | Pronator teres | Pronator teres |  | LA: Musculus pronator teres · EN: Pronator teres muscle |  |
+| 634 | `pronator_teres` | Kas, çift | 2478 | Pronator teres | Pronator teres |  | LA: Musculus pronator teres · EN: Pronator teres muscle |  |
 | 635 | `caput_superficiale_pronatoris_teretis` | Kas bölümü, çift | 2479 | Caput superficiale pronatoris teretis | Superficial head of pronator teres |  | LA: Caput humerale pronatoris teretis · EN: Humeral head of pronator teres |  |
 | 636 | `caput_profundum_pronatoris_teretis` | Kas bölümü, çift | 2480 | Caput profundum pronatoris teretis | Deep head of pronator teres |  | LA: Caput ulnare pronatoris teretis · EN: Ulnar head of pronator teres |  |
 | 637 | `flexor_radialis_carpi` | Kas, çift | 2481 | Flexor radialis carpi | Flexor carpi radialis |  | LA: Musculus flexor carpi radialis · EN: Flexor carpi radialis muscle |  |
 | 638 | `palmaris_longus` | Kas, çift | 2482 | Musculus palmaris longus | Palmaris longus muscle |  |  |  |
-| 639 | `flexor_ulnaris_carpi` | Kas | 2483 | Flexor ulnaris carpi | Flexor carpi ulnaris |  | LA: Musculus flexor carpi ulnaris · EN: Flexor carpi ulnaris muscle |  |
+| 639 | `flexor_ulnaris_carpi` | Kas, çift | 2483 | Flexor ulnaris carpi | Flexor carpi ulnaris |  | LA: Musculus flexor carpi ulnaris · EN: Flexor carpi ulnaris muscle |  |
 | 640 | `caput_humerale_flexoris_ulnaris_carpi` | Kas bölümü, çift | 2484 | Caput humerale flexoris ulnaris carpi | Humeral head of flexor carpi ulnaris |  |  |  |
 | 641 | `caput_ulnare_flexoris_ulnaris_carpi` | Kas bölümü, çift | 2485 | Caput ulnare flexoris ulnaris carpi | Ulnar head of flexor carpi ulnaris |  |  |  |
-| 642 | `flexor_superficialis_digitorum` | Kas | 2486 | Flexor superficialis digitorum | Flexor digitorum superficialis |  | LA: Musculus flexor digitorum superficialis · EN: Flexor digitorum superficialis muscle; Flexor digitorum sublimis |  |
+| 642 | `flexor_superficialis_digitorum` | Kas, çift | 2486 | Flexor superficialis digitorum | Flexor digitorum superficialis |  | LA: Musculus flexor digitorum superficialis · EN: Flexor digitorum superficialis muscle; Flexor digitorum sublimis |  |
 | 643 | `caput_humeroulnare_flexoris_superficialis_digitorum` | Kas bölümü, çift | 2487 | Caput humeroulnare flexoris superficialis digitorum | Humero-ulnar head of flexor digitorum superficialis |  | EN: Humeroulnar head of flexor digitorum superficialis |  |
 | 644 | `caput_radiale_flexoris_superficialis_digitorum` | Kas bölümü, çift | 2488 | Caput radiale flexoris superficialis digitorum | Radial head of flexor digitorum superficialis |  |  |  |
 | 645 | `pars_profunda_compartimenti_anterioris_antebrachii` | Grup | 2490 | Pars profunda compartimenti anterioris antebrachii | Deep part of anterior compartment of forearm |  |  |  |
@@ -739,7 +739,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 653 | `extensor_radialis_brevis_carpi` | Kas, çift | 2499 | Extensor radialis brevis carpi | Extensor carpi radialis brevis |  | LA: Musculus extensor carpi radialis brevis · EN: Extensor carpi radialis brevis muscle |  |
 | 654 | `extensor_digitorum` | Kas, çift | 2500 | Extensor digitorum | Extensor digitorum |  | LA: Musculus extensor digitorum · EN: Extensor digitorum muscle |  |
 | 655 | `extensor_digiti_minimi` | Kas, çift | 2506 | Extensor digiti minimi | Extensor digiti minimi |  | LA: Musculus extensor digiti minimi · EN: Extensor digiti minimi muscle |  |
-| 656 | `extensor_ulnaris_carpi` | Kas | 2507 | Extensor ulnaris carpi | Extensor carpi ulnaris |  | LA: Musculus extensor carpi ulnaris · EN: Extensor carpi ulnaris muscle |  |
+| 656 | `extensor_ulnaris_carpi` | Kas, çift | 2507 | Extensor ulnaris carpi | Extensor carpi ulnaris |  | LA: Musculus extensor carpi ulnaris · EN: Extensor carpi ulnaris muscle |  |
 | 657 | `caput_humerale_extensoris_ulnaris_carpi` | Kas bölümü, çift | 2508 | Caput humerale extensoris ulnaris carpi | Humeral head of extensor carpi ulnaris |  |  |  |
 | 658 | `caput_ulnare_extensoris_ulnaris_carpi` | Kas bölümü, çift | 2509 | Caput ulnare extensoris ulnaris carpi | Ulnar head of extensor carpi ulnaris |  |  |  |
 | 659 | `anconeus` | Kas, çift | 2510 | Musculus anconeus | Anconeus muscle |  |  |  |
@@ -751,11 +751,11 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 665 | `extensor_brevis_pollicis` | Kas, çift | 2518 | Extensor brevis pollicis | Extensor pollicis brevis |  | LA: Musculus extensor pollicis brevis · EN: Extensor pollicis brevis muscle |  |
 | 666 | `musculi_manus` | Grup | 2519 | Musculi manus | Muscles of hand |  |  |  |
 | 667 | `abductor_brevis_pollicis` | Kas, çift | 2521 | Abductor brevis pollicis | Abductor pollicis brevis |  | LA: Musculus abductor pollicis brevis · EN: Abductor pollicis brevis muscle |  |
-| 668 | `flexor_brevis_pollicis` | Kas | 2522 | Flexor brevis pollicis | Flexor pollicis brevis |  | LA: Musculus flexor pollicis brevis · EN: Flexor pollicis brevis muscle |  |
+| 668 | `flexor_brevis_pollicis` | Kas, çift | 2522 | Flexor brevis pollicis | Flexor pollicis brevis |  | LA: Musculus flexor pollicis brevis · EN: Flexor pollicis brevis muscle |  |
 | 669 | `caput_superficiale_flexoris_brevis_pollicis` | Kas bölümü, çift | 2523 | Caput superficiale flexoris brevis pollicis | Superficial head of flexor pollicis brevis |  |  |  |
 | 670 | `caput_profundum_flexoris_brevis_pollicis` | Kas bölümü, çift | 2524 | Caput profundum flexoris brevis pollicis | Deep head of flexor pollicis brevis |  |  |  |
 | 671 | `opponens_pollicis` | Kas, çift | 2525 | Musculus opponens pollicis | Opponens pollicis muscle |  |  |  |
-| 672 | `adductor_pollicis` | Kas | 2526 | Adductor pollicis | Adductor pollicis |  | LA: Musculus adductor pollicis · EN: Adductor pollicis muscle |  |
+| 672 | `adductor_pollicis` | Kas, çift | 2526 | Adductor pollicis | Adductor pollicis |  | LA: Musculus adductor pollicis · EN: Adductor pollicis muscle |  |
 | 673 | `caput_obliquum_adductoris_pollicis` | Kas bölümü, çift | 2527 | Caput obliquum adductoris pollicis | Oblique head of adductor pollicis |  |  |  |
 | 674 | `caput_transversum_adductoris_pollicis` | Kas bölümü, çift | 2528 | Caput transversum adductoris pollicis | Transverse head of adductor pollicis |  |  |  |
 | 675 | `abductor_digiti_minimi_manus` | Kas, çift | 2529 | Abductor digiti minimi manus | Abductor digiti minimi of hand |  | LA: Musculus abductor digiti minimi manus · EN: Abductor digiti minimi muscle of hand |  |
@@ -787,7 +787,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 701 | `vaginae_synoviales_digitorum_manus` | Tendon kılıfı, çift | 2587 | Vaginae synoviales digitorum manus | Synovial sheaths of digits of hand |  | LA: Vaginae synoviales tendinum digitorum manus |  |
 | 702 | `systema_musculare_membri_inferioris` | Grup | 2591 | Systema musculare membri inferioris | Muscular system of lower limb |  |  |  |
 | 703 | `musculi_membri_inferioris` | Grup | 2592 | Musculi membri inferioris | Muscles of lower limb |  |  |  |
-| 704 | `iliopsoas` | Kas | 2593 | Iliopsoas | Iliopsoas muscle |  | LA: Musculus iliopsoae |  |
+| 704 | `iliopsoas` | Kas, çift | 2593 | Iliopsoas | Iliopsoas muscle |  | LA: Musculus iliopsoae |  |
 | 705 | `iliacus` | Kas, çift | 2594 | Musculus iliacus | Iliacus muscle |  |  |  |
 | 706 | `psoas_major` | Kas, çift | 2595 | Psoas major | Psoas major |  | LA: Musculus major psoae · EN: Psoas major muscle |  |
 | 707 | `musculi_glutei_superficiales` | Grup | 2597 | Musculi glutei superficiales | Superficial gluteal muscles |  |  |  |
@@ -814,7 +814,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 718 | `quadratus_femoris` | Kas, çift | 2608 | Musculus quadratus femoris | Quadratus femoris muscle |  |  |  |
 | 719 | `compartimentum_anterius_femoris` | Grup | 2609 | Compartimentum anterius femoris | Anterior compartment of thigh |  | LA: Compartimentum extensorium femoris · EN: Extensor compartment of thigh |  |
 | 720 | `sartorius` | Kas, çift | 2610 | Musculus sartorius | Sartorius muscle |  |  |  |
-| 721 | `quadriceps_femoris` | Kas | 2613 | Musculus quadriceps femoris | Quadriceps femoris muscle |  |  |  |
+| 721 | `quadriceps_femoris` | Kas, çift | 2613 | Musculus quadriceps femoris | Quadriceps femoris muscle |  |  |  |
 | 722 | `rectus_femoris` | Kas, çift | 2614 | Musculus rectus femoris | Rectus femoris muscle |  |  |  |
 | 723 | `vastus_lateralis` | Kas, çift | 2618 | Musculus vastus lateralis | Vastus lateralis muscle |  |  |  |
 | 724 | `vastus_intermedius` | Kas, çift | 2619 | Musculus vastus intermedius | Vastus intermedius muscle |  |  |  |
@@ -830,7 +830,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 734 | `gracilis` | Kas, çift | 2635 | Musculus gracilis | Gracilis muscle |  |  |  |
 | 735 | `obturator_externus` | Kas, çift | 2636 | Obturator externus | Obturator externus |  | LA: Musculus obturatorius externus · EN: Obturator externus muscle |  |
 | 736 | `compartimentum_posterius_femoris` | Grup | 2637 | Compartimentum posterius femoris | Posterior compartment of thigh |  | LA: Compartimentum flexorium femoris · EN: Flexor compartment of thigh |  |
-| 737 | `biceps_femoris` | Kas | 2638 | Musculus biceps femoris | Biceps femoris muscle |  |  |  |
+| 737 | `biceps_femoris` | Kas, çift | 2638 | Musculus biceps femoris | Biceps femoris muscle |  |  |  |
 | 738 | `caput_longum_musculi_bicipitis_femoris` | Kas bölümü, çift | 2639 | Caput longum musculi bicipitis femoris | Long head of biceps femoris |  |  |  |
 | 739 | `caput_breve_musculi_bicipitis_femoris` | Kas bölümü, çift | 2640 | Caput breve musculi bicipitis femoris | Short head of biceps femoris |  |  |  |
 | 740 | `semitendinosus` | Kas, çift | 2641 | Musculus semitendinosus | Semitendinosus muscle |  |  |  |
@@ -845,8 +845,8 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 749 | `fibularis_brevis` | Kas, çift | 2653 | Musculus fibularis brevis | Fibularis brevis muscle |  |  |  |
 | 750 | `compartimentum_posterius_cruris` | Grup | 2654 | Compartimentum posterius cruris | Posterior compartment of leg |  | LA: Compartimentum flexorium cruris · EN: Flexor compartment of leg |  |
 | 751 | `pars_superficialis_compartimenti_posterioris_cruris` | Grup | 2655 | Pars superficialis compartimenti posterioris cruris | Superficial part of posterior compartment of leg |  | LA: Pars gastrocnemialis; Pars tricipitalis |  |
-| 752 | `triceps_surae` | Kas | 2656 | Musculus triceps surae | Triceps surae muscle |  |  |  |
-| 753 | `gastrocnemius` | Kas | 2657 | Musculus gastrocnemius | Gastrocnemius muscle |  |  |  |
+| 752 | `triceps_surae` | Kas, çift | 2656 | Musculus triceps surae | Triceps surae muscle |  |  |  |
+| 753 | `gastrocnemius` | Kas, çift | 2657 | Musculus gastrocnemius | Gastrocnemius muscle |  |  |  |
 | 754 | `caput_laterale_musculi_gastrocnemii` | Kas bölümü, çift | 2658 | Caput laterale musculi gastrocnemii | Lateral head of gastrocnemius |  |  |  |
 | 755 | `caput_mediale_musculi_gastrocnemii` | Kas bölümü, çift | 2659 | Caput mediale musculi gastrocnemii | Medial head of gastrocnemius |  |  |  |
 | 756 | `soleus` | Kas, çift | 2660 | Musculus soleus | Soleus muscle |  |  |  |
@@ -861,10 +861,10 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 765 | `extensor_brevis_hallucis` | Kas, çift | 2670 | Extensor brevis hallucis | Extensor hallucis brevis |  | LA: Musculus extensor hallucis brevis · EN: Extensor hallucis brevis muscle |  |
 | 766 | `extensor_brevis_digitorum` | Kas, çift | 2671 | Extensor brevis digitorum | Extensor digitorum brevis |  | LA: Musculus extensor digitorum brevis · EN: Extensor digitorum brevis muscle |  |
 | 767 | `abductor_hallucis` | Kas, çift | 2672 | Abductor hallucis | Abductor hallucis |  | LA: Musculus abductor hallucis · EN: Abductor hallucis muscle |  |
-| 768 | `flexor_brevis_hallucis` | Kas | 2673 | Flexor brevis hallucis | Flexor hallucis brevis |  | LA: Musculus flexor hallucis brevis · EN: Flexor hallucis brevis muscle |  |
+| 768 | `flexor_brevis_hallucis` | Kas, çift | 2673 | Flexor brevis hallucis | Flexor hallucis brevis |  | LA: Musculus flexor hallucis brevis · EN: Flexor hallucis brevis muscle |  |
 | 769 | `caput_mediale_flexoris_brevis_hallucis` | Kas bölümü, çift | 2674 | Caput mediale flexoris brevis hallucis | Medial head of flexor hallucis brevis |  |  |  |
 | 770 | `caput_laterale_flexoris_brevis_hallucis` | Kas bölümü, çift | 2675 | Caput laterale flexoris brevis hallucis | Lateral head of flexor hallucis brevis |  |  |  |
-| 771 | `adductor_hallucis` | Kas | 2676 | Adductor hallucis | Adductor hallucis |  | LA: Musculus adductor hallucis · EN: Adductor hallucis muscle |  |
+| 771 | `adductor_hallucis` | Kas, çift | 2676 | Adductor hallucis | Adductor hallucis |  | LA: Musculus adductor hallucis · EN: Adductor hallucis muscle |  |
 | 772 | `caput_obliquum_adductoris_hallucis` | Kas bölümü, çift | 2677 | Caput obliquum adductoris hallucis | Oblique head of adductor hallucis |  |  |  |
 | 773 | `caput_transversum_adductoris_hallucis` | Kas bölümü, çift | 2678 | Caput transversum adductoris hallucis | Transverse head of adductor hallucis |  |  |  |
 | 774 | `abductor_digiti_minimi_pedis` | Kas, çift | 2679 | Abductor digiti minimi pedis | Abductor digiti minimi of foot |  | LA: Musculus abductor digiti minimi pedis · EN: Abductor digiti minimi muscle of foot |  |
@@ -970,3 +970,460 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 869 | `retinaculum_fibulare_inferius` | Fasya, çift | 2716 | Retinaculum fibulare inferius | Inferior fibular retinaculum |  | LA: Retinaculum inferius musculorum fibularium; Retinaculum inferius musculorum peroneorum · EN: Inferior peroneal retinaculum |  |
 | 870 | `aponeurosis_plantaris` | Fasya, çift | 2718 | Aponeurosis plantaris | Plantar aponeurosis |  |  |  |
 | 871 | `ligamentum_metatarseum_transversum_superficiale` | Fasya, çift | 2721 | Ligamentum metatarseum transversum superficiale | Superficial transverse metatarsal ligament |  | LA: Ligamentum metatarsale transversum superficiale |  |
+
+## Cor
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 872 | `cor` | Organ | 3932 | Cor | Heart |  |  |  |
+| 873 | `complexus_valvularis_cordis` | Grup | 3973 | Complexus valvularis cordis | Valvular complex of heart |  |  |  |
+| 874 | `valva_atrioventricularis_dextra` | Organ bölümü | 3982 | Valva atrioventricularis dextra | Right atrioventricular valve |  | LA: Valva tricuspidalis · EN: Tricuspid valve |  |
+| 875 | `cuspis_inferior_valvae_atrioventricularis_dextrae` | Organ bölümü | 3985 | Cuspis inferior valvae atrioventricularis dextrae | Inferior leaflet of right atrioventricular valve |  | LA: Cuspis posterior valvae atrioventricularis dextrae · EN: Posterior leaflet of right atrioventricular valve; Posterior cusp of right atrioventricular valve |  |
+| 876 | `cuspis_septalis_valvae_atrioventricularis_dextrae` | Organ bölümü | 3986 | Cuspis septalis valvae atrioventricularis dextrae | Septal leaflet of right atrioventricular valve |  | EN: Septal cusp of right atrioventricular valve |  |
+| 877 | `cuspis_posterior_valvae_atrioventricularis_sinistrae` | Organ bölümü | 3990 | Cuspis posterior valvae atrioventricularis sinistrae | Posterior leaflet of left atrioventricular valve |  | LA: Cuspis muralis valvae atrioventricularis sinistrae · EN: Mural leaflet of left atrioventricular valve; Posterior cusp of left atrioventricular valve |  |
+| 878 | `valva_atrioventricularis_sinistra` | Grup | 3987 | Valva atrioventricularis sinistra | Left atrioventricular valve |  | LA: Valva mitralis · EN: Mitral valve |  |
+| 879 | `radix_aortae` | Organ bölümü | 3992 | Radix aortae | Root of aorta |  | LA: Bulbus aortae · EN: Aortic bulb |  |
+| 880 | `valva_aortae` | Organ bölümü | 3993 | Valva aortae | Aortic valve |  |  |  |
+| 881 | `valvula_coronaria_dextra` | Organ bölümü | 3995 | Valvula coronaria dextra | Right coronary leaflet |  | LA: Valvula semilunaris dextra valvae aortae · EN: Right semilunar leaflet of aortic valve |  |
+| 882 | `valvula_coronaria_sinistra` | Organ bölümü | 3996 | Valvula coronaria sinistra | Left coronary leaflet |  | LA: Valvula semilunaris sinistra valvae aortae · EN: Left semilunar leaflet of aortic valve |  |
+| 883 | `valvula_noncoronaria` | Organ bölümü | 3997 | Valvula noncoronaria | Non-coronary leaflet |  | LA: Valvula semilunaris posterior valvae aortae · EN: Noncoronary leaflet; Posterior semilunar leaflet of aortic valve; Nonadjacent leaflet of aortic valve |  |
+| 884 | `radix_trunci_pulmonalis` | Organ bölümü | 4007 | Radix trunci pulmonalis | Root of pulmonary trunk |  |  |  |
+| 885 | `valva_trunci_pulmonalis` | Organ bölümü | 4008 | Valva trunci pulmonalis | Pulmonary valve |  | EN: Valve of pulmonary trunk |  |
+| 886 | `valvula_semilunaris_dextra_valvae_trunci_pulmonalis` | Organ bölümü | 4010 | Valvula semilunaris dextra valvae trunci pulmonalis | Right semilunar leaflet of pulmonary valve |  | LA: Valvula adjacens dextra valvae trunci pulmonalis · EN: Right adjacent leaflet of pulmonary valve; Right semilunar cusp of pulmonary valve |  |
+| 887 | `valvula_semilunaris_sinistra_valvae_trunci_pulmonalis` | Organ bölümü | 4011 | Valvula semilunaris sinistra valvae trunci pulmonalis | Left semilunar leaflet of pulmonary valve |  | LA: Valvula adjacens sinistra valvae trunci pulmonalis · EN: Left adjacent leaflet of pulmonary valve; Left semilunar cusp of pulmonary valve |  |
+| 888 | `valvula_semilunaris_anterior_valvae_trunci_pulmonalis` | Organ bölümü | 4012 | Valvula semilunaris anterior valvae trunci pulmonalis | Anterior semilunar leaflet of pulmonary valve |  | LA: Valvula nonadjacens valvae trunci pulmonalis · EN: Non-adjacent leaflet of pulmonary valve; Anterior semilunar cusp of pulmonary valve |  |
+| 889 | `atrium_dextrum` | Organ bölümü | 4022 | Atrium dextrum | Right atrium |  |  |  |
+| 890 | `ventriculus_dexter` | Organ bölümü | 4038 | Ventriculus dexter | Right ventricle |  |  |  |
+| 891 | `papillaris_anterior_ventriculi_dextri` | Organ bölümü | 4044 | Musculus papillaris anterior ventriculi dextri | Anterior papillary muscle of right ventricle |  |  |  |
+| 892 | `papillaris_inferior_ventriculi_dextri` | Organ bölümü | 4045 | Musculus papillaris inferior ventriculi dextri | Inferior papillary muscle of right ventricle |  | LA: Musculus papillaris posterior ventriculi dextri · EN: Posterior papillary muscle of right ventricle |  |
+| 893 | `papillaris_septalis_ventriculi_dextri` | Organ bölümü | 4046 | Musculus papillaris septalis ventriculi dextri | Septal papillary muscle of right ventricle |  |  |  |
+| 894 | `atrium_sinistrum` | Organ bölümü | 4054 | Atrium sinistrum | Left atrium |  |  |  |
+| 895 | `ventriculus_sinister` | Organ bölümü | 4062 | Ventriculus sinister | Left ventricle |  |  |  |
+| 896 | `papillaris_inferior_ventriculi_sinistri` | Organ bölümü | 4068 | Musculus papillaris inferior ventriculi sinistri | Inferior papillary muscle of left ventricle |  | LA: Musculus papillaris posterior ventriculi sinistri · EN: Posterior papillary muscle of left ventricle |  |
+
+## Arteriae pulmonales
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 897 | `arteriae_pulmonales` | Grup | 4074 | Arteriae pulmonales | Pulmonary arteries |  |  |  |
+| 898 | `truncus_pulmonalis` | Arter | 4075 | Truncus pulmonalis | Pulmonary trunk |  |  |  |
+| 899 | `bifurcatio_trunci_pulmonalis` | Arter | 4076 | Bifurcatio trunci pulmonalis | Bifurcation of pulmonary trunk |  |  |  |
+| 900 | `arteria_pulmonalis_dextra` | Arter | 4077 | Arteria pulmonalis dextra | Right pulmonary artery |  |  |  |
+| 901 | `arteria_lobaris_superior_pulmonis_dextri` | Arter | 4078 | Arteria lobaris superior pulmonis dextri | Superior lobar artery of right lung |  |  |  |
+| 902 | `arteria_segmentalis_apicalis_pulmonis_dextri` | Arter | 4079 | Arteria segmentalis apicalis pulmonis dextri | Apical segmental artery of right lung |  |  |  |
+| 903 | `arteria_segmentalis_anterior_pulmonis_dextri` | Arter | 4080 | Arteria segmentalis anterior pulmonis dextri | Anterior segmental artery of right lung |  |  |  |
+| 904 | `arteria_segmentalis_posterior_pulmonis_dextri` | Arter | 4081 | Arteria segmentalis posterior pulmonis dextri | Posterior segmental artery of right lung |  |  |  |
+| 905 | `arteria_lobaris_media_pulmonis_dextri` | Arter | 4082 | Arteria lobaris media pulmonis dextri | Middle lobar artery of right lung |  |  |  |
+| 906 | `arteria_segmentalis_medialis_pulmonis_dextri` | Arter | 4083 | Arteria segmentalis medialis pulmonis dextri | Medial segmental artery of right lung |  |  |  |
+| 907 | `arteria_segmentalis_lateralis_pulmonis_dextri` | Arter | 4084 | Arteria segmentalis lateralis pulmonis dextri | Lateral segmental artery of right lung |  |  |  |
+| 908 | `arteria_lobaris_inferior_pulmonis_dextri` | Arter | 4085 | Arteria lobaris inferior pulmonis dextri | Inferior lobar artery of right lung |  |  |  |
+| 909 | `arteria_segmentalis_superior_pulmonis_dextri` | Arter | 4086 | Arteria segmentalis superior pulmonis dextri | Superior segmental artery of right lung |  |  |  |
+| 910 | `arteria_segmentalis_basalis_anterior_pulmonis_dextri` | Arter | 4087 | Arteria segmentalis basalis anterior pulmonis dextri | Anterior basal segmental artery of right lung |  |  |  |
+| 911 | `arteria_segmentalis_basalis_lateralis_pulmonis_dextri` | Arter | 4088 | Arteria segmentalis basalis lateralis pulmonis dextri | Lateral basal segmental artery of right lung |  |  |  |
+| 912 | `arteria_segmentalis_basalis_medialis_pulmonis_dextri` | Arter | 4089 | Arteria segmentalis basalis medialis pulmonis dextri | Medial basal segmental artery of right lung |  |  |  |
+| 913 | `arteria_segmentalis_basalis_posterior_pulmonis_dextri` | Arter | 4090 | Arteria segmentalis basalis posterior pulmonis dextri | Posterior basal segmental artery of right lung |  |  |  |
+| 914 | `arteria_pulmonalis_sinistra` | Arter | 4091 | Arteria pulmonalis sinistra | Left pulmonary artery |  |  |  |
+| 915 | `arteria_lobaris_superior_pulmonis_sinistri` | Arter | 4094 | Arteria lobaris superior pulmonis sinistri | Superior lobar artery of left lung |  |  |  |
+| 916 | `arteria_segmentalis_apicalis_pulmonis_sinistri` | Arter | 4095 | Arteria segmentalis apicalis pulmonis sinistri | Apical segmental artery of left lung |  |  |  |
+| 917 | `arteria_segmentalis_anterior_pulmonis_sinistri` | Arter | 4096 | Arteria segmentalis anterior pulmonis sinistri | Anterior segmental artery of left lung |  |  |  |
+| 918 | `arteria_segmentalis_posterior_pulmonis_sinistri` | Arter | 4097 | Arteria segmentalis posterior pulmonis sinistri | Posterior segmental artery of left lung |  |  |  |
+| 919 | `arteria_lingularis_inferior_pulmonis_sinistri` | Arter | 4099 | Arteria lingularis inferior pulmonis sinistri | Inferior lingular artery of left lung |  | LA: Ramus inferior arteriae lingularis · EN: Ramus inferior of lingular artery |  |
+| 920 | `arteria_lingularis_superior_pulmonis_sinistri` | Arter | 4100 | Arteria lingularis superior pulmonis sinistri | Superior lingular artery of left lung |  | LA: Ramus superior arteriae lingularis · EN: Ramus superior of lingular artery |  |
+| 921 | `arteria_lobaris_inferior_pulmonis_sinistri` | Arter | 4101 | Arteria lobaris inferior pulmonis sinistri | Inferior lobar artery of left lung |  |  |  |
+| 922 | `arteria_segmentalis_superior_pulmonis_sinistri` | Arter | 4102 | Arteria segmentalis superior pulmonis sinistri | Superior segmental artery of left lung |  |  |  |
+| 923 | `arteria_segmentalis_basalis_anterior_pulmonis_sinistri` | Arter | 4103 | Arteria segmentalis basalis anterior pulmonis sinistri | Anterior basal segmental artery of left lung |  |  |  |
+| 924 | `arteria_segmentalis_basalis_lateralis_pulmonis_sinistri` | Arter | 4104 | Arteria segmentalis basalis lateralis pulmonis sinistri | Lateral basal segmental artery of left lung |  |  |  |
+| 925 | `arteria_segmentalis_basalis_medialis_pulmonis_sinistri` | Arter | 4105 | Arteria segmentalis basalis medialis pulmonis sinistri | Medial basal segmental artery of left lung |  |  |  |
+| 926 | `arteria_segmentalis_basalis_posterior_pulmonis_sinistri` | Arter | 4106 | Arteria segmentalis basalis posterior pulmonis sinistri | Posterior basal segmental artery of left lung |  |  |  |
+
+## Arteriae cardiacae
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 927 | `arteriae_cardiacae` | Grup | 4130 | Arteriae cardiacae | Arteries of heart |  | LA: Arteriae cordis · EN: Cardiac arteries |  |
+| 928 | `arteria_coronaria_dextra` | Arter | 4131 | Arteria coronaria dextra | Right coronary artery |  |  |  |
+| 929 | `ramus_inferolateralis_dexter_arteriae_coronariae_dextrae` | Arter | 4141 | Ramus inferolateralis dexter arteriae coronariae dextrae | Right inferolateral branch of right coronary artery |  | LA: Ramus posterolateralis dexter arteriae coronariae dextrae · EN: Right posterolateral branch of right coronary artery |  |
+| 930 | `arteria_coronaria_sinistra` | Arter | 4142 | Arteria coronaria sinistra | Left coronary artery |  |  |  |
+| 931 | `arteria_interventricularis_anterior` | Arter | 4143 | Arteria interventricularis anterior | Anterior interventricular artery |  | LA: Ramus interventricularis anterior arteriae coronariae sinistrae · EN: Anterior interventricular branch of left coronary artery |  |
+| 932 | `rami_septales_arteriae_interventricularis_anterioris` | Arter | 4147 | Rami septales arteriae interventricularis anterioris | Septal branches of anterior interventricular artery |  | LA: Rami interventriculares septales arteriae coronariae sinistrae · EN: Interventricular septal branches of left coronary artery |  |
+| 933 | `arteria_circumflexa_cordis` | Arter | 4148 | Arteria circumflexa cordis | Circumflex artery of heart |  | LA: Ramus circumflexus arteriae coronariae sinistrae · EN: Circumflex branch of left coronary artery |  |
+
+## Arteriae systemicae
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 934 | `arteriae_systemicae` | Grup | 4174 | Arteriae systemicae | Systemic arteries |  |  |  |
+| 935 | `aorta` | Arter, çift | 4175 | Aorta | Aorta |  |  |  |
+| 936 | `aorta_ascendens` | Arter | 4176 | Aorta ascendens | Ascending aorta |  | LA: Pars ascendens aortae |  |
+| 937 | `arcus_aortae` | Arter | 4177 | Arcus aortae | Aortic arch |  | EN: Arch of aorta |  |
+| 938 | `truncus_brachiocephalicus` | Arter | 4179 | Truncus brachiocephalicus | Brachiocephalic trunk |  | EN: Innominate artery |  |
+| 939 | `aorta_thoracica` | Arter | 4186 | Aorta thoracica | Thoracic aorta |  | LA: Pars thoracica aortae · EN: Descending thoracic aorta |  |
+| 940 | `arteriae_intercostales_posteriores` | Arter, çift | 4191 | Arteriae intercostales posteriores | Posterior intercostal arteries |  |  |  |
+| 941 | `arteriae_phrenicae_superiores` | Arter | 4201 | Arteriae phrenicae superiores | Superior phrenic arteries |  |  |  |
+| 942 | `arteria_subcostalis` | Arter, çift | 4202 | Arteria subcostalis | Subcostal artery |  |  |  |
+| 943 | `aorta_abdominalis` | Arter | 4205 | Aorta abdominalis | Abdominal aorta |  | LA: Pars abdominalis aortae |  |
+| 944 | `arteria_phrenica_inferior` | Arter | 4206 | Arteria phrenica inferior | Inferior phrenic artery |  |  |  |
+| 945 | `arteriae_lumbales` | Arter, çift | 4208 | Arteriae lumbales | Lumbar arteries |  |  |  |
+| 946 | `truncus_coeliacus` | Arter | 4211 | Truncus coeliacus | Coeliac trunk |  | EN: Celiac trunk |  |
+| 947 | `arteria_gastrica_sinistra` | Arter | 4212 | Arteria gastrica sinistra | Left gastric artery |  |  |  |
+| 948 | `arteria_hepatica_communis` | Arter | 4214 | Arteria hepatica communis | Common hepatic artery |  |  |  |
+| 949 | `arteria_gastroduodenalis` | Arter | 4215 | Arteria gastroduodenalis | Gastroduodenal artery |  |  |  |
+| 950 | `arteria_hepatica_propria` | Arter | 4227 | Arteria hepatica propria | Proper hepatic artery |  | EN: Hepatic artery proper |  |
+| 951 | `arteria_splenica` | Arter | 4239 | Arteria splenica | Splenic artery |  | LA: Arteria lienalis |  |
+| 952 | `arteria_mesenterica_superior` | Arter | 4252 | Arteria mesenterica superior | Superior mesenteric artery |  |  |  |
+| 953 | `arteria_pancreaticoduodenalis_inferior` | Arter | 4253 | Arteria pancreaticoduodenalis inferior | Inferior pancreaticoduodenal artery |  |  |  |
+| 954 | `arteria_pancreaticoduodenalis_inferior_anterior` | Arter | 4254 | Arteria pancreaticoduodenalis inferior anterior | Anterior inferior pancreaticoduodenal artery |  | LA: Ramus anterior arteriae pancreaticoduodenalis inferioris · EN: Anterior branch of inferior pancreaticoduodenal artery |  |
+| 955 | `arteria_ileocolica` | Arter | 4258 | Arteria ileocolica | Ileocolic artery |  |  |  |
+| 956 | `arteria_appendicularis` | Arter | 4261 | Arteria appendicularis | Appendicular artery |  |  |  |
+| 957 | `ramus_ilealis_arteriae_ileocolicae` | Arter | 4262 | Ramus ilealis arteriae ileocolicae | Ileal branch of ileocolic artery |  |  |  |
+| 958 | `ramus_colicus_arteriae_ileocolicae` | Arter | 4263 | Ramus colicus arteriae ileocolicae | Colic branch of ileocolic artery |  |  |  |
+| 959 | `arteria_colica_dextra` | Arter | 4264 | Arteria colica dextra | Right colic artery |  |  |  |
+| 960 | `arteria_colica_media` | Arter | 4265 | Arteria colica media | Middle colic artery |  |  |  |
+| 961 | `arteria_marginalis_coli` | Arter | 4266 | Arteria marginalis coli | Marginal artery |  | LA: Arteria juxtacolica; Arcus marginalis coli · EN: Juxtacolic artery; Marginal arcade |  |
+| 962 | `arteria_renalis` | Arter, çift | 4269 | Arteria renalis | Renal artery |  |  |  |
+| 963 | `arteria_suprarenalis_inferior` | Arter, çift | 4271 | Arteria suprarenalis inferior | Inferior suprarenal artery |  |  |  |
+| 964 | `ramus_anterior_arteriae_renalis` | Arter, çift | 4272 | Ramus anterior arteriae renalis | Anterior branch of renal artery |  |  |  |
+| 965 | `ramus_posterior_arteriae_renalis` | Arter, çift | 4277 | Ramus posterior arteriae renalis | Posterior branch of renal artery |  |  |  |
+| 966 | `arteriae_intrarenales` | Arter, çift | 4280 | Arteriae intrarenales | Intrarenal arteries |  |  |  |
+| 967 | `arteria_testicularis` | Arter, çift | 4288 | Arteria testicularis | Testicular artery |  | EN: Internal spermatic artery |  |
+| 968 | `arteria_mesenterica_inferior` | Arter | 4291 | Arteria mesenterica inferior | Inferior mesenteric artery |  |  |  |
+| 969 | `arteria_colica_sinistra` | Arter | 4292 | Arteria colica sinistra | Left colic artery |  |  |  |
+| 970 | `ramus_ascendens_arteriae_colicae_sinistrae` | Arter | 4293 | Ramus ascendens arteriae colicae sinistrae | Ascending branch of left colic artery |  | LA: Arteria ascendens · EN: Ascending artery |  |
+| 971 | `ramus_descendens_arteriae_colicae_sinistrae` | Arter | 4294 | Ramus descendens arteriae colicae sinistrae | Descending branch of left colic artery |  |  |  |
+| 972 | `arteriae_sigmoideae` | Arter | 4295 | Arteriae sigmoideae | Sigmoid arteries |  |  |  |
+| 973 | `arteria_anorectalis_superior` | Arter | 4296 | Arteria anorectalis superior | Superior anorectal artery |  | LA: Arteria rectalis superior · EN: Superior rectal artery; Superior hemorrhoidal artery |  |
+| 974 | `bifurcatio_aortae` | Grup | 4297 | Bifurcatio aortae | Aortic bifurcation |  | EN: Bifurcation of aorta |  |
+| 975 | `arteria_sacralis_mediana` | Arter | 4298 | Arteria sacralis mediana | Median sacral artery |  |  |  |
+| 976 | `arteria_iliaca_communis` | Arter, çift | 4301 | Arteria iliaca communis | Common iliac artery |  |  |  |
+| 977 | `arteria_iliaca_interna` | Arter, çift | 4302 | Arteria iliaca interna | Internal iliac artery |  | EN: Hypogastric artery |  |
+| 978 | `divisio_posterior_arteriae_iliacae_internae` | Arter, çift | 4303 | Divisio posterior arteriae iliacae internae | Posterior division of internal iliac artery |  | LA: Truncus posterior arteriae iliacae internae · EN: Posterior trunk of internal iliac artery |  |
+| 979 | `arteria_iliolumbalis` | Arter, çift | 4304 | Arteria iliolumbalis | Iliolumbar artery |  |  |  |
+| 980 | `ramus_lumbalis_arteriae_iliolumbalis` | Arter, çift | 4305 | Ramus lumbalis arteriae iliolumbalis | Lumbar branch of iliolumbar artery |  |  |  |
+| 981 | `ramus_spinalis_arteriae_iliolumbalis` | Arter, çift | 4306 | Ramus spinalis arteriae iliolumbalis | Spinal branch of iliolumbar artery |  |  |  |
+| 982 | `ramus_iliacus_arteriae_iliolumbalis` | Arter, çift | 4307 | Ramus iliacus arteriae iliolumbalis | Iliacus branch of iliolumbar artery |  |  |  |
+| 983 | `arteria_glutea_superior` | Arter, çift | 4310 | Arteria glutea superior | Superior gluteal artery |  |  |  |
+| 984 | `divisio_anterior_arteriae_iliacae_internae` | Arter, çift | 4315 | Divisio anterior arteriae iliacae internae | Anterior division of internal iliac artery |  | LA: Truncus anterior arteriae iliacae internae · EN: Anterior trunk of internal iliac artery |  |
+| 985 | `arteria_obturatoria` | Arter, çift | 4323 | Arteria obturatoria | Obturator artery |  |  |  |
+| 986 | `arteria_pudendalis_interna` | Arter, çift | 4341 | Arteria pudendalis interna | Internal pudendal artery |  |  |  |
+| 987 | `arteria_profunda_penis` | Arter, çift | 4350 | Arteria profunda penis | Deep artery of penis |  |  |  |
+| 988 | `arteria_dorsalis_penis` | Arter, çift | 4354 | Arteria dorsalis penis | Dorsal artery of penis |  |  |  |
+| 989 | `arteria_glutea_inferior` | Arter, çift | 4355 | Arteria glutea inferior | Inferior gluteal artery |  |  |  |
+| 990 | `arteria_iliaca_externa` | Arter, çift | 4357 | Arteria iliaca externa | External iliac artery |  |  |  |
+| 991 | `arteria_epigastrica_inferior` | Arter, çift | 4358 | Arteria epigastrica inferior | Inferior epigastric artery |  |  |  |
+| 992 | `carotis_communis` | Arter, çift | 4366 | Carotis communis | Common carotid artery |  | LA: Arteria carotis communis |  |
+| 993 | `carotis_externa` | Arter, çift | 4369 | Carotis externa | External carotid artery |  | LA: Arteria carotis externa |  |
+| 994 | `arteria_pharyngea_ascendens` | Arter, çift | 4378 | Arteria pharyngea ascendens | Ascending pharyngeal artery |  |  |  |
+| 995 | `arteria_facialis` | Arter, çift | 4388 | Arteria facialis | Facial artery |  | EN: External maxillary artery |  |
+| 996 | `arteria_submentalis` | Arter, çift | 4391 | Arteria submentalis | Submental artery |  |  |  |
+| 997 | `arteria_labialis_inferior` | Arter, çift | 4393 | Arteria labialis inferior | Inferior labial artery |  | EN: Inferior labial branch of facial artery |  |
+| 998 | `arteria_labialis_superior` | Arter, çift | 4394 | Arteria labialis superior | Superior labial artery |  | EN: Superior labial branch of facial artery |  |
+| 999 | `arteria_angularis` | Arter, çift | 4397 | Arteria angularis | Angular artery |  |  |  |
+| 1000 | `arteria_occipitalis` | Arter, çift | 4398 | Arteria occipitalis | Occipital artery |  |  |  |
+| 1001 | `arteria_temporalis_superficialis` | Arter, çift | 4413 | Arteria temporalis superficialis | Superficial temporal artery |  |  |  |
+| 1002 | `arteria_transversa_faciei` | Arter, çift | 4416 | Arteria transversa faciei | Transverse facial artery |  |  |  |
+| 1003 | `ramus_frontalis_arteriae_temporalis_superficialis` | Arter, çift | 4420 | Ramus frontalis arteriae temporalis superficialis | Frontal branch of superficial temporal artery |  |  |  |
+| 1004 | `arteria_maxillaris` | Arter, çift | 4422 | Arteria maxillaris | Maxillary artery |  | EN: Internal maxillary artery |  |
+| 1005 | `arteria_alveolaris_inferior` | Arter, çift | 4426 | Arteria alveolaris inferior | Inferior alveolar artery |  |  |  |
+| 1006 | `ramus_mylohyoideus_arteriae_alveolaris_inferioris` | Arter, çift | 4427 | Ramus mylohyoideus arteriae alveolaris inferioris | Mylohyoid branch of inferior alveolar artery |  |  |  |
+| 1007 | `ramus_mentalis_arteriae_alveolaris_inferioris` | Arter, çift | 4430 | Ramus mentalis arteriae alveolaris inferioris | Mental branch of inferior alveolar artery |  |  |  |
+| 1008 | `arteria_meningea_media` | Arter, çift | 4431 | Arteria meningea media | Middle meningeal artery |  |  |  |
+| 1009 | `ramus_accessorius_arteriae_meningeae_mediae` | Arter, çift | 4432 | Ramus accessorius arteriae meningeae mediae | Accessory branch of middle meningeal artery |  | LA: Ramus meningeus accessorius arteriae meningeae mediae · EN: Pterygomeningeal artery; Accessory meningeal artery |  |
+| 1010 | `arteria_temporalis_profunda_anterior` | Arter, çift | 4440 | Arteria temporalis profunda anterior | Anterior deep temporal artery |  |  |  |
+| 1011 | `arteria_temporalis_profunda_posterior` | Arter, çift | 4441 | Arteria temporalis profunda posterior | Posterior deep temporal artery |  |  |  |
+| 1012 | `arteria_buccalis` | Arter, çift | 4443 | Arteria buccalis | Buccal artery |  |  |  |
+| 1013 | `arteria_alveolaris_superior_posterior` | Arter, çift | 4444 | Arteria alveolaris superior posterior | Posterior superior alveolar artery |  |  |  |
+| 1014 | `arteria_infraorbitalis` | Arter, çift | 4447 | Arteria infraorbitalis | Infra-orbital artery |  | EN: Infraorbital artery |  |
+| 1015 | `arteria_canalis_pterygoidei` | Arter, çift | 4454 | Arteria canalis pterygoidei | Artery of pterygoid canal |  |  |  |
+| 1016 | `arteria_palatina_descendens` | Arter, çift | 4456 | Arteria palatina descendens | Descending palatine artery |  |  |  |
+| 1017 | `arteria_palatina_major` | Arter, çift | 4457 | Arteria palatina major | Greater palatine artery |  |  |  |
+| 1018 | `rami_nasales_laterales_posteriores_arteriae_sphenopalatinae` | Arter, çift | 4461 | Rami nasales laterales posteriores arteriae sphenopalatinae | Posterior lateral nasal branches of sphenopalatine artery |  | LA: Arteriae nasales laterales posteriores · EN: Posterior lateral nasal arteries |  |
+| 1019 | `rami_septales_posteriores_arteriae_sphenopalatinae` | Arter, çift | 4462 | Rami septales posteriores arteriae sphenopalatinae | Posterior septal branches of sphenopalatine artery |  |  |  |
+| 1020 | `carotis_interna` | Arter, çift | 4463 | Carotis interna | Internal carotid artery |  | LA: Arteria carotis interna |  |
+| 1021 | `arteria_ophthalmica` | Arter, çift | 4469 | Arteria ophthalmica | Ophthalmic artery |  |  |  |
+| 1022 | `arteria_centralis_retinae` | Arter, çift | 4470 | Arteria centralis retinae | Central retinal artery |  |  |  |
+| 1023 | `arteria_lacrimalis` | Arter, çift | 4476 | Arteria lacrimalis | Lacrimal artery |  |  |  |
+| 1024 | `arteriae_ciliares_posteriores_breves` | Arter, çift | 4479 | Arteriae ciliares posteriores breves | Short posterior ciliary arteries |  |  |  |
+| 1025 | `arteriae_ciliares_posteriores_longae` | Arter, çift | 4481 | Arteriae ciliares posteriores longae | Long posterior ciliary arteries |  |  |  |
+| 1026 | `arteria_supraorbitalis` | Arter, çift | 4486 | Arteria supraorbitalis | Supra-orbital artery |  | EN: Supraorbital artery |  |
+| 1027 | `arteria_ethmoidea_anterior` | Arter, çift | 4487 | Arteria ethmoidea anterior | Anterior ethmoidal artery |  | LA: Arteria ethmoidalis anterior |  |
+| 1028 | `rami_septales_anteriores_arteriae_ethmoideae_anterioris` | Arter, çift | 4489 | Rami septales anteriores arteriae ethmoideae anterioris | Anterior septal branches of anterior ethmoidal artery |  |  |  |
+| 1029 | `arteria_ethmoidea_posterior` | Arter, çift | 4492 | Arteria ethmoidea posterior | Posterior ethmoidal artery |  | LA: Arteria ethmoidalis posterior |  |
+| 1030 | `rami_septales_arteriae_ethmoideae_posterioris` | Arter, çift | 4494 | Rami septales arteriae ethmoideae posterioris | Septal branches of posterior ethmoidal artery |  |  |  |
+| 1031 | `arteria_supratrochlearis` | Arter, çift | 4499 | Arteria supratrochlearis | Supratrochlear artery |  |  |  |
+| 1032 | `arteria_anterior_cerebri` | Arter, çift | 4502 | Arteria anterior cerebri | Anterior cerebral artery |  | LA: Arteria cerebri anterior; Arteria cerebralis anterior |  |
+| 1033 | `rami_orbitofrontales_arteriae_anterioris_cerebri` | Arter, çift | 4504 | Rami orbitofrontales arteriae anterioris cerebri | Orbitofrontal branches of anterior cerebral artery |  | LA: Arteriae orbitofrontales mediales · EN: Medial orbitofrontal arteries |  |
+| 1034 | `arteria_callosomarginalis` | Arter, çift | 4505 | Arteria callosomarginalis | Callosomarginal artery |  |  |  |
+| 1035 | `rami_frontales_arteriae_callosomarginalis` | Arter, çift | 4506 | Rami frontales arteriae callosomarginalis | Frontal branches of callosomarginal artery |  |  |  |
+| 1036 | `arteria_pericallosa` | Arter, çift | 4507 | Arteria pericallosa | Pericallosal artery |  |  |  |
+| 1037 | `arteria_media_cerebri` | Arter, çift | 4509 | Arteria media cerebri | Middle cerebral artery |  | LA: Arteria cerebri media; Arteria cerebralis media |  |
+| 1038 | `arteriae_centrales_anterolaterales` | Arter, çift | 4510 | Arteriae centrales anterolaterales | Anterolateral central arteries |  | LA: Arteriae lenticulostriatae; Rami centrales anterolaterales arteriae mediae cerebri · EN: Lenticulostriate arteries |  |
+| 1039 | `rami_insulares_arteriae_mediae_cerebri` | Arter, çift | 4512 | Rami insulares arteriae mediae cerebri | Insular branches of middle cerebral artery |  | LA: Arteriae insulares · EN: Insular arteries |  |
+| 1040 | `rami_temporales_arteriae_mediae_cerebri` | Arter, çift | 4513 | Rami temporales arteriae mediae cerebri | Temporal branches of middle cerebral artery |  |  |  |
+| 1041 | `rami_parietales_arteriae_mediae_cerebri` | Arter, çift | 4515 | Rami parietales arteriae mediae cerebri | Parietal branches of middle cerebral artery |  |  |  |
+| 1042 | `rami_frontales_arteriae_mediae_cerebri` | Arter, çift | 4514 | Rami frontales arteriae mediae cerebri | Frontal branches of middle cerebral artery |  |  |  |
+| 1043 | `rami_orbitofrontales_arteriae_mediae_cerebri` | Arter, çift | 4511 | Rami orbitofrontales arteriae mediae cerebri | Orbitofrontal branches of middle cerebral artery |  | LA: Arteriae orbitofrontales laterales · EN: Lateral orbitofrontal arteries |  |
+| 1044 | `circulus_arteriosus_cerebri` | Grup | 4516 | Circulus arteriosus cerebri | Cerebral arterial circle |  |  |  |
+| 1045 | `arteria_communicans_anterior` | Arter | 4517 | Arteria communicans anterior | Anterior communicating artery |  |  |  |
+| 1046 | `arteria_communicans_posterior` | Arter, çift | 4521 | Arteria communicans posterior | Posterior communicating artery |  |  |  |
+| 1047 | `arteriae_medullae_spinalis` | Grup | 4524 | Arteriae medullae spinalis | Arteries of spinal cord |  |  |  |
+| 1048 | `arteria_spinalis_anterior` | Arter | 4525 | Arteria spinalis anterior | Anterior spinal artery |  |  |  |
+| 1049 | `arteria_subclavia` | Arter, çift | 4537 | Arteria subclavia | Subclavian artery |  |  |  |
+| 1050 | `arteria_vertebralis` | Arter, çift | 4538 | Arteria vertebralis | Vertebral artery |  |  |  |
+| 1051 | `arteria_inferior_posterior_cerebelli` | Arter, çift | 4542 | Arteria inferior posterior cerebelli | Posterior inferior cerebellar artery |  | LA: Arteria cerebelli inferior posterior |  |
+| 1052 | `arteria_basilaris` | Arter | 4548 | Arteria basilaris | Basilar artery |  |  |  |
+| 1053 | `arteria_inferior_anterior_cerebelli` | Arter, çift | 4550 | Arteria inferior anterior cerebelli | Anterior inferior cerebellar artery |  | LA: Arteria cerebelli inferior anterior |  |
+| 1054 | `rami_mediales_pontis_arteriae_basilaris` | Arter, çift | 4560 | Rami mediales pontis arteriae basilaris | Medial pontine branches of basilar artery |  | EN: Paramedian pontine branches of basilar artery |  |
+| 1055 | `rami_laterales_pontis_arteriae_basilaris` | Arter, çift | 4561 | Rami laterales pontis arteriae basilaris | Lateral pontine branches of basilar artery |  | EN: Long circumferential pontine branches of basilar artery |  |
+| 1056 | `arteria_superior_cerebelli` | Arter, çift | 4563 | Arteria superior cerebelli | Superior cerebellar artery |  | LA: Arteria cerebelli superior |  |
+| 1057 | `arteria_posterior_cerebri` | Arter, çift | 4565 | Arteria posterior cerebri | Posterior cerebral artery |  | LA: Arteria cerebri posterior; Arteria cerebralis posterior |  |
+| 1058 | `arteria_parietooccipitalis` | Arter, çift | 4571 | Arteria parietooccipitalis | Parieto-occipital artery |  | EN: Parietooccipital artery |  |
+| 1059 | `arteria_occipitalis_lateralis` | Arter, çift | 4572 | Arteria occipitalis lateralis | Lateral occipital artery |  |  |  |
+| 1060 | `arteria_occipitalis_medialis` | Arter, çift | 4574 | Arteria occipitalis medialis | Medial occipital artery |  |  |  |
+| 1061 | `arteria_thoracica_interna` | Arter, çift | 4576 | Arteria thoracica interna | Internal thoracic artery |  | EN: Internal mammary artery |  |
+| 1062 | `arteria_musculophrenica` | Arter, çift | 4587 | Arteria musculophrenica | Musculophrenic artery |  |  |  |
+| 1063 | `arteria_epigastrica_superior` | Arter, çift | 4588 | Arteria epigastrica superior | Superior epigastric artery |  |  |  |
+| 1064 | `truncus_thyreocervicalis` | Arter, çift | 4590 | Truncus thyreocervicalis | Thyrocervical trunk |  | LA: Truncus thyrocervicalis |  |
+| 1065 | `arteria_thyreoidea_inferior` | Arter, çift | 4591 | Arteria thyreoidea inferior | Inferior thyroid artery |  | LA: Arteria thyroidea inferior |  |
+| 1066 | `arteria_suprascapularis` | Arter, çift | 4599 | Arteria suprascapularis | Suprascapular artery |  | EN: Transverse scapular artery |  |
+| 1067 | `arteria_transversa_colli` | Arter, çift | 4601 | Arteria transversa colli | Transverse cervical artery |  | LA: Arteria transversa cervicis |  |
+| 1068 | `ramus_superficialis_arteriae_transversae_colli` | Arter, çift | 4602 | Ramus superficialis arteriae transversae colli | Superficial branch of transverse cervical artery |  | EN: Superficial cervical artery |  |
+| 1069 | `ramus_profundus_arteriae_transversae_colli` | Arter, çift | 4605 | Ramus profundus arteriae transversae colli | Deep branch of transverse cervical artery |  |  |  |
+| 1070 | `truncus_costocervicalis` | Arter, çift | 4607 | Truncus costocervicalis | Costocervical trunk |  |  |  |
+| 1071 | `arteria_cervicalis_profunda` | Arter, çift | 4608 | Arteria cervicalis profunda | Deep cervical artery |  |  |  |
+| 1072 | `arteria_intercostalis_suprema` | Arter, çift | 4609 | Arteria intercostalis suprema | Supreme intercostal artery |  | EN: Highest intercostal artery |  |
+| 1073 | `arteria_intercostalis_posterior_prima` | Arter, çift | 4610 | Arteria intercostalis posterior prima | First posterior intercostal artery |  |  |  |
+| 1074 | `arteria_intercostalis_posterior_secunda` | Arter, çift | 4613 | Arteria intercostalis posterior secunda | Second posterior intercostal artery |  |  |  |
+| 1075 | `arteria_axillaris` | Arter, çift | 4616 | Arteria axillaris | Axillary artery |  |  |  |
+| 1076 | `arteria_thoracoacromialis` | Arter, çift | 4619 | Arteria thoracoacromialis | Thoraco-acromial artery |  | EN: Thoracoacromial artery |  |
+| 1077 | `rami_pectorales_arteriae_thoracoacromialis` | Arter, çift | 4624 | Rami pectorales arteriae thoracoacromialis | Pectoral branches of thoraco-acromial artery |  | EN: Pectoral branches of thoracoacromial artery |  |
+| 1078 | `arteria_thoracica_lateralis` | Arter, çift | 4625 | Arteria thoracica lateralis | Lateral thoracic artery |  |  |  |
+| 1079 | `arteria_subscapularis` | Arter, çift | 4627 | Arteria subscapularis | Subscapular artery |  |  |  |
+| 1080 | `arteria_thoracodorsalis` | Arter, çift | 4628 | Arteria thoracodorsalis | Thoracodorsal artery |  |  |  |
+| 1081 | `arteria_circumflexa_scapulae` | Arter, çift | 4629 | Arteria circumflexa scapulae | Circumflex scapular artery |  |  |  |
+| 1082 | `arteria_circumflexa_anterior_humeri` | Arter, çift | 4630 | Arteria circumflexa anterior humeri | Anterior circumflex humeral artery |  | LA: Arteria circumflexa humeri anterior |  |
+| 1083 | `arteria_circumflexa_posterior_humeri` | Arter, çift | 4631 | Arteria circumflexa posterior humeri | Posterior circumflex humeral artery |  | LA: Arteria circumflexa humeri posterior |  |
+| 1084 | `arteria_brachialis` | Arter, çift | 4632 | Arteria brachialis | Brachial artery |  |  |  |
+| 1085 | `arteria_profunda_brachii` | Arter, çift | 4634 | Arteria profunda brachii | Deep brachial artery |  | LA: Arteria brachii profunda · EN: Profunda brachii artery; Deep artery of arm |  |
+| 1086 | `arteria_collateralis_media` | Arter, çift | 4637 | Arteria collateralis media | Middle collateral artery |  | EN: Posterior branch of deep brachial artery |  |
+| 1087 | `arteria_collateralis_radialis` | Arter, çift | 4638 | Arteria collateralis radialis | Radial collateral artery |  | EN: Anterior branch of deep brachial artery |  |
+| 1088 | `arteria_collateralis_ulnaris_superior` | Arter, çift | 4639 | Arteria collateralis ulnaris superior | Superior ulnar collateral artery |  |  |  |
+| 1089 | `arteria_collateralis_ulnaris_inferior` | Arter, çift | 4640 | Arteria collateralis ulnaris inferior | Inferior ulnar collateral artery |  |  |  |
+| 1090 | `arteria_radialis` | Arter, çift | 4641 | Arteria radialis | Radial artery |  |  |  |
+| 1091 | `ramus_carpeus_palmaris_arteriae_radialis` | Arter, çift | 4644 | Ramus carpeus palmaris arteriae radialis | Palmar carpal branch of radial artery |  | LA: Ramus carpalis palmaris arteriae radialis |  |
+| 1092 | `rete_dorsale_carpi` | Arter, çift | 4647 | Rete dorsale carpi | Dorsal carpal anastomosis |  | LA: Rete carpale dorsale · EN: Dorsal carpal network |  |
+| 1093 | `arteriae_metacarpeae_dorsales` | Arter, çift | 4648 | Arteriae metacarpeae dorsales | Dorsal metacarpal arteries |  | LA: Arteriae metacarpales dorsales |  |
+| 1094 | `arteriae_digitales_dorsales_manus` | Arter, çift | 4649 | Arteriae digitales dorsales manus | Dorsal digital arteries of hand |  |  |  |
+| 1095 | `arcus_palmaris_profundus` | Arter, çift | 4652 | Arcus palmaris profundus | Deep palmar arch |  |  |  |
+| 1096 | `arteriae_metacarpeae_palmares` | Arter, çift | 4653 | Arteriae metacarpeae palmares | Palmar metacarpal arteries |  | LA: Arteriae metacarpales palmares |  |
+| 1097 | `arteria_ulnaris` | Arter, çift | 4655 | Arteria ulnaris | Ulnar artery |  |  |  |
+| 1098 | `arteria_recurrens_ulnaris` | Arter, çift | 4656 | Arteria recurrens ulnaris | Ulnar recurrent artery |  |  |  |
+| 1099 | `arteria_interossea_communis` | Arter, çift | 4661 | Arteria interossea communis | Common interosseous artery |  |  |  |
+| 1100 | `arteria_interossea_posterior` | Arter, çift | 4665 | Arteria interossea posterior | Posterior interosseous artery |  |  |  |
+| 1101 | `arteria_interossea_recurrens` | Arter, çift | 4666 | Arteria interossea recurrens | Recurrent interosseous artery |  |  |  |
+| 1102 | `ramus_carpeus_dorsalis_arteriae_ulnaris` | Arter, çift | 4668 | Ramus carpeus dorsalis arteriae ulnaris | Dorsal carpal branch of ulnar artery |  | LA: Ramus carpalis dorsalis arteriae ulnaris |  |
+| 1103 | `arcus_palmaris_superficialis` | Arter, çift | 4671 | Arcus palmaris superficialis | Superficial palmar arch |  |  |  |
+| 1104 | `arteriae_digitales_palmares_communes` | Arter, çift | 4672 | Arteriae digitales palmares communes | Common palmar digital arteries |  |  |  |
+| 1105 | `arteriae_digitales_palmares_propriae` | Arter, çift | 4673 | Arteriae digitales palmares propriae | Proper palmar digital arteries |  |  |  |
+| 1106 | `arteria_femoralis` | Arter, çift | 4674 | Arteria femoralis | Femoral artery |  |  |  |
+| 1107 | `arteria_epigastrica_superficialis` | Arter, çift | 4675 | Arteria epigastrica superficialis | Superficial epigastric artery |  |  |  |
+| 1108 | `arteria_pudendalis_externa_superficialis` | Arter, çift | 4677 | Arteria pudendalis externa superficialis | Superficial external pudendal artery |  |  |  |
+| 1109 | `arteria_pudendalis_externa_profunda` | Arter, çift | 4678 | Arteria pudendalis externa profunda | Deep external pudendal artery |  |  |  |
+| 1110 | `arteria_profunda_femoris` | Arter, çift | 4685 | Arteria profunda femoris | Deep femoral artery |  |  |  |
+| 1111 | `arteria_circumflexa_medialis_femoris` | Arter, çift | 4686 | Arteria circumflexa medialis femoris | Medial circumflex femoral artery |  | LA: Arteria circumflexa femoris medialis |  |
+| 1112 | `arteria_circumflexa_lateralis_femoris` | Arter, çift | 4692 | Arteria circumflexa lateralis femoris | Lateral circumflex femoral artery |  | LA: Arteria circumflexa femoris lateralis |  |
+| 1113 | `ramus_descendens_arteriae_circumflexae_lateralis_femoris` | Arter, çift | 4695 | Ramus descendens arteriae circumflexae lateralis femoris | Descending branch of lateral circumflex femoral artery |  |  |  |
+| 1114 | `arteriae_perforantes_femoris` | Arter, çift | 4696 | Arteriae perforantes femoris | Perforating femoral arteries |  |  |  |
+| 1115 | `arteria_poplitea` | Arter, çift | 4699 | Arteria poplitea | Popliteal artery |  |  |  |
+| 1116 | `arteria_superior_lateralis_genus` | Arter, çift | 4700 | Arteria superior lateralis genus | Superior lateral genicular artery |  | LA: Arteria genus superior lateralis |  |
+| 1117 | `arteria_superior_medialis_genus` | Arter, çift | 4701 | Arteria superior medialis genus | Superior medial genicular artery |  | LA: Arteria genus superior medialis |  |
+| 1118 | `arteria_media_genus` | Arter, çift | 4702 | Arteria media genus | Middle genicular artery |  | LA: Arteria genus media |  |
+| 1119 | `arteria_inferior_lateralis_genus` | Arter, çift | 4704 | Arteria inferior lateralis genus | Inferior lateral genicular artery |  | LA: Arteria genus inferior lateralis |  |
+| 1120 | `arteria_inferior_medialis_genus` | Arter, çift | 4705 | Arteria inferior medialis genus | Inferior medial genicular artery |  | LA: Arteria genus inferior medialis |  |
+| 1121 | `rete_patellare` | Arter, çift | 4707 | Rete patellare | Patellar anastomosis |  |  |  |
+| 1122 | `arteria_tibialis_anterior` | Arter, çift | 4708 | Arteria tibialis anterior | Anterior tibial artery |  |  |  |
+| 1123 | `arteria_dorsalis_pedis` | Arter, çift | 4714 | Arteria dorsalis pedis | Dorsalis pedis artery |  | EN: Dorsal artery of foot |  |
+| 1124 | `arteria_tarsea_lateralis` | Arter, çift | 4715 | Arteria tarsea lateralis | Lateral tarsal artery |  | LA: Arteria tarsalis lateralis |  |
+| 1125 | `arteria_arcuata` | Arter, çift | 4717 | Arteria arcuata | Arcuate artery |  |  |  |
+| 1126 | `arteriae_metatarseae_dorsales` | Arter, çift | 4718 | Arteriae metatarseae dorsales | Dorsal metatarsal arteries |  | LA: Arteriae metatarsales dorsales |  |
+| 1127 | `arteriae_digitales_dorsales_pedis` | Arter, çift | 4719 | Arteriae digitales dorsales pedis | Dorsal digital arteries of foot |  |  |  |
+| 1128 | `arteria_plantaris_profunda` | Arter, çift | 4720 | Arteria plantaris profunda | Deep plantar artery |  |  |  |
+| 1129 | `arteria_tibialis_posterior` | Arter, çift | 4721 | Arteria tibialis posterior | Posterior tibial artery |  |  |  |
+| 1130 | `rami_calcanei_arteriae_tibialis_posterioris` | Arter, çift | 4726 | Rami calcanei arteriae tibialis posterioris | Calcaneal branches of posterior tibial artery |  |  |  |
+| 1131 | `arteria_fibularis` | Arter, çift | 4727 | Arteria fibularis | Fibular artery |  | LA: Arteria peronea · EN: Peroneal artery |  |
+| 1132 | `rami_calcanei_arteriae_fibularis` | Arter, çift | 4731 | Rami calcanei arteriae fibularis | Calcaneal branches of fibular artery |  |  |  |
+| 1133 | `arteria_plantaris_medialis` | Arter, çift | 4734 | Arteria plantaris medialis | Medial plantar artery |  |  |  |
+| 1134 | `ramus_superficialis_arteriae_plantaris_medialis` | Arter, çift | 4736 | Ramus superficialis arteriae plantaris medialis | Superficial branch of medial plantar artery |  |  |  |
+| 1135 | `arteria_plantaris_lateralis` | Arter, çift | 4737 | Arteria plantaris lateralis | Lateral plantar artery |  |  |  |
+| 1136 | `arcus_plantaris` | Arter, çift | 4738 | Arcus plantaris | Plantar arch |  | LA: Arcus plantaris profundus · EN: Deep plantar arch |  |
+| 1137 | `arteriae_metatarseae_plantares` | Arter, çift | 4739 | Arteriae metatarseae plantares | Plantar metatarsal arteries |  | LA: Arteriae metatarsales plantares |  |
+| 1138 | `rami_perforantes_arteriarum_metatarsearum_plantarium` | Arter, çift | 4740 | Rami perforantes arteriarum metatarsearum plantarium | Perforating branches of plantar metatarsal arteries |  |  |  |
+| 1139 | `arteriae_digitales_plantares_communes` | Arter, çift | 4741 | Arteriae digitales plantares communes | Common plantar digital arteries |  |  |  |
+| 1140 | `arteriae_digitales_plantares_propriae` | Arter, çift | 4742 | Arteriae digitales plantares propriae | Proper plantar digital arteries |  | EN: Plantar digital arteries proper |  |
+
+## Venae pulmonales
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1141 | `venae_pulmonales` | Grup | 4107 | Venae pulmonales | Pulmonary veins |  |  |  |
+| 1142 | `vena_pulmonalis_dextra_superior` | Ven | 4108 | Vena pulmonalis dextra superior | Right superior pulmonary vein |  |  |  |
+| 1143 | `vena_apicalis_pulmonis_dextri` | Ven | 4109 | Vena apicalis pulmonis dextri | Apical vein of right lung |  |  |  |
+| 1144 | `vena_anterior_pulmonis_dextri` | Ven | 4110 | Vena anterior pulmonis dextri | Anterior vein of right lung |  |  |  |
+| 1145 | `vena_posterior_pulmonis_dextri` | Ven | 4111 | Vena posterior pulmonis dextri | Posterior vein of right lung |  |  |  |
+| 1146 | `vena_lateralis_pulmonis_dextri` | Ven | 4113 | Vena lateralis pulmonis dextri | Lateral vein of right lung |  | LA: Pars lateralis venae lobi medii · EN: Lateral part of middle lobe vein |  |
+| 1147 | `vena_medialis_pulmonis_dextri` | Ven | 4114 | Vena medialis pulmonis dextri | Medial vein of right lung |  | LA: Pars medialis venae lobi medii · EN: Medial part of middle lobe vein |  |
+| 1148 | `vena_pulmonalis_dextra_inferior` | Ven | 4115 | Vena pulmonalis dextra inferior | Right inferior pulmonary vein |  |  |  |
+| 1149 | `vena_superior_pulmonis_dextri` | Ven | 4116 | Vena superior pulmonis dextri | Superior vein of right lung |  |  |  |
+| 1150 | `vena_basalis_superior_pulmonis_dextri` | Ven | 4117 | Vena basalis superior pulmonis dextri | Superior basal vein of right lung |  |  |  |
+| 1151 | `vena_basalis_inferior_pulmonis_dextri` | Ven | 4118 | Vena basalis inferior pulmonis dextri | Inferior basal vein of right lung |  |  |  |
+| 1152 | `vena_pulmonalis_sinistra_superior` | Ven | 4119 | Vena pulmonalis sinistra superior | Left superior pulmonary vein |  |  |  |
+| 1153 | `vena_apicoposterior_pulmonis_sinistri` | Ven | 4120 | Vena apicoposterior pulmonis sinistri | Apicoposterior vein of left lung |  |  |  |
+| 1154 | `vena_anterior_pulmonis_sinistri` | Ven | 4121 | Vena anterior pulmonis sinistri | Anterior vein of left lung |  |  |  |
+| 1155 | `vena_lingularis_pulmonis_sinistri` | Ven | 4122 | Vena lingularis pulmonis sinistri | Lingular vein of left lung |  |  |  |
+| 1156 | `vena_lingularis_superior_pulmonis_sinistri` | Ven | 4123 | Vena lingularis superior pulmonis sinistri | Superior lingular vein of left lung |  | LA: Pars superior venae lingularis |  |
+| 1157 | `vena_lingularis_inferior_pulmonis_sinistri` | Ven | 4124 | Vena lingularis inferior pulmonis sinistri | Inferior lingular vein of left lung |  | LA: Pars inferior venae lingularis |  |
+| 1158 | `vena_pulmonalis_sinistra_inferior` | Ven | 4125 | Vena pulmonalis sinistra inferior | Left inferior pulmonary vein |  |  |  |
+| 1159 | `vena_superior_pulmonis_sinistri` | Ven | 4126 | Vena superior pulmonis sinistri | Superior vein of left lung |  |  |  |
+| 1160 | `vena_basalis_superior_pulmonis_sinistri` | Ven | 4127 | Vena basalis superior pulmonis sinistri | Superior basal vein of left lung |  |  |  |
+| 1161 | `vena_basalis_inferior_pulmonis_sinistri` | Ven | 4128 | Vena basalis inferior pulmonis sinistri | Inferior basal vein of left lung |  |  |  |
+
+## Venae cardiacae
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1162 | `venae_cardiacae` | Grup | 4157 | Venae cardiacae | Cardiac veins |  | LA: Venae cordis · EN: Veins of heart |  |
+| 1163 | `sinus_coronarius` | Ven | 4158 | Sinus coronarius | Coronary sinus |  |  |  |
+| 1164 | `vena_magna_cordis` | Ven | 4159 | Vena magna cordis | Great cardiac vein |  | LA: Vena cardiaca magna |  |
+| 1165 | `vena_inferior_ventriculi_sinistri` | Ven | 4162 | Vena inferior ventriculi sinistri | Inferior vein of left ventricle |  | LA: Vena posterior ventriculi sinistri · EN: Posterior vein of left ventricle |  |
+| 1166 | `vena_media_cordis` | Ven | 4165 | Vena media cordis | Middle cardiac vein |  | LA: Vena cardiaca media; Vena interventricularis inferior; Vena interventricularis posterior · EN: Inferior interventricular vein; Posterior interventricular vein |  |
+
+## Venae systemicae
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1167 | `venae_systemicae` | Grup | 4744 | Venae systemicae | Systemic veins |  |  |  |
+| 1168 | `vena_cava_superior` | Ven | 4745 | Vena cava superior | Superior vena cava |  |  |  |
+| 1169 | `vena_azyga` | Ven | 4747 | Vena azyga | Azygos vein |  | LA: Vena azygos |  |
+| 1170 | `vena_intercostalis_superior_dextra` | Ven | 4749 | Vena intercostalis superior dextra | Right superior intercostal vein |  |  |  |
+| 1171 | `vena_phrenica_superior_dextra` | Ven | 4755 | Vena phrenica superior dextra | Right superior phrenic vein |  |  |  |
+| 1172 | `vena_subcostalis_dextra` | Ven | 4756 | Vena subcostalis dextra | Right subcostal vein |  |  |  |
+| 1173 | `vena_lumbalis_ascendens_dextra` | Ven | 4757 | Vena lumbalis ascendens dextra | Right ascending lumbar vein |  |  |  |
+| 1174 | `vena_hemiazyga_accessoria` | Ven | 4758 | Vena hemiazyga accessoria | Accessory hemi-azygos vein |  | LA: Vena hemiazygos accessoria · EN: Accessory hemiazygos vein; Superior hemiazygos vein; Superior hemi-azygos vein |  |
+| 1175 | `vena_hemiazyga` | Ven | 4764 | Vena hemiazyga | Hemi-azygos vein |  | LA: Vena hemiazygos · EN: Hemiazygos vein; Inferior hemiazygos vein; Inferior hemi-azygos vein |  |
+| 1176 | `vena_subcostalis_sinistra` | Ven | 4770 | Vena subcostalis sinistra | Left subcostal vein |  |  |  |
+| 1177 | `vena_lumbalis_ascendens_sinistra` | Ven | 4771 | Vena lumbalis ascendens sinistra | Left ascending lumbar vein |  |  |  |
+| 1178 | `vena_brachiocephalica` | Ven, çift | 4772 | Vena brachiocephalica | Brachiocephalic vein |  | EN: Innominate vein |  |
+| 1179 | `vena_vertebralis` | Ven, çift | 4780 | Vena vertebralis | Vertebral vein |  |  |  |
+| 1180 | `vena_occipitalis` | Ven, çift | 4781 | Vena occipitalis | Occipital vein |  |  |  |
+| 1181 | `venae_thoracicae_internae` | Ven, çift | 4786 | Venae thoracicae internae | Internal thoracic veins |  |  |  |
+| 1182 | `venae_epigastricae_superiores` | Ven, çift | 4787 | Venae epigastricae superiores | Superior epigastric veins |  |  |  |
+| 1183 | `venae_musculophrenicae` | Ven, çift | 4789 | Venae musculophrenicae | Musculophrenic veins |  |  |  |
+| 1184 | `vena_intercostalis_superior_sinistra` | Ven | 4798 | Vena intercostalis superior sinistra | Left superior intercostal vein |  |  |  |
+| 1185 | `vena_jugularis_interna` | Ven, çift | 4800 | Vena jugularis interna | Internal jugular vein |  |  |  |
+| 1186 | `vena_lingualis` | Ven, çift | 4807 | Vena lingualis | Lingual vein |  |  |  |
+| 1187 | `vena_thyreoidea_superior` | Ven, çift | 4812 | Vena thyreoidea superior | Superior thyroid vein |  | LA: Vena thyroidea superior |  |
+| 1188 | `vena_facialis_communis` | Ven, çift | 4816 | Vena facialis communis | Common facial vein |  |  |  |
+| 1189 | `vena_facialis` | Ven, çift | 4817 | Vena facialis | Facial vein |  |  |  |
+| 1190 | `vena_angularis` | Ven, çift | 4818 | Vena angularis | Angular vein |  |  |  |
+| 1191 | `vena_labialis_superior` | Ven, çift | 4824 | Vena labialis superior | Superior labial vein |  |  |  |
+| 1192 | `venae_labiales_inferiores` | Ven, çift | 4825 | Venae labiales inferiores | Inferior labial veins |  |  |  |
+| 1193 | `vena_submentalis` | Ven, çift | 4829 | Vena submentalis | Submental vein |  |  |  |
+| 1194 | `divisio_anterior_venae_retromandibularis` | Ven, çift | 4830 | Divisio anterior venae retromandibularis | Anterior division of retromandibular vein |  |  |  |
+| 1195 | `vena_retromandibularis` | Ven, çift | 4831 | Vena retromandibularis | Retromandibular vein |  |  |  |
+| 1196 | `venae_temporales_superficiales` | Ven, çift | 4832 | Venae temporales superficiales | Superficial temporal veins |  |  |  |
+| 1197 | `venae_maxillares` | Ven, çift | 4835 | Venae maxillares | Maxillary veins |  |  |  |
+| 1198 | `venae_craniales` | Grup | 4845 | Venae craniales | Cranial veins |  |  |  |
+| 1199 | `sinus_venosi_durales` | Grup | 4846 | Sinus venosi durales | Dural venous sinuses |  | LA: Sinus durae matris |  |
+| 1200 | `sinus_sigmoideus` | Ven, çift | 4847 | Sinus sigmoideus | Sigmoid sinus |  |  |  |
+| 1201 | `sinus_transversus` | Ven, çift | 4849 | Sinus transversus | Transverse sinus |  |  |  |
+| 1202 | `sinus_petrosus_superior` | Ven, çift | 4850 | Sinus petrosus superior | Superior petrosal sinus |  |  |  |
+| 1203 | `confluens_sinuum` | Grup | 4852 | Confluens sinuum | Confluence of sinuses |  |  |  |
+| 1204 | `sinus_rectus` | Ven | 4853 | Sinus rectus | Straight sinus |  |  |  |
+| 1205 | `sinus_sagittalis_inferior` | Ven | 4854 | Sinus sagittalis inferior | Inferior sagittal sinus |  |  |  |
+| 1206 | `sinus_occipitalis` | Ven | 4855 | Sinus occipitalis | Occipital sinus |  |  |  |
+| 1207 | `sinus_sagittalis_superior` | Ven | 4856 | Sinus sagittalis superior | Superior sagittal sinus |  |  |  |
+| 1208 | `sinus_petrosus_inferior` | Ven, çift | 4858 | Sinus petrosus inferior | Inferior petrosal sinus |  |  |  |
+| 1209 | `sinus_cavernosus` | Ven, çift | 4860 | Sinus cavernosus | Cavernous sinus |  |  |  |
+| 1210 | `plexus_venosus_basilaris` | Ven | 4866 | Plexus venosus basilaris | Basilar venous plexus |  | LA: Plexus basilaris · EN: Basilar plexus |  |
+| 1211 | `sinus_intercavernosus_anterior` | Ven | 4863 | Sinus intercavernosus anterior | Anterior intercavernous sinus |  |  |  |
+| 1212 | `sinus_intercavernosus_posterior` | Ven | 4864 | Sinus intercavernosus posterior | Posterior intercavernous sinus |  |  |  |
+| 1213 | `venae_orbitales` | Grup | 4886 | Venae orbitales | Orbital veins |  |  |  |
+| 1214 | `vena_ophthalmica_superior` | Ven, çift | 4887 | Vena ophthalmica superior | Superior ophthalmic vein |  |  |  |
+| 1215 | `vena_ophthalmica_inferior` | Ven, çift | 4900 | Vena ophthalmica inferior | Inferior ophthalmic vein |  |  |  |
+| 1216 | `vena_subclavia` | Ven, çift | 4953 | Vena subclavia | Subclavian vein |  |  |  |
+| 1217 | `vena_jugularis_externa` | Ven, çift | 4956 | Vena jugularis externa | External jugular vein |  |  |  |
+| 1218 | `divisio_posterior_venae_retromandibularis` | Ven, çift | 4957 | Divisio posterior venae retromandibularis | Posterior division of retromandibular vein |  |  |  |
+| 1219 | `vena_auricularis_posterior` | Ven, çift | 4958 | Vena auricularis posterior | Posterior auricular vein |  |  |  |
+| 1220 | `vena_jugularis_anterior` | Ven, çift | 4959 | Vena jugularis anterior | Anterior jugular vein |  |  |  |
+| 1221 | `vena_suprascapularis` | Ven, çift | 4961 | Vena suprascapularis | Suprascapular vein |  | EN: Transverse scapular vein |  |
+| 1222 | `vena_axillaris` | Ven, çift | 4963 | Vena axillaris | Axillary vein |  |  |  |
+| 1223 | `vena_cephalica` | Ven, çift | 4964 | Vena cephalica | Cephalic vein |  |  |  |
+| 1224 | `rete_venosum_dorsale_manus` | Ven, çift | 4967 | Rete venosum dorsale manus | Dorsal venous network of hand |  |  |  |
+| 1225 | `venae_digitales_dorsales_manus` | Ven, çift | 4970 | Venae digitales dorsales manus | Dorsal digital veins of hand |  |  |  |
+| 1226 | `vena_thoracica_lateralis` | Ven, çift | 4971 | Vena thoracica lateralis | Lateral thoracic vein |  |  |  |
+| 1227 | `vena_subscapularis` | Ven, çift | 4972 | Vena subscapularis | Subscapular vein |  |  |  |
+| 1228 | `vena_circumflexa_scapulae` | Ven, çift | 4973 | Vena circumflexa scapulae | Circumflex scapular vein |  |  |  |
+| 1229 | `vena_thoracodorsalis` | Ven, çift | 4974 | Vena thoracodorsalis | Thoracodorsal vein |  |  |  |
+| 1230 | `vena_circumflexa_posterior_humeri` | Ven, çift | 4975 | Vena circumflexa posterior humeri | Posterior circumflex humeral vein |  | LA: Vena circumflexa humeri posterior |  |
+| 1231 | `vena_circumflexa_anterior_humeri` | Ven, çift | 4976 | Vena circumflexa anterior humeri | Anterior circumflex humeral vein |  | LA: Vena circumflexa humeri anterior |  |
+| 1232 | `vena_basilica` | Ven, çift | 4979 | Vena basilica | Basilic vein |  |  |  |
+| 1233 | `vena_mediana_cubiti` | Ven, çift | 4980 | Vena mediana cubiti | Median cubital vein |  |  |  |
+| 1234 | `vena_mediana_antebrachii` | Ven, çift | 4981 | Vena mediana antebrachii | Median antebrachial vein |  | EN: Median vein of forearm |  |
+| 1235 | `venae_brachiales` | Ven, çift | 4982 | Venae brachiales | Brachial veins |  |  |  |
+| 1236 | `venae_ulnares` | Ven, çift | 4985 | Venae ulnares | Ulnar veins |  |  |  |
+| 1237 | `arcus_venosus_palmaris_superficialis` | Ven, çift | 4986 | Arcus venosus palmaris superficialis | Superficial venous palmar arch |  |  |  |
+| 1238 | `venae_digitales_palmares` | Ven, çift | 4987 | Venae digitales palmares | Palmar digital veins |  |  |  |
+| 1239 | `venae_radiales` | Ven, çift | 4988 | Venae radiales | Radial veins |  |  |  |
+| 1240 | `arcus_venosus_palmaris_profundus` | Ven, çift | 4989 | Arcus venosus palmaris profundus | Deep venous palmar arch |  |  |  |
+| 1241 | `vena_cava_inferior` | Ven | 4991 | Vena cava inferior | Inferior vena cava |  |  |  |
+| 1242 | `venae_lumbales` | Ven, çift | 4993 | Venae lumbales | Lumbar veins |  |  |  |
+| 1243 | `vena_renalis_dextra` | Ven | 5000 | Vena renalis dextra | Right renal vein |  |  |  |
+| 1244 | `venae_intrarenales_renis_dextri` | Ven | 5002 | Venae intrarenales renis dextri | Intrarenal veins of right kidney |  |  |  |
+| 1245 | `vena_renalis_sinistra` | Ven | 5006 | Vena renalis sinistra | Left renal vein |  |  |  |
+| 1246 | `venae_intrarenales_renis_sinistri` | Ven | 5008 | Venae intrarenales renis sinistri | Intrarenal veins of left kidney |  |  |  |
+| 1247 | `vena_testicularis_sinistra` | Ven | 5015 | Vena testicularis sinistra | Left testicular vein |  |  |  |
+| 1248 | `vena_testicularis_dextra` | Ven | 5018 | Vena testicularis dextra | Right testicular vein |  |  |  |
+| 1249 | `vena_iliaca_communis` | Ven, çift | 5021 | Vena iliaca communis | Common iliac vein |  |  |  |
+| 1250 | `vena_iliolumbalis` | Ven, çift | 5023 | Vena iliolumbalis | Iliolumbar vein |  |  |  |
+| 1251 | `vena_iliaca_interna` | Ven, çift | 5024 | Vena iliaca interna | Internal iliac vein |  | EN: Hypogastric vein |  |
+| 1252 | `venae_gluteae_superiores` | Ven, çift | 5025 | Venae gluteae superiores | Superior gluteal veins |  |  |  |
+| 1253 | `venae_gluteae_inferiores` | Ven, çift | 5026 | Venae gluteae inferiores | Inferior gluteal veins |  |  |  |
+| 1254 | `venae_sacrales_laterales` | Ven, çift | 5028 | Venae sacrales laterales | Lateral sacral veins |  |  |  |
+| 1255 | `vena_pudendalis_interna` | Ven, çift | 5032 | Vena pudendalis interna | Internal pudendal vein |  |  |  |
+| 1256 | `vena_dorsalis_profunda_penis` | Ven | 5044 | Vena dorsalis profunda penis | Deep dorsal vein of penis |  | LA: Vena dorsalis penis profunda |  |
+| 1257 | `vena_iliaca_externa` | Ven, çift | 5050 | Vena iliaca externa | External iliac vein |  |  |  |
+| 1258 | `vena_epigastrica_inferior` | Ven, çift | 5051 | Vena epigastrica inferior | Inferior epigastric vein |  |  |  |
+| 1259 | `venae_hepaticae` | Ven | 4994 | Venae hepaticae | Hepatic veins |  |  |  |
+| 1260 | `vena_femoralis` | Ven, çift | 5055 | Vena femoralis | Femoral vein |  |  |  |
+| 1261 | `venae_circumflexae_mediales_femoris` | Ven, çift | 5056 | Venae circumflexae mediales femoris | Medial circumflex femoral veins |  | LA: Venae circumflexae femoris mediales |  |
+| 1262 | `venae_circumflexae_laterales_femoris` | Ven, çift | 5057 | Venae circumflexae laterales femoris | Lateral circumflex femoral veins |  | LA: Venae circumflexae femoris laterales |  |
+| 1263 | `vena_saphena_magna` | Ven, çift | 5058 | Vena saphena magna | Great saphenous vein |  | EN: Long saphenous vein |  |
+| 1264 | `venae_pudendales_externae` | Ven, çift | 5059 | Venae pudendales externae | External pudendal veins |  |  |  |
+| 1265 | `venae_dorsales_superficiales_penis` | Ven | 5063 | Venae dorsales superficiales penis | Superficial dorsal veins of penis |  | LA: Venae dorsales penis superficiales |  |
+| 1266 | `vena_epigastrica_superficialis` | Ven, çift | 5067 | Vena epigastrica superficialis | Superficial epigastric vein |  |  |  |
+| 1267 | `vena_profunda_femoris` | Ven, çift | 5070 | Vena profunda femoris | Deep femoral vein |  | EN: Profunda femoris vein; Deep vein of thigh |  |
+| 1268 | `venae_perforantes` | Ven, çift | 5071 | Venae perforantes | Perforating veins |  |  |  |
+| 1269 | `vena_poplitea` | Ven, çift | 5072 | Vena poplitea | Popliteal vein |  |  |  |
+| 1270 | `venae_geniculares` | Ven, çift | 5074 | Venae geniculares | Genicular veins |  |  |  |
+| 1271 | `venae_tibiales_anteriores` | Ven, çift | 5075 | Venae tibiales anteriores | Anterior tibial veins |  |  |  |
+| 1272 | `venae_tibiales_posteriores` | Ven, çift | 5077 | Venae tibiales posteriores | Posterior tibial veins |  |  |  |
+| 1273 | `venae_fibulares` | Ven, çift | 5078 | Venae fibulares | Fibular veins |  | LA: Venae peroneae · EN: Peroneal veins |  |
+| 1274 | `venae_plantares_mediales` | Ven, çift | 5079 | Venae plantares mediales | Medial plantar veins |  |  |  |
+| 1275 | `venae_plantares_laterales` | Ven, çift | 5081 | Venae plantares laterales | Lateral plantar veins |  |  |  |
+| 1276 | `arcus_venosus_plantaris` | Ven, çift | 5082 | Arcus venosus plantaris | Plantar venous arch |  |  |  |
+| 1277 | `venae_metatarseae_plantares` | Ven, çift | 5083 | Venae metatarseae plantares | Plantar metatarsal veins |  | LA: Venae metatarsales plantares |  |
+| 1278 | `venae_digitales_plantares` | Ven, çift | 5084 | Venae digitales plantares | Plantar digital veins |  |  |  |
+| 1279 | `vena_saphena_parva` | Ven, çift | 5085 | Vena saphena parva | Small saphenous vein |  | EN: Short saphenous vein |  |
+| 1280 | `arcus_venosus_dorsalis_pedis` | Ven, çift | 5088 | Arcus venosus dorsalis pedis | Dorsal venous arch of foot |  |  |  |
+| 1281 | `venae_metatarseae_dorsales` | Ven, çift | 5089 | Venae metatarseae dorsales | Dorsal metatarsal veins |  | LA: Venae metatarsales dorsales |  |
+| 1282 | `venae_digitales_dorsales_pedis` | Ven, çift | 5090 | Venae digitales dorsales pedis | Dorsal digital veins of foot |  |  |  |
+| 1283 | `venae_intercapitulares_pedis` | Ven, çift | 5091 | Venae intercapitulares pedis | Intercapitular veins of foot |  |  |  |
+| 1284 | `vena_portae_hepatis` | Ven | 5092 | Vena portae hepatis | Hepatic portal vein |  |  |  |
+| 1285 | `affluentes_venae_portae_hepatis` | Grup | 5106 | Affluentes venae portae hepatis | Tributaries of hepatic portal vein |  |  |  |
+| 1286 | `vena_mesenterica_superior` | Ven | 5113 | Vena mesenterica superior | Superior mesenteric vein |  |  |  |
+| 1287 | `vena_gastroomentalis_dextra` | Ven | 5116 | Vena gastroomentalis dextra | Right gastro-omental vein |  | LA: Vena gastroepiploica dextra · EN: Right gastroomental vein; Right gastroepiploic vein; Right gastro-epiploic vein |  |
+| 1288 | `vena_colica_dextra` | Ven | 5121 | Vena colica dextra | Right colic vein |  |  |  |
+| 1289 | `vena_colica_media` | Ven | 5122 | Vena colica media | Middle colic vein |  |  |  |
+| 1290 | `vena_splenica` | Ven | 5123 | Vena splenica | Splenic vein |  | LA: Vena lienalis · EN: Lienal vein |  |
+| 1291 | `vena_gastroomentalis_sinistra` | Ven | 5126 | Vena gastroomentalis sinistra | Left gastro-omental vein |  | LA: Vena gastroepiploica sinistra · EN: Left gastroomental vein; Left gastroepiploic vein; Left gastro-epiploic vein |  |
+| 1292 | `vena_mesenterica_inferior` | Ven | 5127 | Vena mesenterica inferior | Inferior mesenteric vein |  |  |  |
+| 1293 | `venae_sigmoideae` | Ven | 5129 | Venae sigmoideae | Sigmoid veins |  |  |  |

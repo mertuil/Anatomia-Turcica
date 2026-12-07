@@ -229,6 +229,30 @@ test('grup kaydı üyelerini kapsar: kapsananYapilar ve kapsananAglar', () => {
   assert.deepEqual(kapsananAglar(femur, cocuklar, 'sag'), ['femur_sag']);
 });
 
+test('damarlarda alt kayıt daldır: modeli olan damar yalnız kendini, grup bütün üyelerini kapsar', () => {
+  const damar = (/** @type {string} */ id, /** @type {Record<string, unknown>} */ ek = {}) =>
+    yapi(id, { la: id }, { tur: 'arter', sistem: 'dolasim', taraf: 'tek', ...ek });
+  const y = [
+    yapi('arteriae', { la: 'Arteriae' }, { tur: 'grup', sistem: 'dolasim', taraf: 'tek' }),
+    damar('aorta', { ust: 'arteriae', model: undefined }), // bölümleri ayrı modellenmiş
+    damar('arcus', { ust: 'aorta' }),
+    damar('pars_descendens', { ust: 'aorta' }),
+    damar('carotis_communis', { ust: 'arcus' }),
+    damar('carotis_interna', { ust: 'carotis_communis' }),
+    yapi('cor', { la: 'Cor' }, { tur: 'organ', sistem: 'dolasim', taraf: 'tek', model: undefined }),
+    yapi('ventriculus', { la: 'Ventriculus' }, { tur: 'organ-bolumu', sistem: 'dolasim', taraf: 'tek', ust: 'cor' }),
+    yapi('papillaris', { la: 'Papillaris' }, { tur: 'organ-bolumu', sistem: 'dolasim', taraf: 'tek', ust: 'ventriculus' }),
+  ];
+  const cocuklar = cocukDizini(y);
+  const kapsanan = (/** @type {string} */ id) => kapsananYapilar(bul(y, id), cocuklar).map((k) => k.id).sort();
+  assert.deepEqual(kapsanan('carotis_communis'), ['carotis_communis']);
+  assert.deepEqual(kapsanan('aorta'), ['arcus', 'pars_descendens']);
+  assert.deepEqual(kapsanan('arteriae'), ['arcus', 'carotis_communis', 'carotis_interna', 'pars_descendens']);
+  // Kalpte alt kayıt parçadır: karıncık papiller kasını kapsar.
+  assert.deepEqual(kapsanan('ventriculus'), ['papillaris', 'ventriculus']);
+  assert.deepEqual(kapsanan('cor'), ['papillaris', 'ventriculus']);
+});
+
 test('iç içe gruplar ve döngü: kapsananYapilar sonlanır, yapıyı bir kez sayar', () => {
   const y = [
     yapi('ust', { la: 'Ust' }, { tur: 'grup', taraf: 'tek', ust: 'alt' }),
@@ -247,6 +271,15 @@ test('yapilariBirlestir: her bireyde bulunmayan yapı işareti (degisken) kayda 
   assert.equal(bul(b, 'femur').degisken, true);
   assert.equal('degisken' in bul(b, 'costa_1'), false);
   assert.equal(yayinGorunumu(bul(b, 'femur')).degisken, true, 'yayın görünümünde de kalır');
+});
+
+test('yapilariBirlestir: yalnız bir cinsiyette bulunan yapı işareti (cinsiyet) kayda taşınır', () => {
+  const { temel } = dosyalar();
+  bul(temel, 'femur').cinsiyet = 'erkek';
+  const b = yapilariBirlestir(temel);
+  assert.equal(bul(b, 'femur').cinsiyet, 'erkek');
+  assert.equal('cinsiyet' in bul(b, 'costa_1'), false);
+  assert.equal(yayinGorunumu(bul(b, 'femur')).cinsiyet, 'erkek', 'yayın görünümünde de kalır');
 });
 
 test('quizAdaylari: yalnız sahnede tıklanabilen yapılar; başlık sorulmaz, bölümlü yapı bölümüyle aday olur', () => {

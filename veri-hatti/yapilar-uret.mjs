@@ -68,12 +68,27 @@ export function parantezsiz(ad) {
   return m ? m[1].trim() : ad;
 }
 
+/** TA2'nin yalnız bir cinsiyette bulunan yapının teriminden sonra bastığı işaretler */
+const CINSIYET_ISARETI = { '♂': 'erkek', '♀': 'kadin' };
+
+/**
+ * Adın sonundaki ♂ ya da ♀ işaretini ayırır. İşaret terimin parçası değildir; TA2 yapının
+ * yalnız erkekte ya da yalnız kadında bulunduğunu böyle gösterir.
+ * @param {string} ad
+ * @returns {{ ad: string, cinsiyet?: string }}
+ */
+export function cinsiyetiAyir(ad) {
+  const m = /^(.*?)\s*([♂♀])$/u.exec(ad.trim());
+  return m ? { ad: m[1], cinsiyet: CINSIYET_ISARETI[/** @type {'♂' | '♀'} */ (m[2])] } : { ad };
+}
+
 /**
  * Doğrulanmış terimler tablosunu yayına girecek biçimiyle okur:
  *   - ta2-dizgi.csv içindeki dizgi düzeltmeleri uygulanır (yayinda boşsa terim atılır);
- *   - değişken yapıların parantezi kaldırılır ve satır "degisken" olarak işaretlenir.
+ *   - değişken yapıların parantezi kaldırılır ve satır "degisken" olarak işaretlenir;
+ *   - adın sonundaki ♂ ya da ♀ işareti atılır ve satıra "cinsiyet" (erkek, kadin) yazılır.
  * ta2-fipat.csv belgede basılanı tutar; fark bu işlevde oluşur.
- * @returns {{ tablo: Map<number, Record<string, string> & { degisken?: string }>, hatalar: string[] }}
+ * @returns {{ tablo: Map<number, Record<string, string> & { degisken?: string, cinsiyet?: string }>, hatalar: string[] }}
  */
 export function fipatTablosu() {
   /** @type {string[]} */
@@ -96,6 +111,10 @@ export function fipatTablosu() {
     }
   }
   for (const t of tablo.values()) {
+    const cinsiyet = cinsiyetiAyir(t.la).cinsiyet;
+    if (cinsiyet) t.cinsiyet = cinsiyet;
+    for (const alan of ['la', 'en', 'en_us']) t[alan] = cinsiyetiAyir(t[alan] ?? '').ad;
+    for (const alan of ['la_esanlam', 'en_esanlam']) t[alan] = listeAyir(t[alan]).map((ad) => cinsiyetiAyir(ad).ad).join('; ');
     if (parantezsiz(t.la) !== t.la) t.degisken = 'evet';
     for (const alan of ['la', 'en', 'en_us']) t[alan] = parantezsiz(t[alan] ?? '');
     for (const alan of ['la_esanlam', 'en_esanlam']) t[alan] = listeAyir(t[alan]).map(parantezsiz).join('; ');
@@ -158,6 +177,7 @@ export function yapilariUret() {
         const en = [...new Set([...listeAyir(f.en_us), ...listeAyir(f.en_esanlam)])].filter((ad) => ad !== f.en);
         if (la.length || en.length) y.esanlam = { ...(la.length ? { la } : {}), ...(en.length ? { en } : {}) };
         if (f.degisken) y.degisken = true;
+        if (f.cinsiyet) y.cinsiyet = f.cinsiyet;
       } else if (z) {
         y.ad = { la: zAnatomyAdi(z.la), en: zAnatomyAdi(z.en) };
       } else {

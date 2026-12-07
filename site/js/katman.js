@@ -56,7 +56,7 @@ export const ALT_KATMANLAR = Object.freeze({
     { id: 'bursa', turler: ['bursa', 'tendon-kilifi'], varsayilan: false },
   ],
   dolasim: [
-    { id: 'kalp', turler: ['organ'] },
+    { id: 'kalp', turler: ['organ', 'organ-bolumu'] },
     { id: 'arter', turler: ['arter'] },
     { id: 'ven', turler: ['ven'] },
   ],

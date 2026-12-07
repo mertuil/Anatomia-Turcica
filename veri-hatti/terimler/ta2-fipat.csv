@@ -797,3 +797,425 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 2764,Vagina communis tendinum musculorum fibularium,Vagina communis tendinum musculorum peroneorum,Common tendon sheath of fibularis muscles,,Common tendon sheath of peroneus muscles,,2,80
 2765,Vagina plantaris tendinis musculi fibularis longi,Vagina plantaris tendinis musculi peronei longi,Plantar tendon sheath of fibularis longus muscle,,Plantar tendon sheath of peroneus longus muscle,,2,80
 2766,Vaginae tendinum digitorum pedis,,Tendon sheaths of toes,,Tendon sheaths of digits of foot,,2,80
+3932,Cor,,Heart,,,Kardia; Cardia,4,5
+3973,Complexus valvularis cordis,,Valvular complex of heart,,,,4,6
+3982,Valva atrioventricularis dextra,Valva tricuspidalis,Right atrioventricular valve,,Tricuspid valve,Valvula tricuspidalis; Right atrioventricular junction,4,6
+3985,Cuspis inferior valvae atrioventricularis dextrae,Cuspis posterior valvae atrioventricularis dextrae,Inferior leaflet of right atrioventricular valve,,Posterior leaflet of right atrioventricular valve; Posterior cusp of right atrioventricular valve,Cuspis dorsalis valvulae tricuspidalis,4,7
+3986,Cuspis septalis valvae atrioventricularis dextrae,,Septal leaflet of right atrioventricular valve,,Septal cusp of right atrioventricular valve,Cuspis medialis valvulae tricuspidalis,4,7
+3987,Valva atrioventricularis sinistra,Valva mitralis,Left atrioventricular valve,,Mitral valve,Valvula bicuspidalis; Valvula mitralis; Left atrioventricular junction; Bicuspid valve,4,7
+3990,Cuspis posterior valvae atrioventricularis sinistrae,Cuspis murale valvae atrioventricularis sinistrae,Posterior leaflet of left atrioventricular valve,,Mural leaflet of left atrioventricular valve; Posterior cusp of left atrioventricular valve,Cuspis dorsalis valvulae bicuspidalis,4,7
+3992,Radix aortae,Bulbus aortae,Root of aorta,,Aortic bulb,,4,7
+3993,Valva aortae,,Aortic valve,,,Valvulae semilunares aortae; Valvulae aortae; Left ventriculoarterial junction,4,7
+3995,Valvula coronaria dextra,Valvula semilunaris dextra valvae aortae,Right coronary leaflet,,Right semilunar leaflet of aortic valve,Velum semilunare ventrale; Right semilunar cusp,4,7
+3996,Valvula coronaria sinistra,Valvula semilunaris sinistra valvae aortae,Left coronary leaflet,,Left semilunar leaflet of aortic valve,Velum semilunare sinistrum; Left semilunar cusp,4,7
+3997,Valvula noncoronaria,Valvula semilunaris posterior valvae aortae,Non-coronary leaflet,Noncoronary leaflet,Posterior semilunar leaflet of aortic valve; Nonadjacent leaflet of aortic valve,Velum semilunare dextrum; Posterior semilunar cusp; Noncoronary cusp,4,7
+4007,Radix trunci pulmonalis,,Root of pulmonary trunk,,,,4,8
+4008,Valva trunci pulmonalis,,Pulmonary valve,,Valve of pulmonary trunk,Valvulae semilunares arteriae pulmonalis; Valvula arteriae pulmonalis; Right ventriculoarterial junction,4,8
+4010,Valvula semilunaris dextra valvae trunci pulmonalis,Valvula adjacens dextra valvae trunci pulmonalis,Right semilunar leaflet of pulmonary valve,,Right adjacent leaflet of pulmonary valve; Right semilunar cusp of pulmonary valve,Velum semilunare dextrum,4,8
+4011,Valvula semilunaris sinistra valvae trunci pulmonalis,Valvula adjacens sinistra valvae trunci pulmonalis,Left semilunar leaflet of pulmonary valve,,Left adjacent leaflet of pulmonary valve; Left semilunar cusp of pulmonary valve,Velum semilunare dorsale,4,8
+4012,Valvula semilunaris anterior valvae trunci pulmonalis,Valvula nonadjacens valvae trunci pulmonalis,Anterior semilunar leaflet of pulmonary valve,,Non-adjacent leaflet of pulmonary valve; Anterior semilunar cusp of pulmonary valve,Velum semilunare sinistrum,4,8
+4022,Atrium dextrum,,Right atrium,,,,4,8
+4038,Ventriculus dexter,,Right ventricle,,,,4,9
+4044,Musculus papillaris anterior ventriculi dextri,,Anterior papillary muscle of right ventricle,,,Musculus papillaris ventralis,4,9
+4045,Musculus papillaris inferior ventriculi dextri,Musculus papillaris posterior ventriculi dextri,Inferior papillary muscle of right ventricle,,Posterior papillary muscle of right ventricle,,4,9
+4046,Musculus papillaris septalis ventriculi dextri,,Septal papillary muscle of right ventricle,,,Septal papillary muscle of the infundibulum; Medial papillary muscle; Conal papillary muscle; Muscle of Lancisi,4,9
+4054,Atrium sinistrum,,Left atrium,,,,4,10
+4062,Ventriculus sinister,,Left ventricle,,,,4,10
+4068,Musculus papillaris inferior ventriculi sinistri,Musculus papillaris posterior ventriculi sinistri,Inferior papillary muscle of left ventricle,,Posterior papillary muscle of left ventricle,Musculus papillaris dexter; Inferoseptal papillary muscle,4,10
+4074,Arteriae pulmonales,,Pulmonary arteries,,,,4,10
+4075,Truncus pulmonalis,,Pulmonary trunk,,,Arteria pulmonalis,4,10
+4076,Bifurcatio trunci pulmonalis,,Bifurcation of pulmonary trunk,,,,4,10
+4077,Arteria pulmonalis dextra,,Right pulmonary artery,,,Ramus dexter arteriae pulmonalis,4,10
+4078,Arteria lobaris superior pulmonis dextri,,Superior lobar artery of right lung,,,,4,10
+4079,Arteria segmentalis apicalis pulmonis dextri,,Apical segmental artery of right lung,,,,4,10
+4080,Arteria segmentalis anterior pulmonis dextri,,Anterior segmental artery of right lung,,,,4,11
+4081,Arteria segmentalis posterior pulmonis dextri,,Posterior segmental artery of right lung,,,,4,11
+4082,Arteria lobaris media pulmonis dextri,,Middle lobar artery of right lung,,,,4,11
+4083,Arteria segmentalis medialis pulmonis dextri,,Medial segmental artery of right lung,,,,4,11
+4084,Arteria segmentalis lateralis pulmonis dextri,,Lateral segmental artery of right lung,,,,4,11
+4085,Arteria lobaris inferior pulmonis dextri,,Inferior lobar artery of right lung,,,,4,11
+4086,Arteria segmentalis superior pulmonis dextri,,Superior segmental artery of right lung,,,,4,11
+4087,Arteria segmentalis basalis anterior pulmonis dextri,,Anterior basal segmental artery of right lung,,,,4,11
+4088,Arteria segmentalis basalis lateralis pulmonis dextri,,Lateral basal segmental artery of right lung,,,,4,11
+4089,Arteria segmentalis basalis medialis pulmonis dextri,,Medial basal segmental artery of right lung,,,,4,11
+4090,Arteria segmentalis basalis posterior pulmonis dextri,,Posterior basal segmental artery of right lung,,,,4,11
+4091,Arteria pulmonalis sinistra,,Left pulmonary artery,,,Ramus sinister arteriae pulmonalis,4,11
+4094,Arteria lobaris superior pulmonis sinistri,,Superior lobar artery of left lung,,,,4,11
+4095,Arteria segmentalis apicalis pulmonis sinistri,,Apical segmental artery of left lung,,,,4,11
+4096,Arteria segmentalis anterior pulmonis sinistri,,Anterior segmental artery of left lung,,,,4,11
+4097,Arteria segmentalis posterior pulmonis sinistri,,Posterior segmental artery of left lung,,,,4,11
+4099,Arteria lingularis inferior pulmonis sinistri,Ramus inferior arteriae lingularis,Inferior lingular artery of left lung,,Ramus inferior of lingular artery,,4,11
+4100,Arteria lingularis superior pulmonis sinistri,Ramus superior arteriae lingularis,Superior lingular artery of left lung,,Ramus superior of lingular artery,,4,11
+4101,Arteria lobaris inferior pulmonis sinistri,,Inferior lobar artery of left lung,,,,4,11
+4102,Arteria segmentalis superior pulmonis sinistri,,Superior segmental artery of left lung,,,,4,11
+4103,Arteria segmentalis basalis anterior pulmonis sinistri,,Anterior basal segmental artery of left lung,,,,4,11
+4104,Arteria segmentalis basalis lateralis pulmonis sinistri,,Lateral basal segmental artery of left lung,,,,4,12
+4105,Arteria segmentalis basalis medialis pulmonis sinistri,,Medial basal segmental artery of left lung,,,,4,12
+4106,Arteria segmentalis basalis posterior pulmonis sinistri,,Posterior basal segmental artery of left lung,,,,4,12
+4107,Venae pulmonales,,Pulmonary veins,,,,4,12
+4108,Vena pulmonalis dextra superior,,Right superior pulmonary vein,,,,4,12
+4109,Vena apicalis pulmonis dextri,,Apical vein of right lung,,,,4,12
+4110,Vena anterior pulmonis dextri,,Anterior vein of right lung,,,,4,12
+4111,Vena posterior pulmonis dextri,,Posterior vein of right lung,,,,4,12
+4113,Vena lateralis pulmonis dextri,Pars lateralis venae lobi medii,Lateral vein of right lung,,Lateral part of middle lobe vein,,4,12
+4114,Vena medialis pulmonis dextri,Pars medialis venae lobi medii,Medial vein of right lung,,Medial part of middle lobe vein,,4,12
+4115,Vena pulmonalis dextra inferior,,Right inferior pulmonary vein,,,,4,12
+4116,Vena superior pulmonis dextri,,Superior vein of right lung,,,,4,12
+4117,Vena basalis superior pulmonis dextri,,Superior basal vein of right lung,,,,4,12
+4118,Vena basalis inferior pulmonis dextri,,Inferior basal vein of right lung,,,,4,12
+4119,Vena pulmonalis sinistra superior,,Left superior pulmonary vein,,,,4,12
+4120,Vena apicoposterior pulmonis sinistri,,Apicoposterior vein of left lung,,,,4,12
+4121,Vena anterior pulmonis sinistri,,Anterior vein of left lung,,,,4,12
+4122,Vena lingularis pulmonis sinistri,,Lingular vein of left lung,,,,4,12
+4123,Vena lingularis superior pulmonis sinistri,Pars superior venae lingularis,Superior lingular vein of left lung,,,,4,12
+4124,Vena lingularis inferior pulmonis sinistri,Pars inferior venae lingularis,Inferior lingular vein of left lung,,,,4,12
+4125,Vena pulmonalis sinistra inferior,,Left inferior pulmonary vein,,,,4,12
+4126,Vena superior pulmonis sinistri,,Superior vein of left lung,,,,4,12
+4127,Vena basalis superior pulmonis sinistri,,Superior basal vein of left lung,,,,4,12
+4128,Vena basalis inferior pulmonis sinistri,,Inferior basal vein of left lung,,,,4,12
+4130,Arteriae cardiacae,Arteriae cordis,Arteries of heart,Cardiac arteries,Arteries of heart,,4,12
+4131,Arteria coronaria dextra,,Right coronary artery,,,Arteria coronaria cordis dextra,4,12
+4141,(Ramus inferolateralis dexter arteriae coronariae dextrae),Ramus posterolateralis dexter arteriae coronariae dextrae,(Right inferolateral branch of right coronary artery),,Right posterolateral branch of right coronary artery,,4,13
+4142,Arteria coronaria sinistra,,Left coronary artery,,,Arteria coronaria cordis sinistra,4,13
+4143,Arteria interventricularis anterior,Ramus interventricularis anterior arteriae coronariae sinistrae,Anterior interventricular artery,,Anterior interventricular branch of left coronary artery,Ramus interventricularis arteriae coronariae sinistrae; Ramus descendens anterior; Left anterior descending artery; Lad,4,13
+4147,Rami septales arteriae interventricularis anterioris,Rami interventriculares septales arteriae coronariae sinistrae,Septal branches of anterior interventricular artery,,Interventricular septal branches of left coronary artery,,4,13
+4148,Arteria circumflexa cordis,Ramus circumflexus arteriae coronariae sinistrae,Circumflex artery of heart,,Circumflex branch of left coronary artery,,4,13
+4157,Venae cardiacae,Venae cordis,Cardiac veins,,Veins of heart,,4,14
+4158,Sinus coronarius,,Coronary sinus,,,,4,14
+4159,Vena magna cordis,Vena cardiaca magna,Great cardiac vein,,,Vena cordis magna,4,14
+4162,Vena inferior ventriculi sinistri,Vena posterior ventriculi sinistri,Inferior vein of left ventricle,,Posterior vein of left ventricle,Vena dorsalis ventriculi sinistri; Venae ventriculi sinistri posteriores,4,14
+4165,Vena media cordis,Vena cardiaca media; Vena interventricularis inferior; Vena interventricularis posterior,Middle cardiac vein,,Inferior interventricular vein; Posterior interventricular vein,Vena cordis media; Vena interventricularis dorsalis cordis,4,14
+4174,Arteriae systemicae,,Systemic arteries,,,,4,14
+4175,Aorta,,Aorta,,,,4,14
+4176,Aorta ascendens,Pars ascendens aortae,Ascending aorta,,,,4,14
+4177,Arcus aortae,,Aortic arch,,Arch of aorta,,4,14
+4179,Truncus brachiocephalicus,,Brachiocephalic trunk,,Innominate artery,Arteria anonyma,4,15
+4186,Aorta thoracica,Pars thoracica aortae,Thoracic aorta,,Descending thoracic aorta,Aorta thoracalis; Aorta thoracica descendens,4,15
+4191,Arteriae intercostales posteriores,,Posterior intercostal arteries,,,Arteriae intercostales,4,15
+4201,Arteriae phrenicae superiores,,Superior phrenic arteries,,,Arteriae phrenicae thoracicae,4,15
+4202,Arteria subcostalis,,Subcostal artery,,,,4,15
+4205,Aorta abdominalis,Pars abdominalis aortae,Abdominal aorta,,,,4,15
+4206,Arteria phrenica inferior,,Inferior phrenic artery,,,Arteria phrenica abdominalis,4,15
+4208,Arteriae lumbales,,Lumbar arteries,,,,4,16
+4211,Truncus coeliacus,,Coeliac trunk,Celiac trunk,,Arteria coelica; Arteria celiaca; Haller's tripus,4,16
+4212,Arteria gastrica sinistra,,Left gastric artery,,,,4,16
+4214,Arteria hepatica communis,,Common hepatic artery,,,Arteria hepatica,4,16
+4215,Arteria gastroduodenalis,,Gastroduodenal artery,,,,4,16
+4227,Arteria hepatica propria,,Proper hepatic artery,,Hepatic artery proper,,4,16
+4239,Arteria splenica,Arteria lienalis,Splenic artery,,,,4,17
+4252,Arteria mesenterica superior,,Superior mesenteric artery,,,Arteria mesenterica cranialis,4,17
+4253,Arteria pancreaticoduodenalis inferior,,Inferior pancreaticoduodenal artery,,,Arteria pancreaticoduodenalis caudalis,4,17
+4254,Arteria pancreaticoduodenalis inferior anterior,Ramus anterior arteriae pancreaticoduodenalis inferioris,Anterior inferior pancreaticoduodenal artery,,Anterior branch of inferior pancreaticoduodenal artery,,4,17
+4258,Arteria ileocolica,,Ileocolic artery,,,Arteria iliocolica,4,17
+4261,Arteria appendicularis,,Appendicular artery,,,,4,17
+4262,Ramus ilealis arteriae ileocolicae,,Ileal branch of ileocolic artery,,,,4,17
+4263,Ramus colicus arteriae ileocolicae,,Colic branch of ileocolic artery,,,,4,17
+4264,Arteria colica dextra,,Right colic artery,,,,4,18
+4265,Arteria colica media,,Middle colic artery,,,,4,18
+4266,Arteria marginalis coli,Arteria juxtacolica; Arcus marginalis coli,Marginal artery,,Juxtacolic artery; Marginal arcade,Marginal artery of Drummond,4,18
+4269,Arteria renalis,,Renal artery,,,,4,18
+4271,Arteria suprarenalis inferior,,Inferior suprarenal artery,,,Rami suprarenales arteriae renalis,4,18
+4272,Ramus anterior arteriae renalis,,Anterior branch of renal artery,,,,4,18
+4277,Ramus posterior arteriae renalis,,Posterior branch of renal artery,,,,4,18
+4280,Arteriae intrarenales,,Intrarenal arteries,,,Arteriae renis,4,18
+4288,Arteria testicularis ♂,,Testicular artery ♂,,Internal spermatic artery,Arteria spermatica interna; Arteria spermatica,4,18
+4291,Arteria mesenterica inferior,,Inferior mesenteric artery,,,Arteria mesenterica caudalis,4,18
+4292,Arteria colica sinistra,,Left colic artery,,,,4,18
+4293,Ramus ascendens arteriae colicae sinistrae,Arteria ascendens,Ascending branch of left colic artery,,Ascending artery,,4,18
+4294,Ramus descendens arteriae colicae sinistrae,,Descending branch of left colic artery,,,,4,18
+4295,Arteriae sigmoideae,,Sigmoid arteries,,,,4,19
+4296,Arteria anorectalis superior,Arteria rectalis superior,Superior anorectal artery,,Superior rectal artery; Superior hemorrhoidal artery,Arteriae haemorrhoidalis superior; Arteria rectalis cranialis,4,19
+4297,Bifurcatio aortae,,Aortic bifurcation,,Bifurcation of aorta,Bifurcation of abdominal aorta,4,19
+4298,Arteria sacralis mediana,,Median sacral artery,,,Arteria sacralis media; Aorta caudalis,4,19
+4301,Arteria iliaca communis,,Common iliac artery,,,Arteria ilica communis,4,19
+4302,Arteria iliaca interna,,Internal iliac artery,,Hypogastric artery,Arteria hypogastrica; Arteria ilica interna,4,19
+4303,Divisio posterior arteriae iliacae internae,Truncus posterior arteriae iliacae internae,Posterior division of internal iliac artery,,Posterior trunk of internal iliac artery,,4,19
+4304,Arteria iliolumbalis,,Iliolumbar artery,,,,4,19
+4305,Ramus lumbalis arteriae iliolumbalis,,Lumbar branch of iliolumbar artery,,,,4,19
+4306,Ramus spinalis arteriae iliolumbalis,,Spinal branch of iliolumbar artery,,,,4,19
+4307,Ramus iliacus arteriae iliolumbalis,,Iliacus branch of iliolumbar artery,,,Ramus ilicus,4,19
+4310,Arteria glutea superior,,Superior gluteal artery,,,Arteria glutaea superior; Arteria glutea cranialis,4,19
+4315,Divisio anterior arteriae iliacae internae,Truncus anterior arteriae iliacae internae,Anterior division of internal iliac artery,,Anterior trunk of internal iliac artery,,4,19
+4323,Arteria obturatoria,,Obturator artery,,,,4,20
+4341,Arteria pudendalis interna,,Internal pudendal artery,,,Arteria pudenda interna,4,20
+4350,Arteria profunda penis ♂,,Deep artery of penis ♂,,,,4,21
+4354,Arteria dorsalis penis ♂,,Dorsal artery of penis ♂,,,,4,21
+4355,Arteria glutea inferior,,Inferior gluteal artery,,,Arteria glutaea inferior; Arteria glutea caudalis,4,21
+4357,Arteria iliaca externa,,External iliac artery,,,Arteria ilica externa,4,21
+4358,Arteria epigastrica inferior,,Inferior epigastric artery,,,Arteria epigastrica caudalis,4,21
+4366,Carotis communis,Arteria carotis communis,Common carotid artery,,,,4,21
+4369,Carotis externa,Arteria carotis externa,External carotid artery,,,,4,21
+4378,Arteria pharyngea ascendens,,Ascending pharyngeal artery,,,Arteria pharyngica ascendens,4,21
+4388,Arteria facialis,,Facial artery,,External maxillary artery,Arteria maxillaris externa,4,22
+4391,Arteria submentalis,,Submental artery,,,,4,22
+4393,Arteria labialis inferior,,Inferior labial artery,,Inferior labial branch of facial artery,Arteria labialis mandibularis,4,22
+4394,Arteria labialis superior,,Superior labial artery,,Superior labial branch of facial artery,Arteria labialis maxillaris,4,22
+4397,Arteria angularis,,Angular artery,,,,4,22
+4398,Arteria occipitalis,,Occipital artery,,,,4,22
+4413,Arteria temporalis superficialis,,Superficial temporal artery,,,,4,23
+4416,Arteria transversa faciei,,Transverse facial artery,,,,4,23
+4420,Ramus frontalis arteriae temporalis superficialis,,Frontal branch of superficial temporal artery,,,,4,23
+4422,Arteria maxillaris,,Maxillary artery,,Internal maxillary artery,Arteria maxillaris interna,4,23
+4426,Arteria alveolaris inferior,,Inferior alveolar artery,,,Arteria alveolaris mandibularis,4,23
+4427,Ramus mylohyoideus arteriae alveolaris inferioris,,Mylohyoid branch of inferior alveolar artery,,,,4,23
+4430,Ramus mentalis arteriae alveolaris inferioris,,Mental branch of inferior alveolar artery,,,Arteria mentalis,4,23
+4431,Arteria meningea media,,Middle meningeal artery,,,Arteria meningica media,4,23
+4432,Ramus accessorius arteriae meningeae mediae,Ramus meningeus accessorius arteriae meningeae mediae,Accessory branch of middle meningeal artery,,Pterygomeningeal artery; Accessory meningeal artery,Ramus meningicus accessorius,4,23
+4440,Arteria temporalis profunda anterior,,Anterior deep temporal artery,,,,4,24
+4441,Arteria temporalis profunda posterior,,Posterior deep temporal artery,,,,4,24
+4443,Arteria buccalis,,Buccal artery,,,Arteria buccinatoria,4,24
+4444,Arteria alveolaris superior posterior,,Posterior superior alveolar artery,,,Arteria alveolaris maxillaris posterior,4,24
+4447,Arteria infraorbitalis,,Infra-orbital artery,Infraorbital artery,,,4,24
+4454,Arteria canalis pterygoidei,,Artery of pterygoid canal,,,Vidian artery; Arteria Vidii,4,24
+4456,Arteria palatina descendens,,Descending palatine artery,,,,4,24
+4457,Arteria palatina major,,Greater palatine artery,,,,4,24
+4461,Rami nasales laterales posteriores arteriae sphenopalatinae,Arteriae nasales laterales posteriores,Posterior lateral nasal branches of sphenopalatine artery,,Posterior lateral nasal arteries,,4,24
+4462,Rami septales posteriores arteriae sphenopalatinae,,Posterior septal branches of sphenopalatine artery,,,Arteriae posteriores septi,4,24
+4463,Carotis interna,Arteria carotis interna,Internal carotid artery,,,See Terminologia Neuroanatomica for more detailed nomenclature of the Internal carotid artery and its branches.,4,24
+4469,Arteria ophthalmica,,Ophthalmic artery,,,See Terminologia Neuroanatomica for more detailed nomenclature of the Ophthalmic artery and its branches.,4,25
+4470,Arteria centralis retinae,,Central retinal artery,,,Zinn's artery,4,25
+4476,Arteria lacrimalis,,Lacrimal artery,,,,4,25
+4479,Arteriae ciliares posteriores breves,,Short posterior ciliary arteries,,,Arteriae chorioideae,4,25
+4481,Arteriae ciliares posteriores longae,,Long posterior ciliary arteries,,,Arteriae iridis,4,25
+4486,Arteria supraorbitalis,,Supra-orbital artery,Supraorbital artery,,Arteria frontalis lateralis,4,25
+4487,Arteria ethmoidea anterior,Arteria ethmoidalis anterior,Anterior ethmoidal artery,,,,4,25
+4489,Rami septales anteriores arteriae ethmoideae anterioris,,Anterior septal branches of anterior ethmoidal artery,,,,4,25
+4492,Arteria ethmoidea posterior,Arteria ethmoidalis posterior,Posterior ethmoidal artery,,,,4,25
+4494,Rami septales arteriae ethmoideae posterioris,,Septal branches of posterior ethmoidal artery,,,,4,25
+4499,Arteria supratrochlearis,,Supratrochlear artery,,,Arteria frontalis; Arteria frontalis medialis,4,26
+4502,Arteria anterior cerebri,Arteria cerebri anterior; Arteria cerebralis anterior,Anterior cerebral artery,,,See Terminologia Neuroanatomica for more detailed nomenclature of the Anterior cerebral artery and its branches.,4,26
+4504,Rami orbitofrontales arteriae anterioris cerebri,Arteriae orbitofrontales mediales,Orbitofrontal branches of anterior cerebral artery,,Medial orbitofrontal arteries,Arteriae frontobasales mediales,4,26
+4505,Arteria callosomarginalis,,Callosomarginal artery,,,,4,26
+4506,Rami frontales arteriae callosomarginalis,,Frontal branches of callosomarginal artery,,,,4,26
+4507,Arteria pericallosa,,Pericallosal artery,,,,4,26
+4509,Arteria media cerebri,Arteria cerebri media; Arteria cerebralis media,Middle cerebral artery,,,Sylvian artery See Terminologia Neuroanatomica for more detailed nomenclature of the Middle cerebral artery and its branches.,4,26
+4510,Arteriae centrales anterolaterales,Arteriae lenticulostriatae; Rami centrales anterolaterales arteriae mediae cerebri,Anterolateral central arteries,,Lenticulostriate arteries,Arteriae thalamostriatae anterolaterales,4,26
+4511,Rami orbitofrontales arteriae mediae cerebri,Arteriae orbitofrontales laterales,Orbitofrontal branches of middle cerebral artery,,Lateral orbitofrontal arteries,Arteriae frontobasales laterales,4,26
+4512,Rami insulares arteriae mediae cerebri,Arteriae insulares,Insular branches of middle cerebral artery,,Insular arteries,,4,26
+4513,Rami temporales arteriae mediae cerebri,,Temporal branches of middle cerebral artery,,,,4,26
+4514,Rami frontales arteriae mediae cerebri,,Frontal branches of middle cerebral artery,,,,4,26
+4515,Rami parietales arteriae mediae cerebri,,Parietal branches of middle cerebral artery,,,,4,26
+4516,Circulus arteriosus cerebri,,Cerebral arterial circle,,,Circle of Willis; Circulus Willisi,4,27
+4517,Arteria communicans anterior,,Anterior communicating artery,,,,4,27
+4521,Arteria communicans posterior,,Posterior communicating artery,,,,4,27
+4524,Arteriae medullae spinalis,,Arteries of spinal cord,,,,4,27
+4525,Arteria spinalis anterior,,Anterior spinal artery,,,Arteria spinalis ventralis,4,27
+4537,Arteria subclavia,,Subclavian artery,,,,4,27
+4538,Arteria vertebralis,,Vertebral artery,,,See Terminologia Neuroanatomica for more detailed nomenclature of the Vertebral artery and its branches.,4,27
+4542,Arteria inferior posterior cerebelli,Arteria cerebelli inferior posterior,Posterior inferior cerebellar artery,,,Arteria cerebellaris inferior posterior; Pica,4,27
+4548,Arteria basilaris,,Basilar artery,,,Arteria basialis See Terminologia Neuroanatomica for more detailed nomenclature of the Basilar artery and its branches.,4,28
+4550,Arteria inferior anterior cerebelli,Arteria cerebelli inferior anterior,Anterior inferior cerebellar artery,,,Arteria cerebellaris inferior anterior; Aica,4,28
+4560,Rami mediales pontis arteriae basilaris,,Medial pontine branches of basilar artery,,Paramedian pontine branches of basilar artery,,4,28
+4561,Rami laterales pontis arteriae basilaris,,Lateral pontine branches of basilar artery,,Long circumferential pontine branches of basilar artery,,4,28
+4563,Arteria superior cerebelli,Arteria cerebelli superior,Superior cerebellar artery,,,Arteria cerebellaris superior; Sca,4,28
+4565,Arteria posterior cerebri,Arteria cerebri posterior; Arteria cerebralis posterior,Posterior cerebral artery,,,See Terminologia Neuroanatomica for more detailed nomenclature of the Posterior cerebral artery and its branches.,4,28
+4571,Arteria parietooccipitalis,,Parieto-occipital artery,Parietooccipital artery,,,4,29
+4572,Arteria occipitalis lateralis,,Lateral occipital artery,,,,4,29
+4574,Arteria occipitalis medialis,,Medial occipital artery,,,,4,29
+4576,Arteria thoracica interna,,Internal thoracic artery,,Internal mammary artery,Arteria mammaria interna,4,29
+4587,Arteria musculophrenica,,Musculophrenic artery,,,,4,29
+4588,Arteria epigastrica superior,,Superior epigastric artery,,,Arteria epigastrica cranialis,4,29
+4590,Truncus thyreocervicalis,Truncus thyrocervicalis,Thyrocervical trunk,,,,4,29
+4591,Arteria thyreoidea inferior,Arteria thyroidea inferior,Inferior thyroid artery,,,Arteria thyreoidea caudalis,4,29
+4599,Arteria suprascapularis,,Suprascapular artery,,Transverse scapular artery,Arteria transversa scapulae,4,30
+4601,Arteria transversa colli,Arteria transversa cervicis,Transverse cervical artery,,,,4,30
+4602,(Ramus superficialis arteriae transversae colli),,(Superficial branch of transverse cervical artery),,Superficial cervical artery,,4,30
+4605,(Ramus profundus arteriae transversae colli),,(Deep branch of transverse cervical artery),,,,4,30
+4607,Truncus costocervicalis,,Costocervical trunk,,,,4,30
+4608,Arteria cervicalis profunda,,Deep cervical artery,,,,4,30
+4609,Arteria intercostalis suprema,,Supreme intercostal artery,,Highest intercostal artery,,4,30
+4610,Arteria intercostalis posterior prima,,First posterior intercostal artery,,,Arteria intercostalis posterior I,4,30
+4613,Arteria intercostalis posterior secunda,,Second posterior intercostal artery,,,Arteria intercostalis posterior II,4,30
+4616,Arteria axillaris,,Axillary artery,,,,4,30
+4619,Arteria thoracoacromialis,,Thoraco-acromial artery,Thoracoacromial artery,,,4,30
+4624,Rami pectorales arteriae thoracoacromialis,,Pectoral branches of thoraco-acromial artery,Pectoral branches of thoracoacromial artery,,,4,30
+4625,Arteria thoracica lateralis,,Lateral thoracic artery,,,Arteria thoracalis lateralis,4,31
+4627,Arteria subscapularis,,Subscapular artery,,,,4,31
+4628,Arteria thoracodorsalis,,Thoracodorsal artery,,,,4,31
+4629,Arteria circumflexa scapulae,,Circumflex scapular artery,,,,4,31
+4630,Arteria circumflexa anterior humeri,Arteria circumflexa humeri anterior,Anterior circumflex humeral artery,,,Arteria circumflexa humeri volaris,4,31
+4631,Arteria circumflexa posterior humeri,Arteria circumflexa humeri posterior,Posterior circumflex humeral artery,,,Arteria circumflexa humeri dorsalis,4,31
+4632,Arteria brachialis,,Brachial artery,,,,4,31
+4634,Arteria profunda brachii,Arteria brachii profunda,Deep brachial artery,,Profunda brachii artery; Deep artery of arm,,4,31
+4637,Arteria collateralis media,,Middle collateral artery,,Posterior branch of deep brachial artery,,4,31
+4638,Arteria collateralis radialis,,Radial collateral artery,,Anterior branch of deep brachial artery,,4,31
+4639,Arteria collateralis ulnaris superior,,Superior ulnar collateral artery,,,Arteria collateralis ulnaris proximalis,4,31
+4640,Arteria collateralis ulnaris inferior,,Inferior ulnar collateral artery,,,Arteria collateralis ulnaris distalis,4,31
+4641,Arteria radialis,,Radial artery,,,,4,31
+4644,Ramus carpeus palmaris arteriae radialis,Ramus carpalis palmaris arteriae radialis,Palmar carpal branch of radial artery,,,Ramus carpeus volaris; Ramus carpicus volaris,4,31
+4647,Rete dorsale carpi,Rete carpale dorsale,Dorsal carpal anastomosis,,Dorsal carpal network,Rete carpi dorsale,4,31
+4648,Arteriae metacarpeae dorsales,Arteriae metacarpales dorsales,Dorsal metacarpal arteries,,,Aa. metacarpicae dorsales,4,31
+4649,Arteriae digitales dorsales manus,,Dorsal digital arteries of hand,,,,4,31
+4652,Arcus palmaris profundus,,Deep palmar arch,,,Arcus volaris profundus,4,31
+4653,Arteriae metacarpeae palmares,Arteriae metacarpales palmares,Palmar metacarpal arteries,,,Arteriae metacarpeae volares; Arteriae metacarpicae volares,4,31
+4655,Arteria ulnaris,,Ulnar artery,,,,4,31
+4656,(Arteria recurrens ulnaris),,(Ulnar recurrent artery),,,,4,31
+4661,Arteria interossea communis,,Common interosseous artery,,,,4,32
+4665,Arteria interossea posterior,,Posterior interosseous artery,,,Arteria interossea dorsalis,4,32
+4666,Arteria interossea recurrens,,Recurrent interosseous artery,,,,4,32
+4668,Ramus carpeus dorsalis arteriae ulnaris,Ramus carpalis dorsalis arteriae ulnaris,Dorsal carpal branch of ulnar artery,,,Ramus carpicus dorsalis,4,32
+4671,Arcus palmaris superficialis,,Superficial palmar arch,,,Arcus volaris superficialis,4,32
+4672,Arteriae digitales palmares communes,,Common palmar digital arteries,,,Arteriae digitales volares communes,4,32
+4673,Arteriae digitales palmares propriae,,Proper palmar digital arteries,,,Arteriae digitales volares propriae,4,32
+4674,Arteria femoralis,,Femoral artery,,,,4,32
+4675,Arteria epigastrica superficialis,,Superficial epigastric artery,,,,4,32
+4677,Arteria pudendalis externa superficialis,,Superficial external pudendal artery,,,Arteria pudenda externa superficialis,4,32
+4678,Arteria pudendalis externa profunda,,Deep external pudendal artery,,,Arteria pudenda externa profunda,4,32
+4685,Arteria profunda femoris,,Deep femoral artery,,,Deep artery of thigh,4,32
+4686,Arteria circumflexa medialis femoris,Arteria circumflexa femoris medialis,Medial circumflex femoral artery,,,Arteria circumflexa femoris tibialis,4,33
+4692,Arteria circumflexa lateralis femoris,Arteria circumflexa femoris lateralis,Lateral circumflex femoral artery,,,Arteria circumflexa femoris fibularis,4,33
+4695,Ramus descendens arteriae circumflexae lateralis femoris,,Descending branch of lateral circumflex femoral artery,,,,4,33
+4696,Arteriae perforantes femoris,,Perforating femoral arteries,,,"Arteriae perforantes prima, secunda et tertia",4,33
+4699,Arteria poplitea,,Popliteal artery,,,,4,33
+4700,Arteria superior lateralis genus,Arteria genus superior lateralis,Superior lateral genicular artery,,,Arteria genu superior lateralis; Arteria genus proximalis fibularis,4,33
+4701,Arteria superior medialis genus,Arteria genus superior medialis,Superior medial genicular artery,,,Arteria genu superior medialis; Arteria genus proximalis tibialis,4,33
+4702,Arteria media genus,Arteria genus media,Middle genicular artery,,,Arteria media genu,4,33
+4704,Arteria inferior lateralis genus,Arteria genus inferior lateralis,Inferior lateral genicular artery,,,Arteria genu inferior lateralis; Arteria genus distalis fibularis,4,33
+4705,Arteria inferior medialis genus,Arteria genus inferior medialis,Inferior medial genicular artery,,,Arteria genu inferior medialis; Arteria genus distalis tibialis,4,33
+4707,Rete patellare,,Patellar anastomosis,,,Rete patellae,4,33
+4708,Arteria tibialis anterior,,Anterior tibial artery,,,,4,33
+4714,Arteria dorsalis pedis,,Dorsalis pedis artery,,Dorsal artery of foot,,4,34
+4715,Arteria tarsea lateralis,Arteria tarsalis lateralis,Lateral tarsal artery,,,Arteria tarsea fibularis,4,34
+4717,Arteria arcuata,,Arcuate artery,,,,4,34
+4718,Arteriae metatarseae dorsales,Arteriae metatarsales dorsales,Dorsal metatarsal arteries,,,,4,34
+4719,Arteriae digitales dorsales pedis,,Dorsal digital arteries of foot,,,,4,34
+4720,Arteria plantaris profunda,,Deep plantar artery,,,Ramus plantaris profunda; Arteria metatarsea perforans,4,34
+4721,Arteria tibialis posterior,,Posterior tibial artery,,,,4,34
+4726,Rami calcanei arteriae tibialis posterioris,,Calcaneal branches of posterior tibial artery,,,Rami calcaneares,4,34
+4727,Arteria fibularis,Arteria peronea,Fibular artery,,Peroneal artery,,4,34
+4731,Rami calcanei arteriae fibularis,,Calcaneal branches of fibular artery,,,Rami calcanei mediales; Rami calcaneares fibulares,4,34
+4734,Arteria plantaris medialis,,Medial plantar artery,,,Arteria plantaris tibialis,4,34
+4736,Ramus superficialis arteriae plantaris medialis,,Superficial branch of medial plantar artery,,,,4,34
+4737,Arteria plantaris lateralis,,Lateral plantar artery,,,Arteria plantaris fibularis,4,34
+4738,Arcus plantaris,Arcus plantaris profundus,Plantar arch,,Deep plantar arch,,4,34
+4739,Arteriae metatarseae plantares,Arteriae metatarsales plantares,Plantar metatarsal arteries,,,,4,34
+4740,Rami perforantes arteriarum metatarsearum plantarium,,Perforating branches of plantar metatarsal arteries,,,,4,34
+4741,Arteriae digitales plantares communes,,Common plantar digital arteries,,,,4,34
+4742,Arteriae digitales plantares propriae,,Proper plantar digital arteries,,Plantar digital arteries proper,,4,34
+4744,Venae systemicae,,Systemic veins,,,,4,35
+4745,Vena cava superior,,Superior vena cava,,,Vena cava cranialis,4,35
+4747,Vena azyga,Vena azygos,Azygos vein,,,Vena thoracica longitudinalis dextra,4,35
+4749,Vena intercostalis superior dextra,,Right superior intercostal vein,,,,4,35
+4755,Vena phrenica superior dextra,,Right superior phrenic vein,,,,4,35
+4756,Vena subcostalis dextra,,Right subcostal vein,,,,4,35
+4757,Vena lumbalis ascendens dextra,,Right ascending lumbar vein,,,,4,35
+4758,Vena hemiazyga accessoria,Vena hemiazygos accessoria,Accessory hemi-azygos vein,Accessory hemiazygos vein,Superior hemiazygos vein; Superior hemi-azygos vein,Vena thoracica longitudinalis sinistra accessoria,4,35
+4764,Vena hemiazyga,Vena hemiazygos,Hemi-azygos vein,Hemiazygos vein,Inferior hemiazygos vein; Inferior hemi-azygos vein,Vena thoracica longitudinalis sinistra,4,35
+4770,Vena subcostalis sinistra,,Left subcostal vein,,,,4,36
+4771,Vena lumbalis ascendens sinistra,,Left ascending lumbar vein,,,,4,36
+4772,Vena brachiocephalica,,Brachiocephalic vein,,Innominate vein,Vena anonyma,4,36
+4780,Vena vertebralis,,Vertebral vein,,,,4,36
+4781,Vena occipitalis,,Occipital vein,,,,4,36
+4786,Venae thoracicae internae,,Internal thoracic veins,,,Vena mammaria interna,4,36
+4787,Venae epigastricae superiores,,Superior epigastric veins,,,Vena epigastrica cranialis,4,36
+4789,Venae musculophrenicae,,Musculophrenic veins,,,,4,36
+4798,Vena intercostalis superior sinistra,,Left superior intercostal vein,,,,4,37
+4800,Vena jugularis interna,,Internal jugular vein,,,,4,37
+4807,Vena lingualis,,Lingual vein,,,,4,37
+4812,Vena thyreoidea superior,Vena thyroidea superior,Superior thyroid vein,,,Vena thyreoidea cranialis,4,37
+4816,Vena facialis communis,,Common facial vein,,,,4,37
+4817,Vena facialis,,Facial vein,,,Vena facialis anterior; Anterior facial vein,4,37
+4818,Vena angularis,,Angular vein,,,,4,37
+4824,Vena labialis superior,,Superior labial vein,,,Vena labialis maxillaris,4,37
+4825,Venae labiales inferiores,,Inferior labial veins,,,Vena labialis mandibularis,4,37
+4829,Vena submentalis,,Submental vein,,,,4,38
+4830,Divisio anterior venae retromandibularis,,Anterior division of retromandibular vein,,,,4,38
+4831,Vena retromandibularis,,Retromandibular vein,,,Vena facialis posterior; Posterior facial vein,4,38
+4832,Venae temporales superficiales,,Superficial temporal veins,,,,4,38
+4835,Venae maxillares,,Maxillary veins,,,,4,38
+4845,Venae craniales,,Cranial veins,,,,4,38
+4846,Sinus venosi durales,Sinus durae matris,Dural venous sinuses,,,,4,38
+4847,Sinus sigmoideus,,Sigmoid sinus,,,Sinus sigmoides,4,38
+4849,Sinus transversus,,Transverse sinus,,,,4,38
+4850,Sinus petrosus superior,,Superior petrosal sinus,,,,4,38
+4852,Confluens sinuum,,Confluence of sinuses,,,Torcular of Herophilus,4,38
+4853,Sinus rectus,,Straight sinus,,,,4,38
+4854,Sinus sagittalis inferior,,Inferior sagittal sinus,,,,4,38
+4855,Sinus occipitalis,,Occipital sinus,,,,4,38
+4856,Sinus sagittalis superior,,Superior sagittal sinus,,,,4,38
+4858,Sinus petrosus inferior,,Inferior petrosal sinus,,,,4,38
+4860,Sinus cavernosus,,Cavernous sinus,,,,4,38
+4863,Sinus intercavernosus anterior,,Anterior intercavernous sinus,,,,4,39
+4864,Sinus intercavernosus posterior,,Posterior intercavernous sinus,,,,4,39
+4866,Plexus venosus basilaris,Plexus basilaris,Basilar venous plexus,,Basilar plexus,Plexus basialis,4,39
+4886,Venae orbitales,,Orbital veins,,,,4,39
+4887,Vena ophthalmica superior,,Superior ophthalmic vein,,,See Terminologia Neuroanatomica for more detailed nomenclature of the Superior ophthalmic vein and its tributaries.,4,39
+4900,Vena ophthalmica inferior,,Inferior ophthalmic vein,,,,4,40
+4953,Vena subclavia,,Subclavian vein,,,,4,41
+4956,Vena jugularis externa,,External jugular vein,,,Vena jugularis superficialis dorsalis,4,41
+4957,Divisio posterior venae retromandibularis,,Posterior division of retromandibular vein,,,,4,41
+4958,Vena auricularis posterior,,Posterior auricular vein,,,Vena retroauricularis,4,41
+4959,Vena jugularis anterior,,Anterior jugular vein,,,Vena jugular superficialis ventralis,4,41
+4961,Vena suprascapularis,,Suprascapular vein,,Transverse scapular vein,Vena transversa scapulae,4,42
+4963,Vena axillaris,,Axillary vein,,,,4,42
+4964,Vena cephalica,,Cephalic vein,,,,4,42
+4967,Rete venosum dorsale manus,,Dorsal venous network of hand,,,,4,42
+4970,Venae digitales dorsales manus,,Dorsal digital veins of hand,,,,4,42
+4971,Vena thoracica lateralis,,Lateral thoracic vein,,,Vena thoracicalis lateralis,4,42
+4972,Vena subscapularis,,Subscapular vein,,,,4,42
+4973,Vena circumflexa scapulae,,Circumflex scapular vein,,,,4,42
+4974,Vena thoracodorsalis,,Thoracodorsal vein,,,,4,42
+4975,Vena circumflexa posterior humeri,Vena circumflexa humeri posterior,Posterior circumflex humeral vein,,,,4,42
+4976,Vena circumflexa anterior humeri,Vena circumflexa humeri anterior,Anterior circumflex humeral vein,,,,4,42
+4979,Vena basilica,,Basilic vein,,,,4,42
+4980,Vena mediana cubiti,,Median cubital vein,,,,4,42
+4981,Vena mediana antebrachii,,Median antebrachial vein,,Median vein of forearm,Vena mediana antibrachii,4,42
+4982,Venae brachiales,,Brachial veins,,,,4,42
+4985,Venae ulnares,,Ulnar veins,,,,4,42
+4986,Arcus venosus palmaris superficialis,,Superficial venous palmar arch,,,Arcus volaris venosus superficialis,4,42
+4987,Venae digitales palmares,,Palmar digital veins,,,Venae digitales volares,4,42
+4988,Venae radiales,,Radial veins,,,,4,42
+4989,Arcus venosus palmaris profundus,,Deep venous palmar arch,,,Arcus volaris venosus profundus,4,42
+4991,Vena cava inferior,,Inferior vena cava,,,,4,42
+4993,Venae lumbales,,Lumbar veins,,,,4,42
+4994,Venae hepaticae,,Hepatic veins,,,,4,42
+5000,Vena renalis dextra,,Right renal vein,,,,4,43
+5002,Venae intrarenales renis dextri,,Intrarenal veins of right kidney,,,Venae renis,4,43
+5006,Vena renalis sinistra,,Left renal vein,,,,4,43
+5008,Venae intrarenales renis sinistri,,Intrarenal veins of left kidney,,,Venae renis,4,43
+5015,Vena testicularis sinistra ♂,,Left testicular vein ♂,,,Vena spermatica sinistra,4,43
+5018,Vena testicularis dextra ♂,,Right testicular vein ♂,,,Vena spermatica dextra,4,43
+5021,Vena iliaca communis,,Common iliac vein,,,Vena ilica communis,4,43
+5023,Vena iliolumbalis,,Iliolumbar vein,,,,4,43
+5024,Vena iliaca interna,,Internal iliac vein,,Hypogastric vein,Vena ilica interna,4,43
+5025,Venae gluteae superiores,,Superior gluteal veins,,,Venae glutaeae superiores; Venae glutaeae craniales,4,43
+5026,Venae gluteae inferiores,,Inferior gluteal veins,,,Venae glutaeae inferiores; Venae glutaeae caudales,4,43
+5028,Venae sacrales laterales,,Lateral sacral veins,,,,4,43
+5032,Vena pudendalis interna,,Internal pudendal vein,,,Vena pudenda interna,4,44
+5044,Vena dorsalis profunda penis ♂,Vena dorsalis penis profunda,Deep dorsal vein of penis ♂,,,Vena dorsalis penis; Vena dorsalis penis subfascialis,4,44
+5050,Vena iliaca externa,,External iliac vein,,,Vena ilica externa,4,44
+5051,Vena epigastrica inferior,,Inferior epigastric vein,,,Vena epigastrica caudalis,4,44
+5055,Vena femoralis,,Femoral vein,,,,4,44
+5056,Venae circumflexae mediales femoris,Venae circumflexae femoris mediales,Medial circumflex femoral veins,,,Venae circumflexae femoris tibiales,4,44
+5057,Venae circumflexae laterales femoris,Venae circumflexae femoris laterales,Lateral circumflex femoral veins,,,Venae circumflexae femoris fibulares,4,44
+5058,Vena saphena magna,,Great saphenous vein,,Long saphenous vein,,4,44
+5059,Venae pudendales externae,,External pudendal veins,,,Venae pudendae externae,4,44
+5063,Venae dorsales superficiales penis ♂,Venae dorsales penis superficiales,Superficial dorsal veins of penis ♂,,,Venae dorsales penis subcutaneae,4,44
+5067,Vena epigastrica superficialis,,Superficial epigastric vein,,,,4,45
+5070,Vena profunda femoris,,Deep femoral vein,,Profunda femoris vein; Deep vein of thigh,,4,45
+5071,Venae perforantes,,Perforating veins,,,,4,45
+5072,Vena poplitea,,Popliteal vein,,,,4,45
+5074,Venae geniculares,,Genicular veins,,,Venae genus,4,45
+5075,Venae tibiales anteriores,,Anterior tibial veins,,,,4,45
+5077,Venae tibiales posteriores,,Posterior tibial veins,,,,4,45
+5078,Venae fibulares,Venae peroneae,Fibular veins,,Peroneal veins,,4,45
+5079,Venae plantares mediales,,Medial plantar veins,,,,4,45
+5081,Venae plantares laterales,,Lateral plantar veins,,,,4,45
+5082,Arcus venosus plantaris,,Plantar venous arch,,,,4,45
+5083,Venae metatarseae plantares,Venae metatarsales plantares,Plantar metatarsal veins,,,,4,45
+5084,Venae digitales plantares,,Plantar digital veins,,,,4,45
+5085,Vena saphena parva,,Small saphenous vein,,Short saphenous vein,,4,45
+5088,Arcus venosus dorsalis pedis,,Dorsal venous arch of foot,,,,4,45
+5089,Venae metatarseae dorsales,Venae metatarsales dorsales,Dorsal metatarsal veins,,,,4,45
+5090,Venae digitales dorsales pedis,,Dorsal digital veins of foot,,,Venae digitales communes pedis,4,45
+5091,Venae intercapitulares pedis,,Intercapitular veins of foot,,,,4,45
+5092,Vena portae hepatis,,Hepatic portal vein,,,,4,45
+5106,Affluentes venae portae hepatis,,Tributaries of hepatic portal vein,,,,4,46
+5113,Vena mesenterica superior,,Superior mesenteric vein,,,Vena mesenterica cranialis,4,46
+5116,Vena gastroomentalis dextra,Vena gastroepiploica dextra,Right gastro-omental vein,Right gastroomental vein,Right gastroepiploic vein; Right gastro-epiploic vein,,4,46
+5121,Vena colica dextra,,Right colic vein,,,,4,46
+5122,Vena colica media,,Middle colic vein,,,,4,46
+5123,Vena splenica,Vena lienalis,Splenic vein,,Lienal vein,,4,46
+5126,Vena gastroomentalis sinistra,Vena gastroepiplocia sinistra,Left gastro-omental vein,Left gastroomental vein,Left gastroepiploic vein; Left gastro-epiploic vein,,4,46
+5127,Vena mesenterica inferior,,Inferior mesenteric vein,,,Vena mesenterica caudalis,4,46
+5129,Venae sigmoideae,,Sigmoid veins,,,,4,46

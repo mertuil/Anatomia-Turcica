@@ -139,9 +139,37 @@ test('kaslar Latince ve İngilizce adlarıyla yayında; bölümleri ayrı modell
   assert.equal(kapsananAglar(/** @type {any} */ (biceps), d.cocuklar).length, 4, 'iki baş, sağ ve sol');
 });
 
+test('damarlar modelleriyle yayında; sağ ve sol adlı damarlar tek yapının iki yanıdır; kalp bölümlerini kapsar', () => {
+  const d = dizinKur(yapilar, false);
+  const damarlar = temel.filter((y) => y.sistem === 'dolasim');
+  assert.ok(damarlar.filter((y) => y.tur === 'arter' && y.model).length >= 150);
+  assert.ok(damarlar.filter((y) => y.tur === 'ven' && y.model).length >= 100);
+  for (const y of damarlar) {
+    assert.ok(d.kimlikten.has(y.id), `${y.id} yayın görünümünde yok`);
+    assert.equal(y.model?.dosya ?? 'dolasim', 'dolasim', y.id);
+    assert.notEqual(y.tur, 'diger', `${y.id}: türü belirlenmemiş`);
+  }
+  // Kaynakta "Right/Left common carotid artery" adlı iki nesne; TA2'de tek terim (4366), iki yanı ayrı ağ.
+  const karotis = /** @type {any} */ (d.gorunur.find((y) => y.ta2 === 4366));
+  assert.equal(karotis?.taraf, 'cift');
+  const sol = kapsananAglar(karotis, d.cocuklar, 'sol');
+  assert.ok(sol.length > 0 && sol.every((ag) => ag.endsWith('_sol')), sol.join(', '));
+  // Cor: modeli yok, odacıklarını ve kapaklarını kapsar.
+  const kalp = /** @type {any} */ (d.gorunur.find((y) => y.ta2 === 3932));
+  assert.ok(kalp && !kalp.model && kalp.tur === 'organ');
+  assert.ok(kapsananAglar(kalp, d.cocuklar).length >= 15);
+  // TA2'nin yalnız erkekte bulunan yapı işareti (♂) addan atılır, kayıtta tutulur.
+  const testis = temel.find((y) => y.ta2 === 4288);
+  assert.equal(testis?.ad?.la, 'Arteria testicularis');
+  assert.equal(testis?.cinsiyet, 'erkek');
+});
+
 test('katmanlar: her ağ tek bir alt katmandadır; ilk açılışta yalnız ilk modeller gerekir', () => {
   const katmanlar = katmanlariKur(temel);
-  assert.deepEqual(katmanlar.map((k) => k.sistem), ['iskelet', 'eklem', 'kas']);
+  assert.deepEqual(katmanlar.map((k) => k.sistem), ['iskelet', 'eklem', 'kas', 'dolasim']);
+  // Dolaşım: kalp (odacıklar, kapaklar), arterler, venler; pulmoner damarlar da arter ve ven alt katmanındadır.
+  const dolasim = katmanlar.find((k) => k.sistem === 'dolasim');
+  assert.deepEqual(dolasim?.altlar.map((a) => a.id), ['dolasim/kalp', 'dolasim/arter', 'dolasim/ven']);
   // Eklemler: kapsüller, bağlar ile zarlar, kıkırdaklar; tanımda sayılmayan türler (nucleus pulposus,
   // yağ yastığı) "diğer" alt katmanına düşer.
   const eklem = katmanlar.find((k) => k.sistem === 'eklem');

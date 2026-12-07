@@ -13,12 +13,14 @@
 //   harf       yalnız büyük-küçük harf, boşluk ya da kısa çizgi farkı
 //   esanlamli  Z-Anatomy, FIPAT satırındaki eş anlamlıyı (ya da ABD İngilizcesini) yazmış
 //   yazim      yazım ya da terim farkı
+// FIPAT adının sonundaki ♂ ya da ♀ işareti karşılaştırmadan önce atılır: terimin
+// parçası değildir, yayında da adda durmaz (yapilar-uret.mjs, cinsiyetiAyir).
 // Tablo elle düzenlenmez; "npm run dogrula" güncel olduğunu denetler.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { csvOku, csvYaz, listeAyir } from './ortak.mjs';
-import { FIPAT_TABLOSU, ZANATOMY_TABLOSU, zAnatomyAdi } from './yapilar-uret.mjs';
+import { FIPAT_TABLOSU, ZANATOMY_TABLOSU, cinsiyetiAyir, zAnatomyAdi } from './yapilar-uret.mjs';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DUZELTME_TABLOSU = 'veri-hatti/terimler/ta2-duzeltme.csv';
@@ -46,6 +48,7 @@ export function farkTuru(z, f, digerleri) {
  */
 export function duzeltmeTablosu() {
   const oku = (/** @type {string} */ yol) => (existsSync(path.join(kok, yol)) ? csvOku(readFileSync(path.join(kok, yol), 'utf8')) : []);
+  const isaretsiz = (/** @type {string} */ ad) => cinsiyetiAyir(ad).ad;
   const fipat = new Map(oku(FIPAT_TABLOSU).map((t) => [Number(t.ta2), t]));
   /** @type {Record<string, string | number>[]} */
   const satirlar = [];
@@ -60,10 +63,12 @@ export function duzeltmeTablosu() {
       continue;
     }
     ortak++;
-    const la = farkTuru(z.la, f.la, listeAyir(f.la_esanlam));
-    if (la) satirlar.push({ ta2, alan: 'la', zanatomy: z.la, fipat: f.la, fark: la });
-    const en = farkTuru(z.en, f.en, [...listeAyir(f.en_us), ...listeAyir(f.en_esanlam)]);
-    if (en) satirlar.push({ ta2, alan: 'en', zanatomy: z.en, fipat: f.en, fark: en });
+    const fLa = isaretsiz(f.la);
+    const fEn = isaretsiz(f.en);
+    const la = farkTuru(z.la, fLa, listeAyir(f.la_esanlam).map(isaretsiz));
+    if (la) satirlar.push({ ta2, alan: 'la', zanatomy: z.la, fipat: fLa, fark: la });
+    const en = farkTuru(z.en, fEn, [...listeAyir(f.en_us), ...listeAyir(f.en_esanlam)].map(isaretsiz));
+    if (en) satirlar.push({ ta2, alan: 'en', zanatomy: z.en, fipat: fEn, fark: en });
   }
   return { satirlar, metin: csvYaz(BASLIKLAR, satirlar), ortak, denetlenmemis };
 }

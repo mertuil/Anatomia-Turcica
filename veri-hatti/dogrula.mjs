@@ -226,6 +226,7 @@ export function tumDenetimler() {
         if (y.ad?.la !== t.la) hatalar.push(`${y.id}: ad.la "${y.ad?.la}", TA2 ${y.ta2} terimi "${t.la}"`);
         if (y.ad?.en !== t.en) hatalar.push(`${y.id}: ad.en "${y.ad?.en}", TA2 ${y.ta2} İngilizcesi "${t.en}"`);
         if ((y.degisken === true) !== Boolean(t.degisken)) hatalar.push(`${y.id}: "degisken" alanı terim tablosuyla uyuşmuyor`);
+        if ((y.cinsiyet ?? '') !== (t.cinsiyet ?? '')) hatalar.push(`${y.id}: "cinsiyet" alanı terim tablosuyla uyuşmuyor`);
       }
     } else if (t) {
       hatalar.push(`${y.id}: TA2 ${y.ta2} terim tablosunda var ama kayıt denetlenmemiş görünüyor`);

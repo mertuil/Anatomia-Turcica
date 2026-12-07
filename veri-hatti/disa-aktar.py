@@ -255,11 +255,17 @@ def main():
     with open(esleme_yolu, encoding="utf-8", newline="") as f:
         satirlar = [s for s in csv.DictReader(f) if s["islem"] in ("al", "birlestir")]
 
-    # yapı kimliği -> Z-Anatomy adları (birleştirilenler aynı kimlikte toplanır) ve taraf
-    yapilar, taraflar = {}, {}
+    # yapı kimliği -> Z-Anatomy adları (birleştirilenler aynı kimlikte toplanır) ve taraf.
+    # Taraf "sag" ya da "sol" olan satır, yanı adında yazan bir nesnedir (sistem-tablosu.mjs,
+    # yanAdi): çift yapının yalnız o yanıdır.
+    yapilar, taraflar, yan_satirlari = {}, {}, {}
     for s in satirlar:
         yapilar.setdefault(s["yapi_id"], []).append(s["z_anatomy_adi"])
-        taraflar.setdefault(s["yapi_id"], set()).add(s["taraf"])
+        t = s["taraf"]
+        if t in ("sag", "sol"):
+            yan_satirlari[(s["yapi_id"], s["z_anatomy_adi"])] = t
+            t = "cift"
+        taraflar.setdefault(s["yapi_id"], set()).add(t)
     for yid, t in taraflar.items():
         if len(t) != 1 or next(iter(t)) not in ("cift", "tek"):
             raise SystemExit(f"{yid}: eşleme tablosunda taraf tutarsız: {sorted(t)}")
@@ -376,6 +382,10 @@ def main():
         # Çift yapı: her adın sağ ve sol nesnesi. Soneksiz nesne eksik yanı doldurur.
         saglar, sollar = [], []
         for z in adlar:
+            yan = yan_satirlari.get((yid, z))
+            if yan:
+                (saglar if yan == "sag" else sollar).append(kaynak[(z, "")])
+                continue
             sag = (z, ".r") if (z, ".r") in kaynak else None
             sol = (z, ".l") if (z, ".l") in kaynak else None
             if (z, "") in kaynak:

@@ -57,6 +57,7 @@ export function kartOlustur(g) {
     ustSatir.append(el('span', { sinif: 'rozet' }, g.taraf ? t(`taraf.${g.taraf}`) : t('taraf.ikisi')));
   }
   if (yapi.degisken) ustSatir.append(el('span', { sinif: 'rozet rozetSoluk' }, t('kart.degisken')));
+  if (yapi.cinsiyet) ustSatir.append(el('span', { sinif: 'rozet rozetSoluk' }, t(yapi.cinsiyet === 'kadin' ? 'kart.kadin' : 'kart.erkek')));
   // Taslak görünümünde: adı henüz yayınlanamayan (denetlenmemiş ya da kalıbı onaylanmamış) yapı
   // ve Türkçe adı onaylanmamış yapı işaretlenir. Yayın görünümünde bu kayıtlar zaten süzülmüştür.
   if (!yapi.adYayinda) ustSatir.append(el('span', { sinif: 'rozet rozetTaslak' }, t('kart.adTaslak')));

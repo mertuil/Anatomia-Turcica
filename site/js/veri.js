@@ -24,9 +24,11 @@
  * @typedef {{
  *   id: string, ta2: number | null, tur: string, sistem: string, bolge?: string, altBolge?: string,
  *   ust?: string | null, taraf: 'cift' | 'tek', ad?: { la: string, en: string },
- *   esanlam?: { la?: string[], en?: string[] }, degisken?: boolean, model?: ModelEslemesi, denetlendi: boolean
+ *   esanlam?: { la?: string[], en?: string[] }, degisken?: boolean, cinsiyet?: 'erkek' | 'kadin',
+ *   model?: ModelEslemesi, denetlendi: boolean
  * }} TemelYapi
  *   degisken: TA2'nin her bireyde bulunmayan yapı olarak işaretlediği terim (belgede parantez içinde).
+ *   cinsiyet: TA2'nin yalnız erkekte (♂) ya da yalnız kadında (♀) bulunan yapı olarak işaretlediği terim.
  *   Modeli olmayan kayıt ya bir başlıktır (tur: grup) ya da bölümleri ayrı modellenmiş bir yapıdır
  *   (Musculus biceps brachii: iki başı ayrı ağdır); ikisi de altındaki kayıtların ağlarını kapsar.
  */
@@ -57,6 +59,7 @@
  *   ad: { la: string, kisa?: string, tr?: string, en?: string },
  *   esanlam?: { la?: string[], tr?: string[], en?: string[] },
  *   model?: ModelEslemesi, kart?: Kart, kalip?: string, yakinTa2?: number, degisken?: boolean,
+ *   cinsiyet?: 'erkek' | 'kadin',
  *   adYayinda: boolean, trOnayli: boolean, kitle?: string[], not?: string
  * }} Yapi
  */
@@ -156,6 +159,7 @@ export function yapilariBirlestir(temel, adDosyasi = null, kartlar = null) {
     if (Object.keys(esanlam).length) y.esanlam = esanlam;
     if (t.model) y.model = { dosya: t.model.dosya, aglar: t.model.aglar.slice() };
     if (t.degisken === true) y.degisken = true;
+    if (t.cinsiyet) y.cinsiyet = t.cinsiyet;
     if (kurulmus) {
       y.kalip = a?.kalip;
       if (a?.yakinTa2) y.yakinTa2 = a.yakinTa2;
@@ -262,9 +266,19 @@ export function cocukDizini(yapilar) {
 }
 
 /**
+ * TA2'de altındaki kayıtları yapının parçası değil, dalı olan türler: arterin altında
+ * dalları, venin altında ona açılan venler durur. Eklemin altındaki bağlar ya da kasın
+ * altındaki başlar ise yapının parçasıdır.
+ */
+export const DALLANAN_TURLER = Object.freeze(new Set(['arter', 'ven']));
+
+/**
  * Bir kaydın kapsadığı, modelde karşılığı olan yapılar: kendisi (modeli varsa)
- * ve bütün alt kayıtları. Grup kaydı (örnek: Ossa carpi) seçildiğinde üyeleri
- * böyle bulunur.
+ * ve alt kayıtları. Grup kaydı (örnek: Ossa carpi) seçildiğinde bütün üyeleri
+ * böyle bulunur. Grup olmayan bir kayıtta dallanan türden (DALLANAN_TURLER),
+ * modeli olan bir kayda inince onun altına inilmez: Carotis communis yalnız
+ * kendi ağlarını kapsar, dalları ayrı yapılardır; bölümleri ayrı modellenmiş
+ * bir damar bölümlerini kapsar, bölümlerinin dallarını kapsamaz.
  * @param {Yapi} yapi
  * @param {Map<string, Yapi[]>} cocuklar
  * @returns {Yapi[]}
@@ -273,12 +287,15 @@ export function kapsananYapilar(yapi, cocuklar) {
   /** @type {Yapi[]} */
   const sonuc = [];
   const gorulen = new Set();
+  const butunUyeler = yapi.tur === 'grup';
   const yigin = [yapi];
   while (yigin.length) {
     const y = /** @type {Yapi} */ (yigin.pop());
     if (gorulen.has(y.id)) continue;
     gorulen.add(y.id);
-    if (y.model && y.model.aglar.length > 0) sonuc.push(y);
+    const modelli = Boolean(y.model && y.model.aglar.length > 0);
+    if (modelli) sonuc.push(y);
+    if (modelli && !butunUyeler && DALLANAN_TURLER.has(y.tur)) continue;
     for (const c of cocuklar.get(y.id) ?? []) yigin.push(c);
   }
   return sonuc;

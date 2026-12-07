@@ -43,15 +43,21 @@
 //                       bağlanan nesne başlık kaydının ağı olur (eklem kapsülü -> eklemin kaydı)
 //   disarida            Nesne adı -> gerekçe
 //   kimlik              TA2 kimliği -> yapı kimliği (çakışmaları çözmek için)
+//   yanAdi              Nesne adı -> yan sonekli ad ("Left renal artery" -> "Renal artery.l"): yanı
+//                       sonekte değil adın içinde yazan nesneler. İki yan tek düğümde birleşir ve
+//                       çift yapı olur; eşleme tablosuna her yanın nesnesi gerçek adıyla, ayrı
+//                       satırda ve taraf "sag" ya da "sol" olarak yazılır
 //   kalip               [{ nesne, kimlik, tur, kalip, bolge? }]: TA2'de tekil terimi olmayan sıralı
 //                       yapılar. nesne: nesne adına uygulanan düzenli ifade (ilk uyan geçerlidir);
 //                       kimlik: yapı kimliği ($1, $2... yakalanan gruplar; küçük harfe çevrilir);
 //                       kalip: adlar.json içindeki kalıbın kimliği. Kayıt TA2 kimliği olmadan açılır
-//   ustYapi             [{ ta2, tur?, altlar?: [ta2...], kalip? }]: kaynakta yalnız parçaları (başları,
+//   ustYapi             [{ ta2, tur?, altlar?: [ta2...], kalip?, ust? }]: kaynakta yalnız parçaları (başları,
 //                       bölümleri) modellenmiş yapının kendi kaydı. Kayıt yoksa modelsiz olarak, ilk
-//                       alt kaydın yerinde ve onun üstüne bağlı açılır; sayılan alt kayıtlar ve verilen
-//                       kalıbın kayıtları ona bağlanır. Kayıt zaten varsa alt kayıtlar yalnızca ona
-//                       bağlanır. Liste sırayla işlenir (iç içe yapılarda önce içteki yazılır).
+//                       alt kaydın yerinde ve onun üstüne (ust verilmişse o TA2 kimlikli kayda) bağlı
+//                       açılır; sayılan alt kayıtlar ve verilen kalıbın kayıtları ona bağlanır. Kayıt
+//                       zaten varsa alt kayıtlar yalnızca ona bağlanır. Liste sırayla işlenir (iç içe
+//                       yapılarda önce içteki yazılır). Parçaları iki yanda ayrı modellenmişse kayıt
+//                       çift yapıdır (başlıktan açılan modelsiz yapılarda da böyle)
 //
 // Çıktılar Z-Anatomy'den türetilir ve CC BY-SA 4.0 ile paylaşılır.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -74,11 +80,11 @@ const ESLEME_BASLIKLARI = ['z_anatomy_adi', 'islem', 'yapi_id', 'taraf', 'z_anat
  * @typedef {{ sistem: string, model: string, koleksiyon: string, kokler?: string[], disKokler?: string[], ustKok?: string,
  *             grupTuru?: TurKurali[], tur: TurKurali[], bolge?: Record<string, string>,
  *             esle?: Record<string, { ta2: number, not?: string }>, disarida?: Record<string, string>,
- *             kimlik?: Record<string, string>, tekYapi?: string[],
+ *             kimlik?: Record<string, string>, tekYapi?: string[], yanAdi?: Record<string, string>,
  *             kalip?: { nesne: string, kimlik: string, tur: string, kalip: string, bolge?: string }[],
- *             ustYapi?: { ta2: number, tur?: string, altlar?: number[], kalip?: string }[] }} Kurallar
+ *             ustYapi?: { ta2: number, tur?: string, altlar?: number[], kalip?: string, ust?: number }[] }} Kurallar
  * @typedef {{ anahtar: string, baslik: boolean, ad: string, ta2: number | null, yanlar: Set<string>, nesneTuru: string,
- *             malzemeler: Set<string>, ucgen: number, ust: string | null, not: string }} Dugum
+ *             malzemeler: Set<string>, ucgen: number, ust: string | null, not: string, gercek?: Record<string, string> }} Dugum
  */
 
 const [, , kuralAdi, ...secenekler] = process.argv;
@@ -135,7 +141,7 @@ function ustAnahtari(n) {
   const gorulen = new Set();
   while (ust && !gorulen.has(ust.ad)) {
     gorulen.add(ust.ad);
-    const { taban, ek } = ayir(ust.ad);
+    const { taban, ek } = ayir(kural.yanAdi?.[ust.ad] ?? ust.ad);
     if (ek === 'g') return `g:${taban}`;
     if ((ust.tur === 'MESH' || ust.tur === 'CURVE') && (ek === '' || ek === 'l' || ek === 'r')) return `n:${taban}`;
     ust = ust.ust ? adindan.get(ust.ust) : undefined;
@@ -144,13 +150,15 @@ function ustAnahtari(n) {
 }
 
 for (const n of icinde) {
-  const { taban, ek } = ayir(n.ad);
+  const sanal = kural.yanAdi?.[n.ad];
+  const { taban, ek } = ayir(sanal ?? n.ad);
   if (ek === 'g') {
     dugumler.set(`g:${taban}`, { anahtar: `g:${taban}`, baslik: true, ad: taban, ta2: null, yanlar: new Set(), nesneTuru: n.tur, malzemeler: new Set(), ucgen: 0, ust: ustAnahtari(n), not: '' });
   } else if ((n.tur === 'MESH' || n.tur === 'CURVE') && (ek === '' || ek === 'l' || ek === 'r')) {
     const anahtar = `n:${taban}`;
     const d = dugumler.get(anahtar) ?? { anahtar, baslik: false, ad: taban, ta2: null, yanlar: new Set(), nesneTuru: n.tur, malzemeler: new Set(), ucgen: 0, ust: ustAnahtari(n), not: '' };
     d.yanlar.add(ek);
+    if (sanal) d.gercek = { ...d.gercek, [ek]: n.ad };
     d.ucgen += n.ucgen ?? 0;
     for (const m of n.malzemeler ?? []) if (m) d.malzemeler.add(m);
     dugumler.set(anahtar, d);
@@ -296,10 +304,20 @@ function kalipBul(d) {
   return null;
 }
 
-/** @param {string} model @param {Record<string, string>} satir */
-function eslemeEkle(model, satir) {
+/**
+ * @param {string} model
+ * @param {Record<string, string>} satir
+ * @param {Dugum} d Satırın düğümü; yanı adında yazan nesneler (yanAdi) yan başına ayrı satır olur
+ */
+function eslemeEkle(model, satir, d) {
   const liste = eslemeSatirlari.get(model) ?? [];
-  liste.push(satir);
+  if (d.gercek && d.yanlar.has('l') && d.yanlar.has('r')) {
+    const not = [satir.not, 'Kaynakta sağ ve sol nesnenin adları farklı'].filter(Boolean).join('; ');
+    for (const ek of ['r', 'l']) {
+      liste.push({ ...satir, z_anatomy_adi: d.gercek[ek] ?? `${d.ad}.${ek}`, taraf: ek === 'r' ? 'sag' : 'sol', not });
+    }
+  } else if (d.gercek) liste.push({ ...satir, z_anatomy_adi: Object.values(d.gercek)[0] });
+  else liste.push(satir);
   eslemeSatirlari.set(model, liste);
 }
 
@@ -326,9 +344,9 @@ function gez(d, ust, bolge) {
       uyarilar.push(`başlık "${d.ad}" Z-Anatomy tablosunda yok; alt kayıtları bir üst başlığa bağlandı`);
     }
   } else if (neden) {
-    eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'disarida', yapi_id: '', taraf: taraf(d), z_anatomy_ta2: d.ta2 ? String(d.ta2) : '', not: neden });
+    eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'disarida', yapi_id: '', taraf: taraf(d), z_anatomy_ta2: d.ta2 ? String(d.ta2) : '', not: neden }, d);
   } else if (d.nesneTuru === 'MESH' && d.ucgen === 0) {
-    eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'disarida', yapi_id: '', taraf: taraf(d), z_anatomy_ta2: d.ta2 ? String(d.ta2) : '', not: 'Kaynak modelde ağı boş' });
+    eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'disarida', yapi_id: '', taraf: taraf(d), z_anatomy_ta2: d.ta2 ? String(d.ta2) : '', not: 'Kaynak modelde ağı boş' }, d);
   } else if (!d.ta2 && kalipBul(d)) {
     const { k, id } = /** @type {NonNullable<ReturnType<typeof kalipBul>>} */ (kalipBul(d));
     if (!taraf(d)) hatalar.push(`"${d.ad}": yan sonekleri çözülemedi (${[...d.yanlar].join(', ')})`);
@@ -340,9 +358,9 @@ function gez(d, ust, bolge) {
     yapiSatirlari.push(satir);
     kalipSatirlari.set(k.kalip, [...(kalipSatirlari.get(k.kalip) ?? []), satir]);
     kayit = { id, tur: k.tur };
-    eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'al', yapi_id: id, taraf: taraf(d), z_anatomy_ta2: '', not: [`TA2'de tekil terimi yok; adı "${k.kalip}" kalıbıyla kurulur`, yanNotu(d)].filter(Boolean).join('; ') });
+    eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'al', yapi_id: id, taraf: taraf(d), z_anatomy_ta2: '', not: [`TA2'de tekil terimi yok; adı "${k.kalip}" kalıbıyla kurulur`, yanNotu(d)].filter(Boolean).join('; ') }, d);
   } else if (!d.ta2) {
-    eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'disarida', yapi_id: '', taraf: taraf(d), z_anatomy_ta2: '', not: 'Z-Anatomy tablosunda karşılığı yok; sahibine sorulacak' });
+    eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'disarida', yapi_id: '', taraf: taraf(d), z_anatomy_ta2: '', not: 'Z-Anatomy tablosunda karşılığı yok; sahibine sorulacak' }, d);
   } else if (!taraf(d)) {
     hatalar.push(`"${d.ad}": yan sonekleri çözülemedi (${[...d.yanlar].join(', ')})`);
   } else {
@@ -358,15 +376,16 @@ function gez(d, ust, bolge) {
         baslikSatiri.model = model;
         baslikSatiri.taraf = taraf(d);
         baslikSatiri.tur = k.tur;
-        eslemeEkle(model, { z_anatomy_adi: d.ad, islem: 'al', yapi_id: mevcut, taraf: taraf(d), z_anatomy_ta2: String(d.ta2), not: [d.not, yanNotu(d)].filter(Boolean).join('; ') });
+        eslemeEkle(model, { z_anatomy_adi: d.ad, islem: 'al', yapi_id: mevcut, taraf: taraf(d), z_anatomy_ta2: String(d.ta2), not: [d.not, yanNotu(d)].filter(Boolean).join('; ') }, d);
       } else if (mevcut) {
         // Aynı terime bağlanan ikinci nesne: tek ağda birleştirilir.
-        eslemeEkle(model, { z_anatomy_adi: d.ad, islem: 'birlestir', yapi_id: mevcut, taraf: taraf(d), z_anatomy_ta2: String(d.ta2), not: d.not || 'Aynı TA2 terimine bağlı ikinci nesne' });
-        const once = [...eslemeSatirlari.values()].flat().find((s) => s.yapi_id === mevcut && s.islem === 'al');
-        if (once) once.islem = 'birlestir';
+        eslemeEkle(model, { z_anatomy_adi: d.ad, islem: 'birlestir', yapi_id: mevcut, taraf: taraf(d), z_anatomy_ta2: String(d.ta2), not: d.not || 'Aynı TA2 terimine bağlı ikinci nesne' }, d);
+        for (const s of [...eslemeSatirlari.values()].flat()) if (s.yapi_id === mevcut && s.islem === 'al') s.islem = 'birlestir';
+        // Birleştirilen nesnenin alt dalları, kaynak ağaçtaki gibi birleştirildiği kaydın altına bağlanır.
+        kayit = { id: mevcut, tur: yapiSatirlari.find((y) => y.id === mevcut)?.tur ?? k.tur };
       } else {
         kayit = kayitEkle(d, k.tur, k.sistem ?? kural.sistem, model, ust, buBolge);
-        eslemeEkle(model, { z_anatomy_adi: d.ad, islem: 'al', yapi_id: kayit?.id ?? '', taraf: taraf(d), z_anatomy_ta2: String(d.ta2), not: [d.not, yanNotu(d)].filter(Boolean).join('; ') });
+        eslemeEkle(model, { z_anatomy_adi: d.ad, islem: 'al', yapi_id: kayit?.id ?? '', taraf: taraf(d), z_anatomy_ta2: String(d.ta2), not: [d.not, yanNotu(d)].filter(Boolean).join('; ') }, d);
       }
     }
   }
@@ -461,8 +480,14 @@ for (const u of kural.ustYapi ?? []) {
     if (oburKimlikler.has(ustKimlik)) hatalar.push(`kimlik çakışması: ${ustKimlik}, ${oburKimlikler.get(ustKimlik)}.csv tablosunda da var (ustYapi ${u.ta2})`);
     kimlikSahibi.set(ustKimlik, `ustYapi ${u.ta2}`);
     ta2denKimlik.set(u.ta2, ustKimlik);
+    // Üst kayıt verilmişse yeni kayıt ona bağlanır (kaynakta yanlış başlığın altına konmuş parça).
+    const ust = u.ust === undefined ? ilk.ust : ta2denKimlik.get(u.ust);
+    if (ust === undefined) {
+      hatalar.push(`ustYapi ${u.ta2}: üst kayıt bulunamadı (${u.ust})`);
+      continue;
+    }
     yapiSatirlari.splice(yapiSatirlari.indexOf(ilk), 0, {
-      id: ustKimlik, ta2: String(u.ta2), tur: u.tur ?? 'grup', sistem: ilk.sistem, bolge: ilk.bolge, alt_bolge: ilk.alt_bolge, ust: ilk.ust, taraf: 'tek', model: '',
+      id: ustKimlik, ta2: String(u.ta2), tur: u.tur ?? 'grup', sistem: ilk.sistem, bolge: ilk.bolge, alt_bolge: ilk.alt_bolge, ust, taraf: 'tek', model: '',
     });
   }
   for (const a of altlar) /** @type {Record<string, string>} */ (a).ust = ustKimlik;
@@ -484,6 +509,18 @@ for (const u of kural.ustYapi ?? []) {
   }
 }
 for (const t of kural.tekYapi ?? []) if (!dugumler.has(`n:${t}`)) uyarilar.push(`kural dosyasındaki tekYapi nesnesi bulunamadı: ${t}`);
+
+// Kendi ağı olmayan yapı (başlıktan ya da ustYapi kuralından açılmış kas, eklem, arter...)
+// iki yanda ayrı modellenmiş parçalardan oluşuyorsa çift yapıdır: sayfa seçimde yanı korur
+// (bir yan seçilince öbür yanın parçaları yanmaz). Başlıklar (tur: grup) yapı sayılmaz.
+{
+  /** @type {Map<string, Record<string, string>[]>} */
+  const cocuklar = new Map();
+  for (const s of yapiSatirlari) if (s.ust) cocuklar.set(s.ust, [...(cocuklar.get(s.ust) ?? []), s]);
+  /** @param {string} id @returns {boolean} */
+  const ciftAltVar = (id) => (cocuklar.get(id) ?? []).some((c) => c.taraf === 'cift' || ciftAltVar(c.id));
+  for (const s of yapiSatirlari) if (s.tur !== 'grup' && !s.model && s.taraf === 'tek' && ciftAltVar(s.id)) s.taraf = 'cift';
+}
 
 // ---------------------------------------------------------------------------
 // 5) Yaz
