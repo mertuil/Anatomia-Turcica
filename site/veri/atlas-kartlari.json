@@ -601,7 +601,17 @@
      "tr": "İANB ve N. buccalis bloğu standarttır; kalın bukkal korteks nedeniyle infiltrasyon tek başına güvenilir değildir, pulpitiste blok başarısızlığı sıktır. Çürüğe en sık yakalanan ve en erken kaybedilen dişlerdendir. Apeksler genellikle linea mylohyoidea'nın üzerinde olduğundan lingual perforasyonda enfeksiyon sublingual boşluğa yayılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "702, 711"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1024, 1027"
+    }
+   ]
   },
   {
    "id": "dens_molaris_secundus_inferior",
@@ -2484,7 +2494,17 @@
      "tr": "İANB'de iğne ramusa temas etmeden fazla arkaya ilerlerse anestezik parotise verilebilir ve anestezi süresince geçici yüz felci gelişir; göz kapanamadığından kornea korunmalı, kemik teması sağlanmadan enjeksiyon yapılmamalıdır. Marjinal mandibular dal mandibula kenarında fasiyal damarların yüzeyelinden geçer; submandibular insizyon kenarın yaklaşık 1,5–2 cm altından yapılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "687, 808"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1091"
+    }
+   ]
   },
   {
    "id": "nervus_glossopharyngeus",
@@ -3491,7 +3511,17 @@
      "tr": "Molar bölgedeki kalın kortikal kemik nedeniyle yetişkinde infiltrasyon çoğunlukla yetersizdir ve İANB gerekir; ön bölgede ve çocukta infiltrasyon daha etkilidir, çocukta foramen mandibulae daha alçaktadır. Ön mandibula genellikle en yoğun implant kemiğidir; canalis mandibulae, foramen mentale ile N. mentalis'in ön döngüsü (anterior loop) ve üçüncü molar hizasında lingual kortekse yakın N. lingualis korunmalı, ön bölgede lingual perforasyon ağız döşemesinde ciddi kanama yapabilir. Kırıklar en sık kondil boynu, angulus ve parasimfiz ile korpus bölgesindedir; diş kaybından sonra pars alveolaris rezorbe olur, ileri atrofide foramen mentale krete yaklaşır ve protez basıncı N. mentalis'te ağrı ya da parestezi yapabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "722, 724"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "922"
+    }
+   ]
   },
   {
    "id": "maxilla",
@@ -3597,7 +3627,13 @@
      "tr": "Sefalometride hyoid konumu dil postürü ve hava yolu değerlendirmesinde kullanılır; obstrüktif uyku apnesinde hyoid sıklıkla daha aşağıda konumlanır. Boyun lenf düğümü seviyelerinde II ile III arasındaki sınır hyoid gövdesinin alt kenarıdır; tiroglossal kanal kisti cerrahisinde hyoid gövdesinin orta bölümü de çıkarılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "629–630"
+    }
+   ]
   },
   {
    "id": "os_temporale",
@@ -4489,7 +4525,17 @@
      "tr": "Konjenital müsküler tortikoliste fibrotik kısalan kas başı aynı tarafa eğer, yüzü karşı tarafa çevirir; tedavi edilmezse kafa ve yüz asimetrisi gelişebilir. Ağız kanserlerinin metastaz yaptığı derin servikal düğümler kasın derininde, V. jugularis interna boyunca uzanır; radikal boyun diseksiyonunda kas, bu ven ve N. accessorius ile birlikte çıkarılır. Tetik noktaları yüz ve kulak çevresine ağrı yansıtarak TME ağrısını taklit edebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "634–635"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "851, 853–854"
+    }
+   ]
   },
   {
    "id": "trapezius",
@@ -4537,7 +4583,17 @@
      "tr": "Arka üçgeni yüzeyel olarak çaprazlayan N. accessorius lenf düğümü biyopsisi ve boyun diseksiyonunda (özellikle seviye IIB ve V) yaralanabilir; trapez felcinde omuz düşer, kol baş üstüne güç kaldırılır. Öne eğik çalışma postürü diş hekimlerinde üst trapez ağrısına katkıda bulunur; tetik noktalar ağrıyı ense, şakak ve angulus mandibulae'ye yansıtabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "975–976"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "176–177, 853–854"
+    }
+   ]
   },
   {
    "id": "levator_scapulae",
@@ -5018,7 +5074,17 @@
      "tr": "Nabız M. sternocleidomastoideus'un ön kenarında, tiroid kıkırdak düzeyinde alınır; muayenehanedeki acillerde temel yaşam desteğinde nabız buradan kontrol edilir ve iki taraf aynı anda bastırılmaz. Bifurkasyondaki sinus caroticus baroreseptördür; buraya dıştan bası duyarlı kişilerde refleks bradikardi, hipotansiyon ve senkopa yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "639–640, 643, 1178"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "850, 872"
+    }
+   ]
   },
   {
    "id": "carotis_interna",
@@ -5100,7 +5166,17 @@
      "tr": "Vertebral arter çıkışından önceki ileri darlık ya da tıkanıklıkta (çoğunlukla solda) aynı taraf vertebral arterde akım tersine dönebilir (subklavian çalma fenomeni; belirti verdiğinde subklavian çalma sendromu); muayenehanede iki koldan ölçülen kan basıncı arasında belirgin fark dikkat çeker. Aberran sağ subklavian arter (A. lusoria) kavsin son dalı olarak çıkar ve çoğunlukla özofagusun arkasından geçerek yutma güçlüğü yapabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "643, 1178"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "393, 876–877"
+    }
+   ]
   },
   {
    "id": "arteria_vertebralis",
@@ -5182,7 +5258,17 @@
      "tr": "Ağız ve yüz bölgesindeki kanama ve damar lezyonlarında yapılan seçici embolizasyonda kateter femoral ya da radial arterden kavse, oradan karotis dallarına ilerletilir; kavis biçimi ve varyasyonlar işlemi zorlaştırabilir. Kavis anevrizmaları ve mediastinal kitleler sol N. laryngeus recurrens'e bası yaparak ses kısıklığı yapabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "1175–1177"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "393–394, 404–406"
+    }
+   ]
   },
   {
    "id": "truncus_brachiocephalicus",
@@ -5261,7 +5347,17 @@
      "tr": "Derin servikal lenf düğümleri ven boyunca dizildiğinden ağız kanserlerinde boyun diseksiyonunun temel yer işaretidir; radikal diseksiyonda çıkarılır, modifiye radikal (tip II–III) ve seçici diseksiyonlarda korunur. Orofaringeal ya da odontojenik enfeksiyon sonrası venin septik tromboflebiti (Lemierre sendromu) septik akciğer embolilerine yol açabilir. Santral venöz kateterizasyonda, V. cava superior'a daha düz bir yolla ulaştığından sıklıkla sağ ven ultrasonografi eşliğinde kullanılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "647–648, 1179"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "393, 873, 877"
+    }
+   ]
   },
   {
    "id": "vena_subclavia",
@@ -5421,7 +5517,17 @@
      "tr": "Lateral sefalometrik radyografide sulcus arteriae vertebralis'i köprüleyen kemikleşme (ponticulus posticus) nispeten sık görülen, tesadüfen saptanan bir varyasyondur. Down sendromu ve romatoid artritte atlantoaksiyel instabilite bulunabileceğinden sedasyon, genel anestezi ve diş tedavisi sırasında boynun aşırı fleksiyon ve ekstansiyonundan kaçınılır; arcus anterior ile dens arasındaki aralığın genişlemesi instabiliteyi düşündürür."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "890–891"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "81–82"
+    }
+   ]
   },
   {
    "id": "axis",
@@ -5460,7 +5566,17 @@
      "tr": "Lateral sefalometrik radyografide C2–C4 alt kenarlarındaki konkavite ile C3 ve C4 gövdelerinin biçimi, servikal vertebra olgunlaşması (CVM) yönteminde iskelet olgunluğunu ve pubertal büyüme atılımının zamanlamasını tahmin etmede kullanılır. Çene-yüz travmalı hastada servikal omurga yaralanması dışlanana kadar boyun sabitlenir; dens kırıkları en sık dens tabanından geçer (tip II) ve kaynamama riski yüksektir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "891"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "81–82"
+    }
+   ]
   },
   {
    "id": "clavicula",
@@ -5501,7 +5617,17 @@
      "tr": "Kleidokraniyal displazide klavikulalar kısmen ya da tamamen gelişmez; süt dişlerinin uzun süre kalması, sürekli dişlerin sürmemesi ve çok sayıda süpernümerer diş tanıda yol göstericidir. Medial epifiz en son kaynaşan epifizlerdendir; ince kesitli BT'de belirlenen kaynaşma evresi el-bilek grafisi ve üçüncü molar gelişimiyle birlikte adli yaş tahmininde, özellikle 18 yaş eşiğinde kullanılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "956–957"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "145–146"
+    }
+   ]
   },
   {
    "id": "sternum",
@@ -5543,7 +5669,17 @@
      "tr": "Deriden ele gelen angulus sterni ikinci kaburgayı bulmada kullanılır ve üst mediasteni alt mediastenden ayıran, aort kavsinin başlayıp sonlandığı düzlemi gösterir. Odontojenik derin boyun enfeksiyonları mediastene inebilir (desendan nekrotizan mediastinit); muayenehanede temel yaşam desteğinde göğüs kompresyonları sternumun alt yarısına uygulanır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "1069–1070"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "302–303, 308"
+    }
+   ]
   },
   {
    "id": "cartilago_thyreoidea",
@@ -5674,7 +5810,17 @@
      "tr": "Dil kökündeki foramen caecum'dan iner; inişin durması lingual tiroide, ductus thyroglossalis kalıntısı tiroglossal kanal kistine yol açar ve lingual tiroid sıklıkla tek işlevsel tiroid dokusudur. Radyasyona duyarlıdır; dental radyografide dikdörtgen kolimasyon tiroid dozunu azaltır. Tiroid yakasının rutin kullanımında kılavuzlar farklıdır; kullanılırsa incelenen bölgeyi örtmemelidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "656–657, 1097"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "880–882, 905"
+    }
+   ]
   },
   {
    "id": "encephalon",
@@ -5758,7 +5904,17 @@
      "tr": "Yüz ve çene kırıklarında, özellikle yüksek enerjili travmada, servikal omurga ve omurilik yaralanması eşlik edebileceğinden boyun aksi kanıtlanana dek korunur. Atlantoaksiyel instabilite olasılığı bulunan hastalarda (ör. Down sendromu, romatoid artrit) omurilik basısı riski nedeniyle diş tedavisi sırasında boynun zorlu fleksiyon ve ekstansiyonundan kaçınılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "920"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "130, 132"
+    }
+   ]
   },
   {
    "id": "oesophagus",
@@ -5800,7 +5956,17 @@
      "tr": "Yutulan kron, protez parçası ya da küçük aletler fizyolojik darlıklarda, özellikle üst darlıkta takılabilir; aspirasyondan ayırt etmek için radyografi gerekir ve akrilik parçalar grafide seçilemeyebilir. Odontojenik boyun enfeksiyonları retroviseral ve tehlikeli aralık yoluyla mediastene inebilir (desendan nekrotizan mediastinit). Gastroözofageal reflü özellikle üst dişlerin palatinal yüzlerinde erozyona yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "661, 1131–1132"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "398, 400, 459, 899"
+    }
+   ]
   },
   {
    "id": "trachea",
@@ -5841,7 +6007,17 @@
      "tr": "Diş tedavisinde aspire edilen kron, diş ya da küçük aletler sıklıkla daha geniş, kısa ve dik seyirli sağ ana bronşa ilerler; şüphede göğüs radyografisi, gerekirse bronkoskopi yapılır. Ortognatik cerrahi ve çene kırıklarında oklüzyon kontrolü için çoğunlukla nazotrakeal entübasyon kullanılır; Ludwig anjini gibi derin boyun enfeksiyonlarında hava yolu için trakeostomi gerekebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "1097–1098"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "393, 892"
+    }
+   ]
   },
   {
    "id": "bulbus_oculi",
@@ -10908,7 +11084,17 @@
      "tr": "Tek taraflı lezyonunda a sesi çıkarırken uvula sağlam tarafa çekilir, ses kısıklığı ve yutma güçlüğü olur; öğürme refleksinin efferent koludur. Muayenehanede en sık bilinç kaybı nedeni olan vazovagal senkopta artan vagal etkinlik bradikardiye yol açar. N. laryngeus recurrens tiroid cerrahisinde yaralanabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "653, 790–791"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "877–878, 1097–1098, 1106"
+    }
+   ]
   },
   {
    "id": "nervus_accessorius",
@@ -10996,7 +11182,17 @@
      "tr": "Sempatik yolun kesintisi aynı tarafta hafif pitozis, miyozis ve lezyon düzeyine göre yüzde terleme azlığıyla Horner sendromu yapar; boyun cerrahisi, karotis arter diseksiyonu ve akciğer tepesi tümörleri başlıca nedenlerdendir. Önden C6 tuberculum caroticum hizasında yapılan ganglion stellatum bloğu sempatik kaynaklı bazı yüz ağrılarında kullanılabilir; başarılı blokta geçici Horner sendromu gelişir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "602, 655–656, 1063, 1126"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "879"
+    }
+   ]
   },
   {
    "id": "radices_plexus_brachialis",
