@@ -139,7 +139,17 @@
      "tr": "Üçüncü molarlardan sonra en sık gömülü kalan diştir (yaklaşık %1–3); çoğunlukla palatinaldedir, lateral kesici kökünü rezorbe edebilir. Kanin rehberliği sağlar, uzun kökü güçlü protetik dayanaktır; pulpa anestezisi için labial infiltrasyon yeterlidir. Göz dişi adına karşın kökü orbitaya ulaşmaz; apeks M. levator anguli oris origosunun üstündeyse enfeksiyon fossa canina'ya yayılır; buradan V. angularis ve V. ophthalmica superior yoluyla sinus cavernosus'a ulaşabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "711, 737"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1017"
+    }
+   ]
   },
   {
    "id": "dens_premolaris_primus_superior",
@@ -325,7 +335,13 @@
      "tr": "Kökleri sinüs tabanına en yakın dişlerdendir; çekimde oroantral açıklık ve tuber maxillae kırığı riski vardır. Bukkal infiltrasyon veya PSA bloğu uygulanır; PSA bloğunda plexus pterygoideus delinirse hematom gelişebilir. Distalindeki gömülü üçüncü molar distal çürüğe yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "690–691, 702"
+    }
+   ]
   },
   {
    "id": "dens_incisivus_medialis_inferior",
@@ -371,7 +387,13 @@
      "tr": "İnce labial korteks nedeniyle labial infiltrasyon çoğunlukla etkilidir; çapraz innervasyon nedeniyle İANB tek başına yetersiz kalabilir. Lingual yüzü Wharton kanalı ağzına yakın olduğundan diş taşının en sık biriktiği yerdir. Atlanan lingual kanal endodontik başarısızlık nedenidir; ince alveol kemiği ortodontide dehisense yatkındır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "712"
+    }
+   ]
   },
   {
    "id": "dens_incisivus_lateralis_inferior",
@@ -508,7 +530,13 @@
      "tr": "Anestezi İANB veya foramen mentale'de insizal sinir bloğuyla sağlanır. Foramen mentale ve N. mentalis'in anterior halkası apikal cerrahi, flep tasarımı ve implantta parestezi riski doğurur. Ortodontik amaçla sık çekilir; radyografide kanalın aniden daralması veya kaybolması ikinci kanala işaret eder."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "702"
+    }
+   ]
   },
   {
    "id": "dens_premolaris_secundus_inferior",
@@ -658,7 +686,13 @@
      "tr": "Kök apeksleri canalis mandibulae'ye en yakın olan dişlerdendir; kanal dolgusu taşması, apikal cerrahi ve implantta N. alveolaris inferior hasarı riski vardır. Apeksler çoğunlukla linea mylohyoidea'nın altında olduğundan lingual perforasyonda enfeksiyon submandibular boşluğa yayılır. Anestezi İANB ve N. buccalis bloğuyla sağlanır; mezyoangüler gömülü üçüncü molar distal yüzde çürük ve kök rezorpsiyonuna yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "702"
+    }
+   ]
   },
   {
    "id": "pars_superficialis_masseteris",
@@ -706,7 +740,17 @@
      "tr": "Diş sıkarken kolayca palpe edilir; TME ve miyofasiyal ağrı muayenesinde tetik noktaları aranır. Bruksizm ve diş sıkma ile ilişkili hipertrofi alt yüze köşeli görünüm verebilir. Botulinum toksini uygulamasında kasın ön kenarının önüne yayılım M. risorius ve M. zygomaticus major'u etkileyerek gülüş asimetrisine yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "683, 731, 735"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1021"
+    }
+   ]
   },
   {
    "id": "pars_profunda_masseteris",
@@ -754,7 +798,17 @@
      "tr": "Alt üçüncü molar kaynaklı (özellikle perikoronitis) enfeksiyon masseter ile ramus arasındaki submasseterik aralığa yayılabilir; angulus bölgesinde şişlik ve dış şişliğe oranla belirgin trismus tipiktir. Kas spazmı ve miyozit de ağız açıklığını kısıtlar."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "683, 731"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "948"
+    }
+   ]
   },
   {
    "id": "temporalis",
@@ -806,7 +860,17 @@
      "tr": "TME bozukluklarında ve bruksizmde ağrı şakak bölgesine, üst dişlere de yansıyabilir. İANB'de iğne, ramus ön kenarına tutunan temporal tendonun medialinden ve raphe pterygomandibularis'in lateralinden ilerletilir. Processus coronoideus hiperplazisi ağız açıklığını kısıtlayabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "665, 731–732"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1009"
+    }
+   ]
   },
   {
    "id": "pterygoideus_medialis",
@@ -855,7 +919,17 @@
      "tr": "İANB'de anestezik bu kas ile ramus arasındaki pterigomandibular aralığa bırakılır; iğnenin kas içine girmesi sonrası trismus ve ağrı gelişebilir. Pterigomandibular aralık enfeksiyonunda (sıklıkla alt üçüncü molar kaynaklı) belirgin trismus ve yutkunma ağrısı görülür."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "674, 733, 736"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1016"
+    }
+   ]
   },
   {
    "id": "caput_superius_musculi_pterygoidei_lateralis",
@@ -900,7 +974,13 @@
      "tr": "Diskle ilişkisi nedeniyle anterior disk deplasmanı ve eklem sesleri (klik) patogenezinde rolü ileri sürülmüştür, ancak bu görüş tartışmalıdır. Lateral pterigoid kas ağız içinden güvenilir biçimde palpe edilemez; değerlendirmede fonksiyonel manipülasyon testleri kullanılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "609, 720, 733"
+    }
+   ]
   },
   {
    "id": "caput_inferius_musculi_pterygoidei_lateralis",
@@ -945,7 +1025,13 @@
      "tr": "Kondil boynu kırıklarında kondil başı bu kasın çekişiyle tipik olarak öne-mediale deplase olur. Spazmında aynı taraf posterior dişler temastan çıkar ve orta hat karşı tarafa kayar (akut maloklüzyon). PSA bloğunda iğnenin fazla derin ilerletilmesi plexus pterygoideus kaynaklı hematoma yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "724"
+    }
+   ]
   },
   {
    "id": "venter_anterior_musculi_digastrici",
@@ -994,7 +1080,17 @@
      "tr": "Submental lenf nodları ve submental aralık iki ön karın arasında yer alır; apeksi M. mentalis tutunmasının altında kalan alt kesici dişlerin enfeksiyonu submental aralığa yayılabilir. Submandibular, sublingual ve submental aralıkların iki taraflı selüliti (Ludwig anjini) hava yolunu tehdit eden bir acildir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "306, 630, 635, 693, 712"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1091"
+    }
+   ]
   },
   {
    "id": "venter_posterior_musculi_digastrici",
@@ -1043,7 +1139,13 @@
      "tr": "Parotidektomide arka karnın mastoide tutunduğu bölgedeki üst kenarı, N. facialis gövdesini bulmada kullanılan yer işaretlerinden biridir. N. hypoglossus arka karnın alt kenarının hemen altından öne seyrettiğinden submandibular bölge cerrahisinde korunmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "642"
+    }
+   ]
   },
   {
    "id": "tendo_intermedius_musculi_digastrici",
@@ -1083,7 +1185,13 @@
      "tr": "Trigonum submandibulare'nin alt köşesini oluşturur; submandibular bezin yüzeyel kısmı sıklıkla tendonun üzerine taşar. Pirogoff üçgeni ara tendon, N. hypoglossus ve M. mylohyoideus'un arka kenarı arasında kalır; tabanını oluşturan M. hyoglossus'un derininde A. lingualis bulunur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "635, 712"
+    }
+   ]
   },
   {
    "id": "mylohyoideus",
@@ -1177,7 +1285,13 @@
      "tr": "Spina mentalis çevresindeki lingual foramenlerden A. sublingualis ve A. submentalis dalları girdiğinden anterior mandibulada implant planlaması kesitsel görüntülemeyle (KIBT) yapılmalıdır. İleri rezorbe mandibulada genial tüberküller kret düzeyine yaklaşarak alt total protez kenarını etkileyebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "859, 867"
+    }
+   ]
   },
   {
    "id": "stylohyoideus",
@@ -1270,7 +1384,17 @@
      "tr": "Ağız kanseri sıklıkla dilin lateral kenarı ve alt yüzünde görülür. Alt üçüncü molar cerrahisi ve nadiren İANB, N. lingualis hasarıyla ön üçte ikisinde uyuşma ve tat kaybına yol açabilir. Ankiloglossi konuşmayı ve alt protez stabilitesini etkileyebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "695, 698–699"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1033–1034, 1036"
+    }
+   ]
   },
   {
    "id": "genioglossus",
@@ -1317,7 +1441,17 @@
      "tr": "Periferik N. hypoglossus lezyonunda dil dışarı çıkarılırken lezyon tarafına sapar. Uykuda kas tonusunun azalması dil kökünün geriye düşmesine ve obstrüktif uyku apnesine katkıda bulunur; mandibular ilerletme apareyleri tutunma yerini öne alarak hava yolunu genişletir. Bilinç kaybında uygulanan çene itme manevrası da bu ilişkiye dayanır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "696, 699"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1035, 1042, 1099"
+    }
+   ]
   },
   {
    "id": "hyoglossus",
@@ -1364,7 +1498,17 @@
      "tr": "Submandibular bez, kanal taşı ve ranula cerrahisinde yer işaretidir: N. lingualis kas üzerinde ductus submandibularis'i önce lateralden, sonra altından dolanarak mediale geçer. A. lingualis kasın derininde seyreder; Pirogoff üçgeninde kas lifleri ayrılarak artere ulaşılabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "641, 696–697"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1034–1035"
+    }
+   ]
   },
   {
    "id": "orbicularis_oris",
@@ -1413,7 +1557,17 @@
      "tr": "Dudak ve dil basınçları arasındaki denge ön dişlerin konumunu etkiler; ortodontide dudak yetersizliği ve aşırı dudak basıncı değerlendirilir. Total protezde ön dişlerin konumu dudak desteğini belirler. Dudak yarığı onarımında kas halkasının yeniden oluşturulması fonksiyon ve estetik için esastır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "680–681"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "939, 956"
+    }
+   ]
   },
   {
    "id": "bucinator",
@@ -1459,7 +1613,17 @@
      "tr": "Raphe pterygomandibularis (hamulus pterygoideus ile linea mylohyoidea'nın arka ucu arasında) ağız açıkken mukoza kıvrımı olarak görülür ve İANB'de iğne giriş noktasının medial sınırıdır; iğne bu kıvrımın lateralinden kası delerek pterigomandibular aralığa girer. Ductus parotideus masseter'in ön kenarında kası deler ve üst ikinci molar karşısında açılır. Üst molar apeksleri kas tutunmasının üstünde, alt molar apeksleri altında kalırsa enfeksiyon vestibül yerine bukkal aralığa yayılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "664–665, 680, 768"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "940–941, 1008"
+    }
+   ]
   },
   {
    "id": "mentalis",
@@ -1507,7 +1671,13 @@
      "tr": "Yüksek tutunması alt ön vestibülü sığlaştırarak alt total protezin stabilitesini bozabilir; vestibüloplasti ve protez kenar planlamasında dikkate alınır. Dudak yetersizliğinde ağız kapatılırken aşırı kasılması çenede kırışık görünüm oluşturur. Simfiz greft alımı ve genioplasti gibi girişimlerde kas yeniden tutturulmazsa çene yumuşak dokusunda sarkma (ptoz) gelişebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "680"
+    }
+   ]
   },
   {
    "id": "depressor_anguli_oris",
@@ -1552,7 +1722,17 @@
      "tr": "R. marginalis mandibularis platysma'nın derininde, A. ve V. facialis'in yüzeyinden geçer; özellikle arterin arkasında mandibula alt kenarının altına inebildiğinden submandibular insizyonlar (apse drenajı, kırık tedavisi) alt kenarın yaklaşık 2 cm altından planlanır. Hasarında etkilenen tarafta ağız köşesi ve alt dudak indirilemez, gülüş asimetrik görünür."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "680"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "941"
+    }
+   ]
   },
   {
    "id": "depressor_labii_inferioris",
@@ -1597,7 +1777,17 @@
      "tr": "R. marginalis mandibularis hasarında (submandibular insizyon, boyun cerrahisi) en belirgin bulgu bu kasın felcidir: gülümserken etkilenen tarafta alt dudak indirilemez. Platysma'yı innerve eden R. colli hasarı benzer bir psödoparalizi oluşturabilir; bu durumda M. mentalis sağlam olduğundan hasta alt dudağını everte edebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "680"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "938"
+    }
+   ]
   },
   {
    "id": "levator_labii_superioris",
@@ -1642,7 +1832,13 @@
      "tr": "İnfraorbital sinir bloğunda anestezik bu kasın derinine, foramen infraorbitale çevresine bırakılır; foramen orbita alt kenarının hemen altında, pupilla hizasından inen dikey çizgi üzerinde palpe edilir. Gingival gülüşte (aşırı diş eti görünümü) üst dudağı kaldıran kasların hiperaktivitesi rol oynar; botulinum toksini uygulamalarında hedeflenir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "679"
+    }
+   ]
   },
   {
    "id": "levator_anguli_oris",
@@ -1687,7 +1883,17 @@
      "tr": "Üst kanin kökünün apeksi bu kasın origosunun üstünde kalırsa periapikal enfeksiyon vestibüle değil kanin (infraorbital) aralığa yayılır; nazolabial oluğun silinmesi ve alt göz kapağına uzanan şişlik tipiktir. Enfeksiyonun V. angularis ve V. ophthalmica superior yoluyla sinus cavernosus'a ulaşması nadir ama ciddi bir komplikasyondur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "672, 679, 687"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "939"
+    }
+   ]
   },
   {
    "id": "zygomaticus_major",
@@ -1735,7 +1941,17 @@
      "tr": "İANB'de iğnenin fazla arkaya ilerletilip parotis bezine girmesi N. facialis dallarını geçici olarak anestezi ederek bu kas dâhil mimik kaslarda geçici felce yol açabilir; göz kapanması da bozulabileceğinden kornea korunmalıdır. Gülüş analizinde bu kasın etkinliği dudak çizgisini ve diş görünümünü belirler."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "679"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "939"
+    }
+   ]
   },
   {
    "id": "zygomaticus_minor",
@@ -1779,7 +1995,13 @@
      "tr": "Gülümseme sırasında üst dudağın ne kadar yükseleceğini belirleyen kaslardandır. Gingival gülüşte M. levator labii superioris alaeque nasi, M. levator labii superioris ve bu kasın birlikte aşırı etkinliği rol oynayabilir; botulinum toksini bu kasların birleştiği bölgeye uygulanır. Yüz felcinde nazolabial oluk silikleşir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "672, 679"
+    }
+   ]
   },
   {
    "id": "risorius",
@@ -1827,7 +2049,13 @@
      "tr": "Masseter'e botulinum toksini uygulamasında toksinin bu kasa yayılması gülüş asimetrisine yol açabileceğinden enjeksiyon masseter'in ön kenarının gerisinde tutulur. Tutunduğu modiolus'un hareketi, total protezlerde premolar bölgedeki vestibül kanadının uzunluğunu ve biçimini sınırlar. N. facialis'in bukkal dalları kasın derininden seyreder; yanaktaki ekstraoral kesilerde korunmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "681"
+    }
+   ]
   },
   {
    "id": "palatum_molle",
@@ -1875,7 +2103,17 @@
      "tr": "Damak yarığında levator lifleri sert damak kenarına ön-arka yönde anormal tutunur; velofaringeal yetmezlik hipernazal konuşma ve burundan sıvı kaçağına, tuba disfonksiyonu orta kulak efüzyonuna yol açar. Yumuşak damağa dokunma öğürme refleksini tetikleyebilir; ölçü alma ve radyografide önem taşır. Üst total protezin arka sınırı titreşim hattına (ah çizgisi) göre belirlenir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "694, 761, 764, 768"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1028–1031"
+    }
+   ]
   },
   {
    "id": "uvula_palatina",
@@ -1918,7 +2156,17 @@
      "tr": "Tek taraflı N. vagus hasarında hasta a sesi çıkarırken uvula sağlam tarafa çekilir. Bifid uvula, sert damak arka kenarında çentik ve yumuşak damak orta hattında saydam zon ile birlikte görüldüğünde submüköz damak yarığını düşündürür; konuşma bozukluğu araştırılmalıdır. Peritonsiller apsede uvula karşı tarafa itilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "674, 761, 766"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "896, 1031–1032"
+    }
+   ]
   },
   {
    "id": "tonsilla_palatina",
@@ -1962,7 +2210,17 @@
      "tr": "Peritonsiller apse trismus, yutma ağrısı ve uvulanın karşı tarafa itilmesiyle seyreder; odontojenik pterigomandibular veya parafaringeal aralık enfeksiyonlarıyla karıştırılabilir. Tonsillit ve tonsillektomi sonrası ağrı N. glossopharyngeus yoluyla kulağa yansıyabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "642, 761–763, 771"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "896–898"
+    }
+   ]
   },
   {
    "id": "constrictor_superior_pharyngis",
@@ -2010,7 +2268,17 @@
      "tr": "Raphe pterygomandibularis aracılığıyla M. buccinator ile devam eder; bu raphe İANB'nin medial yer işaretidir. Alt molar kaynaklı enfeksiyonlar pterigomandibular ve submandibular aralıklardan kasın lateralindeki parafaringeal aralığa yayılarak trismus, yutma güçlüğü ve hava yolu tehlikesi oluşturabilir; buradan retrofaringeal aralık ve mediastene ilerleyebilir. Öğürme refleksinin efferent kolu (N. vagus) bu kası kasar, afferent kolu çoğunlukla N. glossopharyngeus'tur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "762, 767"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "897–898, 900"
+    }
+   ]
   },
   {
    "id": "nervus_trigeminus",
@@ -2053,7 +2321,17 @@
      "tr": "Pulpa kaynaklı ağrı orta hattı nadiren geçer, ancak çeneler arasında veya kulağa yansıyabilir; kaynağın belirlenmesinde seçici test anestezisi yardımcıdır. HSV-1 gangliyonda latent kalır; dental işlem veya travma sonrası herpes labialis tetiklenebilir. Trigeminal nevraljide perkütan gangliyon girişimleri foramen ovale yoluyla yapılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "495"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "946, 955, 1080, 1087, 1089"
+    }
+   ]
   },
   {
    "id": "nervus_ophthalmicus",
@@ -2093,7 +2371,17 @@
      "tr": "Kornea refleksinin afferent koludur (efferent kol N. facialis). Herpes zoster oftalmikusta burun ucunda veya yanında lezyon bulunması (Hutchinson bulgusu) göz tutulumu riskini düşündürür. Dental anestezi tekniklerinin doğrudan hedefi değildir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "619, 686"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "945, 966, 998, 1088"
+    }
+   ]
   },
   {
    "id": "nervus_maxillaris",
@@ -2135,7 +2423,17 @@
      "tr": "Maksiller blok (yüksek tüber veya canalis palatinus major yolu) yarım maksillayı anestezi eder; PSA, MSA, ASA, büyük palatin ve nazopalatin bloklar bu dallara yöneliktir. MSA siniri her bireyde bulunmaz; yokluğunda premolarlar ve birinci molar mezyobukkal kökü ASA ve/veya PSA dallarınca innerve edilir. Zigomatikomaksiller kırıklarda infraorbital uyuşukluk sıktır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "687, 738"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "946, 1045"
+    }
+   ]
   },
   {
    "id": "divisio_anterior_nervi_mandibularis",
@@ -2178,7 +2476,13 @@
      "tr": "İANB bu dalları etkilemez; alt molarların bukkal yumuşak dokusu için uzun bukkal blok gerekir. N. massetericus, yüz felcinde fasiyal sinire aktarım (reanimasyon) cerrahisinde sık kullanılan bir donördür ve TME'nin duyusal innervasyonuna da katılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "736"
+    }
+   ]
   },
   {
    "id": "divisio_posterior_nervi_mandibularis",
@@ -2220,7 +2524,13 @@
      "tr": "İANB, pterigomandibular aralıkta N. alveolaris inferior ve N. lingualis'i birlikte hedefler. N. auriculotemporalis TME'nin başlıca duyu siniridir; TME ağrısının kulak önüne yansıması bununla ilişkilidir. Parotidektomi sonrası Frey sendromu (yemekle yüzde terleme ve kızarma) bu sinirin parasempatik liflerinin ter bezlerine yanlış rejenerasyonuyla oluşur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "736"
+    }
+   ]
   },
   {
    "id": "nervus_buccalis",
@@ -2257,7 +2567,13 @@
      "tr": "Standart İANB bu siniri anestezi etmez; alt molar çekimi veya bukkal flep için uzun bukkal blok, son moların distal-bukkalindeki mukozaya oklüzal düzlem hizasında yapılır. Gow-Gates tekniğinde çoğunlukla birlikte anestezi olur. N. facialis'in bukkal dallarıyla karıştırılmamalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "711, 736"
+    }
+   ]
   },
   {
    "id": "nervus_lingualis",
@@ -2296,7 +2612,17 @@
      "tr": "Üçüncü molar bölgesinde sinir bazı bireylerde alveol kreti hizasında veya üzerindedir; distal insizyon bukkale yönlendirilir, lingual flep dikkatle korunur. Hasarında aynı taraf dilin ön kısmında uyuşma ve tat kaybı olur; İANB ile ilişkili kalıcı parestezilerde en sık etkilenen sinirdir. Wharton kanalı taşlarının (sialolit) cerrahisinde kanalla çaprazlaştığı yer korunmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "700, 714, 736"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1014, 1038–1039, 1082"
+    }
+   ]
   },
   {
    "id": "nervus_alveolaris_inferior",
@@ -2339,7 +2665,17 @@
      "tr": "İANB'de iğne raphe pterygomandibularis'in dışından, koronoid çentik yüksekliğinde ve karşı taraf premolarlar üzerinden ilerletilir; yaklaşık 20–25 mm derinlikte lingulanın üzerinde kemiğe temas edilir, pozitif aspirasyon sıklığı yaklaşık %10–15'tir. Üçüncü molar cerrahisi ve implant hazırlığında kanal yaralanması alt dudak ve çene parestezisine yol açabilir; implant ile kanal arasında yaklaşık 2 mm güvenlik mesafesi önerilir, panoramikte yakınlık bulgusu varsa KIBT (CBCT) istenir. Bifid kanallar ve yardımcı foramenler blok başarısızlığını açıklayabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "712, 724, 736"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1014, 1020"
+    }
+   ]
   },
   {
    "id": "nervus_mylohyoideus",
@@ -2374,7 +2710,17 @@
      "tr": "Alt dudakta uyuşukluk olmasına karşın alt molar veya kesicilerde duyarlılık sürüyorsa yardımcı innervasyon düşünülebilir; dişin apeksi hizasında lingual ek infiltrasyon veya sinir ayrılmadan önceki düzeyi hedefleyen Gow-Gates tekniği uygulanabilir. Submandibular bölge cerrahisinde M. mylohyoideus'un alt yüzünde bulunur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "711–712, 736"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "864, 1091"
+    }
+   ]
   },
   {
    "id": "nervus_mentalis",
@@ -2416,7 +2762,13 @@
      "tr": "Mental blok yumuşak dokuyu anestezi eder; çözelti, iğne foramene sokulmadan foramen ağzına yavaşça bırakılıp bölgeye yaklaşık 2 dakika parmakla bastırılarak foramene girmesi sağlanırsa (insiziv blok) premolar, kanin ve kesicilerin pulpası da anestezi olur. Kanal foramene açılmadan önce öne uzanıp geri dönebilir (ön döngü); uzunluğu bireyseldir ve panoramikte güvenilir değerlendirilemez, foramen önüne implant planlanırken KIBT (CBCT) ile incelenmelidir. İleri rezorbe dişsiz mandibulada foramen krete yaklaşır; protez basısı ve kret insizyonları sinire zarar verebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "687, 712"
+    }
+   ]
   },
   {
    "id": "chorda_tympani",
@@ -2452,7 +2804,17 @@
      "tr": "Üçüncü molar bölgesindeki N. lingualis hasarı birleşme yerinin distalinde olduğundan genel duyu kaybına tat kaybı da eşlik eder. Orta kulak cerrahisi veya kronik otit tat bozukluğu yapabilir; Bell paralizisinde tat kaybı, lezyonun chorda tympani'nin ayrıldığı yerin proksimalinde olduğunu gösterir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "808"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1014, 1034, 1039"
+    }
+   ]
   },
   {
    "id": "nervus_facialis",
@@ -2544,7 +2906,17 @@
      "tr": "Öğürme refleksinin afferent koludur (efferent kol N. vagus); refleksi güçlü hastalarda ölçü alma ve intraoral radyografide önem taşır. Glossofaringeal nevraljide yutkunmayla tetiklenen boğaz ve kulak ağrısı diş veya TME ağrısıyla karışabilir. Tonsillektomi sonrası kulağa yansıyan ağrı N. tympanicus ile açıklanır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "280, 309, 652–653"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1077, 1093, 1095"
+    }
+   ]
   },
   {
    "id": "nervus_hypoglossus",
@@ -2580,7 +2952,17 @@
      "tr": "Tek taraflı alt motor nöron lezyonunda dil dışarı çıkarılırken etkilenen tarafa sapar; o tarafta atrofi ve fasikülasyon görülür. Submandibular bez eksizyonu ve ağız döşemesi cerrahisinde M. hyoglossus üzerindeki konumu nedeniyle yaralanma riski taşır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "262, 309, 484, 651, 655, 699"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "864, 1099"
+    }
+   ]
   },
   {
    "id": "carotis_externa",
@@ -2621,7 +3003,17 @@
      "tr": "Boyunda dal vermesiyle A. carotis interna'dan ayırt edilir. Kontrol edilemeyen ağız ve yüz kanamalarında bağlanabilir; ancak karşı taraf ve A. carotis interna dallarıyla zengin anastomozları nedeniyle etkinliği sınırlıdır, günümüzde seçici embolizasyon tercih edilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "631, 640–642"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "866"
+    }
+   ]
   },
   {
    "id": "arteria_maxillaris",
@@ -2658,7 +3050,17 @@
      "tr": "PSA bloğunda iğnenin fazla derin (erişkinde yaklaşık 16 mm'den fazla) veya arkaya ilerletilmesi pterigoid venöz pleksusu, daha seyrek bu arteri ya da dallarını delerek hızla büyüyen hematoma yol açabilir; aspirasyon şarttır. Kondil boynunun iç yüzüne yakınlığı nedeniyle kondil cerrahisinde, 3. kısmı ise Le Fort I osteotomisinde risk altındadır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "733, 737"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1014–1015, 1046"
+    }
+   ]
   },
   {
    "id": "arteria_meningea_media",
@@ -2695,7 +3097,17 @@
      "tr": "Pterion bölgesindeki kırıklar frontal dalı yırtarak epidural hematoma yol açabilir. Başlangıç bölümü A. maxillaris ile birlikte kondil boynunun iç tarafına yakın olduğundan kondil kırıkları ve TME cerrahisinde kanama kaynağı olabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "626, 733–734"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "927, 963"
+    }
+   ]
   },
   {
    "id": "arteria_buccalis",
@@ -2726,7 +3138,17 @@
      "tr": "Bukkal yağ yastığının (Bichat) beslenmesine katılır; bu yastıktan hazırlanan saplı flep oroantral fistül ve küçük maksiller defektlerin kapatılmasında kullanılır. Retromolar bölgeden ramus ön kenarına uzanan insizyonlarda kanama kaynağı olabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "684, 735"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1017"
+    }
+   ]
   },
   {
    "id": "arteria_alveolaris_inferior",
@@ -2762,7 +3184,17 @@
      "tr": "Eşlik eden venle birlikte İANB'de pozitif aspirasyon ve hematomun kaynaklarındandır; her enjeksiyon öncesi aspirasyon yapılmalıdır. Üçüncü molar cerrahisi veya implant frezlemesi sırasında ani ve yoğun kanama kanalın açılmış olabileceğini düşündürür ve sinir hasarı açısından uyarıcıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "711, 734"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1017"
+    }
+   ]
   },
   {
    "id": "ramus_mylohyoideus_arteriae_alveolaris_inferioris",
@@ -2793,7 +3225,17 @@
      "tr": "Linea mylohyoidea'nın altındaki fovea submandibularis bölgesinde lingual korteks ince ve içe çukurdur; posterior mandibulada implant frezinin bu düzeyde lingual korteksi delmesi bu dal veya A. submentalis kaynaklı submandibular aralık kanamasına yol açabilir. Lingual konkavite planlamada KIBT (CBCT) ile değerlendirilmelidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "642, 711"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1017"
+    }
+   ]
   },
   {
    "id": "ramus_mentalis_arteriae_alveolaris_inferioris",
@@ -2861,7 +3303,17 @@
      "tr": "PSA bloğunda hematom kaynağı olabilir. Maksiller sinüs lateral duvarında A. infraorbitalis ile kemik içi anastomoz yapar (alveoloantral arter); lateral pencere ile sinüs tabanı yükseltmesinden önce bu kanalın yeri KIBT (CBCT) ile değerlendirilmelidir. Tuber kırıklarında ve üst üçüncü molar çekiminde kanamaya yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "692, 711, 737"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1017"
+    }
+   ]
   },
   {
    "id": "arteria_infraorbitalis",
@@ -2897,7 +3349,17 @@
      "tr": "İnfraorbital blokta damar-sinir demeti foramende birlikte bulunduğundan aspirasyon gereklidir. Orbita tabanı ve zigomatikomaksiller kırıklarda sinirle birlikte etkilenebilir. Ön maksillada canalis sinuosus KIBT (CBCT) incelemesinde ayırt edilmeli ve implant planlamasında dikkate alınmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "684, 711, 737"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1017"
+    }
+   ]
   },
   {
    "id": "arteria_palatina_descendens",
@@ -2932,7 +3394,13 @@
      "tr": "Le Fort I osteotomisinde pterygomaksiller ayırma ve maksiller sinüs iç-arka duvarının kesilmesi sırasında yaralanabilir; ciddi kanamaya yol açabilir, korunması ise maksillanın kanlanmasına katkı sağlar. Canalis palatinus major yoluyla yapılan maksiller blokta iğne bu arterle aynı kanala girer."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1017, 1030"
+    }
+   ]
   },
   {
    "id": "arteria_palatina_major",
@@ -2963,7 +3431,13 @@
      "tr": "Serbest diş eti ve bağ dokusu grefti alırken premolar–molar bölgesinde damar-sinir demeti mine-sement birleşiminden yaklaşık 7–17 mm (ortalama yaklaşık 12 mm) uzaktadır; mesafe damak kubbesinin derinliğine göre değişir. Palatinal insizyonlar damara paralel, ön-arka yönde planlanır. Büyük palatin blokta aspirasyon yapılmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "673, 694"
+    }
+   ]
   },
   {
    "id": "arteria_facialis",
@@ -2999,7 +3473,17 @@
      "tr": "Nabzı masseterin ön kenarında, mandibula alt kenarı üzerinde palpe edilir. Burada V. facialis arterin arkasında, N. facialis'in marjinal mandibular dalı ise her ikisinin yüzeyelindedir; submandibular insizyon ve ekstraoral apse drenajında bu ilişki gözetilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "599, 642, 683"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "948, 956"
+    }
+   ]
   },
   {
    "id": "arteria_submentalis",
@@ -3034,7 +3518,13 @@
      "tr": "Ön mandibulada, özellikle kanin–kesici bölgesinde implant frezinin lingual korteksi delmesi bu arterin veya A. sublingualis'in dallarını yaralayabilir. Ağız döşemesinde hızla büyüyen hematom dili yukarı ve arkaya iterek hava yolu tıkanmasına yol açabilir ve acil hava yolu müdahalesi gerektirir; lingual konkavite ve orta hat lingual foramenleri KIBT (CBCT) ile değerlendirilmelidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "642"
+    }
+   ]
   },
   {
    "id": "arteria_labialis_inferior",
@@ -3065,7 +3555,13 @@
      "tr": "Mukozaya yakın seyrettiğinden alt dudak laserasyonları ve mukosel eksizyonunda kanamaya yol açabilir; kanama dudak iki parmak arasında sıkıştırılarak kontrol edilir. Küçük tükürük bezi biyopsisinde insizyon yüzeyel tutulur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "683"
+    }
+   ]
   },
   {
    "id": "arteria_labialis_superior",
@@ -3100,7 +3596,17 @@
      "tr": "Septal dalı Kiesselbach alanına katılır ve ön burun kanamalarının kaynakları arasındadır. Üst dudak laserasyonları ve labial frenektomide kanamaya yol açabilir; dudağa yapılan dolgu enjeksiyonlarında damar içine verilme riski bulunur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "683, 749"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1052"
+    }
+   ]
   },
   {
    "id": "arteria_transversa_faciei",
@@ -3131,7 +3637,17 @@
      "tr": "Parotis kanalının hemen üzerinde seyrettiğinden kanal ve bez cerrahisinde yer belirleyicidir. Bukkal yağ yastığının beslenmesine de katkı verir. Zigoma kırıklarının cerrahisinde ve preauriküler TME yaklaşımlarında karşılaşılabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "683"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "948"
+    }
+   ]
   },
   {
    "id": "arteria_temporalis_superficialis",
@@ -3167,7 +3683,17 @@
      "tr": "Nabzı tragusun hemen önünde palpe edilir. Dev hücreli (temporal) arteritte çiğnemeyle ortaya çıkan çene kladikasyonu TME bozukluğu veya diş ağrısıyla karışabilir; görme kaybı riski nedeniyle acil sevk gerekir. Preauriküler TME yaklaşımında arter ve N. auriculotemporalis insizyon hattındadır; arter gerektiğinde bağlanır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "599, 683–684"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "949, 956"
+    }
+   ]
   },
   {
    "id": "vena_facialis",
@@ -3203,7 +3729,17 @@
      "tr": "Kapaksız olduğu yaygın bir kanıdır; kapakçık bulunabilir, ancak bu bağlantılar nedeniyle akım iki yönlü olabilir. Üst dudak, burun ve üst ön dişlerden kaynaklanan enfeksiyonlar bu yolla sinus cavernosus trombozuna yol açabilir. Submandibular insizyonlarda mandibula kenarında arterin arkasında bulunur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "647, 685"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "950–951"
+    }
+   ]
   },
   {
    "id": "vena_angularis",
@@ -3239,7 +3775,17 @@
      "tr": "Burun kökünden ağız köşelerine uzanan tehlike üçgenindeki enfeksiyonlar (üst dudak fronkülü, kanin aralığı enfeksiyonu) bu ven üzerinden sinus cavernosus trombozuna ilerleyebilir. Göz kapağı ödemi, proptozis, oftalmopleji ve yüksek ateş acil sevk gerektirir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "685"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "950"
+    }
+   ]
   },
   {
    "id": "vena_facialis_communis",
@@ -3306,7 +3852,17 @@
      "tr": "Parotidektomide N. facialis'in hemen derininde bulunduğundan sinirin bulunmasında yer belirleyicidir; görüntülemede parotis tümörlerinin yüzeyel veya derin lob ayrımında referans alınır. Retromandibular yaklaşımla kondil altı kırık tedavisinde kanama kaynağı olabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "311, 685, 689"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "950–951, 1008"
+    }
+   ]
   },
   {
    "id": "venae_maxillares",
@@ -3342,7 +3898,17 @@
      "tr": "PSA bloğunda iğnenin fazla derin veya arkaya ilerletilmesi pleksusu delerek dakikalar içinde yüzde belirginleşen hematoma yol açabilir; bölgeye hemen basınç uygulanır. Bu bağlantılar dental enfeksiyonların sinus cavernosus'a yayılımında ikinci bir yol oluşturur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "735"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "951, 961, 1014"
+    }
+   ]
   },
   {
    "id": "vena_lingualis",
@@ -3375,7 +3941,17 @@
      "tr": "Dil altı mukozasının ince ve venöz drenajının zengin olması dil altı ilaç uygulamasında (ör. nitrogliserin) hızlı emilim sağlar. Yaşlılarda dil altında sık görülen sublingual varisler genellikle zararsızdır. Ağız döşemesi cerrahisinde ve dil biyopsisinde kanama kaynağı olabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "647, 699"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "866, 1033–1034"
+    }
+   ]
   },
   {
    "id": "vena_submentalis",
@@ -3556,7 +4132,17 @@
      "tr": "İnce ve gözenekli kortikal kemik nedeniyle üst dişlerde infiltrasyon anestezisi çoğunlukla yeterlidir. Molar çekiminde oroantral açıklık ya da kökün sinüse kaçması görülebilir; açıklık Valsalva (burun üfleme) testiyle tanınır, büyükse bukkal ilerletme flebi veya bukkal yağ yastığıyla kapatılır, aksi hâlde fistül ve sinüzit gelişebilir. Diş kaybından sonra rezorpsiyon ve sinüs pnömatizasyonu nedeniyle posterior maksilla genellikle en düşük yoğunluklu ve sıklıkla yetersiz yükseklikte implant bölgesidir; sinüs tabanı yükseltmede (lateral pencere ya da transkrestal) en sık komplikasyon Schneider membranı perforasyonudur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "604, 673"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1056"
+    }
+   ]
   },
   {
    "id": "os_palatinum",
@@ -3587,7 +4173,17 @@
      "tr": "Büyük palatin sinir (GP) bloğu foramen palatinum majus'un hemen önünde yapılır ve birinci premolardan geriye, orta hatta kadar palatal mukoza ve kemiği uyuşturur; canalis palatinus major yoluyla maksiller sinir bloğu da uygulanabilir. Palatal bağ dokusu ya da serbest diş eti grefti alınırken foramenden öne seyreden A. palatina major yaralanabileceğinden greftin derinliği ve sınırları buna göre planlanır. Foramina palatina minora'dan çıkan Nn. palatini minores yumuşak damağı innerve eder."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "674"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1027"
+    }
+   ]
   },
   {
    "id": "os_hyoideum",
@@ -3664,7 +4260,17 @@
      "tr": "Ağız açılırken kondil ve disk tuberculum articulare'nin arka eğimi boyunca öne kayar; aşırı açılmada kondil eminensin önünde takılabilir (TME dislokasyonu). Uzamış processus styloideus ya da kalsifiye Lig. stylohyoideum Eagle sendromuna (yutkunmada boğaz, kulak ve yüz ağrısı) yol açabilir; fossa mandibularis'in ince tavanı orta kafa çukuruna komşudur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "726"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "926"
+    }
+   ]
   },
   {
    "id": "os_sphenoideum",
@@ -3697,7 +4303,13 @@
      "tr": "Raphe pterygomandibularis'in ağız içindeki kıvrımı, İANB'de iğne giriş noktasının medial sınırıdır. Tam protezin arka sınırı tuber maxillae ile hamulus arasındaki hamular çentikten geçer; hamulus'a baskı yapan protez kenarı ağrı yapar."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "615, 720"
+    }
+   ]
   },
   {
    "id": "os_zygomaticum",
@@ -3729,7 +4341,17 @@
      "tr": "Zigomatik kompleks kırıklarında yanak düzleşir, N. infraorbitalis hasarıyla yanak, üst dudak ve üst ön diş etinde uyuşma olabilir; çöken arcus processus coronoideus'u engelleyerek ağız açmayı kısıtlayabilir. Birinci molar üzerindeki crista zygomaticoalveolaris bu bölgede infiltrasyonun etkinliğini azaltabilir; ileri atrofik maksillada zigomatik implantlar bu kemiğe tutundurulur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "672"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "921–922, 944"
+    }
+   ]
   },
   {
    "id": "os_frontale",
@@ -3760,7 +4382,17 @@
      "tr": "Diş hekimliğiyle doğrudan ilişkisi sınırlıdır; Le Fort III (kraniyofasiyal ayrılma) kırığında kırık hattı frontozigomatik ve frontonazal suturlardan geçer. Frontonazal sutur üzerindeki nasion noktası sefalometrinin temel referanslarındandır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "667–668"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "920, 926, 934"
+    }
+   ]
   },
   {
    "id": "os_parietale",
@@ -3793,7 +4425,13 @@
      "tr": "Pterion bölgesinde iç yüzden geçen A. meningea media ön dalının yırtılması epidural hematoma yol açabilir. Dış tablası, alveol kreti ve çene rekonstrüksiyonunda kullanılan otojen kalvaryal kemik grefti kaynağıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "605, 627, 665"
+    }
+   ]
   },
   {
    "id": "os_occipitale",
@@ -3824,7 +4462,17 @@
      "tr": "Pars basilaris (clivus) ve foramen magnum ön kenarındaki basion, sefalometride kafa tabanı ve baş postürü değerlendirmesinde referans alınır. N. hypoglossus hasarında dil dışarı çıkarıldığında hasarlı tarafa sapar."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "609"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "926"
+    }
+   ]
   },
   {
    "id": "os_ethmoideum",
@@ -3856,7 +4504,17 @@
      "tr": "Sinus maxillaris, sinus frontalis ve ön etmoid hücreler hiatus semilunaris çevresindeki ortak drenaj yoluna (ostiomeatal kompleks) açılır; bu yolun tıkanıklığı sinüs tabanı yükseltme öncesinde değerlendirilmesi gereken bir risk etkenidir. Lamina cribrosa kırıklarında koku kaybı ve BOS rinoresi görülebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "668, 746"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1051, 1053"
+    }
+   ]
   },
   {
    "id": "vomer",
@@ -3886,7 +4544,13 @@
      "tr": "N. nasopalatinus vomer üzerinde öne-aşağı seyrederek canalis incisivus yoluyla damağa ulaşır; nazopalatin blok iki üst kanin arasındaki palatal mukozayı uyuşturur. Damak yarığında vomer yarık içinde görünür ve onarımda vomer flebi kullanılabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "609, 671"
+    }
+   ]
   },
   {
    "id": "os_nasale",
@@ -3917,7 +4581,13 @@
      "tr": "Yüz iskeletinde en sık kırılan kemiktir. Frontonazal suturun ön orta noktası olan nasion, sefalometride S–N düzlemi ile SNA ve SNB açılarının temel referans noktasıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "604, 671, 742"
+    }
+   ]
   },
   {
    "id": "os_lacrimale",
@@ -3948,7 +4618,13 @@
      "tr": "Diş hekimliğiyle doğrudan ilişkisi sınırlıdır. Nazolakrimal kanal sinus maxillaris'in medial duvarına komşu olduğundan orta yüz kırıkları, Le Fort osteotomileri ve sinüs cerrahisinde yaralanarak sürekli göz yaşarmasına (epifora) yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "671, 673, 848"
+    }
+   ]
   },
   {
    "id": "concha_nasalis_inferior",
@@ -3980,7 +4656,17 @@
      "tr": "Alt meatus, sinus maxillaris'in medial duvarının alt bölümüne komşudur; sinüse alt meatus yoluyla girişim (inferior meatal antrostomi, nazoantral pencere) bu bölgeden yapılabilir; günümüzde endoskopik antrostomi çoğunlukla orta meatustan uygulanır. Konka hipertrofisine bağlı burun tıkanıklığı ağız solunumuna yol açabilir; kronik ağız solunumu ortodontide dar üst çene ve uzun yüz gelişimiyle ilişkilendirilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "673"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "986"
+    }
+   ]
   },
   {
    "id": "discus_articulationis_temporomandibularis",
@@ -4018,7 +4704,17 @@
      "tr": "En sık bozukluk diskin öne (çoğunlukla anteromedial) yer değiştirmesidir. Redüksiyonlu deplasmanda ağız açılırken kondil arka bandı aşıp diskin altına gelir ve klik duyulur, kapanırken daha hafif ikinci bir klik olabilir (resiprokal klik); redüksiyonsuz deplasmanda disk geri gelmez, ağız açıklığı kısıtlanır (kapalı kilitlenme) ve çene açılırken etkilenen tarafa sapar. Uzun dönemde perforasyon ve osteoartrit gelişebilir; disk konumunu göstermede MR tercih edilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "727, 729, 732"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1012"
+    }
+   ]
   },
   {
    "id": "ligamentum_temporomandibulare_laterale",
@@ -4056,7 +4752,13 @@
      "tr": "Çene ucuna gelen darbelerde kondilin dış kulak yolu ve retrodiskal dokuya doğru itilmesine karşı koyar. Protetik tedavide menteşe ekseni (terminal hinge) kaydı ve sentrik ilişki, kondillerin bu bağın sınırladığı saf rotasyon evresine dayanır; bağın uzaması eklem gevşekliği ve disk sorunlarına zemin hazırlayabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "726"
+    }
+   ]
   },
   {
    "id": "ligamentum_sphenomandibulare",
@@ -4090,7 +4792,17 @@
      "tr": "İANB'de iğne pterigomandibular aralıkta bu bağ ile ramus arasında ilerleyerek N. alveolaris inferior'a foramene girmeden, lingulanın üstünde ulaşmalıdır. İğne fazla mediale ya da aşağıya yönelirse bağa takılabilir veya bağın medialine geçebilir; bağın solüsyonun yayılımını engellemesi, başarısız blokların olası nedenleri arasında sayılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "307, 726"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1013"
+    }
+   ]
   },
   {
    "id": "ligamentum_stylomandibulare",
@@ -4169,7 +4881,17 @@
      "tr": "Sıkı kapsül nedeniyle kabakulak ve bakteriyel parotitte çiğnemeyle artan şiddetli ağrı olur. İANB'de iğne fazla arkaya ilerleyip parotis içine girerse anestezi süresince geçici fasiyal paralizi gelişir. Tükürük bezi tümörlerinin çoğu parotiste görülür ve büyük kısmı benigndir (en sık pleomorfik adenom); parotidektomi sonrası Frey sendromu (yemekle yanakta terleme ve kızarma) gelişebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "689"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1019–1020"
+    }
+   ]
   },
   {
    "id": "ductus_parotideus",
@@ -4205,7 +4927,17 @@
      "tr": "Bez dışarıdan sıvazlandığında papilladan berrak tükürük gelmesi normaldir; pürülan akıntı bakteriyel parotiti gösterir. Masseter üzerindeki yanak kesilerinde kanal ve N. facialis'in bukkal dalları birlikte yaralanabilir, onarılmazsa sialosel veya fistül gelişebilir; sialografi ve sialoendoskopi papilladan yapılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "690"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1019–1020"
+    }
+   ]
   },
   {
    "id": "glandula_submandibularis",
@@ -4249,7 +4981,17 @@
      "tr": "Tükürük taşlarının en sık görüldüğü bezdir; uzun ve yukarı doğru seyreden kanal ile daha viskoz, kalsiyumdan zengin salgı buna zemin hazırlar, yemek sırasında ağrılı şişlik tipiktir. Alt molar kaynaklı enfeksiyonlar bezi çevreleyen submandibular boşluğa yayılabilir; bez ve lenf düğümleri ağız içi-dışı bimanuel palpasyonla değerlendirilir. Bez eksizyonunda N. facialis'in R. marginalis mandibularis'i, N. lingualis ve N. hypoglossus korunmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "642, 712–715"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1011, 1038, 1082"
+    }
+   ]
   },
   {
    "id": "ductus_submandibularis",
@@ -4284,7 +5026,17 @@
      "tr": "Sialolitlerin çoğu bu kanalda veya bez hilusunda bulunur; ağız döşemesinde palpe edilebilir ve çoğu radyoopak olduğundan oklüzal radyografide görülür. Ön bölümdeki taşlar ağız içi kesiyle çıkarılır; arka bölümde N. lingualis'in yakınlığı nedeniyle dil uyuşması riski vardır, ağız döşemesi ve sublingual bez cerrahisinde kanal korunmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "699"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1038"
+    }
+   ]
   },
   {
    "id": "glandula_sublingualis",
@@ -4325,7 +5077,17 @@
      "tr": "Ranula, çoğunlukla sublingual bezden mukus ekstravazasyonuyla oluşan, ağız döşemesinde mavimsi, kubbe biçimli şişliktir; M. mylohyoideus'u aşıp boyna uzanırsa dalan (plunging) ranula adını alır ve nüksü önlemek için sıklıkla bezin çıkarılması gerekir. Bez cerrahisinde N. lingualis ve Wharton kanalı risk altındadır; bölgedeki A. sublingualis, ön mandibulada lingual kortikal perforasyonda ağız döşemesi kanamasının kaynağı olabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "714"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1038–1039"
+    }
+   ]
   },
   {
    "id": "nodi_submentales",
@@ -4362,7 +5124,17 @@
      "tr": "Alt kesicilerin periapikal ve periodontal enfeksiyonlarında ilk büyüyen düğümlerdir. Alt dudak orta bölümü, dil ucu ve ön ağız döşemesi kanserlerinde erken metastaz yeridir; orta hat lezyonlarında boynun iki tarafı da değerlendirilir ve ağız kanserinde elektif (supraomohyoid) boyun diseksiyonu seviye I–III'ü kapsar."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "649, 685"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "861"
+    }
+   ]
   },
   {
    "id": "nodi_submandibulares",
@@ -4476,7 +5248,13 @@
      "tr": "Gingivitis geri dönüşlüdür, ataşman ve kemik kaybıyla periodontitise ilerleyebilir; ince fenotip, yetersiz keratinize doku ve travmatik fırçalama resesyon riskini artırır. Restorasyon kenarı suprakrestal doku ataşmanını ihlal ederse iltihap ve kemik kaybı gelişebilir. İmplant çevresinde sement ve periodontal ligament yoktur, lifler yüzeye paralel seyreder; yeterli keratinize mukoza daha iyi plak kontrolü ve doku stabilitesiyle ilişkilidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "692"
+    }
+   ]
   },
   {
    "id": "sternocleidomastoideus",
@@ -4641,7 +5419,17 @@
      "tr": "Arka üçgendeki biyopsi ve diseksiyonlarda N. accessorius'un bu kasın yüzeyinde seyrettiği gözetilir. Boyun tutulması ve ense-omuz ağrısında sık etkilenen kaslardandır; başın uzun süre öne eğik ve bir yana dönük tutulduğu çalışma postürü diş hekimlerinde bu kasta ağrıya katkıda bulunabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "631, 940, 977"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "177, 186, 855"
+    }
+   ]
   },
   {
    "id": "scalenus_anterior",
@@ -4690,7 +5478,17 @@
      "tr": "Kas hipertrofisi, servikal kaburga ya da fibröz bantlar skalen aralıkta plexus brachialis ve A. subclavia'yı sıkıştırarak torasik çıkış sendromuna yol açabilir. İnterskalen blokta N. phrenicus'un yakınlığı nedeniyle aynı taraf diyafram felci sık görülür; boyun diseksiyonunda sinir kasın önünde, prevertebral fasyanın altında korunur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "637–638, 661"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "855, 874"
+    }
+   ]
   },
   {
    "id": "scalenus_medius",
@@ -4738,7 +5536,17 @@
      "tr": "Ön skalen kasla birlikte plexus brachialis ve A. subclavia'nın geçtiği aralığı sınırladığından hipertrofisi ya da fibröz bantlar torasik çıkış sendromuna katkıda bulunabilir. Arka yaklaşımla yapılan interskalen blokta iğne bu kası geçtiğinden kası delen N. dorsalis scapulae ve N. thoracicus longus risk altındadır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "637–638"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "855, 875"
+    }
+   ]
   },
   {
    "id": "scalenus_posterior",
@@ -4786,7 +5594,17 @@
      "tr": "Astım krizi, anafilaksi ya da hava yolu tıkanıklığına bağlı solunum sıkıntısında skalen kaslar ve M. sternocleidomastoideus boyunda belirgin biçimde kasılır. Bu yardımcı solunum kası kullanımı, diş hekimliği muayenehanesinde ve sedasyon sırasında acil durumun erken tanınmasında önemli bir bulgudur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "638–639, 1073"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "875"
+    }
+   ]
   },
   {
    "id": "platysma",
@@ -4835,7 +5653,17 @@
      "tr": "Submandibular apse drenajı, boyun diseksiyonu ve mandibula kırıklarına ekstraoral yaklaşımlarda deri altındaki ilk kas tabakasıdır; R. marginalis mandibularis kasın derininde seyrettiğinden derin plana dikkatle ilerlenir. R. colli hasarı ağız köşesinde psödoparalizi oluşturarak marjinal dal felcini taklit edebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "629, 634"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "847"
+    }
+   ]
   },
   {
    "id": "sternothyreoideus",
@@ -4884,7 +5712,13 @@
      "tr": "Kasın linea obliqua'ya tutunması büyüyen tiroid lobunun yukarı uzanmasını sınırlar; bu nedenle guatr aşağıya, retrosternal bölgeye uzanma eğilimi gösterir. Tiroidektomide strap kasları orta hattan ayrılır; kesilmeleri gerekirse ansa cervicalis dalları kaslara alt bölümlerinden girdiği için kesi üst bölümden yapılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "863"
+    }
+   ]
   },
   {
    "id": "thyreohyoideus",
@@ -4981,7 +5815,17 @@
      "tr": "Odontojenik derin boyun enfeksiyonları parafaringeal aralıktan konstriktörlerin arkasındaki retrofaringeal aralığa geçerek mediastene ilerleyebilir; BT'de farinks arka duvarında kalınlaşma ve sıvı koleksiyonu bu yayılımı gösterir. Baş-boyun radyoterapisinde konstriktörlere düşen doz tedavi sonrası yutma güçlüğüyle ilişkili olduğundan bu kaslar korunmaya çalışılan risk organları arasındadır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "767"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "898, 900"
+    }
+   ]
   },
   {
    "id": "constrictor_inferior_pharyngis",
@@ -5032,7 +5876,17 @@
      "tr": "Killian üçgeninden mukozanın fıtıklaşmasıyla oluşan Zenker divertikülü ileri yaşta yutma güçlüğü, sindirilmemiş gıdanın geri gelmesi ve ağız kokusuyla seyreder. Krikofaringeal düzey sindirim kanalının en dar yerlerindendir; yutulan protezler burada takılabilir, akrilik olanlar düz radyografide gözden kaçabilir ve BT'de daha güvenilir saptanır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "654, 767"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "892, 900"
+    }
+   ]
   },
   {
    "id": "carotis_communis",
@@ -5126,7 +5980,17 @@
      "tr": "Panoramik radyografide mandibula açısının arka-altında, C3–C4 düzeyinde görülen nodüler ya da çizgisel opasiteler bifurkasyon ve bulbustaki aterom plağı kalsifikasyonunu düşündürür; hyoid büyük boynuzu, cartilago triticea ve kalsifiye lenf düğümünden ayırt edilmelidir. Bulgu tek başına darlık tanısı koydurmaz; hasta Doppler ultrasonografi için hekime yönlendirilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "451, 640, 642"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "976"
+    }
+   ]
   },
   {
    "id": "arteria_subclavia",
@@ -5216,7 +6080,17 @@
      "tr": "Başın uzun süre aşırı ekstansiyon ve rotasyonda tutulması, aterosklerozlu yaşlılarda vertebrobaziler yetmezliğe (baş dönmesi, senkop) yol açabilir; diş tedavisinde baş pozisyonu buna göre ayarlanır. Lateral sefalometrik radyografide atlasın arka arkındaki oluğu kanala çeviren kemik köprü (ponticulus posticus, Kimmerle anomalisi) rastlantısal görülebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "644"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "877"
+    }
+   ]
   },
   {
    "id": "arcus_aortae",
@@ -5310,7 +6184,17 @@
      "tr": "Acil cerrahi hava yolunda krikotirotomi tercih edilir; alçak trakeotomide trakeanın önünü çaprazlayan trunkus yaralanabilir. Trakeostomi kanülünün basısıyla gelişen trakea-innominat arter fistülü nadir ancak ölüm oranı yüksek bir geç kanama nedenidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "1097, 1177–1178"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "393, 404, 876"
+    }
+   ]
   },
   {
    "id": "vena_jugularis_interna",
@@ -5397,7 +6281,17 @@
      "tr": "Santral venöz kateterizasyonda infraklaviküler ya da supraklaviküler yoldan girilir; cupula pleurae ve A. subclavia'ya komşuluğu nedeniyle pnömotoraks ve arter ponksiyonu başlıca risklerdir. Klavikula ile 1. kaburga arasındaki tekrarlayan bası, kolu zorlayan hareketlerle efor trombozuna (Paget–Schroetter sendromu) yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "601, 648, 938"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "857, 877, 903"
+    }
+   ]
   },
   {
    "id": "vena_brachiocephalica",
@@ -5438,7 +6332,17 @@
      "tr": "Bebek ve küçük çocuklarda sol ven juguler çentiğin üzerine, boyna uzanabildiğinden alçak trakeotomide yaralanma riski taşır. Santral venöz kateterler ve kalp pili elektrotları bu venlerden geçer; retrosternal guatr ve mediastinal kitleler bası yaparak yüz ve boyunda venöz dolgunluk ve ödeme yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "1066, 1128, 1178–1179"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "393"
+    }
+   ]
   },
   {
    "id": "vena_cava_superior",
@@ -5479,7 +6383,13 @@
      "tr": "Çoğunlukla akciğer kanseri ve lenfoma gibi kitlelerin basısıyla ya da kateter ilişkili trombozla gelişen superior vena kava sendromunda yüz, boyun ve kollarda ödem, boyun ve göğüs duvarı venlerinde dolgunluk görülür. Yakınmalar sırtüstü yatınca arttığından diş ünitinde yarı oturur pozisyon tercih edilir. Santral venöz kateter ucunun bu venin alt bölümünde ya da sağ atriyum girişinde olması istenir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "1122, 1179"
+    }
+   ]
   },
   {
    "id": "atlas",
@@ -5722,7 +6632,17 @@
      "tr": "Panoramik ve lateral sefalometrik radyografilerde kalsifiye cornu superius ile Lig. thyrohyoideum laterale içindeki cartilago triticea, angulus mandibulae'nin arka-altında C3–C4 hizasında görülen karotis kalsifikasyonlarıyla karıştırılabilir. Prominentia laryngea, acil hava yolu girişiminde krikotiroid zarı bulmada ilk palpasyon noktasıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "772, 774, 777"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "885, 900"
+    }
+   ]
   },
   {
    "id": "cartilago_cricoidea",
@@ -5764,7 +6684,17 @@
      "tr": "Entübasyon ve oksijenasyonun sağlanamadığı hava yolu tıkanıklığında son çare olan krikotiroidotomi, tiroid kıkırdağın alt kenarı ile krikoid arcus'u arasındaki Lig. cricothyroideum medianum'dan yapılır. Diş tedavisi sırasında yutulan kron, eğe ya da implant parçası gibi yabancı cisimler özofagusun en dar yeri olan krikofaringeal düzeyde takılabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "774, 776"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "885, 890, 893, 901"
+    }
+   ]
   },
   {
    "id": "glandula_thyreoidea",
@@ -5863,7 +6793,17 @@
      "tr": "Klasik trigeminus nevraljisinde sinir kökü pons'a girdiği bölgede sıklıkla bir arterin (çoğunlukla A. superior cerebelli) basısı altındadır; ağrı diş ağrısıyla karışarak gereksiz diş tedavilerine yol açabilir. Odontojenik enfeksiyonlar nadiren hematojen yolla ya da komşuluk yoluyla beyin apsesine neden olabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "430"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "971"
+    }
+   ]
   },
   {
    "id": "medulla_spinalis",
@@ -6060,7 +7000,17 @@
      "tr": "Üst dişlerden kaynaklanan enfeksiyonlar maksiller sinüs, fossa pterygopalatina ya da V. angularis ve V. ophthalmica superior üzerinden orbitaya yayılabilir; proptozis, göz hareketlerinde kısıtlılık ve görme azalması acil bulgudur. Orbita tabanı kırıklarında enoftalmi ve diplopi görülebilir; dental lokal anesteziden sonra nadiren geçici diplopi gelişir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "828, 832, 834"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "982, 984, 987"
+    }
+   ]
   },
   {
    "id": "lens",
@@ -6145,7 +7095,17 @@
      "tr": "Orbitaya yayılan odontojenik enfeksiyonlar orbita apsesi, orbita tepesi sendromu ya da kavernöz sinüs trombozu yoluyla siniri etkileyerek kalıcı görme kaybına yol açabilir. Yüz ve kafa travmalarında, özellikle optik kanalı tutan kırıklarda travmatik optik nöropati gelişebilir; görme azalması ve rölatif afferent pupil defekti acil değerlendirme gerektirir. Dental lokal anesteziden sonra nadiren geçici görme kaybı bildirilmiştir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "841"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "997, 1085"
+    }
+   ]
   },
   {
    "id": "pars_nasalis_pharyngis",
@@ -6188,7 +7148,17 @@
      "tr": "Çocuklukta belirgin olan adenoid ergenlikle küçülür; hipertrofisi hava yolunu daraltarak ağız solunumuna yol açabilir ve lateral sefalometrik grafide değerlendirilir. Nazofarinks karsinomu sıklıkla recessus pharyngeus'ta başlar; tek taraflı seröz otit, boyunda kitle, yüz ağrısı veya trismusla ortaya çıkabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "758, 760, 764"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "894, 896, 913"
+    }
+   ]
   },
   {
    "id": "pars_oralis_pharyngis",
@@ -6231,7 +7201,17 @@
      "tr": "Parafaringeal aralığa yayılan alt molar enfeksiyonları yan duvarı içe, Ludwig anjini ise dili yukarı-arkaya iterek hava yolunu daraltabilir. Mandibulayı geriye alan ortognatik cerrahi bu bölümü daraltabilir, mandibular ilerletme apareyleri genişletmeyi amaçlar. HPV ilişkili yassı hücreli karsinom en sık tonsil ve dil kökünde görülür."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "761"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "894–895, 1028"
+    }
+   ]
   },
   {
    "id": "pars_laryngea_pharyngis",
@@ -6274,7 +7254,17 @@
      "tr": "Balık kılçığı ya da diş tedavisinde yutulan küçük parçalar recessus piriformis'te veya M. cricopharyngeus düzeyindeki daralmada takılabilir. Hipofarinks kanseri sessiz seyredebilir ve N. vagus aracılığıyla kulağa yansıyan, TME ya da diş ağrısıyla karışabilen ağrı yapabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "763"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "884, 895"
+    }
+   ]
   },
   {
    "id": "frontalis",
@@ -6325,7 +7315,17 @@
      "tr": "Alın kırıştırma yüz siniri muayenesinin parçasıdır: periferik yüz felcinde (ör. Bell paralizisi) aynı tarafta alın kırıştırılamaz, santral felçte ise iki taraflı kortikal innervasyon nedeniyle alın büyük ölçüde korunur. Rr. temporales (klinikte frontal dal) arcus zygomaticus'u yüzeyel olarak çaprazladığından preauriküler TME yaklaşımında ve arkus kırığı cerrahisinde yaralanabilir; bu durumda aynı tarafta kaş kaldırılamaz."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "663, 676, 686–687"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "937"
+    }
+   ]
   },
   {
    "id": "occipitalis",
@@ -6379,7 +7379,13 @@
      "tr": "N. auricularis posterior yüz siniri parotise girmeden ayrıldığından, parotis içi lezyonlarda ve İANB'de anesteziğin parotise verilmesiyle gelişen geçici yüz felcinde bu kas çoğunlukla etkilenmez. Gerilim tipi baş ağrısında perikraniyal kaslarda (frontal, temporal, oksipital) palpasyonla hassasiyet bulunabilir; bu tablo TME bozukluklarıyla birlikte görülebilir ve ayırıcı tanıda değerlendirilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "684"
+    }
+   ]
   },
   {
    "id": "temporoparietalis",
@@ -6429,7 +7435,13 @@
      "tr": "N. facialis'in temporal dalları bu kası taşıyan fasyanın içinde ya da derin yüzünde seyreder; preauriküler TME yaklaşımında ve koronal yaklaşımda dalları korumak için diseksiyon arcus zygomaticus'un üstünde fascia temporalis'in yüzeyel yaprağının derinine geçilerek sürdürülür. A. ve V. temporalis superficialis'e dayalı temporoparietal fasya flebi, TME ankilozu cerrahisinde interpozisyon materyali olarak ve kulak rekonstrüksiyonunda kullanılabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "936"
+    }
+   ]
   },
   {
    "id": "galea_aponeurotica",
@@ -6473,7 +7485,17 @@
      "tr": "Galea'yı da kesen kafa derisi yaralanmaları kasların çekmesiyle aralanır; galea ayrıca dikilmelidir. Altındaki gevşek bağ dokusunda enfeksiyon Vv. emissariae aracılığıyla dural sinüslere yayılabilir; frontal karın kemiğe tutunmadığından buradaki kan ve sıvı göz kapaklarına inerek periorbital ekimoz yapabilir. Orta yüz ve zigomatik kompleks kırıklarında kullanılan koronal flep bu düzlemde kaldırılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "663, 676"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "936–937, 953"
+    }
+   ]
   },
   {
    "id": "corrugator_supercilii",
@@ -6524,7 +7546,17 @@
      "tr": "M. procerus ile birlikte glabella kırışıklıklarının botulinum toksini tedavisinde hedef kastır; toksinin septum orbitale'yi aşarak M. levator palpebrae superioris'e ulaşması geçici göz kapağı düşüklüğüne (pitozis) yol açabilir. Kaş çatma hareketi, yüz siniri muayenesinde temporal dalların işlevini gösterir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "679"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "938"
+    }
+   ]
   },
   {
    "id": "procerus",
@@ -6574,7 +7606,13 @@
      "tr": "M. corrugator supercilii ile birlikte glabella kırışıklıklarının botulinum toksini tedavisinde hedeflenir. Üzerindeki deride bulunan yumuşak doku nasion'u, yüz profil analizinde ve yumuşak doku sefalometrisinde referans noktasıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "676, 743"
+    }
+   ]
   },
   {
    "id": "nasalis",
@@ -6625,7 +7663,17 @@
      "tr": "Burun kanadı solunumu (inspirasyonda burun kanatlarının belirgin açılması) artmış solunum çabasını gösterir; özellikle çocuklarda sedasyon sırasında solunum sıkıntısının işaretlerindendir. Le Fort I osteotomisinde burun tabanındaki kas tutunmalarının ayrılması burun kanadı tabanını genişletebilir; bunu sınırlamak için iki burun kanadı tabanını birbirine yaklaştıran alar cinch dikişi uygulanır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "743–744"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "939"
+    }
+   ]
   },
   {
    "id": "depressor_septi_nasi",
@@ -6675,7 +7723,13 @@
      "tr": "Bazı bireylerde aşırı etkinliği gülümserken burun ucunun düşmesine ve üst dudağın kısalmasına yol açar; gülüş ve burun estetiği değerlendirmesinde dikkate alınır, botulinum toksini ya da rinoplastide kasın serbestleştirilmesiyle düzeltilebilir. Tutunma yeri üst santral kesici dişlerin kökleri üzerinde olduğundan Le Fort I osteotomisi gibi ön maksilla girişimlerinde kemikten ayrılabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "744"
+    }
+   ]
   },
   {
    "id": "levator_nasolabialis",
@@ -6726,7 +7780,13 @@
      "tr": "Gingival gülüşte M. levator labii superioris ve M. zygomaticus minor ile birlikte aşırı etkinliği rol oynayabilir; botulinum toksini bu kasların burun kanadının yanında birleştiği bölgeye uygulanır. Kanin aralığı enfeksiyonunda burun kanadı çevresindeki şişlik nazolabial oluğu siler; enfeksiyon V. angularis yoluyla sinus cavernosus'a yayılabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "673, 679, 744"
+    }
+   ]
   },
   {
    "id": "orbicularis_oculi",
@@ -6777,7 +7837,17 @@
      "tr": "Kornea refleksinin efektör kasıdır (efferent kol N. facialis). İANB'de anesteziğin parotise verilmesinde ya da periferik yüz felcinde göz kapanamaz; kornea korunmalıdır. Orbita tabanı ve zigomatik kompleks kırıklarında subsiliyer ve subtarsal yaklaşımlar bu kasın içinden geçer; alt kapakta ektropiyona yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "676, 679, 687"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "938, 942"
+    }
+   ]
   },
   {
    "id": "lamina_superficialis_fasciae_temporalis",
@@ -6910,7 +7980,17 @@
      "tr": "N. oculomotorius felcinde göz aşağı-dışa döner; pitozis ve pupil genişlemesi eşlik edebilir. Odontojenik kaynaklı da olabilen kavernöz sinüs trombozunda göz hareketleri kısıtlanır; kasın altındaki V. ophthalmica superior genişleyip trombüsle dolabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "833–834, 836"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "992, 994, 996"
+    }
+   ]
   },
   {
    "id": "rectus_inferior",
@@ -6963,7 +8043,17 @@
      "tr": "Orbita tabanı (blowout) ve zigomatikomaksiller kırıklarda kas ya da çevresindeki doku kırık hattına sıkışarak yukarı bakışı kısıtlar ve çift görme yapar; mekanik kısıtlanma sinir felcinden zorlu duksiyon testiyle ayrılır. Çocuklarda dış bulgusu az kapak (trapdoor) tipi kırıkta kas sıkışması okülokardiyak refleksle bradikardi ve bulantıya yol açabilir; erken cerrahi gerekir. Graves orbitopatisinde en sık kalınlaşan kastır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "831, 833, 840"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "992"
+    }
+   ]
   },
   {
    "id": "rectus_medialis",
@@ -7011,7 +8101,17 @@
      "tr": "Etmoid sinüzit (odontojenik maksiller sinüzitin etmoid hücrelere yayılması da dâhil) ince iç duvar boyunca subperiostal apse yaparak kası dışa itebilir ve göz hareketlerini kısıtlayabilir. İç duvar kırıklarında kasın sıkışması abdüksiyonu kısıtlar; endoskopik sinüs cerrahisinde lamina papyracea'nın aşılması kası yaralayabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "833–834"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "992"
+    }
+   ]
   },
   {
    "id": "rectus_lateralis_bulbi_oculi",
@@ -7060,7 +8160,17 @@
      "tr": "N. abducens felcinde göz içe kayar, felçli tarafa bakışta yatay çift görme artar; sinir kavernöz sinüsün içinde seyrettiğinden odontojenik kaynaklı da olabilen kavernöz sinüs trombozunda erken etkilenir. Dental lokal anesteziden sonra nadiren gelişen geçici diplopide en sık bu kasın etkilendiği bildirilir; damar içi enjeksiyon ya da çözeltinin fissura orbitalis inferior yoluyla orbitaya yayılması olası nedenlerdir ve tablo anestezi geçince düzelir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "834"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "994"
+    }
+   ]
   },
   {
    "id": "obliquus_superior_bulbi_oculi",
@@ -7111,7 +8221,17 @@
      "tr": "N. trochlearis felcinde aşağı-içe bakışta artan dikey çift görme nedeniyle hasta okurken ve merdiven inerken zorlanır, başını karşı tarafa eğer. Sinir, ince yapısı ve uzun kafa içi seyri nedeniyle travmada kolay etkilenir; frontal sinüs ve nazoorbitoetmoid kırıklarında ya da bu bölgenin cerrahisinde yerinden ayrılan troklea çift görme yapabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "834, 841"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "994"
+    }
+   ]
   },
   {
    "id": "obliquus_inferior_bulbi_oculi",
@@ -7164,7 +8284,17 @@
      "tr": "Orbita tabanının ön-iç bölümünü tutan kırıklarda ve tabana alt kapaktan yaklaşımlarda origosu ile hemen içindeki nazolakrimal kanal korunmalıdır. İANB'de anestezik parotise verildiğinde gelişen geçici yüz felcinde göz kapanamaz; kapatma girişiminde gözün yukarı dönmesi (Bell fenomeni) bu kas ve superior rektusla sağlanır, ancak korneayı yalnızca kısmen koruduğundan göz kapatılarak korunmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "834"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "994, 996"
+    }
+   ]
   },
   {
    "id": "levator_palpebrae_superioris",
@@ -7214,7 +8344,17 @@
      "tr": "N. oculomotorius felcinde belirgin, Horner sendromunda Müller kasının etkilenmesiyle hafif pitozis olur; ileri yaşta pitozisin sık nedeni aponevroz gevşemesidir. Marcus Gunn çene-göz kırpma fenomeninde doğumsal pitozisli kapak ağız açarken ya da çene karşı tarafa kaydırılırken yükselir; levatörün N. trigeminus motor lifleriyle anormal innervasyonuna bağlanır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "832–834"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "983"
+    }
+   ]
   },
   {
    "id": "anulus_tendineus_communis",
@@ -7255,7 +8395,17 @@
      "tr": "Fissura orbitalis superior sendromunda III, IV ve VI. sinirler ile V1 tutulduğundan oftalmopleji, pitozis, pupil genişlemesi ve alın-üst kapak uyuşukluğu görülür; optik sinir de etkilenirse görme kaybıyla orbita tepesi sendromu gelişir. Orta yüz kırıkları, hematom, tümör ve orbitaya yayılan sinüs ya da odontojenik enfeksiyonlar başlıca nedenlerdir. Superior ve medial rektus optik sinir kılıfına tutunduğundan optik nevritte göz hareketleri ağrılıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "828–829, 833"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "992"
+    }
+   ]
   },
   {
    "id": "glandula_lacrimalis",
@@ -7300,7 +8450,17 @@
      "tr": "Sjögren sendromunda gözyaşı ve tükürük bezleri birlikte etkilenir; kuru göze ağız kuruluğu, yaygın çürük ve kandidiyazis eşlik eder, tanıda Schirmer testi ve alt dudaktan küçük tükürük bezi biyopsisi yapılır. Ganglion geniculi düzeyindeki ya da proksimalindeki yüz siniri lezyonları gözyaşını azaltır; rejenerasyonda yanlış yönelen tükürük lifleri yemekte göz yaşarması (timsah gözyaşı) yapabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "846–847"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "984, 986, 1092"
+    }
+   ]
   },
   {
    "id": "apparatus_lacrimalis",
@@ -7348,7 +8508,17 @@
      "tr": "Bebeklerde Hasner kapağının açılmaması doğumsal nazolakrimal kanal tıkanıklığı yapar; çoğu kendiliğinden ya da masajla düzelir. Erişkinde tıkanıklık dakriyosistite zemin hazırlar; göz iç açısı altındaki şişlik üst kanin kaynaklı fossa canina enfeksiyonuyla karışabilir. Kanal orta yüz kırıklarında ve Le Fort osteotomilerinde yaralanarak epiforaya yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "297, 846"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "982, 984–985"
+    }
+   ]
   },
   {
    "id": "sternohyoideus",
@@ -7449,7 +8619,13 @@
      "tr": "Kasın V. jugularis interna'yı çaprazladığı yer boyun diseksiyonunda seviye III ile IV arasındaki cerrahi sınırdır (görüntülemede krikoid alt kenarı). Ağız boşluğu kanserlerinde N0 boyunda sık yapılan, seviye I–III'ü kapsayan seçici diseksiyon bu yüzden supraomohyoid boyun diseksiyonu adını alır; ara tendona komşu nodus juguloomohyoideus dil lenfinin başlıca duraklarındandır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "861, 863, 869"
+    }
+   ]
   },
   {
    "id": "palatopharyngeus",
@@ -7498,7 +8674,17 @@
      "tr": "Damak yarığına bağlı velofaringeal yetmezlikte uygulanan sfinkter faringoplastide bu kası içeren arka plika kas-mukoza flepleri farinks arka duvarına aktarılır. Tonsillektomide arka plikanın aşırı zedelenmesi nadiren velofaringeal yetmezliğe ve hipernazal konuşmaya yol açar."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "765–767"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "900, 1031"
+    }
+   ]
   },
   {
    "id": "stylopharyngeus",
@@ -7546,7 +8732,17 @@
      "tr": "N. IX'un innerve ettiği tek kas olduğundan izole N. glossopharyngeus lezyonu belirgin motor bulgu vermez; muayenede öğürme refleksinin afferent kolu ve dilin arka üçte birinde tat değerlendirilir. Kasın yüzeyinden tonsil yatağına ilerleyen sinir, tonsillektomide derin diseksiyon sırasında ya da Eagle sendromunda tonsil çukurundan yapılan stiloidektomide yaralanabilir; dilin arka üçte birinde tat ve duyu kaybı gelişebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "308, 641, 653, 766–767"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "900, 1093"
+    }
+   ]
   },
   {
    "id": "cricothyreoideus",
@@ -7595,7 +8791,17 @@
      "tr": "R. externus üst polde A. thyroidea superior'a yakın seyrettiğinden tiroidektomide zedelenebilir; kasın felcinde tiz sesler çıkarılamaz, ses çabuk yorulur ve monotonlaşır. Acil krikotirotomide iki kas arasındaki Lig. cricothyroideum medianum krikoid arcus'unun üst kenarına yakın açılır; böylece zarın üst bölümünü çaprazlayan R. cricothyroideus (A. thyroidea superior) korunur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "784, 786"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "889, 891–892, 909"
+    }
+   ]
   },
   {
    "id": "cricoarytenoideus_posterior",
@@ -7645,7 +8851,17 @@
      "tr": "İki taraflı N. laryngeus recurrens hasarında (ör. tiroid cerrahisi) ses kıvrımları orta hatta yakın konumda kalır; ses görece korunurken inspiratuvar stridor ve hava yolu tıkanıklığı gelişebilir, acil trakeostomi gerekebilir. Tek taraflı hasarda ise ses kısıklığı ön plandadır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "784, 791"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "890, 892"
+    }
+   ]
   },
   {
    "id": "cricoarytenoideus_lateralis",
@@ -7693,7 +8909,17 @@
      "tr": "Tek taraflı N. laryngeus recurrens hasarında bu kas başta olmak üzere aynı taraf addüktörleri çalışmadığından glottis tam kapanamaz; ses kısıklığı, nefesli ses, zayıf öksürük ve sıvı yutarken aspirasyon görülebilir. Sol sinir arcus aortae'nin altından dolandığından göğüs içi hastalıklardan daha sık etkilenir; iki taraf sinir de tiroid cerrahisinde risk altındadır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "775, 784"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "889–890, 892"
+    }
+   ]
   },
   {
    "id": "arytenoideus_transversus",
@@ -7742,7 +8968,17 @@
      "tr": "Endotrakeal tüp glottisin arka bölümüne yaslandığından uzun süreli entübasyonda aritenoidler arası bölgede mukoza ülserasyonu ve arka glottik darlık gelişebilir; darlık aritenoid hareketini kısıtlayarak ses kıvrımı felcini taklit eder. Laringofaringeal reflüde arka komissür mukozası kalınlaşabilir; aynı reflü üst dişlerin palatinal yüzlerinde erozyona da yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "783–784"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "890"
+    }
+   ]
   },
   {
    "id": "thyreoarytenoideus",
@@ -7792,7 +9028,17 @@
      "tr": "Larinks girişine ulaşan su, kan ya da sekresyon N. laryngeus superior aracılığıyla bu kası kasan koruyucu addüktör refleksi başlatır; abartılı ve sürekli yanıt, sedasyonda hava yolunu tıkayan laringospazmdır. Tek taraflı ses kıvrımı felcinde kas atrofiye olur; BT'de aynı tarafta ventriculus laryngis genişler, ses kıvrımı incelir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "778, 791"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "890–891"
+    }
+   ]
   },
   {
    "id": "cartilago_arytenoidea",
@@ -7834,7 +9080,17 @@
      "tr": "Entübasyondan sonra nadiren aritenoid dislokasyonu gelişir; ameliyat sonrası uzayan ses kısıklığında akla gelmelidir. N. laryngeus recurrens felcinde aritenoid ve ses kıvrımı hareketsiz kalır. TME'yi tutan romatoid artrit krikoaritenoid eklemi de tutabilir; ses kısıklığı, yutmada ağrı ve stridor yapabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "775–776, 784, 786"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "885, 890"
+    }
+   ]
   },
   {
    "id": "cartilago_corniculata",
@@ -7873,7 +9129,17 @@
      "tr": "Laringoskopide larinks girişinin (aditus laryngis) arka kenarında görülen tuberculum corniculatum ve cuneiforme kabartıları, glottisin tam görülemediği zor entübasyonda yer işaretidir; tüp bu kabartıların önünden ilerletilmelidir, arkalarından itilen tüp özofagusa girer. Bebeklerde laringomalazide inspirasyonda bu bölgenin mukozası larinks girişine çökerek stridor yapar."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "775"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "885"
+    }
+   ]
   },
   {
    "id": "epiglottis",
@@ -7916,7 +9182,17 @@
      "tr": "Sedasyonda dil kökü ve epiglottis arkaya düşerek hava yolunu daraltabilir; çene itme (jaw thrust) manevrası hyoid ve epiglotu öne taşır. Kavisli laringoskop bıçağının ucu vallecula'ya yerleştirilip Lig. hyoepiglotticum gerildiğinde epiglottis kalkar. Akut epiglotit hava yolunu hızla tıkayabilir; lateral boyun grafisinde şişmiş epiglottis başparmak işareti verir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "773–774, 779"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "885, 887"
+    }
+   ]
   },
   {
    "id": "ligamentum_cricothyreoideum_medianum",
@@ -7959,7 +9235,17 @@
      "tr": "Entübasyon ve oksijenasyonun sağlanamadığı acil hava yolu tıkanıklığında krikotirotomi bu bağdan yapılır; krikotiroid arter dallarını korumak için kesi bağın alt bölümünden, krikoide yakın yapılır. Küçük çocuklarda cerrahi krikotirotomi yerine iğne krikotirotomi tercih edilir. Uyanık fiberoptik entübasyon öncesi bağdan iğneyle verilen lokal anestezik (transtrakeal blok) trakea ve subglottik mukozayı uyuşturur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "600, 778"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "885"
+    }
+   ]
   },
   {
    "id": "ligamentum_thyreohyoideum_medianum",
@@ -8000,7 +9286,17 @@
      "tr": "Dil kökündeki foramen caecum'dan inen ductus thyroglossus, hyoid gövdesiyle yakın ilişki kurduktan sonra bu bağın ve tiroid kıkırdağın önünden aşağı iner. Kalıntısından gelişen tiroglossal kanal kisti çoğunlukla hyoid düzeyinde ya da hemen altında, orta hatta, yutkunma ve dil çıkarmayla yukarı hareket eden bir şişlik olarak görülür; cerrahisinde hyoid gövdesinin orta bölümü de çıkarılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "600, 777, 782"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "885"
+    }
+   ]
   },
   {
    "id": "ligamentum_thyreohyoideum_laterale",
@@ -8040,7 +9336,13 @@
      "tr": "Panoramik radyografide hyoidin cornu majus'unun altında, angulus mandibulae'nin arka-altında C3–C4 hizasında görülen kalsifiye cartilago triticea karotis kalsifikasyonuyla karıştırılabilir. Cartilago triticea çoğunlukla düzgün sınırlı, oval ve homojen, karotis kalsifikasyonu ise düzensiz, çizgisel ya da çok odaklıdır; şüpheli durumlarda BT ya da Doppler ultrasonografi ayrımı netleştirir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "773, 777"
+    }
+   ]
   },
   {
    "id": "membrana_quadrangularis",
@@ -8081,7 +9383,17 @@
      "tr": "Aryepiglottik kıvrımların gevşek submukozası ödeme yatkındır; anjiyoödem ya da epiglotitte bu bölgenin şişmesi larinks girişini daraltabilir. Herediter anjiyoödemde diş tedavisi bilinen bir larinks ödemi tetikleyicisidir ve işlem öncesi profilaksi planlanır. Supraglottik kanserler zarı aşarak paraglottik aralığa yayılabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "777–780, 782"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "885, 907"
+    }
+   ]
   },
   {
    "id": "ligamentum_cricopharyngeum",
@@ -8166,7 +9478,17 @@
      "tr": "Ön burun kanamalarının çoğu Kiesselbach alanından, arka kanamalar A. sphenopalatina dallarından kaynaklanır. Nazotrakeal entübasyon öncesi kanamayı azaltmak için mukozaya vazokonstriktör uygulanır; ön maksillada implant için burun tabanı yükseltilirken taban mukozası yırtılmadan kaldırılmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "747, 749"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1046, 1049, 1052, 1057, 1080"
+    }
+   ]
   },
   {
    "id": "cartilago_septi_nasi",
@@ -8250,7 +9572,17 @@
      "tr": "Burun ucunun biçimi ve inspirasyonda burun kanadının çökmemesi bu kıkırdağa bağlıdır; rinoplastide burun ucu bu kıkırdakla şekillendirilir. Tek taraflı dudak-damak yarığında yarık taraftaki kıkırdak düzleşir ve kubbesi çöker; yenidoğanda kıkırdağın esnekliğinden yararlanan nazoalveoler şekillendirme (NAM) apareyleri bu deformiteyi azaltmayı amaçlar. Maksillayı öne-yukarı alan Le Fort I osteotomisi burun kanatlarının tabanını genişletip burun ucunu kaldırabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "742–744"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "939"
+    }
+   ]
   },
   {
    "id": "longus_colli",
@@ -8300,7 +9632,17 @@
      "tr": "Akut kalsifik longus colli tendinitinde üst oblik kısmın tendonunda, C1–C2 önünde amorf kalsifikasyon ve prevertebral ödem gelişir; ağrılı yutma ve boyun hareket kısıtlılığıyla retrofaringeal apseyi taklit eder, ayrımda BT belirleyicidir. Ön servikal cerrahide kasın ön yüzündeki truncus sympathicus zedelenirse Horner sendromu gelişebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "637"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "874"
+    }
+   ]
   },
   {
    "id": "longus_capitis",
@@ -8351,7 +9693,17 @@
      "tr": "Faringeal ve odontojenik enfeksiyonlar retrofaringeal aralığa ulaştığında BT'de kasın önünde sıvı koleksiyonu ve prevertebral yumuşak doku kalınlaşması görülür. Lateral retrofaringeal lenf düğümleri (en üstteki Rouvière düğümü) çoğunlukla atlas düzeyinde kasın dış kenarının önünde, A. carotis interna'nın medialindedir; nazofarinks karsinomunun sık tuttuğu bu düğümler ve tümörün kasa yayılımı kesitlerde değerlendirilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "637"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "874"
+    }
+   ]
   },
   {
    "id": "rectus_anterior_capitis",
@@ -8401,7 +9753,17 @@
      "tr": "Tek başına klinik önemi sınırlıdır. Üst servikal (C1–C3) duyusal lifler N. trigeminus'un spinal çekirdeğinde trigeminal liflerle aynı ikinci nöronlarda sonlandığından (trigeminoservikal konverjans), kraniyovertebral bölgenin kas ve eklem kaynaklı ağrısı şakak, yüz ve TME bölgesine yansıyabilir; orofasiyal ağrının ayırıcı tanısında üst boyun da değerlendirilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "637, 891"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "874"
+    }
+   ]
   },
   {
    "id": "rectus_lateralis_capitis",
@@ -8449,7 +9811,17 @@
      "tr": "Kasın tutunduğu atlas processus transversus'u, processus mastoideus ile angulus mandibulae arasında derin palpasyonla ele gelir; baş-boyun muayenesinde lenf düğümü ya da kitleyle karıştırılmamalıdır. Kafa tabanının lateral cerrahi yaklaşımlarında kas, önündeki foramen jugulare ve V. jugularis interna ile arkasındaki A. vertebralis için yer işaretidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "637"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "128, 875"
+    }
+   ]
   },
   {
    "id": "splenius_capitis",
@@ -8498,7 +9870,17 @@
      "tr": "Servikal distonide (spazmodik tortikollis) başı aynı tarafa döndüren kas olarak, karşı taraf M. sternocleidomastoideus ile birlikte botulinum toksini enjeksiyonunun başlıca hedeflerindendir. Ense ağrısı ve gerilim tipi baş ağrısında sık etkilenir; tetik noktaları ağrıyı aynı taraf baş tepesine yansıtabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "634, 905, 908"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "120, 124, 128"
+    }
+   ]
   },
   {
    "id": "splenius_colli",
@@ -8547,7 +9929,17 @@
      "tr": "Başın uzun süre öne eğik ve bir yana dönük tutulduğu çalışma postürü bu kası ve öteki boyun ekstansörlerini sürekli statik kasılmada tutar; boyun ağrısı diş hekimlerinde en sık kas-iskelet yakınmaları arasındadır. Tetik noktaları ağrıyı ense köküne ve baş içinden göz arkasına yansıtabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "891–892, 908, 927"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "121, 124"
+    }
+   ]
   },
   {
    "id": "semispinalis_colli",
@@ -8596,7 +9988,13 @@
      "tr": "Arka servikal cerrahide (laminoplasti, laminektomi) kasın aksise tutunmasının korunması, ameliyat sonrası servikal lordoz kaybı ve aksiyel boyun ağrısı riskini azaltmak için önerilir. Servikal distonide başın geriye çekildiği tipte (retrokollis) etkilenen derin ekstansörler arasındadır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "908, 910–911"
+    }
+   ]
   },
   {
    "id": "longissimus_capitis",
@@ -8646,7 +10044,17 @@
      "tr": "Retroauriküler ve suboksipital cerrahi yaklaşımlarda, örneğin A. occipitalis'in bypass amacıyla hazırlanmasında, arter mastoidin medialindeki olukta çoğunlukla bu kasın derininde bulunur. Ense ağrısında öteki ekstansörlerle birlikte etkilenir; servikal distonide başın yana eğik ve dönük olduğu tiplerde enjeksiyon hedefleri arasında yer alabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "909"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "124, 128"
+    }
+   ]
   },
   {
    "id": "longissimus_colli",
@@ -8696,7 +10104,13 @@
      "tr": "Başın öne uzandığı postürde başın ağırlık merkezi öne kayar ve boyun ekstansörlerinin sürekli taşıdığı yük artar; bu durum kronik boyun ağrısıyla ilişkilendirilir. Boyun ekstansörlerinin zayıfladığı nöromüsküler hastalıklarda (ör. miyastenia gravis, ALS) baş öne düşer (düşük baş sendromu); miyasteniye çiğneme kaslarında yorulma ve yutma güçlüğü eşlik edebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "909"
+    }
+   ]
   },
   {
    "id": "iliocostalis_colli",
@@ -8746,7 +10160,13 @@
      "tr": "Baş öne eğik çalışıldığında servikal ekstansörler başın ağırlığını taşımak için sürekli kasılı kalır; diş hekimlerinde sık görülen ense ve üst sırt ağrısına bu statik yüklenme katkıda bulunur, ergonomik oturuş ve kısa aralar önerilir. Kesit görüntülerinde paraspinal kaslarda tek taraflı incelme ve yağlanma kronik denervasyonu ya da kullanılmamayı düşündürür."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "910, 927, 1083"
+    }
+   ]
   },
   {
    "id": "multifidus_colli",
@@ -8847,7 +10267,17 @@
      "tr": "Boyundaki kısa segmental kasların proprioseptif girdisi baş-göz koordinasyonu ve postür kontrolü için önemlidir; boyun yaralanmalarından sonra görülen baş dönmesi ve denge yakınmalarında bu girdinin bozulmasının rol oynadığı düşünülmektedir. Ayrı seçilemedikleri için klinik ve radyolojik değerlendirmede M. multifidus'la birlikte derin servikal ekstansörler içinde ele alınırlar."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "910, 912"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "121, 123"
+    }
+   ]
   },
   {
    "id": "musculi_interspinales_colli",
@@ -8896,7 +10326,17 @@
      "tr": "Processus spinosus'lar arasındaki kas-bağ kompleksi boyun fleksiyonunu sınırlayan arka yapıların parçasıdır. Çene-yüz travmalı hastada lateral grafi ya da BT'de komşu processus spinosus'lar arasının belirgin açılması arka bağ kompleksinin yaralandığını ve servikal instabiliteyi düşündürür; boyun yaralanması dışlanana kadar boyun sabitlenir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "912"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "123"
+    }
+   ]
   },
   {
    "id": "rectus_posterior_major_capitis",
@@ -8946,7 +10386,17 @@
      "tr": "Suboksipital üçgenin tabanında atlasın arcus posterior'u üzerinde A. vertebralis ve N. suboccipitalis bulunur; arka kraniyoservikal girişimlerde üçgeni sınırlayan kaslar arterin yer işaretidir. Başın boyna göre ekstansiyonunda bu kas diğer suboksipital kaslar ve M. semispinalis capitis ile birlikte çalışır; nazal hava yolu darlığı ve ağız solunumunda baş bu yönde konumlanma eğilimi gösterir ve lateral sefalometride kraniyoservikal açıyla değerlendirilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "881, 892, 906, 912"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "127–128"
+    }
+   ]
   },
   {
    "id": "rectus_posterior_minor_capitis",
@@ -8997,7 +10447,17 @@
      "tr": "Kas ile spinal dura mater arasında membrana atlantooccipitalis posterior düzeyinde bağ dokusu köprüsü (miyodural köprü) tanımlanmıştır; baş hareketlerinde duranın içe katlanmasını önlediği ve servikojenik baş ağrısında rol oynayabileceği ileri sürülmüştür. C1–C3 kökenli ağrı trigeminoservikal konverjans nedeniyle alın, göz çevresi ve şakağa yansıyabildiğinden yüz ağrısı ve TME bozukluklarının ayırıcı tanısında boyun kaynağı da düşünülür."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "912, 926"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "127"
+    }
+   ]
   },
   {
    "id": "obliquus_superior_capitis",
@@ -9047,7 +10507,17 @@
      "tr": "Kasın başladığı atlas transvers çıkıntısındaki foramen transversarium'dan çıkan A. vertebralis arkaya ve içe kıvrılarak suboksipital üçgenin tabanına geçer; bu bölgedeki girişim ve enjeksiyonlarda arterin yakınlığı gözetilir. Suboksipital kaslardaki tetik noktaları enseden göz çevresi ve şakağa yayılan baş ağrısına yol açabilir; TME kaynaklı ağrının ayırıcı tanısında ense kasları da muayene edilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "912"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "127–128"
+    }
+   ]
   },
   {
    "id": "obliquus_inferior_capitis",
@@ -9097,7 +10567,17 @@
      "tr": "C2 dorsal dalı atlasın arcus posterior'u ile aksis laminası arasından kasın alt kenarının altında çıkar; medial dalı olan N. occipitalis major kasın alt kenarını dolanıp kas ile M. semispinalis capitis arasından yükselir ve bu bölgedeki sıkışma oksipital nevraljinin olası nedenlerinden sayılır. Ultrason eşliğinde N. occipitalis major bloğu sinirin bu kasın yüzeyelinde seyrettiği C2 düzeyinde yapılabilir; oksipital nevraljide ağrı enseden verteks yönüne yayılır, göz çevresine de yansıyabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "912"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "127–129"
+    }
+   ]
   },
   {
    "id": "truncus_thyreocervicalis",
@@ -9137,7 +10617,17 @@
      "tr": "Ağız kanserinde sol seviye IV'ü kapsayan boyun diseksiyonunda bu bölgede ductus thoracicus yaralanabilir ve şilöz fistül gelişebilir. Dalları skapula çevresinde A. axillaris dallarıyla anastomoz yaptığından, A. subclavia'nın gövde çıkışından sonraki bölümünün yavaş gelişen tıkanmalarında kola kollateral akım sağlar."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "645, 789, 986"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "193, 856, 877"
+    }
+   ]
   },
   {
    "id": "arteria_thyreoidea_inferior",
@@ -9176,7 +10666,13 @@
      "tr": "Tiroid lobunun arkasında N. laryngeus recurrens arterin önünden, arkasından ya da dalları arasından değişken biçimde geçer; tiroidektomide dallar bağlanmadan önce sinir bulunur. Dalların bez kapsülüne yakın bağlanması paratiroidlerin kanlanmasını korur; gövde çevresindeki diseksiyon nadiren sempatik zinciri yaralayarak Horner sendromuna yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "645, 656–657"
+    }
+   ]
   },
   {
    "id": "arteria_transversa_colli",
@@ -9256,7 +10752,13 @@
      "tr": "Ense kasları içinde A. occipitalis'in R. descendens'i ve A. vertebralis dallarıyla anastomoz yaparak A. carotis externa ile A. subclavia sistemleri arasında kollateral yol oluşturur; bu yol A. vertebralis ya da karotis tıkanmalarında önem kazanır. Aynı bağlantılar endovasküler embolizasyonda istenmeyen embolinin vertebrobaziler sisteme ya da spinal arterlere geçme riskini doğurur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "645"
+    }
+   ]
   },
   {
    "id": "arteria_occipitalis",
@@ -9295,7 +10797,17 @@
      "tr": "Boyun diseksiyonunda (seviye II) M. sternocleidomastoideus dalı N. hypoglossus'u çaprazladığından sinirin yer işaretidir; dal bağlanarak sinir serbestleştirilir. Linea nuchalis superior düzeyinde N. occipitalis major arterin iç yanında seyrettiğinden, oksipital nevralji ve baş ağrısında yapılan sinir bloğunda arterin nabzı yer işaretidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "642, 684"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "866"
+    }
+   ]
   },
   {
    "id": "arteria_pharyngea_ascendens",
@@ -9335,7 +10847,17 @@
      "tr": "Tonsil ve yumuşak damağı da beslediğinden tonsillektomi sonrası kanamalarda kaynak olabilir. Glomus jugulare ve glomus tympanicum paragangliomlarının çoğunlukla başlıca besleyicisidir; embolizasyonda A. vertebralis ve A. carotis interna ile anastomozları ve kraniyal sinirleri besleyen dalları nedeniyle istenmeyen emboli ve sinir felci riski bulunur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "617, 626, 641, 767"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "927, 1065"
+    }
+   ]
   },
   {
    "id": "arteria_angularis",
@@ -9370,7 +10892,17 @@
      "tr": "A. dorsalis nasi ile anastomozu A. carotis externa ve A. carotis interna sistemlerini bağlar; A. carotis interna tıkanmalarında kollateral yol olabilir. Nazolabial oluk ve burun yanına yapılan dolgu enjeksiyonlarında damar içine giren madde bu yolla A. ophthalmica ve A. centralis retinae'ye ulaşarak ani görme kaybına, ayrıca deri nekrozuna yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "683"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "948"
+    }
+   ]
   },
   {
    "id": "ramus_frontalis_arteriae_temporalis_superficialis",
@@ -9484,7 +11016,17 @@
      "tr": "A. carotis externa dallarıyla (A. angularis, A. temporalis superficialis, A. meningea media, A. sphenopalatina) anastomoz yapar; A. carotis interna tıkanıklığında bu yolla ters yönde dolarak kollateral akım sağlayabilir. Aynı bağlantılar nedeniyle glabella, burun ve nazolabial bölgede damar içine kaçan dolgu maddesi retinal arterlere ulaşarak kalıcı körlüğe yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "684, 838, 840"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "948, 957, 1000, 1007"
+    }
+   ]
   },
   {
    "id": "arteria_centralis_retinae",
@@ -9526,7 +11068,17 @@
      "tr": "Tıkanması ani, ağrısız, tek taraflı görme kaybı yapar; fundusta soluk retina zemininde makulada kiraz kırmızısı leke görülür. Nedeni çoğunlukla karotis ya da kalp kaynaklı embolidir; yaşlılarda dev hücreli arterit dışlanmalıdır. Geçici tek taraflı görme kaybı (amaurosis fugax) çoğunlukla retinal geçici iskemik ataktır ve acil değerlendirme gerektirir; panoramik radyografide karotis kalsifikasyonu görülen hastada bu yakınma sorgulanmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "838, 870"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "988, 1000"
+    }
+   ]
   },
   {
    "id": "arteria_lacrimalis",
@@ -9566,7 +11118,13 @@
      "tr": "A. meningea media ile bağlantısı eksternal ve internal karotis sistemleri arasındaki önemli anastomozlardandır; A. maxillaris dallarının embolizasyonunda embolizan madde bu yolla retinaya ulaşabilir. İANB ve PSA bloğundan sonra nadir görülen diplopi ve geçici görme kaybının olası mekanizmalarından biri, damar içine verilen çözeltinin bu yolla orbitaya ulaşmasıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "684, 838"
+    }
+   ]
   },
   {
    "id": "arteria_supraorbitalis",
@@ -9605,7 +11163,17 @@
      "tr": "Supraorbital sinir bloğunda damar ve sinir çentikte birlikte bulunduğundan aspirasyon yapılmalıdır. Frontal sinüs ve orbita üst kenarı kırıklarına koronal fleple yaklaşımda demet çentikten serbestleştirilir, foramen varsa küçük bir osteotomiyle açılır. Alın ve kaş bölgesindeki dolgu enjeksiyonlarında damar içine kaçan madde akıma ters yönde A. ophthalmica'ya ulaşarak görme kaybı yapabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "684, 839"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "948"
+    }
+   ]
   },
   {
    "id": "arteria_supratrochlearis",
@@ -9641,7 +11209,13 @@
      "tr": "Burun rekonstrüksiyonunda kullanılan paramedian alın flebi bu arter üzerine planlanan aksiyel patern bir fleptir. Glabella, dolgu enjeksiyonlarına bağlı görme kaybının en sık bildirildiği bölgelerdendir: damar içine verilen madde bu arterden geriye A. ophthalmica'ya, oradan retinal arterlere ulaşabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "838, 840"
+    }
+   ]
   },
   {
    "id": "arteria_ethmoidea_anterior",
@@ -9682,7 +11256,13 @@
      "tr": "İnternal karotis sisteminden geldiğinden embolizasyonu görme kaybı riski taşır; inatçı burun kanamasında bağlanır ya da koterize edilir. Endoskopik sinüs cerrahisinde kesilirse orbitaya çekilerek orbita hematomu yapabilir; kafa içine girdiği yerde lamina cribrosa'nın lateral lamellası BOS kaçağına en yatkın bölgelerdendir. Ağız ve çene cerrahisinde sık kullanılan nazotrakeal entübasyonda Kiesselbach alanı travmaya açıktır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "684, 840"
+    }
+   ]
   },
   {
    "id": "arteria_ethmoidea_posterior",
@@ -9722,7 +11302,13 @@
      "tr": "Foramen ethmoidale posterius canalis opticus'un yalnızca birkaç milimetre önünde bulunduğundan, orbita iç duvarı ve naso-orbito-etmoid kırıklarının onarımında optik sinire yaklaşıldığını gösteren yer işaretidir. Burun kanamalarına katkısı sınırlıdır; endoskopik sinüs cerrahisinde arka etmoid tavanında yaralanabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "451, 840"
+    }
+   ]
   },
   {
    "id": "arteria_basilaris",
@@ -9764,7 +11350,17 @@
      "tr": "Tıkanması pons'un ön bölümünde enfarkta, bilinç korunurken dört ekstremite felci ve konuşamamaya (yalnız dikey göz hareketleri ve göz kırpmanın kaldığı locked-in sendromu) ya da komaya yol açabilir. Tepe bölümü arka dolaşım anevrizmalarının en sık yeridir. Kıvrımlı ve genişlemiş (dolikoektatik) arter N. trigeminus köküne basarak diş ağrısıyla karışabilen trigeminal nevraljiye, N. facialis köküne basarak hemifasiyal spazma yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "446, 455–456, 644"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "877, 975"
+    }
+   ]
   },
   {
    "id": "arteria_anterior_cerebri",
@@ -9807,7 +11403,13 @@
      "tr": "Tıkanmasında karşı tarafta bacakta belirgin güçsüzlük ve duyu kaybı, idrar tutamama ve isteksizlik (abuli) gibi frontal lob bulguları görülür. A1 segmentleri arasında çap farkı sıktır; bir taraf hipoplazikse iki distal bölüm büyük ölçüde tek karotisten beslenir ve bu asimetri A. communicans anterior anevrizmalarıyla ilişkilidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "452, 457"
+    }
+   ]
   },
   {
    "id": "arteria_communicans_anterior",
@@ -9850,7 +11452,13 @@
      "tr": "A. cerebri anterior ile birleşim yeri intrakraniyal sakküler (berry) anevrizmaların en sık görüldüğü yerlerdendir; yırtılma subaraknoid kanamaya, büyük anevrizmanın optik kiazmaya basısı görme alanı kaybına, perforan dal hasarı bellek ve kişilik değişikliğine yol açabilir. Diş koltuğunda aniden başlayan, hastanın hayatının en şiddetlisi diye tanımladığı baş ağrısı, kusma ya da bilinç bulanıklığı subaraknoid kanamayı düşündürür; işlem durdurulur ve acil yardım çağrılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "456"
+    }
+   ]
   },
   {
    "id": "arteria_posterior_cerebri",
@@ -9892,7 +11500,13 @@
      "tr": "Tıkanmasında karşı tarafta homonim hemianopsi gelişir; merkezi görmenin sıklıkla korunması (makula korunması), oksipital kutuptaki makula alanının orta serebral arterden de kollateral almasına bağlanır. Talamus dallarının tutulumu karşı tarafta duyu kaybı ve talamik ağrı yapabilir. Arka dolaşım inmeleri yüz-kol-konuşma belirtileri olmadan ani görme kaybı, baş dönmesi ve dengesizlikle başlayabilir; diş koltuğunda bu belirtiler de acil değerlendirme gerektirir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "446, 455, 457"
+    }
+   ]
   },
   {
    "id": "arteria_communicans_posterior",
@@ -9935,7 +11549,13 @@
      "tr": "İnternal karotis ile birleşim yeri intrakraniyal anevrizmaların en sık yerlerindendir; bu anevrizma komşu N. oculomotorius'a basarak pupillanın genişlediği, pitoz ve göz hareket kısıtlılığıyla seyreden ağrılı okülomotor felce yol açabilir. Bir karotis ya da vertebrobaziler segment tıkandığında kollateral akım bu yoldan sağlanabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "451–452, 456"
+    }
+   ]
   },
   {
    "id": "arteria_superior_cerebelli",
@@ -9976,7 +11596,13 @@
      "tr": "Klasik trigeminal nevraljide N. trigeminus'un pons'a giriş bölgesine bası yapan damar sıklıkla bu arterdir; ağrı diş ağrısı sanılıp gereksiz kanal tedavisi ya da çekime yol açabilir, ilaca yanıtsız olgularda arter mikrovasküler dekompresyonla kökten ayrılır. Tıkanmasında aynı tarafta ekstremite ataksisi, dizartri, baş dönmesi ve bulantı görülür."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "446, 455, 496"
+    }
+   ]
   },
   {
    "id": "arteria_inferior_anterior_cerebelli",
@@ -10018,7 +11644,13 @@
      "tr": "Tıkanmasında baş dönmesi, aynı tarafta ani işitme kaybı ve çınlama, periferik tipte yüz felci, yüzde ağrı ve ısı duyusu kaybı ve ataksi, karşı vücut yarısında ağrı ve ısı duyusu kaybı görülebilir. N. facialis'in beyin sapından çıkış bölgesine basısı, PICA'nınki ile birlikte hemifasiyal spazmın sık nedenidir; pontoserebellar köşe cerrahisinde korunması gerekir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "455"
+    }
+   ]
   },
   {
    "id": "arteria_inferior_posterior_cerebelli",
@@ -10059,7 +11691,13 @@
      "tr": "Lateral medüller (Wallenberg) sendrom PICA ya da daha sık A. vertebralis tıkanmasında gelişir: baş dönmesi, nistagmus, aynı tarafta yüzde ağrı ve ısı duyusu kaybı, Horner sendromu, ataksi, ses kısıklığı ve yutma güçlüğü; karşı tarafta gövde ve ekstremitelerde ağrı ve ısı duyusu kaybı. A. vertebralis ile birleşim yeri arka dolaşım anevrizmalarının görüldüğü yerlerdendir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "454"
+    }
+   ]
   },
   {
    "id": "arteria_spinalis_anterior",
@@ -10099,7 +11737,17 @@
      "tr": "Medulla oblongata'ya giden dallarının ya da A. vertebralis'in tıkanması medial medüller sendroma yol açar: karşı tarafta hemiparezi ve derin duyu kaybı, aynı tarafta dil felci; dil dışarı çıkarıldığında lezyon tarafına sapar. Omurilik düzeyindeki iskemide (anterior spinal arter sendromu) lezyon altında motor felç ile ağrı ve ısı duyusu kaybı olur, arka kordonlarla taşınan eklem pozisyon ve titreşim duyusu korunur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "454, 929"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "137"
+    }
+   ]
   },
   {
    "id": "vena_jugularis_externa",
@@ -10140,7 +11788,17 @@
      "tr": "Üst yarısında N. auricularis magnus venin arkasında ve ona paralel seyrettiğinden parotidektomi ve boyun diseksiyonunda siniri bulmada yer işaretidir; ağız kanseri sonrası serbest flep rekonstrüksiyonunda alıcı ven olarak kullanılabilir. Diş ünitinde yarı oturan hastada venin belirgin dolgunluğu sağ kalp yetmezliği gibi santral venöz basınç artışını ya da V. cava superior tıkanıklığını düşündürebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "646, 685, 689"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "855, 870, 951"
+    }
+   ]
   },
   {
    "id": "vena_jugularis_anterior",
@@ -10182,7 +11840,17 @@
      "tr": "Orta hattın hemen yanında dikey seyrettiğinden krikotirotomi ve trakeotomide, suprasternal aralıktaki arcus venosus jugularis ise alçak trakeotomide kanama kaynağıdır. Acil krikotirotomide dikey orta hat cilt kesisi bu venlerden kaçınmaya yardım eder."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "601, 646–647"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "849, 852"
+    }
+   ]
   },
   {
    "id": "vena_occipitalis",
@@ -10221,7 +11889,13 @@
      "tr": "Kafa derisinin gevşek bağ dokusu tabakasındaki enfeksiyonlar emisser venler aracılığıyla dural sinüslere yayılabilir; bu nedenle bu tabaka kafa derisinin tehlikeli tabakası olarak anılır. Oksipital nevraljide yapılan N. occipitalis major bloğunda komşu oksipital damarlara enjeksiyondan kaçınmak için aspirasyon yapılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "625, 685"
+    }
+   ]
   },
   {
    "id": "vena_auricularis_posterior",
@@ -10261,7 +11935,17 @@
      "tr": "Kulak arkası ve mastoid bölgesindeki cerrahi insizyonlarda A. auricularis posterior ile birlikte karşılaşılan yüzeyel bir kanama kaynağıdır. V. emissaria mastoidea ile bağlantısı nedeniyle bu bölgenin yüzeyel enfeksiyonları nadiren sinus sigmoideus'a ulaşarak sinüs trombozuna yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "685"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "951"
+    }
+   ]
   },
   {
    "id": "venae_temporales_superficiales",
@@ -10342,7 +12026,17 @@
      "tr": "A. thyroidea superior ile birlikte tiroidin üst kutup pedikülünü oluşturur; N. laryngeus superior'un dış dalı pediküle yakın seyrettiğinden tiroidektomide damarlar bez kapsülüne yakın ve tek tek bağlanır, dalın hasarı M. cricothyroideus felciyle tiz ses çıkarmayı güçleştirir. Ağız kanserinde boyun diseksiyonu sırasında V. jugularis interna korunurken bağlanan kollarındandır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "648, 657"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "882"
+    }
+   ]
   },
   {
    "id": "vena_vertebralis",
@@ -10382,7 +12076,17 @@
      "tr": "Bağlandığı kapakçıksız vertebral venöz pleksuslar (Batson pleksusu) tümör metastazları ve enfeksiyonların omurgaya ve kafa tabanına yayılmasında yol oluşturabilir. MR'da arteri saran pleksustaki yavaş akım, A. vertebralis diseksiyonundaki duvar içi hematomu taklit edebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "648, 885"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "81, 106"
+    }
+   ]
   },
   {
    "id": "vena_ophthalmica_superior",
@@ -10423,7 +12127,17 @@
      "tr": "Üst dudak, burun ve kanin aralığı enfeksiyonları V. angularis üzerinden bu vene, oradan sinus cavernosus'a ulaşarak kavernöz sinüs trombozuna yol açabilir (ön yol); göz kapağı ödemi, kemozis, proptozis ve oftalmopleji acil sevk gerektirir. Karotikokavernöz fistülde ven arteriyelleşerek genişler; pulsatil proptozis ve orbital üfürüm görülür."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "685, 840"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1000"
+    }
+   ]
   },
   {
    "id": "vena_ophthalmica_inferior",
@@ -10463,7 +12177,13 @@
      "tr": "Pterigoid pleksusla bağlantısı, üst molar bölge ile fossa infratemporalis ve pterygopalatina enfeksiyonlarının orbitaya ve sinus cavernosus'a ulaştığı arka yolun bir parçasıdır; orbital selülit ve kavernöz sinüs trombozu bu yolla da gelişebilir. Karotikokavernöz fistülde V. ophthalmica superior ile birlikte genişleyebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "735, 840"
+    }
+   ]
   },
   {
    "id": "sinus_sagittalis_superior",
@@ -10506,7 +12226,17 @@
      "tr": "Sinüse açılan köprü venlerin ani ivmelenme-yavaşlama travmalarında yırtılması, özellikle yaşlılarda subdural hematoma yol açar. Trombozu baş ağrısı, kafa içi basınç artışı ve nöbetlerle seyredebilir. Alveol kreti ve çene rekonstrüksiyonu için kullanılan kalvaryal greft, sinüsü korumak amacıyla orta hattan uzakta, parietal kemiğin lamina externa'sından alınır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "617, 620"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "960, 963"
+    }
+   ]
   },
   {
    "id": "sinus_sagittalis_inferior",
@@ -10542,7 +12272,17 @@
      "tr": "Diş hekimliğiyle doğrudan ilişkisi yoktur. Falx menenjiyomlarında ve hemisferler arası cerrahi yaklaşımlarda karşılaşılan yapılardandır; tek başına trombozu nadirdir, genellikle diğer sinüslerin ya da derin venlerin trombozuna eşlik eder."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "620"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "960–961"
+    }
+   ]
   },
   {
    "id": "sinus_rectus",
@@ -10623,7 +12363,17 @@
      "tr": "Orta kulak ve mastoid enfeksiyonlarından gelişen septik tromboz sigmoid sinüsten bu sinüse uzanabilir (lateral sinüs trombozu); baş ağrısı, papil ödemi ve kafa içi basınç artışı görülür. V. anastomotica inferior'un tıkanması temporal lobda kanamalı venöz enfarkta yol açabilir; idiyopatik intrakraniyal hipertansiyonda iki taraflı transvers sinüs darlığı sıktır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "620–621"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "960–961"
+    }
+   ]
   },
   {
    "id": "sinus_sigmoideus",
@@ -10662,7 +12412,17 @@
      "tr": "Orta kulak iltihabı ve mastoiditte enfeksiyon ince kemik plağı aşarak septik sinüs trombozuna yol açabilir; mastoid cerrahisinde sinüs ve V. emissaria mastoidea kanama kaynağıdır. Ağız kanserinde iki taraflı boyun diseksiyonunda iki V. jugularis interna aynı seansta bağlanırsa kafa içi venöz dönüş emisser venlere ve vertebral venöz pleksuslara kalır; yüz ödemi ve kafa içi basınç artışı gelişebileceğinden bir ven korunur ya da işlem aşamalı yapılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "460, 617, 621"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "961"
+    }
+   ]
   },
   {
    "id": "sinus_occipitalis",
@@ -10700,7 +12460,17 @@
      "tr": "Foramen magnum ve arka kafa çukuruna orta hattan yapılan cerrahide geniş bir oksipital sinüs ciddi kanama kaynağı olabilir. Vertebral pleksuslarla bağlantısı, iki V. jugularis interna'nın tıkandığı ya da bağlandığı durumlarda kafa içi venöz kanın boşalmasına katkı verir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "617, 625"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "961"
+    }
+   ]
   },
   {
    "id": "sinus_petrosus_superior",
@@ -10740,7 +12510,17 @@
      "tr": "Diş ağrısıyla karışabilen trigeminal nevraljide sinir kökünü sıkıştıran damar çoğunlukla A. superior cerebelli'dir; mikrovasküler dekompresyon sırasında bu sinüse açılan superior petrozal ven ve dallarıyla karşılaşılır ve venöz bası da nevraljiye yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "461, 615, 621, 807"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "962, 976"
+    }
+   ]
   },
   {
    "id": "sinus_petrosus_inferior",
@@ -10781,7 +12561,17 @@
      "tr": "Hipofiz venöz kanını taşıdığından, ACTH bağımlı Cushing sendromunda hipofiz kaynaklı salgıyı ektopik kaynaktan ayırmak için iki taraflı kateterle bu sinüslerden kan örneği alınır (IPSS). Karotikokavernöz fistüllerin transvenöz endovasküler tedavisinde kavernöz sinüse en sık bu sinüs üzerinden ulaşılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "622, 647"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "866"
+    }
+   ]
   },
   {
    "id": "sinus_cavernosus",
@@ -10822,7 +12612,17 @@
      "tr": "Tehlike üçgenindeki (burun kökü–ağız köşeleri) ve üst ön dişlerden kanin boşluğuna (fossa canina bölgesi) yayılan enfeksiyonlar V. angularis ve oftalmik venler, üst molarlardan fossa infratemporalis'e geçenler pterigoid pleksus yoluyla sinüse ulaşıp nadir ama ağır septik tromboza yol açabilir. Periorbital ödem, kemozis, proptozis, oftalmopleji (sıklıkla önce lateral bakış kısıtlılığı), V1 alanında duyu azalması ve yüksek ateş tipiktir; tablo karşı tarafa geçebilir, acil sevk gerekir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "623–624"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "961, 969"
+    }
+   ]
   },
   {
    "id": "nervus_olfactorius",
@@ -10865,7 +12665,17 @@
      "tr": "Başa gelen darbelerde, ön kafa tabanı ve nazoorbitoetmoid kırıklarında fila olfactoria kopabilir; koku kaybına BOS rinoresi eşlik edebilir. Koku kaybı olan hastalar yakınmalarını çoğu kez tat kaybı olarak tanımlar; tat bozukluğunda koku da değerlendirilmelidir. Muayene her burun deliğinde ayrı, tahriş etmeyen kokularla yapılır; amonyak trigeminal uçları uyardığından kullanılmaz."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "433, 558, 750"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1053, 1077, 1083, 1100"
+    }
+   ]
   },
   {
    "id": "nervus_oculomotorius",
@@ -10911,7 +12721,17 @@
      "tr": "Tam felcinde pitozis, gözün aşağı-dışa sapması ve ışığa yanıtsız geniş pupilla görülür; pupillayı tutan ağrılı felç A. communicans posterior anevrizmasını düşündürür. Çene-yüz travmalı hastada tek taraflı pupilla genişlemesi tentoryal herniasyonla sinirin basısını gösterebilir. Odontojenik kaynaklı kavernöz sinüs trombozunda diğer göz sinirleriyle birlikte etkilenebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "499, 841"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "994, 998, 1004, 1086"
+    }
+   ]
   },
   {
    "id": "nervus_trochlearis",
@@ -10952,7 +12772,17 @@
      "tr": "Felcinde etkilenen göz yukarı sapar; aşağı bakışta, özellikle okurken ve merdiven inerken dikey çift görme olur ve hasta başını karşı omza eğerek çift görmeyi azaltır. İnce yapısı ve uzun seyri nedeniyle kafa travmalarında kolay yaralanır; kavernöz sinüs trombozunda da etkilenebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "499, 841"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "994, 996, 1087"
+    }
+   ]
   },
   {
    "id": "nervus_abducens",
@@ -10993,7 +12823,17 @@
      "tr": "Uzun kafa içi seyri ve pars petrosa tepesindeki kıvrımı nedeniyle kafa içi basınç artışında sık etkilenir; felcinde göz içe kayar ve etkilenen tarafa bakışta artan yatay çift görme olur. Sinüs içinde serbest seyrettiğinden kavernöz sinüs trombozunda (odontojenik kaynaklılar dâhil) çoğunlukla ilk etkilenen göz hareket siniridir. Dental lokal anesteziden sonra nadiren gelişen geçici çift görme genellikle bu sinirin etkilenmesine bağlanır ve anestezinin etkisi geçince düzelir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "494, 841"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "994, 1089"
+    }
+   ]
   },
   {
    "id": "nervus_vestibulocochlearis",
@@ -11037,7 +12877,17 @@
      "tr": "Vestibüler schwannoma (yaygın ama hatalı adıyla akustik nörinom) en sık pontoserebellar köşe tümörüdür; tek taraflı ilerleyici işitme kaybı, çınlama ve dengesizlikle başlar, büyüdükçe N. trigeminus'a basarak yüz uyuşukluğu ve kornea refleksi kaybı yapabilir. Çınlama ve kulakta dolgunluk TME bozukluklarında da görülebilir; tek taraflı işitme kaybı ya da çınlamada kulak burun boğaz değerlendirmesi istenmelidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "493, 819"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1069–1070, 1077, 1092"
+    }
+   ]
   },
   {
    "id": "nervus_vagus",
@@ -11135,7 +12985,17 @@
      "tr": "Arka üçgendeki yüzeyel seyri nedeniyle lenf düğümü biyopsisinde ve boyun diseksiyonunda (özellikle seviye IIB ve V) yaralanabilir; omuz düşer, kol baş üstüne güç kaldırılır ve omuz ağrısı gelişir. Radikal boyun diseksiyonunda çıkarılır, modifiye radikal diseksiyonda çoğunlukla korunur; işlevi omuz silkme ve başı dirence karşı çevirme ile test edilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "468, 654, 940"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "853, 1077, 1097"
+    }
+   ]
   },
   {
    "id": "truncus_sympathicus",
@@ -11238,7 +13098,17 @@
      "tr": "C5–C6 kökleri ya da üst gövdenin traksiyon yaralanmasında (Erb–Duchenne) kol yanda, iç rotasyonda sarkar; C8–T1 yaralanmasında (Klumpke) el kasları etkilenir, T1 omuriliğe yakın koparsa Horner sendromu eklenir. İnterskalen blokta N. phrenicus'un yakınlığı nedeniyle aynı taraf diyafram felci sık görülür. Bu kökler, servikal radikülopatide foramen düzeyinde sıkışan spinal sinir kökleriyle (radix) karıştırılmamalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "652, 940"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "197, 200, 204"
+    }
+   ]
   },
   {
    "id": "nervus_dorsalis_scapulae",
@@ -11277,7 +13147,13 @@
      "tr": "Arka yaklaşımla yapılan interskalen blokta iğne M. scalenus medius'u geçtiğinden yaralanabilir. Hasarında romboid kasların güçsüzlüğüyle scapula'nın iç kenarı göğüs duvarından hafifçe ayrılır ve dışa kayar; tek başına yaralanması nadirdir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "940"
+    }
+   ]
   },
   {
    "id": "nervus_thoracicus_longus",
@@ -11319,7 +13195,17 @@
      "tr": "Göğüs duvarındaki yüzeyel ve uzun seyri nedeniyle aksiller lenf diseksiyonu, mastektomi, göğüs tüpü uygulaması, omuzda ağır yük taşıma ya da yan göğüs duvarına darbe sonrası yaralanabilir. Felcinde hasta elleriyle duvarı ittiğinde scapula'nın iç kenarı ve alt açısı göğüs duvarından ayrılır (kanatlı skapula) ve kol baş üstüne güç kaldırılır. Arka yaklaşımlı interskalen blokta M. scalenus medius içindeki kökleri risk altındadır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "940, 978"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "174–175, 185–186"
+    }
+   ]
   },
   {
    "id": "nervus_subclavius",
@@ -11364,7 +13250,17 @@
      "tr": "Tek başına hasarı belirgin işlev kaybı yapmaz ve klinikte nadiren tanınır. Aksesuar frenik dal bulunduğunda supraklaviküler bölgedeki cerrahi girişim ve bloklar diyafram işlevini de etkileyebilir; N. phrenicus hasarında ise bu dal diyaframın kısmen çalışmasını sürdürebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "940"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "56, 198"
+    }
+   ]
   },
   {
    "id": "falx_cerebri",
@@ -11405,7 +13301,17 @@
      "tr": "Kitle, ödem ya da kanama bir hemisferi ittiğinde gyrus cinguli falksın serbest kenarı altından karşı tarafa fıtıklaşabilir (subfalsin herniasyon); BT'de orta hat kayması bunun göstergesidir. Lameller ya da 20 yaşından önce saptanan falks kalsifikasyonu, çenelerdeki odontojenik keratokistler gibi nevoid bazal hücreli karsinom (Gorlin–Goltz) sendromunun majör tanı ölçütlerindendir; genç yaşta birden çok keratokist saptanan hastada aranmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "618"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "961"
+    }
+   ]
   },
   {
    "id": "tentorium_cerebelli",
@@ -11447,7 +13353,17 @@
      "tr": "Supratentoryal kitle ya da kanamada uncus incisura tentorii'den aşağı fıtıklaşabilir; serbest kenar yakınındaki N. oculomotorius'un basısı aynı tarafta pupilla genişlemesi yapar ve bilinç bozukluğuyla birlikte acil bulgudur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "617–619"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "960, 968"
+    }
+   ]
   },
   {
    "id": "tuba_auditiva",
@@ -11494,7 +13410,17 @@
      "tr": "Çocuklarda daha kısa ve yatay seyirli tüp, adenoid hipertrofisiyle birlikte nazofarinks enfeksiyonlarının orta kulağa geçişini kolaylaştırır. Damak yarığında tensor kasının işlev bozukluğu seröz otite yatkınlık yaratır; erişkinde açıklanamayan tek taraflı seröz otit nazofarinks karsinomunu düşündürmelidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "760–761, 764, 805"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1063–1064"
+    }
+   ]
   },
   {
    "id": "membrana_tympanica",
@@ -11541,7 +13467,17 @@
      "tr": "Otoskopide inci grisidir; malleus sapı, umbo ve ön-alt kadrandaki ışık üçgeni yer işaretidir. Dış yüzünün duyusunu N. auriculotemporalis (V3) ve N. vagus'un R. auricularis'i, iç yüzününkini N. tympanicus (IX) taşıdığından alt molar, TME ve dil kökü ağrıları kulağa yansıyabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "800, 802"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1060, 1066, 1071"
+    }
+   ]
   },
   {
    "id": "ossicula_auditus",
@@ -11588,7 +13524,17 @@
      "tr": "Otosklerozda stapes tabanının fiksasyonu ve kronik otitte kemikçik aşınması iletim tipi işitme kaybı yapar; Bell paralizisinde N. stapedius tutulumu hiperakuziye yol açabilir. Malleus ve incus büyük ölçüde 1., stapes 2. yutak kavsinden gelişir; bu kavislerin anomalilerinde (ör. Treacher Collins sendromu, hemifasiyal mikrozomi) mandibula hipoplazisine kemikçik anomalileri eşlik edebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "800, 807"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1065–1066"
+    }
+   ]
   },
   {
    "id": "auris_interna",
@@ -11635,7 +13581,13 @@
      "tr": "Benign paroksismal pozisyonel vertigoda utriculus'tan kopan otokonyalar çoğunlukla arka yarım daire kanalına geçer; başın geriye eğilmesi vertigo atağı başlatabileceğinden diş koltuğu yavaş yatırılıp kaldırılmalıdır. TME bozukluklarında görülebilen kulak çınlaması ve baş dönmesinde iç kulak hastalıkları dışlanmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1067, 1074"
+    }
+   ]
   },
   {
    "id": "glandulae_parathyreoideae",
@@ -11677,7 +13629,17 @@
      "tr": "Primer ya da kronik böbrek hastalığına bağlı sekonder hiperparatiroidide çenelerde lamina duranın yaygın kaybı, buzlu cam görünümü ve dev hücreli lezyon (kahverengi tümör) görülebilir; çenede dev hücreli lezyonda serum kalsiyum ve PTH bakılmalıdır. Tiroid cerrahisi sonrası hipoparatiroidide ağız çevresinde uyuşma, tetani ve Chvostek bulgusu (kulak önünde N. facialis'e vurulunca mimik kas seğirmesi) görülebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "660"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "883"
+    }
+   ]
   },
   {
    "id": "discus_intervertebralis",
@@ -11720,7 +13682,17 @@
      "tr": "Boyunda disk fıtığı ve dejeneratif daralma en sık C5–C6 ve C6–C7 düzeyindedir; arka-yana fıtıklaşan disk alttaki omurla aynı numaralı kökü (ör. C5–C6'da C6) sıkıştırarak kola yayılan ağrı ve uyuşmaya, orta hat fıtığı omurilik basısına yol açabilir. Bu hastalarda diş tedavisi sırasında boyun desteklenir ve uzun süreli aşırı ekstansiyondan kaçınılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "901–903, 916"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "97, 110"
+    }
+   ]
   },
   {
    "id": "ligamentum_longitudinale_anterius",
@@ -11763,7 +13735,17 @@
      "tr": "Alına ya da çeneye önden gelen darbeler ve arkadan çarpmalı trafik kazaları boynu hiperekstansiyona zorlayarak bu bağı ve diskin ön bölümünü yırtabilir; yüz travmalı hastada servikal yaralanma şüphesinde hava yolu baş geriye atılmadan çene itme manevrasıyla açılır. DISH'te kalın ön kemikleşme özofagusa bası yaparak yutma güçlüğüne yol açabilir ve entübasyonu zorlaştırabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "899, 904, 913"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "99, 103"
+    }
+   ]
   },
   {
    "id": "ligamentum_longitudinale_posterius",
@@ -11806,7 +13788,17 @@
      "tr": "Kemikleşmesi (OPLL) en sık boyun bölümünde görülür ve Doğu Asya toplumlarında daha yaygındır; kanalı daraltarak servikal miyelopatiye yol açabilir ve küçük travmalarda bile omurilik yaralanması riskini artırır. Dar kanallı hastada diş tedavisi, sedasyon ve entübasyon sırasında baş aşırı ekstansiyona getirilmeden desteklenir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "899, 902"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "77, 99"
+    }
+   ]
   },
   {
    "id": "ligamenta_flava",
@@ -11888,7 +13880,13 @@
      "tr": "Hiperfleksiyon yaralanmalarında yırtılabilir; lateral grafide ya da sagittal BT'de iki processus spinosus arasındaki aralığın belirgin açılması arka bağ yaralanmasını ve olası instabiliteyi düşündürür. Orta hattan yapılan interlaminar epidural enjeksiyonda iğne Lig. nuchae ya da Lig. supraspinale'den sonra bu bağı ve sarı bağı geçer."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "101"
+    }
+   ]
   },
   {
    "id": "ligamentum_nuchae",
@@ -11929,7 +13927,17 @@
      "tr": "Lateral sefalometrik ve servikal radyografilerde orta-alt boyun düzeyinde processus spinosus'ların arkasında çubuk, yuvarlak ya da parçalı opasite olarak görülen kemikleşmesi yaşla sıklaşır; çoğunlukla tesadüfen saptanır ve processus spinosus avülsiyon kırığıyla karıştırılmamalıdır. Arka boyun cerrahisinde bu damardan fakir orta hat düzlemi boyunca girilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "908"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "101, 849"
+    }
+   ]
   },
   {
    "id": "ligamentum_stylohyoideum",
@@ -11971,7 +13979,17 @@
      "tr": "Kalsifikasyon panoramik radyografide ramusun arka kenarını çaprazlayıp hyoide doğru inen ince opasite olarak sık görülür ve çoğunlukla belirtisizdir; distorsiyon nedeniyle uzunluk ve açılanma BT ile değerlendirilir. Belirti verdiğinde (Eagle sendromu) yutkunma ve baş çevirmeyle artan boğaz, kulak ve yüz ağrısı TME ve diş kaynaklı ağrıyla karışabilir; gerekirse uzamış bölüm ağız içinden ya da boyundan cerrahiyle kısaltılır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "636"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "846, 900"
+    }
+   ]
   },
   {
    "id": "ligamentum_pterygospinale",
@@ -12471,7 +14489,17 @@
      "tr": "Seviye II ve III, ağız boşluğu, orofarinks ve nazofarinks kanserlerinde en sık tutulan bölgelerdendir; ağız kanserinde supraomohyoid boyun diseksiyonuyla çıkarılır. Bölgenin üst kısmındaki diseksiyon ve biyopsilerde N. accessorius korunmalıdır; hasarında omuz düşer, kol baş üstüne güç kaldırılır. Odontojenik ve tonsiller enfeksiyonlarda reaktif olarak büyüyebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "649"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "903"
+    }
+   ]
   },
   {
    "id": "nodi_cervicales_laterales_profundi_inferiores",
@@ -12555,7 +14583,13 @@
      "tr": "Kulak memesi ve dış kulak yolu enfeksiyonlarında (ör. küpe deliği enfeksiyonu) ve bu bölge derisinin tümörlerinde büyüyebilir; M. sternocleidomastoideus üzerinde deri altında yüzeyel ve hareketli düğüm olarak palpe edilir. Muayenede kasın derinindeki derin servikal düğümlerden ve angulus mandibulae'nin arkasındaki parotis alt kutbu kitlelerinden ayırt edilmelidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "685"
+    }
+   ]
   },
   {
    "id": "nodi_cervicales_anteriores_superficiales",
@@ -12727,7 +14761,17 @@
      "tr": "N. laryngeus recurrens ile aynı olukta bulunduklarından santral boyun diseksiyonu ve tiroidektomide sinir hasarı ses kısıklığına yol açabilir; büyümüş metastatik düğümler de siniri tutarak ses kısıklığı yapabilir. Tiroid, hipofarinks, servikal özofagus ve subglottik larinks kanserlerinde tutulur. Diseksiyonda paratiroid bezleri ve kan desteği korunmazsa hipoparatiroidi gelişebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": false,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "649, 657, 662, 789"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "901"
+    }
+   ]
   },
   {
    "id": "nodi_thyreoidei",
