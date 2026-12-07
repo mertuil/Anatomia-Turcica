@@ -89,6 +89,12 @@
           "ad": { "tr": "Büyük eklemler", "en": "Major joints" },
           "sahne": "sistem/eklem",
           "yapilar": ["articulatio_glenohumeralis", "articulatio_cubiti", "articulatio_coxae", "articulatio_genus", "articulatio_talocruralis", "articulatio_temporomandibularis", "articulatio_sternoclavicularis", "articulatio_acromioclavicularis", "articulatio_radiocarpea", "articulatio_sacroiliaca", "symphysis_pubica"]
+        },
+        {
+          "id": "baglar",
+          "ad": { "tr": "Bağlar", "en": "Ligaments" },
+          "sahne": "sistem/eklem",
+          "yapilar": ["ligamentum_coracoacromiale", "ligamentum_coracohumerale", "ligamentum_collaterale_ulnare_cubiti", "ligamentum_anulare_radii", "ligamentum_longitudinale_anterius", "ligamenta_flava", "ligamentum_sacrotuberale", "ligamentum_sacrospinale", "ligamentum_cruciatum_anterius", "ligamentum_cruciatum_posterius", "ligamentum_collaterale_fibulare", "ligamentum_talofibulare_anterius", "ligamentum_calcaneofibulare", "ligamentum_plantare_longum"]
         }
       ]
     },
@@ -113,6 +119,30 @@
           "ad": { "tr": "Periferik sinirler", "en": "Peripheral nerves" },
           "sahne": "sistem/sinir",
           "yapilar": ["nervus_ischiadicus", "nervus_femoralis", "nervus_tibialis", "nervus_fibularis_communis", "nervus_medianus", "nervus_ulnaris", "nervus_radialis", "nervus_musculocutaneus", "plexus_brachialis", "nervus_obturatorius", "nervus_saphenus", "truncus_sympathicus", "nervi_intercostales"]
+        },
+        {
+          "id": "lenf-dugumleri",
+          "ad": { "tr": "Lenf düğümleri", "en": "Lymph nodes" },
+          "sahne": "sistem/lenf",
+          "yapilar": ["nodi_submandibulares", "nodi_cervicales_laterales_superficiales", "nodus_jugulodigastricus", "nodi_axillares_apicales", "nodi_axillares_centrales", "nodi_cubitales", "nodi_parasternales", "nodi_tracheobronchiales_inferiores", "nodi_mesenterici_superiores_centrales", "nodi_iliaci_externi_mediales", "nodi_inguinales_superficiales_superomediales", "nodi_poplitei_profundi"]
+        }
+      ]
+    },
+    {
+      "id": "beyin-ve-duyu",
+      "ad": { "tr": "Beyin ve duyu organları", "en": "Brain and sense organs" },
+      "uniteler": [
+        {
+          "id": "beyin-ve-beyin-sapi",
+          "ad": { "tr": "Beyin ve beyin sapı", "en": "Brain and brainstem" },
+          "sahne": "sistem/sinir",
+          "yapilar": ["gyrus_precentralis", "gyrus_postcentralis", "sulcus_centralis", "gyrus_cinguli", "cuneus", "precuneus", "corpus_callosum", "chiasma_opticum", "corpus_mamillare", "mesencephalon", "pons", "medulla_oblongata", "oliva", "tonsilla_cerebelli", "flocculus"]
+        },
+        {
+          "id": "duyu-organlari",
+          "ad": { "tr": "Duyu organları", "en": "Sense organs" },
+          "sahne": "sistem/duyu",
+          "yapilar": ["cornea", "sclera", "iris", "lens", "corpus_vitreum", "retina", "glandula_lacrimalis", "saccus_lacrimalis", "ductus_nasolacrimalis", "membrana_tympanica", "tuba_auditiva", "cochlea", "vestibulum", "corpus_ciliare", "canaliculus_lacrimalis"]
         }
       ]
     },
@@ -143,6 +173,12 @@
           "ad": { "tr": "Üriner ve genital organlar", "en": "Urinary and genital organs" },
           "sahne": "sistem/urogenital",
           "yapilar": ["ren", "ureter", "vesica_urinaria", "prostata", "glandula_seminalis", "testis", "epididymis", "ductus_deferens", "penis"]
+        },
+        {
+          "id": "endokrin-bezler",
+          "ad": { "tr": "Endokrin bezler", "en": "Endocrine glands" },
+          "sahne": "sistem/endokrin",
+          "yapilar": ["adenohypophysis", "neurohypophysis", "glandula_pinealis", "glandula_thyreoidea", "glandula_parathyreoidea_superior", "glandula_parathyreoidea_inferior", "glandula_suprarenalis"]
         }
       ]
     }

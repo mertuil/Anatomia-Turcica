@@ -45,6 +45,10 @@
         "kemik": {
           "description": "Alanın üzerinde durduğu kemiğin (ya da kıkırdağın) kaydı.",
           "$ref": "#/$defs/kimlik"
+        },
+        "taslak": {
+          "description": "Yeri kuşkulu alan: sahibi bakana kadar yalnız taslak görünümünde gösterilir (KARARLAR.md, 209).",
+          "const": true
         }
       }
     }

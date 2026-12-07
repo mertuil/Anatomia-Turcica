@@ -55,7 +55,7 @@ const TARAF_SIRASI = ['sag', 'sol', 'tek'];
 
 const ATIF = 'Kemik işaretleri Z-Anatomy\'nin iskelet etiketlerinden türetilmiştir: '
   + '"Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0" ve '
-  + '"BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan". '
+  + '"BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". '
   + 'Etiketlerin TA2 kimlikleri, seçilen noktalar ve gerekçeler: veri-hatti/esleme/isaret-esleme.csv.';
 
 /**

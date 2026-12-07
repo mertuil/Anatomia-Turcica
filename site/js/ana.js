@@ -11,7 +11,7 @@ import { depoOku, depoYaz } from './depo.js';
 import { ARAYUZ_DILLERI, METINLER, adDili, aramaDilleri, arayuzDiliOku, boyutYaz, ceviriOlustur, dilAdresi } from './dil.js';
 import { bul, doldur, el, simge } from './dom.js';
 import { Gorunum } from './gorunum.js';
-import { hataAdresi } from './hata-bildir.js';
+import { hataAdresi, hataBagHedefi } from './hata-bildir.js';
 import { gosterilecekIsaretler, isaretAdayi, isaretAdi, isaretDizini, isaretGruplari } from './isaret.js';
 import { IsaretGorunumu } from './isaret-arayuz.js';
 import { kartOlustur } from './kart.js';
@@ -322,7 +322,7 @@ async function basla() {
         el('span', {}, gecerliTema() === 'koyu' ? t('menu.acik') : t('menu.koyu')),
       ),
       el('a', { href: '#/kaynaklar' }, simge('bilgi'), el('span', {}, t('menu.kaynaklar'))),
-      hataMenu ? el('a', { href: hataMenu, target: '_blank', rel: 'noopener noreferrer', title: t('hata.ipucu') }, simge('hata'), el('span', {}, t('hata.bildir'))) : null,
+      hataMenu ? el('a', { href: hataMenu, ...hataBagHedefi(hataMenu), title: t('hata.ipucu') }, simge('hata'), el('span', {}, t('hata.bildir'))) : null,
     );
   }
 
@@ -479,7 +479,7 @@ async function basla() {
       kasAlanlari: (kas, taraf, dosya) => {
         let yd = yapismaDizinleri.get(dosya);
         if (!yd) {
-          yd = yapisma.durum === 'hazir' ? yapisma.dizin : yapismaDizini(dosya);
+          yd = yapisma.durum === 'hazir' ? yapisma.dizin : yapismaDizini(dosya, taslak);
           yapismaDizinleri.set(dosya, yd);
         }
         return gosterilecekAlanlar(yd, kas, taraf, dizin.kimlikten, dizin.cocuklar);
@@ -1074,7 +1074,7 @@ async function basla() {
     yapisma = { durum: 'yukleniyor' };
     yapismaCizimi.yukle(veriAdresi(AYAR.yapisma.veri), modelAdresi(AYAR.yapisma.model, duzey)).then(
       (dosya) => {
-        yapisma = { durum: 'hazir', dizin: yapismaDizini(dosya) };
+        yapisma = { durum: 'hazir', dizin: yapismaDizini(dosya, taslak) };
         const ortucu = new Set(gorunum.ortucu);
         for (const a of dosya.alanlar) for (const ag of dizin.kimlikten.get(a.kemik)?.model?.aglar ?? []) ortucu.add(ag);
         gorunum.ortucu = ortucu;

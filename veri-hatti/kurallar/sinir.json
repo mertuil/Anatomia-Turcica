@@ -107,14 +107,17 @@
     "Cingulate gyrus and sulcus (Middle posterior part)": {"ta2": 5513, "not": "Destrieux atlasında gyrus cinguli'nin orta-arka bölümü (oluğun bitişik bölümüyle); gyrus cinguli'nin öbür bölümleriyle birleştirildi"},
     "Cingulate gyrus and sulcus (Posterior dorsal part)": {"ta2": 5513, "not": "Destrieux atlasında gyrus cinguli'nin arka-üst bölümü; gyrus cinguli'nin öbür bölümleriyle birleştirildi"},
     "Cingulate gyrus (Posteroventral part*)": {"ta2": 5513, "not": "Destrieux atlasında gyrus cinguli'nin arka-alt bölümü; gyrus cinguli'nin öbür bölümleriyle birleştirildi"},
-    "Cingulate sulcus (Marginal part*)": {"ta2": 5478, "not": "Kaynakta oluğun kenar bölümü: TA2'de ramus marginalis sulci cinguli"}
+    "Cingulate sulcus (Marginal part*)": {"ta2": 5478, "not": "Kaynakta oluğun kenar bölümü: TA2'de ramus marginalis sulci cinguli"},
+    "Insula (Subcentral gyrus and ant. and post. sulci*)": {"ta2": null, "not": "Adı insulayı söylese de nesne yan yüzde, sulcus centralis'in alt ucunda durur: Destrieux atlasının subsantral kıvrım bölgesi. TA2'de karşılığı yok"}
   },
   "disarida": {
-    "Insula (Subcentral gyrus and ant. and post. sulci*)": "Adı insulayı söylese de nesne yan yüzde, sulcus centralis'in alt ucunda durur: Destrieux atlasının subsantral kıvrım bölgesi. TA2'de karşılığı yok; hangi kayda bağlanacağı sahibine sorulacak",
-    "Anterior occipital sulcus*": "Destrieux atlasının ön oksipital oluk bölgesi; TA2'de karşılığı yok ve oksipital ile temporal lobun sınırında durur; hangi kayda bağlanacağı sahibine sorulacak",
-    "Intermediomedial nucleus": "Z-Anatomy tablosunda yalnız kendi eklediği satırla geçer (7221). FIPAT belgesinde omuriliğin ara bölgesindeki terimler arasında (TA2 6072-6078) Nucleus intermediomedialis yok; Substantia intermedia centralis (6073) kaydına bağlanıp bağlanmayacağı sahibine sorulacak",
+    "Intermediomedial nucleus": "Z-Anatomy tablosunda yalnız kendi eklediği satırla geçer (7221). FIPAT belgesinde omuriliğin ara bölgesindeki terimler arasında (TA2 6072-6078) Nucleus intermediomedialis yok; sahibinin kararıyla Substantia intermedia centralis (6073) kaydına bağlanmaz (KARARLAR.md, 209)",
     "Central canal'": "Canalis centralis ağını kıvıran yardımcı eğri; yapının ağı \"Central canal\" nesnesindedir"
   },
+  "kalip": [
+    {"nesne": "^Insula \\(Subcentral gyrus and ant\\. and post\\. sulci\\*\\)$", "kimlik": "baglam_regio_subcentralis", "tur": "organ-bolumu", "ust": "lobus_frontalis", "neden": "Destrieux atlasının subsantral kıvrım bölgesi; TA2'de karşılığı yok. Beyin yüzeyinde boşluk kalmasın diye adsız kayıtla seçilemeyen gri yüzey olarak çizilir (KARARLAR.md, 209)"},
+    {"nesne": "^Anterior occipital sulcus\\*$", "kimlik": "baglam_sulcus_occipitalis_anterior", "tur": "organ-bolumu", "neden": "Destrieux atlasının ön oksipital oluk bölgesi; TA2'de ve TNA'da karşılığı yok. Beyin yüzeyinde boşluk kalmasın diye adsız kayıtla seçilemeyen gri yüzey olarak çizilir (KARARLAR.md, 209)"}
+  ],
   "ustYapi": [
     {"ta2": 5471, "altlar": [5472, 5473], "ust": 5467},
     {"ta2": 5363, "altlar": [5364, 6160, 6164, 6178, 6362, 6600]}

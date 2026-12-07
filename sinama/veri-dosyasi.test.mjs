@@ -54,7 +54,7 @@ test('lisans sınırı dosya sınırıdır: yapı dosyasında Türkçe ad ya da 
   const yapiDosyasi = oku('site/veri/yapilar.json');
   assert.equal(yapiDosyasi.lisans, 'CC BY-SA 4.0');
   assert.match(yapiDosyasi.atif, /Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4\.0/);
-  assert.match(yapiDosyasi.atif, /BodyParts3D - The Database Center for Life Science/);
+  assert.match(yapiDosyasi.atif, /BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International/);
   for (const y of temel) {
     assert.deepEqual(Object.keys(y.ad ?? {}).filter((k) => k !== 'la' && k !== 'en'), [], `${y.id}: ad yalnız la ve en taşır`);
     assert.equal('kart' in y || 'not' in y || 'kitle' in y, false, y.id);

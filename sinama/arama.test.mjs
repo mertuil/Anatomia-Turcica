@@ -18,6 +18,9 @@ test('sadelestir: Türkçe harfler, büyük harf ve noktalama fark yaratmaz', ()
   assert.equal(sadelestir('3. kaburga'), '3 kaburga');
   assert.equal(sadelestir('Köprücük (clavicula)'), 'koprucuk clavicula');
   assert.equal(sadelestir(' .,- '), '');
+  // Eponimlerde düz ve kıvrık kesme işareti aynı sonucu verir (209. karar)
+  assert.equal(sadelestir('Lissauer’s tract'), sadelestir("Lissauer's tract"));
+  assert.equal(sadelestir("Santorini's muscle"), sadelestir('Santorini’s muscle'));
 });
 
 test('boş ya da yalnız noktalamadan oluşan sorgu sonuç vermez', () => {

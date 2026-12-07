@@ -12,6 +12,7 @@
 // Modeli olmayan kayıt iki türlüdür: başlık (tur: grup; "Ossa carpi") üyelerini,
 // bölümleri ayrı modellenmiş yapı ("Musculus biceps brachii") bölümlerini kapsar.
 import { el, simge } from './dom.js';
+import { hataBagHedefi } from './hata-bildir.js';
 import { isaretAdi } from './isaret.js';
 import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur, ustZinciri, yapiAdi } from './veri.js';
 
@@ -229,9 +230,10 @@ function kasBolumleri(g, kas) {
   };
   // İngilizce arayüzde yerin adı İngilizcedir; Latince karşılığı, simülatördeki gibi parantez
   // içindeki Türkçe ayrıntılar olmadan ve "ve" yerine "et" ile ikincil bilgide durur (169. karar).
+  // Parantez dışında da Türkçe sözcük taşıyan Latince adlar düzeltilene kadar gösterilmez (209).
   const latince = (/** @type {string} */ la) => la.replace(/\([^)]*\)/g, ' ').replace(/ ve /g, ' et ').replace(/\s+/g, ' ').trim();
   const yer = (/** @type {KasYeri} */ y) =>
-    en && y.en ? deger([y.en], [el('span', { lang: 'la' }, latince(y.la))], y.aciklama) : deger([y.la], [], y.aciklama);
+    en && y.en ? deger([y.en], y.enLatinceYok ? [] : [el('span', { lang: 'la' }, latince(y.la))], y.aciklama) : deger([y.la], [], y.aciklama);
   const sinir = (/** @type {import('./veri.js').KasSiniri} */ s) => {
     const kayit = sinirler[s.id];
     const hedef = kayit?.yapi ? g.kimlikten.get(kayit.yapi) : undefined;
@@ -398,7 +400,7 @@ export function kartOlustur(g) {
 
   // Dış sayfa yeni sekmede, başvuran bilgisi gönderilmeden açılır.
   if (g.hataAdresi) {
-    govde.append(el('p', { sinif: 'kartHata' }, el('a', { href: g.hataAdresi, target: '_blank', rel: 'noopener noreferrer', title: t('hata.ipucu') }, simge('hata'), el('span', {}, t('hata.bildir')))));
+    govde.append(el('p', { sinif: 'kartHata' }, el('a', { href: g.hataAdresi, ...hataBagHedefi(g.hataAdresi), title: t('hata.ipucu') }, simge('hata'), el('span', {}, t('hata.bildir')))));
   }
 
   return el('div', { sinif: g.daraltilmis ? 'kart daraltilmis' : 'kart' }, bas, eylemler, govde);

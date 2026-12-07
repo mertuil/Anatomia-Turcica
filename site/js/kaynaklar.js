@@ -10,7 +10,9 @@ import { el } from './dom.js';
 /** @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri */
 
 const ATIF_Z_ANATOMY = 'Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0';
-const ATIF_BODYPARTS3D = 'BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan';
+// BodyParts3D atfı DBCLS'in bugünkü lisansıyla (CC BY 4.0) öne yazılır; Z-Anatomy şablonundaki
+// "CC-BY-SA 2.1 Japan" biçimi not olarak kalır (KARARLAR.md, 209). Ek kaynaklarda da aynı atıf kullanılır.
+const ATIF_BODYPARTS3D = 'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International';
 // Z-Anatomy'nin lisans belgesinde, başka kaynaklardan uyarladığı parçalar için istenen atıflar
 // (sinir ve beyin modelleri; LISANSLAR.md 3. bölüm). Korteks için kaynağın kendi atfı ayrıca yazılır.
 const ATIF_BRAINDER_Z = '"Brainder" and "White matter" from the University of Washington';
@@ -19,7 +21,6 @@ const ATIF_BRAINDER = 'Brain for Blender, Anderson M. Winkler, brainder.org, CC 
 // Ticari olmayan lisanslı dosyanın (bobrek-nc) atfı; Z-Anatomy'nin lisans belgesindeki biçimiyle.
 const ATIF_BOBREK = 'Kidney - by Lissie Cowley - CC-BY-NC 4.0';
 // Z-Anatomy'de olmayan yapılar için alınan ek kaynakların atıfları (LISANSLAR.md 3. bölüm, "Ek kaynaklar").
-const ATIF_BP3D_EK = 'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International';
 const ATIF_HRA = 'Human Reference Atlas (HRA), HuBMAP: 3D Reference Organs, Visible Human Project female (uterus-female v1.2, doi:10.48539/HBM627.VTKD.892; fallopian-tube-female-left v1.2, doi:10.48539/HBM529.KBQT.896; fallopian-tube-female-right v1.2; ovary-female-left v1.3, doi:10.48539/HBM695.KCXS.294; ovary-female-right v1.3). Kristen Browne, Heidi Schlehlein. CC BY 4.0';
 const ATIF_IEMAP = 'Ahmadi SA, Raiser TM, Rühl RM, Flanagin V, zu Eulenburg P. IE-Map: a novel in-vivo atlas and template of the human inner ear. Sci Rep 11, 3293 (2021). doi:10.1038/s41598-021-82716-0. CC BY 4.0';
 const ATIF_DAVID = 'David R, Stoessel A, Berthoz A, Spoor F, Bennequin D. Assessing morphology and function of the semicircular duct system: introducing new in-situ visualization and software toolbox. Sci Rep 6, 32772 (2016). doi:10.1038/srep32772. CC BY 4.0';
@@ -48,7 +49,7 @@ const METIN = {
     giris: 'Anatomia Turcica, lisansları farklı parçalardan oluşur. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; başka kaynaklardan türetilen dosyalar o kaynakların lisansını taşır.',
     modelBaslik: '3B modeller',
     model1: 'İskelet, eklem, kas, dolaşım, lenf, sinir, beyin, solunum, sindirim, ürogenital, endokrin ve duyu organları modelleri, kas yapışma alanları ve kemik işaretleri Z-Anatomy\'den türetilmiştir. Z-Anatomy modelleri de BodyParts3D\'den türetilmiştir. İstenen atıflar:',
-    modelNot: 'Z-Anatomy\'nin güncel lisans belgesi BodyParts3D\'nin lisansını CC BY 4.0 olarak yazar; veri tabanının sahibi (DBCLS) lisansını 27 Şubat 2025\'te CC BY 4.0 olarak güncellemiştir.',
+    modelNot: 'Veri tabanının sahibi (DBCLS) BodyParts3D\'nin lisansını 27 Şubat 2025\'te CC BY 4.0 olarak güncellemiştir; Z-Anatomy\'nin güncel lisans belgesi de CC BY 4.0 yazar. Z-Anatomy şablonuyla gelen lisans dosyası atfı eski biçimiyle verir: "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan".',
     model2: 'Sinir ve beyin modellerindeki bazı parçaları Z-Anatomy başka kaynaklardan uyarlamıştır. Z-Anatomy\'nin bunlar için istediği atıflar:',
     model3: 'Beyin korteksi Anderson M. Winkler\'in "Brain for Blender" modellerinden uyarlanmıştır:',
     modelNot2: 'Z-Anatomy, beyaz cevher parçalarının özgün kaynağını ve lisansını belirtmez. Bu parçalar beyin korteksiyle birlikte ayrı bir model dosyasında (beyin) tutulur.',
@@ -105,7 +106,7 @@ const METIN = {
     giris: 'Anatomia Turcica is made of parts under different licences. The platform\'s own content is protected and its code is shared under CC BY-SA 4.0; files derived from other sources carry the licences of those sources.',
     modelBaslik: '3D models',
     model1: 'The skeleton, joint, muscle, circulatory, lymphatic, nervous system, brain, respiratory, digestive, urogenital, endocrine and sense organ models, the muscle attachment areas and the bony landmarks are derived from Z-Anatomy. The Z-Anatomy models are in turn derived from BodyParts3D. Requested attributions:',
-    modelNot: 'Z-Anatomy\'s current licence document states the licence of BodyParts3D as CC BY 4.0; the owner of the database (DBCLS) updated its licence to CC BY 4.0 on 27 February 2025.',
+    modelNot: 'The owner of the database (DBCLS) updated the licence of BodyParts3D to CC BY 4.0 on 27 February 2025; Z-Anatomy\'s current licence document also states CC BY 4.0. The licence file that comes with the Z-Anatomy template gives the attribution in its earlier form: "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan".',
     model2: 'Some parts of the nervous system and brain models were adapted by Z-Anatomy from other sources. The attributions Z-Anatomy requests for them:',
     model3: 'The cerebral cortex is adapted from Anderson M. Winkler\'s "Brain for Blender" models:',
     modelNot2: 'Z-Anatomy does not state the original source or the licence of the white matter parts. These parts are kept, together with the cerebral cortex, in a separate model file (beyin).',
@@ -195,7 +196,7 @@ export function kaynaklarSayfasi(dil, t) {
     liste(m.degisiklikler),
     el('h3', {}, m.ekBaslik),
     el('p', {}, m.ek[0], bag(ADRES_CC_BY, 'CC BY 4.0'), m.ek[1], kod(m.ek[2]), m.ek[3], kod(m.ek[4]), m.ek[5], kod(m.ek[6]), m.ek[7], kod(m.ek[8]), m.ek[9]),
-    atif(ATIF_BP3D_EK),
+    atif(ATIF_BODYPARTS3D),
     atif(ATIF_HRA),
     atif(ATIF_IEMAP),
     atif(ATIF_DAVID),

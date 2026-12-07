@@ -11,7 +11,7 @@
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
  * @typedef {'origo' | 'insersiyo' | 'tutunma' | 'belirsiz'} AlanTuru
- * @typedef {{ ag: string, yapilar: string[], tur: AlanTuru, taraf: 'sag' | 'sol', kemik: string }} YapismaAlani
+ * @typedef {{ ag: string, yapilar: string[], tur: AlanTuru, taraf: 'sag' | 'sol', kemik: string, taslak?: true }} YapismaAlani
  * @typedef {{ surum: number, lisans: string, atif: string, alanlar: YapismaAlani[] }} YapismaDosyasi
  * @typedef {{ yapidan: Map<string, YapismaAlani[]>, kemikten: Map<string, YapismaAlani[]>, alanlar: YapismaAlani[] }} YapismaDizini
  */
@@ -23,11 +23,14 @@ export const ALAN_TURLERI = /** @type {const} */ (['origo', 'insersiyo', 'belirs
 const KAS_TURLERI = new Set(['kas', 'kas-bolumu', 'tendon']);
 
 /**
- * Yapışma dosyasından dizin kurar.
+ * Yapışma dosyasından dizin kurar. Yeri kuşkulu alanlar (taslak: true) yalnız taslak görünümünde
+ * dizine girer (209. karar); yayın görünümünde ne sahnede ne kartta görünürler.
  * @param {YapismaDosyasi} dosya
+ * @param {boolean} [taslak]
  * @returns {YapismaDizini}
  */
-export function yapismaDizini(dosya) {
+export function yapismaDizini(dosya, taslak = false) {
+  const alanlar = taslak ? dosya.alanlar : dosya.alanlar.filter((a) => !a.taslak);
   /** @type {Map<string, YapismaAlani[]>} */
   const yapidan = new Map();
   /** @type {Map<string, YapismaAlani[]>} */
@@ -37,11 +40,11 @@ export function yapismaDizini(dosya) {
     if (liste) liste.push(a);
     else m.set(k, [a]);
   };
-  for (const a of dosya.alanlar) {
+  for (const a of alanlar) {
     for (const id of a.yapilar) ekle(yapidan, id, a);
     ekle(kemikten, a.kemik, a);
   }
-  return { yapidan, kemikten, alanlar: dosya.alanlar };
+  return { yapidan, kemikten, alanlar };
 }
 
 /**

@@ -3,8 +3,6 @@ Falx cerebri,al,falx_cerebri,tek,5374,
 Tentorium cerebelli,al,tentorium_cerebelli,tek,5375,Orta hat yapısı: kaynaktaki iki yarım tek ağda birleştirildi
 Spinal dura,al,dura_spinalis,tek,5382,
 Choroid plexus,al,plexus_chorioideus,cift,5409,
-Anterior occipital sulcus*,disarida,,cift,,Destrieux atlasının ön oksipital oluk bölgesi; TA2'de karşılığı yok ve oksipital ile temporal lobun sınırında durur; hangi kayda bağlanacağı sahibine sorulacak
-Insula (Subcentral gyrus and ant. and post. sulci*),disarida,,cift,5502,"Adı insulayı söylese de nesne yan yüzde, sulcus centralis'in alt ucunda durur: Destrieux atlasının subsantral kıvrım bölgesi. TA2'de karşılığı yok; hangi kayda bağlanacağı sahibine sorulacak"
 Hippocampus,al,hippocampus,cift,5518,
 Septal nuclei,al,nuclei_septales,tek,5548,
 Amygdaloid body,al,corpus_amygdaloideum,cift,5549,
@@ -65,7 +63,7 @@ Nucleus of hypoglossal nerve,al,nucleus_nervi_hypoglossi,cift,6010,
 Nucleus ambiguus,al,nucleus_ambiguus,cift,6011,
 Posterior nucleus of vagus nerve,al,nucleus_posterior_nervi_vagi,cift,6013,
 Inferior salivatory nucleus,al,nucleus_salivatorius_inferior,cift,6014,
-Intermediomedial nucleus,disarida,,tek,,Z-Anatomy tablosunda yalnız kendi eklediği satırla geçer (7221). FIPAT belgesinde omuriliğin ara bölgesindeki terimler arasında (TA2 6072-6078) Nucleus intermediomedialis yok; Substantia intermedia centralis (6073) kaydına bağlanıp bağlanmayacağı sahibine sorulacak
+Intermediomedial nucleus,disarida,,tek,,"Z-Anatomy tablosunda yalnız kendi eklediği satırla geçer (7221). FIPAT belgesinde omuriliğin ara bölgesindeki terimler arasında (TA2 6072-6078) Nucleus intermediomedialis yok; sahibinin kararıyla Substantia intermedia centralis (6073) kaydına bağlanmaz (KARARLAR.md, 209)"
 Central canal,al,canalis_centralis,tek,6127,
 Central canal',disarida,,tek,,"Canalis centralis ağını kıvıran yardımcı eğri; yapının ağı ""Central canal"" nesnesindedir"
 Cauda equina,al,cauda_equina,tek,6163,

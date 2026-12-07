@@ -80,7 +80,8 @@
         "la": { "description": "Latince yazımı; Türkçe arayüzde görünür (Türkçe bağlaç ve açıklama taşıyabilir)", "type": "string", "minLength": 1 },
         "en": { "description": "İngilizce yazımı; İngilizce arayüzde görünür", "type": "string", "minLength": 1 },
         "kemik": { "description": "Yerin bulunduğu kemiğin adı (gösterilmez)", "type": "string", "minLength": 1 },
-        "aciklama": { "$ref": "#/$defs/aciklama" }
+        "aciklama": { "$ref": "#/$defs/aciklama" },
+        "enLatinceYok": { "description": "Latince yazımı Türkçe sözcük taşıyor; simülatörde düzeltilene kadar İngilizce arayüzde gösterilmez (KARARLAR.md, 209)", "const": true }
       }
     },
     "kas": {
@@ -135,6 +136,8 @@
         "gorev": { "$ref": "#/$defs/ikiDil" },
         "kesitte": { "$ref": "#/$defs/ikiDil" },
         "klinik": { "$ref": "#/$defs/ikiDil" },
+        "kanca": { "description": "Hafıza kancası (kas simülatöründen; yalnız Türkçe)", "$ref": "#/$defs/ikiDil" },
+        "farklar": { "description": "Kaynaklar arasındaki farklar ve sahibinin seçimleri (kas simülatöründen; yalnız Türkçe)", "$ref": "#/$defs/ikiDil" },
         "kas": { "$ref": "#/$defs/kas" },
         "kaynak": {
           "type": "array",

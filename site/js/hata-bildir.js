@@ -30,3 +30,13 @@ export function hataAdresi({ adres, t, sayfa, surum, yapi = null }) {
   const ayirac = adres.includes('?') ? '&' : '?';
   return `${adres}${ayirac}${baslikAnahtari}=${encodeURIComponent(baslik)}&body=${encodeURIComponent(satirlar.join('\n'))}`;
 }
+
+/**
+ * Bağlantının açılış biçimi: sayfa adresi yeni sekmede açılır; e-posta adresi (mailto:) e-posta
+ * programını açar, boş bir sekme bırakmasın diye yeni sekme istenmez.
+ * @param {string} adres
+ * @returns {{ target: string | null, rel: string | null }}
+ */
+export function hataBagHedefi(adres) {
+  return adres.startsWith('mailto:') ? { target: null, rel: null } : { target: '_blank', rel: 'noopener noreferrer' };
+}

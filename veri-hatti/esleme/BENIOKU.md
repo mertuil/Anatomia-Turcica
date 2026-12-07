@@ -2,7 +2,7 @@
 
 Bu klasördeki tablolar, Z-Anatomy modelindeki nesneleri Anatomia Turcica'nın yapı kimliklerine bağlar. Z-Anatomy'nin nesne adlarını ve TA2 tablosundaki kimlikleri içerdikleri için **CC BY-SA 4.0** ile paylaşılır; depodaki öbür dosyalardan (kendi içeriğimizden) ayrı tutulur.
 
-Atıf: "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0" ve "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan". Ayrıntı depo kökündeki `LISANSLAR.md` dosyasındadır.
+Atıf: "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0" ve "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". Ayrıntı depo kökündeki `LISANSLAR.md` dosyasındadır.
 
 Her model dosyasının bir tablosu vardır ve tablonun adı model adıyla başlar: `iskelet-esleme.csv`, `site/modeller/iskelet-hafif.glb` ve `iskelet-ayrintili.glb` dosyalarının tablosudur.
 

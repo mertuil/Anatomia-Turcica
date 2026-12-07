@@ -39,7 +39,7 @@ const SIRA = ['iskelet', 'eklem', 'kas', 'dolasim', 'lenf', 'sinir', 'solunum', 
 export const LISANS = 'CC BY-SA 4.0';
 export const ATIF = 'Yapı listesi, TA2 kimlikleri, Latince ve İngilizce adlar ve model eşlemesi Z-Anatomy\'den türetilmiştir: '
   + '"Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0" ve '
-  + '"BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan". '
+  + '"BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". '
   + 'Adların yazımı FIPAT\'ın Terminologia Anatomica (2. baskı, 2019) belgesiyle karşılaştırılmıştır.';
 
 /**
@@ -118,6 +118,8 @@ export function fipatTablosu() {
     }
   }
   for (const t of tablo.values()) {
+    // Eponimlerde kesme işareti hep düzdür (209. karar): Part 5 kıvrık (’), Part 2 düz (') basar.
+    for (const [alan, deger] of Object.entries(t)) if (typeof deger === 'string') t[alan] = deger.replaceAll('’', "'");
     const cinsiyet = cinsiyetiAyir(t.la).cinsiyet;
     if (cinsiyet) t.cinsiyet = cinsiyet;
     for (const alan of ['la', 'en', 'en_us']) t[alan] = cinsiyetiAyir(t[alan] ?? '').ad;
@@ -127,6 +129,15 @@ export function fipatTablosu() {
     for (const alan of ['la_esanlam', 'en_esanlam']) t[alan] = listeAyir(t[alan]).map(parantezsiz).join('; ');
   }
   return { tablo, hatalar };
+}
+
+/**
+ * Terim tablosu satırının yayındaki İngilizce adı: ABD yazımı farklıysa onun ilk adı, değilse
+ * Birleşik Krallık sütunu (209. karar). Yapı dosyası, işaret verisi ve denetim bunu ortak kullanır.
+ * @param {Record<string, string>} f fipatTablosu().tablo satırı
+ */
+export function yayinIngilizcesi(f) {
+  return listeAyir(f.en_us)[0] ?? f.en;
 }
 
 /**
@@ -144,11 +155,14 @@ export function ta2Adlari(ta2, fipat, zanatomy) {
   const f = fipat.get(ta2);
   if (f) {
     /** @type {{ ad: { la: string, en: string }, esanlam?: { la?: string[], en?: string[] }, degisken?: true, cinsiyet?: string, denetlendi: boolean }} */
-    const sonuc = { ad: { la: f.la, en: f.en }, denetlendi: true };
+    // İngilizce ad TA2'nin ABD yazımıdır (209. karar): en_us sütunu yalnız Birleşik Krallık
+    // yazımından farklı olduğunda doludur; doluysa ilk adı öne çıkar, Birleşik Krallık yazımı
+    // eş anlamlıların başına geçer ve aramada ve quiz cevaplarında kabul edilmeye devam eder.
+    const abd = listeAyir(f.en_us);
+    const enAd = yayinIngilizcesi(f);
+    const sonuc = { ad: { la: f.la, en: enAd }, denetlendi: true };
     const la = listeAyir(f.la_esanlam);
-    // İngilizce ad TA2'nin Birleşik Krallık sütunudur (Z-Anatomy tablosu da onu izler); ABD yazımı
-    // farklıysa eş anlamlıların başına eklenir (en_us sütunu yalnız farklı olduğunda doludur).
-    const en = [...new Set([...listeAyir(f.en_us), ...listeAyir(f.en_esanlam)])].filter((ad) => ad !== f.en);
+    const en = [...new Set([f.en, ...abd, ...listeAyir(f.en_esanlam)])].filter((ad) => ad && ad !== enAd);
     if (la.length || en.length) sonuc.esanlam = { ...(la.length ? { la } : {}), ...(en.length ? { en } : {}) };
     if (f.degisken) sonuc.degisken = true;
     if (f.cinsiyet) sonuc.cinsiyet = f.cinsiyet;

@@ -15,12 +15,12 @@
  * @typedef {{ tr?: string, en?: string }} IkiDil
  * @typedef {{ eser: string, sayfa?: string }} Kaynak
  * @typedef {{ kisaca?: IkiDil, konum?: IkiDil, komsuluk?: IkiDil, sinirDamar?: IkiDil, gorev?: IkiDil,
- *             kesitte?: IkiDil, klinik?: IkiDil, kas?: KasBilgisi, kaynak?: Kaynak[], dogrulandi: boolean,
+ *             kesitte?: IkiDil, klinik?: IkiDil, kanca?: IkiDil, farklar?: IkiDil, kas?: KasBilgisi, kaynak?: Kaynak[], dogrulandi: boolean,
  *             not?: string }} Kart
  *
  * Kas kartının bilgileri (KARARLAR 158 ve 169; sahibinin kas simülatöründen). Yerlerin "la"
  * yazımı Türkçe arayüzde, "en" yazımı İngilizcede görünür; "aciklama" Türkçe kısa nottur.
- * @typedef {{ la: string, en?: string, kemik?: string, aciklama?: string }} KasYeri
+ * @typedef {{ la: string, en?: string, kemik?: string, aciklama?: string, enLatinceYok?: true }} KasYeri
  * @typedef {{ id: string, kok?: string, aciklama?: string }} KasSiniri
  * @typedef {{ eklem: string, hareket: string, rol: string, aciklama?: string }} KasHareketi
  * @typedef {{ origo: KasYeri[], insersiyo: KasYeri[], sinir: KasSiniri[], hareket: KasHareketi[] }} KasBilgisi
@@ -84,7 +84,7 @@
 export const TERIM_DILLERI = ['la', 'tr', 'en'];
 
 /** Kartın bölümleri, gösterim sırasıyla. */
-export const KART_BOLUMLERI = /** @type {const} */ (['kisaca', 'konum', 'komsuluk', 'sinirDamar', 'gorev', 'kesitte', 'klinik']);
+export const KART_BOLUMLERI = /** @type {const} */ (['kisaca', 'konum', 'komsuluk', 'sinirDamar', 'gorev', 'kesitte', 'klinik', 'kanca', 'farklar']);
 
 /**
  * Yapının verilen dildeki adı. O dilde ad yoksa Latince ad döner.
@@ -211,6 +211,20 @@ export function yapilariBirlestir(temel, adDosyasi = null, kartlar = null) {
       y.kart = kart;
     }
     sonuc.push(y);
+  }
+  // TA2 cinsiyet işaretini (♂, ♀) genital sistemde yalnız başlığa basar; rozet başlığın altındaki
+  // kayıtlarda da çıksın diye işaret üst zincirden geçer (209. karar).
+  const kimlikten = new Map(sonuc.map((y) => [y.id, y]));
+  for (const y of sonuc) {
+    if (y.cinsiyet) continue;
+    const gorulen = new Set([y.id]);
+    for (let u = y.ust ? kimlikten.get(y.ust) : undefined; u && !gorulen.has(u.id); u = u.ust ? kimlikten.get(u.ust) : undefined) {
+      if (u.cinsiyet) {
+        y.cinsiyet = u.cinsiyet;
+        break;
+      }
+      gorulen.add(u.id);
+    }
   }
   return sonuc;
 }

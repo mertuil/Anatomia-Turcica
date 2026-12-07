@@ -415,3 +415,19 @@ test('yayinKartlari: kas terimleri ve sinir tablosu olduğu gibi kalır', () => 
   const yayin = yayinKartlari({ surum: 2, haklar: 'Örnek', kasTerimleri, sinirler, kartlar: [] });
   assert.deepEqual(yayin, { surum: 2, haklar: 'Örnek', kasTerimleri, sinirler, kartlar: [] });
 });
+
+test('cinsiyet işareti başlıktan altındaki kayıtlara geçer (209. karar)', () => {
+  /** @type {TemelYapi[]} */
+  const temel = [
+    { id: 'systema_genitale_masculinum', ta2: 3574, tur: 'grup', sistem: 'urogenital', ust: null, taraf: 'tek', ad: { la: 'Systema genitale masculinum', en: 'Male genital system' }, cinsiyet: 'erkek', denetlendi: true },
+    { id: 'organa_genitalia_masculina_interna', ta2: 3575, tur: 'grup', sistem: 'urogenital', ust: 'systema_genitale_masculinum', taraf: 'tek', ad: { la: 'Organa genitalia masculina interna', en: 'Male internal genitalia' }, denetlendi: true },
+    { id: 'testis', ta2: 3576, tur: 'organ', sistem: 'urogenital', ust: 'organa_genitalia_masculina_interna', taraf: 'cift', ad: { la: 'Testis', en: 'Testis' }, denetlendi: true },
+    { id: 'vesica_urinaria', ta2: 3434, tur: 'organ', sistem: 'urogenital', ust: null, taraf: 'tek', ad: { la: 'Vesica urinaria', en: 'Urinary bladder' }, denetlendi: true },
+  ];
+  const yapilar = yapilariBirlestir(temel);
+  assert.equal(bul(yapilar, 'testis').cinsiyet, 'erkek');
+  assert.equal(bul(yapilar, 'organa_genitalia_masculina_interna').cinsiyet, 'erkek');
+  assert.equal(bul(yapilar, 'vesica_urinaria').cinsiyet, undefined);
+  // Girdi değişmez
+  assert.equal(temel[2].cinsiyet, undefined);
+});

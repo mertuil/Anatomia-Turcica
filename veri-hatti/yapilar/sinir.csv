@@ -22,6 +22,7 @@ sulcus_collateralis,5442,organ-bolumu,sinir,bas,,sulci_interlobares,cift,beyin
 sulcus_circularis_insulae,5444,organ-bolumu,sinir,bas,,sulci_interlobares,cift,beyin
 lobulus_parietalis_inferior,5471,organ-bolumu,sinir,bas,,lobus_parietalis,cift,beyin
 ramus_posterior_sulci_lateralis,5474,organ-bolumu,sinir,bas,,sulci_interlobares,cift,beyin
+baglam_sulcus_occipitalis_anterior,,organ-bolumu,sinir,bas,,sulci_interlobares,cift,beyin
 lobus_frontalis,5445,organ-bolumu,sinir,bas,,telencephalon,cift,
 polus_frontalis,5419,organ-bolumu,sinir,bas,,lobus_frontalis,cift,beyin
 pars_orbitalis_gyri_frontalis_inferioris,5448,organ-bolumu,sinir,bas,,lobus_frontalis,cift,beyin
@@ -70,6 +71,7 @@ gyrus_temporalis_inferior,5497,organ-bolumu,sinir,bas,,lobus_temporalis,cift,bey
 sulcus_occipitotemporalis,5498,organ-bolumu,sinir,bas,,lobus_temporalis,cift,beyin
 gyrus_occipitotemporalis_lateralis,5500,organ-bolumu,sinir,bas,,lobus_temporalis,cift,beyin
 gyrus_occipitotemporalis_medialis,5501,organ-bolumu,sinir,bas,,lobus_temporalis,cift,beyin
+baglam_regio_subcentralis,,organ-bolumu,sinir,bas,,lobus_frontalis,cift,beyin
 lobus_limbicus,5507,organ-bolumu,sinir,bas,,telencephalon,cift,
 ramus_marginalis_sulci_cinguli,5478,organ-bolumu,sinir,bas,,lobus_limbicus,cift,beyin
 gyrus_cinguli,5513,organ-bolumu,sinir,bas,,lobus_limbicus,cift,beyin

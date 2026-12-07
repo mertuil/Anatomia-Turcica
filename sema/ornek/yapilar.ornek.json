@@ -1,7 +1,7 @@
 {
   "surum": 2,
   "lisans": "CC BY-SA 4.0",
-  "atif": "Örnek dosya. Yapı listesi, TA2 kimlikleri, adlar ve model eşlemesi Z-Anatomy'den türetilmiştir: \"Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0\" ve \"BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan\".",
+  "atif": "Örnek dosya. Yapı listesi, TA2 kimlikleri, adlar ve model eşlemesi Z-Anatomy'den türetilmiştir: \"Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0\" ve \"BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International\".",
   "yapilar": [
     {
       "id": "ossa_membri_inferioris",

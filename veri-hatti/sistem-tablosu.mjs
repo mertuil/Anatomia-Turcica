@@ -54,10 +54,14 @@
 //                       sonekte değil adın içinde yazan nesneler. İki yan tek düğümde birleşir ve
 //                       çift yapı olur; eşleme tablosuna her yanın nesnesi gerçek adıyla, ayrı
 //                       satırda ve taraf "sag" ya da "sol" olarak yazılır
-//   kalip               [{ nesne, kimlik, tur, kalip, bolge? }]: TA2'de tekil terimi olmayan sıralı
+//   kalip               [{ nesne, kimlik, tur, kalip?, neden?, ust?, bolge? }]: TA2'de tekil terimi olmayan sıralı
 //                       yapılar. nesne: nesne adına uygulanan düzenli ifade (ilk uyan geçerlidir);
 //                       kimlik: yapı kimliği ($1, $2... yakalanan gruplar; küçük harfe çevrilir);
-//                       kalip: adlar.json içindeki kalıbın kimliği. Kayıt TA2 kimliği olmadan açılır
+//                       kalip: adlar.json içindeki kalıbın kimliği. Kayıt TA2 kimliği olmadan açılır.
+//                       kalip verilmezse kayıt adsız kalır ve seçilemeyen gri bağlam yüzeyi olarak
+//                       çizilir; neden alanı gerekçeyi eşleme tablosuna yazar (belgeler/KARARLAR.md, 209).
+//                       ust: kaydın bağlanacağı yapı kimliği (verilmezse kaynaktaki üstü). Kayıt
+//                       model dosyasını tur kurallarından alır (beyin korteksi gibi)
 //   ustYapi             [{ ta2, tur?, altlar?: [ta2...], kalip?, ust? }]: kaynakta yalnız parçaları (başları,
 //                       bölümleri) modellenmiş yapının kendi kaydı. Kayıt yoksa modelsiz olarak, ilk
 //                       alt kaydın yerinde ve onun üstüne (ust verilmişse o TA2 kimlikli kayda) bağlı
@@ -91,7 +95,7 @@ const ESLEME_BASLIKLARI = ['z_anatomy_adi', 'islem', 'yapi_id', 'taraf', 'z_anat
  *             grupTuru?: TurKurali[], tur: TurKurali[], bolge?: Record<string, string>,
  *             esle?: Record<string, { ta2: number, not?: string }>, disarida?: Record<string, string>,
  *             kimlik?: Record<string, string>, tekYapi?: string[], ortaHat?: number[], yanAdi?: Record<string, string>,
- *             kalip?: { nesne: string, kimlik: string, tur: string, kalip: string, bolge?: string }[],
+ *             kalip?: { nesne: string, kimlik: string, tur: string, kalip?: string, neden?: string, ust?: string, bolge?: string }[],
  *             ustYapi?: { ta2: number, tur?: string, altlar?: number[], kalip?: string, ust?: number }[] }} Kurallar
  * @typedef {{ anahtar: string, baslik: boolean, ad: string, ta2: number | null, yanlar: Set<string>, nesneTuru: string,
  *             malzemeler: Set<string>, ucgen: number, ust: string | null, not: string, gercek?: Record<string, string> }} Dugum
@@ -375,11 +379,13 @@ function gez(d, ust, bolge) {
     if (oburKimlikler.has(id)) hatalar.push(`kimlik çakışması: ${id}, ${oburKimlikler.get(id)}.csv tablosunda da var ("${d.ad}")`);
     kimlikSahibi.set(id, d.ad);
     const [b, alt = ''] = (k.bolge ?? buBolge).split('/');
-    const satir = { id, ta2: '', tur: k.tur, sistem: kural.sistem, bolge: b ?? '', alt_bolge: alt, ust: ust?.id ?? kural.ustKok ?? '', taraf: taraf(d), model: kural.model };
+    const model = kuralBul(kural.tur, d, ust?.tur ?? null)?.model ?? kural.model;
+    const satir = { id, ta2: '', tur: k.tur, sistem: kural.sistem, bolge: b ?? '', alt_bolge: alt, ust: k.ust ?? ust?.id ?? kural.ustKok ?? '', taraf: taraf(d), model };
     yapiSatirlari.push(satir);
-    kalipSatirlari.set(k.kalip, [...(kalipSatirlari.get(k.kalip) ?? []), satir]);
+    if (k.kalip) kalipSatirlari.set(k.kalip, [...(kalipSatirlari.get(k.kalip) ?? []), satir]);
     kayit = { id, tur: k.tur };
-    eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'al', yapi_id: id, taraf: taraf(d), z_anatomy_ta2: '', not: [`TA2'de tekil terimi yok; adı "${k.kalip}" kalıbıyla kurulur`, yanNotu(d)].filter(Boolean).join('; ') }, d);
+    const kalipNotu = k.kalip ? `TA2'de tekil terimi yok; adı "${k.kalip}" kalıbıyla kurulur` : (k.neden ?? '');
+    eslemeEkle(model, { z_anatomy_adi: d.ad, islem: 'al', yapi_id: id, taraf: taraf(d), z_anatomy_ta2: '', not: [kalipNotu, yanNotu(d)].filter(Boolean).join('; ') }, d);
   } else if (!d.ta2) {
     eslemeEkle(kural.model, { z_anatomy_adi: d.ad, islem: 'disarida', yapi_id: '', taraf: taraf(d), z_anatomy_ta2: '', not: 'Z-Anatomy tablosunda karşılığı yok; sahibine sorulacak' }, d);
   } else if (!taraf(d)) {

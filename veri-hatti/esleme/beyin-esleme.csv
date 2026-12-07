@@ -7,6 +7,7 @@ Collateral sulcus,birlestir,sulcus_collateralis,cift,5442,Aynı TA2 terimine ba�
 Circular sulcus of insula,al,sulcus_circularis_insulae,cift,5444,
 Sulcus interm_prim-Jensen,al,lobulus_parietalis_inferior,cift,5471,"Destrieux atlasının sulcus intermedius primus (Jensen) bölgesi; TA2'de ayrı terimi yok, içinde durduğu lobulus parietalis inferior'un ağı oldu"
 Lat_Fis-post,al,ramus_posterior_sulci_lateralis,cift,5474,Destrieux atlasında sulcus lateralis'in arka bölümü: TA2'de ramus posterior
+Anterior occipital sulcus*,al,baglam_sulcus_occipitalis_anterior,cift,,"Destrieux atlasının ön oksipital oluk bölgesi; TA2'de ve TNA'da karşılığı yok. Beyin yüzeyinde boşluk kalmasın diye adsız kayıtla seçilemeyen gri yüzey olarak çizilir (KARARLAR.md, 209)"
 Transverse frontopolar gyrus and sulcus*,al,polus_frontalis,cift,5419,"Destrieux atlasının enine frontopolar kıvrım ve oluk bölgesi; TA2'de ayrı terimi yok, durduğu yer olan polus frontalis'e bağlandı"
 Orbital part of  inferior frontal gyrus,al,pars_orbitalis_gyri_frontalis_inferioris,cift,5448,
 Lat_Fis-ant-Horizont,al,ramus_anterior_sulci_lateralis,cift,5449,Destrieux atlasında sulcus lateralis ön bölümünün yatay dalı: TA2'de ramus anterior
@@ -55,6 +56,7 @@ Inferior temporal gyrus,al,gyrus_temporalis_inferior,cift,5497,
 Occipitotemporal sulcus (Lateral part*),al,sulcus_occipitotemporalis,cift,5498,
 Lateral occipitotemporal gyrus,al,gyrus_occipitotemporalis_lateralis,cift,5500,
 Medial occipitotemporal gyrus (Parahippocampal*),al,gyrus_occipitotemporalis_medialis,cift,5501,
+Insula (Subcentral gyrus and ant. and post. sulci*),al,baglam_regio_subcentralis,cift,,"Destrieux atlasının subsantral kıvrım bölgesi; TA2'de karşılığı yok. Beyin yüzeyinde boşluk kalmasın diye adsız kayıtla seçilemeyen gri yüzey olarak çizilir (KARARLAR.md, 209)"
 Cingulate sulcus (Marginal part*),al,ramus_marginalis_sulci_cinguli,cift,5478,Kaynakta oluğun kenar bölümü: TA2'de ramus marginalis sulci cinguli
 Cingulate gyrus (Posteroventral part*),birlestir,gyrus_cinguli,cift,5513,Destrieux atlasında gyrus cinguli'nin arka-alt bölümü; gyrus cinguli'nin öbür bölümleriyle birleştirildi
 Cingulate gyrus and sulcus (Middle anterior part),birlestir,gyrus_cinguli,cift,5513,Destrieux atlasında gyrus cinguli'nin orta-ön bölümü (oluğun bitişik bölümüyle); gyrus cinguli'nin öbür bölümleriyle birleştirildi

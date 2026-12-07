@@ -5,21 +5,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { AYAR } from '../site/js/ayar.js';
 import { ceviriOlustur } from '../site/js/dil.js';
-import { hataAdresi } from '../site/js/hata-bildir.js';
+import { hataAdresi, hataBagHedefi } from '../site/js/hata-bildir.js';
 
 const tr = ceviriOlustur('tr');
 const en = ceviriOlustur('en');
 const sayfa = 'https://turcica.mertocak.com/?dil=en#/yapi/femur/sag';
 
-test('varsayılan adres bu deponun sorun kayıtlarıdır', () => {
-  assert.equal(AYAR.hataBildirimAdresi, 'https://github.com/mertuil/Anatomia-Turcica/issues/new');
+const SORUN = 'https://github.com/mertuil/Anatomia-Turcica/issues/new';
+
+test('adres sahibinin seçtiği e-posta adresidir (209. karar); yeni sekme istenmez', () => {
+  assert.equal(AYAR.hataBildirimAdresi, 'mailto:mocak@ankara.edu.tr');
+  assert.deepEqual(hataBagHedefi(AYAR.hataBildirimAdresi), { target: null, rel: null });
+  assert.deepEqual(hataBagHedefi(SORUN), { target: '_blank', rel: 'noopener noreferrer' });
 });
 
 test('yapı kartından: başlıkta Latince ad, gövdede kimlik, taraf, sayfa ve sürüm', () => {
-  const adres = hataAdresi({ adres: AYAR.hataBildirimAdresi, t: tr, sayfa, surum: '0.1.0', yapi: { kimlik: 'femur', ad: 'Os femoris', taraf: 'sag' } });
+  const adres = hataAdresi({ adres: SORUN, t: tr, sayfa, surum: '0.1.0', yapi: { kimlik: 'femur', ad: 'Os femoris', taraf: 'sag' } });
   assert.ok(adres);
   const url = new URL(adres);
-  assert.equal(`${url.origin}${url.pathname}`, AYAR.hataBildirimAdresi);
+  assert.equal(`${url.origin}${url.pathname}`, SORUN);
   assert.equal(url.searchParams.get('title'), 'Hata: Os femoris');
   const govde = url.searchParams.get('body') ?? '';
   assert.match(govde, /^Ne yanlış\?/);
@@ -30,7 +34,7 @@ test('yapı kartından: başlıkta Latince ad, gövdede kimlik, taraf, sayfa ve 
 });
 
 test('menüden, yapı seçili değilken: genel başlık; İngilizce arayüzde İngilizce', () => {
-  const adres = hataAdresi({ adres: AYAR.hataBildirimAdresi, t: en, sayfa, surum: '0.1.0' });
+  const adres = hataAdresi({ adres: SORUN, t: en, sayfa, surum: '0.1.0' });
   const url = new URL(/** @type {string} */ (adres));
   assert.equal(url.searchParams.get('title'), 'Error report');
   const govde = url.searchParams.get('body') ?? '';
@@ -39,7 +43,7 @@ test('menüden, yapı seçili değilken: genel başlık; İngilizce arayüzde İ
 });
 
 test('iki tarafı birden seçili yapıda taraf yazılmaz', () => {
-  const adres = hataAdresi({ adres: AYAR.hataBildirimAdresi, t: tr, sayfa, surum: '0.1.0', yapi: { kimlik: 'sternum', ad: 'Sternum', taraf: null } });
+  const adres = hataAdresi({ adres: SORUN, t: tr, sayfa, surum: '0.1.0', yapi: { kimlik: 'sternum', ad: 'Sternum', taraf: null } });
   assert.ok(new URL(/** @type {string} */ (adres)).searchParams.get('body')?.includes('Yapı: Sternum (sternum)'));
 });
 

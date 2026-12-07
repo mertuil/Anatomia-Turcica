@@ -51,7 +51,7 @@ import { ISARET_DOSYASI, ISARET_TABLOSU, isaretVerisi } from './isaret-tablosu.m
 import { KAS_KARTI_TABLOSU } from './kas-kartlari.mjs';
 import { DUZELTME_TABLOSU, duzeltmeTablosu } from './terim-karsilastir.mjs';
 import { YAPISMA_DOSYASI, YAPISMA_KAYIT_TURLERI, YAPISMA_TABLOSU, yapismaVerisi } from './yapisma-tablosu.mjs';
-import { FIPAT_TABLOSU, YAPI_DOSYASI, ZANATOMY_TABLOSU, fipatTablosu, tablolariOku, yapilariUret } from './yapilar-uret.mjs';
+import { FIPAT_TABLOSU, YAPI_DOSYASI, ZANATOMY_TABLOSU, fipatTablosu, tablolariOku, yapilariUret, yayinIngilizcesi } from './yapilar-uret.mjs';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const oku = (/** @type {string} */ yol) => JSON.parse(readFileSync(path.join(kok, yol), 'utf8'));
@@ -275,7 +275,7 @@ export function tumDenetimler() {
       if (!t) hatalar.push(`${y.id}: denetlendi işaretli ama TA2 ${y.ta2} terim tablosunda yok`);
       else {
         if (y.ad?.la !== t.la) hatalar.push(`${y.id}: ad.la "${y.ad?.la}", TA2 ${y.ta2} terimi "${t.la}"`);
-        if (y.ad?.en !== t.en) hatalar.push(`${y.id}: ad.en "${y.ad?.en}", TA2 ${y.ta2} İngilizcesi "${t.en}"`);
+        if (y.ad?.en !== yayinIngilizcesi(t)) hatalar.push(`${y.id}: ad.en "${y.ad?.en}", TA2 ${y.ta2} İngilizcesi "${yayinIngilizcesi(t)}"`);
         if ((y.degisken === true) !== Boolean(t.degisken)) hatalar.push(`${y.id}: "degisken" alanı terim tablosuyla uyuşmuyor`);
         if ((y.cinsiyet ?? '') !== (t.cinsiyet ?? '')) hatalar.push(`${y.id}: "cinsiyet" alanı terim tablosuyla uyuşmuyor`);
       }
@@ -484,7 +484,7 @@ export function tumDenetimler() {
       if (!t) hatalar.push(`${ad}: denetlendi işaretli ama TA2 ${i.ta2} terim tablosunda yok`);
       else {
         if (i.ad?.la !== t.la) hatalar.push(`${ad}: ad.la "${i.ad?.la}", TA2 ${i.ta2} terimi "${t.la}"`);
-        if (i.ad?.en !== t.en) hatalar.push(`${ad}: ad.en "${i.ad?.en}", TA2 ${i.ta2} İngilizcesi "${t.en}"`);
+        if (i.ad?.en !== yayinIngilizcesi(t)) hatalar.push(`${ad}: ad.en "${i.ad?.en}", TA2 ${i.ta2} İngilizcesi "${yayinIngilizcesi(t)}"`);
         if ((i.degisken === true) !== Boolean(t.degisken)) hatalar.push(`${ad}: "degisken" alanı terim tablosuyla uyuşmuyor`);
         if ((i.cinsiyet ?? '') !== (t.cinsiyet ?? '')) hatalar.push(`${ad}: "cinsiyet" alanı terim tablosuyla uyuşmuyor`);
       }

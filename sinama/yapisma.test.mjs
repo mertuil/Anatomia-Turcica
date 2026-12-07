@@ -207,3 +207,17 @@ test('her alan iki yandadır (kaynakta tek yanı olan alan aynalanır)', () => {
   }
   for (const [temel, y] of yanlar) assert.deepEqual(y, ['sag', 'sol'], temel);
 });
+
+test('yeri kuşkulu alan yalnız taslak görünümünde dizine girer (209. karar)', () => {
+  /** @type {import('../site/js/yapisma.js').YapismaDosyasi} */
+  const dosya = {
+    surum: 1, lisans: 'CC BY-SA 4.0', atif: '',
+    alanlar: [
+      { ag: 'a_o_sag', yapilar: ['frontalis'], tur: 'origo', taraf: 'sag', kemik: 'os_frontale', taslak: true },
+      { ag: 'b_e_sag', yapilar: ['frontalis'], tur: 'insersiyo', taraf: 'sag', kemik: 'os_nasale' },
+    ],
+  };
+  assert.deepEqual(yapismaDizini(dosya).alanlar.map((a) => a.ag), ['b_e_sag']);
+  assert.equal(yapismaDizini(dosya).kemikten.has('os_frontale'), false);
+  assert.deepEqual(yapismaDizini(dosya, true).alanlar.map((a) => a.ag), ['a_o_sag', 'b_e_sag']);
+});

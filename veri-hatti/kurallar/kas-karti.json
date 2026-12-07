@@ -8,5 +8,31 @@
     "palmaris_brevis": "Z-Anatomy modelinde bu kas yok; kart için ağsız kayıt açıldı (belgeler/KARARLAR.md, 178).",
     "psoas_minor": "Z-Anatomy modelinde bu kas yok; kart için ağsız kayıt açıldı (belgeler/KARARLAR.md, 178).",
     "articularis_genus": "Z-Anatomy modelinde bu kas yok; kart için ağsız kayıt açıldı (belgeler/KARARLAR.md, 178)."
+  },
+  "enLatinceGizli": {
+    "subclavius": [
+      "origo:0"
+    ],
+    "brachioradialis": [
+      "insersiyo:0"
+    ],
+    "psoas_major": [
+      "origo:1"
+    ],
+    "rectus_femoris": [
+      "origo:1"
+    ],
+    "palmaris_brevis": [
+      "insersiyo:0"
+    ],
+    "psoas_minor": [
+      "origo:0"
+    ],
+    "obturatorius_internus": [
+      "origo:1"
+    ],
+    "extensor_digitorum_brevis": [
+      "insersiyo:0"
+    ]
   }
 }

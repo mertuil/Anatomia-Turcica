@@ -236,8 +236,8 @@ Short head of biceps femoris,al,caput_breve_musculi_bicipitis_femoris,cift,2640,
 Semitendinosus muscle,al,semitendinosus,cift,2641,
 Semimembranosus muscle,al,semimembranosus,cift,2642,
 Tibialis anterior muscle,al,tibialis_anterior,cift,2644,
-Extensor digitorum longus,al,extensor_longus_digitorum,cift,2645,
-Tendon of extensor digitorum longus,disarida,,cift,,Z-Anatomy tablosunda karşılığı yok; sahibine sorulacak
+Extensor digitorum longus,birlestir,extensor_longus_digitorum,cift,2645,
+Tendon of extensor digitorum longus,birlestir,extensor_longus_digitorum,cift,2645,"Kasın kirişi. TA2'de ayrı terimi yok; kasın kaydına bağlandı (KARARLAR.md, 209; eklem kapsülleri gibi, 91. karar)"
 Fibularis tertius muscle,al,fibularis_tertius,cift,2649,
 Extensor hallucis longus,al,extensor_longus_hallucis,cift,2650,
 Fibularis longus muscle,al,fibularis_longus,cift,2652,

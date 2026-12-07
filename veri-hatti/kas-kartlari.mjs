@@ -41,6 +41,10 @@
 //   kas     Simülatördeki kas kimliği -> bizdeki kimlik (kendiliğinden eşlenemeyenler)
 //   sinir   Simülatördeki sinir kimliği -> bizdeki kimlik
 //   not     Simülatördeki kimlik -> eşleme tablosuna yazılan gerekçe
+//   enLatinceGizli  Simülatördeki kas kimliği -> ["origo:0", "insersiyo:1", ...]: parantezler
+//           atıldıktan sonra da Türkçe sözcük taşıyan Latince yer adları. Simülatörde düzeltilene
+//           kadar İngilizce arayüzde gösterilmez (kartta "enLatinceYok"; KARARLAR.md, 198 ve 209).
+//           Kural yalnız konum taşır, yer adının metni simülatördedir.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -59,14 +63,15 @@ const BASLIKLAR = ['tur', 'simulator_id', 'yapi_id', 'yontem', 'ta2', 'yapi_la',
 /** Kas adları karşılaştırılırken sayılmayan sözcükler */
 const KAS_GENEL = new Set(['musculus', 'musculi']);
 /** Bu betiğin yazdığı kart alanları */
-const KART_ALANLARI = new Set(['id', 'kas', 'klinik', 'kaynak', 'dogrulandi']);
+const KART_ALANLARI = new Set(['id', 'kas', 'klinik', 'kanca', 'farklar', 'kaynak', 'dogrulandi']);
 /** Kas kartı alabilen kayıt türleri */
 const KAS_TURLERI = new Set(['kas', 'grup', 'kas-bolumu']);
 const VARSAYILAN_HAKLAR = 'Tüm hakları saklıdır (LISANSLAR.md, 1. bölüm).';
 
 /**
  * @typedef {{ tur: string, simulator_id: string, yapi_id: string, yontem: string, ta2: string, yapi_la: string, not: string }} EslemeSatiri
- * @typedef {{ kas?: Record<string, string>, sinir?: Record<string, string>, not?: Record<string, string> }} Kurallar
+ * @typedef {{ kas?: Record<string, string>, sinir?: Record<string, string>, not?: Record<string, string>,
+ *             enLatinceGizli?: Record<string, string[]> }} Kurallar
  * @typedef {{ kaslar: any[], sinirler: any[], terimler: any }} SimulatorVerisi
  */
 
@@ -238,18 +243,25 @@ export function kasKartlariUret(sim, yapilar, kurallar, mevcut) {
     }
     if (!Array.isArray(k.kaynak) || !k.kaynak.length) hatalar.push(`${k.id}: kaynak yok`);
 
-    const yer = (/** @type {any} */ y) => {
-      /** @type {Record<string, string>} */
+    const gizli = new Set(kurallar.enLatinceGizli?.[k.id] ?? []);
+    if (kurallar.enLatinceGizli?.[k.id]) kullanilanKural.add(`enLatinceGizli:${k.id}`);
+    // Kuraldaki konumların hepsi kullanılmalı (yer sayısı değişirse kural gözden geçirilir).
+    const yer = (/** @type {string} */ alan) => (/** @type {any} */ y, /** @type {number} */ i) => {
+      /** @type {Record<string, string | boolean>} */
       const o = { la: y.la };
       if (dolu(y.en)) o.en = y.en;
       if (dolu(y.kemik)) o.kemik = y.kemik;
       if (dolu(y.not)) o.aciklama = y.not;
+      if (gizli.has(`${alan}:${i}`)) {
+        o.enLatinceYok = true;
+        gizli.delete(`${alan}:${i}`);
+      }
       if (!dolu(y.la)) hatalar.push(`${k.id}: Latince yazımı boş bir yapışma yeri var`);
       return o;
     };
     const kas = {
-      origo: (k.origo ?? []).map(yer),
-      insersiyo: (k.insersiyo ?? []).map(yer),
+      origo: (k.origo ?? []).map(yer('origo')),
+      insersiyo: (k.insersiyo ?? []).map(yer('insersiyo')),
       sinir: (k.sinir ?? []).map((/** @type {any} */ s) => {
         anilanSinirler.add(s.id);
         /** @type {Record<string, string>} */
@@ -270,7 +282,11 @@ export function kasKartlariUret(sim, yapilar, kurallar, mevcut) {
     };
     /** @type {Record<string, unknown>} */
     const kart = { id: e.id, kas };
+    for (const konum of gizli) hatalar.push(`${k.id}: kural dosyasındaki enLatinceGizli konumu "${konum}" kasın yerlerinde yok`);
     if (dolu(k.klinik)) kart.klinik = { tr: k.klinik };
+    // Hafıza kancası ve kaynak farkı notları (46 c, 209. karar): yalnız Türkçe, İngilizce arayüzde görünmez.
+    if (dolu(k.kanca)) kart.kanca = { tr: k.kanca };
+    if (dolu(k.farklar)) kart.farklar = { tr: k.farklar };
     kart.kaynak = (k.kaynak ?? []).map((/** @type {any} */ x) => (dolu(x.sayfa) ? { eser: x.eser, sayfa: x.sayfa } : { eser: x.eser }));
     kart.dogrulandi = true;
     kartlar.set(e.id, Object.assign(kart, { simulatorId: k.id }));
@@ -323,7 +339,7 @@ export function kasKartlariUret(sim, yapilar, kurallar, mevcut) {
   }
   sonuc.sort((a, b) => (sira.get(a.id) ?? Infinity) - (sira.get(b.id) ?? Infinity));
 
-  for (const anahtar of [...Object.keys(kurallar.kas ?? {}).map((s) => `kas:${s}`), ...Object.keys(kurallar.sinir ?? {}).map((s) => `sinir:${s}`), ...Object.keys(kurallar.not ?? {}).map((s) => `not:${s}`)]) {
+  for (const anahtar of [...Object.keys(kurallar.kas ?? {}).map((s) => `kas:${s}`), ...Object.keys(kurallar.sinir ?? {}).map((s) => `sinir:${s}`), ...Object.keys(kurallar.not ?? {}).map((s) => `not:${s}`), ...Object.keys(kurallar.enLatinceGizli ?? {}).map((s) => `enLatinceGizli:${s}`)]) {
     if (!kullanilanKural.has(anahtar)) uyarilar.push(`Kural kullanılmadı: ${anahtar}`);
   }
 

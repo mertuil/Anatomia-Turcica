@@ -21,11 +21,11 @@ export const AYAR = Object.freeze({
   modelBoyutu: Object.freeze({
     iskelet: Object.freeze({ hafif: 1040548, ayrintili: 1848904 }),
     eklem: Object.freeze({ hafif: 638756, ayrintili: 1024164 }),
-    kas: Object.freeze({ hafif: 2216156, ayrintili: 5778760 }),
+    kas: Object.freeze({ hafif: 2231444, ayrintili: 5834832 }),
     dolasim: Object.freeze({ hafif: 904824, ayrintili: 2175264 }),
     lenf: Object.freeze({ hafif: 301212, ayrintili: 482536 }),
     sinir: Object.freeze({ hafif: 621860, ayrintili: 1418000 }),
-    beyin: Object.freeze({ hafif: 635052, ayrintili: 2013312 }),
+    beyin: Object.freeze({ hafif: 638480, ayrintili: 2021576 }),
     solunum: Object.freeze({ hafif: 291956, ayrintili: 506492 }),
     sindirim: Object.freeze({ hafif: 365848, ayrintili: 649364 }),
     urogenital: Object.freeze({ hafif: 47008, ayrintili: 69340 }),
@@ -76,11 +76,11 @@ export const AYAR = Object.freeze({
   /** Tarayıcıda saklanan anahtarların öneki. */
   depoOneki: 'anatomia-turcica:v1:',
   /**
-   * "Hata bildir" bağlantısının açtığı sayfa (hata-bildir.js). Varsayılan bu deponun sorun
-   * kayıtlarıdır (GitHub hesabı ister); bir e-posta adresi (mailto:...) de yazılabilir.
-   * Boş bırakılırsa bağlantı gösterilmez. Karar sahibindedir: KARARLAR.md, açık karar 16.
+   * "Hata bildir" bağlantısının açtığı adres (hata-bildir.js): sahibinin seçtiği e-posta
+   * adresi (KARARLAR.md, 209). Bir sorun kaydı sayfası da yazılabilir; boş bırakılırsa
+   * bağlantı gösterilmez.
    */
-  hataBildirimAdresi: 'https://github.com/mertuil/Anatomia-Turcica/issues/new',
+  hataBildirimAdresi: 'mailto:mocak@ankara.edu.tr',
 });
 
 /**

@@ -131,7 +131,7 @@ Ara çıktılar (`ham/eksik-yapilar/disa-aktarim/`, `python3 -I veri-hatti/ek-ak
 | genital-hra | 3 | 5 | 48.799 | 0,851 | 4,17 ve 4,02 |
 | kulak-iemap | 12 | 24 | 142.364 | 1,029 | 0,25 ve 0,25 |
 
-Sindirim modeli 7 Aralık 2026'da, Sigmoid colon nesnesi Rectum kaydına bağlandıktan sonra (`belgeler/KARARLAR.md`, 180) yeniden dışa aktarıldı; yapışma modeli iki alanın kayda bağlanmasından sonra (184) yeniden üretildi.
+Sindirim modeli 7 Aralık 2026'da, Sigmoid colon nesnesi Rectum kaydına bağlandıktan sonra (`belgeler/KARARLAR.md`, 180) yeniden dışa aktarıldı; yapışma modeli iki alanın kayda bağlanmasından sonra (184) yeniden üretildi. Kas modeli, Tendon of extensor digitorum longus nesnesi kasın kaydına bağlandıktan sonra (`belgeler/KARARLAR.md`, 209) yeniden dışa aktarıldı.
 
 ## Ara çıktı (depoya girmez)
 
@@ -139,11 +139,11 @@ Sindirim modeli 7 Aralık 2026'da, Sigmoid colon nesnesi Rectum kaydına bağlan
 |---|---|---|
 | `ham/z-anatomy/disa-aktarim/iskelet.glb` | 9.573.072 | `dafd7bcb2db96abcf5b0f16997fa04dd7589b310417086ef8d82f74c86a7deda` |
 | `ham/z-anatomy/disa-aktarim/eklem.glb` | 4.708.544 | `3307ffd5a6dc07bf81576a1bb62b2f167d9efb5173fc88dc177dc26434a3dce8` |
-| `ham/z-anatomy/disa-aktarim/kas.glb` | 30.370.092 | `81c464e3ee5f877aed053d9a1803dcd897238c2e51a4cd8c820d11f7bc5b8e7a` |
+| `ham/z-anatomy/disa-aktarim/kas.glb` | 30.673.048 | `ce2a4c7289c64d8bb22fc3a3e1c0c80ea8169292b629555123fce59e917c4303` |
 | `ham/z-anatomy/disa-aktarim/dolasim.glb` | 10.998.992 | `f8d319115fd702033294882f923513cbf5479d9dd77e96ee25c01f02b9cc613d` |
 | `ham/z-anatomy/disa-aktarim/lenf.glb` | 1.923.344 | `c160d38d625d1ffd67d2a5488f1dadd19c97102215828d9aee718443617e825b` |
 | `ham/z-anatomy/disa-aktarim/sinir.glb` | 7.950.464 | `7d929269a29a6dbfeca3a2a2f113a0da1fcf963a29f3ca47b948d9398639b421` |
-| `ham/z-anatomy/disa-aktarim/beyin.glb` | 11.795.384 | `3f7c8235f96c9471a5cdc82b75b510f0f446564840e31e5249b76f04255b20eb` |
+| `ham/z-anatomy/disa-aktarim/beyin.glb` | 11.825.532 | `0c1e4348497d7991524a74e69ef9a858ae32e2337b267398233a81f9b5f8a5ea` |
 | `ham/z-anatomy/disa-aktarim/solunum.glb` | 4.667.516 | `ebb69231b8a07d6f4330d3c55d7775694f9db567572e3129d60db7b1e2fb9559` |
 | `ham/z-anatomy/disa-aktarim/sindirim.glb` | 6.785.120 | `df2a137e5f207f47db52b6c50c990cc39298eff6353e90d761a600e4c011a885` (kes.py sonrası) |
 | `ham/z-anatomy/disa-aktarim/urogenital.glb` | 258.032 | `b5e783cf86f4c2883be294eb668349698bde6b62e27c9789efef3d3ec68d3902` |
@@ -160,11 +160,11 @@ Dışa aktarım raporları:
 |---|---|---|---|---|---|
 | iskelet | 147 | 258 | 678.359 | 413.461 | 110 |
 | eklem | 201 | 367 | 297.392 | 196.908 | 151 |
-| kas | 334 | 658 | 2.309.803 | 1.218.270 | 322 |
+| kas | 334 | 658 | 2.320.171 | 1.231.814 | 321 |
 | dolasim | 397 | 650 | 641.460 | 479.812 | 228 |
 | lenf | 105 | 158 | 126.338 | 94.754 | 51 |
 | sinir | 192 | 363 | 513.650 | 313.739 | 169 |
-| beyin | 92 | 150 | 670.846 | 481.749 | 51 |
+| beyin | 94 | 154 | 673.054 | 482.853 | 53 |
 | solunum | 49 | 56 | 220.659 | 207.429 | 7 |
 | sindirim | 44 | 50 | 298.336 | 295.740 | 5 |
 | urogenital | 12 | 18 | 13.595 | 10.727 | 5 |
@@ -176,7 +176,7 @@ Dışa aktarım raporları:
 
 Dolaşım modelinin kaynağı 649 eğri ve 22 ağ nesnesidir; eğriler betiğin varsayılan çözünürlüğüyle ağa çevrildi (`belgeler/VERI-HATTI.md`, model hattı 5. adım). Lenf modelinde eğri yoktur. Lenf dışa aktarımı bir uyarı verdi: `lobus_thymi_sag` sağ yan olarak işaretli, ağının ortası ise x=0,0048'dedir (eşik 0,002; +X hastanın solu). Ağ orta hattı geçer (x -0,0070 ile 0,0166 arası) ve sol lobun (ortası x=0,0239) sağında durur; yanlar ters değildir.
 
-Sinir modelinin kaynağı 246 eğri (sinirler) ve 119 ağ nesnesidir; eğriler betiğin varsayılan çözünürlüğüyle ağa çevrildi. Doku sınıflarının geçtiği ağ sayısı (bir ağ birden çok sınıf taşıyabilir): `sinir` 259, `cekirdek` 60, `beyincik` 31, `bos` 6, `arter` 2, `beyin` 2, `kikirdak` 2, `fasya` 1. Bir nesnenin malzemesi düzeltildi: `Hypoglossal nerve (XII).r` kaynakta kemik malzemesi taşır, `sinir` sınıfına yazıldı (`belgeler/KARARLAR.md`, 124. karar). Dışa aktarım bir uyarı verdi: `nervus_vagus_sag` sağ yan olarak işaretli, ağının ortası ise x=0,0203'tedir. Ağ boyundan karna iner (y 1,576 ile 1,105 arası) ve yemek borusunun arkasından mideye doğru orta hattın soluna geçer (x -0,0290 ile 0,0695 arası); boydaki bölümü sağdadır. Sol vagusun ağı göğüste biter (y 1,346'ya kadar) ve hep soldadır. Yanlar ters değildir. Beyin modelinde ağların çoğu iki sınıf birden taşır (`beyin` ve `beyin-ic` malzemeli yüzler aynı ağda); sınıfların geçtiği ağ sayısı: `beyin` 114, `beyin-ic` 109, `beyaz-cevher` 31. Uyarı yoktur.
+Sinir modelinin kaynağı 246 eğri (sinirler) ve 119 ağ nesnesidir; eğriler betiğin varsayılan çözünürlüğüyle ağa çevrildi. Doku sınıflarının geçtiği ağ sayısı (bir ağ birden çok sınıf taşıyabilir): `sinir` 259, `cekirdek` 60, `beyincik` 31, `bos` 6, `arter` 2, `beyin` 2, `kikirdak` 2, `fasya` 1. Bir nesnenin malzemesi düzeltildi: `Hypoglossal nerve (XII).r` kaynakta kemik malzemesi taşır, `sinir` sınıfına yazıldı (`belgeler/KARARLAR.md`, 124. karar). Dışa aktarım bir uyarı verdi: `nervus_vagus_sag` sağ yan olarak işaretli, ağının ortası ise x=0,0203'tedir. Ağ boyundan karna iner (y 1,576 ile 1,105 arası) ve yemek borusunun arkasından mideye doğru orta hattın soluna geçer (x -0,0290 ile 0,0695 arası); boydaki bölümü sağdadır. Sol vagusun ağı göğüste biter (y 1,346'ya kadar) ve hep soldadır. Yanlar ters değildir. Beyin modelinde ağların çoğu iki sınıf birden taşır (`beyin` ve `beyin-ic` malzemeli yüzler aynı ağda); sınıfların geçtiği ağ sayısı: `beyin` 114, `beyin-ic` 109, `beyaz-cevher` 31. Uyarı yoktur. Beyin modeli 7 Aralık 2026'da yeniden dışa aktarıldı: eşi olmayan iki korteks bölgesi (subsantral bölge, ön oksipital oluk) adsız kayıtlarla modele girdi ve seçilemeyen gri yüzey olarak çizilir (`belgeler/KARARLAR.md`, 209). Sınıfların geçtiği ağ sayısı şimdi `beyin` 118, `beyin-ic` 113, `beyaz-cevher` 31.
 
 İç organ ve duyu organı modelleri (solunum, sindirim, urogenital, bobrek-nc, endokrin, duyu; o gün ayrıca ic-kulak-nc, sonradan kaldırıldı) 7 Aralık 2026'da aynı kaynak dosyadan dışa aktarıldı; hiçbiri uyarı vermedi. Bu modellerde eğri yalnız solunumdadır: bronşlar kaynakta eğri olarak çizilmiştir ve betiğin varsayılan çözünürlüğüyle ağa çevrildi; trakea ağdır. Doku sınıflarının geçtiği ağ sayısı: solunumda `bronz` 29, `kikirdak` 12, `bag` 8, `akciger` 5, `fasya` 1, `mukoza` 1; sindirimde `bez` 15, `organ` 9, `bagirsak` 8, `mukoza` 8, `bag` 5, `periton` 3, `safra` 2; ürogenitalde `kanal` 7, `bez` 5, `mukoza` 5, `organ` 1; `bobrek-nc` dosyasında `kanal` 2, `organ` 2; endokrinde `bez` 10; duyu organlarında `kornea` 8, `mukoza` 8, `bag` 6, `iris` 4, `bez` 2, `goz` 2, `kikirdak` 2. Malzemesi düzeltilen nesneler (`belgeler/KARARLAR.md`, 138. karar): endokrinde Adenohypophysis, Neurohypophysis ve Pineal gland kaynakta beyin çekirdeklerinin malzemesini taşır, `bez` sınıfına; duyu organlarında Zonular fibres'in iki yanı kaynakta kas malzemesi taşır, `bag` sınıfına yazıldı.
 
@@ -212,16 +212,16 @@ Kemik işaretleri 7 Aralık 2026'da aynı kaynak dosyadan, kendi betiğiyle (`ve
 | `site/modeller/iskelet-ayrintili.glb` | 1.848.904 | `4e251ce96da812b2360562b70e9be61ce5ef95de3036d160a69e4a2f05e3f8d0` |
 | `site/modeller/eklem-hafif.glb` | 638.756 | `791ed47bd68545b2836c780d4d5e9b756063424b61028093e9be032adaa34cb4` |
 | `site/modeller/eklem-ayrintili.glb` | 1.024.164 | `8c3fe5350b37f63820e46becf9c3d3d2c1274d85b29cfffacf7284a5911e6671` |
-| `site/modeller/kas-hafif.glb` | 2.216.156 | `3263f5607de6a88e08ab62963109358dc14521c4399f7f7a813b00346ea5727a` |
-| `site/modeller/kas-ayrintili.glb` | 5.778.760 | `bcc285a48a2f4b0820d8576a12c8a8a05646d7582bfdc8d2327bcefe42a1d208` |
+| `site/modeller/kas-hafif.glb` | 2.231.444 | `8e44b09f85cf0c80ad7b60ee319a0f1f498ad3f89133d661c38d712b7d85a842` |
+| `site/modeller/kas-ayrintili.glb` | 5.834.832 | `886429467fe94fe75b30257bb9376eee91c91b4f47745c2e2dd03abe18a4bb74` |
 | `site/modeller/dolasim-hafif.glb` | 904.824 | `132d68a241d549a7cebbe1a95e5af99b87514ad499fb80dcf577319b7e4a0d29` |
 | `site/modeller/dolasim-ayrintili.glb` | 2.175.264 | `3b19a16288682d1564dad0806409e6ffd7d746562638cedefcc46080a2994fa4` |
 | `site/modeller/lenf-hafif.glb` | 301.212 | `a6a834186c25ef2c63144f9eeee33438118f08eaf5f199316a131439ef2c0bd0` |
 | `site/modeller/lenf-ayrintili.glb` | 482.536 | `7aa8cc51cd514d2e52750d4d68b0fba4103c4477a7c6599d7ffccdbb2f80c373` |
 | `site/modeller/sinir-hafif.glb` | 621.860 | `e0091773bc6ec285055def93996bc5902d0d7b86b523f9990181d7b3f5c03db9` |
 | `site/modeller/sinir-ayrintili.glb` | 1.418.000 | `94c8dfab7a04e27be64124b51cfbe8af6107ed41eee043b0375e517b7796680c` |
-| `site/modeller/beyin-hafif.glb` | 635.052 | `16a310e28e211c729823e8a708bf9be76ddf295f1873a8c9f6bea7e6a1155b31` |
-| `site/modeller/beyin-ayrintili.glb` | 2.013.312 | `c8d29786d7f88a819696f75ca6aa11787da01e1a62e858773f13b2979d69ee53` |
+| `site/modeller/beyin-hafif.glb` | 638.480 | `58a8bbd3923cc102f7aaf8ad612242daa1aa75ebf2e5957c52a07c79863aaebf` |
+| `site/modeller/beyin-ayrintili.glb` | 2.021.576 | `d2101f0d94323fb4e4938ac16b78c0ebca439d9b315e9a3d4825c7a70414a4bb` |
 | `site/modeller/solunum-hafif.glb` | 291.956 | `359da461dff247b6e2343065719044a1fd1a7b4e90c7e3e60336601f1e8b5364` |
 | `site/modeller/solunum-ayrintili.glb` | 506.492 | `1c098e5894d67ee24be342446eead679f5ae9ece2d5a828667b3aed3dce6620d` |
 | `site/modeller/sindirim-hafif.glb` | 365.848 | `2519d16e5fa2594ec9f8c8514dcf9a8e9e7d37018122daa92ecdc3194874a206` |

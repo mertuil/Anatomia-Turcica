@@ -43,6 +43,8 @@
 //               "onay bekliyor" olarak görünür. oneri: "origo" | "insersiyo" | "ters" (adın
 //               verdiği türün tersi)
 //     disarida  Gerekçe: alan modele ve veriye alınmaz
+//     taslak    Gerekçe: yeri kuşkulu alan; sahibi bakana kadar yalnız taslak görünümünde
+//               gösterilir (tablonun "yayin" sütunu "taslak"; KARARLAR.md, 209)
 //     not       Tabloya yazılan açıklama
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -59,11 +61,11 @@ const ORTA_HAT_PAYI = 0.0005;
 /** Yapışma alanı bağlanabilen kayıt türleri. */
 export const YAPISMA_KAYIT_TURLERI = ['kas', 'kas-bolumu', 'tendon', 'bag'];
 export const YAPISMA_TURLERI = ['origo', 'insersiyo', 'tutunma', 'belirsiz'];
-const BASLIKLAR = ['z_anatomy_adi', 'islem', 'ag', 'yapi_id', 'tur', 'taraf', 'kemik_id', 'z_anatomy_kemik', 'not'];
+const BASLIKLAR = ['z_anatomy_adi', 'islem', 'ag', 'yapi_id', 'tur', 'taraf', 'kemik_id', 'z_anatomy_kemik', 'not', 'yayin'];
 
 const ATIF = 'Kas yapışma alanları Z-Anatomy\'nin "2: Muscular insertions" koleksiyonundan türetilmiştir: '
   + '"Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0" ve '
-  + '"BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan". '
+  + '"BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". '
   + 'Alan adları, kayıt bağlantıları ve düzeltmeler: veri-hatti/esleme/yapisma-esleme.csv.';
 
 /**
@@ -83,7 +85,7 @@ export function adKimligi(ad) {
 export function yapismaVerisi(tabloMetni) {
   const alanlar = csvOku(tabloMetni)
     .filter((s) => s.islem !== 'disarida')
-    .map((s) => ({ ag: s.ag, yapilar: listeAyir(s.yapi_id), tur: s.tur, taraf: s.taraf, kemik: s.kemik_id }))
+    .map((s) => ({ ag: s.ag, yapilar: listeAyir(s.yapi_id), tur: s.tur, taraf: s.taraf, kemik: s.kemik_id, ...(s.yayin === 'taslak' ? { taslak: true } : {}) }))
     .sort((a, b) => (a.ag < b.ag ? -1 : a.ag > b.ag ? 1 : 0));
   const satirlar = alanlar.map((a) => `    ${JSON.stringify(a)}`);
   return `{\n  "surum": 1,\n  "lisans": "CC BY-SA 4.0",\n  "atif": ${JSON.stringify(ATIF)},\n  "alanlar": [\n${satirlar.join(',\n')}\n  ]\n}\n`;
@@ -91,7 +93,7 @@ export function yapismaVerisi(tabloMetni) {
 
 /**
  * @typedef {{ yapi?: string | string[], tur?: string, onay?: { oneri: string, neden: string },
- *             disarida?: string, not?: string }} Kural
+ *             disarida?: string, taslak?: string, not?: string }} Kural
  */
 
 /**
@@ -195,9 +197,11 @@ export function tabloUret(envanter) {
         else if (!YAPISMA_KAYIT_TURLERI.includes(y.tur)) hatalar.push(`${a.ad}: "${id}" kaydının türü ${y.tur}; yapışma alanı ${YAPISMA_KAYIT_TURLERI.join(', ')} türündeki kayıtlara bağlanır`);
       }
     }
+    if (kural.taslak) notlar.push(`yeri kuşkulu, yalnız taslak görünümünde: ${kural.taslak}`);
     const satir = {
       z_anatomy_adi: a.ad, islem, ag, yapi_id: yapilar.join(';'), tur, taraf,
       kemik_id: kemikId, z_anatomy_kemik: kemikNesnesi(taraf), not: notlar.join('; '),
+      yayin: kural.taslak ? 'taslak' : '',
     };
     satirlar.push(satir);
 

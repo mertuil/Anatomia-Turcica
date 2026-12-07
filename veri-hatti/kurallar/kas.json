@@ -72,6 +72,7 @@
     "2669": "alt-ekstremite/ayak"
   },
   "esle": {
+    "Tendon of extensor digitorum longus": { "ta2": 2645, "not": "Kasın kirişi. TA2'de ayrı terimi yok; kasın kaydına bağlandı (KARARLAR.md, 209; eklem kapsülleri gibi, 91. karar)" },
     "Muscles of soft palate": {"ta2": 2126, "not": "Aynı terim sindirim sistemi bölümünde de geçer (2854); kas sistemi bölümündeki kimlik alındı"},
     "Pharyngeal muscles": {"ta2": 2176, "not": "Aynı terim sindirim sistemi bölümünde de geçer (2856); kas sistemi bölümündeki kimlik alındı"},
     "Cruciform part of fibrous sheath of digit of hand": {"ta2": 2586, "not": "Tablodaki İngilizce ad: Cruciform part of fibrous sheath (el)"},
