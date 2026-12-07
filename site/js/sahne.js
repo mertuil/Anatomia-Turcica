@@ -75,6 +75,14 @@ export class Sahne {
       this.gecis = null; // kullanıcı tuttuğunda kamera geçişi bırakılır
       this.elleHareket++;
     });
+    // Denetim kamerayı kendi olaylarında da (tekerlek, sürükleme, dokunma, klavye) hemen
+    // günceller. Tekerlekle yakınlaştırmanın sönümü olmadığı için bu değişiklik karedeki
+    // update() çağrısına kalmaz; o çağrı false döner. Her değişiklik 'change' olayıyla
+    // bildirilir: burada yalnız çizim istenir, çizim yine karede ve karede en çok bir kez
+    // yapılır.
+    this.kontrol.addEventListener('change', () => {
+      this.kirli = true;
+    });
 
     this.isin = new THREE.Raycaster();
     this.isin.layers.enableAll();
@@ -114,8 +122,8 @@ export class Sahne {
       if (k >= 1) this.gecis = null;
       this.kirli = true;
     }
-    const degisti = this.kontrol.update();
-    if (degisti || this.kirli) {
+    this.kontrol.update(); // sönüm sürerken kamerayı ilerletir; kamera değişirse 'change' çizim ister
+    if (this.kirli) {
       this.cizHepsi();
       this.kirli = false;
     }
