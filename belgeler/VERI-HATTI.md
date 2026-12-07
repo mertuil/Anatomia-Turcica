@@ -296,7 +296,7 @@ Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan al�
    ```
 
 7. **TA2'de tekil terimi olmayan yapılar.** Yapı tablosunda `ta2` boş kalır. Ad, TA2'deki kalıba göre kurulur ve kendi içerik dosyamızda durur (`site/veri/adlar.json`: `kalip`, `la`, `en`, `yakinTa2`); bu kayıtları hiçbir betik yazmaz. Kalıbı sahibi onaylar (`KARARLAR.md`, 47 ve 51. kararlar). İskelette bu kayıtlar elle düzenlenen yapı tablosunda durur; eklemlerden başlayarak onları kural dosyasındaki `kalip` kuralları açar (omurlar arası diskler, `KARARLAR.md`, 94. karar). Tabloda karşılığı olmayan ve bir kalıba oturmayan nesneye ad uydurulmaz; listesi sahibine sorulur.
-8. **Türkçe adlar.** `site/veri/adlar.json` içine taslak olarak yazılır, sonra sahibinin onayına tek bir tablo hâlinde sunulur. Onaylanmayan ad yayınlanmaz. Eklem, kas, dolaşım, lenf, sinir sistemi, iç organ ve duyu organı kayıtlarına henüz taslak Türkçe ad yazılmadı; üslup ve onay biçimi açık karardır (`KARARLAR.md`, açık karar 21).
+8. **Türkçe adlar.** `site/veri/adlar.json` içine taslak olarak yazılır, sonra sahibinin onayına tek bir tablo hâlinde sunulur. Onaylanmayan ad yayınlanmaz. Eklem, kas, dolaşım, lenf, sinir sistemi, iç organ ve duyu organı kayıtlarına henüz taslak Türkçe ad yazılmadı. Türkçe adlar kalıpla üretilmez; taslak yalnız yerleşik Türkçe adı olan yapılara yazılır (`KARARLAR.md`, 160. karar).
 
    ```bash
    npm run ad-tablosu
