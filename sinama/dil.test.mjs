@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { METINLER, arayuzDiliOku, boyutYaz, ceviriOlustur } from '../site/js/dil.js';
+import { ARAYUZ_DILLERI, METINLER, adDili, aramaDilleri, arayuzDiliOku, boyutYaz, ceviriOlustur, dilAdresi } from '../site/js/dil.js';
 import { ALT_KATMANLAR, OBUR_ALT, SISTEM_SIRASI, katmanlariKur } from '../site/js/katman.js';
 import { KART_BOLUMLERI, TERIM_DILLERI } from '../site/js/veri.js';
 import { ALAN_TURLERI } from '../site/js/yapisma.js';
@@ -85,7 +85,7 @@ test('her sistemin ve alt katmanın arayüz adı var', () => {
   }
 });
 
-test('arayuzDiliOku: yalnız ?dil=en İngilizce arayüzü açar', () => {
+test('arayuzDiliOku: adresteki ?dil= önce gelir, yoksa saklanan seçim, yoksa Türkçe', () => {
   assert.equal(arayuzDiliOku(''), 'tr');
   assert.equal(arayuzDiliOku('?dil=en'), 'en');
   assert.equal(arayuzDiliOku('?taslak=1&dil=en'), 'en');
@@ -93,6 +93,38 @@ test('arayuzDiliOku: yalnız ?dil=en İngilizce arayüzü açar', () => {
   assert.equal(arayuzDiliOku('?dil=de'), 'tr');
   assert.equal(arayuzDiliOku('?dil=EN'), 'tr');
   assert.equal(arayuzDiliOku('?taslak=1'), 'tr');
+  // Saklanan seçim
+  assert.equal(arayuzDiliOku('', 'en'), 'en');
+  assert.equal(arayuzDiliOku('', 'tr'), 'tr');
+  assert.equal(arayuzDiliOku('?taslak=1', 'en'), 'en');
+  assert.equal(arayuzDiliOku('?dil=tr', 'en'), 'tr', 'paylaşılan bağlantıdaki dil saklanandan önce gelir');
+  assert.equal(arayuzDiliOku('?dil=en', 'tr'), 'en');
+  assert.equal(arayuzDiliOku('?dil=de', 'en'), 'en', 'tanınmayan ?dil= yok sayılır');
+  assert.equal(arayuzDiliOku('', 'la'), 'tr', 'eski terim dili değeri Türkçe sayılır');
+  assert.equal(arayuzDiliOku('', null), 'tr');
+  assert.equal(arayuzDiliOku('', { dil: 'en' }), 'tr');
+});
+
+test('dil seçimi: adların dili ve aramada öne geçen diller arayüz dilini izler (159. karar)', () => {
+  assert.deepEqual([...ARAYUZ_DILLERI], ['tr', 'en']);
+  assert.equal(adDili('tr'), 'la');
+  assert.equal(adDili('en'), 'en');
+  assert.deepEqual(aramaDilleri('tr'), ['la', 'tr']);
+  assert.deepEqual(aramaDilleri('en'), ['en']);
+  // Düğmelerin adı kendi dilindedir.
+  assert.equal(METINLER.tr['dil.tr'], 'Türkçe');
+  assert.equal(METINLER.en['dil.en'], 'English');
+});
+
+test('dilAdresi: İngilizce için ?dil=en yazılır, Türkçe için kaldırılır; öbür parametreler ve # kalır', () => {
+  const yer = (/** @type {string} */ search, /** @type {string} */ hash = '') => ({ pathname: '/site/', search, hash });
+  assert.equal(dilAdresi('en', yer('')), '/site/?dil=en');
+  assert.equal(dilAdresi('en', yer('', '#/yapi/femur/sag')), '/site/?dil=en#/yapi/femur/sag');
+  assert.equal(dilAdresi('en', yer('?taslak=1', '#/quiz')), '/site/?taslak=1&dil=en#/quiz');
+  assert.equal(dilAdresi('en', yer('?dil=en')), '/site/?dil=en');
+  assert.equal(dilAdresi('tr', yer('?dil=en')), '/site/');
+  assert.equal(dilAdresi('tr', yer('?taslak=1&dil=en', '#/yapi/femur')), '/site/?taslak=1#/yapi/femur');
+  assert.equal(dilAdresi('tr', yer('', '#/kaynaklar')), '/site/#/kaynaklar');
 });
 
 test('ceviriOlustur: değişkenleri yerine koyar, bilinmeyen anahtarı olduğu gibi döndürür', () => {

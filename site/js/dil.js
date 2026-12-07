@@ -1,7 +1,9 @@
 // @ts-check
-// Arayüz metinleri. Arayüz Türkçedir; ?dil=en İngilizce arayüzü açar.
-// Terim dili (Latince, Türkçe, İngilizce) bundan ayrıdır ve kullanıcının
-// seçimidir. Bu modül saf mantıktır; tarayıcıya dokunmaz.
+// Arayüz metinleri ve dil seçimi. Arayüz Türkçedir; dil düğmesi ya da ?dil=en İngilizce
+// arayüzü açar, seçim tarayıcıda saklanır. Yapı adlarının dili arayüz dilini izler
+// (KARARLAR 159 ve 167): Türkçe arayüzde adlar Latincedir, sahibinin onayladığı Türkçe ad
+// başlığın altında çıkar; İngilizce arayüzde adlar İngilizcedir. Bu modül saf mantıktır;
+// tarayıcıya dokunmaz.
 
 /** @typedef {'tr' | 'en'} ArayuzDili */
 
@@ -13,7 +15,7 @@ export const METINLER = {
     'ara.ipucu': 'Latince, Türkçe ya da İngilizce ad',
     'ara.yok': 'Sonuç yok',
     'ara.kapali': 'Arama, adlar denetlendiğinde açılacak',
-    'terimDili': 'Terim dili',
+    'dil': 'Dil',
     'dil.la': 'Latince',
     'dil.tr': 'Türkçe',
     'dil.en': 'İngilizce',
@@ -22,7 +24,6 @@ export const METINLER = {
     'menu.kaynaklar': 'Kaynaklar ve lisans',
     'menu.ayrintili': 'Ayrıntılı modeli yükle ({boyut})',
     'menu.hafif': 'Hafif modele dön',
-    'menu.arayuzDili': 'English',
     'arac.onGorunum': 'Önden görünüm',
     'arac.izole': 'İzole et',
     'arac.gizle': 'Gizle',
@@ -40,6 +41,8 @@ export const METINLER = {
     'bant.onayBekliyor': 'Yapı adları denetim aşamasında. Model önizleme olarak gösteriliyor; adlar denetlendikçe yapılar seçilebilir olacak.',
     'kart.bolge': 'Bölge',
     'kart.ust': 'Üst başlık',
+    'kart.alt': 'Alt yapılar',
+    'kart.altTumu': 'Tümü ({n})',
     'kart.ta2': 'TA2 kimliği',
     'kart.ta2Yok': 'TA2\'de tekil terimi yok',
     'kart.yakinTa2': 'en yakın terim: TA2 {n}',
@@ -251,7 +254,7 @@ export const METINLER = {
     'ara.ipucu': 'Latin, Turkish or English name',
     'ara.yok': 'No results',
     'ara.kapali': 'Search opens once the names are checked',
-    'terimDili': 'Term language',
+    'dil': 'Language',
     'dil.la': 'Latin',
     'dil.tr': 'Turkish',
     'dil.en': 'English',
@@ -260,7 +263,6 @@ export const METINLER = {
     'menu.kaynaklar': 'Sources and licences',
     'menu.ayrintili': 'Load detailed model ({boyut})',
     'menu.hafif': 'Back to light model',
-    'menu.arayuzDili': 'Türkçe',
     'arac.onGorunum': 'Front view',
     'arac.izole': 'Isolate',
     'arac.gizle': 'Hide',
@@ -278,6 +280,8 @@ export const METINLER = {
     'bant.onayBekliyor': 'Structure names are being checked. The model is shown as a preview; structures become selectable as their names are checked.',
     'kart.bolge': 'Region',
     'kart.ust': 'Belongs to',
+    'kart.alt': 'Includes',
+    'kart.altTumu': 'All ({n})',
     'kart.ta2': 'TA2 ID',
     'kart.ta2Yok': 'No individual term in TA2',
     'kart.yakinTa2': 'closest term: TA2 {n}',
@@ -485,13 +489,55 @@ export const METINLER = {
   },
 };
 
+/** Dil düğmesinin seçenekleri. */
+export const ARAYUZ_DILLERI = /** @type {const} */ (['tr', 'en']);
+
 /**
- * Adres çubuğundaki sorgudan arayüz dilini okur.
+ * Arayüz dilini okur: adresteki ?dil=tr ya da ?dil=en önce gelir (paylaşılan bağlantı),
+ * yoksa tarayıcıda saklanan seçim, o da yoksa Türkçe.
  * @param {string} sorgu Örnek: "?dil=en&taslak=1"
+ * @param {unknown} [kayitli] Tarayıcıda saklanan seçim
  * @returns {ArayuzDili}
  */
-export function arayuzDiliOku(sorgu) {
-  return new URLSearchParams(sorgu).get('dil') === 'en' ? 'en' : 'tr';
+export function arayuzDiliOku(sorgu, kayitli = null) {
+  const adresteki = new URLSearchParams(sorgu).get('dil');
+  if (adresteki === 'tr' || adresteki === 'en') return adresteki;
+  return kayitli === 'en' ? 'en' : 'tr';
+}
+
+/**
+ * Yapı adlarının dili (159. karar): Türkçe arayüzde Latince, İngilizce arayüzde İngilizce.
+ * Türkçe arayüzde onaylı Türkçe ad başlığın altında ayrıca gösterilir (veri.js, altAd).
+ * @param {ArayuzDili} dil
+ * @returns {'la' | 'en'}
+ */
+export function adDili(dil) {
+  return dil === 'en' ? 'en' : 'la';
+}
+
+/**
+ * Aramada öne geçen adların dilleri (32. karar): Türkçe arayüzde Latince ve Türkçe,
+ * İngilizce arayüzde İngilizce. Arama yine üç dilde de yapılır.
+ * @param {ArayuzDili} dil
+ * @returns {('la' | 'tr' | 'en')[]}
+ */
+export function aramaDilleri(dil) {
+  return dil === 'en' ? ['en'] : ['la', 'tr'];
+}
+
+/**
+ * Dil düğmesinin açacağı adres. İngilizce için ?dil=en yazılır, Türkçe için kaldırılır
+ * (Türkçe varsayılandır); öbür sorgu parametreleri ve # sonrası korunur.
+ * @param {ArayuzDili} dil
+ * @param {{ pathname: string, search: string, hash: string }} yer Örnek: location
+ * @returns {string}
+ */
+export function dilAdresi(dil, yer) {
+  const p = new URLSearchParams(yer.search);
+  if (dil === 'en') p.set('dil', 'en');
+  else p.delete('dil');
+  const sorgu = p.toString();
+  return `${yer.pathname}${sorgu ? `?${sorgu}` : ''}${yer.hash}`;
 }
 
 /**

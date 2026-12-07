@@ -80,6 +80,28 @@ export function yapiAdi(yapi, dil) {
 }
 
 /**
+ * Adın gerçekten gösterildiği dil: o dilde ad yoksa Latince (yapiAdi ile aynı kural).
+ * @param {Yapi} yapi
+ * @param {TerimDili} dil
+ * @returns {TerimDili}
+ */
+export function adinDili(yapi, dil) {
+  return (yapi.ad[dil] ?? '').trim() ? dil : 'la';
+}
+
+/**
+ * Başlığın altındaki Türkçe ad (159. karar). Türkçe arayüzde adlar Latincedir; Türkçe ad
+ * varsa başlığın altında çıkar. Yayın görünümünde yalnız sahibinin onayladığı Türkçe ad
+ * vardır (yayinGorunumu); taslak görünümünde onaysız taslak da görünür.
+ * @param {Yapi} yapi
+ * @param {TerimDili} dil Adların dili; Türkçe arayüzde 'la'
+ * @returns {string} Yoksa boş
+ */
+export function altAd(yapi, dil) {
+  return dil === 'la' ? (yapi.ad.tr ?? '').trim() : '';
+}
+
+/**
  * Yapının o dildeki eş anlamlıları (boşlar atılmış).
  * @param {Yapi} yapi
  * @param {TerimDili} dil

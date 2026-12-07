@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  agTarafi, cocukDizini, dizinKur, esanlamlar, gorunurYapilar, kapsananAglar, kapsananYapilar, kartGorunur,
+  adinDili, agTarafi, altAd, cocukDizini, dizinKur, esanlamlar, gorunurYapilar, kapsananAglar, kapsananYapilar, kartGorunur,
   quizAdaylari, ustZinciri, yapiAdi, yapiAglari, yapilariBirlestir, yayinAdlari, yayinGorunumu, yayinKartlari, yayinYapilari,
 } from '../site/js/veri.js';
 import { ornekYapilar, yapi } from './ornekler.mjs';
@@ -70,6 +70,26 @@ test('yapiAdi: o dilde ad yoksa ya da boşsa Latince ad döner', () => {
   assert.equal(yapiAdi(y, 'tr'), 'Patella');
   assert.equal(yapiAdi(y, 'en'), 'Kneecap bone');
   assert.equal(yapiAdi(yapi('z', { la: 'Tibia' }), 'en'), 'Tibia');
+});
+
+test('adinDili: adın gerçekten gösterildiği dil; o dilde ad yoksa Latince', () => {
+  const y = yapi('x', { la: 'Patella', tr: '  ', en: 'Kneecap bone' });
+  assert.equal(adinDili(y, 'la'), 'la');
+  assert.equal(adinDili(y, 'tr'), 'la');
+  assert.equal(adinDili(y, 'en'), 'en');
+  assert.equal(adinDili(yapi('z', { la: 'Tibia' }), 'en'), 'la');
+});
+
+test('altAd: Türkçe arayüzde (adlar Latince) Türkçe ad başlığın altında; İngilizcede yok (159. karar)', () => {
+  const y = yapi('x', { la: 'Femur', tr: ' Uyluk kemiği ', en: 'Femur' });
+  assert.equal(altAd(y, 'la'), 'Uyluk kemiği');
+  assert.equal(altAd(y, 'en'), '');
+  assert.equal(altAd(yapi('z', { la: 'Tibia', en: 'Tibia' }), 'la'), '', 'Türkçe adı olmayan yapıda yalnız Latince ad');
+  assert.equal(altAd(yapi('b', { la: 'Tibia', tr: '   ' }), 'la'), '');
+  // Yayın görünümünde onaysız Türkçe ad çıkarıldığı için alt ad da görünmez.
+  const onaysiz = yayinGorunumu({ ...y, trOnayli: false });
+  assert.equal(altAd(onaysiz, 'la'), '');
+  assert.equal(altAd(yayinGorunumu({ ...y, trOnayli: true }), 'la'), 'Uyluk kemiği');
 });
 
 test('esanlamlar: boşlar atılır, olmayan dil boş liste verir', () => {

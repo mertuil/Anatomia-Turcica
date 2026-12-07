@@ -1,13 +1,18 @@
 // @ts-check
-// Yapı kartı: seçili terim dilindeki ad büyük, öbür iki dil altında; bölge,
-// TA2 kimliği, üst başlıklar, (onaylıysa) kart metni ve kartın kaynakları.
-// Kart metni onaylı değilse yalnız adlar ve künye görünür.
+// Yapı kartı. Bölümlerin sırası (KARARLAR 168; adlar için 159 ve 167):
+//   1. Adlar: başlık adların dilinde (Türkçe arayüzde Latince, İngilizcede İngilizce);
+//      Türkçe arayüzde onaylı Türkçe ad başlığın altında; öbür dillerdeki adlar altta.
+//   2. Eylemler: odakla, izole et, gizle, karşılaştır.
+//   3. Künye: TA2 kimliği, bölge, üst başlıklar, alt yapılar.
+//   4. Veriden çıkan bölümler: kemik işaretleri, yapışma yerleri ya da tutunan kaslar.
+//   5. Kart metni (yalnız onaylıysa) ve kaynakları.
+// Kart metni onaylı değilse yalnız adlar, künye ve veriden çıkan bölümler görünür.
 //
 // Modeli olmayan kayıt iki türlüdür: başlık (tur: grup; "Ossa carpi") üyelerini,
 // bölümleri ayrı modellenmiş yapı ("Musculus biceps brachii") bölümlerini kapsar.
 import { el, simge } from './dom.js';
 import { isaretAdi } from './isaret.js';
-import { KART_BOLUMLERI, TERIM_DILLERI, esanlamlar, kartGorunur, ustZinciri, yapiAdi } from './veri.js';
+import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur, ustZinciri, yapiAdi } from './veri.js';
 
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
@@ -17,12 +22,14 @@ import { KART_BOLUMLERI, TERIM_DILLERI, esanlamlar, kartGorunur, ustZinciri, yap
  * @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri
  * @typedef {{
  *   yapi: Yapi, taraf: 'sag' | 'sol' | null, terimDili: TerimDili, arayuzDili: 'tr' | 'en', t: Ceviri,
- *   taslak: boolean, kimlikten: Map<string, Yapi>, uyeSayisi: number, gizli: boolean, daraltilmis: boolean,
+ *   taslak: boolean, kimlikten: Map<string, Yapi>, altYapilar?: Yapi[], uyeSayisi: number, gizli: boolean, daraltilmis: boolean,
  *   hataAdresi: string | null, yapisma?: YapismaBolumu | null, isaret?: IsaretBolumu | null,
  *   olay: { kapat: () => void, odakla: () => void, izole: () => void, gizle: () => void,
  *           karsilastir: () => void, yapiSec: (yapi: Yapi) => void, daralt: () => void,
  *           isaretSec?: (id: string) => void }
  * }} KartGirdisi
+ *   terimDili: adların dili; Türkçe arayüzde 'la', İngilizcede 'en' (dil.js, adDili)
+ *   altYapilar: yapının doğrudan alt kayıtları, verideki (anatomik) sırayla
  *   hataAdresi: "Hata bildir" bağlantısının adresi (hata-bildir.js); null ise bağlantı yok
  *   yapisma: kas yapışma alanları bölümü; null ise bölüm yok
  *   isaret: kemik işaretleri bölümü; null ise bölüm yok
@@ -73,10 +80,38 @@ function eylemDugmesi(simgeAdi, metin, tikla) {
  * @param {KartGirdisi} g
  */
 function yapiBagi(hedef, g) {
-  const dugme = el('button', { type: 'button', sinif: 'bag', onclick: () => g.olay.yapiSec(hedef) }, yapiAdi(hedef, g.terimDili));
-  dugme.setAttribute('lang', hedef.ad[g.terimDili] ? g.terimDili : 'la');
-  dugme.classList.add('terim');
-  return dugme;
+  return el('button', { type: 'button', sinif: 'bag terim', lang: adinDili(hedef, g.terimDili), onclick: () => g.olay.yapiSec(hedef) }, yapiAdi(hedef, g.terimDili));
+}
+
+/** Künyedeki alt yapılar satırında baştan gösterilen bağlantı sayısı; fazlası bir düğmeyle açılır. */
+const ALT_SINIRI = 12;
+
+/**
+ * Künyenin alt yapılar satırı: TA2'de yapının altında duran kayıtlar. Etiket her türde
+ * aynıdır, çünkü bir damarın ya da sinirin altında dallarıyla birlikte bölümleri de durur
+ * (Plexus brachialis altında Pars supraclavicularis gibi).
+ * @param {KartGirdisi} g
+ * @returns {HTMLElement | null}
+ */
+function altYapilarSatiri(g) {
+  const altlar = g.altYapilar ?? [];
+  if (!altlar.length) return null;
+  const { t } = g;
+  const dd = el('dd', { sinif: 'altYapilar' });
+  altlar.forEach((alt, i) => {
+    const bag = yapiBagi(alt, g);
+    if (i >= ALT_SINIRI) bag.hidden = true;
+    dd.append(bag);
+  });
+  if (altlar.length > ALT_SINIRI) {
+    const dugme = el('button', { type: 'button', sinif: 'bag tumuDugme' }, t('kart.altTumu', { n: altlar.length }));
+    dugme.addEventListener('click', () => {
+      for (const b of dd.querySelectorAll('button[hidden]')) /** @type {HTMLElement} */ (b).hidden = false;
+      dugme.remove();
+    });
+    dd.append(dugme);
+  }
+  return el('div', {}, el('dt', {}, t('kart.alt')), dd);
 }
 
 /**
@@ -167,17 +202,31 @@ export function kartOlustur(g) {
   if (!yapi.adYayinda) ustSatir.append(el('span', { sinif: 'rozet rozetTaslak' }, t('kart.adTaslak')));
   else if (yapi.ad.tr && !yapi.trOnayli) ustSatir.append(el('span', { sinif: 'rozet rozetTaslak' }, t('kart.trTaslak')));
 
-  // Adlar: seçili dil büyük, öbür ikisi altında
-  const baslik = terimOgesi('h2', yapiAdi(yapi, terimDili), yapi.ad[terimDili] ? terimDili : 'la', 'kartAd');
+  // Adlar (159. karar): başlık adların dilinde, eş anlamlıları altında. Türkçe arayüzde
+  // başlık Latincedir; Türkçe ad varsa (yayında yalnız onaylısı) başlığın altında çıkar.
+  const baslikDili = adinDili(yapi, terimDili);
+  const baslik = terimOgesi('h2', yapiAdi(yapi, terimDili), baslikDili, 'kartAd');
   if (yapi.ad.kisa) baslik.append(' ', el('span', { sinif: 'kisaAd', lang: 'la' }, yapi.ad.kisa));
   const adlar = el('div', { sinif: 'kartAdlar' }, ustSatir, baslik);
-  const es = esanlamlar(yapi, terimDili);
-  if (es.length) adlar.append(terimOgesi('p', es.join(' · '), terimDili, 'kartEs'));
+  const es = esanlamlar(yapi, baslikDili);
+  if (es.length) adlar.append(terimOgesi('p', es.join(' · '), baslikDili, 'kartEs'));
+  const trAd = altAd(yapi, terimDili);
+  if (trAd) {
+    const satir = terimOgesi('p', trAd, 'tr', 'kartTr');
+    // Taslak görünümünde onaysız Türkçe ad ayrı renkte durur (üst satırda rozeti de var).
+    if (!yapi.trOnayli) satir.classList.add('taslakAd');
+    const esTr = esanlamlar(yapi, 'tr');
+    if (esTr.length) satir.append(' ', el('span', { sinif: 'es' }, `(${esTr.join(', ')})`));
+    adlar.append(satir);
+  }
 
+  // Öbür dillerdeki adlar: başlığın dili ve başlık altındaki Türkçe ad yinelenmez. Türkçe ad
+  // yalnız varsa yazılır (kalıpla ad kurulmaz, 160. karar); Latince ya da İngilizce ad yoksa "—".
   const digerleri = el('dl', { sinif: 'kartDiller' });
   for (const dil of TERIM_DILLERI) {
-    if (dil === terimDili) continue;
+    if (dil === baslikDili) continue;
     const ad = (yapi.ad[dil] ?? '').trim();
+    if (dil === 'tr' && (trAd || !ad)) continue;
     const deger = el('dd', {}, ad ? terimOgesi('span', ad, dil) : el('span', { sinif: 'soluk' }, '—'));
     const esDil = esanlamlar(yapi, dil);
     if (esDil.length) deger.append(' ', terimOgesi('span', `(${esDil.join(', ')})`, dil, 'es'));
@@ -221,6 +270,8 @@ export function kartOlustur(g) {
     for (const ust of zincir) dd.append(yapiBagi(ust, g));
     kunye.append(el('div', {}, el('dt', {}, t('kart.ust')), dd));
   }
+  const altSatir = altYapilarSatiri(g);
+  if (altSatir) kunye.append(altSatir);
 
   const govde = el('div', { sinif: 'kartGovde' }, kunye);
   const isaret = isaretBolumu(g);

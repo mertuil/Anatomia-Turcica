@@ -2,7 +2,7 @@
 
 Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türkçe içerik, kas verisi ve sınav odaklı çalışma ile geçen bir platformdur. Bu liste, EasyAnat'ın 6 Aralık 2026'da incelenen özelliklerine bakılarak ve üzerine eklemeler yapılarak hazırlandı. Özellik fikirleri örnek alınır; metin, veri ve arayüz tasarımı alınmaz (`CLAUDE.md`, 1. kural).
 
-İşaretler: `[x]` var, `[ ]` yok. Durum 7 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. 2. fazda iskelete kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin, merkezî ve periferik ayrı alt katmanlarda), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; yapılar Latince ve İngilizce adlarıyla yayın görünümünde seçilebilir. Katman paneli, aramadan sahneye yapı ekleme ve sahneye özel quiz kuruldu. Keşif araçları da kuruldu: sistem ve bölge sahneleri, iki yapıyı karşılaştırma, sahnedeki yapıların listesi, açık ve koyu görünüm, hata bildirme yolu (`KARARLAR.md`, 141-151). 2. faz bitti; yayın sahibinin onayını bekler. 3. fazda kas yapışma alanları ve kemik işaretleri eklendi (`KARARLAR.md`, 154-157 ve 163-166). Türkçe adlar onay bekler.
+İşaretler: `[x]` var, `[ ]` yok. Durum 7 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. 2. fazda iskelete kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin, merkezî ve periferik ayrı alt katmanlarda), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; yapılar Latince ve İngilizce adlarıyla yayın görünümünde seçilebilir. Katman paneli, aramadan sahneye yapı ekleme ve sahneye özel quiz kuruldu. Keşif araçları da kuruldu: sistem ve bölge sahneleri, iki yapıyı karşılaştırma, sahnedeki yapıların listesi, açık ve koyu görünüm, hata bildirme yolu (`KARARLAR.md`, 141-151). 2. faz bitti; yayın sahibinin onayını bekler. 3. fazda kas yapışma alanları, kemik işaretleri ve kart iskeleti eklendi; terim dili seçimi arayüz diliyle birleşti (`KARARLAR.md`, 154-157, 163-166, 167 ve 168). Türkçe adlar onay bekler.
 
 ## 1. 3B keşif
 
@@ -22,7 +22,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 
 ## 2. Yapı kartları
 
-- [x] Ad kartı (üç dil, bölge)
+- [x] Ad kartı (üç dil, bölge, üst ve alt yapılar; `KARARLAR.md`, 168)
 - [ ] Kemik kartı: özet, eklemler, klinik notlar, kaynaklar
 - [x] Kemik işaretleri: kemik üzerinde etiketli noktalar ve listesi; varyantlar ayrı gösterilir (28 kemikte 283 işaret, çoğu ekstremite kemiklerinde ve os sacrum'da; kafatasının ve omurların işaretlerinin çoğu kaynakta konumu belirsiz olduğu için henüz yok: `KARARLAR.md`, 163-166)
 - [ ] Kas kartı: origo, insersiyo, innervasyon, fonksiyon, klinik
@@ -54,7 +54,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 
 ## 6. Diğer
 
-- [x] Türkçe ve İngilizce arayüz; Latince, Türkçe ve İngilizce terim
+- [x] Türkçe ve İngilizce arayüz, tek dil düğmesiyle; Türkçe arayüzde Latince ad ve altında onaylı Türkçe ad, İngilizce arayüzde İngilizce ad (`KARARLAR.md`, 159 ve 167)
 - [x] Telefon düzeni
 - [ ] Voksel (küp) görünümü
 

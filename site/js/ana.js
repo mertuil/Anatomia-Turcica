@@ -8,7 +8,7 @@ import { AYAR, modelDosyaAdi, varlikAdresi } from './ayar.js';
 import { ara, aramaDizini } from './arama.js';
 import { aramaKur } from './arama-arayuz.js';
 import { depoOku, depoYaz } from './depo.js';
-import { arayuzDiliOku, boyutYaz, ceviriOlustur } from './dil.js';
+import { ARAYUZ_DILLERI, METINLER, adDili, aramaDilleri, arayuzDiliOku, boyutYaz, ceviriOlustur, dilAdresi } from './dil.js';
 import { bul, doldur, el, simge } from './dom.js';
 import { Gorunum } from './gorunum.js';
 import { hataAdresi } from './hata-bildir.js';
@@ -28,7 +28,7 @@ import { Sahne } from './sahne.js';
 import { BOLGELER, bolgeCesitleri, bolgeDisi, bolgeTanimi, sahneKur } from './sahneler.js';
 import { sahnePaneliKur } from './sahneler-arayuz.js';
 import { cihazTercihiniIzle, gecerliTema, temaSec } from './tema.js';
-import { TERIM_DILLERI, dizinKur, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
+import { dizinKur, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
 import { gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from './yapisma.js';
 import { YapismaGorunumu } from './yapisma-arayuz.js';
 
@@ -45,7 +45,8 @@ import { YapismaGorunumu } from './yapisma-arayuz.js';
  */
 
 const sorgu = new URLSearchParams(location.search);
-const arayuzDili = arayuzDiliOku(location.search);
+/** Arayüz dili: adresteki ?dil=, yoksa tarayıcıda saklanan seçim, yoksa Türkçe (KARARLAR 167). */
+const arayuzDili = arayuzDiliOku(location.search, depoOku('dil', null));
 /** Taslak görünümü: denetlenmemiş adlar ve onaylanmamış içerik de gösterilir (geliştirme ve onay için). */
 const taslak = sorgu.get('taslak') === '1';
 const t = ceviriOlustur(arayuzDili);
@@ -115,11 +116,12 @@ async function basla() {
   katmanKabi.setAttribute('aria-label', t('katman.baslik'));
   listeKabi.setAttribute('aria-label', t('liste.baslik'));
 
-  /** @type {TerimDili} */
-  let terimDili = (() => {
-    const d = depoOku('terimDili', 'la');
-    return /** @type {TerimDili} */ (TERIM_DILLERI.includes(d) ? d : 'la');
-  })();
+  /**
+   * Adların dili arayüz dilini izler (159. karar): Türkçe arayüzde Latince (onaylı Türkçe ad
+   * kartın başlığının altında), İngilizcede İngilizce. Dil değişince sayfa yeniden açılır.
+   * @type {TerimDili}
+   */
+  const terimDili = adDili(arayuzDili);
   /** @type {Kip} */
   let kip = 'gezinti';
   /** Seçili kayıt; taraf null ise iki taraf birden. @type {{ yapi: Yapi, taraf: 'sag' | 'sol' | null } | null} */
@@ -240,13 +242,12 @@ async function basla() {
   );
   const aramaListe = el('ul', { id: 'aramaListe', sinif: 'aramaListe', role: 'listbox', 'aria-label': t('ara'), hidden: true });
 
-  /** @type {Map<TerimDili, HTMLElement>} */
-  const dilDugmeleri = new Map();
-  const dilSecici = el('div', { sinif: 'dilSecici', role: 'group', 'aria-label': t('terimDili') });
-  for (const dil of TERIM_DILLERI) {
-    const dugme = el('button', { type: 'button', title: `${t('terimDili')}: ${t(`dil.${dil}`)}`, 'aria-label': `${t('terimDili')}: ${t(`dil.${dil}`)}`, onclick: () => terimDiliAyarla(dil) }, dil.toUpperCase());
-    dilDugmeleri.set(dil, dugme);
-    dilSecici.append(dugme);
+  // Dil düğmesi (159. karar): arayüzün ve adların dili birlikte değişir. Her seçenek kendi
+  // dilinde adlandırılır ("Türkçe", "English") ki öbür dili konuşan da bulabilsin.
+  const dilSecici = el('div', { sinif: 'dilSecici', role: 'group', 'aria-label': t('dil') });
+  for (const dil of ARAYUZ_DILLERI) {
+    const ad = METINLER[dil][`dil.${dil}`];
+    dilSecici.append(el('button', { type: 'button', lang: dil, title: ad, 'aria-label': ad, 'aria-pressed': String(dil === arayuzDili), onclick: () => dilSec(dil) }, dil.toUpperCase()));
   }
 
   const menuDugme = el('button', { type: 'button', sinif: 'simgeDugme', id: 'menuDugme', 'aria-label': t('menu'), title: t('menu'), 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'menu', onclick: () => menuAc(Boolean(menu.hidden)) }, simge('menu'));
@@ -265,7 +266,7 @@ async function basla() {
     kutu: aramaKutusu,
     liste: aramaListe,
     t,
-    bul: (metin) => ara(aramaVerisi, metin, { dil: terimDili, sinir: 12 }),
+    bul: (metin) => ara(aramaVerisi, metin, { dil: aramaDilleri(arayuzDili), sinir: 12 }),
     terimDili: () => terimDili,
     sec: (yapi) => {
       if (kip !== 'gezinti') return;
@@ -289,10 +290,6 @@ async function basla() {
   function menuCiz() {
     // Ayrıntılı düzeye geçilirse indirilecek boyut: yüklü modellerin ayrıntılı dosyaları
     const ayrintiliBoyut = modelBoyutu([...gorunum.modeller.keys()].filter((ad) => modelDuzeyi.get(ad) !== 'ayrintili'), AYAR.modelBoyutu, 'ayrintili');
-    const p = new URLSearchParams(location.search);
-    if (arayuzDili === 'tr') p.set('dil', 'en');
-    else p.delete('dil');
-    const dilAdresi = `${p.toString() ? `?${p}` : location.pathname}${location.hash}`;
     // Kartı açık yapı varsa bildirim ona göre doldurulur.
     const hataMenu = hataBagi(kip === 'gezinti' ? secim : null);
     doldur(
@@ -322,7 +319,6 @@ async function basla() {
       ),
       el('a', { href: '#/kaynaklar' }, simge('bilgi'), el('span', {}, t('menu.kaynaklar'))),
       hataMenu ? el('a', { href: hataMenu, target: '_blank', rel: 'noopener noreferrer', title: t('hata.ipucu') }, simge('hata'), el('span', {}, t('hata.bildir'))) : null,
-      el('a', { href: dilAdresi, lang: arayuzDili === 'tr' ? 'en' : 'tr' }, simge('dunya'), el('span', {}, t('menu.arayuzDili'))),
     );
   }
 
@@ -1089,6 +1085,7 @@ async function basla() {
         t,
         taslak,
         kimlikten: dizin.kimlikten,
+        altYapilar: dizin.cocuklar.get(s.yapi.id) ?? [],
         uyeSayisi: kapsananYapilar(s.yapi, dizin.cocuklar).length,
         gizli: gorunum.hepsiGizli(aglar),
         daraltilmis: kartDaraltilmis,
@@ -1253,17 +1250,18 @@ async function basla() {
     );
   }
 
-  /** @param {TerimDili} dil */
-  function terimDiliAyarla(dil) {
-    terimDili = dil;
-    depoYaz('terimDili', dil);
-    for (const [d, dugme] of dilDugmeleri) dugme.setAttribute('aria-pressed', String(d === dil));
-    arama.yenile();
-    if (kip === 'quiz') quiz.dilDegisti();
-    else panelCiz();
-    listePaneli.ciz();
-    balon.hidden = true;
-    baslikYaz();
+  /**
+   * Dili değiştirir: seçim saklanır ve sayfa o dilde yeniden açılır (adresteki # korunur;
+   * seçili yapı ve yarım kalan quiz turu geri gelir).
+   * @param {import('./dil.js').ArayuzDili} dil
+   */
+  function dilSec(dil) {
+    if (dil === arayuzDili) return;
+    depoYaz('dil', dil);
+    const adres = dilAdresi(dil, location);
+    // Seçim adreste değil yalnız tarayıcıda duruyorsa adres değişmez; o zaman yeniden yüklenir.
+    if (adres === `${location.pathname}${location.search}${location.hash}`) location.reload();
+    else location.assign(adres);
   }
 
   // -------------------------------------------------------------------------
@@ -1552,7 +1550,6 @@ async function basla() {
   }
   sahne.ondenBak(gorunum.kutu(gorunum.gorunenler()), 0);
 
-  for (const [d, dugme] of dilDugmeleri) dugme.setAttribute('aria-pressed', String(d === terimDili));
   aramaDurumu();
   araclariGuncelle();
   yonlendir();

@@ -12,7 +12,7 @@ import { terimOgesi } from './kart.js';
 import {
   cevabiIsle, cevapla, gecerliSoru, genelOzet, ilerlemeOku, sonrakiSoru, turBaslat, turBitti, turOku, turOzeti, turuKaydet,
 } from './quiz.js';
-import { esanlamlar, yapiAdi, yapiAglari } from './veri.js';
+import { adinDili, altAd, esanlamlar, yapiAdi, yapiAglari } from './veri.js';
 
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
@@ -201,23 +201,25 @@ export class QuizArayuz {
     this.ciz();
   }
 
-  /** Terim dili değişti: soru adı yeni dilde yazılır. */
-  dilDegisti() {
-    this.ciz();
-  }
-
   /**
-   * Yapının adını, seçili terim dilinde ve eş anlamlılarıyla verir.
+   * Yapının adını, adların dilinde ve eş anlamlılarıyla verir; Türkçe arayüzde Türkçe ad altında.
    * @param {Yapi} yapi
    * @param {string} etiket
    * @param {string} sinif
    */
   adOgesi(yapi, etiket, sinif) {
     const dil = this.g.terimDili();
-    const gercekDil = yapi.ad[dil] ? dil : 'la';
+    const gercekDil = adinDili(yapi, dil);
     const kap = el('div', { sinif: 'quizAdKabi' }, terimOgesi(etiket, yapiAdi(yapi, dil), gercekDil, sinif));
     const es = esanlamlar(yapi, gercekDil);
     if (es.length) kap.append(terimOgesi('p', es.join(' · '), gercekDil, 'kartEs'));
+    // Türkçe arayüzde Türkçe ad, kartta olduğu gibi başlığın altında (159. karar)
+    const trAd = altAd(yapi, dil);
+    if (trAd) {
+      const satir = terimOgesi('p', trAd, 'tr', 'kartTr');
+      if (!yapi.trOnayli) satir.classList.add('taslakAd'); // yalnız taslak görünümünde
+      kap.append(satir);
+    }
     return kap;
   }
 

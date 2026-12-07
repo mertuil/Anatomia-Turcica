@@ -81,6 +81,17 @@ test('seçili terim dili, eşleşme türünden ağır basar', () => {
   assert.deepEqual(kimlikler(ara(dizin, 'thigh', { dil: 'tr' })), ['femur']);
 });
 
+test('birden çok seçili dil: Türkçe arayüzde Latince ve Türkçe eşleşme birlikte öne geçer', () => {
+  const d = aramaDizini([
+    yapi('x', { la: 'Phalanx ultima', en: 'Distal phalanx' }),
+    yapi('y', { la: 'Dens caninus', tr: 'Köpek dişi', en: 'Canine tooth' }),
+  ]);
+  // Türkçe sözcük başı eşleşmesi (dişi), İngilizce ad başı eşleşmesinden (Distal) önce gelir.
+  assert.deepEqual(kimlikler(ara(d, 'dis', { dil: ['la', 'tr'] })), ['y', 'x']);
+  assert.deepEqual(kimlikler(ara(d, 'dis', { dil: 'la' })), ['x', 'y']);
+  assert.deepEqual(kimlikler(ara(d, 'dis', { dil: ['en'] })), ['x', 'y']);
+});
+
 test('ad başı eşleşmesi, sözcük başı ve sözcük içi eşleşmeden önce gelir', () => {
   const d = aramaDizini([
     yapi('a', { la: 'Arcus costalis' }),

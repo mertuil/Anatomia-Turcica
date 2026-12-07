@@ -115,10 +115,6 @@ export function aramaKur({ kutu, liste, t, bul, terimDili, sec }) {
   });
 
   return {
-    /** Terim dili değişince açık listeyi yeniler. */
-    yenile: () => {
-      if (!liste.hidden) yenile();
-    },
     kapat,
     /**
      * Aramayı açar ya da kapatır.

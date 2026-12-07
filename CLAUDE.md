@@ -29,7 +29,7 @@ Bunlar varsayılanlardır. Küçük teknik kararları kendin ver ve `belgeler/KA
 - **Alt klasörde çalışır.** Bütün adresler görelidir. Sayfa içi gezinme `?` ve `#` ile yapılır; sunucu kuralına dayanılmaz. `site/` içinde alt çizgi ya da noktayla başlayan dosya ve klasör adı kullanılmaz (bazı yayın yöntemleri bunları atlar).
 - **Veri ayrı durur.** Yapılar ve terimler `site/veri/*.json` içinde, şemaları `sema/` altındadır. Modeller `site/modeller/*.glb`. Varlıkların taban adresi tek bir yerden ayarlanır ki ileride modeller başka bir sunucuya taşınabilsin.
 - **Adlandırma.** Veri alan adları ve kod tanımlayıcıları, sahibinin öbür araçlarındaki gibi Türkçe ve ASCII'dir: `dogrulandi`, `ad.la`, `bolge`. Yapı kimlikleri küçük harf, Latince temelli ve alt çizgilidir: `femur`, `levator_scapulae`.
-- **Dil.** Arayüz Türkçedir; `?dil=en` İngilizce arayüzü açar. Terim dili (la, tr, en) kullanıcının seçimidir ve tarayıcıda saklanır.
+- **Dil.** Arayüz Türkçedir; dil düğmesi (TR, EN) ya da `?dil=en` İngilizce arayüzü açar ve seçim tarayıcıda saklanır. Adların dili arayüz dilini izler: Türkçe arayüzde başlıkta Latince ad, sahibinin onayladığı Türkçe ad varsa altında; İngilizce arayüzde İngilizce ad. Latince ad kartta ve aramada her zaman kalır (`belgeler/KARARLAR.md`, 159 ve 167).
 - **Hesap yok.** İlerleme `localStorage` içinde tutulur.
 - **Telefon önceliklidir.** İlk açılışta hafif model yüklenir; ayrıntılı model isteğe bağlı gelir.
 - **Denetim.** Tip denetimi için JSDoc ve `// @ts-check`; saf mantık (quiz, veri doğrulama) için `node --test`. Veri dosyaları şemaya karşı doğrulanır. Komut satırından toplu tip denetimi için TypeScript yalnız geliştirme aracıdır; yayına girmez.

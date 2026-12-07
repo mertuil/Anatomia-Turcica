@@ -49,8 +49,8 @@ export function aramaDizini(yapilar) {
 }
 
 /**
- * Puanlar. Tam eşleşme her zaman en öndedir. Öbür eşleşmelerde seçili terim
- * dili, eşleşmenin türünden ağır basar: Türkçe adlarda asıl sözcük sonda
+ * Puanlar. Tam eşleşme her zaman en öndedir. Öbür eşleşmelerde seçili dil,
+ * eşleşmenin türünden ağır basar: Türkçe adlarda asıl sözcük sonda
  * durduğu için ("Üst köpek dişi") Türkçe arayan birine sözcük başı eşleşmesi,
  * başka dildeki bir ad başı eşleşmesinden ("Distal phalanx") önce gelmelidir.
  */
@@ -72,16 +72,18 @@ function puanla(sade, sorgu, parcalar) {
 }
 
 /**
- * Arar. Bütün dillerde arar; seçili terim dilindeki eşleşme öne geçer.
+ * Arar. Bütün dillerde arar; seçili dildeki (ya da dillerdeki) eşleşme öne geçer.
+ * Türkçe arayüzde Latince ve Türkçe birlikte seçilidir (dil.js, aramaDilleri).
  * @param {DizinKaydi[]} dizin
  * @param {string} sorgu
- * @param {{ dil?: TerimDili, sinir?: number }} [secenek]
+ * @param {{ dil?: TerimDili | readonly TerimDili[], sinir?: number }} [secenek]
  * @returns {Sonuc[]}
  */
 export function ara(dizin, sorgu, { dil = 'la', sinir = 8 } = {}) {
   const s = sadelestir(sorgu);
   if (!s) return [];
   const parcalar = s.split(' ');
+  const secili = new Set(typeof dil === 'string' ? [dil] : dil);
   /** @type {Sonuc[]} */
   const sonuclar = [];
   dizin.forEach((kayit, sira) => {
@@ -90,7 +92,7 @@ export function ara(dizin, sorgu, { dil = 'la', sinir = 8 } = {}) {
     for (const g of kayit.girdiler) {
       const temel = puanla(g.sade, s, parcalar);
       if (!temel) continue;
-      const puan = temel + (g.dil === dil ? PUAN.seciliDil : 0) + (g.asil ? PUAN.asilAd : 0);
+      const puan = temel + (secili.has(g.dil) ? PUAN.seciliDil : 0) + (g.asil ? PUAN.asilAd : 0);
       if (!enIyi || puan > enIyi.puan) enIyi = { yapi: kayit.yapi, puan, eslesen: g.metin, dil: g.dil, asil: g.asil, sira };
     }
     if (enIyi) sonuclar.push(enIyi);

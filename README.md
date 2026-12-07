@@ -7,7 +7,7 @@ Tüm vücudu kapsayan, ücretsiz, Türkçe etkileşimli 3B anatomi platformu. He
 ## Hedeflenen içerik
 
 - **3B model:** Kemikler, eklemler, kaslar, damarlar, sinirler ve organlar. Katmanlar açılıp kapatılır; tıklanan yapının adı ve kartı açılır.
-- **Üç dilli terimler:** Her yapının Latince, Türkçe ve İngilizce adı. Hangisinin öne çıkacağını kullanıcı seçer.
+- **Üç dilli terimler:** Her yapının Latince, Türkçe ve İngilizce adı. Türkçe arayüzde Latince ad öne çıkar, onaylı Türkçe ad altında durur; İngilizce arayüzde İngilizce ad öne çıkar.
 - **Yapı kartları:** Kısa özet, konum, komşuluklar, damar ve sinirler, görev ve klinik bilgiler. Metinler özgündür ve kaynak gösterilerek yazılır.
 - **Quiz:** Adı verilen yapıyı model üzerinde gösterme. İlerleme tarayıcıda saklanır, hesap gerekmez.
 - **Sonraki aşamalar:** Kesit görünümü, görüntüleme (BT ve MR) ve eklem hareketleri.

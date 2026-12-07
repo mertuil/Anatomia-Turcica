@@ -92,7 +92,7 @@ const METIN = {
     kodSinir: 'Kodun lisansı içeriği kapsamaz; korumalı içerik kod dosyalarına yazılmaz, veri dosyalarında durur.',
     kapsam: 'Bu bölüm, yukarıda lisansı ayrıca belirtilen kaynaklardan türetilen dosyaları kapsamaz.',
     gizlilikBaslik: 'Gizlilik',
-    gizlilik: 'Hesap yoktur. Seçtiğin terim dili ve quiz ilerlemen yalnız bu tarayıcıda saklanır; hiçbir yere gönderilmez.',
+    gizlilik: 'Hesap yoktur. Seçtiğin dil ve quiz ilerlemen yalnız bu tarayıcıda saklanır; hiçbir yere gönderilmez.',
   },
   en: {
     giris: 'Anatomia Turcica is made of parts under different licences. The platform\'s own content is protected and its code is shared under CC BY-SA 4.0; files derived from other sources carry the licences of those sources.',
@@ -147,7 +147,7 @@ const METIN = {
     kodSinir: 'The licence of the code does not cover the content; protected content is not written into code files and is kept in data files.',
     kapsam: 'This section does not cover the files derived from the sources whose licences are stated above.',
     gizlilikBaslik: 'Privacy',
-    gizlilik: 'There are no accounts. Your chosen term language and your quiz progress are stored only in this browser; they are not sent anywhere.',
+    gizlilik: 'There are no accounts. Your chosen language and your quiz progress are stored only in this browser; they are not sent anywhere.',
   },
 };
 

@@ -52,7 +52,13 @@ Sıra, 2. fazdaki gibi her adımın sonunda sayfada görülür bir yenilik olaca
 - **Eksik.** Konumu kaynakta belirsiz olan 265 etiket alınmadı; bunların çoğu kafatası kemiklerinde ve omurlardadır. Bu yüzden işaretlerin çoğu ekstremite kemiklerinde ve os sacrum'dadır. Kafatasının ve omurların işaretlerine nokta bulmak sonraki bir iştir.
 - **İndirme.** İşaret verisi ilk açılışta inmiyor; ilk açılış 4,49 MB.
 
-Sırada 3. adım (kart iskeleti) var.
+3. adım da bitti (`KARARLAR.md`, 167 ve 168).
+- **Dil.** Terim dili seçimi arayüz diliyle birleşti. Üst çubukta tek düğme var: TR ve EN. Türkçe arayüzde başlıkta Latince ad, onaylı Türkçe ad varsa altında görünür; İngilizce arayüzde adlar İngilizcedir. Latince ad kartta ve aramada her zaman kalır. Bugün onaylı Türkçe ad olmadığı için yayında Türkçe ad görünmüyor.
+- **Kart.** Bölümlerin sırası her türde aynıdır: adlar, eylemler, künye, veriden çıkan bölümler (işaretler, yapışma yerleri, tutunan kaslar), onaylı kart metni ve kaynakları. Künyeye "Alt yapılar" satırı eklendi: TA2'de yapının altında duran kayıtlar bağlantı olarak listelenir.
+- **Sonraki adımlar.** Kasa özgü bölümler 4. adımda, öbür kartların metinleri 5. adımda gelir.
+- **İndirme.** İlk açılış 4,50 MB.
+
+Sırada 4. adım (kas kartlarının içeriği) var.
 
 Faz şu durumda bitmiş sayılır:
 
@@ -69,4 +75,4 @@ Faz şu durumda bitmiş sayılır:
 - **Görüntüleme deneyimi var.** Baş-Boyun Anatomi Atlası'nda modele kayıtlı MR kesitleri ve etiket plakaları üretilmiştir. 6. fazda aynı yöntem bütün vücut için değerlendirilir.
 - **Atıf ve arşiv.** İlk kararlı sürümde atıf biçimi belirlenir. Atıf dosyası ve arşiv kaydı sahibinin kararına bağlıdır.
 - **Boyut bütçesi.** Her fazda model ve veri boyutu ölçülür. Sınırlar ve taşıma seçeneği `YAYIN.md` dosyasındadır.
-- **Terim dili.** Sahibinin kararıyla terim dili seçimindeki Latince ve Türkçe birleşecek, Türkçe ve İngilizce ayrımı kalacak ve düğme bayrak gibi bir simgeyle gösterilecek; ayrıntılar karara bağlandı ve 3. fazın 3. adımında uygulanır (`KARARLAR.md`, 100 ve 159. kararlar).
+- **Terim dili.** Sahibinin kararıyla terim dili seçimindeki Latince ve Türkçe birleşti; Türkçe ve İngilizce ayrımı kaldı. 3. fazın 3. adımında uygulandı (`KARARLAR.md`, 100, 159 ve 167. kararlar). Düğmenin bayrak gibi bir simgeyle gösterilmesi sonraya kaldı.
