@@ -5,7 +5,7 @@
 // Hata varsa çıkış kodu 1'dir. Her veri değişikliğinden sonra çalıştırılır.
 //
 // Denetlenenler:
-//  1. site/veri/ altındaki dosyalar (yapilar, adlar, kartlar, yapisma, isaretler) ve sema/ornek/
+//  1. site/veri/ altındaki dosyalar (yapilar, adlar, kartlar, yapisma, isaretler, quiz-yolu) ve sema/ornek/
 //     altındaki örnekleri şemalarına uyuyor mu
 //  2. yapilar.json, yapı tablolarından üretilen çıktıyla aynı mı (elle düzenlenmemiş mi)
 //  3. Kimlikler tekil mi; "ust" bağlantıları var mı, döngü yok mu; modeli olmayan
@@ -34,10 +34,16 @@
 // 13. Kas kartları: kas bilgisi taşıyan kart bir kas kaydında mı; andığı sinirler ve hareket
 //     kodları kart dosyasının tablolarında var mı; sinir tablosunun bağlandığı kayıtlar sinir mi;
 //     kart dosyası kas kartı eşleme tablosuyla (kas-kartlari.mjs) uyuşuyor mu
+// 14. Quiz yolu: ünite ve bölüm kimlikleri tekil mi; her ünitenin sahnesi kurulabiliyor mu;
+//     ünitedeki her yapının kaydı var mı, adı yayında mı, sorulabilir mi (grup, ağsız ya da
+//     quiz dışı değil) ve sahnede çizilen bir ağı var mı
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { sahneMetniCoz } from '../site/js/adres.js';
 import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
+import { agKatmanlari, katmanlariKur } from '../site/js/katman.js';
+import { sahneKur } from '../site/js/sahneler.js';
 import { yapilariBirlestir } from '../site/js/veri.js';
 import { csvOku, glbJson } from './ortak.mjs';
 import { semaDogrula } from './sema-dogrula.mjs';
@@ -57,10 +63,11 @@ export const VERI_DOSYALARI = /** @type {const} */ ([
   { ad: 'kartlar', yol: 'site/veri/kartlar.json', sema: 'sema/kartlar.schema.json', ornek: 'sema/ornek/kartlar.ornek.json' },
   { ad: 'yapisma', yol: YAPISMA_DOSYASI, sema: 'sema/yapisma.schema.json', ornek: 'sema/ornek/yapisma.ornek.json' },
   { ad: 'isaretler', yol: ISARET_DOSYASI, sema: 'sema/isaretler.schema.json', ornek: 'sema/ornek/isaretler.ornek.json' },
+  { ad: 'quizYolu', yol: `site/veri/${AYAR.quizYolu}`, sema: 'sema/quiz-yolu.schema.json', ornek: 'sema/ornek/quiz-yolu.ornek.json' },
 ]);
 
 /** İlk açılışta inmeyen veri dosyaları (site/ klasörüne göre): ilk gerektiğinde indirilir. */
-export const SONRADAN_INEN_VERI = [`veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`];
+export const SONRADAN_INEN_VERI = [`veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`];
 
 export const MODEL_DUZEYLERI = [...AYAR.duzeyler];
 
@@ -527,6 +534,46 @@ export function tumDenetimler() {
   }
   for (const k of kasKartlari) if (!tablodakiKaslar.has(k.id)) hatalar.push(`kartlar.json: "${k.id}" kas kartı ${KAS_KARTI_TABLOSU} tablosunda yok`);
   for (const id of tablodakiKaslar) if (!kasKartlari.some((k) => k.id === id)) hatalar.push(`${KAS_KARTI_TABLOSU}: "${id}" eşlenmiş ama kas kartı yok`);
+
+  // 14. Quiz yolu
+  {
+    const katmanlar = katmanlariKur(yapilar);
+    const sahneVerisi = { temel: yapilar, katmanlar, agKatmani: agKatmanlari(katmanlar) };
+    /** @type {Map<string, any[]>} */
+    const cocuk = new Map();
+    for (const y of yapilar) if (y.ust) cocuk.set(y.ust, [...(cocuk.get(y.ust) ?? []), y]);
+    /** Yapının ve altındaki kayıtların ağları. @param {any} y @returns {string[]} */
+    const aglari = (y) => [...(y.model?.aglar ?? []), ...(cocuk.get(y.id) ?? []).flatMap(aglari)];
+    const quizDisi = new Set(AYAR.quizDisi);
+    const bolumKimlik = new Set();
+    const uniteKimlik = new Set();
+    for (const b of dosya.quizYolu.bolumler ?? []) {
+      if (bolumKimlik.has(b.id)) hatalar.push(`quiz-yolu.json: "${b.id}" bölümü yineleniyor`);
+      bolumKimlik.add(b.id);
+      for (const u of b.uniteler ?? []) {
+        const ad = `quiz-yolu.json: "${u.id}" ünitesi`;
+        if (uniteKimlik.has(u.id)) hatalar.push(`${ad} yineleniyor`);
+        uniteKimlik.add(u.id);
+        const kimlik = sahneMetniCoz(String(u.sahne));
+        const kurulum = kimlik ? sahneKur(sahneVerisi, kimlik) : null;
+        if (!kurulum) {
+          hatalar.push(`${ad}: "${u.sahne}" sahnesi kurulamıyor`);
+          continue;
+        }
+        const cizilir = (/** @type {string} */ ag) => {
+          const k = sahneVerisi.agKatmani.get(ag);
+          return !!k && kurulum.durum.acik.has(k.sistem) && !kurulum.durum.altKapali.has(k.alt) && (!kurulum.suzgec || kurulum.suzgec.has(ag));
+        };
+        for (const id of u.yapilar ?? []) {
+          const y = kayit.get(id);
+          if (!y) hatalar.push(`${ad}: "${id}" kaydı yok`);
+          else if (!y.ad) hatalar.push(`${ad}: "${id}" kaydının adı yayında değil (sorulamaz)`);
+          else if (y.tur === 'grup' || y.agsiz || quizDisi.has(id)) hatalar.push(`${ad}: "${id}" quizde sorulmaz (grup, ağsız ya da quiz dışı)`);
+          else if (!aglari(y).some(cizilir)) hatalar.push(`${ad}: "${id}" bu sahnede çizilmiyor`);
+        }
+      }
+    }
+  }
 
   // 10. Boyut bütçesi
   const ilk = ilkYukleme();

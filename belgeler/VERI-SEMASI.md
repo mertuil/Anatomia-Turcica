@@ -1,6 +1,6 @@
 # Veri şeması
 
-Sayfanın verisi `site/veri/` altında beş dosyada durur. Ayrımın nedeni lisanstır: lisans sınırı dosya sınırıdır (`KARARLAR.md`, 36. karar). Son iki dosya (kas yapışma alanları ve kemik işaretleri) ilk açılışta inmez, ilk gerektiğinde iner (154 ve 164. kararlar).
+Sayfanın verisi `site/veri/` altında altı dosyada durur. Ayrımın nedeni lisanstır: lisans sınırı dosya sınırıdır (`KARARLAR.md`, 36. karar). Son üç dosya (kas yapışma alanları, kemik işaretleri ve quiz yolu) ilk açılışta inmez, ilk gerektiğinde iner (154, 164 ve 188. kararlar).
 
 | Dosya | İçerik | Lisans | Şema |
 |---|---|---|---|
@@ -9,6 +9,7 @@ Sayfanın verisi `site/veri/` altında beş dosyada durur. Ayrımın nedeni lisa
 | `kartlar.json` | Kart metinleri, kas kartlarının bilgileri (origo, insersiyo, sinir, hareket) ve kaynakları | © Tüm hakları saklıdır | `sema/kartlar.schema.json` |
 | `yapisma.json` | Kas yapışma alanları: alanın ağ adı, bağlı olduğu kayıtlar, tür (origo, insersiyo, tutunma, belirsiz), taraf, üzerinde durduğu kemik | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/yapisma.schema.json` |
 | `isaretler.json` | Kemik işaretleri: TA2 kimliği, Latince ve İngilizce ad, üzerinde durduğu kemik, kemiğin yüzeyindeki noktası ya da noktaları | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/isaretler.schema.json` |
+| `quiz-yolu.json` | Quiz yolunun bölümleri ve üniteleri: ünitenin adı, sahnesi ve sorulabilecek yapıları | © Tüm hakları saklıdır | `sema/quiz-yolu.schema.json` |
 
 İlk üç dosya yapı kimliğiyle (`id`) birbirine bağlanır; sayfa açılırken birleştirilir (`site/js/veri.js`, `yapilariBirlestir`). Yapışma ve işaret dosyaları da kayıtlara kimlikle bağlanır (`yapilar`, `kemik`). Örnek kayıtlar `sema/ornek/` altındadır; şemalar ve örnekler kod sayıldığı için örneklerde yer tutucu metin kullanılır. Alan adları, sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'ndeki veriyle aynı dildedir; iki veri kümesi kimlikler üzerinden bağlanabilir.
 
@@ -234,6 +235,32 @@ Dosya elle düzenlenmez; `node veri-hatti/isaret-tablosu.mjs` ile `veri-hatti/es
 | `cinsiyet` | İsteğe bağlı: `erkek` ya da `kadin`; terim yalnız bir cinsiyete aitse |
 | `denetlendi` | Ad FIPAT belgesiyle denetlendi mi; `false` ise işaret yalnız taslak görünümünde çıkar |
 | `noktalar` | Bir ya da iki nokta. `taraf`: çift kemikte `sag` ve `sol`, tek kemikte `tek`. `konum`: kemiğin yüzeyindeki nokta (metre, modellerle aynı düzen). `normal`: o noktadaki birim yüzey normali |
+
+## quiz-yolu.json
+
+Elle düzenlenir. Bölümler ve üniteler yoldaki sırayla durur; ünitenin yapıları kolaydan zora sıralıdır (188. karar).
+
+```json
+{
+  "surum": 1,
+  "haklar": "Tüm hakları saklıdır (LISANSLAR.md, 1. bölüm).",
+  "bolumler": [
+    {
+      "id": "iskelet", "ad": { "tr": "İskelet", "en": "Skeleton" },
+      "uniteler": [
+        { "id": "buyuk-kemikler", "ad": { "tr": "Büyük kemikler", "en": "Major bones" }, "sahne": "sistem/iskelet", "yapilar": ["femur", "humerus", "tibia", "fibula"] }
+      ]
+    }
+  ]
+}
+```
+
+| Alan | İçerik |
+|---|---|
+| `id` | Bölümün ya da ünitenin kimliği: küçük harf, rakam ve tire. Ünitenin kimliği ilerleme kaydında kullanılır; değişirse o ünitenin sonucu kaybolur |
+| `ad` | `tr` ve `en`: arayüz diline göre gösterilen ad |
+| `sahne` | Ünitenin kurduğu hazır sahne, adresteki yazımıyla (`#/sahne/` sonrası): `sistem/kas`, `bolge/el/kemik/sag` |
+| `yapilar` | Sorulabilecek yapıların kimlikleri (en az 4). Her biri adı yayında, sorulabilir (grup, ağsız ya da quiz dışı değil) ve o sahnede çizilen bir kayıt olmalıdır; `npm run dogrula` denetler. Sahnede başka yapıların altında kalıp tıklanamayan yapı sorulmaz |
 
 ## Kurallar
 

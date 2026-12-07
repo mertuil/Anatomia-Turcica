@@ -102,7 +102,7 @@ test('on soruluk tur: özet doğruları, yanlışları ve yanlış yapılan yap�
     tur = sonrakiSoru(sonuc.tur);
   }
   assert.equal(turBitti(tur), true);
-  assert.deepEqual(turOzeti(tur), { toplam: 10, cevaplanan: 10, dogru: 6, yanlislar: beklenenYanlis });
+  assert.deepEqual(turOzeti(tur), { toplam: 10, cevaplanan: 10, dogru: 6, yanlislar: beklenenYanlis, puan: 0 });
 
   ilerleme = turuKaydet(ilerleme, tur, 2000);
   assert.deepEqual(genelOzet(ilerleme), { calisilan: 10, dogru: 6, yanlis: 4, tur: 1 });
@@ -171,4 +171,31 @@ test('turOku: uygun olmayan kayıt geri çevrilir, doğruluk saklanan bayraktan 
   const okunan = turOku(hileli, adaylar);
   assert.ok(okunan);
   assert.deepEqual(okunan.sorular, [{ yapiId: 'a', cevap: 'b', dogru: false }, { yapiId: 'b', cevap: null, dogru: null }]);
+});
+
+test('turBaslat ve turOku: turun kaynağı saklanır; tanınmayan kaynak süresiz serbest turdur', () => {
+  const kaynak = /** @type {const} */ ({ tur: 'unite', unite: 'buyuk-kemikler', sureli: true });
+  const tur = turBaslat(['a', 'b'], bosIlerleme(), { dil: 'la', kaynak });
+  assert.deepEqual(tur.kaynak, kaynak);
+  assert.deepEqual(turBaslat(['a'], bosIlerleme(), { dil: 'la' }).kaynak, { tur: 'serbest', sureli: false });
+  const adaylar = new Set(['a', 'b']);
+  assert.deepEqual(turOku(JSON.parse(JSON.stringify(tur)), adaylar)?.kaynak, kaynak);
+  const eski = { surum: 1, dil: 'la', sira: 0, sorular: [{ yapiId: 'a', cevap: null, dogru: null }] };
+  assert.deepEqual(turOku(eski, adaylar)?.kaynak, { tur: 'serbest', sureli: false }, 'kaynağı olmayan eski kayıt');
+  const gunluk = { ...eski, kaynak: { tur: 'gunluk', unite: 'kalp', gun: '2026-12-07', sureli: true } };
+  assert.deepEqual(turOku(gunluk, adaylar)?.kaynak, { tur: 'gunluk', unite: 'kalp', gun: '2026-12-07', sureli: false }, 'günlük quiz süresizdir');
+});
+
+test('cevapla: puan verilirse soruya yazılır ve özette toplanır; süresi dolan soru yanlıştır', () => {
+  let tur = turBaslat(['a', 'b'], bosIlerleme(), { dil: 'la', rastgele: tohumluRastgele(2) });
+  const ilk = /** @type {NonNullable<ReturnType<typeof cevapla>>} */ (cevapla(tur, tur.sorular[0].yapiId, (d) => (d ? 15 : 0)));
+  assert.equal(ilk.puan, 15);
+  tur = sonrakiSoru(ilk.tur);
+  const ikinci = /** @type {NonNullable<ReturnType<typeof cevapla>>} */ (cevapla(tur, '', () => 99));
+  assert.equal(ikinci.dogru, false, 'süre doldu');
+  assert.equal(ikinci.tur.sorular[1].cevap, '');
+  assert.equal(turOzeti(ikinci.tur).puan, 15 + 99);
+  const okunan = turOku(JSON.parse(JSON.stringify(ikinci.tur)), new Set(['a', 'b']));
+  assert.equal(okunan?.sorular[1].dogru, false);
+  assert.equal(okunan && turOzeti(okunan).puan, 114);
 });

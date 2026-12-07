@@ -36,6 +36,16 @@ function sahneCoz([tur, x, y, z]) {
   return null;
 }
 
+/**
+ * Sahnenin adresteki yazımını ("sistem/kas", "bolge/kol/kemik-kas/sag") çözer; quiz yolunun
+ * üniteleri sahnelerini böyle yazar.
+ * @param {string} metin
+ * @returns {SahneKimligi | null}
+ */
+export function sahneMetniCoz(metin) {
+  return sahneCoz(metin.split('/'));
+}
+
 /** @param {string} x */
 function coz(x) {
   try {

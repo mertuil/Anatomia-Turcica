@@ -111,11 +111,13 @@ export const BOLGELER = Object.freeze([
 ]);
 
 /**
- * Bölge sahnesinin çeşitleri, paneldeki sırayla. Damar ve sinir sahnesinde iskelet saydamdır
+ * Bölge sahnesinin çeşitleri, paneldeki sırayla. Kemik sahnesinde yalnız iskelet açıktır (el ve
+ * ayak kemikleri kaslar açıkken görünmez). Damar ve sinir sahnesinde iskelet saydamdır
  * ki kemiklerin arkasındaki damarlar ve sinirler görünsün.
  * @type {readonly SahneCesidi[]}
  */
 export const SAHNE_CESITLERI = Object.freeze([
+  { id: 'kemik', sistemler: ['iskelet'], asil: ['iskelet'] },
   { id: 'kemik-kas', sistemler: ['iskelet', 'kas'], asil: ['kas'] },
   { id: 'eklem', sistemler: ['iskelet', 'eklem'], asil: ['eklem'] },
   { id: 'damar-sinir', sistemler: ['iskelet', 'dolasim', 'sinir'], asil: ['dolasim', 'sinir'], opaklik: { iskelet: 0.3 } },

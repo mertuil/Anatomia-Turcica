@@ -28,7 +28,7 @@ import { Sahne } from './sahne.js';
 import { BOLGELER, bolgeCesitleri, bolgeDisi, bolgeTanimi, sahneKur } from './sahneler.js';
 import { sahnePaneliKur } from './sahneler-arayuz.js';
 import { cihazTercihiniIzle, gecerliTema, temaSec } from './tema.js';
-import { dizinKur, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
+import { dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
 import { gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from './yapisma.js';
 import { YapismaGorunumu } from './yapisma-arayuz.js';
 
@@ -569,7 +569,7 @@ async function basla() {
       katmanDurumu = modelsizKapat(katmanlar, katmanDurumu, new Set(eksik.filter((m) => !gorunum.modelVar(m))));
     }
     katmanUygula();
-    if (kip === 'quiz') quiz.baslat(); // sahne değişti: adaylar yeniden belirlenir
+    if (kip === 'quiz') quiz.modellerGeldi(); // serbest turda adaylar yeniden belirlenir
     else if (secim) panelCiz();
   }
 
@@ -793,11 +793,13 @@ async function basla() {
    * bırakılır, katmanlar sahneye göre açılır, bölge sahnesinde bölge süzgeci kurulur ve kamera
    * sahnenin asıl yapılarına bakar. Gereken modeller yüklü değilse indirilir; inince kamera
    * yeniden yerleşir (bu arada kullanıcı kamerayı oynatmadıysa).
+   * Quiz de ünitelerin sahnesini bununla kurar (quizIcin); o zaman kip değişmez, adres #/quiz kalır.
    * @param {SahneKimligi} kimlik
+   * @param {boolean} [quizIcin]
    * @returns {boolean} Sahne kurulduysa true (bilinmeyen sahnede false)
    */
-  function sahneUygula(kimlik) {
-    if (kip !== 'gezinti') return false;
+  function sahneUygula(kimlik, quizIcin = false) {
+    if (kip !== (quizIcin ? 'quiz' : 'gezinti')) return false;
     const kurulum = sahneKur(sahneVerisi, kimlik);
     if (!kurulum) return false;
     karsiBirak();
@@ -1269,9 +1271,24 @@ async function basla() {
   // Quiz
   // -------------------------------------------------------------------------
 
+  /** Quiz yolu dosyası: quize ilk girilince bir kez indirilir. @type {Promise<import('./yol.js').YolDosyasi> | null} */
+  let yolSozu = null;
   const quiz = new QuizArayuz({
     kap: panel,
     t,
+    arayuzDili,
+    sahneKur: async (kimlik) => {
+      if (!sahneUygula(kimlik, true)) return false;
+      await katmanModelleriniGetir();
+      return true;
+    },
+    yolYukle: () => {
+      yolSozu ??= /** @type {Promise<import('./yol.js').YolDosyasi>} */ (jsonIndir(veriAdresi(AYAR.quizYolu)));
+      yolSozu.catch(() => {
+        yolSozu = null; // sonraki girişte yeniden denenir
+      });
+      return yolSozu;
+    },
     gorunum,
     sahne,
     agdan: dizin.agdan,
@@ -1556,7 +1573,7 @@ async function basla() {
   yonlendir();
   yukleme.hidden = true;
   // Geliştirme: "?gelistirme=1" ile sahne ve görünüm tarayıcı konsolundan (window.AT) incelenebilir.
-  if (sorgu.get('gelistirme') === '1') /** @type {any} */ (window).AT = { gorunum, sahne, dizin, quizDisi, katmanlar, agKatmani };
+  if (sorgu.get('gelistirme') === '1') /** @type {any} */ (window).AT = { gorunum, sahne, dizin, quizDisi, katmanlar, agKatmani, quiz };
 
   if (dizin.secilebilir.length && !depoOku('ipucuGoruldu', false)) {
     const dokunmatik = window.matchMedia?.('(pointer: coarse)').matches === true;

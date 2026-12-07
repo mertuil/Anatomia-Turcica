@@ -8,7 +8,7 @@ Hedef, `HEDEF-OZELLIKLER.md` içindeki listenin tamamıdır. Fazlar aşağıdaki
 | 1. İskelet (ilk dilim) | Kemikler ayrı ağlar olarak; seçme, vurgulama, izole etme; üç dilli ad kartı; arama; "Göster" quizi | Bitti (6 Aralık 2026); yayın bekliyor |
 | 2. Bütün sistemler ve keşif araçları | Kaslar, eklemler ve bağlar, arterler, venler, sinirler, lenfatikler, organ sistemleri; katman paneli ve saydamlık; sistem ve bölge sahneleri; aramadan yapı ekleme; iki yapıyı karşılaştırma; sahnedeki yapıların listesi; sahne quizi; açık ve koyu görünüm; hata bildirme | Bitti (7 Aralık 2026); yayın bekliyor |
 | 3. Kartlar ve kas ayrıntısı | Kemik, kas, damar, sinir, organ ve diş kartları; kas yapışma haritaları; kemik işaretleri | Bitti (7 Aralık 2026); yayın bekliyor. Öbür kartların metni sahibinin metinleriyle koşut yürür |
-| 4. Quiz | Ünitelere bölünmüş yol, serbest ve süreli mod, günlük quiz, puan, günlük hedef ve seri | Yol baştan sona oynanabiliyor |
+| 4. Quiz | Ünitelere bölünmüş yol, serbest ve süreli mod, günlük quiz, puan, günlük hedef ve seri | Bitti (7 Aralık 2026); yayın bekliyor |
 | 5. Kesit ve hareket | Üç düzlemde kesit görünümü; eklem hareketleri ve katılan kaslar | Model üç düzlemde kesilebiliyor; en az bir eklem için hareket sahnesi var |
 | 6. Görüntüleme | Etiketli BT ve MR; etiketsiz normal incelemeler; gerçek kesitler; görüntüleme quizleri | En az bir bölge için etiketli kesit seti var |
 | 7. Levhalar ve voksel | 2B levhalar (keşfet, adlandır, bul); voksel görünümü | En az bir bölgenin levhaları oynanabiliyor |
@@ -77,6 +77,22 @@ Faz şu durumda bitmiş sayılır:
 - Kasların yapışma alanları kemik üzerinde görülüyor; en az bir kemiğin işaretleri noktalar ve liste olarak var.
 - Yapışma ve işaret verisi ilk açılışta inmiyor; telefonda ilk açılış 5 MB sınırının altında kalıyor.
 - Sınamalar ve veri doğrulaması geçiyor.
+
+## 4. faz: quiz
+
+**Durum (7 Aralık 2026):** Bitti; yayın sahibinin onayını bekler (`KARARLAR.md`, 186-193).
+
+- **Ana sayfa.** Quize girilince düzey, toplam puan, seri ve günlük hedef görünür; altında günlük quiz, quiz yolu ve serbest quiz. Yol ve serbest quiz süreli oynanabilir (soru başına 20 saniye).
+- **Yol.** Beş bölüm, 19 ünite (`site/veri/quiz-yolu.json`): iskelet, kaslar, eklemler, damarlar ve sinirler, iç organlar. Her ünite kendi hazır sahnesini kurar ve listesindeki yapılardan o sahnede tıklanabilenleri sorar. Bölümün ilk ünitesi açıktır; sıradaki ünite bir öncekini en az %80 doğruyla geçince açılır. 19 ünitenin hepsi yerelde kuruldu; her birinde 9-16 yapı tıklanabiliyor.
+- **Günlük quiz.** Tarihten seçilen bir ünite, herkese aynı sorular; günde bir kez, puanlar iki kat.
+- **Saklama.** Puan, günlük kayıtlar, ünite sonuçları ve yarım kalan tur tarayıcıda durur; hesap yoktur.
+- **İndirme.** Yol dosyası quize ilk girişte iner; ilk açılış değişmedi.
+
+Faz şu durumda bitmiş sayılır:
+
+- Yol baştan sona oynanabiliyor: her ünite kuruluyor, soruları sahnede tıklanabiliyor, geçilince sıradaki açılıyor.
+- Serbest ve süreli tur, günlük quiz, puan, düzey, günlük hedef ve seri çalışıyor; sayfa yenilenince kaybolmuyor.
+- Sınamalar ve veri doğrulaması geçiyor (yolun her yapısı sahnesinde çiziliyor).
 
 ## Fazlar arası notlar
 

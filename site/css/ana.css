@@ -21,6 +21,7 @@
   --kehribar: #ffc061;
   --kehribar-cizgi: rgba(255, 192, 97, 0.5);
   --dogru: #7fe3a2;
+  --yildiz: #e8b84a;
   --yanlis: #ff8f86;
   /* Karşılaştırmada iki yapının rengi; modeldeki renklerle aynıdır (js/gorunum.js). */
   --renk-a: #ffc061;
@@ -70,6 +71,7 @@
   --kehribar: #9a5800;
   --kehribar-cizgi: rgba(154, 88, 0, 0.45);
   --dogru: #157a43;
+  --yildiz: #a86d00;
   --yanlis: #c0362c;
   --panel: #ffffff;
   --panel-saydam: rgba(255, 255, 255, 0.97);
@@ -568,6 +570,38 @@ ul { padding: 0; list-style: none; }
 .quizYanlislar { display: grid; gap: 4px; font-size: 15px; }
 .quizYanlislar li::before { content: "·"; color: var(--yanlis); margin-right: 8px; font-weight: 700; }
 .quizEylem { margin-top: 4px; }
+.quizDurum { display: grid; gap: 6px; padding: 12px; background: var(--zemin-3); border: 1px solid var(--cizgi); border-radius: 12px; }
+.quizDurumSatir { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.quizDuzey { font-size: 19px; font-weight: 700; }
+.quizSeri { font-size: 14px; font-weight: 600; color: var(--metin-3); font-variant-numeric: tabular-nums; }
+.quizSeri.var { color: var(--vurgu); }
+.quizBugun { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.quizHedef select { height: 30px; padding: 0 6px; background: var(--zemin-2); border: 1px solid var(--cizgi); border-radius: 7px; font-size: 14px; color: var(--metin); }
+.quizCubuk { display: block; height: 6px; border-radius: 3px; background: var(--zemin-4); overflow: hidden; }
+.quizCubuk > span { display: block; height: 100%; border-radius: 3px; background: var(--vurgu); }
+.quizCubuk.tamam > span { background: var(--dogru); }
+.quizCubuk.sure { flex: 1; }
+.quizSecenek { display: grid; gap: 4px; padding-top: 10px; border-top: 1px solid var(--cizgi); }
+.quizSecenek h3, .quizBolum h3 { font-size: 15px; font-weight: 700; }
+.quizSecenek .quizEylem { margin-top: 6px; }
+.quizSureli { display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--cizgi); font-size: 14px; color: var(--metin-2); cursor: pointer; }
+.quizSureli input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--vurgu); cursor: pointer; }
+.quizBolum { display: grid; gap: 6px; }
+.quizUniteler { display: grid; gap: 6px; }
+.quizUnite {
+  display: grid; gap: 2px; width: 100%; padding: 9px 12px; text-align: left;
+  background: var(--zemin-3); border: 1px solid var(--cizgi); border-radius: 10px; cursor: pointer;
+}
+.quizUnite:hover:not(:disabled) { background: var(--zemin-4); }
+.quizUnite:disabled { cursor: default; opacity: 0.55; }
+.quizUnite.gecti { border-color: var(--dogru); }
+.quizUniteAd { font-size: 15px; font-weight: 600; }
+.quizUniteAlt { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--metin-3); }
+.quizYildiz { color: var(--yildiz); letter-spacing: 1px; }
+.quizYildiz .bos { color: var(--zemin-4); }
+.quizSure { display: flex; align-items: center; gap: 10px; }
+.quizKalan { font-size: 13px; color: var(--metin-3); font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: right; }
+.quizKazanilan { font-size: 15px; font-weight: 700; color: var(--vurgu); }
 
 /* ---------- Kaynaklar sayfası ---------- */
 

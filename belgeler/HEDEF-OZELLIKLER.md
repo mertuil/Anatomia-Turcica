@@ -45,10 +45,10 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 ## 5. Quiz
 
 - [x] "Göster": ad verilir, yapı modelde tıklanır; tur, özet, ilerleme
-- [ ] Yol: bölümlere ve ünitelere ayrılmış, kolaydan zora
-- [ ] Serbest ve süreli mod
-- [ ] Günlük quiz
-- [ ] Puan, günlük hedef, seri, düzeyler
+- [x] Yol: bölümlere ve ünitelere ayrılmış, kolaydan zora
+- [x] Serbest ve süreli mod
+- [x] Günlük quiz
+- [x] Puan, günlük hedef, seri, düzeyler
 - [ ] Görüntüleme quizleri
 - [ ] 2B levhalar: keşfet, adlandır, bul
 
@@ -82,7 +82,7 @@ Fazların ayrıntısı ve bitiş ölçütleri `YOL-HARITASI.md` dosyasındadır.
 1. İskelet dilimi (bitti).
 2. Bütün sistemler ve keşif araçları: 1. bölümün tamamı, kesit görünümü dışında (bitti).
 3. Kartlar ve kas ayrıntısı: kas kartları, yapışma haritaları, kemik işaretleri.
-4. Quiz yolu, günlük quiz, puanlama.
+4. Quiz yolu, günlük quiz, puanlama (bitti).
 5. Kesit görünümü ve hareketler.
 6. Görüntüleme.
 7. Levhalar ve voksel görünümü.

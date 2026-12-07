@@ -4,14 +4,20 @@
 // içinde sınanır. Ekran tarafı quiz-arayuz.js dosyasındadır.
 
 /**
- * @typedef {{ yapiId: string, cevap: string | null, dogru: boolean | null }} Soru
- * @typedef {{ surum: 1, dil: string, sorular: Soru[], sira: number }} Tur
+ * @typedef {{ yapiId: string, cevap: string | null, dogru: boolean | null, puan?: number }} Soru
+ *   cevap: tıklanan yapının kimliği; süresi dolan soruda boş dizgi. puan: cevabın kazandırdığı puan
+ * @typedef {{ tur: 'serbest' | 'unite' | 'gunluk', unite?: string, gun?: string, sureli: boolean }} TurKaynagi
+ *   serbest: sahnedeki yapılardan; unite: yolun bir ünitesi; gunluk: günün quizi (gun: tarihi)
+ * @typedef {{ surum: 1, dil: string, sorular: Soru[], sira: number, kaynak: TurKaynagi }} Tur
  * @typedef {{ dogru: number, yanlis: number, son: number }} YapiIlerlemesi
  * @typedef {{ zaman: number, dil: string, dogru: number, toplam: number }} TurKaydi
  * @typedef {{ surum: 1, yapilar: Record<string, YapiIlerlemesi>, turlar: TurKaydi[] }} Ilerleme
  */
 
 const TUR_GECMISI_SINIRI = 30;
+
+/** @type {TurKaynagi} */
+const SERBEST = Object.freeze({ tur: 'serbest', sureli: false });
 
 /** @returns {Ilerleme} */
 export function bosIlerleme() {
@@ -88,15 +94,17 @@ export function soruSec(adaylar, ilerleme, sayi, rastgele = Math.random) {
  * Yeni tur başlatır.
  * @param {string[]} adaylar
  * @param {Ilerleme} ilerleme
- * @param {{ sayi?: number, dil: string, rastgele?: () => number }} secenek
+ * @param {{ sayi?: number, dil: string, rastgele?: () => number, kaynak?: TurKaynagi }} secenek
+ *   kaynak: turun nereden geldiği (yazılmazsa süresiz serbest tur)
  * @returns {Tur}
  */
-export function turBaslat(adaylar, ilerleme, { sayi = 10, dil, rastgele = Math.random }) {
+export function turBaslat(adaylar, ilerleme, { sayi = 10, dil, rastgele = Math.random, kaynak = SERBEST }) {
   return {
     surum: 1,
     dil,
     sorular: soruSec(adaylar, ilerleme, sayi, rastgele).map((yapiId) => ({ yapiId, cevap: null, dogru: null })),
     sira: 0,
+    kaynak: { ...kaynak },
   };
 }
 
@@ -119,15 +127,17 @@ export function gecerliSoru(tur) {
  * yüzden cevap, tıklanan ağın değil yapının kimliğidir.
  * Aynı soru ikinci kez cevaplanamaz.
  * @param {Tur} tur
- * @param {string} yapiId Kullanıcının tıkladığı yapı
- * @returns {{ tur: Tur, dogru: boolean, beklenen: string } | null}
+ * @param {string} yapiId Kullanıcının tıkladığı yapı; süre dolduysa boş dizgi
+ * @param {(dogru: boolean) => number} [puanla] Cevabın puanı (yazılmazsa puan tutulmaz)
+ * @returns {{ tur: Tur, dogru: boolean, beklenen: string, puan: number } | null}
  */
-export function cevapla(tur, yapiId) {
+export function cevapla(tur, yapiId, puanla) {
   const soru = gecerliSoru(tur);
   if (!soru || soru.cevap !== null) return null;
-  const dogru = yapiId === soru.yapiId;
-  const sorular = tur.sorular.map((s, i) => (i === tur.sira ? { ...s, cevap: yapiId, dogru } : s));
-  return { tur: { ...tur, sorular }, dogru, beklenen: soru.yapiId };
+  const dogru = yapiId !== '' && yapiId === soru.yapiId;
+  const puan = puanla ? puanla(dogru) : 0;
+  const sorular = tur.sorular.map((s, i) => (i === tur.sira ? { ...s, cevap: yapiId, dogru, ...(puanla ? { puan } : {}) } : s));
+  return { tur: { ...tur, sorular }, dogru, beklenen: soru.yapiId, puan };
 }
 
 /**
@@ -152,6 +162,7 @@ export function turOzeti(tur) {
     cevaplanan: cevaplanan.length,
     dogru: cevaplanan.filter((s) => s.dogru).length,
     yanlislar: cevaplanan.filter((s) => !s.dogru).map((s) => s.yapiId),
+    puan: cevaplanan.reduce((t, s) => t + (s.puan ?? 0), 0),
   };
 }
 
@@ -203,9 +214,24 @@ export function turOku(ham, adaylar) {
   for (const s of h.sorular) {
     if (!s || typeof s.yapiId !== 'string' || !adaylar.has(s.yapiId)) return null;
     const cevap = typeof s.cevap === 'string' ? s.cevap : null;
-    sorular.push({ yapiId: s.yapiId, cevap, dogru: cevap === null ? null : cevap === s.yapiId });
+    /** @type {Soru} */
+    const soru = { yapiId: s.yapiId, cevap, dogru: cevap === null ? null : cevap === s.yapiId };
+    if (cevap !== null && Number.isFinite(s.puan) && s.puan >= 0) soru.puan = s.puan;
+    sorular.push(soru);
   }
-  return { surum: 1, dil: String(h.dil ?? 'la'), sorular, sira: h.sira };
+  return { surum: 1, dil: String(h.dil ?? 'la'), sorular, sira: h.sira, kaynak: kaynakOku(h.kaynak) };
+}
+
+/**
+ * Saklanan turun kaynağı; tanınmayan kaynak süresiz serbest tur sayılır.
+ * @param {any} k
+ * @returns {TurKaynagi}
+ */
+function kaynakOku(k) {
+  const sureli = k?.sureli === true;
+  if (k?.tur === 'unite' && typeof k.unite === 'string') return { tur: 'unite', unite: k.unite, sureli };
+  if (k?.tur === 'gunluk' && typeof k.unite === 'string' && typeof k.gun === 'string') return { tur: 'gunluk', unite: k.unite, gun: k.gun, sureli: false };
+  return { tur: 'serbest', sureli };
 }
 
 /**

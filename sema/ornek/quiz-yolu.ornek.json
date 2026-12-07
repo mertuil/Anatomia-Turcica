@@ -1,0 +1,18 @@
+{
+  "surum": 1,
+  "haklar": "Tüm hakları saklıdır (LISANSLAR.md, 1. bölüm).",
+  "bolumler": [
+    {
+      "id": "iskelet",
+      "ad": { "tr": "İskelet", "en": "Skeleton" },
+      "uniteler": [
+        {
+          "id": "buyuk-kemikler",
+          "ad": { "tr": "Büyük kemikler", "en": "Major bones" },
+          "sahne": "sistem/iskelet",
+          "yapilar": ["femur", "humerus", "tibia", "fibula"]
+        }
+      ]
+    }
+  ]
+}

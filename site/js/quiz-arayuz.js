@@ -1,62 +1,120 @@
 // @ts-check
-// "Göster" quizinin ekranı: ad verilir, kullanıcı yapıyı model üzerinde tıklar.
-// Kurallar quiz.js içindedir; burada panel, renkli geri bildirim ve saklama var.
-// Sorular quize girildiği anda sahnede duran ve tıklanabilen yapılardan seçilir
-// (sahneye özel quiz): kapalı katmandaki, gizlenmiş ya da başka yapıların altında
-// kalmış yapı sorulmaz. İlerleme her cevaptan sonra tarayıcıya yazılır; yarım
-// kalan tur, sahne aynıysa sayfa yenilenince kaldığı yerden sürer.
+// Quizin ekranı. Quize girilince ana sayfa açılır: düzey, toplam puan, seri ve günlük hedef;
+// altında üç yol: günlük quiz, quiz yolu (bölümler ve üniteler) ve serbest quiz (sahnedeki
+// yapılardan). Yol ve serbest quiz süreli de oynanabilir.
+//
+// Her soruda ad verilir, kullanıcı yapıyı model üzerinde tıklar ("Göster"). Ünite ve günlük
+// quiz kendi hazır sahnesini kurar; sorular ünitenin yapılarından, o sahnede tıklanabilenlerden
+// seçilir. Serbest quiz sahnede o an duran ve tıklanabilen yapılardan sorar.
+//
+// Kurallar quiz.js (tur) ve yol.js (yol ve puan) içindedir; burada panel, renkli geri bildirim,
+// süre sayacı ve saklama var. İlerleme ve puan her cevaptan sonra tarayıcıya yazılır; yarım
+// kalan tur ana sayfadan sürdürülebilir.
+import { sahneMetniCoz } from './adres.js';
 import { AYAR } from './ayar.js';
 import { depoOku, depoSil, depoYaz } from './depo.js';
 import { doldur, el } from './dom.js';
 import { terimOgesi } from './kart.js';
 import {
-  cevabiIsle, cevapla, gecerliSoru, genelOzet, ilerlemeOku, sonrakiSoru, turBaslat, turBitti, turOku, turOzeti, turuKaydet,
+  bosIlerleme, cevabiIsle, cevapla, gecerliSoru, genelOzet, ilerlemeOku, sonrakiSoru, turBaslat, turBitti, turOku, turOzeti, turuKaydet,
 } from './quiz.js';
 import { adinDili, altAd, esanlamlar, yapiAdi, yapiAglari } from './veri.js';
+import {
+  GECME_ORANI, HEDEFLER, PUAN, SORU_SURESI, bugunkuDurum, cevapPuani, duzeyHesapla, gunAnahtari, gunlukSonucu, gunlukUnite,
+  gunluguKaydet, hedefAyarla, oyunOku, puanEkle, seriHesapla, siradakiUnite, tohumluRastgele, tumUniteler, uniteDurumlari,
+  uniteSonucu, yildiz,
+} from './yol.js';
 
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
  * @typedef {import('./veri.js').TerimDili} TerimDili
  * @typedef {import('./veri.js').Taraf} Taraf
  * @typedef {import('./quiz.js').Tur} Tur
+ * @typedef {import('./quiz.js').TurKaynagi} TurKaynagi
+ * @typedef {import('./yol.js').YolDosyasi} YolDosyasi
+ * @typedef {import('./yol.js').Unite} Unite
+ * @typedef {import('./yol.js').Oyun} Oyun
  * @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri
+ * @typedef {'ana' | 'yol' | 'hazirlik' | 'tur' | 'ozet' | 'yok'} Ekran
+ * @typedef {{ puan: number, bonus: number, gecti: boolean | null, ilkGecis: boolean, sonrakiAcildi: boolean, duzeyOnce: number }} TurSonucu
+ *   gecti: ünite turunda geçildi mi (öbür turlarda null)
  */
 
 const DEPO_ILERLEME = 'quiz';
 const DEPO_TUR = 'quizTur';
+const DEPO_OYUN = 'oyun';
 
 export class QuizArayuz {
   /**
    * @param {{
-   *   kap: HTMLElement, t: Ceviri,
+   *   kap: HTMLElement, t: Ceviri, arayuzDili: 'tr' | 'en',
    *   gorunum: import('./gorunum.js').Gorunum, sahne: import('./sahne.js').Sahne,
    *   agdan: Map<string, { yapi: Yapi, taraf: Taraf }>, kimlikten: Map<string, Yapi>,
    *   adaylar: () => Yapi[], kapsanan: (yapi: Yapi) => string[], gizliVar: () => boolean,
-   *   tumunuGoster: () => void, terimDili: () => TerimDili, cik: () => void, degisti: () => void
+   *   tumunuGoster: () => void, terimDili: () => TerimDili, cik: () => void, degisti: () => void,
+   *   sahneKur: (kimlik: import('./sahneler.js').SahneKimligi) => Promise<boolean>,
+   *   yolYukle: () => Promise<YolDosyasi>
    * }} g
-   *   adaylar: o an sahnede sorulabilecek yapılar (quize girerken bir kez sorulur);
-   *   kapsanan: yapının modeldeki ağları (bölümleri ayrı modellenmiş yapıda bölümlerinin ağları);
-   *   gizliVar: kullanıcının gizlediği yapı var mı; tumunuGoster: gizlenenleri gösterir;
-   *   degisti: panelin boyu değişince çağrılır
+   *   adaylar: o an sahnede sorulabilecek yapılar; kapsanan: yapının modeldeki ağları (bölümleri
+   *   ayrı modellenmiş yapıda bölümlerinin ağları); gizliVar: kullanıcının gizlediği yapı var mı;
+   *   tumunuGoster: gizlenenleri gösterir; degisti: panelin boyu değişince çağrılır;
+   *   sahneKur: hazır sahneyi kurar ve modelleri inene dek bekler; yolYukle: yol dosyasını indirir
    */
   constructor(g) {
     this.g = g;
-    /** Bu quiz oturumunda sorulabilecek yapılar @type {Yapi[]} */
+    /** @type {Ekran} */
+    this.ekran = 'ana';
+    /** Bu turda sorulabilecek yapılar @type {Yapi[]} */
     this.adaylar = [];
     this.ilerleme = ilerlemeOku(null);
+    this.oyun = oyunOku(null);
+    /** @type {YolDosyasi | null} */
+    this.yol = null;
+    this.yolHatasi = false;
     /** @type {Tur | null} */
     this.tur = null;
     /** Biten turun özeti gösterilirken tutulur @type {Tur | null} */
     this.bitenTur = null;
+    /** @type {TurSonucu | null} */
+    this.sonuc = null;
     this.devam = false;
     /** Son cevapta tıklanan ağlar (yanlışsa kırmızı gösterilir) @type {string[] | null} */
     this.tiklanan = null;
     /** Doğru yapıya gitmeden önceki kamera pozu @type {ReturnType<import('./sahne.js').Sahne['pozAl']> | null} */
     this.oncekiPoz = null;
+    /** Sahne kurulurken kullanıcı başka yere geçerse eski kurulum sonuçsuz kalır. */
+    this.belirtec = {};
+    /** Süreli turda sorunun başladığı an (ms) */
+    this.soruBasi = 0;
+    /** @type {ReturnType<typeof setInterval> | null} */
+    this.sayac = null;
+    /** @type {HTMLElement | null} */
+    this.sureCubugu = null;
+    /** @type {HTMLElement | null} */
+    this.sureYazisi = null;
+    /** Kurulamayan ünitenin adı ("yok" ekranında) @type {string | null} */
+    this.yokUnite = null;
+    /** En son çizilen ekran: ekran değişince panel başa kaydırılır. @type {Ekran | null} */
+    this.cizilenEkran = null;
   }
 
   get kimlikler() {
     return this.adaylar.map((y) => y.id);
+  }
+
+  /** Bugünün anahtarı (yerel saat). */
+  bugun() {
+    return gunAnahtari(new Date());
+  }
+
+  /** @param {{ tr: string, en: string }} ad */
+  uniteAdi(ad) {
+    return ad[this.g.arayuzDili] ?? ad.tr;
+  }
+
+  /** @param {string | undefined} id */
+  unite(id) {
+    return this.yol ? tumUniteler(this.yol).find((u) => u.unite.id === id)?.unite ?? null : null;
   }
 
   /** Kamerayı sahnede çizilen yapıların tamamına, önden bakacak biçimde yerleştirir. */
@@ -64,57 +122,215 @@ export class QuizArayuz {
     this.g.sahne.ondenBak(this.g.gorunum.kutu(this.g.gorunum.gorunenler()));
   }
 
-  /**
-   * Quize girer: sahnedeki adayları belirler; yarım tur varsa ve soruları hâlâ
-   * adaysa onu sürdürür, yoksa yenisini başlatır.
-   */
+  /** Quize girer: ana sayfa açılır; yol dosyası ilk girişte indirilir. */
   baslat() {
     this.g.gorunum.isaretle(new Map(), false);
-    this.adaylar = this.g.adaylar();
     this.ilerleme = ilerlemeOku(depoOku(DEPO_ILERLEME, null));
-    this.bitenTur = null;
-    this.tiklanan = null;
-    this.oncekiPoz = null;
-    if (!this.kimlikler.length) {
-      this.tur = null;
-      this.ciz();
-      return;
-    }
-    this.tur = turOku(depoOku(DEPO_TUR, null), new Set(this.kimlikler));
-    if (this.tur) {
-      this.devam = true;
-      // Önce panel çizilir: kamera, panelin kapattığı alanı hesaba katarak yerleşir.
-      this.ciz();
-      this.sahneyeBak();
-      if (this.cevaplandi()) this.isaretle(false);
-    } else {
-      this.yeniTur();
+    this.oyun = oyunOku(depoOku(DEPO_OYUN, null));
+    this.anaSayfa();
+    if (!this.yol) {
+      this.g.yolYukle().then(
+        (yol) => {
+          this.yol = yol;
+          this.yolHatasi = false;
+          if (this.ekran === 'ana' || this.ekran === 'yol') this.ciz();
+        },
+        () => {
+          this.yolHatasi = true;
+          if (this.ekran === 'ana') this.ciz();
+        },
+      );
     }
   }
 
-  /** Quizden çıkarken işaretleri temizler. */
+  /** Quizden çıkarken işaretleri ve sayacı temizler; kurulmakta olan sahne sonuçsuz kalır. */
   birak() {
+    this.cizilenEkran = null;
+    this.sayaciDurdur();
+    this.belirtec = {};
     this.g.gorunum.isaretle(new Map(), false);
     this.g.gorunum.uzerindeYap([]);
   }
 
-  yeniTur() {
-    this.tur = turBaslat(this.kimlikler, this.ilerleme, { sayi: AYAR.quizSoruSayisi, dil: this.g.terimDili() });
-    this.bitenTur = null;
-    this.devam = false;
-    this.tiklanan = null;
-    this.oncekiPoz = null;
-    depoYaz(DEPO_TUR, this.tur);
-    this.g.gorunum.isaretle(new Map(), false);
-    this.ciz();
-    this.sahneyeBak();
+  /** Sahneye yeni modeller indi: serbest turda sorulabilecek yapılar yeniden ölçülür. */
+  modellerGeldi() {
+    if (this.ekran === 'tur' && this.tur?.kaynak.tur === 'serbest') {
+      const sorulan = new Set(this.tur.sorular.map((s) => s.yapiId));
+      const yeni = this.g.adaylar();
+      this.adaylar = [...yeni, ...this.adaylar.filter((y) => sorulan.has(y.id) && !yeni.includes(y))];
+    }
   }
 
-  /** Gizlenmiş yapıları gösterir ve quizi yeni sahneyle yeniden kurar. */
-  tumunuGoster() {
-    this.g.tumunuGoster();
-    this.baslat();
+  /** Ana sayfaya döner; tur ve işaretler bırakılır (yarım tur depoda kalır). */
+  anaSayfa() {
+    this.sayaciDurdur();
+    this.belirtec = {};
+    this.ekran = 'ana';
+    this.tur = null;
+    this.bitenTur = null;
+    this.sonuc = null;
+    this.tiklanan = null;
+    this.oncekiPoz = null;
+    this.g.gorunum.isaretle(new Map(), false);
+    this.ciz();
   }
+
+  yolEkrani() {
+    this.ekran = 'yol';
+    this.ciz();
+  }
+
+  oyunuYaz() {
+    depoYaz(DEPO_OYUN, this.oyun);
+  }
+
+  // -------------------------------------------------------------------------
+  // Turu başlatma ve sürdürme
+  // -------------------------------------------------------------------------
+
+  /** Serbest tur: sahnede o an duran yapılardan. */
+  serbestBaslat() {
+    this.adaylar = this.g.adaylar();
+    if (!this.kimlikler.length) {
+      this.yokUnite = null;
+      this.ekran = 'yok';
+      this.ciz();
+      return;
+    }
+    this.turuKur(turBaslat(this.kimlikler, this.ilerleme, {
+      sayi: AYAR.quizSoruSayisi, dil: this.g.terimDili(), kaynak: { tur: 'serbest', sureli: this.oyun.sureli },
+    }));
+  }
+
+  /**
+   * Ünitenin sahnesini kurar ve sorulabilecek yapılarını belirler. Kullanıcı bu arada quizden
+   * çıktıysa ya da başka bir ekrana geçtiyse null döner.
+   * @param {Unite} unite
+   * @returns {Promise<Yapi[] | null>}
+   */
+  async uniteSahnesi(unite) {
+    const belirtec = {};
+    this.belirtec = belirtec;
+    this.sayaciDurdur();
+    this.g.gorunum.isaretle(new Map(), false);
+    this.ekran = 'hazirlik';
+    this.ciz();
+    const kimlik = sahneMetniCoz(unite.sahne);
+    const kuruldu = kimlik ? await this.g.sahneKur(kimlik) : false;
+    if (this.belirtec !== belirtec) return null;
+    if (!kuruldu) return [];
+    const istenen = new Set(unite.yapilar);
+    return this.g.adaylar().filter((y) => istenen.has(y.id));
+  }
+
+  /**
+   * Yolun bir ünitesini ya da günlük quizi başlatır.
+   * @param {Unite} unite
+   * @param {boolean} gunluk
+   */
+  async uniteBaslat(unite, gunluk) {
+    const adaylar = await this.uniteSahnesi(unite);
+    if (!adaylar) return;
+    this.adaylar = adaylar;
+    if (!adaylar.length) {
+      this.yokUnite = this.uniteAdi(unite.ad);
+      this.ekran = 'yok';
+      this.ciz();
+      return;
+    }
+    const gun = this.bugun();
+    /** @type {TurKaynagi} */
+    const kaynak = gunluk ? { tur: 'gunluk', unite: unite.id, gun, sureli: false } : { tur: 'unite', unite: unite.id, sureli: this.oyun.sureli };
+    // Günlük quizde sorular tarihten seçilir: o gün herkese aynı sorular gelir.
+    this.turuKur(turBaslat(this.kimlikler, gunluk ? bosIlerleme() : this.ilerleme, {
+      sayi: AYAR.quizSoruSayisi, dil: this.g.terimDili(), kaynak, rastgele: gunluk ? tohumluRastgele(`gunluk:${gun}`) : Math.random,
+    }));
+  }
+
+  /** Yarım kalan turu sürdürür: ünite ya da günlük quizse önce sahnesi yeniden kurulur. */
+  async devamEt() {
+    const ham = /** @type {any} */ (depoOku(DEPO_TUR, null));
+    const kaynak = ham?.kaynak;
+    if (kaynak?.tur === 'unite' || kaynak?.tur === 'gunluk') {
+      const unite = this.unite(kaynak.unite);
+      const gecerli = unite && !(kaynak.tur === 'gunluk' && (kaynak.gun !== this.bugun() || gunlukSonucu(this.oyun, kaynak.gun)));
+      if (!unite || !gecerli) {
+        depoSil(DEPO_TUR);
+        this.anaSayfa();
+        return;
+      }
+      const adaylar = await this.uniteSahnesi(unite);
+      if (!adaylar) return;
+      this.adaylar = adaylar;
+    } else {
+      this.adaylar = this.g.adaylar();
+    }
+    const tur = turOku(ham, new Set(this.kimlikler));
+    if (!tur) {
+      depoSil(DEPO_TUR);
+      this.anaSayfa();
+      return;
+    }
+    this.turuKur(tur, true);
+  }
+
+  /**
+   * @param {Tur} tur
+   * @param {boolean} [devam] Yarım kalan tur mu
+   */
+  turuKur(tur, devam = false) {
+    this.tur = tur;
+    this.ekran = 'tur';
+    this.bitenTur = null;
+    this.sonuc = null;
+    this.devam = devam;
+    this.tiklanan = null;
+    this.oncekiPoz = null;
+    depoYaz(DEPO_TUR, tur);
+    this.g.gorunum.isaretle(new Map(), false);
+    this.soruyaBasla();
+    // Önce panel çizilir: kamera, panelin kapattığı alanı hesaba katarak yerleşir.
+    this.ciz();
+    this.sahneyeBak();
+    if (this.cevaplandi()) this.isaretle(false);
+  }
+
+  // -------------------------------------------------------------------------
+  // Süre
+  // -------------------------------------------------------------------------
+
+  sureli() {
+    return !!this.tur?.kaynak.sureli;
+  }
+
+  /** Süreli turda cevap beklenen soru için sayacı başlatır. */
+  soruyaBasla() {
+    this.sayaciDurdur();
+    if (!this.sureli() || !this.cevapBekliyor()) return;
+    this.soruBasi = Date.now();
+    this.sayac = setInterval(() => this.sureyiGuncelle(), 200);
+  }
+
+  sayaciDurdur() {
+    if (this.sayac !== null) clearInterval(this.sayac);
+    this.sayac = null;
+  }
+
+  /** Kalan süre (saniye). */
+  kalan() {
+    return Math.max(0, SORU_SURESI - (Date.now() - this.soruBasi) / 1000);
+  }
+
+  sureyiGuncelle() {
+    const kalan = this.kalan();
+    if (this.sureCubugu) this.sureCubugu.style.width = `${(kalan / SORU_SURESI) * 100}%`;
+    if (this.sureYazisi) this.sureYazisi.textContent = this.g.t('quiz.kalan', { n: Math.ceil(kalan) });
+    if (kalan <= 0) this.cevabiIsle('', null);
+  }
+
+  // -------------------------------------------------------------------------
+  // Cevap
+  // -------------------------------------------------------------------------
 
   /** Sıradaki soru cevaplanmış mı (cevap gösteriliyor mu). */
   cevaplandi() {
@@ -124,7 +340,7 @@ export class QuizArayuz {
 
   /** Cevap beklenirken true: ana modül bu sırada tıklamayı ve üzerine gelmeyi quize yollar. */
   cevapBekliyor() {
-    return !!this.tur && !turBitti(this.tur) && !this.cevaplandi();
+    return this.ekran === 'tur' && !!this.tur && !turBitti(this.tur) && !this.cevaplandi();
   }
 
   /**
@@ -141,13 +357,28 @@ export class QuizArayuz {
     // doğrudur. Yanlışta cevap, tıklanan ağın kendi yapısıdır.
     const sorulan = this.g.kimlikten.get(soru.yapiId);
     const dogruAg = !!sorulan && this.g.kapsanan(sorulan).includes(ag);
-    const sonuc = cevapla(this.tur, dogruAg ? soru.yapiId : kayit.yapi.id);
+    this.cevabiIsle(dogruAg ? soru.yapiId : kayit.yapi.id, yapiAglari(kayit.yapi, kayit.taraf));
+  }
+
+  /**
+   * Cevabı tura, ilerlemeye ve puana işler.
+   * @param {string} yapiId Tıklanan yapı; süre dolduysa boş dizgi
+   * @param {string[] | null} tiklanan Tıklanan ağlar
+   */
+  cevabiIsle(yapiId, tiklanan) {
+    if (!this.tur || !this.cevapBekliyor()) return;
+    const kaynak = this.tur.kaynak;
+    const kalan = this.kalan();
+    this.sayaciDurdur();
+    const sonuc = cevapla(this.tur, yapiId, (dogru) => cevapPuani({ dogru, sureli: kaynak.sureli, kalan, gunluk: kaynak.tur === 'gunluk' }));
     if (!sonuc) return;
     this.tur = sonuc.tur;
     this.ilerleme = cevabiIsle(this.ilerleme, sonuc.beklenen, sonuc.dogru, Date.now());
+    this.oyun = puanEkle(this.oyun, sonuc.puan, this.bugun());
     depoYaz(DEPO_ILERLEME, this.ilerleme);
     depoYaz(DEPO_TUR, this.tur);
-    this.tiklanan = yapiAglari(kayit.yapi, kayit.taraf);
+    this.oyunuYaz();
+    this.tiklanan = tiklanan;
     this.devam = false;
     this.ciz();
     this.isaretle(true);
@@ -190,16 +421,70 @@ export class QuizArayuz {
       this.oncekiPoz = null;
     }
     if (turBitti(this.tur)) {
-      this.ilerleme = turuKaydet(this.ilerleme, this.tur, Date.now());
-      depoYaz(DEPO_ILERLEME, this.ilerleme);
-      depoSil(DEPO_TUR);
-      this.bitenTur = this.tur;
-      this.tur = null;
+      this.turuBitir(this.tur);
     } else {
       depoYaz(DEPO_TUR, this.tur);
+      this.soruyaBasla();
     }
     this.ciz();
   }
+
+  /**
+   * Biten turu kaydeder: ünitede geçme ve ilk geçiş puanı, günlük quizde günün sonucu.
+   * @param {Tur} tur
+   */
+  turuBitir(tur) {
+    const ozet = turOzeti(tur);
+    const duzeyOnce = duzeyHesapla(this.oyun.toplam - ozet.puan).duzey;
+    /** @type {TurSonucu} */
+    const sonuc = { puan: ozet.puan, bonus: 0, gecti: null, ilkGecis: false, sonrakiAcildi: false, duzeyOnce };
+    const k = tur.kaynak;
+    if (k.tur === 'unite' && k.unite) {
+      const acikOnce = this.yol ? uniteDurumlari(this.yol, this.oyun) : null;
+      const s = uniteSonucu(this.oyun, k.unite, ozet.dogru, ozet.toplam);
+      this.oyun = s.oyun;
+      sonuc.gecti = s.gecti;
+      sonuc.ilkGecis = s.ilkGecis;
+      if (s.ilkGecis) {
+        sonuc.bonus = PUAN.uniteGecme;
+        this.oyun = puanEkle(this.oyun, PUAN.uniteGecme, this.bugun());
+      }
+      const sonraki = this.sonrakiUnite(k.unite);
+      sonuc.sonrakiAcildi = !!(sonraki && acikOnce && !acikOnce.get(sonraki.id)?.acik && s.gecti);
+    } else if (k.tur === 'gunluk' && k.gun) {
+      this.oyun = gunluguKaydet(this.oyun, { gun: k.gun, dogru: ozet.dogru, toplam: ozet.toplam, puan: ozet.puan });
+    }
+    this.ilerleme = turuKaydet(this.ilerleme, tur, Date.now());
+    depoYaz(DEPO_ILERLEME, this.ilerleme);
+    this.oyunuYaz();
+    depoSil(DEPO_TUR);
+    this.sayaciDurdur();
+    this.bitenTur = tur;
+    this.tur = null;
+    this.sonuc = sonuc;
+    this.ekran = 'ozet';
+  }
+
+  /**
+   * Aynı bölümde ünitenin ardından gelen ünite.
+   * @param {string} id
+   */
+  sonrakiUnite(id) {
+    const bolum = this.yol?.bolumler.find((b) => b.uniteler.some((u) => u.id === id));
+    if (!bolum) return null;
+    const i = bolum.uniteler.findIndex((u) => u.id === id);
+    return bolum.uniteler[i + 1] ?? null;
+  }
+
+  /** Gizlenmiş yapıları gösterir ve serbest turu yeni sahneyle yeniden kurar. */
+  tumunuGoster() {
+    this.g.tumunuGoster();
+    this.serbestBaslat();
+  }
+
+  // -------------------------------------------------------------------------
+  // Çizim
+  // -------------------------------------------------------------------------
 
   /**
    * Yapının adını, adların dilinde ve eş anlamlılarıyla verir; Türkçe arayüzde Türkçe ad altında.
@@ -223,54 +508,295 @@ export class QuizArayuz {
     return kap;
   }
 
+  /**
+   * İlerleme çubuğu.
+   * @param {number} oran 0-1
+   * @param {string} [sinif]
+   */
+  cubuk(oran, sinif = '') {
+    const ic = el('span', {});
+    ic.style.width = `${Math.round(Math.min(1, Math.max(0, oran)) * 100)}%`;
+    return el('span', { sinif: `quizCubuk ${sinif}`.trim(), 'aria-hidden': 'true' }, ic);
+  }
+
+  /** @param {number} n 0-3 */
+  yildizlar(n) {
+    const { t } = this.g;
+    return el('span', { sinif: 'quizYildiz', role: 'img', 'aria-label': t('quiz.yildiz', { n }) }, '★'.repeat(n), el('span', { sinif: 'bos' }, '★'.repeat(3 - n)));
+  }
+
+  /** Turun başlığı: ünitenin adı ya da serbest quiz, günlük quiz. */
+  turBasligi() {
+    const { t } = this.g;
+    const k = this.tur?.kaynak ?? this.bitenTur?.kaynak;
+    if (!k) return t('menu.quiz');
+    if (k.tur === 'serbest') return t('quiz.serbest');
+    const unite = this.unite(k.unite);
+    const ad = unite ? this.uniteAdi(unite.ad) : '';
+    return k.tur === 'gunluk' ? `${t('quiz.gunluk')} · ${ad}` : ad;
+  }
+
+  cikDugmesi() {
+    return el('button', { type: 'button', sinif: 'dugme', onclick: () => this.g.cik() }, this.g.t('quiz.cik'));
+  }
+
+  anaDugmesi() {
+    return el('button', { type: 'button', sinif: 'dugme', onclick: () => this.anaSayfa() }, this.g.t('quiz.anaSayfa'));
+  }
+
   ciz() {
-    const { t, kap } = this.g;
-    const cikDugmesi = el('button', { type: 'button', sinif: 'dugme', onclick: () => this.g.cik() }, t('quiz.cik'));
-    const gizliVar = this.g.gizliVar();
-    const gosterDugmesi = () => el('button', { type: 'button', sinif: 'dugme', onclick: () => this.tumunuGoster() }, t('quiz.tumunuGoster'));
+    this.sureCubugu = null;
+    this.sureYazisi = null;
+    if (this.ekran === 'ana') this.anaCiz();
+    else if (this.ekran === 'yol') this.yolCiz();
+    else if (this.ekran === 'hazirlik') this.bitir(el('div', { sinif: 'quiz' }, el('p', { sinif: 'quizEtiket' }, this.g.t('menu.quiz')), el('p', { role: 'status' }, this.g.t('quiz.hazirlaniyor'))));
+    else if (this.ekran === 'yok') this.yokCiz();
+    else if (this.ekran === 'ozet') this.ozetCiz();
+    else this.turCiz();
+  }
 
-    // Sorulacak yapı yok
-    if (!this.kimlikler.length) {
-      doldur(
-        kap,
-        el(
-          'div',
-          { sinif: 'quiz' },
-          el('p', { sinif: 'quizEtiket' }, t('menu.quiz')),
-          el('p', {}, t('quiz.yok')),
-          el('div', { sinif: 'quizEylem' }, gizliVar ? gosterDugmesi() : null, cikDugmesi),
-        ),
-      );
-      this.g.degisti();
-      return;
-    }
+  /**
+   * Paneli doldurur ve odaklanacak düğmeye geçer.
+   * @param {HTMLElement} govde
+   * @param {HTMLElement | null} [odak]
+   */
+  bitir(govde, odak = null) {
+    doldur(this.g.kap, govde);
+    if (this.cizilenEkran !== this.ekran) this.g.kap.scrollTop = 0;
+    this.cizilenEkran = this.ekran;
+    odak?.focus({ preventScroll: true });
+    this.g.degisti();
+  }
 
-    // Tur özeti
-    if (!this.tur && this.bitenTur) {
-      const ozet = turOzeti(this.bitenTur);
-      const genel = genelOzet(this.ilerleme);
-      const govde = el('div', { sinif: 'quiz' }, el('p', { sinif: 'quizEtiket' }, t('quiz.bitti')), el('h2', { sinif: 'quizPuan' }, t('quiz.puan', { dogru: ozet.dogru, toplam: ozet.toplam })));
-      if (ozet.yanlislar.length) {
-        const liste = el('ul', { sinif: 'quizYanlislar' });
-        for (const id of ozet.yanlislar) {
-          const yapi = this.g.kimlikten.get(id);
-          if (!yapi) continue;
-          const dil = this.g.terimDili();
-          liste.append(el('li', {}, terimOgesi('span', yapiAdi(yapi, dil), yapi.ad[dil] ? dil : 'la')));
-        }
-        govde.append(el('h3', {}, t('quiz.yanlislar')), liste);
-      } else {
-        govde.append(el('p', { sinif: 'quizSonuc dogru' }, t('quiz.hepsiDogru')));
+  /** Düzey, toplam puan, seri ve günlük hedef. */
+  durumOgesi() {
+    const { t } = this.g;
+    const gun = this.bugun();
+    const d = duzeyHesapla(this.oyun.toplam);
+    const b = bugunkuDurum(this.oyun, gun);
+    const seri = seriHesapla(this.oyun, gun);
+    const hedefSecimi = el('select', {
+      'aria-label': t('quiz.hedef'),
+      onchange: (/** @type {Event} */ e) => {
+        this.oyun = hedefAyarla(this.oyun, Number(/** @type {HTMLSelectElement} */ (e.target).value), this.bugun());
+        this.oyunuYaz();
+        this.ciz();
+      },
+    });
+    for (const h of HEDEFLER) hedefSecimi.append(el('option', { value: h, selected: h === this.oyun.hedef }, t('quiz.hedefSecenek', { n: h })));
+    return el(
+      'div',
+      { sinif: 'quizDurum' },
+      el(
+        'div',
+        { sinif: 'quizDurumSatir' },
+        el('p', { sinif: 'quizDuzey' }, t('quiz.duzey', { n: d.duzey })),
+        el('p', { sinif: 'soluk kucuk' }, t('quiz.toplamPuan', { n: this.oyun.toplam })),
+        el('p', { sinif: seri > 0 ? 'quizSeri var' : 'quizSeri' }, t('quiz.seri', { n: seri })),
+      ),
+      this.cubuk(d.bu / d.gereken),
+      el('p', { sinif: 'soluk kucuk' }, t('quiz.duzeyIlerleme', { bu: d.bu, gereken: d.gereken, n: d.duzey + 1 })),
+      el(
+        'div',
+        { sinif: 'quizDurumSatir' },
+        el('p', { sinif: 'quizBugun' }, b.tamam ? t('quiz.hedefTuttu', { puan: b.puan }) : t('quiz.bugun', { puan: b.puan, hedef: b.hedef })),
+        el('label', { sinif: 'quizHedef soluk kucuk' }, t('quiz.hedef'), ' ', hedefSecimi),
+      ),
+      this.cubuk(b.puan / b.hedef, b.tamam ? 'tamam' : ''),
+    );
+  }
+
+  anaCiz() {
+    const { t } = this.g;
+    const gun = this.bugun();
+    const govde = el('div', { sinif: 'quiz' }, el('p', { sinif: 'quizEtiket' }, t('menu.quiz')), this.durumOgesi());
+    /** @type {HTMLElement | null} */
+    let odak = null;
+
+    // Yarım kalan tur
+    const ham = /** @type {any} */ (depoOku(DEPO_TUR, null));
+    if (ham && Array.isArray(ham.sorular)) {
+      const k = ham.kaynak;
+      const unite = k?.tur === 'unite' || k?.tur === 'gunluk' ? this.unite(k.unite) : null;
+      const ad = k?.tur === 'unite' || k?.tur === 'gunluk' ? (unite ? this.uniteAdi(unite.ad) : null) : t('quiz.serbest');
+      const bayat = k?.tur === 'gunluk' && k.gun !== gun;
+      if (ad && !bayat) {
+        odak = el('button', { type: 'button', sinif: 'dugme birincil', onclick: () => this.devamEt() }, t('quiz.devamEt'));
+        govde.append(el('div', { sinif: 'quizSecenek' }, el('p', {}, t('quiz.devamBasligi', { ad })), el('div', { sinif: 'quizEylem' }, odak)));
       }
-      govde.append(el('p', { sinif: 'soluk kucuk' }, t('quiz.genel', { dogru: genel.dogru, yanlis: genel.yanlis, tur: genel.tur })));
-      const yeni = el('button', { type: 'button', sinif: 'dugme birincil', onclick: () => this.yeniTur() }, t('quiz.yeniTur'));
-      govde.append(el('div', { sinif: 'quizEylem' }, yeni, cikDugmesi));
-      doldur(kap, govde);
-      yeni.focus({ preventScroll: true });
-      this.g.degisti();
-      return;
     }
 
+    // Günlük quiz
+    const gunluk = this.yol ? gunlukUnite(this.yol, gun) : null;
+    const bitti = gunlukSonucu(this.oyun, gun);
+    const gunlukKutu = el('div', { sinif: 'quizSecenek' }, el('h3', {}, t('quiz.gunluk')));
+    if (bitti) {
+      gunlukKutu.append(el('p', { sinif: 'soluk kucuk' }, t('quiz.gunlukBitti', { dogru: bitti.dogru, toplam: bitti.toplam, puan: bitti.puan })));
+    } else if (gunluk) {
+      const basla = el('button', { type: 'button', sinif: odak ? 'dugme' : 'dugme birincil', onclick: () => this.uniteBaslat(gunluk, true) }, t('quiz.basla'));
+      odak ??= basla;
+      gunlukKutu.append(el('p', { sinif: 'soluk kucuk' }, t('quiz.gunlukAciklama', { ad: this.uniteAdi(gunluk.ad) })), el('div', { sinif: 'quizEylem' }, basla));
+    } else {
+      gunlukKutu.append(el('p', { sinif: 'soluk kucuk' }, this.yolHatasi ? t('quiz.yolHatasi') : t('quiz.hazirlaniyor')));
+    }
+    govde.append(gunlukKutu);
+
+    // Yol
+    const yolKutu = el('div', { sinif: 'quizSecenek' }, el('h3', {}, t('quiz.yol')), el('p', { sinif: 'soluk kucuk' }, t('quiz.yolAciklama', { oran: Math.round(GECME_ORANI * 100) })));
+    if (this.yol) {
+      const siradaki = siradakiUnite(this.yol, this.oyun);
+      yolKutu.append(el('p', { sinif: 'kucuk' }, siradaki ? t('quiz.siradaki', { ad: this.uniteAdi(siradaki.ad) }) : t('quiz.yolBitti')));
+      const ac = el('button', { type: 'button', sinif: odak ? 'dugme' : 'dugme birincil', onclick: () => this.yolEkrani() }, t('quiz.yolaGit'));
+      odak ??= ac;
+      yolKutu.append(el('div', { sinif: 'quizEylem' }, ac));
+    }
+    govde.append(yolKutu);
+
+    // Serbest quiz
+    govde.append(el(
+      'div',
+      { sinif: 'quizSecenek' },
+      el('h3', {}, t('quiz.serbest')),
+      el('p', { sinif: 'soluk kucuk' }, t('quiz.serbestAciklama')),
+      el('div', { sinif: 'quizEylem' }, el('button', { type: 'button', sinif: 'dugme', onclick: () => this.serbestBaslat() }, t('quiz.basla'))),
+    ));
+
+    // Süreli
+    const sureli = el('input', {
+      type: 'checkbox', checked: this.oyun.sureli,
+      onchange: (/** @type {Event} */ e) => {
+        this.oyun = { ...this.oyun, sureli: /** @type {HTMLInputElement} */ (e.target).checked };
+        this.oyunuYaz();
+      },
+    });
+    govde.append(el('label', { sinif: 'quizSureli' }, sureli, el('span', {}, t('quiz.sureli', { n: SORU_SURESI }))));
+    govde.append(el('p', { sinif: 'soluk kucuk' }, t('quiz.puanKurali', { dogru: PUAN.dogru, gecme: PUAN.uniteGecme })));
+    const genel = genelOzet(this.ilerleme);
+    if (genel.tur) govde.append(el('p', { sinif: 'soluk kucuk' }, t('quiz.genel', { dogru: genel.dogru, yanlis: genel.yanlis, tur: genel.tur })));
+    govde.append(el('div', { sinif: 'quizEylem' }, this.cikDugmesi()));
+    this.bitir(govde, odak);
+  }
+
+  yolCiz() {
+    const { t } = this.g;
+    const geri = el('button', { type: 'button', sinif: 'dugme', onclick: () => this.anaSayfa() }, t('quiz.geri'));
+    const govde = el('div', { sinif: 'quiz' }, el('div', { sinif: 'quizUst' }, el('p', { sinif: 'quizEtiket' }, t('quiz.yol')), geri));
+    if (!this.yol) {
+      govde.append(el('p', { role: 'status' }, this.yolHatasi ? t('quiz.yolHatasi') : t('quiz.hazirlaniyor')));
+      this.bitir(govde, geri);
+      return;
+    }
+    const durum = uniteDurumlari(this.yol, this.oyun);
+    /** @type {HTMLElement | null} */
+    let odak = null;
+    for (const bolum of this.yol.bolumler) {
+      const liste = el('ol', { sinif: 'quizUniteler' });
+      for (const unite of bolum.uniteler) {
+        const d = durum.get(unite.id);
+        const oran = Math.round((d?.enIyi ?? 0) * 100);
+        const alt = !d?.acik ? t('quiz.kilitli') : d.gecti ? t('quiz.gecildi', { oran }) : d.enIyi > 0 ? t('quiz.denendi', { oran }) : t('quiz.yeni');
+        const dugme = el(
+          'button',
+          { type: 'button', sinif: d?.gecti ? 'quizUnite gecti' : 'quizUnite', disabled: !d?.acik, onclick: () => this.uniteBaslat(unite, false) },
+          el('span', { sinif: 'quizUniteAd' }, this.uniteAdi(unite.ad)),
+          el('span', { sinif: 'quizUniteAlt' }, d?.gecti ? this.yildizlar(d.yildiz) : null, el('span', {}, alt)),
+        );
+        if (d?.acik && !d.gecti && !odak) odak = dugme;
+        liste.append(el('li', {}, dugme));
+      }
+      govde.append(el('section', { sinif: 'quizBolum' }, el('h3', {}, this.uniteAdi(bolum.ad)), liste));
+    }
+    govde.append(el('div', { sinif: 'quizEylem' }, el('button', { type: 'button', sinif: 'dugme', onclick: () => this.anaSayfa() }, t('quiz.geri')), this.cikDugmesi()));
+    this.bitir(govde, odak ?? geri);
+  }
+
+  yokCiz() {
+    const { t } = this.g;
+    const gizliVar = !this.yokUnite && this.g.gizliVar();
+    const govde = el(
+      'div',
+      { sinif: 'quiz' },
+      el('p', { sinif: 'quizEtiket' }, this.yokUnite ?? t('quiz.serbest')),
+      el('p', {}, this.yokUnite ? t('quiz.uniteYok') : t('quiz.yok')),
+      el(
+        'div',
+        { sinif: 'quizEylem' },
+        gizliVar ? el('button', { type: 'button', sinif: 'dugme', onclick: () => this.tumunuGoster() }, t('quiz.tumunuGoster')) : null,
+        this.anaDugmesi(),
+        this.cikDugmesi(),
+      ),
+    );
+    this.bitir(govde);
+  }
+
+  ozetCiz() {
+    const { t } = this.g;
+    const tur = this.bitenTur;
+    const sonuc = this.sonuc;
+    if (!tur || !sonuc) return this.anaSayfa();
+    const ozet = turOzeti(tur);
+    const k = tur.kaynak;
+    const govde = el(
+      'div',
+      { sinif: 'quiz' },
+      el('p', { sinif: 'quizEtiket' }, `${this.turBasligi()} · ${t('quiz.bitti')}`),
+      el('h2', { sinif: 'quizPuan' }, t('quiz.puan', { dogru: ozet.dogru, toplam: ozet.toplam })),
+      el('p', { sinif: 'quizKazanilan' }, t('quiz.kazanilan', { n: sonuc.puan + sonuc.bonus })),
+    );
+    if (sonuc.gecti !== null) {
+      if (sonuc.gecti) {
+        govde.append(el('p', { sinif: 'quizSonuc dogru' }, t('quiz.uniteGecti'), ' ', this.yildizlar(yildiz(ozet.dogru / ozet.toplam))));
+        if (sonuc.ilkGecis) govde.append(el('p', { sinif: 'kucuk' }, t('quiz.ilkGecis', { n: sonuc.bonus })));
+        if (sonuc.sonrakiAcildi) govde.append(el('p', { sinif: 'kucuk' }, t('quiz.sonrakiAcildi')));
+      } else {
+        govde.append(el('p', { sinif: 'quizSonuc yanlis' }, t('quiz.uniteKaldi', { oran: Math.round(GECME_ORANI * 100) })));
+      }
+    }
+    const duzey = duzeyHesapla(this.oyun.toplam).duzey;
+    if (duzey > sonuc.duzeyOnce) govde.append(el('p', { sinif: 'quizSonuc dogru' }, t('quiz.yeniDuzey', { n: duzey })));
+    const b = bugunkuDurum(this.oyun, this.bugun());
+    govde.append(el('p', { sinif: 'soluk kucuk' }, b.tamam ? t('quiz.hedefTuttu', { puan: b.puan }) : t('quiz.bugun', { puan: b.puan, hedef: b.hedef })));
+
+    if (ozet.yanlislar.length) {
+      const liste = el('ul', { sinif: 'quizYanlislar' });
+      const dil = this.g.terimDili();
+      for (const id of ozet.yanlislar) {
+        const yapi = this.g.kimlikten.get(id);
+        if (yapi) liste.append(el('li', {}, terimOgesi('span', yapiAdi(yapi, dil), yapi.ad[dil] ? dil : 'la')));
+      }
+      govde.append(el('h3', {}, t('quiz.yanlislar')), liste);
+    } else {
+      govde.append(el('p', { sinif: 'quizSonuc dogru' }, t('quiz.hepsiDogru')));
+    }
+
+    const eylem = el('div', { sinif: 'quizEylem' });
+    /** @type {HTMLElement | null} */
+    let odak = null;
+    if (k.tur === 'unite') {
+      const unite = this.unite(k.unite);
+      const sonraki = k.unite ? this.sonrakiUnite(k.unite) : null;
+      const acik = sonraki && this.yol ? uniteDurumlari(this.yol, this.oyun).get(sonraki.id)?.acik : false;
+      if (sonraki && acik) {
+        odak = el('button', { type: 'button', sinif: 'dugme birincil', onclick: () => this.uniteBaslat(sonraki, false) }, t('quiz.sonrakiUnite'));
+        eylem.append(odak);
+      }
+      if (unite) {
+        const tekrar = el('button', { type: 'button', sinif: odak ? 'dugme' : 'dugme birincil', onclick: () => this.uniteBaslat(unite, false) }, t('quiz.tekrar'));
+        odak ??= tekrar;
+        eylem.append(tekrar);
+      }
+      eylem.append(el('button', { type: 'button', sinif: 'dugme', onclick: () => this.yolEkrani() }, t('quiz.yolaDon')));
+    } else if (k.tur === 'serbest') {
+      odak = el('button', { type: 'button', sinif: 'dugme birincil', onclick: () => this.serbestBaslat() }, t('quiz.yeniTur'));
+      eylem.append(odak);
+    }
+    eylem.append(this.anaDugmesi(), this.cikDugmesi());
+    govde.append(eylem);
+    this.bitir(govde, odak);
+  }
+
+  turCiz() {
+    const { t } = this.g;
     if (!this.tur) return;
     const tur = this.tur;
     const soru = gecerliSoru(tur);
@@ -287,20 +813,36 @@ export class QuizArayuz {
     const govde = el(
       'div',
       { sinif: 'quiz' },
-      el('div', { sinif: 'quizUst' }, el('p', { sinif: 'quizEtiket' }, t('quiz.baslik')), el('p', { sinif: 'quizSayac' }, t('quiz.soru', { n: tur.sira + 1, toplam: tur.sorular.length }))),
+      el('div', { sinif: 'quizUst' }, el('p', { sinif: 'quizEtiket' }, `${this.turBasligi()} · ${t('quiz.baslik')}`), el('p', { sinif: 'quizSayac' }, t('quiz.soru', { n: tur.sira + 1, toplam: tur.sorular.length }))),
       this.adOgesi(yapi, 'h2', 'quizAd'),
       noktalar,
     );
 
+    const serbest = tur.kaynak.tur === 'serbest';
+    const gizliVar = serbest && this.g.gizliVar();
     /** @type {HTMLElement | null} */
     let odak = null;
     if (soru.cevap === null) {
+      if (this.sureli()) {
+        this.sureCubugu = el('span', {});
+        this.sureCubugu.style.width = `${(this.kalan() / SORU_SURESI) * 100}%`;
+        this.sureYazisi = el('span', { sinif: 'quizKalan' }, t('quiz.kalan', { n: Math.ceil(this.kalan()) }));
+        govde.append(el('div', { sinif: 'quizSure' }, el('span', { sinif: 'quizCubuk sure', 'aria-hidden': 'true' }, this.sureCubugu), this.sureYazisi));
+      }
       govde.append(el('p', { sinif: 'soluk kucuk' }, this.devam ? `${t('quiz.devam')} ${t('quiz.ipucu')}` : t('quiz.ipucu')));
       if (gizliVar) govde.append(el('p', { sinif: 'soluk kucuk' }, t('quiz.gizliNot')));
-      govde.append(el('div', { sinif: 'quizEylem' }, gizliVar ? gosterDugmesi() : null, cikDugmesi));
+      govde.append(el(
+        'div',
+        { sinif: 'quizEylem' },
+        gizliVar ? el('button', { type: 'button', sinif: 'dugme', onclick: () => this.tumunuGoster() }, t('quiz.tumunuGoster')) : null,
+        this.anaDugmesi(),
+        this.cikDugmesi(),
+      ));
     } else {
-      const sonuc = el('p', { sinif: soru.dogru ? 'quizSonuc dogru' : 'quizSonuc yanlis', role: 'status' }, soru.dogru ? t('quiz.dogru') : t('quiz.yanlis'));
-      govde.append(sonuc);
+      const sureDoldu = soru.cevap === '';
+      const sonucSatiri = el('p', { sinif: soru.dogru ? 'quizSonuc dogru' : 'quizSonuc yanlis', role: 'status' }, soru.dogru ? t('quiz.dogru') : sureDoldu ? t('quiz.sureDoldu') : t('quiz.yanlis'));
+      if (soru.puan) sonucSatiri.append(' ', el('span', { sinif: 'quizKazanilan' }, t('quiz.kazanilan', { n: soru.puan })));
+      govde.append(sonucSatiri);
       if (!soru.dogru) {
         const yanlisYapi = this.g.kimlikten.get(soru.cevap);
         const satir = el('p', { sinif: 'kucuk' });
@@ -314,10 +856,8 @@ export class QuizArayuz {
       }
       const sonDugme = tur.sira + 1 >= tur.sorular.length;
       odak = el('button', { type: 'button', sinif: 'dugme birincil', onclick: () => this.sonraki() }, sonDugme ? t('quiz.sonucuGor') : t('quiz.sonraki'));
-      govde.append(el('div', { sinif: 'quizEylem' }, odak, cikDugmesi));
+      govde.append(el('div', { sinif: 'quizEylem' }, odak, this.anaDugmesi(), this.cikDugmesi()));
     }
-    doldur(kap, govde);
-    odak?.focus({ preventScroll: true });
-    this.g.degisti();
+    this.bitir(govde, odak);
   }
 }

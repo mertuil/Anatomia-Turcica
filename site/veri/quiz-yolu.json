@@ -1,0 +1,150 @@
+{
+  "surum": 1,
+  "haklar": "Tüm hakları saklıdır (LISANSLAR.md, 1. bölüm).",
+  "bolumler": [
+    {
+      "id": "iskelet",
+      "ad": { "tr": "İskelet", "en": "Skeleton" },
+      "uniteler": [
+        {
+          "id": "buyuk-kemikler",
+          "ad": { "tr": "Büyük kemikler", "en": "Major bones" },
+          "sahne": "sistem/iskelet",
+          "yapilar": ["femur", "humerus", "tibia", "fibula", "radius", "ulna", "clavicula", "scapula", "os_coxae", "patella", "mandibula", "os_sacrum"]
+        },
+        {
+          "id": "kafatasi",
+          "ad": { "tr": "Kafatası kemikleri", "en": "Bones of the skull" },
+          "sahne": "bolge/bas/kemik",
+          "yapilar": ["os_frontale", "os_parietale", "os_occipitale", "os_temporale", "maxilla", "mandibula", "os_zygomaticum", "os_sphenoideum", "os_nasale", "os_lacrimale", "vomer", "os_ethmoideum", "os_palatinum", "concha_nasalis_inferior"]
+        },
+        {
+          "id": "govde-iskeleti",
+          "ad": { "tr": "Omurga ve göğüs kafesi", "en": "Vertebral column and thoracic cage" },
+          "sahne": "bolge/govde/kemik",
+          "yapilar": ["manubrium_sterni", "corpus_sterni", "processus_xiphoideus", "costa_1", "costa_2", "os_sacrum", "os_coccygis", "atlas", "axis", "vertebra_c7", "vertebra_t1", "os_coxae"]
+        },
+        {
+          "id": "el-kemikleri",
+          "ad": { "tr": "El kemikleri", "en": "Bones of the hand" },
+          "sahne": "bolge/el/kemik/sag",
+          "yapilar": ["os_scaphoideum", "os_lunatum", "os_triquetrum", "os_pisiforme", "os_trapezium", "os_trapezoideum", "os_capitatum", "os_hamatum", "os_metacarpi_3", "radius", "ulna"]
+        },
+        {
+          "id": "ayak-kemikleri",
+          "ad": { "tr": "Ayak kemikleri", "en": "Bones of the foot" },
+          "sahne": "bolge/ayak/kemik/sag",
+          "yapilar": ["talus", "calcaneus", "os_naviculare", "os_cuboideum", "os_cuneiforme_mediale", "os_cuneiforme_intermedium", "os_cuneiforme_laterale", "os_metatarsi_1", "os_metatarsi_5", "tibia", "fibula"]
+        }
+      ]
+    },
+    {
+      "id": "kaslar",
+      "ad": { "tr": "Kaslar", "en": "Muscles" },
+      "uniteler": [
+        {
+          "id": "yuzeyel-kaslar",
+          "ad": { "tr": "Yüzeyel kaslar", "en": "Superficial muscles" },
+          "sahne": "sistem/kas",
+          "yapilar": ["pectoralis_major", "deltoideus", "trapezius", "latissimus_dorsi", "obliquus_externus_abdominis", "serratus_anterior", "sternocleidomastoideus", "gluteus_maximus", "sartorius", "biceps_brachii", "gastrocnemius", "tibialis_anterior"]
+        },
+        {
+          "id": "omuz-ve-kol",
+          "ad": { "tr": "Omuz ve kol kasları", "en": "Muscles of the shoulder and arm" },
+          "sahne": "bolge/ust-ekstremite/kemik-kas/sag",
+          "yapilar": ["deltoideus", "biceps_brachii", "triceps_brachii", "brachialis", "coracobrachialis", "supraspinatus", "infraspinatus", "teres_major", "teres_minor", "subscapularis"]
+        },
+        {
+          "id": "on-kol",
+          "ad": { "tr": "Ön kol kasları", "en": "Muscles of the forearm" },
+          "sahne": "bolge/on-kol/kemik-kas/sag",
+          "yapilar": ["brachioradialis", "pronator_teres", "flexor_radialis_carpi", "palmaris_longus", "flexor_ulnaris_carpi", "flexor_superficialis_digitorum", "extensor_digitorum", "extensor_ulnaris_carpi", "extensor_radialis_longus_carpi", "extensor_radialis_brevis_carpi", "abductor_longus_pollicis", "anconeus"]
+        },
+        {
+          "id": "kalca-ve-uyluk",
+          "ad": { "tr": "Kalça ve uyluk kasları", "en": "Muscles of the hip and thigh" },
+          "sahne": "bolge/alt-ekstremite/kemik-kas/sag",
+          "yapilar": ["gluteus_maximus", "gluteus_medius", "tensor_fasciae_latae", "sartorius", "rectus_femoris", "vastus_lateralis", "vastus_medialis", "gracilis", "adductor_longus", "adductor_magnus", "biceps_femoris", "semitendinosus", "semimembranosus", "pectineus"]
+        },
+        {
+          "id": "bacak-kaslari",
+          "ad": { "tr": "Bacak kasları", "en": "Muscles of the leg" },
+          "sahne": "bolge/bacak/kemik-kas/sag",
+          "yapilar": ["gastrocnemius", "soleus", "tibialis_anterior", "extensor_longus_digitorum", "extensor_longus_hallucis", "fibularis_longus", "fibularis_brevis", "tibialis_posterior", "flexor_longus_digitorum", "flexor_longus_hallucis", "popliteus", "plantaris"]
+        },
+        {
+          "id": "bas-ve-boyun",
+          "ad": { "tr": "Baş ve boyun kasları", "en": "Muscles of the head and neck" },
+          "sahne": "bolge/bas/kemik-kas",
+          "yapilar": ["masseter", "temporalis", "orbicularis_oculi", "orbicularis_oris", "frontalis", "occipitalis", "zygomaticus_major", "zygomaticus_minor", "bucinator", "levator_labii_superioris", "depressor_anguli_oris", "mentalis", "nasalis", "procerus"]
+        }
+      ]
+    },
+    {
+      "id": "eklemler",
+      "ad": { "tr": "Eklemler", "en": "Joints" },
+      "uniteler": [
+        {
+          "id": "buyuk-eklemler",
+          "ad": { "tr": "Büyük eklemler", "en": "Major joints" },
+          "sahne": "sistem/eklem",
+          "yapilar": ["articulatio_glenohumeralis", "articulatio_cubiti", "articulatio_coxae", "articulatio_genus", "articulatio_talocruralis", "articulatio_temporomandibularis", "articulatio_sternoclavicularis", "articulatio_acromioclavicularis", "articulatio_radiocarpea", "articulatio_sacroiliaca", "symphysis_pubica"]
+        }
+      ]
+    },
+    {
+      "id": "damarlar-ve-sinirler",
+      "ad": { "tr": "Damarlar ve sinirler", "en": "Vessels and nerves" },
+      "uniteler": [
+        {
+          "id": "buyuk-arterler",
+          "ad": { "tr": "Büyük arterler", "en": "Major arteries" },
+          "sahne": "sistem/dolasim",
+          "yapilar": ["aorta_ascendens", "arcus_aortae", "aorta_thoracica", "aorta_abdominalis", "carotis_communis", "arteria_subclavia", "arteria_axillaris", "arteria_brachialis", "arteria_radialis", "arteria_ulnaris", "arteria_iliaca_communis", "arteria_femoralis", "arteria_poplitea", "arteria_tibialis_anterior"]
+        },
+        {
+          "id": "buyuk-venler",
+          "ad": { "tr": "Büyük venler", "en": "Major veins" },
+          "sahne": "sistem/dolasim",
+          "yapilar": ["vena_cava_superior", "vena_cava_inferior", "vena_jugularis_interna", "vena_jugularis_externa", "vena_subclavia", "vena_brachiocephalica", "vena_cephalica", "vena_basilica", "vena_mediana_cubiti", "vena_saphena_magna", "vena_saphena_parva", "vena_femoralis", "vena_iliaca_communis"]
+        },
+        {
+          "id": "periferik-sinirler",
+          "ad": { "tr": "Periferik sinirler", "en": "Peripheral nerves" },
+          "sahne": "sistem/sinir",
+          "yapilar": ["nervus_ischiadicus", "nervus_femoralis", "nervus_tibialis", "nervus_fibularis_communis", "nervus_medianus", "nervus_ulnaris", "nervus_radialis", "nervus_musculocutaneus", "plexus_brachialis", "nervus_obturatorius", "nervus_saphenus", "truncus_sympathicus", "nervi_intercostales"]
+        }
+      ]
+    },
+    {
+      "id": "ic-organlar",
+      "ad": { "tr": "İç organlar", "en": "Internal organs" },
+      "uniteler": [
+        {
+          "id": "sindirim-organlari",
+          "ad": { "tr": "Sindirim organları", "en": "Digestive organs" },
+          "sahne": "sistem/sindirim",
+          "yapilar": ["oesophagus", "gaster", "duodenum", "jejunum", "ileum", "colon_ascendens", "colon_transversum", "colon_descendens", "rectum", "appendix_vermiformis", "hepar", "vesica_biliaris", "pancreas", "lingua", "glandula_parotidea", "glandula_submandibularis"]
+        },
+        {
+          "id": "solunum-organlari",
+          "ad": { "tr": "Solunum organları", "en": "Respiratory organs" },
+          "sahne": "sistem/solunum",
+          "yapilar": ["larynx", "trachea", "lobus_superior_pulmonis_dextri", "lobus_medius_pulmonis_dextri", "lobus_inferior_pulmonis_dextri", "lobus_superior_pulmonis_sinistri", "lobus_inferior_pulmonis_sinistri", "cartilago_thyreoidea", "cartilago_cricoidea", "epiglottis"]
+        },
+        {
+          "id": "kalp",
+          "ad": { "tr": "Kalp", "en": "Heart" },
+          "sahne": "bolge/gogus/damar-sinir",
+          "yapilar": ["atrium_dextrum", "ventriculus_dexter", "ventriculus_sinister", "aorta_ascendens", "arcus_aortae", "truncus_pulmonalis", "vena_cava_superior", "arteria_pulmonalis_dextra", "arteria_pulmonalis_sinistra"]
+        },
+        {
+          "id": "uriner-ve-genital",
+          "ad": { "tr": "Üriner ve genital organlar", "en": "Urinary and genital organs" },
+          "sahne": "sistem/urogenital",
+          "yapilar": ["ren", "ureter", "vesica_urinaria", "prostata", "glandula_seminalis", "testis", "epididymis", "ductus_deferens", "penis"]
+        }
+      ]
+    }
+  ]
+}

@@ -51,6 +51,8 @@ export const AYAR = Object.freeze({
    * kıkırdak, diş) ilk seçildiğinde gelir (js/isaret-arayuz.js, belgeler/KARARLAR.md 164).
    */
   isaret: Object.freeze({ veri: 'isaretler.json' }),
+  /** Quiz yolunun dosyası (site/veri/ altında; quize ilk girilince iner). */
+  quizYolu: 'quiz-yolu.json',
   /** Bir quiz turundaki soru sayısı. */
   quizSoruSayisi: 10,
   /**
