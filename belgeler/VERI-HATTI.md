@@ -317,6 +317,7 @@ Kas kartlarının bilgileri (origo, insersiyo, sinir, hareket, klinik not ve kay
    node veri-hatti/kas-kartlari.mjs
    ```
 
+   - Kural dosyasının `enLatinceGizli` alanı, simülatör kimliğine göre (`origo:0` gibi) içinde Türkçe sözcük kalan Latince yer adlarını sayar; bu yerlerin Latince adı İngilizce arayüzde gösterilmez (veride `enLatinceYok`; `belgeler/KARARLAR.md`, 209). Kullanılmayan bir anahtar uyarı, olmayan bir yer hata verir.
    - Simülatördeki kas bizdeki kayda kimlikle, yoksa Latince adıyla, o da yoksa TA2 eş anlamlısıyla bağlanır; adlar sözcük sözcük karşılaştırılır ("musculus" sayılmaz, sıra önemsizdir). Kendiliğinden bağlanamayan kas kural dosyasına yazılır (`kas`); bizde kaydı olmayan kasın kartı açılmaz.
    - Kasların andığı sinirler de tam Latince adlarıyla bizdeki sinir kayıtlarına bağlanır. Bağlanan sinir kartta o kaydın bağlantısı olur; bağlanamayan simülatördeki adıyla yazılır.
    - Hareketlerin eklem, hareket ve rol kodlarının adları ile sinirlerin adları kart dosyasının kökündeki tablolara (`kasTerimleri`, `sinirler`) geçer.
@@ -368,7 +369,7 @@ Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan al�
    | `esle` | Adı tablodaki terimle birebir aynı olmayan nesnenin TA2 kimliği ve gerekçesi. Aynı terime bağlanan nesneler tek ağda birleşir; başlığının terimine bağlanan nesne başlık kaydının ağı olur (eklem kapsülü eklemin kaydına) |
    | `disarida` | Dışarıda bırakılan nesne ve gerekçesi |
    | `kimlik` | Çakışan kimlikleri ayırmak için TA2 kimliğinden yapı kimliğine |
-   | `kalip` | TA2'de tekil terimi olmayan sıralı yapılar: nesne adına uyan düzenli ifade, yapı kimliği, tür ve `adlar.json` içindeki kalıbın kimliği. Kayıt TA2 kimliği olmadan açılır (7. adım) |
+   | `kalip` | TA2'de tekil terimi olmayan sıralı yapılar: nesne adına uyan düzenli ifade, yapı kimliği, tür ve `adlar.json` içindeki kalıbın kimliği. Kayıt TA2 kimliği olmadan açılır (7. adım). Kalıp kimliği verilmezse kayıt adsız kalır ve seçilemeyen gri bağlam yüzeyi olarak çizilir; `neden` gerekçeyi eşleme tablosuna yazar, `ust` kaydın bağlanacağı yapıyı verir (sinirde eşi olmayan iki korteks bölgesi; `KARARLAR.md`, 209) |
    | `ustYapi` | Kaynakta yalnız parçaları modellenmiş yapının kendi kaydı (Musculus biceps brachii, Discus intervertebralis gibi): modelsiz açılır; sayılan alt kayıtlar ve verilen kalıbın kayıtları ona bağlanır. `ust` ile kayıt (nesneyle açılmış olsa da) başka bir kaydın altına taşınır (Thymus, Lobulus parietalis inferior; `KARARLAR.md`, 114 ve 127. kararlar). Yalnız `ta2` ve `ust` verilirse alt kayıt sayılmaz, var olan kayıt taşınır (Uvula palatina, Appendix vermiformis; 131. karar). Göz küresinin segmentleri gibi, ağı dışarıda bırakılan bir hacmin kaydı da sayılan alt kayıtlarıyla modelsiz kurulur (136. karar) |
 
    İskeletin tabloları bu betikten önce kuruldu; iskeletin kural dosyası yoktur ve tabloları elle düzenlenir.

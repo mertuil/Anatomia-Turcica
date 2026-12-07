@@ -83,7 +83,7 @@ Faz şu durumda bitmiş sayılır:
 **Durum (7 Aralık 2026):** Bitti; yayın sahibinin onayını bekler (`KARARLAR.md`, 186-193).
 
 - **Ana sayfa.** Quize girilince düzey, toplam puan, seri ve günlük hedef görünür; altında günlük quiz, quiz yolu ve serbest quiz. Yol ve serbest quiz süreli oynanabilir (soru başına 20 saniye).
-- **Yol.** Beş bölüm, 19 ünite (`site/veri/quiz-yolu.json`): iskelet, kaslar, eklemler, damarlar ve sinirler, iç organlar. Her ünite kendi hazır sahnesini kurar ve listesindeki yapılardan o sahnede tıklanabilenleri sorar. Bölümün ilk ünitesi açıktır; sıradaki ünite bir öncekini en az %80 doğruyla geçince açılır. 19 ünitenin hepsi yerelde kuruldu; her birinde 9-16 yapı tıklanabiliyor.
+- **Yol.** Altı bölüm, 24 ünite (`site/veri/quiz-yolu.json`): iskelet, kaslar, eklemler, damarlar ve sinirler, beyin ve duyu organları, iç organlar (beş ünite 7 Aralık 2026'da eklendi: bağlar, lenf düğümleri, beyin ve beyin sapı, duyu organları, endokrin bezler; `KARARLAR.md`, 209-210). Her ünite kendi hazır sahnesini kurar ve listesindeki yapılardan o sahnede tıklanabilenleri sorar. Bölümün ilk ünitesi açıktır; sıradaki ünite bir öncekini en az %80 doğruyla geçince açılır. 24 ünitenin hepsi yerelde kuruldu; her birinde 7-16 yapı tıklanabiliyor.
 - **Günlük quiz.** Tarihten seçilen bir ünite, herkese aynı sorular; günde bir kez, puanlar iki kat.
 - **Saklama.** Puan, günlük kayıtlar, ünite sonuçları ve yarım kalan tur tarayıcıda durur; hesap yoktur.
 - **İndirme.** Yol dosyası quize ilk girişte iner; ilk açılış değişmedi.

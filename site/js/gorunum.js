@@ -90,6 +90,12 @@ export class Gorunum {
     this.kapali = new Set();
     /** Saydam çizilen sistemler: sistem -> opaklık (0-1) @type {Map<string, number>} */
     this.opaklik = new Map();
+    /**
+     * Quizde saydam çizilen bağlam sistemleri (sistem sahnesindeki %30 iskelet gibi) tıklanmaz ve
+     * erişim ölçümünde öndeki yapıyı örtmez: arkasındaki yapı görünür, tıklama ona geçer
+     * (belgeler/KARARLAR.md, 210).
+     */
+    this.saydamDelinir = false;
     /** Sistemlerin saydam malzemeleri @type {Map<string, { normal: THREE.MeshStandardMaterial, baglam: THREE.MeshStandardMaterial }>} */
     this.saydam = new Map();
     /** @type {Set<string>[]} */
@@ -178,6 +184,14 @@ export class Gorunum {
     return !this.gizli.has(ad) && !this.kapali.has(ad);
   }
 
+  /** Ağ saydam bir bağlam sisteminde mi ve quizde tıklamayı geçiriyor mu. @param {string} ad */
+  #delinir(ad) {
+    if (!this.saydamDelinir) return false;
+    const sistem = this.agSistemi.get(ad);
+    const deger = sistem === undefined ? undefined : this.opaklik.get(sistem);
+    return deger !== undefined && deger < 1;
+  }
+
   /** Durumu ağlara yansıtır. */
   uygula() {
     /** @type {Set<number>} */
@@ -223,7 +237,7 @@ export class Gorunum {
    * @returns {string | null}
    */
   isinla(x, y) {
-    const gorunen = [...this.aglar.values()].filter((a) => a.visible);
+    const gorunen = [...this.aglar].filter(([ad, a]) => a.visible && !this.#delinir(ad)).map(([, a]) => a);
     const nesne = this.sahne.isinla(x, y, gorunen);
     const ad = nesne?.userData.ag;
     return ad && this.secilebilir.has(ad) ? ad : null;
@@ -470,7 +484,8 @@ export class Gorunum {
    * @returns {Map<string, { piksel: number, oran: number }>}
    */
   erisimOlc() {
-    const cizilen = [...this.aglar].filter(([ad]) => this.#ciziliyor(ad));
+    const delinen = [...this.aglar].filter(([ad]) => this.#ciziliyor(ad) && this.#delinir(ad)).map(([, a]) => a);
+    const cizilen = [...this.aglar].filter(([ad]) => this.#ciziliyor(ad) && !this.#delinir(ad));
     /** @type {Map<string, { piksel: number, oran: number }>} */
     const sonuc = new Map(cizilen.map(([ad]) => [ad, { piksel: Infinity, oran: 1 }]));
     if (!cizilen.length) return sonuc;
@@ -488,6 +503,7 @@ export class Gorunum {
         ag.layers.set(0);
       });
       for (const o of this.ortuler) o.visible = false;
+      for (const a of delinen) a.visible = false;
       const olcumler = this.sahne.kimlikSay(this.kutu(hepsi), OLCUM_YONLERI, OLCUM_KENARI);
       cizilen.forEach(([ad, ag], i) => {
         const izdusum = this.#yuzeyAlani(ag) / 4;

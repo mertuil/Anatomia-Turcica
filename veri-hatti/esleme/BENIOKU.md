@@ -143,8 +143,9 @@ Kas yapışma alanlarının tablosudur (`belgeler/KARARLAR.md`, 154-157; `belgel
 | `kemik_id` | Alanın üzerinde durduğu kemiğin kaydı; kaynaktaki üst nesneden, çift kemikte alanın yanından |
 | `z_anatomy_kemik` | Kaynaktaki üst nesnenin (kemiğin) adı |
 | `not` | Kural notu, tür önerisi ve gerekçesi, ters yan soneki, dışarıda bırakma gerekçesi |
+| `yayin` | Boş: alan yayında çizilir. `taslak`: yeri kuşkulu alan; sahibi bakana kadar yalnız taslak görünümünde çizilir (kural dosyasında `taslak` alanı, gerekçesiyle; `belgeler/KARARLAR.md`, 209) |
 
-728 satır: 677 `al`, 23 `aynala`, 28 `disarida`. Alınan 700 alanın türü: 284 origo, 294 insersiyo, 8 tutunma (Ligamentum plantare longum), 114 belirsiz (57 alan, iki yanda). Kaynakta 55 alan nesnesinin yan soneki konumuyla çelişir; yanı konumundan alındı ve `not` sütununda yazar. İki alan kaynakta öbür yanın kemiğine bağlıdır (Popliteus muscle.ol, Rectus abdominis muscle.ol); kemiği konumundan alındı. Dışarıda kalan 28 nesnenin gerekçeleri 156. kararda özetlenir.
+728 satır: 683 `al`, 23 `aynala`, 22 `disarida`. Alınan 706 alanın türü: 332 origo, 328 insersiyo, 12 tutunma, 34 belirsiz (17 alan, iki yanda; 45 (a) kararıyla 40 alanın türü onaylandı, `belgeler/KARARLAR.md`, 209). 18 satır `taslak`tır. Kaynakta 55 alan nesnesinin yan soneki konumuyla çelişir; yanı konumundan alındı ve `not` sütununda yazar. İki alan kaynakta öbür yanın kemiğine bağlıdır (Popliteus muscle.ol, Rectus abdominis muscle.ol); kemiği konumundan alındı. Dışarıda kalan nesnelerin gerekçeleri 156. kararda özetlenir.
 
 ## isaret-esleme.csv
 

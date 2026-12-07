@@ -1502,6 +1502,7 @@ async function basla() {
       atlas.inert = false;
     }
     kip = yeni;
+    gorunum.saydamDelinir = kip === 'quiz';
     // Kesit ve hareket sahnesi yalnız gezintidedir: quizde ve kaynaklar sayfasında kalkar.
     if (kip !== 'gezinti') {
       const yan = acikYanPanel();

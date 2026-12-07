@@ -66,7 +66,15 @@ test('lisans sınırı dosya sınırıdır: yapı dosyasında Türkçe ad ya da 
 });
 
 test('her kaydın Latince ve İngilizce adı var; TA2 kimliği olmayan her yapının adı onaylı bir kalıpla kurulmuş', () => {
-  assert.equal(yapilar.length, temel.length, 'adı olmayan kayıt yok');
+  // Adsız kayıtlar yalnız gri bağlam yüzeyleridir (KARARLAR.md, 209): kimlikleri baglam_ ile başlar,
+  // ağları vardır ve birleştirilmiş kayıtlara girmez.
+  const adli = new Set(yapilar.map((y) => y.id));
+  const adsiz = temel.filter((y) => !adli.has(y.id));
+  for (const y of adsiz) {
+    assert.ok(y.id.startsWith('baglam_'), `${y.id}: adı yok`);
+    assert.ok(y.model?.aglar.length, `${y.id}: bağlam kaydının ağı olmalı`);
+  }
+  assert.equal(yapilar.length + adsiz.length, temel.length);
   const kalipOnayi = new Map(adDosyasi.kaliplar.map((k) => [k.id, k.dogrulandi]));
   for (const y of yapilar) {
     assert.ok(y.ad.la.trim(), `${y.id}: ad.la`);
@@ -186,7 +194,8 @@ test('sinir: beyin, omurilik ve sinirler modelleriyle yayında; özel malzemeli 
   assert.ok(sinir.filter((y) => y.tur === 'sinir' && y.model).length >= 100);
   assert.ok(sinir.filter((y) => y.model?.dosya === 'beyin').length >= 80);
   for (const y of sinir) {
-    assert.ok(d.kimlikten.has(y.id), `${y.id} yayın görünümünde yok`);
+    if (!y.id.startsWith('baglam_')) assert.ok(d.kimlikten.has(y.id), `${y.id} yayın görünümünde yok`);
+    else assert.equal(d.kimlikten.has(y.id), false, `${y.id}: bağlam yüzeyi seçilemez`);
     assert.ok(['sinir', 'beyin'].includes(y.model?.dosya ?? 'sinir'), y.id);
     assert.notEqual(y.tur, 'diger', `${y.id}: türü belirlenmemiş`);
   }

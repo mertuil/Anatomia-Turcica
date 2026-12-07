@@ -94,7 +94,7 @@
           "id": "baglar",
           "ad": { "tr": "Bağlar", "en": "Ligaments" },
           "sahne": "sistem/eklem",
-          "yapilar": ["ligamentum_coracoacromiale", "ligamentum_coracohumerale", "ligamentum_collaterale_ulnare_cubiti", "ligamentum_anulare_radii", "ligamentum_longitudinale_anterius", "ligamenta_flava", "ligamentum_sacrotuberale", "ligamentum_sacrospinale", "ligamentum_cruciatum_anterius", "ligamentum_cruciatum_posterius", "ligamentum_collaterale_fibulare", "ligamentum_talofibulare_anterius", "ligamentum_calcaneofibulare", "ligamentum_plantare_longum"]
+          "yapilar": ["ligamentum_coracoacromiale", "ligamentum_coracohumerale", "ligamentum_collaterale_ulnare_cubiti", "ligamentum_anulare_radii", "ligamentum_longitudinale_anterius", "ligamenta_flava", "ligamentum_sacrotuberale", "ligamentum_sacrospinale", "ligamentum_cruciatum_posterius", "ligamentum_collaterale_fibulare", "ligamentum_talofibulare_anterius", "ligamentum_calcaneofibulare", "ligamentum_plantare_longum"]
         }
       ]
     },
@@ -136,13 +136,13 @@
           "id": "beyin-ve-beyin-sapi",
           "ad": { "tr": "Beyin ve beyin sapı", "en": "Brain and brainstem" },
           "sahne": "sistem/sinir",
-          "yapilar": ["gyrus_precentralis", "gyrus_postcentralis", "sulcus_centralis", "gyrus_cinguli", "cuneus", "precuneus", "corpus_callosum", "chiasma_opticum", "corpus_mamillare", "mesencephalon", "pons", "medulla_oblongata", "oliva", "tonsilla_cerebelli", "flocculus"]
+          "yapilar": ["gyrus_precentralis", "gyrus_postcentralis", "cuneus", "precuneus", "chiasma_opticum", "mesencephalon", "pons", "medulla_oblongata", "tonsilla_cerebelli", "flocculus"]
         },
         {
           "id": "duyu-organlari",
           "ad": { "tr": "Duyu organları", "en": "Sense organs" },
           "sahne": "sistem/duyu",
-          "yapilar": ["cornea", "sclera", "iris", "lens", "corpus_vitreum", "retina", "glandula_lacrimalis", "saccus_lacrimalis", "ductus_nasolacrimalis", "membrana_tympanica", "tuba_auditiva", "cochlea", "vestibulum", "corpus_ciliare", "canaliculus_lacrimalis"]
+          "yapilar": ["cornea", "sclera", "glandula_lacrimalis", "saccus_lacrimalis", "ductus_nasolacrimalis", "membrana_tympanica", "tuba_auditiva", "cochlea", "vestibulum", "canaliculus_lacrimalis"]
         }
       ]
     },

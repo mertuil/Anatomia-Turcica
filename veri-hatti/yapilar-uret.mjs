@@ -154,12 +154,12 @@ export function yayinIngilizcesi(f) {
 export function ta2Adlari(ta2, fipat, zanatomy) {
   const f = fipat.get(ta2);
   if (f) {
-    /** @type {{ ad: { la: string, en: string }, esanlam?: { la?: string[], en?: string[] }, degisken?: true, cinsiyet?: string, denetlendi: boolean }} */
     // İngilizce ad TA2'nin ABD yazımıdır (209. karar): en_us sütunu yalnız Birleşik Krallık
     // yazımından farklı olduğunda doludur; doluysa ilk adı öne çıkar, Birleşik Krallık yazımı
     // eş anlamlıların başına geçer ve aramada ve quiz cevaplarında kabul edilmeye devam eder.
     const abd = listeAyir(f.en_us);
     const enAd = yayinIngilizcesi(f);
+    /** @type {{ ad: { la: string, en: string }, esanlam?: { la?: string[], en?: string[] }, degisken?: true, cinsiyet?: string, denetlendi: boolean }} */
     const sonuc = { ad: { la: f.la, en: enAd }, denetlendi: true };
     const la = listeAyir(f.la_esanlam);
     const en = [...new Set([f.en, ...abd, ...listeAyir(f.en_esanlam)])].filter((ad) => ad && ad !== enAd);
