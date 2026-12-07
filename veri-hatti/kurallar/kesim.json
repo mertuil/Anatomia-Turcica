@@ -1,0 +1,13 @@
+{
+  "aciklama": "Z-Anatomy'de ağı olmayan, ama komşu yapının ağının içinde kalan yapılar o ağdan kesilerek ayrılır (veri-hatti/kes.py). Üçgen, ağırlık merkezi düzlemin altındaysa yeni yapıya geçer. Yükseklik Y ekseninde, metre (glTF; Y yukarı).",
+  "kesimler": [
+    {
+      "model": "sindirim",
+      "kaynak": "colon_ascendens",
+      "yeni": "caecum",
+      "taraf": "tek",
+      "esik_y": 0.975,
+      "not": "Caecum, ileumun kalın bağırsağa girdiği yerin altındaki kör kesedir. Colon ascendens ağı 0,922-1,114 m arasındadır; BodyParts3D ileumunun ağa değdiği yer 0,947-0,974 m (ortanca 0,968), apendiksin tabanı 0,943-0,956 m. Sınır ileoçekal bileşkenin üst kenarına, 0,975 m'ye kondu: caecum yaklaşık 5,3 cm, colon ascendens 13,9 cm (KARARLAR.md, 195 ve 200)."
+    }
+  ]
+}

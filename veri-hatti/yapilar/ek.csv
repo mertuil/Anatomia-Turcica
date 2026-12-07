@@ -4,6 +4,7 @@ psoas_minor,2596,kas,kas,alt-ekstremite,kalca,iliopsoas,cift,yok
 ligamentum_patellae,2622,bag,kas,alt-ekstremite,uyluk,quadriceps_femoris,cift,yok
 articularis_genus,2625,kas,kas,alt-ekstremite,uyluk,compartimentum_anterius_femoris,cift,yok
 ileum,2959,organ-bolumu,sindirim,govde,karin,intestinum_tenue,tek,sindirim-bp3d
+caecum,2970,organ-bolumu,sindirim,govde,karin,intestinum_crassum,tek,sindirim
 colon_sigmoideum,2987,organ-bolumu,sindirim,govde,pelvis,colon,tek,yok
 systema_genitale_femininum,3468,grup,urogenital,govde,pelvis,systemata_genitalia,tek,
 organa_genitalia_feminina_interna,3469,grup,urogenital,govde,pelvis,systema_genitale_femininum,tek,

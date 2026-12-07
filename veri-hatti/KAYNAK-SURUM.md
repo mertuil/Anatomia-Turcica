@@ -145,7 +145,7 @@ Sindirim modeli 7 Aralık 2026'da, Sigmoid colon nesnesi Rectum kaydına bağlan
 | `ham/z-anatomy/disa-aktarim/sinir.glb` | 7.950.464 | `7d929269a29a6dbfeca3a2a2f113a0da1fcf963a29f3ca47b948d9398639b421` |
 | `ham/z-anatomy/disa-aktarim/beyin.glb` | 11.795.384 | `3f7c8235f96c9471a5cdc82b75b510f0f446564840e31e5249b76f04255b20eb` |
 | `ham/z-anatomy/disa-aktarim/solunum.glb` | 4.667.516 | `ebb69231b8a07d6f4330d3c55d7775694f9db567572e3129d60db7b1e2fb9559` |
-| `ham/z-anatomy/disa-aktarim/sindirim.glb` | 6.574.512 | `2029ab352f916f941b663d3467aa3ad6fe45e4fb091cdb1442a3e3b71ae4f02c` |
+| `ham/z-anatomy/disa-aktarim/sindirim.glb` | 6.785.120 | `df2a137e5f207f47db52b6c50c990cc39298eff6353e90d761a600e4c011a885` (kes.py sonrası) |
 | `ham/z-anatomy/disa-aktarim/urogenital.glb` | 258.032 | `b5e783cf86f4c2883be294eb668349698bde6b62e27c9789efef3d3ec68d3902` |
 | `ham/z-anatomy/disa-aktarim/bobrek-nc.glb` | 191.096 | `b66c3b6945308a51bcf10e0bd5708d967387f424e47e2b4fee5daf2847d8de74` |
 | `ham/z-anatomy/disa-aktarim/endokrin.glb` | 263.728 | `8bff1e820f1bc7f9debc6e99189f42d2b33682d691f69d1ce94f11dd6252daa5` |
@@ -166,7 +166,7 @@ Dışa aktarım raporları:
 | sinir | 192 | 363 | 513.650 | 313.739 | 169 |
 | beyin | 92 | 150 | 670.846 | 481.749 | 51 |
 | solunum | 49 | 56 | 220.659 | 207.429 | 7 |
-| sindirim | 43 | 49 | 298.336 | 295.740 | 5 |
+| sindirim | 44 | 50 | 298.336 | 295.740 | 5 |
 | urogenital | 12 | 18 | 13.595 | 10.727 | 5 |
 | bobrek-nc | 2 | 4 | 8.016 | 8.016 | 0 |
 | endokrin | 7 | 10 | 11.308 | 11.052 | 2 |
@@ -224,8 +224,8 @@ Kemik işaretleri 7 Aralık 2026'da aynı kaynak dosyadan, kendi betiğiyle (`ve
 | `site/modeller/beyin-ayrintili.glb` | 2.013.312 | `c8d29786d7f88a819696f75ca6aa11787da01e1a62e858773f13b2979d69ee53` |
 | `site/modeller/solunum-hafif.glb` | 291.956 | `359da461dff247b6e2343065719044a1fd1a7b4e90c7e3e60336601f1e8b5364` |
 | `site/modeller/solunum-ayrintili.glb` | 506.492 | `1c098e5894d67ee24be342446eead679f5ae9ece2d5a828667b3aed3dce6620d` |
-| `site/modeller/sindirim-hafif.glb` | 364.360 | `05ad5bf7697b2194df3632016381cedb109c3ac72a6c2e2f8854a1eaadf17557` |
-| `site/modeller/sindirim-ayrintili.glb` | 647.836 | `f8299a857c1b1cc867f17af117fdccb14672919282454c0b5c23bd1fdc37f8bb` |
+| `site/modeller/sindirim-hafif.glb` | 365.848 | `2519d16e5fa2594ec9f8c8514dcf9a8e9e7d37018122daa92ecdc3194874a206` |
+| `site/modeller/sindirim-ayrintili.glb` | 649.364 | `c8c7df2d4e84e1d68b50325b54288c1369446a86e5a3eb12fe840e7c876d27ca` |
 | `site/modeller/urogenital-hafif.glb` | 47.008 | `0bec0f612816cf979b2bdeef2cfd429373ace0ee76138d8708399bfcc59a9a88` |
 | `site/modeller/urogenital-ayrintili.glb` | 69.340 | `3595a84b3e5772a25b53d262de4e51cf216dad450e8167ce73f4db55107792ff` |
 | `site/modeller/bobrek-nc-hafif.glb` | 33.456 | `6ad2aa0c1a0c112adb405b7efa8d99c0585b64d52f5e5809e3b8149b7d385c7f` |

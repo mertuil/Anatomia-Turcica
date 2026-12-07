@@ -212,6 +212,17 @@ Z-Anatomy'de ağı olmayan yapılar başka açık kaynaklardan alınır (`KARARL
 4. **Kayıtlar.** Bu yapıların kayıtları elle tutulan `veri-hatti/yapilar/ek.csv` tablosundadır; `model` sütunu model dosyasının adıdır. Ağı hiçbir modelde olmayan yapılar için `model` sütununa `yok` yazılır (ağsız kayıt, `KARARLAR.md` 183). Terimler `veri-hatti/terimler/ta2-fipat.csv` tablosuna FIPAT okumasıyla girer.
 5. **Sıkıştır.** `bash veri-hatti/sikistir.sh <model> <hafif> <ayrıntılı>` (oranlar "Model hattı" tablosunda). Betik girdiyi önce `ham/z-anatomy/disa-aktarim/`, yoksa `ham/eksik-yapilar/disa-aktarim/` altında arar.
 
+## Kesim
+
+Z-Anatomy'de kendi ağı olmayan, ama komşu yapının ağının içinde kalan yapılar o ağdan kesilerek ayrılır (`KARARLAR.md`, 195 ve 200). Şimdilik tek kesim vardır: Colon ascendens ağının alt ucu Caecum olur. Kural `veri-hatti/kurallar/kesim.json` içindedir (model, kaynak ağ, yeni yapı, eşik yüksekliği). Betik dışa aktarmadan (5. adım) sonra, sıkıştırmadan (6. adım) önce çalışır ve `ham/z-anatomy/disa-aktarim/<model>.glb` dosyasını yerinde değiştirir; yeni düğüm zaten varsa atlar. Yalnız Python ve numpy gerekir:
+
+```bash
+python3 -I veri-hatti/kes.py
+bash veri-hatti/sikistir.sh sindirim 0.25 0.5
+```
+
+Yeni yapının kaydı `veri-hatti/yapilar/ek.csv` tablosundadır; `model` sütunu kesilen ağın modelidir.
+
 ## Yapışma alanları
 
 Kas yapışma alanları (Z-Anatomy'nin "2: Muscular insertions" koleksiyonu) kendi betikleriyle ayrı bir model dosyasına ve ayrı bir veri dosyasına alınır (`KARARLAR.md`, 154-157). Kaynakta her alan ayrı bir nesnedir; adı "<kasın İngilizce adı>.o[n]l|r" (origo) ya da ".e[n]l|r" (insersiyo) biçimindedir ve alan üzerinde durduğu kemiğe bağlıdır. Komutlar depo kökünde çalıştırılır; ham dosyalar ana kopyadaki `ham/` altındadır.

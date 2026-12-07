@@ -27,7 +27,7 @@ export const AYAR = Object.freeze({
     sinir: Object.freeze({ hafif: 621860, ayrintili: 1418000 }),
     beyin: Object.freeze({ hafif: 635052, ayrintili: 2013312 }),
     solunum: Object.freeze({ hafif: 291956, ayrintili: 506492 }),
-    sindirim: Object.freeze({ hafif: 364360, ayrintili: 647836 }),
+    sindirim: Object.freeze({ hafif: 365848, ayrintili: 649364 }),
     urogenital: Object.freeze({ hafif: 47008, ayrintili: 69340 }),
     'bobrek-nc': Object.freeze({ hafif: 33456, ayrintili: 50864 }),
     endokrin: Object.freeze({ hafif: 41912, ayrintili: 63728 }),
