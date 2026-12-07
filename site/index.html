@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Anatomia Turcica</title>
   <meta name="description" content="Üç dilli (Latince, Türkçe, İngilizce) 3B anatomi platformu.">
-  <meta name="theme-color" content="#0c1620">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111f2c">
+  <meta name="color-scheme" content="dark light">
   <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/ana.css">
+  <!-- Açık ya da koyu görünüm sayfa çizilmeden seçilir (açılışta renk değişip göz kırpmasın). -->
+  <script src="js/tema-ilk.js"></script>
   <!-- Kitaplıklar depoda durur; sayfa dış sunucuya istek atmaz. -->
   <script type="importmap">
     {
@@ -27,8 +29,11 @@
       <div class="atlas" id="atlas">
         <div class="sahneKabi" id="sahneKabi"><canvas id="tuval" role="img"></canvas></div>
         <div class="araclar" id="araclar"></div>
-        <aside class="katmanPaneli" id="katmanPaneli" hidden></aside>
+        <aside class="yanPanel" id="sahnePaneli" hidden></aside>
+        <aside class="yanPanel" id="katmanPaneli" hidden></aside>
+        <aside class="yanPanel" id="listePaneli" hidden></aside>
         <div class="balon terim" id="balon" hidden></div>
+        <div class="bolgeCipi" id="bolgeCipi" hidden></div>
         <p class="ilkIpucu" id="ilkIpucu" hidden></p>
         <div class="bildirim" id="bildirim" role="status" hidden></div>
         <aside class="panel" id="panel" hidden></aside>

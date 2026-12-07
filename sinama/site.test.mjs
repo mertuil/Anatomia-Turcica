@@ -105,6 +105,7 @@ test('kendi dosyalarımızdaki tam adresler yalnız tıklanınca açılan bağla
     'https://creativecommons.org/licenses/by-sa/4.0/',
     'https://github.com/Z-Anatomy/Models-of-human-anatomy',
     'https://github.com/mertuil/Anatomia-Turcica',
+    'https://github.com/mertuil/Anatomia-Turcica/issues/new',
   ]);
   for (const dosya of kendi) {
     if (dosya.startsWith('veri/')) continue;
@@ -114,13 +115,24 @@ test('kendi dosyalarımızdaki tam adresler yalnız tıklanınca açılan bağla
   }
 });
 
-test('dış bağlantılar yalnız kaynaklar sayfasındadır ve yeni sekmede, başvuran bilgisi olmadan açılır', () => {
+test('dış adresler yalnız kaynaklar sayfasında ve ayarlarda (hata bildirme) yazılır', () => {
+  for (const dosya of kendiJs) {
+    if (/https:\/\//.test(oku(dosya))) assert.ok(['js/kaynaklar.js', 'js/ayar.js'].includes(dosya), `${dosya}: dış adres`);
+  }
+});
+
+test('yeni sekmede açılan her bağlantı açan sayfaya erişemez; dış bağlantılar başvuran bilgisi göndermez', () => {
+  let sayi = 0;
   for (const dosya of kendiJs) {
     const kaynak = oku(dosya);
-    if (!/https:\/\//.test(kaynak)) continue;
-    assert.equal(dosya, 'js/kaynaklar.js');
-    assert.match(kaynak, /rel: 'noopener noreferrer'/);
+    for (const satir of kaynak.split('\n').filter((s) => s.includes("target: '_blank'"))) {
+      // Depodaki bir dosyayı (kitaplik/...) açan bağlantıda noopener yeter; öbürleri dış adrestir.
+      const yerel = /href: '(?!https?:)[^']*'/.test(satir);
+      assert.match(satir, yerel ? /rel: 'noopener( noreferrer)?'/ : /rel: 'noopener noreferrer'/, `${dosya}: ${satir.trim()}`);
+      sayi++;
+    }
   }
+  assert.ok(sayi >= 3, 'kaynaklar sayfası, kart ve menü');
 });
 
 test('kendi modüllerimizin hepsi tip denetimine girer (// @ts-check ile başlar)', () => {

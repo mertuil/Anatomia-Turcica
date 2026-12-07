@@ -10,6 +10,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
  */
 
 const ONDEN = new THREE.Vector3(0, 0, 1); // glTF ekseninde +Z hastanın önüdür
+const ARKADAN = new THREE.Vector3(0, 0, -1);
 
 export class Sahne {
   /**
@@ -64,8 +65,15 @@ export class Sahne {
     this.kontrol.minDistance = 0.04;
     this.kontrol.maxDistance = 9;
     this.kontrol.target.set(0, 0.9, 0);
+    /**
+     * Kullanıcının kamerayı kaç kez tutup oynattığı. Bir iş bitince (model indirilince)
+     * kamerayı yeniden yerleştirmeden önce bakılır: bu arada kullanıcı kamerayı oynatmışsa
+     * kamera yerinde bırakılır.
+     */
+    this.elleHareket = 0;
     this.kontrol.addEventListener('start', () => {
       this.gecis = null; // kullanıcı tuttuğunda kamera geçişi bırakılır
+      this.elleHareket++;
     });
 
     this.isin = new THREE.Raycaster();
@@ -221,10 +229,12 @@ export class Sahne {
   /**
    * Kamerayı, verilen kutu görünür alana sığacak biçimde yerleştirir.
    * @param {THREE.Box3} kutu
-   * @param {{ yon?: THREE.Vector3 | null, pay?: number, sure?: number }} [secenek]
+   * @param {{ yon?: THREE.Vector3 | null, pay?: number, sure?: number, enKucuk?: number }} [secenek]
    *   yon: hedeften kameraya doğru birim vektör; verilmezse o anki bakış yönü korunur.
+   *   enKucuk: kutunun her yöndeki en küçük yarı genişliği (metre); çok küçük yapılarda
+   *   (kulak kemikçikleri) kamera burnunun dibine girmesin.
    */
-  sigdir(kutu, { yon = null, pay = 1.12, sure = 420 } = {}) {
+  sigdir(kutu, { yon = null, pay = 1.12, sure = 420, enKucuk = 0.012 } = {}) {
     if (kutu.isEmpty()) return;
     const bakis = (yon ?? this.kamera.position.clone().sub(this.kontrol.target)).clone().normalize();
     if (bakis.lengthSq() === 0) bakis.copy(ONDEN);
@@ -255,7 +265,6 @@ export class Sahne {
     const gw = Math.max(120, w - kp.sol - kp.sag);
     const gh = Math.max(120, h - kp.ust - kp.alt);
     const tanV = Math.tan(THREE.MathUtils.degToRad(this.kamera.fov) / 2);
-    const enKucuk = 0.012; // çok küçük yapılarda (kulak kemikçikleri) burnunun dibine girme
     const uzaklik = Math.min(
       this.kontrol.maxDistance,
       Math.max(this.kontrol.minDistance * 1.5, (Math.max(ey, enKucuk) * h * pay) / (tanV * gh) + ez, (Math.max(ex, enKucuk) * h * pay) / (tanV * gw) + ez),
@@ -350,6 +359,17 @@ export class Sahne {
    */
   ondenBak(kutu, sure = 420) {
     this.sigdir(kutu, { yon: ONDEN, pay: 1.06, sure });
+  }
+
+  /**
+   * Hazır sahnenin görünümü: kamera önden, sırt bölgesinde arkadan (hastanın sağı ekranın
+   * sağında) sahnenin asıl yapılarına bakar. Küçük odakta (dirsekte tek bir ven) çevresi de
+   * görünsün diye kutu her yönde en az 8 cm sayılır.
+   * @param {THREE.Box3} kutu
+   * @param {'on' | 'arka'} yon
+   */
+  sahneyeBak(kutu, yon) {
+    this.sigdir(kutu, { yon: yon === 'arka' ? ARKADAN : ONDEN, pay: 1.12, enKucuk: 0.04 });
   }
 
   /**

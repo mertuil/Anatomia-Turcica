@@ -1,0 +1,94 @@
+// @ts-check
+// Sayfa içi adresler. Sayfa alt klasörde de çalışsın diye gezinme yalnız adresin #
+// bölümüyle yapılır; sunucu kuralına dayanılmaz. Saf mantık.
+//   #/                                    gezinti
+//   #/yapi/femur/sag                      yapının kartı (taraf isteğe bağlı)
+//   #/karsilastir/femur.sag/tibia.sag     iki yapının karşılaştırması (ikincisi seçilmemiş olabilir)
+//   #/sahne/sistem/kas                    sistem sahnesi
+//   #/sahne/bolge/kol/kemik-kas/sag       bölge sahnesi (taraf yazılmamışsa iki taraf)
+//   #/quiz, #/kaynaklar
+
+/**
+ * @typedef {'sag' | 'sol'} SeciliTaraf
+ * @typedef {{ id: string, taraf: SeciliTaraf | null }} AdresYapisi
+ * @typedef {import('./sahneler.js').SahneKimligi} SahneKimligi
+ * @typedef {{ kip: 'gezinti', yapi: AdresYapisi | null }
+ *   | { kip: 'karsilastir', a: AdresYapisi, b: AdresYapisi | null }
+ *   | { kip: 'sahne', sahne: SahneKimligi }
+ *   | { kip: 'quiz' } | { kip: 'kaynaklar' }} AdresDurumu
+ */
+
+/** @param {string | undefined} x @returns {x is SeciliTaraf} */
+const tarafMi = (x) => x === 'sag' || x === 'sol';
+
+/** Sahne adresindeki kimlikler: küçük harf, rakam ve tire. Sahnenin varlığına ana modül bakar. */
+const SAHNE_PARCASI = /^[a-z0-9-]+$/;
+
+/**
+ * "sistem/kas" ya da "bolge/kol/kemik-kas/sag" parçaları.
+ * @param {string[]} p
+ * @returns {SahneKimligi | null}
+ */
+function sahneCoz([tur, x, y, z]) {
+  const gecerli = (/** @type {string | undefined} */ s) => s !== undefined && SAHNE_PARCASI.test(s);
+  if (tur === 'sistem' && gecerli(x)) return { tur: 'sistem', sistem: /** @type {string} */ (x) };
+  if (tur === 'bolge' && gecerli(x) && gecerli(y)) return { tur: 'bolge', bolge: /** @type {string} */ (x), cesit: /** @type {string} */ (y), taraf: tarafMi(z) ? z : null };
+  return null;
+}
+
+/** @param {string} x */
+function coz(x) {
+  try {
+    return decodeURIComponent(x);
+  } catch {
+    return '';
+  }
+}
+
+/** "femur.sag" biçimindeki parça. @param {string | undefined} parca @returns {AdresYapisi | null} */
+function parcaCoz(parca) {
+  const [id, taraf] = (parca ?? '').split('.');
+  return id ? { id, taraf: tarafMi(taraf) ? taraf : null } : null;
+}
+
+/** @param {AdresYapisi} y */
+const parcaYaz = (y) => `${encodeURIComponent(y.id)}${y.taraf ? `.${y.taraf}` : ''}`;
+
+/**
+ * Adresin # bölümünü çözer. Tanınmayan adres gezintidir.
+ * @param {string} hash Örnek: location.hash
+ * @returns {AdresDurumu}
+ */
+export function adresCoz(hash) {
+  const [bolum, ...parcalar] = hash.replace(/^#\/?/, '').split('/').map(coz);
+  const [a, b] = parcalar;
+  if (bolum === 'quiz') return { kip: 'quiz' };
+  if (bolum === 'kaynaklar') return { kip: 'kaynaklar' };
+  if (bolum === 'yapi' && a) return { kip: 'gezinti', yapi: { id: a, taraf: tarafMi(b) ? b : null } };
+  if (bolum === 'karsilastir') {
+    const ilk = parcaCoz(a);
+    if (ilk) return { kip: 'karsilastir', a: ilk, b: parcaCoz(b) };
+  }
+  if (bolum === 'sahne') {
+    const sahne = sahneCoz(parcalar);
+    if (sahne) return { kip: 'sahne', sahne };
+  }
+  return { kip: 'gezinti', yapi: null };
+}
+
+/**
+ * Durumun adresteki karşılığı.
+ * @param {AdresDurumu} d
+ * @returns {string}
+ */
+export function adresKur(d) {
+  if (d.kip === 'quiz') return '#/quiz';
+  if (d.kip === 'kaynaklar') return '#/kaynaklar';
+  if (d.kip === 'karsilastir') return `#/karsilastir/${parcaYaz(d.a)}${d.b ? `/${parcaYaz(d.b)}` : ''}`;
+  if (d.kip === 'sahne') {
+    const s = d.sahne;
+    if (s.tur === 'sistem') return `#/sahne/sistem/${encodeURIComponent(s.sistem)}`;
+    return `#/sahne/bolge/${encodeURIComponent(s.bolge)}/${encodeURIComponent(s.cesit)}${s.taraf ? `/${s.taraf}` : ''}`;
+  }
+  return d.yapi ? `#/yapi/${encodeURIComponent(d.yapi.id)}${d.yapi.taraf ? `/${d.yapi.taraf}` : ''}` : '#/';
+}

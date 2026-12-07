@@ -6,7 +6,7 @@ Hedef, `HEDEF-OZELLIKLER.md` içindeki listenin tamamıdır. Fazlar aşağıdaki
 |---|---|---|
 | 0. Kurulum | `site/` iskeleti, depoda three.js, yerel sunucu, boş sahne, veri doğrulama | Bitti |
 | 1. İskelet (ilk dilim) | Kemikler ayrı ağlar olarak; seçme, vurgulama, izole etme; üç dilli ad kartı; arama; "Göster" quizi | Bitti (6 Aralık 2026); yayın bekliyor |
-| 2. Bütün sistemler ve keşif araçları | Kaslar, eklemler ve bağlar, arterler, venler, sinirler, lenfatikler, organ sistemleri; katman paneli ve saydamlık; sistem ve bölge sahneleri; aramadan yapı ekleme; iki yapıyı karşılaştırma; sahnedeki yapıların listesi; sahne quizi; açık ve koyu görünüm; hata bildirme | Aşağıdaki ölçütler sağlanıyor |
+| 2. Bütün sistemler ve keşif araçları | Kaslar, eklemler ve bağlar, arterler, venler, sinirler, lenfatikler, organ sistemleri; katman paneli ve saydamlık; sistem ve bölge sahneleri; aramadan yapı ekleme; iki yapıyı karşılaştırma; sahnedeki yapıların listesi; sahne quizi; açık ve koyu görünüm; hata bildirme | Bitti (7 Aralık 2026); yayın bekliyor |
 | 3. Kartlar ve kas ayrıntısı | Kemik, kas, damar, sinir, organ ve diş kartları; kas yapışma haritaları; kemik işaretleri | Üst ve alt ekstremite kasları kartlarıyla, en az bir kemik işaretleri ve yapışma alanlarıyla görülebiliyor |
 | 4. Quiz | Ünitelere bölünmüş yol, serbest ve süreli mod, günlük quiz, puan, günlük hedef ve seri | Yol baştan sona oynanabiliyor |
 | 5. Kesit ve hareket | Üç düzlemde kesit görünümü; eklem hareketleri ve katılan kaslar | Model üç düzlemde kesilebiliyor; en az bir eklem için hareket sahnesi var |
@@ -23,7 +23,7 @@ Sıra, her adımın sonunda sayfada görülür bir yenilik olacak biçimdedir:
 2. **Sistemler tek tek eklenir:** kaslar; eklemler ve bağlar; arterler ve venler; sinirler; lenfatikler; solunum, sindirim, ürogenital, endokrin ve duyu organları. Katman paneli ikinci sistemle birlikte gelir. Her sistem eklendiğinde sayfa gösterilir.
 3. **Keşif araçları:** sistem ve bölge sahneleri, aramadan yapı ekleme, karşılaştırma, sahnedeki yapıların listesi, sahne quizi, açık ve koyu görünüm, hata bildirme.
 
-**Durum (7 Aralık 2026):** 1. ve 2. adımlar bitti. 2. adımda kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin dahil), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; katman paneli kaslarla birlikte geldi. Kaynakta modeli olmayan yapılar eksiktir (`KARARLAR.md`, açık karar 38). Sırada 3. adım, keşif araçları var; bunlardan aramadan yapı ekleme ve sahne quizi kuruldu.
+**Durum (7 Aralık 2026):** Üç adım da bitti; 2. faz bitti ve yayın sahibinin onayını bekliyor. 2. adımda kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin dahil), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; katman paneli kaslarla birlikte geldi. Kaynakta modeli olmayan yapılar eksiktir (`KARARLAR.md`, açık karar 38). 3. adımda sistem ve bölge sahneleri, iki yapıyı karşılaştırma, sahnedeki yapıların listesi, açık ve koyu görünüm ve hata bildirme yolu kuruldu (`KARARLAR.md`, 141-151); aramadan yapı ekleme ve sahne quizi 2. adımda gelmişti. Aşağıdaki ölçütler sağlanıyor: telefonda ilk açılış 4,44 MB (sınır 5 MB); bütün modeller birlikte 23,78 MB, en büyük dosya ayrıntılı kas modeli (5,78 MB), yani `YAYIN.md` bütçesinin içinde. Sırada 3. faz, kartlar ve kas ayrıntısı var.
 
 Faz şu durumda bitmiş sayılır:
 

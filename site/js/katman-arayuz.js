@@ -136,7 +136,7 @@ export function katmanPaneliKur(g) {
       kap,
       el(
         'div',
-        { sinif: 'katmanBas' },
+        { sinif: 'yanBas' },
         el('h2', {}, t('katman.baslik')),
         el('button', { type: 'button', sinif: 'simgeDugme', id: 'katmanKapat', 'aria-label': t('kapat'), title: t('kapat'), onclick: () => g.olay.kapat() }, simge('kapat')),
       ),

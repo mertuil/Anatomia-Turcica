@@ -2,23 +2,23 @@
 
 Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türkçe içerik, kas verisi ve sınav odaklı çalışma ile geçen bir platformdur. Bu liste, EasyAnat'ın 6 Aralık 2026'da incelenen özelliklerine bakılarak ve üzerine eklemeler yapılarak hazırlandı. Özellik fikirleri örnek alınır; metin, veri ve arayüz tasarımı alınmaz (`CLAUDE.md`, 1. kural).
 
-İşaretler: `[x]` var, `[ ]` yok. Durum 7 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. 2. fazda iskelete kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin, merkezî ve periferik ayrı alt katmanlarda), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; yapılar Latince ve İngilizce adlarıyla yayın görünümünde seçilebilir. Katman paneli, aramadan sahneye yapı ekleme ve sahneye özel quiz kuruldu. Keşif araçları sürüyor; Türkçe adlar onay bekler.
+İşaretler: `[x]` var, `[ ]` yok. Durum 7 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. 2. fazda iskelete kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin, merkezî ve periferik ayrı alt katmanlarda), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; yapılar Latince ve İngilizce adlarıyla yayın görünümünde seçilebilir. Katman paneli, aramadan sahneye yapı ekleme ve sahneye özel quiz kuruldu. Keşif araçları da kuruldu: sistem ve bölge sahneleri, iki yapıyı karşılaştırma, sahnedeki yapıların listesi, açık ve koyu görünüm, hata bildirme yolu (`KARARLAR.md`, 141-151). 2. faz bitti; yayın sahibinin onayını bekler. Türkçe adlar onay bekler.
 
 ## 1. 3B keşif
 
 - [x] İskelet sahnesi; döndürme, seçme, vurgulama, izole etme, gizleme, geri alma, önden görünüm
 - [x] Üç dilde ad ve arama
 - [x] Bütün sistemler: kaslar, eklemler ve bağlar, arterler, venler, sinirler (merkezî ve periferik ayrı), lenfatikler, solunum, sindirim, ürogenital, endokrin, duyu organları (kaynakta modeli olmayan yapılar eksik: lenf damarları, kadın genital organları, ileum, çekum, rektum, anal kanal, koku organı; `KARARLAR.md`, açık karar 38)
-- [ ] Sistem sahneleri ve bölge sahneleri (bölgelere göre kemikler ve kaslar, eklemler, dişler)
+- [x] Sistem sahneleri ve bölge sahneleri (bölgelere göre kemikler ve kaslar, eklemler, dişler; ayrıca damarlar ve sinirler)
 - [x] Sahneye katman ekleme ve çıkarma (damar, sinir, bağ, kas, kemik), klavye kısayollarıyla
 - [x] Katman paneli: sistem ve alt katman düğmeleri, katman saydamlığı
 - [x] Aramadan sahneye tek yapı ekleme
-- [ ] İki yapının konumunu karşılaştırma
-- [ ] Sahnedeki yapıların listesi
+- [x] İki yapının konumunu karşılaştırma
+- [x] Sahnedeki yapıların listesi
 - [x] Sahneye özel quiz (o an ekranda olan yapılardan)
 - [ ] Kesit görünümü: modelin aksiyel, koronal ve sagital düzlemde kesilmesi, düzey kaydırıcısı
-- [ ] Açık ve koyu görünüm
-- [ ] Hata bildirme yolu
+- [x] Açık ve koyu görünüm
+- [x] Hata bildirme yolu (varsayılan: deponun sorun kayıtları; `KARARLAR.md`, açık karar 16)
 
 ## 2. Yapı kartları
 
@@ -80,7 +80,7 @@ Z-Anatomy envanterinden (`VERI-HATTI.md`):
 Fazların ayrıntısı ve bitiş ölçütleri `YOL-HARITASI.md` dosyasındadır.
 
 1. İskelet dilimi (bitti).
-2. Bütün sistemler ve keşif araçları: 1. bölümün tamamı, kesit görünümü dışında.
+2. Bütün sistemler ve keşif araçları: 1. bölümün tamamı, kesit görünümü dışında (bitti).
 3. Kartlar ve kas ayrıntısı: kas kartları, yapışma haritaları, kemik işaretleri.
 4. Quiz yolu, günlük quiz, puanlama.
 5. Kesit görünümü ve hareketler.

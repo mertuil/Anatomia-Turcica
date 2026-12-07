@@ -58,6 +58,16 @@ const SIMGELER = /** @type {const} */ ({
   ayrinti: 'M12 3 21 20H3L12 3Zm0 4.2L6.4 18h11.2L12 7.2Zm0 3.3 2.9 5.5H9.1l2.9-5.5Z',
   ok: 'M7.4 8.3 12 12.9l4.6-4.6L18 9.7l-6 6-6-6 1.4-1.4Z',
   dunya: 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1 2.1A8 8 0 0 0 4.1 11H7.1c0.2-2.7 1.3-5.2 3.9-6.9ZM13 4.1c2.6 1.7 3.7 4.2 3.9 6.9h3A8 8 0 0 0 13 4.1ZM9.1 11h5.8c-0.2-2.3-1.1-4.2-2.9-5.6C10.2 6.8 9.3 8.7 9.1 11Zm-5 2A8 8 0 0 0 11 19.9C8.4 18.2 7.3 15.7 7.1 13h-3Zm5 0c0.2 2.3 1.1 4.2 2.9 5.6 1.8-1.4 2.7-3.3 2.9-5.6H9.1Zm7.8 0c-0.2 2.7-1.3 5.2-3.9 6.9A8 8 0 0 0 19.9 13h-3Z',
+  /** Açık ve koyu görünüm: yarısı dolu daire */
+  tema: 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2a8 8 0 1 0 0 16V4Z',
+  /** Hata bildirme: bayrak */
+  hata: 'M5 3h2v18H5V3Zm3 1h10l-2 3.5 2 3.5H8V4Z',
+  /** Sahnedeki yapıların listesi */
+  liste: 'M4 5h2v2H4V5Zm4 0h12v2H8V5ZM4 11h2v2H4v-2Zm4 0h12v2H8v-2ZM4 17h2v2H4v-2Zm4 0h12v2H8v-2Z',
+  /** Karşılaştırma: biri dolu iki sütun */
+  karsilastir: 'M3 5h8v14H3V5Zm10 0h8v14h-8V5Zm2 2v10h4V7h-4Z',
+  /** Sahneler: dört kare */
+  sahne: 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z',
 });
 
 /**

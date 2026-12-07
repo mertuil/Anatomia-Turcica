@@ -48,6 +48,12 @@ export const AYAR = Object.freeze({
   quizDisi: Object.freeze(['malleus', 'incus', 'stapes']),
   /** Tarayıcıda saklanan anahtarların öneki. */
   depoOneki: 'anatomia-turcica:v1:',
+  /**
+   * "Hata bildir" bağlantısının açtığı sayfa (hata-bildir.js). Varsayılan bu deponun sorun
+   * kayıtlarıdır (GitHub hesabı ister); bir e-posta adresi (mailto:...) de yazılabilir.
+   * Boş bırakılırsa bağlantı gösterilmez. Karar sahibindedir: KARARLAR.md, açık karar 16.
+   */
+  hataBildirimAdresi: 'https://github.com/mertuil/Anatomia-Turcica/issues/new',
 });
 
 /**

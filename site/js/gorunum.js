@@ -41,12 +41,16 @@ function malzemeleriKur() {
     baglam: new THREE.MeshStandardMaterial({ ...ortak, color: 0xb4b8bd }),
     uzerinde: new THREE.MeshStandardMaterial({ ...ortak, color: 0xc4f1f2, emissive: 0x1f7f8a, emissiveIntensity: 0.85 }),
     secili: new THREE.MeshStandardMaterial({ ...ortak, color: 0xffc061, emissive: 0x7a3c00, emissiveIntensity: 0.38 }),
+    /** Karşılaştırmada ikinci yapı (renk css/ana.css içindeki --renk-b ile aynı) */
+    ikinci: new THREE.MeshStandardMaterial({ ...ortak, color: 0xb59cff, emissive: 0x35206e, emissiveIntensity: 0.4 }),
     dogru: new THREE.MeshStandardMaterial({ ...ortak, color: 0x7fe3a2, emissive: 0x0b5e2c, emissiveIntensity: 0.55 }),
     yanlis: new THREE.MeshStandardMaterial({ ...ortak, color: 0xff8f86, emissive: 0x6d100b, emissiveIntensity: 0.55 }),
     /** Quizde cevap gösterilirken öbür yapılar: soluk ve saydam */
     hayalet: new THREE.MeshStandardMaterial({ ...ortak, color: 0x9fb2c2, transparent: true, opacity: 0.14, depthWrite: false }),
     /** Seçili yapının, başka yapıların arkasında kalsa da görünen izi */
     ortu: new THREE.MeshBasicMaterial({ color: 0xffc061, transparent: true, opacity: 0.2, depthTest: false, depthWrite: false, side: THREE.DoubleSide }),
+    /** ...ve karşılaştırmadaki ikinci yapınınki */
+    ortuIkinci: new THREE.MeshBasicMaterial({ color: 0xb59cff, transparent: true, opacity: 0.22, depthTest: false, depthWrite: false, side: THREE.DoubleSide }),
   };
 }
 
@@ -91,6 +95,10 @@ export class Gorunum {
     this.isaret = new Map();
     /** İşaretli olmayan ağlar soluk gösterilsin mi (quizde cevap anı) */
     this.hayalet = false;
+    /** Karşılaştırmada ikinci yapının ağları @type {Set<string>} */
+    this.ikinci = new Set();
+    /** Seçili ve ikinci yapı dışındakiler soluk gösterilsin mi (karşılaştırma) */
+    this.soluk = false;
     /** Seçim örtüleri: seçili ağların, derinlik sınaması kapalı kopyaları @type {THREE.Mesh[]} */
     this.ortuler = [];
     /** Tıklanabilirlik ölçümünde ağların boyandığı kimlik renkleri @type {THREE.MeshBasicMaterial[]} */
@@ -125,14 +133,15 @@ export class Gorunum {
     return this.modeller.has(ad);
   }
 
-  /** Seçili ağların örtülerini yeniden kurar. */
+  /** Seçili (ve karşılaştırmadaki ikinci) yapının ağlarına örtü kurar. */
   #ortuleriKur() {
     for (const o of this.ortuler) o.removeFromParent();
     this.ortuler = [];
-    for (const ad of this.secili) {
+    const hedefler = [...[...this.secili].map((ad) => /** @type {const} */ ([ad, this.malzeme.ortu])), ...[...this.ikinci].map((ad) => /** @type {const} */ ([ad, this.malzeme.ortuIkinci]))];
+    for (const [ad, malzeme] of hedefler) {
       const ag = this.aglar.get(ad);
       if (!ag) continue;
-      const ortu = new THREE.Mesh(ag.geometry, this.malzeme.ortu);
+      const ortu = new THREE.Mesh(ag.geometry, malzeme);
       ortu.renderOrder = 10;
       ortu.raycast = () => {}; // örtü tıklanmaz
       ag.add(ortu);
@@ -176,7 +185,9 @@ export class Gorunum {
       if (isaret) malzeme = this.malzeme[isaret];
       else if (this.hayalet) malzeme = this.malzeme.hayalet;
       else if (this.secili.has(ad)) malzeme = this.malzeme.secili;
+      else if (this.ikinci.has(ad)) malzeme = this.malzeme.ikinci;
       else if (this.uzerinde.has(ad)) malzeme = this.malzeme.uzerinde;
+      else if (this.soluk) malzeme = this.malzeme.hayalet;
       else {
         const tur = this.secilebilir.has(ad) ? 'normal' : 'baglam';
         const sistem = this.agSistemi.get(ad);
@@ -264,6 +275,31 @@ export class Gorunum {
     this.isaret = isaret;
     this.hayalet = hayalet;
     this.uygula();
+  }
+
+  /**
+   * Karşılaştırma: ikinci yapının ağları ayrı renkte çizilir; soluk açıksa öbür ağlar
+   * (seçili ve ikinci yapı dışındakiler) soluk ve saydam çizilir.
+   * @param {Iterable<string>} aglar
+   * @param {boolean} soluk
+   */
+  karsilastir(aglar, soluk) {
+    this.ikinci = new Set(aglar);
+    this.soluk = soluk;
+    this.#ortuleriKur();
+    this.uygula();
+  }
+
+  /**
+   * Sayfanın görünümüne göre soluk malzemeyi ayarlar: açık zeminde açık gri neredeyse
+   * kaybolur, bu yüzden açık görünümde daha koyu ve biraz daha belirgin çizilir.
+   * @param {'acik' | 'koyu'} tema
+   */
+  temaYap(tema) {
+    const acik = tema === 'acik';
+    this.malzeme.hayalet.color.setHex(acik ? 0x5e7387 : 0x9fb2c2);
+    this.malzeme.hayalet.opacity = acik ? 0.2 : 0.14;
+    this.sahne.ciz();
   }
 
   /**

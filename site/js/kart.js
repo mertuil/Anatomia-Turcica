@@ -15,9 +15,11 @@ import { KART_BOLUMLERI, TERIM_DILLERI, esanlamlar, kartGorunur, ustZinciri, yap
  * @typedef {{
  *   yapi: Yapi, taraf: 'sag' | 'sol' | null, terimDili: TerimDili, arayuzDili: 'tr' | 'en', t: Ceviri,
  *   taslak: boolean, kimlikten: Map<string, Yapi>, uyeSayisi: number, gizli: boolean, daraltilmis: boolean,
+ *   hataAdresi: string | null,
  *   olay: { kapat: () => void, odakla: () => void, izole: () => void, gizle: () => void,
- *           yapiSec: (yapi: Yapi) => void, daralt: () => void }
+ *           karsilastir: () => void, yapiSec: (yapi: Yapi) => void, daralt: () => void }
  * }} KartGirdisi
+ *   hataAdresi: "Hata bildir" bağlantısının adresi (hata-bildir.js); null ise bağlantı yok
  */
 
 /**
@@ -95,6 +97,7 @@ export function kartOlustur(g) {
     eylemDugmesi('odak', t('arac.odakla'), g.olay.odakla),
     eylemDugmesi('izole', t('arac.izole'), g.olay.izole),
     eylemDugmesi(g.gizli ? 'goster' : 'gizle', g.gizli ? t('arac.goster') : t('arac.gizle'), g.olay.gizle),
+    eylemDugmesi('karsilastir', t('arac.karsilastir'), g.olay.karsilastir),
   );
 
   // Künye
@@ -146,6 +149,11 @@ export function kartOlustur(g) {
 
   if (g.taslak && yapi.not) {
     govde.append(el('section', { sinif: 'kartNot' }, el('h3', {}, t('kart.not')), el('p', {}, yapi.not)));
+  }
+
+  // Dış sayfa yeni sekmede, başvuran bilgisi gönderilmeden açılır.
+  if (g.hataAdresi) {
+    govde.append(el('p', { sinif: 'kartHata' }, el('a', { href: g.hataAdresi, target: '_blank', rel: 'noopener noreferrer', title: t('hata.ipucu') }, simge('hata'), el('span', {}, t('hata.bildir')))));
   }
 
   return el('div', { sinif: g.daraltilmis ? 'kart daraltilmis' : 'kart' }, bas, eylemler, govde);
