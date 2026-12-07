@@ -213,13 +213,18 @@ export function tumDenetimler() {
     if (y.tur === 'grup' && y.model) hatalar.push(`${y.id}: grup kaydında model olmaz`);
   }
   {
-    // Modeli olmayan kayıt (başlık ya da bölümleri ayrı modellenmiş yapı) boş kalmamalı.
+    // Modeli olmayan kayıt (başlık ya da bölümleri ayrı modellenmiş yapı) boş kalmamalı; ağsız
+    // olarak işaretlenen kayıtlar (agsiz) bunun dışındadır.
     const modelliAlt = new Set();
     for (const y of yapilar) {
       if (!y.model) continue;
       for (let u = y.ust, n = 0; u != null && kayit.has(u) && n < 100; u = kayit.get(u).ust, n++) modelliAlt.add(u);
     }
     for (const y of yapilar) {
+      if (y.agsiz) {
+        if (y.model) hatalar.push(`${y.id}: ağsız kayıtta model olmaz`);
+        continue;
+      }
       if (!y.model && !modelliAlt.has(y.id)) hatalar.push(`${y.id}: modeli yok ve altında modelli kayıt yok`);
     }
   }

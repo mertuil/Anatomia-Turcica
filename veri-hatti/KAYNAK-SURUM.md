@@ -68,6 +68,71 @@ Part 1, 4 ve 5'in elde yalnız 2020 tarihli 2.06 sürümü vardır. Bu kopyalar 
 | Blender | 4.4.0 | Sahibinin bilgisayarında kurulu | Geliştirme aracı |
 | Node.js | 22.14.0 | Sahibinin bilgisayarında kurulu | Sınamalar ve betikler |
 
+## Ek kaynaklar (Z-Anatomy'de olmayan yapılar)
+
+İndirme tarihi 7 Aralık 2026. Lisansların hepsi CC BY 4.0 (`LISANSLAR.md`, 3. bölüm, "Ek kaynaklar"). Hat: `belgeler/VERI-HATTI.md`, "Ek kaynaklar".
+
+- **BodyParts3D 4.0** (DBCLS arşivi, `dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html`). Yanında indirilen `README_e.html` ve `coordinate_system.png` yalnız okumak içindir.
+- **HRA 3B referans organları**: `https://cdn.humanatlas.io/digital-objects/ref-organ/<kayıt>/<sürüm>/assets/<dosya>.glb`; kayıtlar: uterus-female v1.2, fallopian-tube-female-left ve -right v1.2, ovary-female-left ve -right v1.3, pelvis-female v1.3, pelvis-male v1.3 (son ikisi yalnız yerleştirmede başvuru; erkek pelvisi kullanılmadı).
+- **IE-Map**: `https://gin.g-node.org/SpaceGinny/IEMap/raw/master/data/<ad>.vtk`, 27 dosya.
+
+| Dosya | Boyut (bayt) | sha256 |
+|---|---|---|
+| `bp3d/isa_BP3D_4.0_obj_99.zip` | 142.717.267 | `ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793` |
+| `bp3d/partof_BP3D_4.0_obj_99.zip` | 64.785.437 | `1fba9424c85fafa28ccebf939fd4a6b36cce216f51ae5936f790b0419cccee11` |
+| `hra/3d-vh-f-fallopian-tube-l.glb` | 336.732 | `34817c498e038b599b338f8a35e6c1b3cbda576255c4f2ecca6d9efdebac6c15` |
+| `hra/3d-vh-f-fallopian-tube-r.glb` | 327.504 | `eec911de07307d1a27cfe27c939e3f3562590e5c419e27decaf3b1d7b13ab038` |
+| `hra/3d-vh-f-ovary-l.glb` | 9.000 | `defd5cdc4b053b4e92193c5864bab2abae1807864ffde8bde7a7cb57f4736609` |
+| `hra/3d-vh-f-ovary-r.glb` | 8.756 | `381df741bf3d2511716e68db3ff70d94c0eda770d28a503af2d9fcb7b65113f8` |
+| `hra/3d-vh-f-pelvis.glb` | 1.593.612 | `6ef3436e42b7203afcdfa075e57098e97c4e1aaaec08cfdacf6300ba3d5a551d` |
+| `hra/3d-vh-f-uterus.glb` | 980.408 | `41014d2b222c2dbbe8d1cc38206b0099ce76d79659a9fdea9f28b8c7d669b864` |
+| `hra/3d-vh-m-pelvis.glb` | 1.348.340 | `5bfd2c34b62a7224796d50002bcdf9ded60ea11485a118351dfd1f19c6853e77` |
+| `iemap/ls_Hsapiens_Aa.vtk` | 116.598 | `5cd975d220a083b00974dc4359df1357794a3de55dc655975d7cd9615a5a3b2d` |
+| `iemap/ls_Hsapiens_Al.vtk` | 112.230 | `3fe81111311373545defe26581ab3d36de4f222cec4507ce1b8b7429078add7f` |
+| `iemap/ls_Hsapiens_Ant_Cup_Duct.vtk` | 24.610 | `37a482a45498a264b266895551d17d5fa5246cdc14af60014e79481cdb687443` |
+| `iemap/ls_Hsapiens_Ant_Cup_Ut.vtk` | 21.666 | `5fe309b89c3e249a64eb5d827d2cf0475644be92ff9b8022bde4621c35e873ab` |
+| `iemap/ls_Hsapiens_Ant_Cup_Wall.vtk` | 62.005 | `5f57b0f5ee41db82835c4ced34694aeda11d39a8e1a86e5f3a50d393c835eeb6` |
+| `iemap/ls_Hsapiens_Ap.vtk` | 83.894 | `6962851bba7fc5a9f80f6a665e5756a09a99ba45eed17208161502578f6e9e21` |
+| `iemap/ls_Hsapiens_CCa.vtk` | 184.646 | `175da1356f0f6cb034e4c0f1890013f8de5dbde4d365f65b6be7c31bbe6d3e98` |
+| `iemap/ls_Hsapiens_CCp.vtk` | 129.846 | `afe8dbdb018a6bc2be25f091a64724d9f105cbe4d46adc71d0b7633334e01db8` |
+| `iemap/ls_Hsapiens_Lat_Cup_Duct.vtk` | 4.863 | `9b7a5cf2b3b207958ace3bc61fed288189ff8527759b374401a5b4c28e13b2d6` |
+| `iemap/ls_Hsapiens_Lat_Cup_Ut.vtk` | 3.246 | `56b7214ed10487ea6fa02f085b7741b472f79bbe8c8b3bfd63a1db379b7a702f` |
+| `iemap/ls_Hsapiens_Lat_Cup_Wall.vtk` | 58.085 | `b8222225512d485f374c44c6d2dfa19a3e59b002ee310edae9a46f5fe68a28c3` |
+| `iemap/ls_Hsapiens_Post_Cup_Duct.vtk` | 15.458 | `21cbeaf689f93c7a792ce1335f81df3ff29064ba70945cffc807e032b2929e6a` |
+| `iemap/ls_Hsapiens_Post_Cup_Ut.vtk` | 7.777 | `2f7a6f6dc2b607cb9f90c1d09c7497e6b59b131154badd40102ed8b2a6a639b1` |
+| `iemap/ls_Hsapiens_Post_Cup_Wall.vtk` | 46.195 | `73d6da5b61c8cc60ff6ef06dc214de5c1acbcc91900c30687d33acdb274ef3c2` |
+| `iemap/ls_Hsapiens_SC.vtk` | 116.374 | `159818fd2d511e7a646955edfcd8495f84060f1b7b502d7c047c30139ece8f64` |
+| `iemap/ls_Hsapiens_Sa.vtk` | 278.102 | `e9ceca62d1e0cce89e7daf8d3a76872313ac566eb93222f70790ac1b5c2d0538` |
+| `iemap/ls_Hsapiens_Sl.vtk` | 203.846 | `14219b72ab4b9df3f9b9750f89ca7e8b88aad9aa74cf6d111eb800463f02ffaa` |
+| `iemap/ls_Hsapiens_Sp.vtk` | 327.495 | `bc71028c27c970180139a44271522788a8d126cec8b92ff5aa991be62f173a8f` |
+| `iemap/ls_Hsapiens_UCp.vtk` | 225.750 | `9a1c85a8e81dfee64ab4b48b59cfb0d1e702cd4b6b62a28d9e0056be5a5376b5` |
+| `iemap/ls_Hsapiens_utricle.vtk` | 247.526 | `f1afbe3ebbce3b608f2d252db99f209704b95207e9c49c66e64b307bd8cd1309` |
+| `iemap/mesh_david_cochlea.vtk` | 437.591 | `23d3e23a770afe047261c133f6b00713c30a6edd28d47004238aa02ba977abc3` |
+| `iemap/mesh_david_sacculus.vtk` | 99.238 | `ec8ea3fdc7c1d23f055b82a108e3780df9cb48cafdc1609e83aea95bc4824434` |
+| `iemap/segT2_th1.07_Otsu.vtk` | 951.962 | `81abfde4b40ba2791e19769a364e409fe1ddf575c44529a390fc09f60a1258c6` |
+| `iemap/seg_coch_inner_cupula.vtk` | 141.686 | `aef4095ea276ece9dc6a6cdaf428d49b25377dc88f10bf5179c0e3f37f3dfb02` |
+| `iemap/seg_coch_inner_scala_tympani.vtk` | 669.545 | `f6e991653b075a73972ee65957dc86279a9ff921010d590c30f827779290204d` |
+| `iemap/seg_coch_inner_scala_vestibuli.vtk` | 605.929 | `742e3750f14d0e959d62027307a001b7b0cfe30482df8e0e050007f2e05174b5` |
+| `iemap/seg_coch_outer_T2.vtk` | 1.408.186 | `e5fc22c5a1859e1fa4ed1e6200819d658eac41ab6d671f7155453c4271788744` |
+
+Ara çıktılar (`ham/eksik-yapilar/disa-aktarim/`, `python3 -I veri-hatti/ek-aktar.py`):
+
+| Dosya | Boyut (bayt) | sha256 |
+|---|---|---|
+| `ham/eksik-yapilar/disa-aktarim/duyu-bp3d.glb` | 1.087.516 | `b095e4baf1601ddbc4af042034ec607d9b2ad702d47798a627190476242f915e` |
+| `ham/eksik-yapilar/disa-aktarim/genital-hra.glb` | 1.590.944 | `7f510d1803833da29171d0fb7da2cea02ffa4ceccaffdd31333bc80fe8433358` |
+| `ham/eksik-yapilar/disa-aktarim/kulak-iemap.glb` | 4.572.624 | `a3044532dd93ab16e0431deb546c6dbbfd5b5f785d28e20e7bd36718fdd2703e` |
+| `ham/eksik-yapilar/disa-aktarim/sindirim-bp3d.glb` | 274.284 | `dc9ed650ef413539e93bd9d68dc6a211c6c724bffa741c5f636404988bc3b642` |
+
+| Model | Yapı | Ağ | Tekil üçgen | Yerleştirme ölçeği | Ortanca sapma (mm, iki yön) |
+|---|---|---|---|---|---|
+| sindirim-bp3d | 1 | 1 | 8.172 | 1,014 | 1,48 ve 2,08 |
+| duyu-bp3d | 1 | 2 | 22.692 | 1 | 0,00 ve 0,00 |
+| genital-hra | 3 | 5 | 48.799 | 0,851 | 4,17 ve 4,02 |
+| kulak-iemap | 12 | 24 | 142.364 | 1,029 | 0,25 ve 0,25 |
+
+Sindirim modeli 7 Aralık 2026'da, Sigmoid colon nesnesi Rectum kaydına bağlandıktan sonra (`belgeler/KARARLAR.md`, 180) yeniden dışa aktarıldı; yapışma modeli iki alanın kayda bağlanmasından sonra (184) yeniden üretildi.
+
 ## Ara çıktı (depoya girmez)
 
 | Dosya | Boyut (bayt) | sha256 |
@@ -80,14 +145,13 @@ Part 1, 4 ve 5'in elde yalnız 2020 tarihli 2.06 sürümü vardır. Bu kopyalar 
 | `ham/z-anatomy/disa-aktarim/sinir.glb` | 7.950.464 | `7d929269a29a6dbfeca3a2a2f113a0da1fcf963a29f3ca47b948d9398639b421` |
 | `ham/z-anatomy/disa-aktarim/beyin.glb` | 11.795.384 | `3f7c8235f96c9471a5cdc82b75b510f0f446564840e31e5249b76f04255b20eb` |
 | `ham/z-anatomy/disa-aktarim/solunum.glb` | 4.667.516 | `ebb69231b8a07d6f4330d3c55d7775694f9db567572e3129d60db7b1e2fb9559` |
-| `ham/z-anatomy/disa-aktarim/sindirim.glb` | 6.574.540 | `54fc9207e2d9a2c6f3ad6264fa493ba6903d81eaa84e27816f4f61812bbb7f6e` |
+| `ham/z-anatomy/disa-aktarim/sindirim.glb` | 6.574.512 | `2029ab352f916f941b663d3467aa3ad6fe45e4fb091cdb1442a3e3b71ae4f02c` |
 | `ham/z-anatomy/disa-aktarim/urogenital.glb` | 258.032 | `b5e783cf86f4c2883be294eb668349698bde6b62e27c9789efef3d3ec68d3902` |
 | `ham/z-anatomy/disa-aktarim/bobrek-nc.glb` | 191.096 | `b66c3b6945308a51bcf10e0bd5708d967387f424e47e2b4fee5daf2847d8de74` |
 | `ham/z-anatomy/disa-aktarim/endokrin.glb` | 263.728 | `8bff1e820f1bc7f9debc6e99189f42d2b33682d691f69d1ce94f11dd6252daa5` |
 | `ham/z-anatomy/disa-aktarim/duyu.glb` | 2.685.704 | `ea162c981c3fa9dc26482e2e2925c2db3d21be61b2c03bac091c95cd8373515f` |
-| `ham/z-anatomy/disa-aktarim/ic-kulak-nc.glb` | 340.192 | `2e54b424b53b016b1abd350c579533851782bdabe09871b900f7796b84dd8a89` |
 | `ham/z-anatomy/envanter/yapisma.json` | 156.344 | `b8e8a2ea84fb85c63ae7c27623071d8306eaee378afe1f45bdec91622f1e2f90` |
-| `ham/z-anatomy/disa-aktarim/yapisma.glb` | 1.189.116 | `a653baf71b341742d12619008cc66c43d76cb903fff25012e966c3417dfc92bf` |
+| `ham/z-anatomy/disa-aktarim/yapisma.glb` | 1.194.712 | `032399533283497931e4c415127bd6b8c7b2f9729196c2023156f61244c44ec1` |
 | `ham/z-anatomy/envanter/isaretler.json` | 1.061.973 | `d71ee155021c9a679376b1dc8ef9bb9d605753c52d97584459b11f31a6084d07` |
 
 Dışa aktarım raporları:
@@ -107,7 +171,6 @@ Dışa aktarım raporları:
 | bobrek-nc | 2 | 4 | 8.016 | 8.016 | 0 |
 | endokrin | 7 | 10 | 11.308 | 11.052 | 2 |
 | duyu | 16 | 32 | 158.450 | 120.025 | 14 |
-| ic-kulak-nc | 2 | 4 | 29.496 | 14.748 | 2 |
 
 İskelet, dışa aktarım betiği genelleştirildikten sonra (6 Aralık 2026) yeniden üretildi: ara dosyanın ikili bölümü ve yayınlanan iki dosya öncekiyle bayt bayt aynıdır; ara dosyanın özeti yalnız içindeki ağ verisi adları değiştiği için farklıdır.
 
@@ -115,7 +178,7 @@ Dolaşım modelinin kaynağı 649 eğri ve 22 ağ nesnesidir; eğriler betiğin 
 
 Sinir modelinin kaynağı 246 eğri (sinirler) ve 119 ağ nesnesidir; eğriler betiğin varsayılan çözünürlüğüyle ağa çevrildi. Doku sınıflarının geçtiği ağ sayısı (bir ağ birden çok sınıf taşıyabilir): `sinir` 259, `cekirdek` 60, `beyincik` 31, `bos` 6, `arter` 2, `beyin` 2, `kikirdak` 2, `fasya` 1. Bir nesnenin malzemesi düzeltildi: `Hypoglossal nerve (XII).r` kaynakta kemik malzemesi taşır, `sinir` sınıfına yazıldı (`belgeler/KARARLAR.md`, 124. karar). Dışa aktarım bir uyarı verdi: `nervus_vagus_sag` sağ yan olarak işaretli, ağının ortası ise x=0,0203'tedir. Ağ boyundan karna iner (y 1,576 ile 1,105 arası) ve yemek borusunun arkasından mideye doğru orta hattın soluna geçer (x -0,0290 ile 0,0695 arası); boydaki bölümü sağdadır. Sol vagusun ağı göğüste biter (y 1,346'ya kadar) ve hep soldadır. Yanlar ters değildir. Beyin modelinde ağların çoğu iki sınıf birden taşır (`beyin` ve `beyin-ic` malzemeli yüzler aynı ağda); sınıfların geçtiği ağ sayısı: `beyin` 114, `beyin-ic` 109, `beyaz-cevher` 31. Uyarı yoktur.
 
-İç organ ve duyu organı modelleri (solunum, sindirim, urogenital, bobrek-nc, endokrin, duyu, ic-kulak-nc) 7 Aralık 2026'da aynı kaynak dosyadan dışa aktarıldı; hiçbiri uyarı vermedi. Bu modellerde eğri yalnız solunumdadır: bronşlar kaynakta eğri olarak çizilmiştir ve betiğin varsayılan çözünürlüğüyle ağa çevrildi; trakea ağdır. Doku sınıflarının geçtiği ağ sayısı: solunumda `bronz` 29, `kikirdak` 12, `bag` 8, `akciger` 5, `fasya` 1, `mukoza` 1; sindirimde `bez` 15, `organ` 9, `bagirsak` 8, `mukoza` 8, `bag` 5, `periton` 3, `safra` 2; ürogenitalde `kanal` 7, `bez` 5, `mukoza` 5, `organ` 1; `bobrek-nc` dosyasında `kanal` 2, `organ` 2; endokrinde `bez` 10; duyu organlarında `kornea` 8, `mukoza` 8, `bag` 6, `iris` 4, `bez` 2, `goz` 2, `kikirdak` 2; `ic-kulak-nc` dosyasında `kemik` 4. Malzemesi düzeltilen nesneler (`belgeler/KARARLAR.md`, 138. karar): endokrinde Adenohypophysis, Neurohypophysis ve Pineal gland kaynakta beyin çekirdeklerinin malzemesini taşır, `bez` sınıfına; duyu organlarında Zonular fibres'in iki yanı kaynakta kas malzemesi taşır, `bag` sınıfına yazıldı.
+İç organ ve duyu organı modelleri (solunum, sindirim, urogenital, bobrek-nc, endokrin, duyu; o gün ayrıca ic-kulak-nc, sonradan kaldırıldı) 7 Aralık 2026'da aynı kaynak dosyadan dışa aktarıldı; hiçbiri uyarı vermedi. Bu modellerde eğri yalnız solunumdadır: bronşlar kaynakta eğri olarak çizilmiştir ve betiğin varsayılan çözünürlüğüyle ağa çevrildi; trakea ağdır. Doku sınıflarının geçtiği ağ sayısı: solunumda `bronz` 29, `kikirdak` 12, `bag` 8, `akciger` 5, `fasya` 1, `mukoza` 1; sindirimde `bez` 15, `organ` 9, `bagirsak` 8, `mukoza` 8, `bag` 5, `periton` 3, `safra` 2; ürogenitalde `kanal` 7, `bez` 5, `mukoza` 5, `organ` 1; `bobrek-nc` dosyasında `kanal` 2, `organ` 2; endokrinde `bez` 10; duyu organlarında `kornea` 8, `mukoza` 8, `bag` 6, `iris` 4, `bez` 2, `goz` 2, `kikirdak` 2. Malzemesi düzeltilen nesneler (`belgeler/KARARLAR.md`, 138. karar): endokrinde Adenohypophysis, Neurohypophysis ve Pineal gland kaynakta beyin çekirdeklerinin malzemesini taşır, `bez` sınıfına; duyu organlarında Zonular fibres'in iki yanı kaynakta kas malzemesi taşır, `bag` sınıfına yazıldı.
 
 Kas yapışma alanları (`yapisma`) 7 Aralık 2026'da aynı kaynak dosyadan, kendi betiğiyle (`veri-hatti/yapisma-aktar.py`) aktarıldı (`belgeler/VERI-HATTI.md`, "Yapışma alanları"; `belgeler/KARARLAR.md`, 154-157). Kaynaktaki "2: Muscular insertions" koleksiyonunda 705 alan nesnesi vardır. Eşleme tablosunda (`veri-hatti/esleme/yapisma-esleme.csv`) 728 satır durur: 677 alan alındı, kaynakta tek yanı olan 23 alanın öbür yanı aynalandı, 28 alan nesnesi gerekçesiyle dışarıda kaldı. Modelde 700 ağ vardır; bunların 349'u eşinin ağını aynalanarak paylaşır, paylaşılan ağlar bir kez sayılınca 37.923 üçgen eder. Alanlar kemik yüzeyinden 0,6 mm kaldırıldı. İki alanın yüzleri kemiğe doğru çevrildi (`gluteus_medius_muscle_e_sol`, `tibialis_posterior_muscle_o_sag`). Betik, kemiğinden 3 mm'den uzak duran altı alan için (iki yanda) uyarı verdi:
 
@@ -161,8 +224,8 @@ Kemik işaretleri 7 Aralık 2026'da aynı kaynak dosyadan, kendi betiğiyle (`ve
 | `site/modeller/beyin-ayrintili.glb` | 2.013.312 | `c8d29786d7f88a819696f75ca6aa11787da01e1a62e858773f13b2979d69ee53` |
 | `site/modeller/solunum-hafif.glb` | 291.956 | `359da461dff247b6e2343065719044a1fd1a7b4e90c7e3e60336601f1e8b5364` |
 | `site/modeller/solunum-ayrintili.glb` | 506.492 | `1c098e5894d67ee24be342446eead679f5ae9ece2d5a828667b3aed3dce6620d` |
-| `site/modeller/sindirim-hafif.glb` | 364.372 | `f8f009d62dd537f5410c5d9785623a83d4e3515f3bbbe292dfbe7f1ace4e8b88` |
-| `site/modeller/sindirim-ayrintili.glb` | 647.832 | `02c8dea061f63fbc2b2e5a82c6276c9ed4e5fec38eb94025b2a8e283dabde441` |
+| `site/modeller/sindirim-hafif.glb` | 364.360 | `05ad5bf7697b2194df3632016381cedb109c3ac72a6c2e2f8854a1eaadf17557` |
+| `site/modeller/sindirim-ayrintili.glb` | 647.836 | `f8299a857c1b1cc867f17af117fdccb14672919282454c0b5c23bd1fdc37f8bb` |
 | `site/modeller/urogenital-hafif.glb` | 47.008 | `0bec0f612816cf979b2bdeef2cfd429373ace0ee76138d8708399bfcc59a9a88` |
 | `site/modeller/urogenital-ayrintili.glb` | 69.340 | `3595a84b3e5772a25b53d262de4e51cf216dad450e8167ce73f4db55107792ff` |
 | `site/modeller/bobrek-nc-hafif.glb` | 33.456 | `6ad2aa0c1a0c112adb405b7efa8d99c0585b64d52f5e5809e3b8149b7d385c7f` |
@@ -171,15 +234,21 @@ Kemik işaretleri 7 Aralık 2026'da aynı kaynak dosyadan, kendi betiğiyle (`ve
 | `site/modeller/endokrin-ayrintili.glb` | 63.728 | `c957068c2d8050ed33ccf3683c0cb878ad268052d78889c52873c53dc00f7a7c` |
 | `site/modeller/duyu-hafif.glb` | 159.728 | `eec60d1fe1537ef8295c381ab86163c7edc34823ee0e0fddab102851d3746c98` |
 | `site/modeller/duyu-ayrintili.glb` | 281.672 | `b141254503951ee65e0ae9e3ad9db329174eff0fe012bc94226bf6e1f99da56d` |
-| `site/modeller/ic-kulak-nc-hafif.glb` | 48.152 | `9cce4495d450823037147e825adf8720528521559fe874cb924e780d971268a1` |
-| `site/modeller/ic-kulak-nc-ayrintili.glb` | 78.648 | `38c9a3efae2c65dc078aa36df1c78fbb3651c1a40b3c1d7b1549d5dd294b6d1f` |
-| `site/modeller/yapisma-hafif.glb` | 518.984 | `c286ec1c0cee094ce7e34df75112d7c0cd52005dcc7552b79cc8242545eb169d` |
-| `site/modeller/yapisma-ayrintili.glb` | 518.984 | `c286ec1c0cee094ce7e34df75112d7c0cd52005dcc7552b79cc8242545eb169d` |
-| `site/veri/yapisma.json` | 94.206 | `097e4ee8d938baae14cb97458828492257028f6f9e3f4361fcf227462f5c3c41` |
+| `site/modeller/yapisma-hafif.glb` | 522.280 | `9e1c17b623b60c3c7533f227d25c442c8cb7a708cba30663e097e1dea92e481b` |
+| `site/modeller/yapisma-ayrintili.glb` | 522.280 | `9e1c17b623b60c3c7533f227d25c442c8cb7a708cba30663e097e1dea92e481b` |
+| `site/modeller/sindirim-bp3d-hafif.glb` | 24.144 | `caef8a6c559e422cb0751ee7484500a6ad56c36df1182d844673c5b5274170bd` |
+| `site/modeller/sindirim-bp3d-ayrintili.glb` | 42.464 | `c40aa00b3a77db7c3a0f5da37d69dcd1907d9f91f9e204c964a31e4dd65a1703` |
+| `site/modeller/duyu-bp3d-hafif.glb` | 90.644 | `d516d07cf8d0f11ceef6db2ab2a7c7dd52598a3b87e68eb2c29513aecd0bcdf9` |
+| `site/modeller/duyu-bp3d-ayrintili.glb` | 105.492 | `85cc9307fbc24072026999a3785c679132b3e67201f8244b10a06aa6b028e369` |
+| `site/modeller/genital-hra-hafif.glb` | 60.920 | `baa2cff7ec669b75f0b7fffb7daf86cd9da6b263cdae2d66775e697f4ac711d8` |
+| `site/modeller/genital-hra-ayrintili.glb` | 111.584 | `535442a2d1592e9f11210f488bdbb3e49753e16b48471ce09a738e75c904a7fa` |
+| `site/modeller/kulak-iemap-hafif.glb` | 110.220 | `4a5a4029b443372b9a9ad77c7e7e07f110a322df8b122d63664f7ba3dd8b2b89` |
+| `site/modeller/kulak-iemap-ayrintili.glb` | 260.500 | `2390f11ff6bfcecc79806f081f4ec144c93ec6372be250910f66986aab65cbf2` |
+| `site/veri/yapisma.json` | 94.924 | `a0ac3a0d1975b554a06c5e89929aeebdcc416ce7eabec906495c3caa74ac348b` |
 | `site/veri/isaretler.json` | 92.895 | `548fc1bc908b795b5d9f9052a6f705ef641eaecc608231d3221df1084ea17623` |
-| `site/veri/kartlar.json` | 101.508 | `ad9fdbb7745fa1d56343a6eee7b60b8249c05d6287858f2184748b1433096758` |
+| `site/veri/kartlar.json` | 103.863 | `67048b22736df4e7564bc8d7ce98fdb407b3c9b61b5f9ed235b2574ed03837f6` |
 
-`bobrek-nc` ve `ic-kulak-nc` ile başlayan dosyalar ticari olmayan lisanslı parçaları taşır (`LISANSLAR.md`, 2. ve 3. bölüm).
+`bobrek-nc` ile başlayan dosyalar ticari olmayan lisanslı parçaları taşır (`LISANSLAR.md`, 2. ve 3. bölüm). Adı `-bp3d`, `-hra` ve `-iemap` ile biten dosyalar ek kaynaklardandır (CC BY 4.0; aşağıda "Ek kaynaklar"). Önceki `ic-kulak-nc` dosyaları 7 Aralık 2026'da kaldırıldı (`belgeler/KARARLAR.md`, 175).
 
 Kart dosyasının kas kartları simülatör dosyalarından üretilir (`veri-hatti/kas-kartlari.mjs`); dosyada elle yazılan kart da durabileceği için özeti yalnız bu üretimin anındaki hâlini gösterir.
 
@@ -195,15 +264,17 @@ Latince ve İngilizce adlar FIPAT'ın TA2 belgesinden satır satır okunarak `ve
 |---|---|---|---|---|
 | iskelet | 175 | 87 | 4 terimde 7 satır (parantez 6, yazım 1) | yok |
 | eklem | 252 | 229 | 6 terimde 8 satır (yazım 8) | 1 satır |
-| kas | 444 | 444 | 29 terimde 32 satır (yazım 26, eş anlamlı 4, parantez 2) | 7 satır |
+| kas | 448 | 448 | 29 terimde 32 satır (yazım 26, eş anlamlı 4, parantez 2) | 7 satır |
 | dolasim | 422 | 422 | 44 terimde 45 satır (yazım 37, eş anlamlı 6, parantez 2) | 2 satır |
 | lenf | 148 | 148 | 26 terimde 27 satır (yazım 26, eş anlamlı 1) | 2 satır |
 | sinir (sinir ve beyin modelleri) | 350 | 350 | 18 terimde 30 satır (parantez 24, yazım 6) | 1 satır |
 | solunum | 65 | 65 | 23 terimde 44 satır (parantez 33, yazım 11) | yok |
-| sindirim | 56 | 56 | 9 terimde 17 satır (parantez 16, yazım 1) | yok |
-| urogenital (urogenital ve bobrek-nc modelleri) | 20 | 20 | yok | yok |
+| sindirim | 58 | 58 | 9 terimde 17 satır (parantez 16, yazım 1) | yok |
+| urogenital (urogenital, bobrek-nc ve genital-hra modelleri) | 25 | 25 | yok | yok |
 | endokrin | 10 | 10 | yok | yok |
-| duyu (duyu ve ic-kulak-nc modelleri) | 28 | 28 | yok | yok |
+| duyu (duyu, duyu-bp3d ve kulak-iemap modelleri) | 44 | 44 | yok | yok |
+
+**Eksik yapıların terimleri** (7 Aralık 2026): 38 terim (Part 2'den 4, Part 3'ten 8, Part 5'ten 26) iki bağımsız okumayla geçirildi; iki okuma 40 satırın hepsinde aynıydı (okumalar `ham/ta2/okuma/eksik-p2`, `eksik-p3`, `eksik-p5`). Part 5 için Errata 2.07 (PDF sayfaları 22-25) tarandı; bu kimliklerin hiçbiri düzeltilmemiş.
 
 **Okumalar.** Eklemlerde 229, dolaşımda 422 terimin her satırı iki bağımsız okumayla geçirildi; iki okuma her terimde aynıydı. Lenfte 148 terimin 147'si iki okumayla geçirildi (146'sı Part 4'ten, 2853 Part 3'ten) ve iki okuma her terimde aynıydı. Kalan başlık satırı 5150 (Organa lymphoidea primaria) sonradan gerekti ve tek okuyucuyla görüntüden okundu (okuma klasöründeki `ek.csv`; `belgeler/VERI-HATTI.md`, terim hattı 3. adım). Part 4 okumasında 5151 (Medullae rubrae ossium) da okundu; hiçbir kayda bağlı değildir. Sinir sisteminde 350 terimin her satırı Part 5'ten iki bağımsız okumayla geçirildi; iki okuma yalnız 5491'deki kesme işaretinde ayrıştı ve görüntüye bakılarak belgedeki kıvrık biçimle (’) karara bağlandı (`belgeler/KARARLAR.md`, 121. karar). İç organlarda ve duyu organlarında 183 terimin her satırı iki bağımsız okumayla geçirildi (Part 2'den 20, Part 3'ten 124, Part 4'ten 10, Part 5'ten 29); iki okuma her terimde aynıydı. Stoma (2774, Part 3) ve Corpus ciliare (6765, Part 5) sonradan gerekti ve tek okuyucuyla görüntüden okundu (okuma klasörlerindeki `ek.csv`). Okunan terimlerden altısı hiçbir yapı kaydına bağlı değildir (aşağıda). Okuma dosyaları `ham/ta2/okuma/ic-organ/` altındadır (`belgeler/KARARLAR.md`, 140. karar).
 

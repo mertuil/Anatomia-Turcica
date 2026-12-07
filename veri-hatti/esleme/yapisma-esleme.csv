@@ -37,8 +37,8 @@ Anconeus muscle.ol,al,anconeus_muscle_o_sol,anconeus,origo,sol,humerus,Humerus.l
 Anconeus muscle.or,al,anconeus_muscle_o_sag,anconeus,origo,sag,humerus,Humerus.r,
 Anterior belly of digastric muscle.el,al,anterior_belly_of_digastric_muscle_e_sol,venter_anterior_musculi_digastrici,insersiyo,sol,mandibula,Mandible,
 Anterior belly of digastric muscle.er,al,anterior_belly_of_digastric_muscle_e_sag,venter_anterior_musculi_digastrici,insersiyo,sag,mandibula,Mandible,
-Articularis genus muscle.ol,disarida,articularis_genus_muscle_o_sol,,origo,sol,femur,Femur.l,Musculus articularis genus (TA2 2625) için kayıt yok; kaynakta kasın kendi ağı da yok
-Articularis genus muscle.or,disarida,articularis_genus_muscle_o_sag,,origo,sag,femur,Femur.r,Musculus articularis genus (TA2 2625) için kayıt yok; kaynakta kasın kendi ağı da yok
+Articularis genus muscle.ol,al,articularis_genus_muscle_o_sol,articularis_genus,origo,sol,femur,Femur.l,"kaynakta kasın kendi ağı yok; ağsız kayıt (belgeler/KARARLAR.md, 178)"
+Articularis genus muscle.or,al,articularis_genus_muscle_o_sag,articularis_genus,origo,sag,femur,Femur.r,"kaynakta kasın kendi ağı yok; ağsız kayıt (belgeler/KARARLAR.md, 178)"
 Ascending part of trapezius muscle.el,disarida,ascending_part_of_trapezius_muscle_e_sol,pars_ascendens_musculi_trapezii,insersiyo,sol,os_occipitale,Occipital bone,"kaynakta trapezius bölümlerinin alanları karışık: bu bölümün alanları os occipitale ve clavicula'da (pars descendens'in yerleri), origo ve insersiyo da ters"
 Ascending part of trapezius muscle.er,disarida,ascending_part_of_trapezius_muscle_e_sag,pars_ascendens_musculi_trapezii,insersiyo,sag,os_occipitale,Occipital bone,"kaynakta trapezius bölümlerinin alanları karışık: bu bölümün alanları os occipitale ve clavicula'da (pars descendens'in yerleri), origo ve insersiyo da ters"
 Ascending part of trapezius muscle.ol,disarida,ascending_part_of_trapezius_muscle_o_sol,pars_ascendens_musculi_trapezii,origo,sol,clavicula,Clavicle.l,"kaynakta trapezius bölümlerinin alanları karışık: bu bölümün alanları os occipitale ve clavicula'da (pars descendens'in yerleri), origo ve insersiyo da ters"
@@ -467,10 +467,10 @@ Orbicularis oris muscle.ol,al,orbicularis_oris_muscle_o_sol,orbicularis_oris,ori
 Orbicularis oris muscle.or,al,orbicularis_oris_muscle_o_sag,orbicularis_oris,origo,sag,mandibula,Mandible,
 Orbital part of orbicularis oculi.ol,al,orbital_part_of_orbicularis_oculi_o_sol,pars_orbitalis_musculi_orbicularis_oculi,origo,sol,maxilla,Maxilla.l,
 Orbital part of orbicularis oculi.or,al,orbital_part_of_orbicularis_oculi_o_sag,pars_orbitalis_musculi_orbicularis_oculi,origo,sag,maxilla,Maxilla.r,
-Patellar ligament.el,disarida,patellar_ligament_e_sol,,insersiyo,sol,tibia,Tibia.l,Ligamentum patellae (TA2 2622) için kayıt yok; kaynakta bağın kendi ağı da yok
-Patellar ligament.er,disarida,patellar_ligament_e_sag,,insersiyo,sag,tibia,Tibia.r,Ligamentum patellae (TA2 2622) için kayıt yok; kaynakta bağın kendi ağı da yok
-Patellar ligament.ol,disarida,patellar_ligament_o_sol,,origo,sol,patella,Patella.l,Ligamentum patellae (TA2 2622) için kayıt yok; kaynakta bağın kendi ağı da yok
-Patellar ligament.or,disarida,patellar_ligament_o_sag,,origo,sag,patella,Patella.r,Ligamentum patellae (TA2 2622) için kayıt yok; kaynakta bağın kendi ağı da yok
+Patellar ligament.el,al,patellar_ligament_e_sol,ligamentum_patellae,tutunma,sol,tibia,Tibia.l,"bağ: origo ve insersiyo ayrımı yok. Kaynakta bağın kendi ağı yok; ağsız kayıt (belgeler/KARARLAR.md, 174)"
+Patellar ligament.er,al,patellar_ligament_e_sag,ligamentum_patellae,tutunma,sag,tibia,Tibia.r,"bağ: origo ve insersiyo ayrımı yok. Kaynakta bağın kendi ağı yok; ağsız kayıt (belgeler/KARARLAR.md, 174)"
+Patellar ligament.ol,al,patellar_ligament_o_sol,ligamentum_patellae,tutunma,sol,patella,Patella.l,"bağ: origo ve insersiyo ayrımı yok. Kaynakta bağın kendi ağı yok; ağsız kayıt (belgeler/KARARLAR.md, 174)"
+Patellar ligament.or,al,patellar_ligament_o_sag,ligamentum_patellae,tutunma,sag,patella,Patella.r,"bağ: origo ve insersiyo ayrımı yok. Kaynakta bağın kendi ağı yok; ağsız kayıt (belgeler/KARARLAR.md, 174)"
 Pectineus muscle.el,al,pectineus_muscle_e_sag,pectineus,insersiyo,sag,femur,Femur.r,kaynakta yan soneki ters; yanı konumundan alındı
 Pectineus muscle.el,aynala,pectineus_muscle_e_sol,pectineus,insersiyo,sol,femur,Femur.l,kaynakta yalnız öbür yanı var; o alanın orta düzleme göre aynası
 Pectineus muscle.ol,al,pectineus_muscle_o_sol,pectineus,origo,sol,os_coxae,Hip bone.l,

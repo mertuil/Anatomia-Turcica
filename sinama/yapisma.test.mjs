@@ -167,7 +167,11 @@ test('üst üye kasları origo ve insersiyo alanlarını gösterir', () => {
 });
 
 test('alt üye kasları origo ve insersiyo alanlarını gösterir', () => {
-  assert.deepEqual(ozet('quadriceps_femoris'), { origo: ['os_coxae', 'femur'], insersiyo: ['patella'] });
+  // Ligamentum patellae TA2'de m. quadriceps femoris'in altındadır; alanları kasın kartında da görünür.
+  assert.deepEqual(ozet('quadriceps_femoris'), { origo: ['os_coxae', 'femur'], insersiyo: ['patella'], tutunma: ['tibia', 'patella'] });
+  assert.deepEqual(ozet('articularis_genus'), { origo: ['femur'] });
+  // M. psoas minor iliopsoas'ın altındadır ama trochanter minor'deki ortak insersiyoya katılmaz.
+  assert.deepEqual(ozet('psoas_minor'), {});
   assert.deepEqual(ozet('gastrocnemius', 'sag'), { origo: ['femur'], insersiyo: ['calcaneus'] });
   assert.deepEqual(ozet('tibialis_anterior'), { origo: ['tibia'], insersiyo: ['os_metatarsi_1', 'os_cuneiforme_mediale'] });
 });

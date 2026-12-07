@@ -39,12 +39,14 @@
  *   id: string, ta2: number | null, tur: string, sistem: string, bolge?: string, altBolge?: string,
  *   ust?: string | null, taraf: 'cift' | 'tek', ad?: { la: string, en: string },
  *   esanlam?: { la?: string[], en?: string[] }, degisken?: boolean, cinsiyet?: 'erkek' | 'kadin',
- *   model?: ModelEslemesi, denetlendi: boolean
+ *   model?: ModelEslemesi, agsiz?: boolean, denetlendi: boolean
  * }} TemelYapi
  *   degisken: TA2'nin her bireyde bulunmayan yapı olarak işaretlediği terim (belgede parantez içinde).
  *   cinsiyet: TA2'nin yalnız erkekte (♂) ya da yalnız kadında (♀) bulunan yapı olarak işaretlediği terim.
  *   Modeli olmayan kayıt ya bir başlıktır (tur: grup) ya da bölümleri ayrı modellenmiş bir yapıdır
  *   (Musculus biceps brachii: iki başı ayrı ağdır); ikisi de altındaki kayıtların ağlarını kapsar.
+ *   agsiz: yapının hiçbir modelde ağı yoktur; kayıt kartı ve adı için açılmıştır (KARARLAR.md, 174
+ *   ve 178). Sahnede gösterilmez, quizde sorulmaz; aramada ve kartta çıkar.
  */
 
 /**
@@ -73,7 +75,7 @@
  *   ad: { la: string, kisa?: string, tr?: string, en?: string },
  *   esanlam?: { la?: string[], tr?: string[], en?: string[] },
  *   model?: ModelEslemesi, kart?: Kart, kalip?: string, yakinTa2?: number, degisken?: boolean,
- *   cinsiyet?: 'erkek' | 'kadin',
+ *   cinsiyet?: 'erkek' | 'kadin', agsiz?: boolean,
  *   adYayinda: boolean, trOnayli: boolean, kitle?: string[], not?: string
  * }} Yapi
  */
@@ -196,6 +198,7 @@ export function yapilariBirlestir(temel, adDosyasi = null, kartlar = null) {
     if (t.model) y.model = { dosya: t.model.dosya, aglar: t.model.aglar.slice() };
     if (t.degisken === true) y.degisken = true;
     if (t.cinsiyet) y.cinsiyet = t.cinsiyet;
+    if (t.agsiz === true) y.agsiz = true;
     if (kurulmus) {
       y.kalip = a?.kalip;
       if (a?.yakinTa2) y.yakinTa2 = a.yakinTa2;

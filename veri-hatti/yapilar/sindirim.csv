@@ -29,11 +29,11 @@ appendix_vermiformis,2976,organ-bolumu,sindirim,govde,karin,intestinum_crassum,t
 colon_ascendens,2982,organ-bolumu,sindirim,govde,karin,colon,tek,sindirim
 colon_transversum,2984,organ-bolumu,sindirim,govde,karin,colon,tek,sindirim
 colon_descendens,2986,organ-bolumu,sindirim,govde,karin,colon,tek,sindirim
-colon_sigmoideum,2987,organ-bolumu,sindirim,govde,pelvis,colon,tek,sindirim
 taeniae_coli,2993,grup,sindirim,govde,karin,colon,tek,
 taenia_mesocolica,2994,organ-bolumu,sindirim,govde,karin,taeniae_coli,tek,sindirim
 taenia_omentalis,2995,organ-bolumu,sindirim,govde,karin,taeniae_coli,tek,sindirim
 taenia_libera,2996,organ-bolumu,sindirim,govde,karin,taeniae_coli,tek,sindirim
+rectum,2998,organ-bolumu,sindirim,govde,pelvis,intestinum_crassum,tek,sindirim
 hepar,3023,organ,sindirim,govde,karin,systema_digestorium,tek,sindirim
 segmentum_posterius_laterale_sinistrum_hepatis,3068,organ-bolumu,sindirim,govde,karin,hepar,tek,sindirim
 segmentum_anterius_laterale_sinistrum_hepatis,3069,organ-bolumu,sindirim,govde,karin,hepar,tek,sindirim

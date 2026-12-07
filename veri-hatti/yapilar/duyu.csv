@@ -24,6 +24,3 @@ auris_externa,6862,organ-bolumu,duyu,bas,,auris,cift,
 membrana_tympanica,6870,zar,duyu,bas,,auris_externa,cift,duyu
 auris_media,6877,organ-bolumu,duyu,bas,,auris,cift,
 tuba_auditiva,6926,organ-bolumu,duyu,bas,,auris_media,cift,duyu
-auris_interna,6935,organ-bolumu,duyu,bas,,auris,cift,
-vestibulum,6942,organ-bolumu,duyu,bas,,auris_interna,cift,ic-kulak-nc
-cochlea,6964,organ-bolumu,duyu,bas,,auris_interna,cift,ic-kulak-nc

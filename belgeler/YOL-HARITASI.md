@@ -31,7 +31,7 @@ Faz şu durumda bitmiş sayılır:
 - Katman paneliyle sistemler ve alt katmanlar açılıp kapanıyor, saydamlıkları ayarlanıyor.
 - Telefonda ilk açılış 5 MB sınırının altında kalıyor; öbür sistemler istendiğinde yükleniyor. `YAYIN.md` içindeki boyut bütçesi aşılıyorsa seçenekleriyle sahibine bildirilmiş.
 - Her sistemin adları FIPAT belgesiyle karşılaştırılmış; farklar düzeltme tablosunda (46. karar).
-- Kaynağı ya da lisansı ayrı olan parçalar ayrı model dosyalarında ve atıflarıyla alınmış: beyin parçaları (52 ve 55. kararlar), ticari olmayan lisanslı iç kulak ve böbrek (54. karar). `LISANSLAR.md` 3. bölüm ve "Kaynaklar ve lisans" sayfası buna göre güncel.
+- Kaynağı ya da lisansı ayrı olan parçalar ayrı model dosyalarında ve atıflarıyla alınmış: beyin parçaları (52 ve 55. kararlar), ticari olmayan lisanslı böbrek (54. karar; iç kulak 7 Aralık 2026'da IE-Map'le değiştirildi, 175. karar); Z-Anatomy'de olmayan yapılar kaynak başına ayrı dosyalarda (179. karar). `LISANSLAR.md` 3. bölüm ve "Kaynaklar ve lisans" sayfası buna göre güncel.
 - Sınamalar ve veri doğrulaması geçiyor.
 
 ## 3. fazın iç sırası ve bitiş ölçütleri
@@ -67,7 +67,7 @@ Sıra, 2. fazdaki gibi her adımın sonunda sayfada görülür bir yenilik olaca
 
 Sahibinin bu faz için verdiği iki iş:
 - **Türkçe taslaklar.** Yerleşik Türkçe adı olan 179 yapıya taslak yazıldı; Türkçe taslak sayısı 354 oldu (`KARARLAR.md`, 160 ve 170). Taslaklar onay bekler; yalnız taslak görünümünde görünür.
-- **Eksik yapılar.** Z-Anatomy'de olmayan yapılar için açık kaynaklar araştırıldı (`KARARLAR.md`, 162 ve 171; rapor: `belgeler/EKSIK-YAPILAR.md`). Ileum, Rectum ve Corona ciliaris (BodyParts3D), kadın iç genital organları ve Caecum (HRA), yarım daire sistemi (IE-Map) ve Ligamentum patellae (SPL diz atlası) için lisansı uygun kaynak var; hiçbiri depoya alınmadı. Canalis analis, dış genital organlar, koku bölgesi ve lenf damarları için uygun kaynak bulunamadı. Hangi kaynakların alınacağı sahibinin kararını bekler (açık karar 47).
+- **Eksik yapılar.** Z-Anatomy'de olmayan yapılar için açık kaynaklar araştırıldı (`KARARLAR.md`, 162 ve 171; rapor: `belgeler/EKSIK-YAPILAR.md`). Ileum, Rectum ve Corona ciliaris (BodyParts3D), kadın iç genital organları ve Caecum (HRA), yarım daire sistemi (IE-Map) ve Ligamentum patellae (SPL diz atlası) için lisansı uygun kaynak var; hiçbiri depoya alınmadı. Canalis analis, dış genital organlar, koku bölgesi ve lenf damarları için uygun kaynak bulunamadı. Hangi kaynakların alınacağı sahibinin kararını bekler (açık karar 47). *Uygulandı (7 Aralık 2026; `KARARLAR.md`, 172-185):* Ileum, Corona ciliaris, kadın iç genital organları (ayrı alt katman) ve IE-Map'in iç kulağı modelde; ticari olmayan lisanslı iç kulak çıkarıldı; Z-Anatomy'nin "Sigmoid colon" ağı Rectum'a bağlandı; Ligamentum patellae, üç kas ve Colon sigmoideum ağsız kayıt olarak kartlarıyla aramada. Caecum açık soru (açık karar 50).
 
 Öbür kartların metni (5. adım) sahibinin metinleriyle koşut yürür.
 

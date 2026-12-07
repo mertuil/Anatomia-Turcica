@@ -45,6 +45,7 @@ Dosya elle düzenlenmez; `npm run uret` ile `veri-hatti/yapilar/*.csv` tablolar�
 | `ad` | hayır | TA2 terimi: `la` ve `en`. `ta2` boşsa bu alan yoktur (ad kalıpla kurulur ve `adlar.json` içinde durur). İngilizce ad TA2'nin Birleşik Krallık sütunudur |
 | `esanlam` | hayır | TA2 satırındaki eş anlamlılar: `la`, `en` listeleri. ABD yazımı farklıysa İngilizce listenin başındadır |
 | `degisken` | hayır | Yalnız `true` olarak yazılır: yapı her bireyde bulunmaz. TA2 böyle yapıların terimini parantez içinde verir (FIPAT'ta "(Musculus opponens digiti minimi pedis)"); üretim betiği parantezi atar ve bu alanı yazar. Kartta "Her bireyde bulunmaz" rozeti görünür |
+| `agsiz` | hayır | Yalnız `true` olarak yazılır: yapının hiçbir modelde ağı yoktur; kayıt kartı ve adı için açılmıştır (`KARARLAR.md`, 183). Yapı tablosunda `model` sütunu `yok` olan satırdan gelir. `model` ile birlikte olmaz. Sahnede gösterilmez, quizde sorulmaz |
 | `model` | hayır | `dosya` (model adı; `site/modeller/<dosya>-hafif.glb` ve `-ayrintili.glb`) ve `aglar` (o dosyadaki ağ adları) |
 | `denetlendi` | evet | Ad FIPAT belgesiyle karşılaştırıldıysa `true`. Yalnız TA2 kimliği `veri-hatti/terimler/ta2-fipat.csv` tablosunda bulunan kayıtlarda `true` olur |
 

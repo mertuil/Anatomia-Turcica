@@ -6,6 +6,8 @@ Hiçbir dosya indirilip depoya alınmadı. Hangi kaynağın alınacağına sahib
 
 Lisanslar kaynakların kendi lisans sayfalarından ya da lisans dosyalarından okundu. Parça listeleri kaynakların dizinlerinden ve üst veri dosyalarından okundu; ağlar indirilip açılmadı. Yeniden bakılıp doğrulanamayan bilgilerin yanında "doğrulanmadı" yazar.
 
+
+**Sonuç (7 Aralık 2026).** Sahibinin kararları 172-178, uygulanışı 179-185 (`KARARLAR.md`). Alınanlar: BodyParts3D'den Ileum ve Corona ciliaris; HRA'dan Uterus, Tuba uterina ve Ovarium (ayrı, kapalı başlayan alt katman); IE-Map'ten kemik ve zar labirent (ticari olmayan lisanslı iç kulağın yerine). Rectum için BodyParts3D'ye gerek kalmadı: Z-Anatomy'nin "Sigmoid colon" ağının rektum olduğu görüldü (180). Caecum alınmadı (181; açık karar 50). SPL diz atlası ve lenf damarları modeli alınmadı. Ligamentum patellae, m. articularis genus, m. psoas minor, m. palmaris brevis ve Colon sigmoideum ağsız kayıttır. Aşağıdaki tablo araştırma anındaki durumu gösterir.
 ## Özet
 
 | Yapı | Kaynak | Lisans | Durum |

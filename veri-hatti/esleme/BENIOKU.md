@@ -18,7 +18,7 @@ Her model dosyasının bir tablosu vardır ve tablonun adı model adıyla başla
 | `sindirim-esleme.csv` | sindirim | `node veri-hatti/sistem-tablosu.mjs sindirim` (kurallar: `veri-hatti/kurallar/sindirim.json`) |
 | `urogenital-esleme.csv`, `bobrek-nc-esleme.csv` | urogenital, bobrek-nc | `node veri-hatti/sistem-tablosu.mjs urogenital` (kurallar: `veri-hatti/kurallar/urogenital.json`). Böbrek ve Pelvis renalis ticari olmayan lisanslı ayrı model dosyasındadır (`belgeler/KARARLAR.md`, 137. karar) |
 | `endokrin-esleme.csv` | endokrin | `node veri-hatti/sistem-tablosu.mjs endokrin` (kurallar: `veri-hatti/kurallar/endokrin.json`) |
-| `duyu-esleme.csv`, `ic-kulak-nc-esleme.csv` | duyu, ic-kulak-nc | `node veri-hatti/sistem-tablosu.mjs duyu` (kurallar: `veri-hatti/kurallar/duyu.json`). Vestibulum ve Cochlea ticari olmayan lisanslı ayrı model dosyasındadır (137. karar). Dışarıda bırakılan nesneler `duyu-esleme.csv` içindedir |
+| `duyu-esleme.csv` | duyu | `node veri-hatti/sistem-tablosu.mjs duyu` (kurallar: `veri-hatti/kurallar/duyu.json`). İç kulak Z-Anatomy'den alınmaz, IE-Map'ten gelir (175. karar; `belgeler/VERI-HATTI.md`, "Ek kaynaklar"). Dışarıda bırakılan nesneler `duyu-esleme.csv` içindedir |
 | `yapisma-esleme.csv` | yapisma | `node veri-hatti/yapisma-tablosu.mjs` (kurallar: `veri-hatti/kurallar/yapisma.json`). Kas yapışma alanlarının tablosudur; sütunları ötekilerden farklıdır (aşağıda) |
 | `isaret-esleme.csv` | (yok) | `node veri-hatti/isaret-tablosu.mjs` (kurallar: `veri-hatti/kurallar/isaret.json`). Kemik işaretlerinin tablosudur; işaretlerin ayrı modeli yoktur, noktalar kemiklerin modeline göredir. Sütunları ötekilerden farklıdır (aşağıda) |
 | `kas-karti-esleme.csv` | (yok) | `node veri-hatti/kas-kartlari.mjs` (kurallar: `veri-hatti/kurallar/kas-karti.json`). Sahibinin kas simülatöründeki kasları ve sinirleri bizdeki kayıtlara bağlar; Z-Anatomy nesnesi taşımaz. Sütunları ötekilerden farklıdır (aşağıda) |
@@ -100,6 +100,8 @@ Sinir sisteminin nesneleri iki dosyaya dağılır: malzemesi `Brain`, `Brain-Inn
 
 44 satır: 43 `al`, 1 `disarida`; `birlestir` yoktur.
 
+- **Rektum.** Kaynaktaki Sigmoid colon nesnesi BodyParts3D'nin rektumudur; kural dosyasında `esle` ile Rectum'a (2998) bağlanır, `ustYapi` ile kalın bağırsağın altına taşınır. Colon sigmoideum ağsız kayıttır (`veri-hatti/yapilar/ek.csv`; 180. karar).
+
 - **Ağız başlığı.** Mouth başlığının ağı yoktur ve tabloda satırı yoktur. Kural dosyasında `esle` ile sindirim sistemindeki terime (Stoma, 2774) bağlanır ve yapı tablosunda kayıt olur; Z-Anatomy tablosu bu adı genel anatomi bölümündeki terimle (119) eşler (130. karar).
 - **Periton yapıları.** Lesser omentum, Greater omentum, Mesocolon ve Meso-appendix kaynakta Abdominopelvic cavity başlığının altındadır; kural dosyasında `kokler` listesinde bu başlık da vardır ve yapılar sindirim sistemine alınır (130. karar).
 - **Yeri değişen parçalar.** Uvula of palate, Parotid duct, (Accessory parotid gland), Submandibular duct ve Vermiform appendix kaynakta TA2'deki yerlerinden başka bir başlığın altındadır. Tabloda kendi satırlarıyla alınır; TA2'deki yerlerine kural dosyasındaki `ustYapi` ile taşınırlar (131. karar).
@@ -116,15 +118,15 @@ Sinir sisteminin nesneleri iki dosyaya dağılır: malzemesi `Brain`, `Brain-Inn
 
 7 satır, hepsi `al`. Hipofizin iki lobu (Adenohypophysis, Neurohypophysis) ve Pineal gland kaynakta beyin çekirdeklerinin malzemesini taşır; dışa aktarım bunlara bez rengini verir (`veri-hatti/disa-aktar.py`, `MALZEME_DUZELTMESI`; 138. karar). Bu düzeltme tabloda iz bırakmaz.
 
-## duyu-esleme.csv ve ic-kulak-nc-esleme.csv
+## duyu-esleme.csv
 
-Duyu organlarının nesneleri iki dosyaya dağılır: iç kulağın parçaları (Vestibule, Cochlea) ticari olmayan lisanslı `ic-kulak-nc` dosyasına, öbürleri `duyu` dosyasına (137. karar).
+İç kulağın Z-Anatomy'deki parçaları (Vestibule, Cochlea) ticari olmayan lisanslı bir modelden uyarlandığı için alınmaz; yerlerine IE-Map'in labirenti alındı (175 ve 182. kararlar). Önceki `ic-kulak-nc` dosyası ve eşleme tablosu kaldırıldı.
 
-- `duyu-esleme.csv`: 23 satır, 16 `al`, 7 `disarida`. Eye başlığının ağı yoktur ve tabloda satırı yoktur; kural dosyasında `esle` ile Oculus'a (6734) bağlanır (130. karar). Dışarıda bırakılanlar:
+- `duyu-esleme.csv`: 25 satır, 16 `al`, 9 `disarida`. Eye başlığının ağı yoktur ve tabloda satırı yoktur; kural dosyasında `esle` ile Oculus'a (6734) bağlanır (130. karar). Dışarıda bırakılanlar:
   - Equator of eyeball, Meridians of eyeball, External axis of eyeball ve Internal axis of eyeball: kaynak modelde ağları boş.
   - Ciliary body-curve: kaynakta kalınlığı olmayan yardımcı bir eğridir; ağa çevrilince yüzeyi kalmaz. `esle` ile Corpus ciliare'ye (6765) bağlanır, ama kayıt olmaz.
+  - Vestibule ve Cochlea: ticari olmayan lisanslı (yukarıda).
   - Anterior segment of eyeball ve Posterior segment of eyeball: bölge hacimleridir. Ön segment içindeki ön oda, mercek ve zonula lifleriyle aynı yeri kaplar; arka segmentin yüzeyi retinanınkiyle çakışır. Birlikte çizilince yüzeyler iç içe geçer. Kayıtları kural dosyasındaki `ustYapi` ile alt yapılarıyla birlikte modelsiz kurulur (136. karar).
-- `ic-kulak-nc-esleme.csv`: 2 satır, ikisi de `al` ve `cift`: Vestibule ve Cochlea. Yarım daire kanallarının kaynakta yalnız etiketi vardır; Vestibule nesnesinin ağı kanalları da içerir (açık karar 38).
 
 ## yapisma-esleme.csv
 

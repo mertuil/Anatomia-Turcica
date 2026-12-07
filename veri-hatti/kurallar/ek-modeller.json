@@ -1,0 +1,297 @@
+{
+ "aciklama": "Z-Anatomy'de bulunmayan yapıların başka açık kaynaklardan alınması (belgeler/KARARLAR.md, 172-185; belgeler/VERI-HATTI.md, 'Ek kaynaklar'). Her model dosyası tek bir kaynaktan gelir. Yerleştirme: kaynağın 'kaynak' parçaları modelimizdeki 'hedef' nesnelerine (Z-Anatomy nesne adları) yinelemeli en yakın nokta yöntemiyle (ICP) oturtulur; 'olcek' false ise yalnız döndürme ve öteleme, true ise tek oranlı ölçek de bulunur. 'baslangic' ilk tahmindir. Yapıların 'taraf' alanı: 'tek' (tek ağ), 'cift' (sağ ve sol kaynakta ayrı), 'cift-ayna' (kaynak sağ yanı verir, sol yan orta düzleme göre aynalanır; Z-Anatomy'deki karşılık yapılar da böyledir).",
+ "kaynaklar": {
+  "bp3d": {
+   "klasor": "ham/eksik-yapilar/indirilen/bp3d/obj",
+   "bicim": "obj",
+   "birim": 0.001,
+   "eksen": "bp3d"
+  },
+  "hra": {
+   "klasor": "ham/eksik-yapilar/indirilen/hra",
+   "bicim": "glb",
+   "birim": 1,
+   "eksen": "y-yukari"
+  },
+  "iemap": {
+   "klasor": "ham/eksik-yapilar/indirilen/iemap",
+   "bicim": "vtk",
+   "birim": 0.001,
+   "eksen": "ras"
+  }
+ },
+ "modeller": [
+  {
+   "model": "sindirim-bp3d",
+   "kaynak": "bp3d",
+   "yerlestirme": {
+    "kaynak": [
+     "FJ3152",
+     "FJ3288",
+     "FJ3393"
+    ],
+    "hedef": [
+     "Hip bone.r",
+     "Hip bone.l",
+     "Sacrum"
+    ],
+    "olcek": true,
+    "not": "Os coxae ve os sacrum. Z-Anatomy'nin bağırsakları kemiklere göre BodyParts3D'den birkaç milimetre kaymıştır; ileum, kemiklere göre yerleştirilir."
+   },
+   "yapilar": [
+    {
+     "yapi": "ileum",
+     "taraf": "tek",
+     "sinif": "bagirsak",
+     "parcalar": [
+      "FJ2574",
+      "FJ2575",
+      "FJ2576",
+      "FJ2577",
+      "FJ2578",
+      "FJ2579",
+      "FJ2580",
+      "FJ2581",
+      "FJ2582",
+      "FJ2583",
+      "FJ2584",
+      "FJ2585",
+      "FJ2586",
+      "FJ2587",
+      "FJ2588",
+      "FJ2589",
+      "FJ2590",
+      "FJ2591",
+      "FJ2592",
+      "FJ2593",
+      "FJ2594",
+      "FJ2595",
+      "FJ2596",
+      "FJ2597",
+      "FJ2598",
+      "FJ2599",
+      "FJ2600",
+      "FJ2601",
+      "FJ2602",
+      "FJ2603",
+      "FJ2604",
+      "FJ2605"
+     ],
+     "not": "BodyParts3D'nin ileum kavramının 32 parçası (FMA7208). FJ2599 aynı zamanda ileoçekal bileşke ve caecum olarak da geçer; ileumun son parçasıdır."
+    }
+   ]
+  },
+  {
+   "model": "duyu-bp3d",
+   "kaynak": "bp3d",
+   "yerlestirme": {
+    "kaynak": [
+     "FJ1348",
+     "FJ1356"
+    ],
+    "hedef": [
+     "Iris.r",
+     "Lens.r"
+    ],
+    "olcek": false,
+    "not": "Sağ iris ve lens: Z-Anatomy'deki ağlar BodyParts3D'ninkilerle aynı üçgen sayısındadır; Z-Anatomy gözü BodyParts3D'deki yerinden taşımıştır, bu yüzden göz kendi yapılarına göre yerleştirilir."
+   },
+   "yapilar": [
+    {
+     "yapi": "corona_ciliaris",
+     "taraf": "cift-ayna",
+     "sinif": "iris",
+     "parcalar": [
+      "FJ1338"
+     ],
+     "not": "Sağ corona ciliaris (FMA58483); yalnız 'is-a' arşivinde."
+    }
+   ]
+  },
+  {
+   "model": "genital-hra",
+   "kaynak": "hra",
+   "yerlestirme": {
+    "kaynak": [
+     "3d-vh-f-pelvis.glb#VH_F_ilium_compact_bone_R",
+     "3d-vh-f-pelvis.glb#VH_F_ilium_compact_bone_L",
+     "3d-vh-f-pelvis.glb#VH_F_ischium_compact_bone_R",
+     "3d-vh-f-pelvis.glb#VH_F_ischium_compact_bone_L",
+     "3d-vh-f-pelvis.glb#VH_F_pubis_compact_bone_R",
+     "3d-vh-f-pelvis.glb#VH_F_pubis_compact_bone_L",
+     "3d-vh-f-pelvis.glb#VH_F_sacrum"
+    ],
+    "hedef": [
+     "Hip bone.r",
+     "Hip bone.l",
+     "Sacrum"
+    ],
+    "olcek": true,
+    "not": "HRA'nın kadın pelvisi (Visible Human kadın bedeni) modelimizin os coxae ve os sacrum'una oturtulur; organlar aynı dönüşümle gelir. Kadın pelvisi erkeğinkinden geniş olduğu için ölçek de bulunur."
+   },
+   "yapilar": [
+    {
+     "yapi": "uterus",
+     "taraf": "tek",
+     "sinif": "organ",
+     "parcalar": [
+      "3d-vh-f-uterus.glb#VH_F_fundus_of_uterus",
+      "3d-vh-f-uterus.glb#VH_F_body_of_uterus",
+      "3d-vh-f-uterus.glb#VH_F_cervix"
+     ],
+     "not": "Fundus, corpus ve cervix; duvarlar, ağızlar ve segmentler bunlarla aynı yeri kapladığı için alınmadı."
+    },
+    {
+     "yapi": "tuba_uterina",
+     "taraf": "cift",
+     "sinif": "kanal",
+     "sag": [
+      "3d-vh-f-fallopian-tube-r.glb#VH_F_uterine_tube_infundibulum_R",
+      "3d-vh-f-fallopian-tube-r.glb#VH_F_fibria_of_uterine_tube_R",
+      "3d-vh-f-fallopian-tube-r.glb#VH_F_ampulla_of_uterine_tube_R",
+      "3d-vh-f-fallopian-tube-r.glb#VH_F_isthmus_of_fallopian_tube_R"
+     ],
+     "sol": [
+      "3d-vh-f-fallopian-tube-l.glb#VH_F_uterine_tube_infundibulum_L",
+      "3d-vh-f-fallopian-tube-l.glb#VH_F_fibria_of_uterine_tube_L",
+      "3d-vh-f-fallopian-tube-l.glb#VH_F_ampulla_of_uterine_tube_L",
+      "3d-vh-f-fallopian-tube-l.glb#VH_F_isthmus_of_fallopian_tube_L"
+     ]
+    },
+    {
+     "yapi": "ovarium",
+     "taraf": "cift",
+     "sinif": "bez",
+     "sag": [
+      "3d-vh-f-ovary-r.glb#VH_F_right_ovary"
+     ],
+     "sol": [
+      "3d-vh-f-ovary-l.glb#VH_F_left_ovary"
+     ]
+    }
+   ]
+  },
+  {
+   "model": "kulak-iemap",
+   "kaynak": "iemap",
+   "yerlestirme": {
+    "kaynak": [
+     "segT2_th1.07_Otsu"
+    ],
+    "hedef": [
+     "Vestibule.r",
+     "Cochlea.r"
+    ],
+    "olcek": true,
+    "coklu_baslangic": true,
+    "not": "IE-Map'in MR'dan bölütlenmiş labirenti Z-Anatomy'nin sağ vestibulum ve cochlea ağlarına oturtulur; zar labirentin ağları aynı şablon uzayında olduğu için aynı dönüşümle gelir."
+   },
+   "yapilar": [
+    {
+     "yapi": "cochlea",
+     "taraf": "cift-ayna",
+     "sinif": "kemik",
+     "parcalar": [
+      "seg_coch_outer_T2"
+     ]
+    },
+    {
+     "yapi": "vestibulum",
+     "taraf": "cift-ayna",
+     "sinif": "kemik",
+     "parcalar": [
+      "segT2_th1.07_Otsu"
+     ],
+     "cikar": [
+      "seg_coch_outer_T2"
+     ],
+     "cikar_mesafe": 0.0005,
+     "not": "Labirentin tamamından cochlea'ya 0,5 mm'den yakın üçgenler atılır; kalan vestibulum ve yarım daire kanallarıdır (Z-Anatomy'deki Vestibule ağı da kanalları içerir)."
+    },
+    {
+     "yapi": "utriculus",
+     "taraf": "cift-ayna",
+     "sinif": "bos",
+     "parcalar": [
+      "ls_Hsapiens_utricle",
+      "ls_Hsapiens_UCp"
+     ],
+     "not": "UCp parçasının adı kaynakta açıklanmaz; yarısına yakını utriculus ağıyla örtüşür, utriculus'a katıldı (açık karar 49)."
+    },
+    {
+     "yapi": "sacculus",
+     "taraf": "cift-ayna",
+     "sinif": "bos",
+     "parcalar": [
+      "mesh_david_sacculus"
+     ]
+    },
+    {
+     "yapi": "ductus_semicircularis_anterior",
+     "taraf": "cift-ayna",
+     "sinif": "bos",
+     "parcalar": [
+      "ls_Hsapiens_Sa"
+     ]
+    },
+    {
+     "yapi": "ampulla_membranacea_anterior",
+     "taraf": "cift-ayna",
+     "sinif": "bos",
+     "parcalar": [
+      "ls_Hsapiens_Aa"
+     ]
+    },
+    {
+     "yapi": "ductus_semicircularis_posterior",
+     "taraf": "cift-ayna",
+     "sinif": "bos",
+     "parcalar": [
+      "ls_Hsapiens_Sp"
+     ]
+    },
+    {
+     "yapi": "ampulla_membranacea_posterior",
+     "taraf": "cift-ayna",
+     "sinif": "bos",
+     "parcalar": [
+      "ls_Hsapiens_Ap"
+     ]
+    },
+    {
+     "yapi": "crus_membranaceum_commune",
+     "taraf": "cift-ayna",
+     "sinif": "bos",
+     "parcalar": [
+      "ls_Hsapiens_CCa"
+     ],
+     "not": "Kaynakta iki ağ vardır (CCa, CCp); ikisi aynı yüzeydir (köşelerin %99'u 0,3 mm içinde), biri alındı."
+    },
+    {
+     "yapi": "ductus_semicircularis_lateralis",
+     "taraf": "cift-ayna",
+     "sinif": "bos",
+     "parcalar": [
+      "ls_Hsapiens_Sl"
+     ]
+    },
+    {
+     "yapi": "ampulla_membranacea_lateralis",
+     "taraf": "cift-ayna",
+     "sinif": "bos",
+     "parcalar": [
+      "ls_Hsapiens_Al"
+     ]
+    },
+    {
+     "yapi": "crus_membranaceum_simplex",
+     "taraf": "cift-ayna",
+     "sinif": "bos",
+     "parcalar": [
+      "ls_Hsapiens_SC"
+     ]
+    }
+   ]
+  }
+ ]
+}

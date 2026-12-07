@@ -102,6 +102,7 @@ test('depodaki kitaplık kendi içinde tamdır: eksik dosyaya ya da dış adrese
 test('kendi dosyalarımızdaki tam adresler yalnız tıklanınca açılan bağlantılar ve SVG ad alanıdır', () => {
   const izinli = new Set([
     'http://www.w3.org/2000/svg',
+    'https://creativecommons.org/licenses/by/4.0/',
     'https://creativecommons.org/licenses/by-sa/4.0/',
     'https://github.com/Z-Anatomy/Models-of-human-anatomy',
     'https://github.com/mertuil/Anatomia-Turcica',

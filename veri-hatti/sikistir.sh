@@ -49,6 +49,8 @@ if [ -z "${HAM:-}" ]; then
   fi
 fi
 GIRDI="$HAM/z-anatomy/disa-aktarim/$AD.glb"
+# Ek kaynaklardan gelen modeller (veri-hatti/ek-aktar.py) kendi klasöründedir.
+if [ ! -f "$GIRDI" ] && [ -f "$HAM/eksik-yapilar/disa-aktarim/$AD.glb" ]; then GIRDI="$HAM/eksik-yapilar/disa-aktarim/$AD.glb"; fi
 HEDEF="$KOK/site/modeller"
 GLTFPACK="$KOK/node_modules/.bin/gltfpack"
 
@@ -57,7 +59,7 @@ if [ ! -x "$GLTFPACK" ]; then
   exit 1
 fi
 if [ ! -f "$GIRDI" ]; then
-  echo "Girdi yok: $GIRDI. Önce veri-hatti/disa-aktar.py çalıştırılır." >&2
+  echo "Girdi yok: $GIRDI. Önce veri-hatti/disa-aktar.py (ek kaynaklar için veri-hatti/ek-aktar.py) çalıştırılır." >&2
   exit 1
 fi
 

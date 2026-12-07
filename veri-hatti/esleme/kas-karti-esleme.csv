@@ -45,7 +45,7 @@ kas,adductor_pollicis,adductor_pollicis,ayni-kimlik,2526,Adductor pollicis,
 kas,abductor_digiti_minimi_manus,abductor_digiti_minimi_manus,ayni-kimlik,2529,Abductor digiti minimi manus,
 kas,flexor_digiti_minimi_brevis_manus,flexor_digiti_minimi_manus,esanlam,2530,Flexor digiti minimi manus,
 kas,opponens_digiti_minimi,opponens_digiti_minimi_manus,elle,2531,Musculus opponens digiti minimi manus,"Simülatördeki kayıt elin kasıdır (üst ekstremite, el); TA2 adı elin kasını manus sözcüğüyle ayırır (2531)."
-kas,palmaris_brevis,,kaydi-yok,,,"Z-Anatomy modelinde bu kas yok, bizde kaydı da yok; kart açılmadı."
+kas,palmaris_brevis,palmaris_brevis,ayni-kimlik,2520,Musculus palmaris brevis,"Z-Anatomy modelinde bu kas yok; kart için ağsız kayıt açıldı (belgeler/KARARLAR.md, 178)."
 kas,lumbricales_manus,musculi_lumbricales_manus,ad,2532,Musculi lumbricales manus,
 kas,interossei_palmares,musculi_interossei_palmares,ad,2534,Musculi interossei palmares,
 kas,interossei_dorsales_manus,musculi_interossei_dorsales_manus,ad,2533,Musculi interossei dorsales manus,
@@ -60,14 +60,14 @@ kas,gemellus_inferior,gemellus_inferior,ayni-kimlik,2607,Musculus gemellus infer
 kas,quadratus_femoris,quadratus_femoris,ayni-kimlik,2608,Musculus quadratus femoris,
 kas,obturatorius_externus,obturator_externus,esanlam,2636,Obturator externus,
 kas,psoas_major,psoas_major,ayni-kimlik,2595,Psoas major,
-kas,psoas_minor,,kaydi-yok,,,"Z-Anatomy modelinde bu kas yok, bizde kaydı da yok; kart açılmadı."
+kas,psoas_minor,psoas_minor,ayni-kimlik,2596,Psoas minor,"Z-Anatomy modelinde bu kas yok; kart için ağsız kayıt açıldı (belgeler/KARARLAR.md, 178)."
 kas,iliacus,iliacus,ayni-kimlik,2594,Musculus iliacus,
 kas,sartorius,sartorius,ayni-kimlik,2610,Musculus sartorius,
 kas,rectus_femoris,rectus_femoris,ayni-kimlik,2614,Musculus rectus femoris,
 kas,vastus_lateralis,vastus_lateralis,ayni-kimlik,2618,Musculus vastus lateralis,
 kas,vastus_medialis,vastus_medialis,ayni-kimlik,2620,Musculus vastus medialis,
 kas,vastus_intermedius,vastus_intermedius,ayni-kimlik,2619,Musculus vastus intermedius,
-kas,articularis_genus,,kaydi-yok,,,"Z-Anatomy modelinde bu kas yok, bizde kaydı da yok; kart açılmadı."
+kas,articularis_genus,articularis_genus,ayni-kimlik,2625,Musculus articularis genus,"Z-Anatomy modelinde bu kas yok; kart için ağsız kayıt açıldı (belgeler/KARARLAR.md, 178)."
 kas,pectineus,pectineus,ayni-kimlik,2627,Musculus pectineus,
 kas,adductor_longus,adductor_longus,ayni-kimlik,2628,Adductor longus,
 kas,adductor_brevis,adductor_brevis,ayni-kimlik,2629,Adductor brevis,
@@ -119,6 +119,7 @@ sinir,n_interosseus_antebrachii_anterior,nervus_interosseus_anterior_antebrachii
 sinir,n_medianus_r_recurrens,,kaydi-yok,,,
 sinir,n_ulnaris,nervus_ulnaris,ad,6449,Nervus ulnaris,
 sinir,n_ulnaris_r_profundus,ramus_profundus_nervi_ulnaris,ad,6457,Ramus profundus nervi ulnaris,
+sinir,n_ulnaris_r_superficialis,ramus_superficialis_nervi_ulnaris,ad,6454,Ramus superficialis nervi ulnaris,
 sinir,n_radialis,nervus_radialis,ad,6431,Nervus radialis,
 sinir,n_radialis_r_profundus,ramus_profundus_nervi_radialis,ad,6436,Ramus profundus nervi radialis,
 sinir,n_interosseus_antebrachii_posterior,nervus_interosseus_posterior_antebrachii,ad,6437,Nervus interosseus posterior antebrachii,

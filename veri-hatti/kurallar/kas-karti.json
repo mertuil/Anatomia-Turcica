@@ -5,8 +5,8 @@
   "sinir": {},
   "not": {
     "opponens_digiti_minimi": "Simülatördeki kayıt elin kasıdır (üst ekstremite, el); TA2 adı elin kasını manus sözcüğüyle ayırır (2531).",
-    "palmaris_brevis": "Z-Anatomy modelinde bu kas yok, bizde kaydı da yok; kart açılmadı.",
-    "psoas_minor": "Z-Anatomy modelinde bu kas yok, bizde kaydı da yok; kart açılmadı.",
-    "articularis_genus": "Z-Anatomy modelinde bu kas yok, bizde kaydı da yok; kart açılmadı."
+    "palmaris_brevis": "Z-Anatomy modelinde bu kas yok; kart için ağsız kayıt açıldı (belgeler/KARARLAR.md, 178).",
+    "psoas_minor": "Z-Anatomy modelinde bu kas yok; kart için ağsız kayıt açıldı (belgeler/KARARLAR.md, 178).",
+    "articularis_genus": "Z-Anatomy modelinde bu kas yok; kart için ağsız kayıt açıldı (belgeler/KARARLAR.md, 178)."
   }
 }

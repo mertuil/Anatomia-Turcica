@@ -1,5 +1,5 @@
 {
-  "aciklama": "Duyu organları: göz ve kulak (Z-Anatomy koleksiyonu \"7: Nervous system & Sense organs\" içindeki Sense organs). İç kulak parçaları (Vestibulum, Cochlea) ticari olmayan lisanslı ayrı dosyaya (ic-kulak-nc) gider: Z-Anatomy'ye göre University of Dundee'nin modelinden uyarlanmıştır (CC BY-NC-SA 4.0; 54. karar). Eksen, ekvator ve meridyen yardımcılarının ağı boştur. Göz küresinin ön ve arka segmenti kaynakta içlerindeki yapıları (ön oda, mercek, camsı cisim, retina) saran bölge hacimleridir; onlarla aynı yeri kapladıkları için ağları alınmaz, kayıtları alt yapılarıyla modelsiz kurulur (ustYapi).",
+  "aciklama": "Duyu organları: göz ve kulak (Z-Anatomy koleksiyonu \"7: Nervous system & Sense organs\" içindeki Sense organs). İç kulak parçaları (Vestibule, Cochlea) alınmaz: Z-Anatomy'ye göre University of Dundee'nin ticari olmayan lisanslı modelinden uyarlanmışlardır; yerlerine IE-Map'in kemik ve zar labirenti alındı (veri-hatti/yapilar/ek.csv, kulak-iemap; KARARLAR.md, 175). Eksen, ekvator ve meridyen yardımcılarının ağı boştur. Göz küresinin ön ve arka segmenti kaynakta içlerindeki yapıları (ön oda, mercek, camsı cisim, retina) saran bölge hacimleridir; onlarla aynı yeri kapladıkları için ağları alınmaz, kayıtları alt yapılarıyla modelsiz kurulur (ustYapi).",
   "sistem": "duyu",
   "model": "duyu",
   "koleksiyon": "7:",
@@ -9,6 +9,8 @@
     "Ciliary body-curve": { "ta2": 6765, "not": "Adı TA2 terimiyle birebir aynı değil (Corpus ciliare)" }
   },
   "disarida": {
+    "Vestibule": "Ticari olmayan lisanslı (Dundee, CC BY-NC-SA 4.0); yerine IE-Map'in labirenti alındı (KARARLAR.md, 175)",
+    "Cochlea": "Ticari olmayan lisanslı (Dundee, CC BY-NC-SA 4.0); yerine IE-Map'in labirenti alındı (KARARLAR.md, 175)",
     "Ciliary body-curve": "Kaynakta kalınlığı olmayan bir eğridir (yardımcı çizgi); ağa çevrilince yüzeyi kalmaz",
     "Anterior segment of eyeball": "Bölge hacmidir; içindeki ön oda, mercek ve zonula lifleriyle aynı yeri kaplar, birlikte çizilince yüzeyler iç içe geçer. Kayıt alt yapılarıyla modelsiz kurulur",
     "Posterior segment of eyeball": "Bölge hacmidir; yüzeyi retinanın yüzeyiyle çakışır, birlikte çizilince yüzeyler iç içe geçer. Kayıt alt yapısıyla (camsı cisim) modelsiz kurulur"
@@ -18,7 +20,6 @@
     { "ta2": [6735, 6862, 6877, 6935], "tur": "organ-bolumu" }
   ],
   "tur": [
-    { "ta2": [6942, 6964], "tur": "organ-bolumu", "model": "ic-kulak-nc" },
     { "ta2": [6846], "tur": "bez" },
     { "ta2": [6818], "tur": "bag" },
     { "ta2": [6870], "tur": "zar" },

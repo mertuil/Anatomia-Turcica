@@ -914,6 +914,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 2517,Abductor longus pollicis,Musculus abductor pollicis longus,Abductor pollicis longus,,Abductor pollicis longus muscle,,2,71
 2518,Extensor brevis pollicis,Musculus extensor pollicis brevis,Extensor pollicis brevis,,Extensor pollicis brevis muscle,,2,71
 2519,Musculi manus,,Muscles of hand,,,,2,71
+2520,Musculus palmaris brevis,,Palmaris brevis muscle,,,,2,71
 2521,Abductor brevis pollicis,Musculus abductor pollicis brevis,Abductor pollicis brevis,,Abductor pollicis brevis muscle,,2,71
 2522,Flexor brevis pollicis,Musculus flexor pollicis brevis,Flexor pollicis brevis,,Flexor pollicis brevis muscle,,2,71
 2523,Caput superficiale flexoris brevis pollicis,,Superficial head of flexor pollicis brevis,,,,2,71
@@ -966,6 +967,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 2593,Iliopsoas,Musculus iliopsoae,Iliopsoas muscle,,,Musculus iliopsoas; Hyrtl's muscle,2,74
 2594,Musculus iliacus,,Iliacus muscle,,,Musculus ilicus,2,74
 2595,Psoas major,Musculus major psoae,Psoas major,,Psoas major muscle,Musculus psoas major,2,74
+2596,(Psoas minor),Musculus minor psoae,(Psoas minor),,(Psoas minor muscle),Musculus psoas minor,2,74
 2597,Musculi glutei superficiales,,Superficial gluteal muscles,,,,2,74
 2598,Musculus gluteus maximus,,Gluteus maximus muscle,,,Musculus glutaeus maximus,2,74
 2599,Musculus gluteus medius,,Gluteus medius muscle,,,Musculus glutaeus medius,2,74
@@ -984,8 +986,10 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 2618,Musculus vastus lateralis,,Vastus lateralis muscle,,,Musculus vastus fibularis,2,74
 2619,Musculus vastus intermedius,,Vastus intermedius muscle,,,,2,74
 2620,Musculus vastus medialis,,Vastus medialis muscle,,,Musculus vastus tibialis,2,74
+2622,Ligamentum patellae,Tendo patellae,Patellar ligament,,Patellar tendon; Infrapatellar portion of quadriceps tendon,,2,74
 2623,Retinaculum mediale patellae,,Medial patellar retinaculum,,,Retinaculum tibiale patellae,2,74
 2624,Retinaculum laterale patellae,,Lateral patellar retinaculum,,,Retinaculum fibulare patellae,2,74
+2625,Musculus articularis genus,,Articularis genus muscle,,Articular muscle of knee,Articularis genu muscle,2,74
 2626,Compartimentum mediale femoris,Compartimentum adductorium femoris,Medial compartment of thigh,,Adductor compartment of thigh,Compartimentum adductorum femoris; Adductores femoris,2,74
 2627,Musculus pectineus,,Pectineus muscle,,,,2,75
 2628,Adductor longus,Musculus adductor longus,Adductor longus,,Adductor longus muscle,,2,75
@@ -1126,7 +1130,9 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 2933,Intestinum tenue,,Small intestine,,Small bowel,,3,6
 2944,Duodenum,,Duodenum,,,Intestinum duodenum,3,7
 2958,Jejunum,,Jejunum,,,Intestinum jejunum,3,7
+2959,Ileum,,Ileum,,,Intestinum ileum; Intestinum ilium,3,7
 2963,Intestinum crassum,,Large intestine,,Large bowel,,3,7
+2970,Caecum,,Caecum,Cecum,,Intestinum caecum,3,8
 2976,Appendix vermiformis,,Vermiform appendix,,Appendix,Processus vermiformis,3,8
 2981,Colon,,Colon,,,Intestinum colon,3,8
 2982,Colon ascendens,,Ascending colon,,,Right colon,3,8
@@ -1137,6 +1143,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 2994,Taenia mesocolica,,Mesocolic taenia,Mesocolic tenia,,,3,9
 2995,Taenia omentalis,,Omental taenia,Omental tenia,,,3,9
 2996,Taenia libera,,Free taenia,Free tenia,,,3,9
+2998,Rectum,,Rectum,,,Intestinum rectum; Intestinum terminale,3,9
 3023,Hepar,,Liver,,,,3,9
 3068,Segmentum posterius laterale sinistrum hepatis,Segmentum II hepatis,Left posterior lateral segment of liver,,Segment II of liver,,3,11
 3069,Segmentum anterius laterale sinistrum hepatis,Segmentum III hepatis,Left anterior lateral segment of liver,,Segment III of liver,,3,11
@@ -1208,6 +1215,11 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 3401,Vesica urinaria,,Urinary bladder,,,,3,23
 3425,Urethra,,Urethra,,,,3,23
 3467,Systemata genitalia,,Genital systems,,,Organa genitalia,3,26
+3468,Systema genitale femininum ♀,,Female genital system ♀,,,Organa genitalia feminina; Female reproductive system,3,26
+3469,Organa genitalia feminina interna,,Female internal genitalia,,Female internal genital organs,Partes genitales femininae internae,3,26
+3470,Ovarium,,Ovary,,,Oophoron,3,26
+3486,Tuba uterina,Salpinx,Uterine tube,,,Tuba Falloppii; Oviduct; Fallopian tube,3,26
+3500,Uterus,,Uterus,,,Metra,3,27
 3574,Systema genitale masculinum ♂,,Male genital system ♂,,,Organa genitalia masculina; Organa genitalia virilia; Male reproductive system,3,29
 3575,Organa genitalia masculina interna,,Male internal genitalia,,Male internal genital organs,Partes genitales masculinae internae; Partes genitales viriliae internae,3,29
 3576,Testis,Orchis,Testis,,,Testicle,3,29
@@ -2164,6 +2176,8 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 6750,Sclera,,Sclera,,,,5,48
 6753,Iris,,Iris,,,,5,48
 6765,Corpus ciliare,,Ciliary body,,,,5,49
+6766,Corona ciliaris,Pars plicata corporis ciliaris,Corona ciliaris,,Ciliary crown,,5,49
+6767,Processus ciliares,,Ciliary processes,,,Processus ciliares majores,5,49
 6776,Retina,,Retina,,,,5,49
 6790,Segmentum anterius bulbi oculi,,Anterior segment of eyeball,,,,5,49
 6792,Camera anterior bulbi oculi,,Anterior chamber of eyeball,,,Camera oculi anterior,5,49
@@ -2185,5 +2199,29 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 6877,Auris media,,Middle ear,,,Cavum tympani; Tympanum,5,52
 6926,Tuba auditiva,Tuba auditoria,Auditory tube,,Pharyngotympanic tube,Tuba pharyngotympanica; Tuba Eustachii; Eustachian tube,5,54
 6935,Auris interna,,Internal ear,,,,5,54
+6936,Labyrinthus osseus,,Bony labyrinth,,,Capsula ossea labyrinthi,5,54
+6937,Spatium perilymphaticum,,Perilymphatic space,,,Spatium perilymphaceum,5,54
+6938,Perilympha,,Perilymph,,,,5,54
+6939,Ductus perilymphatici,,Perilymphatic ducts,,,Ductus perilymphacei,5,54
+6940,Aquaeductus vestibuli,Aqueductus vestibuli,Vestibular aqueduct,,,Canaliculus vestibuli,5,54
+6941,Canaliculus cochleae,Aquaeductus cochleae; Aqueductus cochleae,Cochlear canaliculus,,Cochlear aqueduct,,5,54
 6942,Vestibulum,,Vestibule,,,,5,54
 6964,Cochlea,,Cochlea,,,,5,55
+6995,Labyrinthus membranaceus,,Membranous labyrinth,,,,5,55
+6998,Labyrinthus vestibularis,,Vestibular labyrinth,,,Pars statica labyrinthi membranaei,5,55
+6999,Utriculus,,Utricle,,,,5,55
+7001,Sacculus,,Saccule,,,,5,55
+7009,Ductus semicirculares,,Semicircular ducts,,,,5,56
+7010,Ductus semicircularis anterior,,Anterior semicircular duct,,,Ductus semicircularis superior,5,56
+7011,Ampulla membranacea anterior,,Anterior membranous ampulla,,,Ampulla membranacea superior,5,56
+7012,Crista ampullaris anterior,,Anterior ampullary crest,,,Crista ampullaris superior,5,56
+7013,Ductus semicircularis posterior,,Posterior semicircular duct,,,,5,56
+7014,Ampulla membranacea posterior,,Posterior membranous ampulla,,,,5,56
+7015,Crista ampullaris posterior,,Posterior ampullary crest,,,,5,56
+7016,Crus membranaceum commune,,Common membranous limb,,,,5,56
+7017,Crura membranacea ampullaria,,Ampullary membranous limbs,,,,5,56
+7018,Ductus semicircularis lateralis,,Lateral semicircular duct,,,,5,56
+7019,Ampulla membranacea lateralis,,Lateral membranous ampulla,,,,5,56
+7020,Crista ampullaris lateralis,,Lateral ampullary crest,,,,5,56
+7021,Crus membranaceum simplex,,Simple membranous limb,,,,5,56
+7022,Ductus cochlearis,Labyrinthus cochlearis,Cochlear duct,,Cochlear labyrinth,Pars auditiva labyrinthi membranacei; Reissner’s canal,5,56

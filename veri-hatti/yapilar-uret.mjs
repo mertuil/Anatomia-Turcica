@@ -42,6 +42,13 @@ export const ATIF = 'Yapı listesi, TA2 kimlikleri, Latince ve İngilizce adlar 
   + '"BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan". '
   + 'Adların yazımı FIPAT\'ın Terminologia Anatomica (2. baskı, 2019) belgesiyle karşılaştırılmıştır.';
 
+/**
+ * Model sütununda bu değer, yapının hiçbir modelde ağı olmadığını ve olmayacağını söyler: kayıt
+ * kartı ve adı için açılır (belgeler/KARARLAR.md, 174 ve 178). Boş sütun ise yapının ağının
+ * alt kayıtlarda olduğunu söyler.
+ */
+export const AGSIZ = 'yok';
+
 /** TA2'nin son kimliği. Z-Anatomy'nin tablosundaki daha büyük kimlikler kendi eklediği satırlardır. */
 export const TA2_SON_KIMLIK = 7112;
 
@@ -210,7 +217,9 @@ export function yapilariUret() {
         hatalar.push(`${yer}: TA2 ${ta2} ne FIPAT tablosunda ne Z-Anatomy tablosunda var`);
       }
     }
-    if (s.model) {
+    if (s.model === AGSIZ) {
+      y.agsiz = true;
+    } else if (s.model) {
       y.model = { dosya: s.model, aglar: s.taraf === 'cift' ? [`${s.id}_sag`, `${s.id}_sol`] : [s.id] };
     }
     y.denetlendi = denetlendi;

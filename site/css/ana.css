@@ -484,6 +484,7 @@ ul { padding: 0; list-style: none; }
 .kartBolum p + p { margin-top: 8px; }
 .kartKaynak ul { font-size: 13px; color: var(--metin-2); display: grid; gap: 4px; }
 .kartNot { border-left: 3px solid var(--kehribar-cizgi); padding-left: 10px; font-size: 13px; color: var(--metin-2); }
+.kartModelNot { font-size: 13px; color: var(--metin-2); border-left: 3px solid var(--vurgu-cizgi); padding: 2px 10px; }
 .kartHata { font-size: 13px; }
 .kartHata a { display: inline-flex; align-items: center; gap: 6px; color: var(--metin-3); text-decoration: none; }
 .kartHata a:hover { color: var(--vurgu); text-decoration: underline; text-underline-offset: 3px; }

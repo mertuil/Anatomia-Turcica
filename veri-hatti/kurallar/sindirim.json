@@ -5,7 +5,8 @@
   "koleksiyon": "8:",
   "kokler": ["Digestive system", "Abdominopelvic cavity"],
   "esle": {
-    "Mouth": { "ta2": 2774, "not": "Z-Anatomy tablosunda Mouth adı genel anatomi bölümündeki terimle (119) eşleşir; sindirim sistemindeki ağız 2774" }
+    "Mouth": { "ta2": 2774, "not": "Z-Anatomy tablosunda Mouth adı genel anatomi bölümündeki terimle (119) eşleşir; sindirim sistemindeki ağız 2774" },
+    "Sigmoid colon": { "ta2": 2998, "not": "Ağ BodyParts3D'nin rektumudur (FJ2571): biçimi, yüksekliği (sacrum'un önünde) ve orta hattaki yolu örtüşür. Z-Anatomy ona yanlış ad vermiştir; Colon sigmoideum'un ağı yoktur ve ağsız kayıttır (veri-hatti/yapilar/ek.csv; KARARLAR.md, 180)" }
   },
   "grupTuru": [
     { "ta2": [2855, 2933, 2963], "tur": "organ" },
@@ -24,7 +25,8 @@
     { "ta2": 2805, "ust": 2800 },
     { "ta2": 2806, "ust": 2800 },
     { "ta2": 2811, "ust": 2810 },
-    { "ta2": 2976, "ust": 2963 }
+    { "ta2": 2976, "ust": 2963 },
+    { "ta2": 2998, "ust": 2963 }
   ],
   "bolge": {
     "2774": "bas",
@@ -36,6 +38,7 @@
     "2933": "govde/karin",
     "2963": "govde/karin",
     "2987": "govde/pelvis",
+    "2998": "govde/pelvis",
     "3023": "govde/karin",
     "3081": "govde/karin",
     "3091": "govde/karin",

@@ -13,6 +13,9 @@ Sistemler (iskelet, eklemler, kaslar ...) tek tek eklenir. Her sistemin kendi ya
 | Z-Anatomy, Models-of-human-anatomy | github.com/Z-Anatomy/Models-of-human-anatomy | **Kullanılan kaynak.** Blender şablonu (`Z-Anatomy.zip`) ve TA2 tablosu (`TA2.csv`). Baş-Boyun Anatomi Atlası'nda da bu depo kullanılmıştı |
 | Z-Anatomy, The-blend | github.com/Z-Anatomy/The-blend | Aynı şablonun geliştirme deposu; biyomekanik dosyası (`Z-Biomechanics.7z`) buradadır. Şimdilik kullanılmadı |
 | TA2 (FIPAT) | fipat.library.dal.ca | Terimlerin resmî kaynağı. Belgeler (Front Matter, Part 2, Part 3, Errata) bu sayfadaki bağlantılardan iner; dosyalar `cdn.dal.ca` üzerinden gelir |
+| BodyParts3D 4.0 (DBCLS) | dbarchive.biosciencedbc.jp/en/bodyparts3d | Ek kaynak: Ileum, Corona ciliaris ("Ek kaynaklar"). CC BY 4.0 |
+| HRA, 3B referans organları (HuBMAP) | cdn.humanatlas.io/digital-objects/ref-organ/ | Ek kaynak: kadın iç genital organları ("Ek kaynaklar"). CC BY 4.0 |
+| IE-Map | gin.g-node.org/SpaceGinny/IEMap | Ek kaynak: iç kulak ("Ek kaynaklar"). CC BY 4.0 |
 | Sahibinin kas simülatörü | `mertuil/mertocak.com` deposu, `araclar/kaslar/veri/` | Kas kartlarının bilgileri (`KARARLAR.md`, 158 ve 169). Sahibinin kendi içeriğidir (tüm hakları saklıdır); o depo yalnız okunur |
 
 FIPAT'tan indirilen Part 2 ve Part 3 belgeleri 2.07 sürümüdür. Errata belgesi sürümleri sayar: 2.00 (6 Ağustos 2019) ile 2.06 (25 Ağustos 2020) arası ve Part II-V'in düzeltildiği 2.07 (16 Ağustos 2021). İskelet, eklem ve kas terimleri Part 2'de, iç organ terimleri Part 3'te, dolaşım ve lenf terimleri Part 4'te, sinir sistemi ve duyu organı terimleri Part 5'tedir. Part 1, Part 4 ve Part 5'in elde yalnız 2020 tarihli 2.06 kopyaları vardır (`ham/ta2/`, adlarında `-v2.06`); Part 4 ve Part 5'in güncel sürümünün indirilip indirilmeyeceği açık karardır (`KARARLAR.md`, açık karar 22). Bu kopyalardan okunan terimlere Errata'nın 2.07 düzeltmeleri işlenir. Errata belgesi sürüm sürüm bölümlere ayrılmıştır: 2.07 düzeltmeleri son bölümdedir (PDF s. 13-25); önceki bölümlerdeki düzeltmeler 2.06 kopyalarında zaten basılıdır.
@@ -24,8 +27,9 @@ FIPAT'tan indirilen Part 2 ve Part 3 belgeleri 2.07 sürümüdür. Errata belges
 | `ham/z-anatomy/indirilen/` | `Z-Anatomy.zip`, `TA2.csv`, deponun `Readme.md` ve `License.txt` dosyaları, işleme kimliği (`ISLEME.txt`) |
 | `ham/z-anatomy/acik/Z-Anatomy/` | Açılmış şablon; model `Startup.blend` dosyasıdır |
 | `ham/z-anatomy/envanter/` | Envanter çıktıları (`nesneler.csv`, `nesneler.json`, `koleksiyonlar.txt`) |
-| `ham/z-anatomy/disa-aktarim/` | Sıkıştırılmamış modeller (`iskelet.glb`, `eklem.glb`, `kas.glb`, `dolasim.glb`, `lenf.glb`, `sinir.glb`, `beyin.glb`, `solunum.glb`, `sindirim.glb`, `urogenital.glb`, `bobrek-nc.glb`, `endokrin.glb`, `duyu.glb`, `ic-kulak-nc.glb`) ve dışa aktarım raporları (`iskelet-rapor.json` gibi) |
+| `ham/z-anatomy/disa-aktarim/` | Sıkıştırılmamış modeller (`iskelet.glb`, `eklem.glb`, `kas.glb`, `dolasim.glb`, `lenf.glb`, `sinir.glb`, `beyin.glb`, `solunum.glb`, `sindirim.glb`, `urogenital.glb`, `bobrek-nc.glb`, `endokrin.glb`, `duyu.glb`) ve dışa aktarım raporları (`iskelet-rapor.json` gibi) |
 | `ham/ta2/` | FIPAT'ın TA2 belgeleri; okumak için çizilen sayfa ve satır görüntüleri (`sayfalar/`, `satirlar/`); bölüm bölüm okumalar (`okuma/<bölüm>/`: iki okuyucunun dosyaları, `karar.csv`, `ek.csv`, okuyuculara verilen görüntüler ve ayrışmaya bakılan görüntüler) |
+| `ham/eksik-yapilar/` | Ek kaynaklar: indirilenler (`indirilen/bp3d/`, `indirilen/hra/`, `indirilen/iemap/`), Z-Anatomy'deki başvuru ağları (`za-ref/`), sıkıştırılmamış modeller ve raporları (`disa-aktarim/`) |
 | `ham/npm/` | three.js paketi (`three-0.187.0.tgz`) |
 | `ham/kas-simulator/` | Kas simülatörünün veri dosyaları (`kaslar.js`, `sinirler.js`, `terimler.js`) |
 
@@ -69,8 +73,8 @@ Komutlar depo kökünde çalıştırılır. Blender 4.4.0 ve Node.js 22 ile dene
    /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec ham/z-anatomy/acik/Z-Anatomy/Startup.blend --python veri-hatti/envanter.py -- --cikti ham/z-anatomy/envanter
    ```
 
-3. **Eşle.** Her nesne bir yapı kimliğine bağlanır. Her model dosyasının kendi eşleme tablosu vardır ve tablonun adı model adıyla başlar: `veri-hatti/esleme/<model>-esleme.csv`. Sütunlar ve işlemler (`al`, `birlestir`, `disarida`) `veri-hatti/esleme/BENIOKU.md` dosyasındadır; dışarıda bırakılan her nesnenin gerekçesi `not` sütununda yazar. İskeletin eşleme tablosu ilk dilimde, kural dosyalarından önce kuruldu ve elle düzenlenir. Öbür sistemlerin tabloları, yapı tablosuyla birlikte kural dosyasından üretilir (terim hattı, 1. adım); elle düzeltilmez, kural değiştirilip yeniden üretilir. Bir sistemin birden çok model dosyası olabilir: sinir sisteminin yapıları `sinir` ve `beyin` dosyalarına, ürogenital sistemin yapıları `urogenital` ve `bobrek-nc` dosyalarına, duyu organlarının yapıları `duyu` ve `ic-kulak-nc` dosyalarına dağılır; her dosyanın kendi eşleme tablosu vardır.
-4. **Lisans süzgeci.** `LISANSLAR.md` içindeki tabloya bakılır. Lisansı belirsiz (beyin parçaları) ya da ticari olmayan (iç kulak, böbrek) parçalar ayrı model dosyalarında, dolayısıyla ayrı eşleme tablolarında tutulur (`KARARLAR.md`, 52, 54 ve 55. kararlar). İskelet, eklem, kas, dolaşım, lenf, solunum, sindirim ve endokrin modellerinde böyle parça yoktur. Sinir sisteminde malzemesi `Brain`, `Brain-Inner` ya da `White matter` olan nesneler kural dosyasıyla `beyin` dosyasına ayrılır (`KARARLAR.md`, 119. karar). Ürogenital sistemde Kidney ve Renal pelvis `bobrek-nc`, duyu organlarında Vestibule ve Cochlea `ic-kulak-nc` dosyasına ayrılır; bu dosyalar yalnız ticari olmayan kullanıma açıktır ve adları `-nc` ile biter (`KARARLAR.md`, 137. karar).
+3. **Eşle.** Her nesne bir yapı kimliğine bağlanır. Her model dosyasının kendi eşleme tablosu vardır ve tablonun adı model adıyla başlar: `veri-hatti/esleme/<model>-esleme.csv`. Sütunlar ve işlemler (`al`, `birlestir`, `disarida`) `veri-hatti/esleme/BENIOKU.md` dosyasındadır; dışarıda bırakılan her nesnenin gerekçesi `not` sütununda yazar. İskeletin eşleme tablosu ilk dilimde, kural dosyalarından önce kuruldu ve elle düzenlenir. Öbür sistemlerin tabloları, yapı tablosuyla birlikte kural dosyasından üretilir (terim hattı, 1. adım); elle düzeltilmez, kural değiştirilip yeniden üretilir. Bir sistemin birden çok model dosyası olabilir: sinir sisteminin yapıları `sinir` ve `beyin` dosyalarına, ürogenital sistemin yapıları `urogenital` ve `bobrek-nc` dosyalarına, duyu organlarının Z-Anatomy'den gelen yapıları `duyu` dosyasındadır (ek kaynaklardan gelenler için "Ek kaynaklar"); her dosyanın kendi eşleme tablosu vardır.
+4. **Lisans süzgeci.** `LISANSLAR.md` içindeki tabloya bakılır. Lisansı belirsiz (beyin parçaları) ya da ticari olmayan (iç kulak, böbrek) parçalar ayrı model dosyalarında, dolayısıyla ayrı eşleme tablolarında tutulur (`KARARLAR.md`, 52, 54 ve 55. kararlar). İskelet, eklem, kas, dolaşım, lenf, solunum, sindirim ve endokrin modellerinde böyle parça yoktur. Sinir sisteminde malzemesi `Brain`, `Brain-Inner` ya da `White matter` olan nesneler kural dosyasıyla `beyin` dosyasına ayrılır (`KARARLAR.md`, 119. karar). Ürogenital sistemde Kidney ve Renal pelvis `bobrek-nc` dosyasına ayrılır; bu dosya yalnız ticari olmayan kullanıma açıktır ve adları `-nc` ile biter (`KARARLAR.md`, 137. karar).
 5. **Dışa aktar.** Eşleme tablosundaki `al` ve `birlestir` satırları tek bir GLB'ye yazılır; her yapı ayrı bir ağdır.
 
    ```bash
@@ -94,7 +98,6 @@ Komutlar depo kökünde çalıştırılır. Blender 4.4.0 ve Node.js 22 ile dene
    | bobrek-nc | `veri-hatti/esleme/bobrek-nc-esleme.csv` | `ham/z-anatomy/disa-aktarim/bobrek-nc.glb` | `organ` |
    | endokrin | `veri-hatti/esleme/endokrin-esleme.csv` | `ham/z-anatomy/disa-aktarim/endokrin.glb` | `bez` |
    | duyu | `veri-hatti/esleme/duyu-esleme.csv` | `ham/z-anatomy/disa-aktarim/duyu.glb` | `organ` |
-   | ic-kulak-nc | `veri-hatti/esleme/ic-kulak-nc-esleme.csv` | `ham/z-anatomy/disa-aktarim/ic-kulak-nc.glb` | `kemik` (kemik labirent) |
 
    - `--varsayilan`, malzemesi tanınmayan ya da malzemesiz yüzlerin doku sınıfıdır; verilmezse `kemik` alınır.
    - Eğri nesneler ağa çevrilmeden önce kopyalarında çözünürlükleri düşürülür: `--egri-cozunurluk` (eğri boyunca ara nokta; varsayılan 3, kaynakta 12) ve `--egri-kesit` (kesitin çözünürlüğü; varsayılan 1, kaynakta 4). Eğri nesneler dolaşım (damarlar), sinir (sinirler) ve solunum (bronşlar) modellerindedir; üçü de varsayılan çözünürlükle ağa çevrildi.
@@ -163,10 +166,13 @@ Komutlar depo kökünde çalıştırılır. Blender 4.4.0 ve Node.js 22 ile dene
    | bobrek-nc | `bash veri-hatti/sikistir.sh bobrek-nc 0.5 1` |
    | endokrin | `bash veri-hatti/sikistir.sh endokrin 0.5 1` |
    | duyu | `bash veri-hatti/sikistir.sh duyu 0.25 0.5` |
-   | ic-kulak-nc | `bash veri-hatti/sikistir.sh ic-kulak-nc 0.5 1` |
+   | sindirim-bp3d | `bash veri-hatti/sikistir.sh sindirim-bp3d 0.5 1` ("Ek kaynaklar") |
+   | duyu-bp3d | `bash veri-hatti/sikistir.sh duyu-bp3d 0.25 0.5` |
+   | genital-hra | `bash veri-hatti/sikistir.sh genital-hra 0.25 0.5` |
+   | kulak-iemap | `bash veri-hatti/sikistir.sh kulak-iemap 0.15 0.4` |
 
    - `site/modeller/<model>-ayrintili.glb`: menüden istenince yüklenen düzey. Çoğu modelde sadeleştirilmez; solunum, sindirim ve duyu organları modellerinin dışa aktarılan ağları çok üçgen taşıdığı için bu düzeyde de üçgenlerin yarısı bırakılır (`KARARLAR.md`, 139. karar).
-   - `site/modeller/<model>-hafif.glb`: telefonda ve ilk açılışta kullanılan düzey. İskelette, eklemlerde, lenf, ürogenital ve endokrin modellerinde ve ticari olmayan iki dosyada üçgenlerin yarısı; kaslarda, dolaşımda, sinirde, beyinde, solunumda, sindirimde ve duyu organlarında dörtte biri bırakılır: bu modeller çok üçgen taşır ve hafif dosya telefonda küçük kalmalıdır (`KARARLAR.md`, 79. karar).
+   - `site/modeller/<model>-hafif.glb`: telefonda ve ilk açılışta kullanılan düzey. İskelette, eklemlerde, lenf, ürogenital ve endokrin modellerinde ve ticari olmayan böbrek dosyasında üçgenlerin yarısı; kaslarda, dolaşımda, sinirde, beyinde, solunumda, sindirimde ve duyu organlarında dörtte biri bırakılır: bu modeller çok üçgen taşır ve hafif dosya telefonda küçük kalmalıdır (`KARARLAR.md`, 79. karar).
    - Seçenekler: adlı düğümler ve ek bilgi korunur (`-kn -ke`), meshopt sıkıştırması (`-cc`), 16 bit konum (`-vp 16`; 14 bitte kulak kemikçikleri basamaklı görünüyordu), hafif modelde `-si <oran>`, `kenar` verilince ayrıca `-slb`.
    - Betik iki dosyanın boyutunu ve özetini yazar. Dosya boyutu değişince `site/js/ayar.js` içindeki `modelBoyutu` ve `veri-hatti/KAYNAK-SURUM.md` güncellenir.
 7. **Denetle.** Her yapı kaydının modelde karşılığı, her ağın da bir yapı kaydı olduğu sınanır (hafif ve ayrıntılı dosyada ayrı ayrı). Boyut bütçesi de denetlenir: ilk açılışta inen toplam (sıkıştırılmamış) 5 MB'ı geçerse hata, tek bir model dosyası 10 MB'ı geçerse uyarı verilir (`belgeler/YAYIN.md`).
@@ -174,6 +180,37 @@ Komutlar depo kökünde çalıştırılır. Blender 4.4.0 ve Node.js 22 ile dene
    ```bash
    npm run dogrula
    ```
+
+## Ek kaynaklar
+
+Z-Anatomy'de ağı olmayan yapılar başka açık kaynaklardan alınır (`KARARLAR.md`, 172-185). Her kaynak ayrı bir model dosyasına gider ve o kaynağın lisansını taşır; lisanslar ve atıflar `LISANSLAR.md` 3. bölümde, indirilen dosyaların özetleri `veri-hatti/KAYNAK-SURUM.md` içindedir.
+
+| Model | Kaynak | Yapılar | Başvuru yapıları (Z-Anatomy) |
+|---|---|---|---|
+| `sindirim-bp3d` | BodyParts3D 4.0, `isa_BP3D_4.0_obj_99.zip` (FJ2574-FJ2605) | Ileum | Hip bone.r, Hip bone.l, Sacrum (BodyParts3D'de FJ3152, FJ3288, FJ3393) |
+| `duyu-bp3d` | BodyParts3D 4.0 (FJ1338) | Corona ciliaris | Iris.r, Lens.r (FJ1348, FJ1356) |
+| `genital-hra` | HRA: uterus-female v1.2, fallopian-tube-female-left/right v1.2, ovary-female-left/right v1.3; başvuru için pelvis-female v1.3 | Uterus, Tuba uterina, Ovarium | Hip bone.r, Hip bone.l, Sacrum (HRA kadın pelvisinin kalça kemikleri ve sacrum'u) |
+| `kulak-iemap` | IE-Map, `data/*.vtk` | Cochlea, Vestibulum, zar labirentin 10 parçası | Vestibule.r, Cochlea.r (IE-Map'in kemik labirent bölütlemesi) |
+
+1. **İndir.** Dosyalar `ham/eksik-yapilar/indirilen/<kaynak>/` altına iner. BodyParts3D: DBCLS arşivinden `isa_BP3D_4.0_obj_99.zip` ve `partof_BP3D_4.0_obj_99.zip`; kullanılan OBJ dosyaları `indirilen/bp3d/obj/` altına açılır. HRA: `https://cdn.humanatlas.io/digital-objects/ref-organ/<kayıt>/<sürüm>/assets/<dosya>.glb`. IE-Map: `https://gin.g-node.org/SpaceGinny/IEMap/raw/master/data/<ad>.vtk`.
+2. **Başvuru ağları.** Kurallardaki `hedef` nesnelerinin Z-Anatomy ağları, değiştiricileri uygulanmış olarak yazılır:
+
+   ```bash
+   /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec ham/z-anatomy/acik/Z-Anatomy/Startup.blend --python veri-hatti/ek-referans.py
+   ```
+
+3. **Oturt ve dışa aktar.** `veri-hatti/kurallar/ek-modeller.json` her kaynağın birimini ve eksenini, her modelin yerleştirme parçalarını ve yapılarını (kaynak parçaları, taraf, doku sınıfı) yazar. Betik yalnız Python ve numpy kullanır; Blender gerekmez:
+
+   ```bash
+   python3 -I veri-hatti/ek-aktar.py            # bütün modeller
+   python3 -I veri-hatti/ek-aktar.py kulak-iemap
+   ```
+
+   - Yerleştirme: kaynağın `kaynak` parçaları ile Z-Anatomy'nin `hedef` ağları arasında yinelemeli en yakın nokta (iki yönlü, en uzak %10 nokta dışarıda; `olcek` doğruysa benzerlik, değilse katı dönüşüm; rastgele seçimler sabit tohumla). `coklu_baslangic` birkaç başlangıç yönünü dener. Ortanca sapma rapora yazılır.
+   - Bir yapının birden çok parçası tek ağda birleşir; `cikar` ve `cikar_mesafe`, başka bir parçaya bu mesafeden yakın yüzleri atar (vestibulum = kemik labirent − cochlea). `cift-ayna` yapılarda sol yan aynadır; `cift` yapılarda iki yanın kendi ağı vardır.
+   - Çıktı: `ham/eksik-yapilar/disa-aktarim/<model>.glb` ve `<model>-rapor.json`. GLB'nin düzeni Z-Anatomy modelleriyle aynıdır (düğüm adları, ek bilgi, köşe rengi).
+4. **Kayıtlar.** Bu yapıların kayıtları elle tutulan `veri-hatti/yapilar/ek.csv` tablosundadır; `model` sütunu model dosyasının adıdır. Ağı hiçbir modelde olmayan yapılar için `model` sütununa `yok` yazılır (ağsız kayıt, `KARARLAR.md` 183). Terimler `veri-hatti/terimler/ta2-fipat.csv` tablosuna FIPAT okumasıyla girer.
+5. **Sıkıştır.** `bash veri-hatti/sikistir.sh <model> <hafif> <ayrıntılı>` (oranlar "Model hattı" tablosunda). Betik girdiyi önce `ham/z-anatomy/disa-aktarim/`, yoksa `ham/eksik-yapilar/disa-aktarim/` altında arar.
 
 ## Yapışma alanları
 
@@ -312,7 +349,7 @@ Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan al�
    | `koleksiyon` | Z-Anatomy'deki koleksiyonun adının başı (`"3:"` gibi); sistem birden çok koleksiyondan kuruluyorsa liste (solunum: `["8:", "1:", "3:"]`; `KARARLAR.md`, 129. karar) |
    | `kokler`, `disKokler` | Yalnız altı alınan ya da altı alınmayan başlıklar (eklemlerde gırtlağın eklemleri ve kulak kemikçiklerinin eklemleri dışarıdadır) |
    | `ustKok` | Ağacın tepesindeki kaydın başka bir tablodaki üstü |
-   | `grupTuru`, `tur` | Başlıkların ve nesnelerin türü. Sıralı kurallardır, ilk uyan geçerlidir; koşullar TA2 kimliği, Latince ya da İngilizce ad, malzeme, üst kaydın türü, nesne türü (ağ ya da eğri) ve nesnenin kaynakta altında durduğu başlıktır (`altinda`). Kural türün yanında model dosyasını da verebilir (sinirde beyin parçaları `beyin`, ürogenitalde böbrek `bobrek-nc`, duyu organlarında iç kulak `ic-kulak-nc` dosyasına); bir yapının nesneleri iki dosyaya düşerse betik hata verir |
+   | `grupTuru`, `tur` | Başlıkların ve nesnelerin türü. Sıralı kurallardır, ilk uyan geçerlidir; koşullar TA2 kimliği, Latince ya da İngilizce ad, malzeme, üst kaydın türü, nesne türü (ağ ya da eğri) ve nesnenin kaynakta altında durduğu başlıktır (`altinda`). Kural türün yanında model dosyasını da verebilir (sinirde beyin parçaları `beyin`, ürogenitalde böbrek `bobrek-nc` dosyasına); bir yapının nesneleri iki dosyaya düşerse betik hata verir |
    | `tekYapi` | Kaynakta iki yarım (sağ, sol) olarak modellenmiş orta hat yapıları; tek yapı sayılır |
    | `ortaHat` | Orta hatta tek olan, sağ ve sol bölümleri ayrı kayıtta duran organlar (Thymus, Encephalon gibi); altında çift kayıt olsa da tek kalır (`KARARLAR.md`, 115. karar) |
    | `yanAdi` | Kaynakta sağı ve solu adında yan yazan iki nesne olan, TA2'de ise tek terimi olan yapılar ("Left renal artery" gibi): nesneye yan sonekli ad verilir, iki yan tek kayıtta birleşir (`KARARLAR.md`, 104. karar) |

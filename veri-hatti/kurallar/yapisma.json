@@ -26,8 +26,8 @@
       "not": "ortak fleksör kirişi: medial epikondilden başlayan kasların ortak origosu"
     },
     "Long plantar ligament": {"yapi": "ligamentum_plantare_longum", "tur": "tutunma", "not": "bağ: origo ve insersiyo ayrımı yok"},
-    "Patellar ligament": {"disarida": "Ligamentum patellae (TA2 2622) için kayıt yok; kaynakta bağın kendi ağı da yok"},
-    "Articularis genus muscle": {"disarida": "Musculus articularis genus (TA2 2625) için kayıt yok; kaynakta kasın kendi ağı da yok"},
+    "Patellar ligament": {"yapi": "ligamentum_patellae", "tur": "tutunma", "not": "bağ: origo ve insersiyo ayrımı yok. Kaynakta bağın kendi ağı yok; ağsız kayıt (belgeler/KARARLAR.md, 174)"},
+    "Articularis genus muscle": {"yapi": "articularis_genus", "not": "kaynakta kasın kendi ağı yok; ağsız kayıt (belgeler/KARARLAR.md, 178)"},
     "Trochanteric insertion": {"disarida": "hangi kasların ortak insersiyosu olduğu kaynakta yazmıyor (büyük olasılıkla m. obturator internus ve mm. gemelli)"},
     "Lateral pterygoid muscle": {"disarida": "kaynakta maxilla ve os palatinum üzerinde; m. pterygoideus lateralis standart tanımda os sphenoidale'den başlar. Alanlar büyük olasılıkla m. pterygoideus medialis'in yüzeysel başının origosudur"},
     "Ascending part of trapezius muscle": {"disarida": "kaynakta trapezius bölümlerinin alanları karışık: bu bölümün alanları os occipitale ve clavicula'da (pars descendens'in yerleri), origo ve insersiyo da ters"},

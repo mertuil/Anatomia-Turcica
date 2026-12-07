@@ -94,6 +94,10 @@
           "description": "TA2 terimin sonuna ♂ ya da ♀ basar: yapı yalnız erkekte ya da yalnız kadında bulunur. İşaret addan atılır, burada tutulur.",
           "enum": ["erkek", "kadin"]
         },
+        "agsiz": {
+          "description": "Yapının hiçbir modelde ağı yoktur; kayıt kartı ve adı için açılmıştır. Yalnız doğruysa yazılır; modelle birlikte olmaz.",
+          "const": true
+        },
         "model": {
           "type": "object",
           "required": ["dosya", "aglar"],

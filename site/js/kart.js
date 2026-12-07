@@ -15,6 +15,7 @@ import { el, simge } from './dom.js';
 import { isaretAdi } from './isaret.js';
 import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur, ustZinciri, yapiAdi } from './veri.js';
 
+
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
  * @typedef {import('./veri.js').TerimDili} TerimDili
@@ -217,10 +218,11 @@ function kasBolumleri(g, kas) {
   const deger = (ana, ikincil, aciklama) => {
     const li = el('li', {}, ...ana);
     const parcalar = ikincil.filter((p) => (typeof p === 'string' ? !!p.trim() : !!p));
-    if (parcalar.length || aciklama) {
+    if (parcalar.length || (aciklama && !en)) {
       const ek = el('span', { sinif: 'ek' });
       for (const p of parcalar) ek.append(' · ', /** @type {Node | string} */ (p));
-      if (aciklama) ek.append(' · ', en ? el('span', { lang: 'tr' }, aciklama) : aciklama);
+      // Açıklamalar yalnız Türkçedir; İngilizce arayüzde gösterilmez (46 a, 177. karar).
+      if (aciklama && !en) ek.append(' · ', aciklama);
       li.append(ek);
     }
     return li;
@@ -263,7 +265,7 @@ export function kartOlustur(g) {
 
   // Üst satır: tür, üye ya da bölüm sayısı, taraf, taslak
   const ustSatir = el('p', { sinif: 'kartUst' }, el('span', {}, t(`tur.${yapi.tur}`)));
-  if (!yapi.model) ustSatir.append(el('span', {}, t(grup ? 'grup.uye' : 'grup.bolum', { n: g.uyeSayisi })));
+  if (!yapi.model && !yapi.agsiz) ustSatir.append(el('span', {}, t(grup ? 'grup.uye' : 'grup.bolum', { n: g.uyeSayisi })));
   if (!grup && yapi.taraf === 'cift') {
     ustSatir.append(el('span', { sinif: 'rozet' }, g.taraf ? t(`taraf.${g.taraf}`) : t('taraf.ikisi')));
   }
@@ -314,7 +316,8 @@ export function kartOlustur(g) {
     el('button', { type: 'button', sinif: 'simgeDugme kartKapat', 'aria-label': t('kapat'), title: t('kapat'), onclick: g.olay.kapat }, simge('kapat')),
   );
 
-  const eylemler = el(
+  // Ağsız kaydın sahnede gösterilecek bir şeyi yoktur; araç düğmeleri çıkmaz.
+  const eylemler = yapi.agsiz ? el('div', { hidden: true }) : el(
     'div',
     { sinif: 'kartEylem' },
     eylemDugmesi('odak', t('arac.odakla'), g.olay.odakla),
@@ -346,6 +349,9 @@ export function kartOlustur(g) {
   if (altSatir) kunye.append(altSatir);
 
   const govde = el('div', { sinif: 'kartGovde' }, kunye);
+  // Modelle ilgili notlar: ağı olmayan yapı ve başka bir bedenden alınan organlar (173 ve 178. kararlar).
+  if (yapi.agsiz) govde.append(el('p', { sinif: 'kartModelNot' }, t('kart.agsiz')));
+  if (yapi.model?.dosya === 'genital-hra') govde.append(el('p', { sinif: 'kartModelNot' }, t('kart.baskaBeden')));
   // Kartın içeriği (kasın bilgileri ve kart metni): yalnız onaylıysa (ya da taslak görünümünde).
   // Taslak rozeti içeriğin ilk bölümünün üstünde durur.
   const kart = kartGorunur(yapi, g.taslak) ? yapi.kart ?? null : null;
@@ -366,10 +372,11 @@ export function kartOlustur(g) {
   if (kart) {
     taslakRozeti();
     for (const bolum of KART_BOLUMLERI) {
-      // Arayüz dilinde metin yoksa Türkçesi (27. karar); başka dildeki metin dil işaretini taşır
+      // Arayüz dilinde metin yoksa Türkçesi (27. karar); başka dildeki metin dil işaretini taşır.
+      // İngilizce arayüzde yalnız Türkçesi olan metin gösterilmez (177. karar).
       const iki = kart[bolum];
       const kendi = (iki?.[g.arayuzDili] ?? '').trim();
-      const metin = kendi || (iki?.tr ?? iki?.en ?? '').trim();
+      const metin = kendi || (g.arayuzDili === 'en' ? '' : (iki?.tr ?? iki?.en ?? '').trim());
       if (!metin) continue;
       const dil = kendi ? null : (iki?.tr ?? '').trim() ? 'tr' : 'en';
       govde.append(el('section', { sinif: 'kartBolum' }, el('h3', {}, t(`bolum.${bolum}`)), ...metin.split(/\n{2,}/).map((p) => el('p', dil ? { lang: dil } : {}, p))));

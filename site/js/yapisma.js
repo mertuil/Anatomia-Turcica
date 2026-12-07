@@ -75,6 +75,13 @@ export function yapismaAdayi(yapi) {
 }
 
 /**
+ * Üst kas kaydının altında durduğu hâlde onun alanlarını paylaşmayan kaslar. TA2 m. psoas minor'ü
+ * m. iliopsoas'ın altında sayar; ama kas ortak insersiyoya (trochanter minor) katılmaz, pecten
+ * ossis pubis ve eminentia iliopubica'ya tutunur (kartındaki insersiyo).
+ */
+const ORTAK_ALANA_KATILMAZ = new Set(['psoas_minor']);
+
+/**
  * Seçili kaydın gösterilecek yapışma alanları.
  * - Kas, kas bölümü, tendon: kendi alanları, altındaki kayıtların alanları ve üstündeki
  *   kas kayıtlarının (tür kas ya da kas bölümü oldukça) kendi alanları. Kasın başı
@@ -99,7 +106,7 @@ export function gosterilecekAlanlar(dizin, yapi, taraf, kimlikten, cocuklar) {
     for (const a of dizin.kemikten.get(id) ?? []) if (uygun(a)) sonuc.add(a);
     for (const a of dizin.yapidan.get(id) ?? []) if (uygun(a)) sonuc.add(a);
   }
-  if (KAS_TURLERI.has(yapi.tur)) {
+  if (KAS_TURLERI.has(yapi.tur) && !ORTAK_ALANA_KATILMAZ.has(yapi.id)) {
     for (let u = yapi.ust ? kimlikten.get(yapi.ust) : undefined, n = 0; u && n < 20; u = u.ust ? kimlikten.get(u.ust) : undefined, n++) {
       if (u.tur !== 'kas' && u.tur !== 'kas-bolumu') break;
       for (const a of dizin.yapidan.get(u.id) ?? []) if (uygun(a)) sonuc.add(a);

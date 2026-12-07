@@ -27,12 +27,16 @@ export const AYAR = Object.freeze({
     sinir: Object.freeze({ hafif: 621860, ayrintili: 1418000 }),
     beyin: Object.freeze({ hafif: 635052, ayrintili: 2013312 }),
     solunum: Object.freeze({ hafif: 291956, ayrintili: 506492 }),
-    sindirim: Object.freeze({ hafif: 364372, ayrintili: 647832 }),
+    sindirim: Object.freeze({ hafif: 364360, ayrintili: 647836 }),
     urogenital: Object.freeze({ hafif: 47008, ayrintili: 69340 }),
     'bobrek-nc': Object.freeze({ hafif: 33456, ayrintili: 50864 }),
     endokrin: Object.freeze({ hafif: 41912, ayrintili: 63728 }),
     duyu: Object.freeze({ hafif: 159728, ayrintili: 281672 }),
-    'ic-kulak-nc': Object.freeze({ hafif: 48152, ayrintili: 78648 }),
+    // Z-Anatomy'de olmayan yapılar, başka açık kaynaklardan (belgeler/KARARLAR.md, 172-176).
+    'sindirim-bp3d': Object.freeze({ hafif: 24144, ayrintili: 42464 }),
+    'genital-hra': Object.freeze({ hafif: 60920, ayrintili: 111584 }),
+    'duyu-bp3d': Object.freeze({ hafif: 90644, ayrintili: 105492 }),
+    'kulak-iemap': Object.freeze({ hafif: 110220, ayrintili: 260500 }),
   }),
   /** İlk açılışta yüklenen modeller. Öbür modeller kullanıcı istediğinde (katman panelinden) yüklenir. */
   ilkModeller: Object.freeze(['iskelet']),

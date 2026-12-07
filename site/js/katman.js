@@ -96,10 +96,19 @@ export const ALT_KATMANLAR = Object.freeze({
   urogenital: [
     { id: 'idrar', altinda: ['systema_urinarium'] },
     { id: 'genital', altinda: ['systemata_genitalia'] },
+    // Kadın iç genital organları başka bir bedenden gelir (HRA, Visible Human kadın). Açılınca
+    // erkek genital organları gizlenir; iki beden aynı yerde üst üste çizilmez (KARARLAR.md, 173).
+    {
+      id: 'kadin', turler: ['organ', 'organ-bolumu'], altinda: ['systema_genitale_femininum'], varsayilan: false,
+      yerine: ['testis', 'epididymis', 'ductus_deferens', 'glandula_seminalis', 'ductus_ejaculatorius', 'prostata', 'glans_penis', 'corpus_cavernosum_penis', 'corpus_spongiosum_penis'],
+    },
   ],
   duyu: [
     { id: 'goz', altinda: ['oculus'] },
     { id: 'kulak', altinda: ['auris'] },
+    // Zar labirent kemik labirentin içindedir; açılınca kemik labirentin vestibulum ve yarım daire
+    // kanalları bölümü (vestibulum ağı) çizilmez, kanallar ve keseler görünür (KARARLAR.md, 175).
+    { id: 'zar-labirent', turler: ['organ-bolumu'], altinda: ['labyrinthus_membranaceus'], varsayilan: false, yerine: ['vestibulum'] },
   ],
 });
 
