@@ -1,0 +1,21 @@
+{
+  "aciklama": "Endokrin bezler (Z-Anatomy koleksiyonu \"8: Visceral systems\"). Hipofizin iki lobu ve epifiz kaynakta beyin çekirdeklerinin malzemesini taşır; dışa aktarımda bez rengi verilir (disa-aktar.py, MALZEME_DUZELTMESI).",
+  "sistem": "endokrin",
+  "model": "endokrin",
+  "koleksiyon": "8:",
+  "kokler": ["Endocrine glands"],
+  "grupTuru": [
+    { "ta2": [3853], "tur": "bez" }
+  ],
+  "tur": [
+    { "ustTur": ["bez"], "tur": "organ-bolumu" },
+    { "tur": "bez" }
+  ],
+  "bolge": {
+    "3853": "bas",
+    "3862": "bas",
+    "3863": "boyun",
+    "3870": "boyun",
+    "3874": "govde/karin"
+  }
+}

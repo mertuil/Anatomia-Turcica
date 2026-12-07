@@ -1,0 +1,13 @@
+z_anatomy_adi,islem,yapi_id,taraf,z_anatomy_ta2,not
+Ureter,al,ureter,cift,3394,
+Urinary bladder,al,vesica_urinaria,tek,3401,
+Urethra,al,urethra,tek,3425,
+Testis,al,testis,cift,3576,
+Epididymis,al,epididymis,cift,3603,
+Ductus deferens,al,ductus_deferens,cift,3621,
+Seminal gland,al,glandula_seminalis,cift,3631,
+Ejaculatory duct,al,ductus_ejaculatorius,cift,3636,
+Prostate,al,prostata,tek,3637,
+Glans penis,al,glans_penis,tek,3668,
+Corpus cavernosum of penis,al,corpus_cavernosum_penis,tek,3678,
+Corpus spongiosum of penis,al,corpus_spongiosum_penis,tek,3681,

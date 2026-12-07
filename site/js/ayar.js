@@ -26,6 +26,13 @@ export const AYAR = Object.freeze({
     lenf: Object.freeze({ hafif: 301212, ayrintili: 482536 }),
     sinir: Object.freeze({ hafif: 621860, ayrintili: 1418000 }),
     beyin: Object.freeze({ hafif: 635052, ayrintili: 2013312 }),
+    solunum: Object.freeze({ hafif: 291956, ayrintili: 506492 }),
+    sindirim: Object.freeze({ hafif: 364372, ayrintili: 647832 }),
+    urogenital: Object.freeze({ hafif: 47008, ayrintili: 69340 }),
+    'bobrek-nc': Object.freeze({ hafif: 33456, ayrintili: 50864 }),
+    endokrin: Object.freeze({ hafif: 41912, ayrintili: 63728 }),
+    duyu: Object.freeze({ hafif: 159728, ayrintili: 281672 }),
+    'ic-kulak-nc': Object.freeze({ hafif: 48152, ayrintili: 78648 }),
   }),
   /** İlk açılışta yüklenen modeller. Öbür modeller kullanıcı istediğinde (katman panelinden) yüklenir. */
   ilkModeller: Object.freeze(['iskelet']),

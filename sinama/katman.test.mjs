@@ -55,10 +55,60 @@ test('sistem sıraları: panel sırası ve çizim sırası aynı sistemleri içe
   const turler = new Set(yapiSemasi.properties.tur.enum);
   for (const [sistem, altlar] of Object.entries(ALT_KATMANLAR)) {
     assert.ok(SISTEM_SIRASI.includes(sistem), sistem);
-    for (const alt of altlar) for (const tur of alt.turler) assert.ok(turler.has(tur), `${sistem}/${alt.id}: "${tur}" şemada yok`);
-    const hepsi = altlar.flatMap((a) => a.turler);
+    for (const alt of altlar) {
+      assert.ok(alt.turler?.length || alt.altinda?.length, `${sistem}/${alt.id}: koşulu yok`);
+      for (const tur of alt.turler ?? []) assert.ok(turler.has(tur), `${sistem}/${alt.id}: "${tur}" şemada yok`);
+    }
+    // Yalnız türe bakan tanımlarda bir tür tek alt katmandadır ("altinda" koşullular önce denenir).
+    const hepsi = altlar.filter((a) => !a.altinda).flatMap((a) => a.turler ?? []);
     assert.equal(new Set(hepsi).size, hepsi.length, `${sistem}: bir tür iki alt katmanda`);
   }
+});
+
+test('altKatmanKimligi: "altinda" koşulu kaydın üst zincirine bakar ve türden önce denenir', () => {
+  const kayitlar = new Map([
+    ['oculus', { ust: null }], ['bulbus_oculi', { ust: 'oculus' }], ['auris', { ust: null }],
+    ['systema_respiratorium', { ust: null }], ['pleura', { ust: 'systema_respiratorium' }],
+  ]);
+  assert.equal(altKatmanKimligi({ id: 'lens', sistem: 'duyu', tur: 'organ-bolumu', ust: 'bulbus_oculi' }, kayitlar), 'duyu/goz');
+  assert.equal(altKatmanKimligi({ id: 'auris', sistem: 'duyu', tur: 'organ' }, kayitlar), 'duyu/kulak');
+  assert.equal(altKatmanKimligi({ id: 'x', sistem: 'duyu', tur: 'organ', ust: 'yok' }, kayitlar), `duyu/${OBUR_ALT}`);
+  // Plevra bir zardır; gırtlağın zarları kıkırdaklarla birlikteyken plevra kendi alt katmanındadır.
+  assert.equal(altKatmanKimligi({ id: 'pleura', sistem: 'solunum', tur: 'zar', ust: 'systema_respiratorium' }, kayitlar), 'solunum/plevra');
+  assert.equal(altKatmanKimligi({ id: 'membrana_quadrangularis', sistem: 'solunum', tur: 'zar', ust: 'x' }, kayitlar), 'solunum/kikirdak');
+  // Üst zinciri döngülü olsa da biter.
+  const dongu = new Map([['a', { ust: 'b' }], ['b', { ust: 'a' }]]);
+  assert.equal(altKatmanKimligi({ id: 'a', sistem: 'duyu', tur: 'organ', ust: 'b' }, dongu), `duyu/${OBUR_ALT}`);
+  // İki koşulu birlikte taşıyan tanım, yalnız "altinda" koşullu tanımdan önce denenir:
+  // karaciğerin segmentleri kendi alt katmanındadır, karaciğerin kendisi bezlerle birliktedir.
+  const karaciger = new Map([['systema_digestorium', { ust: null }], ['hepar', { ust: 'systema_digestorium' }]]);
+  assert.equal(altKatmanKimligi({ id: 'segmentum_posterius_hepatis', sistem: 'sindirim', tur: 'organ-bolumu', ust: 'hepar' }, karaciger), 'sindirim/segment');
+  assert.equal(altKatmanKimligi({ id: 'hepar', sistem: 'sindirim', tur: 'organ', ust: 'systema_digestorium' }, karaciger), 'sindirim/bez');
+});
+
+test('kapaliAglar: "yerine" alt katmanı açıkken bütün ağ çizilmez, kapalıyken bölümleri çizilmez', () => {
+  /** @type {TemelYapi[]} */
+  const temel = [
+    kayit('systema_digestorium', 'sindirim', 'grup', { dosya: null }),
+    { ...kayit('hepar', 'sindirim', 'organ'), ust: 'systema_digestorium' },
+    { ...kayit('segmentum_1', 'sindirim', 'organ-bolumu'), ust: 'hepar' },
+    { ...kayit('segmentum_2', 'sindirim', 'organ-bolumu'), ust: 'hepar' },
+    { ...kayit('gaster', 'sindirim', 'organ'), ust: 'systema_digestorium' },
+  ];
+  const katmanlar = katmanlariKur(temel);
+  const segment = katmanlar[0].altlar.find((a) => a.id === 'sindirim/segment');
+  assert.deepEqual(segment?.aglar, ['segmentum_1', 'segmentum_2']);
+  assert.deepEqual(segment?.yerine, ['hepar']);
+  assert.equal(segment?.varsayilan, false);
+  // Sistem açılınca segmentler kapalı gelir; karaciğer bütün olarak çizilir.
+  const durum = sistemAyarla(ilkDurum(katmanlar, []), 'sindirim', true, katmanlar);
+  assert.deepEqual([...kapaliAglar(katmanlar, durum)].sort(), ['segmentum_1', 'segmentum_2']);
+  // Segmentler açılınca bütün ağın yerini alır; tek tek eklenen bütün ağ yine çizilir.
+  const segmentli = altAyarla(katmanlar, durum, 'sindirim/segment', true);
+  assert.deepEqual([...kapaliAglar(katmanlar, segmentli)], ['hepar']);
+  assert.equal(kapaliAglar(katmanlar, segmentli, new Set(['hepar'])).size, 0);
+  // Sistem kapalıyken hepsi kapalıdır.
+  assert.equal(kapaliAglar(katmanlar, sistemAyarla(segmentli, 'sindirim', false)).size, 4);
 });
 
 test('altKatmanKimligi: tür alt katmanı belirler; tanımsız tür "diğer"e düşer; ayrıksılar kaslarla birliktedir', () => {

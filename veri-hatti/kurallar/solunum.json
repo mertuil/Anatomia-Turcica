@@ -1,0 +1,44 @@
+{
+  "aciklama": "Solunum sistemi (Z-Anatomy koleksiyonu \"8: Visceral systems\") ile iskelet ve eklem koleksiyonlarında duran gırtlak ve burun kıkırdakları, gırtlağın eklemleri ve bağları (\"1:\" ve \"3:\"; 21 ve 90. kararlar). TA2 solunum bölümünde bu başlıkları iskelet ve eklem bölümlerine gönderir (3136, 3187, 3188, 3199); başlıklar asıl terimlerine (939, 964, 1649, 1657) bağlandı ve gırtlağın, burnun altına taşındı. Plevra kaynakta göğüs boşluğu başlığının altındadır; başlığın terimi genel anatomi bölümünde (126) olduğu için plevra solunum sisteminin altına taşındı. Bronşlar dallanan hava yollarıdır (tur hava-yolu).",
+  "sistem": "solunum",
+  "model": "solunum",
+  "koleksiyon": ["8:", "1:", "3:"],
+  "kokler": ["Respiratory system", "Thoracic cavity", "Laryngeal cartilages", "Nasal cartilages", "Laryngeal joints"],
+  "esle": {
+    "Laryngeal cartilages": { "ta2": 964, "not": "Z-Anatomy tablosunda iki terimle eşleşir (964, 3187); 3187 solunum bölümünden iskelet bölümüne gönderir" },
+    "Nasal cartilages": { "ta2": 939, "not": "Z-Anatomy tablosunda iki terimle eşleşir (939, 3136); 3136 solunum bölümünden iskelet bölümüne gönderir" },
+    "Laryngeal joints": { "ta2": 1649, "not": "Z-Anatomy tablosunda iki terimle eşleşir (1649, 3188); 3188 solunum bölümünden eklem bölümüne gönderir" },
+    "Fibro-elastic membrane of larynx": { "ta2": 1657, "not": "Z-Anatomy tablosunda iki terimle eşleşir (1657, 3199); 3199 solunum bölümünden eklem bölümüne gönderir" }
+  },
+  "grupTuru": [
+    { "ta2": [3134, 3184, 3283, 3299], "tur": "organ" },
+    { "ta2": [1651, 1657], "tur": "zar" },
+    { "ta2": [1667], "tur": "eklem" }
+  ],
+  "tur": [
+    { "altinda": ["Laryngeal cartilages", "Nasal cartilages"], "tur": "kikirdak" },
+    { "ta2": [3190], "tur": "kikirdak" },
+    { "ta2": [1658, 3322], "tur": "zar" },
+    { "altinda": "Laryngeal joints", "tur": "bag" },
+    { "altinda": "Tracheobronchial tree", "tur": "hava-yolu" },
+    { "ustTur": ["organ", "organ-bolumu"], "tur": "organ-bolumu" },
+    { "tur": "organ" }
+  ],
+  "ortaHat": [1651, 3134, 3184],
+  "ustYapi": [
+    { "ta2": 939, "ust": 3134 },
+    { "ta2": 964, "ust": 3184 },
+    { "ta2": 1649, "ust": 3184 },
+    { "ta2": 3322, "ust": 3133 }
+  ],
+  "bolge": {
+    "939": "bas",
+    "964": "boyun",
+    "1649": "boyun",
+    "3134": "bas",
+    "3184": "boyun",
+    "3212": "govde/gogus",
+    "3265": "govde/gogus",
+    "126": "govde/gogus"
+  }
+}

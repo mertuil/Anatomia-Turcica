@@ -1,0 +1,11 @@
+id,ta2,tur,sistem,bolge,alt_bolge,ust,taraf,model
+glandulae_endocrinae,3852,grup,endokrin,,,,tek,
+hypophysis,3853,bez,endokrin,bas,,glandulae_endocrinae,tek,
+adenohypophysis,3855,organ-bolumu,endokrin,bas,,hypophysis,tek,endokrin
+neurohypophysis,3859,organ-bolumu,endokrin,bas,,hypophysis,tek,endokrin
+glandula_pinealis,3862,bez,endokrin,bas,,glandulae_endocrinae,tek,endokrin
+glandula_thyreoidea,3863,bez,endokrin,boyun,,glandulae_endocrinae,tek,endokrin
+glandulae_parathyreoideae,3870,grup,endokrin,boyun,,glandulae_endocrinae,tek,
+glandula_parathyreoidea_superior,3871,bez,endokrin,boyun,,glandulae_parathyreoideae,cift,endokrin
+glandula_parathyreoidea_inferior,3872,bez,endokrin,boyun,,glandulae_parathyreoideae,cift,endokrin
+glandula_suprarenalis,3874,bez,endokrin,govde,karin,glandulae_endocrinae,cift,endokrin

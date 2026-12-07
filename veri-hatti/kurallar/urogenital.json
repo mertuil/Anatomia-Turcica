@@ -1,0 +1,26 @@
+{
+  "aciklama": "Ürogenital sistem: idrar organları ve genital organlar (Z-Anatomy koleksiyonu \"8: Visceral systems\"). Kaynakta yalnız erkek genital organları vardır. Böbrek ve pelvis renalis ticari olmayan lisanslı ayrı dosyaya (bobrek-nc) gider: Z-Anatomy'nin böbrek parçalarından hangilerinin Lissie Cowley'nin modelinden (CC BY-NC 4.0) geldiği kaynakta yazmaz; ikisi de o şartla tutulur (54. karar). Pelvis renalis kaynakta böbreğin kardeşidir; TA2'deki gibi böbreğin altına taşındı.",
+  "sistem": "urogenital",
+  "model": "urogenital",
+  "koleksiyon": "8:",
+  "kokler": ["Urinary system", "Genital systems"],
+  "grupTuru": [
+    { "ta2": [3662], "tur": "organ" }
+  ],
+  "tur": [
+    { "ta2": [3358], "tur": "organ", "model": "bobrek-nc" },
+    { "ta2": [3384], "tur": "organ-bolumu", "model": "bobrek-nc" },
+    { "ta2": [3631, 3637], "tur": "bez" },
+    { "ustTur": ["organ", "organ-bolumu"], "tur": "organ-bolumu" },
+    { "tur": "organ" }
+  ],
+  "ustYapi": [
+    { "ta2": 3384, "ust": 3358 }
+  ],
+  "bolge": {
+    "3357": "govde/karin",
+    "3401": "govde/pelvis",
+    "3425": "govde/pelvis",
+    "3467": "govde/pelvis"
+  }
+}

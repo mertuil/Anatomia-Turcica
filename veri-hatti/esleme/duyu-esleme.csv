@@ -1,0 +1,24 @@
+z_anatomy_adi,islem,yapi_id,taraf,z_anatomy_ta2,not
+Equator of eyeball,disarida,,tek,6738,Kaynak modelde ağı boş
+Meridians of eyeball,disarida,,tek,6739,Kaynak modelde ağı boş
+External axis of eyeball,disarida,,tek,6740,Kaynak modelde ağı boş
+Internal axis of eyeball,disarida,,tek,6741,Kaynak modelde ağı boş
+Cornea,al,cornea,cift,6744,
+Sclera,al,sclera,cift,6750,
+Iris,al,iris,cift,6753,
+Ciliary body-curve,disarida,,cift,6765,Kaynakta kalınlığı olmayan bir eğridir (yardımcı çizgi); ağa çevrilince yüzeyi kalmaz
+Retina,al,retina,cift,6776,
+Anterior segment of eyeball,disarida,,cift,6790,"Bölge hacmidir; içindeki ön oda, mercek ve zonula lifleriyle aynı yeri kaplar, birlikte çizilince yüzeyler iç içe geçer. Kayıt alt yapılarıyla modelsiz kurulur"
+Anterior chamber of eyeball,al,camera_anterior_bulbi_oculi,cift,6792,
+Zonular fibres,al,fibrae_zonulares,cift,6796,
+Lens,al,lens,cift,6798,
+Posterior segment of eyeball,disarida,,cift,6806,"Bölge hacmidir; yüzeyi retinanın yüzeyiyle çakışır, birlikte çizilince yüzeyler iç içe geçer. Kayıt alt yapısıyla (camsı cisim) modelsiz kurulur"
+Vitreous body,al,corpus_vitreum,cift,6809,
+Suspensory ligament of eyeball,al,ligamentum_suspensorium_bulbi,cift,6818,
+Lacrimal gland,al,glandula_lacrimalis,cift,6846,
+Lacrimal canaliculus,al,canaliculus_lacrimalis,cift,6855,
+Ampulla of lacrimal canaliculus,al,ampulla_canaliculi_lacrimalis,cift,6856,
+Lacrimal sac,al,saccus_lacrimalis,cift,6857,
+Nasolacrimal duct,al,ductus_nasolacrimalis,cift,6859,
+Tympanic membrane,al,membrana_tympanica,cift,6870,
+Auditory tube,al,tuba_auditiva,cift,6926,

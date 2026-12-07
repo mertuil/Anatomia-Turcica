@@ -47,7 +47,7 @@
           "enum": [
             "kemik", "kemik-bolumu", "kikirdak", "dis", "eklem", "bag", "kas",
             "kas-bolumu", "tendon", "fasya", "bursa", "tendon-kilifi",
-            "arter", "ven", "sinir", "lenf", "organ", "organ-bolumu", "bez", "bolge", "grup", "zar",
+            "arter", "ven", "sinir", "lenf", "organ", "organ-bolumu", "bez", "hava-yolu", "bolge", "grup", "zar",
             "diger"
           ]
         },

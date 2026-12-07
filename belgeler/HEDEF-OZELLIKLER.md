@@ -2,13 +2,13 @@
 
 Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türkçe içerik, kas verisi ve sınav odaklı çalışma ile geçen bir platformdur. Bu liste, EasyAnat'ın 6 Aralık 2026'da incelenen özelliklerine bakılarak ve üzerine eklemeler yapılarak hazırlandı. Özellik fikirleri örnek alınır; metin, veri ve arayüz tasarımı alınmaz (`CLAUDE.md`, 1. kural).
 
-İşaretler: `[x]` var, `[ ]` yok. Durum 7 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. 2. fazda iskelete kaslar, eklemler ve bağlar, dolaşım, lenf sistemi ve sinir sistemi (beyin, merkezî ve periferik ayrı alt katmanlarda) eklendi; yapılar Latince ve İngilizce adlarıyla yayın görünümünde seçilebilir. Katman paneli, aramadan sahneye yapı ekleme ve sahneye özel quiz kuruldu. Öbür sistemler ve keşif araçları sürüyor; Türkçe adlar onay bekler.
+İşaretler: `[x]` var, `[ ]` yok. Durum 7 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. 2. fazda iskelete kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin, merkezî ve periferik ayrı alt katmanlarda), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; yapılar Latince ve İngilizce adlarıyla yayın görünümünde seçilebilir. Katman paneli, aramadan sahneye yapı ekleme ve sahneye özel quiz kuruldu. Keşif araçları sürüyor; Türkçe adlar onay bekler.
 
 ## 1. 3B keşif
 
 - [x] İskelet sahnesi; döndürme, seçme, vurgulama, izole etme, gizleme, geri alma, önden görünüm
 - [x] Üç dilde ad ve arama
-- [ ] Bütün sistemler: kaslar, eklemler ve bağlar, arterler, venler, sinirler (merkezî ve periferik ayrı), lenfatikler, solunum, sindirim, ürogenital, endokrin, duyu organları
+- [x] Bütün sistemler: kaslar, eklemler ve bağlar, arterler, venler, sinirler (merkezî ve periferik ayrı), lenfatikler, solunum, sindirim, ürogenital, endokrin, duyu organları (kaynakta modeli olmayan yapılar eksik: lenf damarları, kadın genital organları, ileum, çekum, rektum, anal kanal, koku organı; `KARARLAR.md`, açık karar 38)
 - [ ] Sistem sahneleri ve bölge sahneleri (bölgelere göre kemikler ve kaslar, eklemler, dişler)
 - [x] Sahneye katman ekleme ve çıkarma (damar, sinir, bağ, kas, kemik), klavye kısayollarıyla
 - [x] Katman paneli: sistem ve alt katman düğmeleri, katman saydamlığı

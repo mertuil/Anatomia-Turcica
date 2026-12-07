@@ -30,6 +30,15 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 910,Dens molaris,,Molar tooth,,,,2,38
 911,Dens molaris tertius,Dens serotinus,Third molar tooth,,Wisdom tooth,,2,38
 912,Dentes decidui,,Deciduous teeth,,,,2,38
+939,Cartilagines nasi,,Nasal cartilages,,,,2,19
+940,Cartilago alaris major,,Major alar cartilage,,,Cartilago apicis nasi,2,19
+946,Cartilago septi nasi,,Nasal septal cartilage,,Septal nasal cartilage,Cartilago septodorsalis nasi,2,19
+947,Processus lateralis cartilaginis septi nasi,,Lateral process of nasal septal cartilage,,Lateral process of septal nasal cartilage,Lamina dorsi nasi; Cartilago lateralis nasi,2,19
+964,Cartilagines laryngis,,Laryngeal cartilages,,,,2,19
+967,Cartilago thyreoidea,Cartilago thyroidea,Thyroid cartilage,,,Cartilago thyreoides,2,20
+978,Cartilago cricoidea,,Cricoid cartilage,,,Cartilago cricoides,2,20
+983,Cartilago arytenoidea,,Arytenoid cartilage,,,Cartilago arytaenoidea; Cartilago arytaenoides,2,20
+997,Cartilago corniculata,,Corniculate cartilage,,,Santorini's cartilage; Cartilago Santorini,2,20
 1001,Columna vertebralis,,Vertebral column,,,,2,41
 1031,Vertebrae cervicales,Vertebrae cervicales I-VII; Vertebrae C1-C7,Cervical vertebrae,,Vertebrae C1-C7,Ossa vertebralia cervicalia,2,41
 1032,Vertebra cervicalis,,Cervical vertebra,,,,2,41
@@ -124,6 +133,17 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1622,Articulatio temporomandibularis,,Temporomandibular joint,,,Articulatio mandibularis; Articulus mandibularis,2,38
 1623,Discus articulationis temporomandibularis,Discus articularis temporomandibularis,Articular disc of temporomandibular joint,,,,2,39
 1624,Ligamentum temporomandibulare laterale,Ligamentum laterale articulationis temporomandibularis,Lateral temporomandibular ligament,,Lateral ligament of temporomandibular joint,Ligamentum temporomandibulare,2,39
+1649,Juncturae laryngis,,Laryngeal joints,,,,2,40
+1650,Juncturae fibrosae laryngis,,Fibrous joints of larynx,,,,2,40
+1651,Membrana thyreohyoidea,Membrana thyrohyoidea,Thyrohyoid membrane,,,,2,40
+1652,Ligamentum thyreohyoideum medianum,Ligamentum thyrohyoideum medianum,Median thyrohyoid ligament,,,Ligamentum hyothyreoideum medium,2,40
+1653,Ligamentum thyreohyoideum laterale,Ligamentum thyrohyoideum laterale,Lateral thyrohyoid ligament,,,Ligamentum hyothyreoideum laterale,2,40
+1657,Membrana fibroelastica laryngis,,Fibro-elastic membrane of larynx,Fibroelastic membrane of larynx,,Membrana elastica laryngis,2,40
+1658,Membrana quadrangularis,,Quadrangular membrane,,,,2,40
+1662,Ligamentum cricothyreoideum medianum,Ligamentum cricothyroideum medianum,Median cricothyroid ligament,,,Ligamentum cricothyreoideum; Ligamentum cricothyreoideum medium; Pars libera coni elastici,2,40
+1664,Articulationes laryngis,Juncturae synoviales laryngis,Synovial joints of larynx,,,,2,40
+1667,Articulatio cricoarytenoidea,,Crico-arytenoid joint,Cricoarytenoid joint,,Articulatio cricoarytaenoidea; Articulus cricoarytaenoideus,2,40
+1669,Ligamentum cricopharyngeum,,Cricopharyngeal ligament,,,Ligamentum cricopharyngicum,2,40
 1670,Juncturae columnae vertebralis,,Joints of vertebral column,,Vertebral joints,,2,40
 1671,Juncturae fibrosae columnae vertebralis,,Fibrous joints of vertebral column,,,Syndesmoses of vertebral column,2,40
 1674,Ligamenta interspinalia,,Interspinous ligaments,,,,2,40
@@ -797,7 +817,142 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 2764,Vagina communis tendinum musculorum fibularium,Vagina communis tendinum musculorum peroneorum,Common tendon sheath of fibularis muscles,,Common tendon sheath of peroneus muscles,,2,80
 2765,Vagina plantaris tendinis musculi fibularis longi,Vagina plantaris tendinis musculi peronei longi,Plantar tendon sheath of fibularis longus muscle,,Plantar tendon sheath of peroneus longus muscle,,2,80
 2766,Vaginae tendinum digitorum pedis,,Tendon sheaths of toes,,Tendon sheaths of digits of foot,,2,80
+2773,Systema digestorium,Systema alimentarium,Digestive system,,Alimentary system,Apparatus digestorius; Gastrointestinal system,3,2
+2774,Stoma,Ostium orale; Os,Mouth,,,,3,2
+2780,Palatum molle,Velum palatinum,Soft palate,,,,3,2
+2781,Uvula palatina,,Uvula of palate,,,,3,2
+2790,Gingiva,,Gingiva,,Gum,,3,2
+2798,Glandulae salivariae,Glandulae oris,Salivary glands,,Glands of mouth,,3,2
+2799,Glandulae salivariae majores,,Major salivary glands,,,,3,2
+2800,Glandula parotidea,,Parotid gland,,,Glandula parotis,3,2
+2805,Ductus parotideus,,Parotid duct,,,Ductus parotidicus; Ductus Stenonis; Stensen's duct,3,3
+2806,(Glandula parotidea accessoria),,(Accessory parotid gland),,Socia parotidis,Glandula parotis accessoria,3,3
+2807,Glandula sublingualis,,Sublingual gland,,,Gland of Rivinus,3,3
+2810,Glandula submandibularis,,Submandibular gland,,,Glandula submaxillaris; Submaxillary gland,3,3
+2811,Ductus submandibularis,,Submandibular duct,,Submaxillary duct,Ductus submaxillaris; Ductus Whartoni; Wharton's duct,3,3
+2820,Lingua,,Tongue,,,,3,3
 2853,Tonsilla palatina,,Palatine tonsil,,,,3,4
+2855,Pharynx,,Pharynx,,,,3,4
+2862,Pars nasalis pharyngis,Nasopharynx,Nasopharynx,,,,3,4
+2875,Pars oralis pharyngis,Oropharynx,Oropharynx,,,,3,5
+2879,Pars laryngea pharyngis,Laryngopharynx,Laryngopharynx,,Hypopharynx,Pars laryngica pharyngis,3,5
+2886,Canalis digestorius,Canalis oesophagogastrointestinalis,Digestive canal,,Alimentary canal,Gastrointestinal canal,3,5
+2887,Oesophagus,,Oesophagus,Esophagus,,,3,5
+2901,Gaster,,Stomach,,,Ventriculus,3,5
+2933,Intestinum tenue,,Small intestine,,Small bowel,,3,6
+2944,Duodenum,,Duodenum,,,Intestinum duodenum,3,7
+2958,Jejunum,,Jejunum,,,Intestinum jejunum,3,7
+2963,Intestinum crassum,,Large intestine,,Large bowel,,3,7
+2976,Appendix vermiformis,,Vermiform appendix,,Appendix,Processus vermiformis,3,8
+2981,Colon,,Colon,,,Intestinum colon,3,8
+2982,Colon ascendens,,Ascending colon,,,Right colon,3,8
+2984,Colon transversum,,Transverse colon,,,,3,8
+2986,Colon descendens,,Descending colon,,,Left colon,3,8
+2987,Colon sigmoideum,,Sigmoid colon,,,Colon sigmoides,3,8
+2993,Taeniae coli,,Taeniae coli,Teniae coli,,,3,9
+2994,Taenia mesocolica,,Mesocolic taenia,Mesocolic tenia,,,3,9
+2995,Taenia omentalis,,Omental taenia,Omental tenia,,,3,9
+2996,Taenia libera,,Free taenia,Free tenia,,,3,9
+3023,Hepar,,Liver,,,,3,9
+3068,Segmentum posterius laterale sinistrum hepatis,Segmentum II hepatis,Left posterior lateral segment of liver,,Segment II of liver,,3,11
+3069,Segmentum anterius laterale sinistrum hepatis,Segmentum III hepatis,Left anterior lateral segment of liver,,Segment III of liver,,3,11
+3071,Segmentum mediale sinistrum hepatis,Segmentum IV hepatis,Left medial segment of liver,,Segment IV of liver,,3,11
+3073,Segmentum posterius hepatis,Segmentum I hepatis,Posterior segment of liver,,Segment I of liver,Lobus caudatus; Caudate lobe,3,11
+3076,Segmentum anterius mediale dextrum hepatis,Segmentum V hepatis,Anterior medial segment of liver,,Segment V of liver,,3,11
+3077,Segmentum posterius mediale dextrum hepatis,Segmentum VIII hepatis,Posterior medial segment of liver,,Segment VIII of liver,,3,11
+3079,Segmentum anterius laterale dextrum hepatis,Segmentum VI hepatis,Anterior lateral segment of liver,,Segment VI of liver,,3,11
+3080,Segmentum posterius laterale dextrum hepatis,Segmentum VII hepatis,Posterior lateral segment of liver,,Segment VII of liver,,3,11
+3081,Vesica biliaris,Vesica fellea,Gallbladder,,,,3,11
+3091,Ductus biliares extrahepatici,,Extrahepatic bile ducts,,,,3,12
+3103,Ductus biliaris,Ductus choledochus,Bile duct,,Common bile duct,,3,12
+3114,Pancreas,,Pancreas,,,,3,12
+3129,Ductus pancreaticus,,Pancreatic duct,,,Ductus pancreaticus major; Ductus Wirsungi; Duct of Wirsung,3,13
+3131,Ductus pancreaticus accessorius,,Accessory pancreatic duct,,,Ductus pancreaticus minor; Ductus Santorini; Duct of Santorini,3,13
+3133,Systema respiratorium,,Respiratory system,,,Apparatus respiratorius,3,14
+3134,Nasus,,Nose,,,,3,14
+3136,Cartilagines nasi,,Nasal cartilages,,,See Systema skeletale (ch. 2 in Part 2 of TA2),3,14
+3158,Tunica mucosa nasi,,Mucosa of nasal cavity,,Mucous membrane of nasal cavity; Nasal mucosa,,3,14
+3184,Larynx,,Larynx,,,,3,15
+3187,Cartilagines laryngis,,Laryngeal cartilages,,,See Systema skeletale (ch. 2 in Part 2 of TA2),3,15
+3188,Juncturae laryngis,,Laryngeal joints,,,See Juncturae (ch. 3 in Part 2 of TA2),3,15
+3190,Epiglottis,,Epiglottis,,,,3,15
+3199,Membrana fibroelastica laryngis,,Fibro-elastic membrane of larynx,Fibroelastic membrane of larynx,,Membrana elastica laryngis See Juncturae laryngis (ch. 3 in Part 2 of TA2),3,16
+3212,Arbor tracheobronchialis,Arbor bronchialis,Tracheobronchial tree,,Bronchial tree,,3,16
+3213,Trachea,,Trachea,,,,3,16
+3226,Bronchi,,Bronchi,,,,3,16
+3237,Bronchus principalis dexter,,Right main bronchus,,,,3,17
+3238,Bronchus lobaris superior dexter,Bronchus eparterialis,Right superior lobar bronchus,,Eparterial bronchus,,3,17
+3239,Bronchus segmentalis apicalis pulmonis dextri,Bronchus I pulmonis dextri,Apical segmental bronchus of right lung,,Bronchus 1 of right lung; B1,,3,17
+3240,Bronchus segmentalis posterior pulmonis dextri,Bronchus II pulmonis dextri,Posterior segmental bronchus of right lung,,Bronchus 2 of right lung; B2,,3,17
+3241,Bronchus segmentalis anterior pulmonis dextri,Bronchus III pulmonis dextri,Anterior segmental bronchus of right lung,,Bronchus 3 of right lung; B3,,3,17
+3242,Bronchus intermedius,Bronchus hyparterialis,Intermediate bronchus,,Hyparterial bronchus,,3,17
+3243,Bronchus lobaris medius,Bronchus lobaris medius dexter,Middle lobar bronchus,,Right middle lobar bronchus,,3,17
+3244,Bronchus segmentalis lateralis pulmonis dextri,Bronchus IV pulmonis dextri,Lateral segmental bronchus of right lung,,Bronchus 4 of right lung; B4,,3,17
+3245,Bronchus segmentalis medialis pulmonis dextri,Bronchus V pulmonis dextri,Medial segmental bronchus of right lung,,Bronchus 5 of right lung; B5,,3,17
+3246,Bronchus lobaris inferior dexter,,Right inferior lobar bronchus,,,,3,17
+3247,Bronchus segmentalis superior pulmonis dextri,Bronchus VI pulmonis dextri,Superior segmental bronchus of right lung,,Bronchus 6 of right lung; B6,Bronchus segmentalis apicalis,3,17
+3248,Bronchus segmentalis basalis medialis pulmonis dextri,Bronchus VII pulmonis dextri; Bronchus cardiacus pulmonis dextri,Medial basal segmental bronchus of right lung,,Bronchus 7 of right lung; B7,,3,17
+3249,Bronchus segmentalis basalis anterior pulmonis dextri,Bronchus VIII pulmonis dextri,Anterior basal segmental bronchus of right lung,,Bronchus 8 of right lung; B8,,3,17
+3250,Bronchus segmentalis basalis lateralis pulmonis dextri,Bronchus IX pulmonis dextri,Lateral basal segmental bronchus of right lung,,Bronchus 9 of right lung; B9,,3,17
+3251,Bronchus segmentalis basalis posterior pulmonis dextri,Bronchus X pulmonis dextri,Posterior basal segmental bronchus of right lung,,Bronchus 10 of right lung; B10,,3,17
+3252,Bronchus principalis sinister,,Left main bronchus,,,,3,17
+3253,Bronchus lobaris superior sinister,,Left superior lobar bronchus,,,,3,17
+3254,Bronchus segmentalis apicoposterior pulmonis sinistri,Bronchus I+II pulmonis sinistri,Apicoposterior segmental bronchus of left lung,,Bronchus 1+2; B1+2,,3,17
+3255,Bronchus segmentalis anterior pulmonis sinistri,Bronchus III pulmonis sinistri,Anterior segmental bronchus of left lung,,Bronchus 3 of left lung; B3,,3,17
+3256,Bronchus segmentalis lingularis superior pulmonis sinistri,Bronchus IV pulmonis sinistri,Superior lingular segmental bronchus of left lung,,Bronchus 4 of left lung; B4,,3,17
+3257,Bronchus segmentalis lingularis inferior pulmonis sinistri,Bronchus V pulmonis sinistri,Inferior lingular segmental bronchus of left lung,,Bronchus 5 of left lung; B5,,3,17
+3258,Bronchus lobaris inferior sinister,,Left inferior lobar bronchus,,,,3,17
+3259,Bronchus segmentalis superior pulmonis sinistri,Bronchus VI pulmonis sinistri,Superior segmental bronchus of left lung,,Bronchus 6 of left lung; B6,Bronchus segmentalis apicalis,3,18
+3260,Bronchus segmentalis basalis medialis pulmonis sinistri,Bronchus VII pulmonis sinistri; Bronchus cardiacus pulmonis sinistri,Medial basal segmental bronchus of left lung,,Bronchus 7 of left lung; B7,,3,18
+3261,(Bronchus segmentalis basalis anteromedialis pulmonis sinistri),Bronchus VII+VIII pulmonis sinistri,(Anteromedial basal segmental bronchus of left lung),,Bronchus 7+8; B7+8,,3,18
+3262,Bronchus segmentalis basalis anterior pulmonis sinistri,Bronchus VIII pulmonis sinistri,Anterior basal segmental bronchus of left lung,,Bronchus 8 of left lung; B8,,3,18
+3263,Bronchus segmentalis basalis lateralis pulmonis sinistri,Bronchus IX pulmonis sinistri,Lateral basal segmental bronchus of left lung,,Bronchus 9 of left lung; B9,,3,18
+3264,Bronchus segmentalis basalis posterior pulmonis sinistri,Bronchus X pulmonis sinistri,Posterior basal segmental bronchus of left lung,,Bronchus 10 of left lung; B10,,3,18
+3265,Pulmones,,Lungs,,,,3,18
+3283,Pulmo dexter,,Right lung,,,,3,18
+3284,Lobus superior pulmonis dextri,,Superior lobe of right lung,,Upper lobe of right lung,Lobus ventrocranialis,3,18
+3289,Lobus medius pulmonis dextri,,Middle lobe of right lung,,,,3,18
+3293,Lobus inferior pulmonis dextri,,Inferior lobe of right lung,,Lower lobe of right lung,Lobus dorsocaudalis,3,19
+3299,Pulmo sinister,,Left lung,,,,3,19
+3300,Lobus superior pulmonis sinistri,,Superior lobe of left lung,,Upper lobe of left lung,Lobus ventrocranialis,3,19
+3308,Lobus inferior pulmonis sinistri,,Inferior lobe of left lung,,Lower lobe of left lung,Lobus dorsocaudalis,3,19
+3322,Pleura,,Pleura,,,,3,20
+3357,Systema urinarium,,Urinary system,,,Organa urinaria; Organa uropoietica; Organa uropoetica; Organa urinalia,3,22
+3358,Ren,Nephros,Kidney,,,,3,22
+3384,Pelvis renalis,,Renal pelvis,,,Typus dendriticus; Branching type,3,22
+3394,Ureter,,Ureter,,,,3,23
+3401,Vesica urinaria,,Urinary bladder,,,,3,23
+3425,Urethra,,Urethra,,,,3,23
+3467,Systemata genitalia,,Genital systems,,,Organa genitalia,3,26
+3574,Systema genitale masculinum ♂,,Male genital system ♂,,,Organa genitalia masculina; Organa genitalia virilia; Male reproductive system,3,29
+3575,Organa genitalia masculina interna,,Male internal genitalia,,Male internal genital organs,Partes genitales masculinae internae; Partes genitales viriliae internae,3,29
+3576,Testis,Orchis,Testis,,,Testicle,3,29
+3603,Epididymis,,Epididymis,,,,3,29
+3621,Ductus deferens,,Ductus deferens,,Vas deferens,,3,30
+3631,Glandula seminalis,Glandula vesiculosa; Vesicula seminalis,Seminal gland,,Seminal vesicle,,3,30
+3636,Ductus ejaculatorius,,Ejaculatory duct,,,,3,30
+3637,Prostata,,Prostate,,Prostate gland,,3,30
+3661,Organa genitalia masculina externa,,Male external genitalia,,Male external genital organs,Pudendum masculinum,3,31
+3662,Penis,,Penis,,,,3,31
+3668,Glans penis,,Glans penis,,,,3,31
+3678,Corpus cavernosum penis,,Corpus cavernosum of penis,,,,3,32
+3681,Corpus spongiosum penis,,Corpus spongiosum of penis,,Corpus cavernosum urethrae,Corpus cavernosum urethrae,3,32
+3699,Cavitas abdominopelvica,,Abdominopelvic cavity,,,,3,33
+3739,Structurae peritoneales,,Peritoneal structures,,,,3,34
+3744,Mesocolon,,Mesocolon,,,,3,34
+3749,Mesoappendix,,Meso-appendix,Mesoappendix,,Mesenteriolum processus vermiformis,3,34
+3750,Omentum minus,,Lesser omentum,,,,3,34
+3757,Omentum majus,,Greater omentum,,,,3,34
+3852,Glandulae endocrinae,,Endocrine glands,,,Systema endocrinum; Glandulae sine ductibus; Glandulae endocrinales; Glandulae clausae,4,2
+3853,Hypophysis,,Hypophysis,,,,4,2
+3855,Adenohypophysis,,Adenohypophysis,,,,4,2
+3859,Neurohypophysis,,Neurohypophysis,,,,4,2
+3862,Glandula pinealis,Corpus pineale,Pineal gland,,Pineal body,Epiphysis cerebri,4,2
+3863,Glandula thyreoidea,Glandula thyroidea,Thyroid gland,,,,4,2
+3870,Glandulae parathyreoideae,Glandulae parathyroideae,Parathyroid glands,,,,4,2
+3871,Glandula parathyreoidea superior,Glandula parathyroidea superior,Superior parathyroid gland,,,Glandula parathyreoidea cranialis; Parathyroid 4,4,2
+3872,Glandula parathyreoidea inferior,Glandula parathyroidea inferior,Inferior parathyroid gland,,,Glandula parathyreoidea caudalis; Parathryoid 3,4,2
+3874,Glandula suprarenalis,,Suprarenal gland,,Adrenal gland,Corpus suprarenale,4,3
 3932,Cor,,Heart,,,Kardia; Cardia,4,5
 3973,Complexus valvularis cordis,,Valvular complex of heart,,,,4,6
 3982,Valva atrioventricularis dextra,Valva tricuspidalis,Right atrioventricular valve,,Tricuspid valve,Valvula tricuspidalis; Right atrioventricular junction,4,6
@@ -1718,3 +1873,33 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 6602,Truncus sympathicus,,Sympathetic trunk,,,Sympathetic chain,5,43
 6606,Ganglia trunci sympathici,,Ganglia of sympathetic trunk,,,,5,43
 6617,Nervi sympathici,,Sympathetic nerves,,,,5,44
+6730,Organum olfactorium,Organum olfactus,Olfactory organ,,,Organon olfactus,5,48
+6734,Oculus,Organum visus,Eye,,,Organon visus; Organum visuale,5,48
+6735,Bulbus oculi,,Eyeball,,,,5,48
+6744,Cornea,,Cornea,,,,5,48
+6750,Sclera,,Sclera,,,,5,48
+6753,Iris,,Iris,,,,5,48
+6765,Corpus ciliare,,Ciliary body,,,,5,49
+6776,Retina,,Retina,,,,5,49
+6790,Segmentum anterius bulbi oculi,,Anterior segment of eyeball,,,,5,49
+6792,Camera anterior bulbi oculi,,Anterior chamber of eyeball,,,Camera oculi anterior,5,49
+6796,Fibrae zonulares,,Zonular fibres,Zonular fibers,Suspensory ligaments of lens,Fibrae suspensoriae lentis,5,49
+6798,Lens,,Lens,,,Lens crystallina,5,50
+6806,Segmentum posterius bulbi oculi,,Posterior segment of eyeball,,,,5,50
+6809,Corpus vitreum,,Vitreous body,,,,5,50
+6815,Structurae accessoriae oculi,,Accessory visual structures,,,Organa oculi accessoria,5,50
+6818,Ligamentum suspensorium bulbi,,Suspensory ligament of eyeball,,,Lockwood’s ligament,5,50
+6845,Apparatus lacrimalis,,Lacrimal apparatus,,,Organa lacrimalia,5,51
+6846,Glandula lacrimalis,,Lacrimal gland,,,,5,51
+6855,Canaliculus lacrimalis,,Lacrimal canaliculus,,,Ductus lacrimales; Ductuli lacrimales,5,51
+6856,Ampulla canaliculi lacrimalis,,Ampulla of lacrimal canaliculus,,,Ampulla ductus lacrimalis,5,51
+6857,Saccus lacrimalis,,Lacrimal sac,,,,5,51
+6859,Ductus nasolacrimalis,,Nasolacrimal duct,,,,5,51
+6861,Auris,Organum auditus,Ear,,,Organum statoacusticum; Organon auditus; Organon status et auditus; Organum vestibulocochleare,5,51
+6862,Auris externa,,External ear,,,,5,51
+6870,Membrana tympanica,,Tympanic membrane,,,Rivinus’ membrane,5,52
+6877,Auris media,,Middle ear,,,Cavum tympani; Tympanum,5,52
+6926,Tuba auditiva,Tuba auditoria,Auditory tube,,Pharyngotympanic tube,Tuba pharyngotympanica; Tuba Eustachii; Eustachian tube,5,54
+6935,Auris interna,,Internal ear,,,,5,54
+6942,Vestibulum,,Vestibule,,,,5,54
+6964,Cochlea,,Cochlea,,,,5,55

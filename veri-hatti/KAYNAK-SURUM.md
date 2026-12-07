@@ -34,9 +34,9 @@ Model, zip içindeki `Z-Anatomy/Startup.blend` dosyasıdır.
 | `FIPAT-TA2-Part-3.pdf` | 1.570.264 | `453060564c1fee53a7c392eb1b3d6dbc06b3c150abeb8dfc268f158496a8fecc` |
 | `FIPAT-TA2-Errata.pdf` | 478.047 | `bdcd0aba0dc3eee636bed08859f0ceed8b86ef8985de85d9a5013fb11be3c776` |
 
-Part 2 ve Part 3 sürüm 2.07'dir (16 Ağustos 2021); Errata 2.00'dan 2.07'ye kadar sürümleri sayar. İskelet, eklem ve kas terimleri Part 2'den okundu; lenf sistemindeki Tonsilla palatina (2853) Part 3'ten.
+Part 2 ve Part 3 sürüm 2.07'dir (16 Ağustos 2021); Errata 2.00'dan 2.07'ye kadar sürümleri sayar. İskelet, eklem ve kas terimleri ile gırtlak ve burun kıkırdaklarının ve gırtlağın eklem, bağ ve zarlarının terimleri Part 2'den okundu; solunum, sindirim ve ürogenital sistemin ve periton yapılarının terimleri ile lenf sistemindeki Tonsilla palatina (2853) Part 3'ten.
 
-Part 1, 4 ve 5'in elde yalnız 2020 tarihli 2.06 sürümü vardır. Bu kopyalar sahibinin elindeki dosyalardan alındı (7 Aralık 2026). Dolaşım ve lenf terimleri Part 4'ün, sinir sistemi terimleri Part 5'in bu kopyasından okundu; okunan terimlerden Errata'nın 2.07 sürümünde düzeltilenler düzeltilmiş biçimleriyle yazıldı (aşağıda, Terimler). Part 1 henüz kullanılmadı. Güncel sürümün indirilip indirilmeyeceği açık karardır (`belgeler/KARARLAR.md`, açık karar 22).
+Part 1, 4 ve 5'in elde yalnız 2020 tarihli 2.06 sürümü vardır. Bu kopyalar sahibinin elindeki dosyalardan alındı (7 Aralık 2026). Dolaşım, lenf ve endokrin bez terimleri Part 4'ün, sinir sistemi ve duyu organı terimleri Part 5'in bu kopyasından okundu; okunan terimlerden Errata'nın 2.07 sürümünde düzeltilenler düzeltilmiş biçimleriyle yazıldı (aşağıda, Terimler). Part 1 henüz kullanılmadı. Güncel sürümün indirilip indirilmeyeceği açık karardır (`belgeler/KARARLAR.md`, açık karar 22).
 
 | Dosya | Boyut (bayt) | sha256 |
 |---|---|---|
@@ -66,6 +66,13 @@ Part 1, 4 ve 5'in elde yalnız 2020 tarihli 2.06 sürümü vardır. Bu kopyalar 
 | `ham/z-anatomy/disa-aktarim/lenf.glb` | 1.923.344 | `c160d38d625d1ffd67d2a5488f1dadd19c97102215828d9aee718443617e825b` |
 | `ham/z-anatomy/disa-aktarim/sinir.glb` | 7.950.464 | `7d929269a29a6dbfeca3a2a2f113a0da1fcf963a29f3ca47b948d9398639b421` |
 | `ham/z-anatomy/disa-aktarim/beyin.glb` | 11.795.384 | `3f7c8235f96c9471a5cdc82b75b510f0f446564840e31e5249b76f04255b20eb` |
+| `ham/z-anatomy/disa-aktarim/solunum.glb` | 4.667.516 | `ebb69231b8a07d6f4330d3c55d7775694f9db567572e3129d60db7b1e2fb9559` |
+| `ham/z-anatomy/disa-aktarim/sindirim.glb` | 6.574.540 | `54fc9207e2d9a2c6f3ad6264fa493ba6903d81eaa84e27816f4f61812bbb7f6e` |
+| `ham/z-anatomy/disa-aktarim/urogenital.glb` | 258.032 | `b5e783cf86f4c2883be294eb668349698bde6b62e27c9789efef3d3ec68d3902` |
+| `ham/z-anatomy/disa-aktarim/bobrek-nc.glb` | 191.096 | `b66c3b6945308a51bcf10e0bd5708d967387f424e47e2b4fee5daf2847d8de74` |
+| `ham/z-anatomy/disa-aktarim/endokrin.glb` | 263.728 | `8bff1e820f1bc7f9debc6e99189f42d2b33682d691f69d1ce94f11dd6252daa5` |
+| `ham/z-anatomy/disa-aktarim/duyu.glb` | 2.685.704 | `ea162c981c3fa9dc26482e2e2925c2db3d21be61b2c03bac091c95cd8373515f` |
+| `ham/z-anatomy/disa-aktarim/ic-kulak-nc.glb` | 340.192 | `2e54b424b53b016b1abd350c579533851782bdabe09871b900f7796b84dd8a89` |
 
 Dışa aktarım raporları:
 
@@ -78,12 +85,21 @@ Dışa aktarım raporları:
 | lenf | 105 | 158 | 126.338 | 94.754 | 51 |
 | sinir | 192 | 363 | 513.650 | 313.739 | 169 |
 | beyin | 92 | 150 | 670.846 | 481.749 | 51 |
+| solunum | 49 | 56 | 220.659 | 207.429 | 7 |
+| sindirim | 43 | 49 | 298.336 | 295.740 | 5 |
+| urogenital | 12 | 18 | 13.595 | 10.727 | 5 |
+| bobrek-nc | 2 | 4 | 8.016 | 8.016 | 0 |
+| endokrin | 7 | 10 | 11.308 | 11.052 | 2 |
+| duyu | 16 | 32 | 158.450 | 120.025 | 14 |
+| ic-kulak-nc | 2 | 4 | 29.496 | 14.748 | 2 |
 
 İskelet, dışa aktarım betiği genelleştirildikten sonra (6 Aralık 2026) yeniden üretildi: ara dosyanın ikili bölümü ve yayınlanan iki dosya öncekiyle bayt bayt aynıdır; ara dosyanın özeti yalnız içindeki ağ verisi adları değiştiği için farklıdır.
 
 Dolaşım modelinin kaynağı 649 eğri ve 22 ağ nesnesidir; eğriler betiğin varsayılan çözünürlüğüyle ağa çevrildi (`belgeler/VERI-HATTI.md`, model hattı 5. adım). Lenf modelinde eğri yoktur. Lenf dışa aktarımı bir uyarı verdi: `lobus_thymi_sag` sağ yan olarak işaretli, ağının ortası ise x=0,0048'dedir (eşik 0,002; +X hastanın solu). Ağ orta hattı geçer (x -0,0070 ile 0,0166 arası) ve sol lobun (ortası x=0,0239) sağında durur; yanlar ters değildir.
 
 Sinir modelinin kaynağı 246 eğri (sinirler) ve 119 ağ nesnesidir; eğriler betiğin varsayılan çözünürlüğüyle ağa çevrildi. Doku sınıflarının geçtiği ağ sayısı (bir ağ birden çok sınıf taşıyabilir): `sinir` 259, `cekirdek` 60, `beyincik` 31, `bos` 6, `arter` 2, `beyin` 2, `kikirdak` 2, `fasya` 1. Bir nesnenin malzemesi düzeltildi: `Hypoglossal nerve (XII).r` kaynakta kemik malzemesi taşır, `sinir` sınıfına yazıldı (`belgeler/KARARLAR.md`, 124. karar). Dışa aktarım bir uyarı verdi: `nervus_vagus_sag` sağ yan olarak işaretli, ağının ortası ise x=0,0203'tedir. Ağ boyundan karna iner (y 1,576 ile 1,105 arası) ve yemek borusunun arkasından mideye doğru orta hattın soluna geçer (x -0,0290 ile 0,0695 arası); boydaki bölümü sağdadır. Sol vagusun ağı göğüste biter (y 1,346'ya kadar) ve hep soldadır. Yanlar ters değildir. Beyin modelinde ağların çoğu iki sınıf birden taşır (`beyin` ve `beyin-ic` malzemeli yüzler aynı ağda); sınıfların geçtiği ağ sayısı: `beyin` 114, `beyin-ic` 109, `beyaz-cevher` 31. Uyarı yoktur.
+
+İç organ ve duyu organı modelleri (solunum, sindirim, urogenital, bobrek-nc, endokrin, duyu, ic-kulak-nc) 7 Aralık 2026'da aynı kaynak dosyadan dışa aktarıldı; hiçbiri uyarı vermedi. Bu modellerde eğri yalnız solunumdadır: bronşlar kaynakta eğri olarak çizilmiştir ve betiğin varsayılan çözünürlüğüyle ağa çevrildi; trakea ağdır. Doku sınıflarının geçtiği ağ sayısı: solunumda `bronz` 29, `kikirdak` 12, `bag` 8, `akciger` 5, `fasya` 1, `mukoza` 1; sindirimde `bez` 15, `organ` 9, `bagirsak` 8, `mukoza` 8, `bag` 5, `periton` 3, `safra` 2; ürogenitalde `kanal` 7, `bez` 5, `mukoza` 5, `organ` 1; `bobrek-nc` dosyasında `kanal` 2, `organ` 2; endokrinde `bez` 10; duyu organlarında `kornea` 8, `mukoza` 8, `bag` 6, `iris` 4, `bez` 2, `goz` 2, `kikirdak` 2; `ic-kulak-nc` dosyasında `kemik` 4. Malzemesi düzeltilen nesneler (`belgeler/KARARLAR.md`, 138. karar): endokrinde Adenohypophysis, Neurohypophysis ve Pineal gland kaynakta beyin çekirdeklerinin malzemesini taşır, `bez` sınıfına; duyu organlarında Zonular fibres'in iki yanı kaynakta kas malzemesi taşır, `bag` sınıfına yazıldı.
 
 ## Yayınlanan çıktılar
 
@@ -103,12 +119,28 @@ Sinir modelinin kaynağı 246 eğri (sinirler) ve 119 ağ nesnesidir; eğriler b
 | `site/modeller/sinir-ayrintili.glb` | 1.418.000 | `94c8dfab7a04e27be64124b51cfbe8af6107ed41eee043b0375e517b7796680c` |
 | `site/modeller/beyin-hafif.glb` | 635.052 | `16a310e28e211c729823e8a708bf9be76ddf295f1873a8c9f6bea7e6a1155b31` |
 | `site/modeller/beyin-ayrintili.glb` | 2.013.312 | `c8d29786d7f88a819696f75ca6aa11787da01e1a62e858773f13b2979d69ee53` |
+| `site/modeller/solunum-hafif.glb` | 291.956 | `359da461dff247b6e2343065719044a1fd1a7b4e90c7e3e60336601f1e8b5364` |
+| `site/modeller/solunum-ayrintili.glb` | 506.492 | `1c098e5894d67ee24be342446eead679f5ae9ece2d5a828667b3aed3dce6620d` |
+| `site/modeller/sindirim-hafif.glb` | 364.372 | `f8f009d62dd537f5410c5d9785623a83d4e3515f3bbbe292dfbe7f1ace4e8b88` |
+| `site/modeller/sindirim-ayrintili.glb` | 647.832 | `02c8dea061f63fbc2b2e5a82c6276c9ed4e5fec38eb94025b2a8e283dabde441` |
+| `site/modeller/urogenital-hafif.glb` | 47.008 | `0bec0f612816cf979b2bdeef2cfd429373ace0ee76138d8708399bfcc59a9a88` |
+| `site/modeller/urogenital-ayrintili.glb` | 69.340 | `3595a84b3e5772a25b53d262de4e51cf216dad450e8167ce73f4db55107792ff` |
+| `site/modeller/bobrek-nc-hafif.glb` | 33.456 | `6ad2aa0c1a0c112adb405b7efa8d99c0585b64d52f5e5809e3b8149b7d385c7f` |
+| `site/modeller/bobrek-nc-ayrintili.glb` | 50.864 | `a78a8f3551f02107335fcdb93afd4acf562fdb1739ff16aa3fb225cc8d57d373` |
+| `site/modeller/endokrin-hafif.glb` | 41.912 | `e024084cea42ee21c76b8e563ba53b105736f6a2a4605ab1b8ba5a3eb9c93436` |
+| `site/modeller/endokrin-ayrintili.glb` | 63.728 | `c957068c2d8050ed33ccf3683c0cb878ad268052d78889c52873c53dc00f7a7c` |
+| `site/modeller/duyu-hafif.glb` | 159.728 | `eec60d1fe1537ef8295c381ab86163c7edc34823ee0e0fddab102851d3746c98` |
+| `site/modeller/duyu-ayrintili.glb` | 281.672 | `b141254503951ee65e0ae9e3ad9db329174eff0fe012bc94226bf6e1f99da56d` |
+| `site/modeller/ic-kulak-nc-hafif.glb` | 48.152 | `9cce4495d450823037147e825adf8720528521559fe874cb924e780d971268a1` |
+| `site/modeller/ic-kulak-nc-ayrintili.glb` | 78.648 | `38c9a3efae2c65dc078aa36df1c78fbb3651c1a40b3c1d7b1549d5dd294b6d1f` |
+
+`bobrek-nc` ve `ic-kulak-nc` ile başlayan dosyalar ticari olmayan lisanslı parçaları taşır (`LISANSLAR.md`, 2. ve 3. bölüm).
 
 Model boyutları `site/js/ayar.js` içindeki `modelBoyutu` ile aynı olmalıdır; `npm run dogrula` denetler.
 
 ## Terimler
 
-Latince ve İngilizce adlar FIPAT'ın TA2 belgesinden satır satır okunarak `veri-hatti/terimler/ta2-fipat.csv` tablosuna yazıldı (`belgeler/VERI-HATTI.md`, terim hattı): iskelet, eklem ve kas terimleri Part 2'den (sürüm 2.07), dolaşım ve lenf terimleri Part 4'ten, sinir sistemi terimleri Part 5'ten (ikisi de sürüm 2.06, aşağıdaki Errata düzeltmeleriyle), Tonsilla palatina (2853) Part 3'ten (sürüm 2.07). Tablonun `bolum` sütunu satırın okunduğu bölümü verir. Aşağıdaki sistemlerin yapı tablolarındaki her TA2 kimliği bu tabloda bulunur; biri dışında hepsi Z-Anatomy'nin tablosunda (`ta2-zanatomy.csv`) da vardır. İstisna Arteria media cerebri'dir (4509): Z-Anatomy'nin tablosu bu terimi yalnız bölümleriyle, yıldızlı kimliklerle verir (4509*1-4509*3: M1, M2, M3). Yıldızlı kimlikler alınmadığı için adı yalnız FIPAT tablosundan gelir.
+Latince ve İngilizce adlar FIPAT'ın TA2 belgesinden satır satır okunarak `veri-hatti/terimler/ta2-fipat.csv` tablosuna yazıldı (`belgeler/VERI-HATTI.md`, terim hattı): iskelet, eklem ve kas terimleri ile gırtlak ve burun kıkırdaklarının ve gırtlağın eklem, bağ ve zarlarının terimleri Part 2'den, solunum, sindirim ve ürogenital sistemin ve periton yapılarının terimleri ile Tonsilla palatina (2853) Part 3'ten (ikisi de sürüm 2.07); dolaşım, lenf ve endokrin bez terimleri Part 4'ten, sinir sistemi ve duyu organı terimleri Part 5'ten (ikisi de sürüm 2.06, aşağıdaki Errata düzeltmeleriyle). Tablonun `bolum` sütunu satırın okunduğu bölümü verir. Aşağıdaki sistemlerin yapı tablolarındaki her TA2 kimliği bu tabloda bulunur; ikisi dışında hepsi Z-Anatomy'nin tablosunda (`ta2-zanatomy.csv`) da vardır. Arteria media cerebri'yi (4509) Z-Anatomy'nin tablosu yalnız bölümleriyle, yıldızlı kimliklerle verir (4509*1-4509*3: M1, M2, M3); yıldızlı kimlikler alınmadı. Stoma (2774) Z-Anatomy'nin tablosunda yoktur; tablo ağzı (Mouth, Stoma) yalnız genel anatomi bölümündeki kimlikle (119) verir (`belgeler/KARARLAR.md`, 130. karar). Bu iki terimin adı yalnız FIPAT tablosundan gelir.
 
 | Sistem | Yapı kaydı | TA2 terimi | Z-Anatomy yazımından farklı (`ta2-duzeltme.csv`) | Belgenin dizgi hatası (`ta2-dizgi.csv`) |
 |---|---|---|---|---|
@@ -118,10 +150,15 @@ Latince ve İngilizce adlar FIPAT'ın TA2 belgesinden satır satır okunarak `ve
 | dolasim | 422 | 422 | 44 terimde 45 satır (yazım 37, eş anlamlı 6, parantez 2) | 2 satır |
 | lenf | 148 | 148 | 26 terimde 27 satır (yazım 26, eş anlamlı 1) | 2 satır |
 | sinir (sinir ve beyin modelleri) | 350 | 350 | 18 terimde 30 satır (parantez 24, yazım 6) | 1 satır |
+| solunum | 65 | 65 | 23 terimde 44 satır (parantez 33, yazım 11) | yok |
+| sindirim | 56 | 56 | 9 terimde 17 satır (parantez 16, yazım 1) | yok |
+| urogenital (urogenital ve bobrek-nc modelleri) | 20 | 20 | yok | yok |
+| endokrin | 10 | 10 | yok | yok |
+| duyu (duyu ve ic-kulak-nc modelleri) | 28 | 28 | yok | yok |
 
-**Okumalar.** Eklemlerde 229, dolaşımda 422 terimin her satırı iki bağımsız okumayla geçirildi; iki okuma her terimde aynıydı. Lenfte 148 terimin 147'si iki okumayla geçirildi (146'sı Part 4'ten, 2853 Part 3'ten) ve iki okuma her terimde aynıydı. Kalan başlık satırı 5150 (Organa lymphoidea primaria) sonradan gerekti ve tek okuyucuyla görüntüden okundu (okuma klasöründeki `ek.csv`; `belgeler/VERI-HATTI.md`, terim hattı 3. adım). Part 4 okumasında 5151 (Medullae rubrae ossium) da okundu; hiçbir kayda bağlı değildir. Sinir sisteminde 350 terimin her satırı Part 5'ten iki bağımsız okumayla geçirildi; iki okuma yalnız 5491'deki kesme işaretinde ayrıştı ve görüntüye bakılarak belgedeki kıvrık biçimle (’) karara bağlandı (`belgeler/KARARLAR.md`, 121. karar).
+**Okumalar.** Eklemlerde 229, dolaşımda 422 terimin her satırı iki bağımsız okumayla geçirildi; iki okuma her terimde aynıydı. Lenfte 148 terimin 147'si iki okumayla geçirildi (146'sı Part 4'ten, 2853 Part 3'ten) ve iki okuma her terimde aynıydı. Kalan başlık satırı 5150 (Organa lymphoidea primaria) sonradan gerekti ve tek okuyucuyla görüntüden okundu (okuma klasöründeki `ek.csv`; `belgeler/VERI-HATTI.md`, terim hattı 3. adım). Part 4 okumasında 5151 (Medullae rubrae ossium) da okundu; hiçbir kayda bağlı değildir. Sinir sisteminde 350 terimin her satırı Part 5'ten iki bağımsız okumayla geçirildi; iki okuma yalnız 5491'deki kesme işaretinde ayrıştı ve görüntüye bakılarak belgedeki kıvrık biçimle (’) karara bağlandı (`belgeler/KARARLAR.md`, 121. karar). İç organlarda ve duyu organlarında 183 terimin her satırı iki bağımsız okumayla geçirildi (Part 2'den 20, Part 3'ten 124, Part 4'ten 10, Part 5'ten 29); iki okuma her terimde aynıydı. Stoma (2774, Part 3) ve Corpus ciliare (6765, Part 5) sonradan gerekti ve tek okuyucuyla görüntüden okundu (okuma klasörlerindeki `ek.csv`). Okunan terimlerden altısı hiçbir yapı kaydına bağlı değildir (aşağıda). Okuma dosyaları `ham/ta2/okuma/ic-organ/` altındadır (`belgeler/KARARLAR.md`, 140. karar).
 
-**Errata 2.07 düzeltmeleri.** Errata belgesi sürüm sürüm bölümlere ayrılmıştır; her bölüm Part I-V başlıklarıyla düzeltmeleri sayar. 2.07 düzeltmeleri son bölümdedir (PDF s. 13-25: Part II s. 13, Part III s. 16, Part IV s. 17, Part V s. 22). Önceki bölümlerdeki (PDF s. 2-12) düzeltmeler 2.06 kopyalarında zaten basılıdır: okunan terimlerden bu bölümlerde geçenler (4044, 4147, 4366, 4369, 4461, 4463, 5149, 5207, 5338, 5475, 5476, 6114, 6578) tabloyla karşılaştırıldı ve hepsi düzeltilmiş biçimleriyle uyuştu. Part 4 ve 5'in elimizdeki kopyaları 2.06 sürümü olduğu için, okunan terimlerden Errata belgesinin 2.07 sürümünde düzelttikleri, okuma klasöründeki `karar.csv` dosyasına Errata'nın sayfasıyla yazıldı ve `ta2-fipat.csv` tablosuna düzeltilmiş biçimleriyle geçti. Okuma klasörü depoya girmediği için liste burada tutulur:
+**Errata 2.07 düzeltmeleri.** Errata belgesi sürüm sürüm bölümlere ayrılmıştır; her bölüm Part I-V başlıklarıyla düzeltmeleri sayar. 2.07 düzeltmeleri son bölümdedir (PDF s. 13-25: Part II s. 13, Part III s. 16, Part IV s. 17, Part V s. 22). Önceki bölümlerdeki (PDF s. 2-12) düzeltmeler 2.06 kopyalarında zaten basılıdır: dolaşım, lenf ve sinir sistemi terimlerinden bu bölümlerde geçenler (4044, 4147, 4366, 4369, 4461, 4463, 5149, 5207, 5338, 5475, 5476, 6114, 6578) tabloyla karşılaştırıldı ve hepsi düzeltilmiş biçimleriyle uyuştu. Part 4 ve 5'in elimizdeki kopyaları 2.06 sürümü olduğu için, okunan terimlerden Errata belgesinin 2.07 sürümünde düzelttikleri, okuma klasöründeki `karar.csv` dosyasına Errata'nın sayfasıyla yazıldı ve `ta2-fipat.csv` tablosuna düzeltilmiş biçimleriyle geçti. Okuma klasörü depoya girmediği için liste burada tutulur:
 
 | TA2 | Alan | 2.06'da basılan | 2.07 düzeltmesi | Errata (PDF sayfası) |
 |---|---|---|---|---|
@@ -135,4 +172,6 @@ Latince ve İngilizce adlar FIPAT'ın TA2 belgesinden satır satır okunarak `ve
 | 5309 | Latince | Nodi mesenterici superiories paracolici | Nodi mesenterici superiores paracolici | 22 |
 | 5983 | İngilizce eş anlamlı | Mylencephalon | Myelencephalon | 23 |
 
-FIPAT tablosunda hiçbir yapı kaydına bağlı olmayan satırlar da vardır: Systema skeletale, Musculi gibi başlıklar ve modele alınmayan yapılar (lenfte Medullae rubrae ossium, 5151).
+Part 4 ve 5'ten okunan endokrin bez ve duyu organı terimlerinin hiçbiri Errata'nın 2.07 bölümünde düzeltilmemiştir; bu terimler için tabloya satır eklenmedi.
+
+FIPAT tablosunda hiçbir yapı kaydına bağlı olmayan satırlar da vardır: Systema skeletale, Musculi gibi başlıklar; modele alınmayan yapılar (lenfte Medullae rubrae ossium, 5151; duyu organlarında kaynakta boş başlık olan Organum olfactorium, 6730, ve nesnesi dışarıda kalan Corpus ciliare, 6765) ve Part 3'ün solunum bölümünde iskelet ya da eklem bölümüne gönderen dört başlık (3136, 3187, 3188, 3199; `belgeler/KARARLAR.md`, 129. karar).

@@ -2,10 +2,10 @@
 
 Bu dosya `npm run ad-tablosu` ile `site/veri/yapilar.json` ve `site/veri/adlar.json` dosyalarından üretilir; elle düzenlenmez. Düzeltmeler veri dosyalarında yapılır, tablo yeniden üretilir.
 
-**Durum:** 1791 kayıt (1569 yapı, 222 grup başlığı).
+**Durum:** 1970 kayıt (1721 yapı, 249 grup başlığı).
 
-- Latince ve İngilizce ad: 1680 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 111 kayıt kalıpla kuruldu.
-- Türkçe ad: 0 onaylı, 175 taslak, 1616 kayıtta henüz yok.
+- Latince ve İngilizce ad: 1859 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 111 kayıt kalıpla kuruldu.
+- Türkçe ad: 0 onaylı, 175 taslak, 1795 kayıtta henüz yok.
 
 ## Neye bakılacak
 
@@ -1935,3 +1935,222 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1789 | `truncus_sympathicus` | Sinir, çift | 6602 | Truncus sympathicus | Sympathetic trunk |  |  |  |
 | 1790 | `ganglia_trunci_sympathici` | Sinir, çift | 6606 | Ganglia trunci sympathici | Ganglia of sympathetic trunk |  |  |  |
 | 1791 | `nervi_sympathici` | Sinir, çift | 6617 | Nervi sympathici | Sympathetic nerves |  |  |  |
+
+## Systema respiratorium
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1792 | `cartilagines_nasi` | Grup | 939 | Cartilagines nasi | Nasal cartilages |  |  |  |
+| 1793 | `cartilago_alaris_major` | Kıkırdak, çift | 940 | Cartilago alaris major | Major alar cartilage |  |  |  |
+| 1794 | `cartilago_septi_nasi` | Kıkırdak | 946 | Cartilago septi nasi | Nasal septal cartilage |  | EN: Septal nasal cartilage |  |
+| 1795 | `processus_lateralis_cartilaginis_septi_nasi` | Kıkırdak, çift | 947 | Processus lateralis cartilaginis septi nasi | Lateral process of nasal septal cartilage |  | EN: Lateral process of septal nasal cartilage |  |
+| 1796 | `cartilagines_laryngis` | Grup | 964 | Cartilagines laryngis | Laryngeal cartilages |  |  |  |
+| 1797 | `cartilago_thyreoidea` | Kıkırdak | 967 | Cartilago thyreoidea | Thyroid cartilage |  | LA: Cartilago thyroidea |  |
+| 1798 | `cartilago_cricoidea` | Kıkırdak | 978 | Cartilago cricoidea | Cricoid cartilage |  |  |  |
+| 1799 | `cartilago_arytenoidea` | Kıkırdak, çift | 983 | Cartilago arytenoidea | Arytenoid cartilage |  |  |  |
+| 1800 | `cartilago_corniculata` | Kıkırdak, çift | 997 | Cartilago corniculata | Corniculate cartilage |  |  |  |
+| 1801 | `juncturae_laryngis` | Grup | 1649 | Juncturae laryngis | Laryngeal joints |  |  |  |
+| 1802 | `juncturae_fibrosae_laryngis` | Grup | 1650 | Juncturae fibrosae laryngis | Fibrous joints of larynx |  |  |  |
+| 1803 | `membrana_thyreohyoidea` | Zar | 1651 | Membrana thyreohyoidea | Thyrohyoid membrane |  | LA: Membrana thyrohyoidea |  |
+| 1804 | `ligamentum_thyreohyoideum_medianum` | Bağ | 1652 | Ligamentum thyreohyoideum medianum | Median thyrohyoid ligament |  | LA: Ligamentum thyrohyoideum medianum |  |
+| 1805 | `ligamentum_thyreohyoideum_laterale` | Bağ, çift | 1653 | Ligamentum thyreohyoideum laterale | Lateral thyrohyoid ligament |  | LA: Ligamentum thyrohyoideum laterale |  |
+| 1806 | `membrana_fibroelastica_laryngis` | Zar, çift | 1657 | Membrana fibroelastica laryngis | Fibro-elastic membrane of larynx |  | EN: Fibroelastic membrane of larynx |  |
+| 1807 | `membrana_quadrangularis` | Zar, çift | 1658 | Membrana quadrangularis | Quadrangular membrane |  |  |  |
+| 1808 | `ligamentum_cricothyreoideum_medianum` | Bağ | 1662 | Ligamentum cricothyreoideum medianum | Median cricothyroid ligament |  | LA: Ligamentum cricothyroideum medianum |  |
+| 1809 | `articulationes_laryngis` | Grup | 1664 | Articulationes laryngis | Synovial joints of larynx |  | LA: Juncturae synoviales laryngis |  |
+| 1810 | `articulatio_cricoarytenoidea` | Eklem, çift | 1667 | Articulatio cricoarytenoidea | Crico-arytenoid joint |  | EN: Cricoarytenoid joint |  |
+| 1811 | `ligamentum_cricopharyngeum` | Bağ, çift | 1669 | Ligamentum cricopharyngeum | Cricopharyngeal ligament |  |  |  |
+| 1812 | `pleura` | Zar | 3322 | Pleura | Pleura |  |  |  |
+| 1813 | `systema_respiratorium` | Grup | 3133 | Systema respiratorium | Respiratory system |  |  |  |
+| 1814 | `nasus` | Organ | 3134 | Nasus | Nose |  |  |  |
+| 1815 | `tunica_mucosa_nasi` | Organ bölümü | 3158 | Tunica mucosa nasi | Mucosa of nasal cavity |  | EN: Mucous membrane of nasal cavity; Nasal mucosa |  |
+| 1816 | `larynx` | Organ | 3184 | Larynx | Larynx |  |  |  |
+| 1817 | `epiglottis` | Kıkırdak | 3190 | Epiglottis | Epiglottis |  |  |  |
+| 1818 | `arbor_tracheobronchialis` | Grup | 3212 | Arbor tracheobronchialis | Tracheobronchial tree |  | LA: Arbor bronchialis · EN: Bronchial tree |  |
+| 1819 | `trachea` | Hava yolu | 3213 | Trachea | Trachea |  |  |  |
+| 1820 | `bronchi` | Grup | 3226 | Bronchi | Bronchi |  |  |  |
+| 1821 | `bronchus_principalis_dexter` | Hava yolu | 3237 | Bronchus principalis dexter | Right main bronchus |  |  |  |
+| 1822 | `bronchus_lobaris_superior_dexter` | Hava yolu | 3238 | Bronchus lobaris superior dexter | Right superior lobar bronchus |  | LA: Bronchus eparterialis · EN: Eparterial bronchus |  |
+| 1823 | `bronchus_segmentalis_apicalis_pulmonis_dextri` | Hava yolu | 3239 | Bronchus segmentalis apicalis pulmonis dextri | Apical segmental bronchus of right lung |  | LA: Bronchus I pulmonis dextri · EN: Bronchus 1 of right lung; B1 |  |
+| 1824 | `bronchus_segmentalis_posterior_pulmonis_dextri` | Hava yolu | 3240 | Bronchus segmentalis posterior pulmonis dextri | Posterior segmental bronchus of right lung |  | LA: Bronchus II pulmonis dextri · EN: Bronchus 2 of right lung; B2 |  |
+| 1825 | `bronchus_segmentalis_anterior_pulmonis_dextri` | Hava yolu | 3241 | Bronchus segmentalis anterior pulmonis dextri | Anterior segmental bronchus of right lung |  | LA: Bronchus III pulmonis dextri · EN: Bronchus 3 of right lung; B3 |  |
+| 1826 | `bronchus_intermedius` | Hava yolu | 3242 | Bronchus intermedius | Intermediate bronchus |  | LA: Bronchus hyparterialis · EN: Hyparterial bronchus |  |
+| 1827 | `bronchus_lobaris_medius` | Hava yolu | 3243 | Bronchus lobaris medius | Middle lobar bronchus |  | LA: Bronchus lobaris medius dexter · EN: Right middle lobar bronchus |  |
+| 1828 | `bronchus_segmentalis_lateralis_pulmonis_dextri` | Hava yolu | 3244 | Bronchus segmentalis lateralis pulmonis dextri | Lateral segmental bronchus of right lung |  | LA: Bronchus IV pulmonis dextri · EN: Bronchus 4 of right lung; B4 |  |
+| 1829 | `bronchus_segmentalis_medialis_pulmonis_dextri` | Hava yolu | 3245 | Bronchus segmentalis medialis pulmonis dextri | Medial segmental bronchus of right lung |  | LA: Bronchus V pulmonis dextri · EN: Bronchus 5 of right lung; B5 |  |
+| 1830 | `bronchus_lobaris_inferior_dexter` | Hava yolu | 3246 | Bronchus lobaris inferior dexter | Right inferior lobar bronchus |  |  |  |
+| 1831 | `bronchus_segmentalis_superior_pulmonis_dextri` | Hava yolu | 3247 | Bronchus segmentalis superior pulmonis dextri | Superior segmental bronchus of right lung |  | LA: Bronchus VI pulmonis dextri · EN: Bronchus 6 of right lung; B6 |  |
+| 1832 | `bronchus_segmentalis_basalis_medialis_pulmonis_dextri` | Hava yolu | 3248 | Bronchus segmentalis basalis medialis pulmonis dextri | Medial basal segmental bronchus of right lung |  | LA: Bronchus VII pulmonis dextri; Bronchus cardiacus pulmonis dextri · EN: Bronchus 7 of right lung; B7 |  |
+| 1833 | `bronchus_segmentalis_basalis_anterior_pulmonis_dextri` | Hava yolu | 3249 | Bronchus segmentalis basalis anterior pulmonis dextri | Anterior basal segmental bronchus of right lung |  | LA: Bronchus VIII pulmonis dextri · EN: Bronchus 8 of right lung; B8 |  |
+| 1834 | `bronchus_segmentalis_basalis_lateralis_pulmonis_dextri` | Hava yolu | 3250 | Bronchus segmentalis basalis lateralis pulmonis dextri | Lateral basal segmental bronchus of right lung |  | LA: Bronchus IX pulmonis dextri · EN: Bronchus 9 of right lung; B9 |  |
+| 1835 | `bronchus_segmentalis_basalis_posterior_pulmonis_dextri` | Hava yolu | 3251 | Bronchus segmentalis basalis posterior pulmonis dextri | Posterior basal segmental bronchus of right lung |  | LA: Bronchus X pulmonis dextri · EN: Bronchus 10 of right lung; B10 |  |
+| 1836 | `bronchus_principalis_sinister` | Hava yolu | 3252 | Bronchus principalis sinister | Left main bronchus |  |  |  |
+| 1837 | `bronchus_lobaris_superior_sinister` | Hava yolu | 3253 | Bronchus lobaris superior sinister | Left superior lobar bronchus |  |  |  |
+| 1838 | `bronchus_segmentalis_apicoposterior_pulmonis_sinistri` | Hava yolu | 3254 | Bronchus segmentalis apicoposterior pulmonis sinistri | Apicoposterior segmental bronchus of left lung |  | LA: Bronchus I+II pulmonis sinistri · EN: Bronchus 1+2; B1+2 |  |
+| 1839 | `bronchus_segmentalis_anterior_pulmonis_sinistri` | Hava yolu | 3255 | Bronchus segmentalis anterior pulmonis sinistri | Anterior segmental bronchus of left lung |  | LA: Bronchus III pulmonis sinistri · EN: Bronchus 3 of left lung; B3 |  |
+| 1840 | `bronchus_segmentalis_lingularis_superior_pulmonis_sinistri` | Hava yolu | 3256 | Bronchus segmentalis lingularis superior pulmonis sinistri | Superior lingular segmental bronchus of left lung |  | LA: Bronchus IV pulmonis sinistri · EN: Bronchus 4 of left lung; B4 |  |
+| 1841 | `bronchus_segmentalis_lingularis_inferior_pulmonis_sinistri` | Hava yolu | 3257 | Bronchus segmentalis lingularis inferior pulmonis sinistri | Inferior lingular segmental bronchus of left lung |  | LA: Bronchus V pulmonis sinistri · EN: Bronchus 5 of left lung; B5 |  |
+| 1842 | `bronchus_lobaris_inferior_sinister` | Hava yolu | 3258 | Bronchus lobaris inferior sinister | Left inferior lobar bronchus |  |  |  |
+| 1843 | `bronchus_segmentalis_superior_pulmonis_sinistri` | Hava yolu | 3259 | Bronchus segmentalis superior pulmonis sinistri | Superior segmental bronchus of left lung |  | LA: Bronchus VI pulmonis sinistri · EN: Bronchus 6 of left lung; B6 |  |
+| 1844 | `bronchus_segmentalis_basalis_medialis_pulmonis_sinistri` | Hava yolu | 3260 | Bronchus segmentalis basalis medialis pulmonis sinistri | Medial basal segmental bronchus of left lung |  | LA: Bronchus VII pulmonis sinistri; Bronchus cardiacus pulmonis sinistri · EN: Bronchus 7 of left lung; B7 |  |
+| 1845 | `bronchus_segmentalis_basalis_anteromedialis_pulmonis_sinistri` | Hava yolu | 3261 | Bronchus segmentalis basalis anteromedialis pulmonis sinistri | Anteromedial basal segmental bronchus of left lung |  | LA: Bronchus VII+VIII pulmonis sinistri · EN: Bronchus 7+8; B7+8 |  |
+| 1846 | `bronchus_segmentalis_basalis_anterior_pulmonis_sinistri` | Hava yolu | 3262 | Bronchus segmentalis basalis anterior pulmonis sinistri | Anterior basal segmental bronchus of left lung |  | LA: Bronchus VIII pulmonis sinistri · EN: Bronchus 8 of left lung; B8 |  |
+| 1847 | `bronchus_segmentalis_basalis_lateralis_pulmonis_sinistri` | Hava yolu | 3263 | Bronchus segmentalis basalis lateralis pulmonis sinistri | Lateral basal segmental bronchus of left lung |  | LA: Bronchus IX pulmonis sinistri · EN: Bronchus 9 of left lung; B9 |  |
+| 1848 | `bronchus_segmentalis_basalis_posterior_pulmonis_sinistri` | Hava yolu | 3264 | Bronchus segmentalis basalis posterior pulmonis sinistri | Posterior basal segmental bronchus of left lung |  | LA: Bronchus X pulmonis sinistri · EN: Bronchus 10 of left lung; B10 |  |
+| 1849 | `pulmones` | Grup | 3265 | Pulmones | Lungs |  |  |  |
+| 1850 | `pulmo_dexter` | Organ | 3283 | Pulmo dexter | Right lung |  |  |  |
+| 1851 | `lobus_superior_pulmonis_dextri` | Organ bölümü | 3284 | Lobus superior pulmonis dextri | Superior lobe of right lung |  | EN: Upper lobe of right lung |  |
+| 1852 | `lobus_medius_pulmonis_dextri` | Organ bölümü | 3289 | Lobus medius pulmonis dextri | Middle lobe of right lung |  |  |  |
+| 1853 | `lobus_inferior_pulmonis_dextri` | Organ bölümü | 3293 | Lobus inferior pulmonis dextri | Inferior lobe of right lung |  | EN: Lower lobe of right lung |  |
+| 1854 | `pulmo_sinister` | Organ | 3299 | Pulmo sinister | Left lung |  |  |  |
+| 1855 | `lobus_superior_pulmonis_sinistri` | Organ bölümü | 3300 | Lobus superior pulmonis sinistri | Superior lobe of left lung |  | EN: Upper lobe of left lung |  |
+| 1856 | `lobus_inferior_pulmonis_sinistri` | Organ bölümü | 3308 | Lobus inferior pulmonis sinistri | Inferior lobe of left lung |  | EN: Lower lobe of left lung |  |
+
+## Systema digestorium
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1857 | `systema_digestorium` | Grup | 2773 | Systema digestorium | Digestive system |  | LA: Systema alimentarium · EN: Alimentary system |  |
+| 1858 | `stoma` | Grup | 2774 | Stoma | Mouth |  | LA: Ostium orale; Os |  |
+| 1859 | `palatum_molle` | Organ | 2780 | Palatum molle | Soft palate |  | LA: Velum palatinum |  |
+| 1860 | `uvula_palatina` | Organ bölümü | 2781 | Uvula palatina | Uvula of palate |  |  |  |
+| 1861 | `gingiva` | Organ | 2790 | Gingiva | Gingiva |  | EN: Gum |  |
+| 1862 | `glandulae_salivariae` | Grup | 2798 | Glandulae salivariae | Salivary glands |  | LA: Glandulae oris · EN: Glands of mouth |  |
+| 1863 | `glandulae_salivariae_majores` | Grup | 2799 | Glandulae salivariae majores | Major salivary glands |  |  |  |
+| 1864 | `glandula_parotidea` | Bez, çift | 2800 | Glandula parotidea | Parotid gland |  |  |  |
+| 1865 | `ductus_parotideus` | Organ bölümü, çift | 2805 | Ductus parotideus | Parotid duct |  |  |  |
+| 1866 | `glandula_parotidea_accessoria` | Bez, çift | 2806 | Glandula parotidea accessoria | Accessory parotid gland |  | EN: Socia parotidis |  |
+| 1867 | `glandula_sublingualis` | Bez, çift | 2807 | Glandula sublingualis | Sublingual gland |  |  |  |
+| 1868 | `glandula_submandibularis` | Bez, çift | 2810 | Glandula submandibularis | Submandibular gland |  |  |  |
+| 1869 | `ductus_submandibularis` | Organ bölümü, çift | 2811 | Ductus submandibularis | Submandibular duct |  | EN: Submaxillary duct |  |
+| 1870 | `lingua` | Organ | 2820 | Lingua | Tongue |  |  |  |
+| 1871 | `pharynx` | Organ | 2855 | Pharynx | Pharynx |  |  |  |
+| 1872 | `pars_nasalis_pharyngis` | Organ bölümü | 2862 | Pars nasalis pharyngis | Nasopharynx |  | LA: Nasopharynx |  |
+| 1873 | `pars_oralis_pharyngis` | Organ bölümü | 2875 | Pars oralis pharyngis | Oropharynx |  | LA: Oropharynx |  |
+| 1874 | `pars_laryngea_pharyngis` | Organ bölümü | 2879 | Pars laryngea pharyngis | Laryngopharynx |  | LA: Laryngopharynx · EN: Hypopharynx |  |
+| 1875 | `canalis_digestorius` | Grup | 2886 | Canalis digestorius | Digestive canal |  | LA: Canalis oesophagogastrointestinalis · EN: Alimentary canal |  |
+| 1876 | `oesophagus` | Organ | 2887 | Oesophagus | Oesophagus |  | EN: Esophagus |  |
+| 1877 | `gaster` | Organ | 2901 | Gaster | Stomach |  |  |  |
+| 1878 | `intestinum_tenue` | Organ | 2933 | Intestinum tenue | Small intestine |  | EN: Small bowel |  |
+| 1879 | `duodenum` | Organ bölümü | 2944 | Duodenum | Duodenum |  |  |  |
+| 1880 | `jejunum` | Organ bölümü | 2958 | Jejunum | Jejunum |  |  |  |
+| 1881 | `intestinum_crassum` | Organ | 2963 | Intestinum crassum | Large intestine |  | EN: Large bowel |  |
+| 1882 | `colon` | Organ bölümü | 2981 | Colon | Colon |  |  |  |
+| 1883 | `appendix_vermiformis` | Organ bölümü | 2976 | Appendix vermiformis | Vermiform appendix |  | EN: Appendix |  |
+| 1884 | `colon_ascendens` | Organ bölümü | 2982 | Colon ascendens | Ascending colon |  |  |  |
+| 1885 | `colon_transversum` | Organ bölümü | 2984 | Colon transversum | Transverse colon |  |  |  |
+| 1886 | `colon_descendens` | Organ bölümü | 2986 | Colon descendens | Descending colon |  |  |  |
+| 1887 | `colon_sigmoideum` | Organ bölümü | 2987 | Colon sigmoideum | Sigmoid colon |  |  |  |
+| 1888 | `taeniae_coli` | Grup | 2993 | Taeniae coli | Taeniae coli |  | EN: Teniae coli |  |
+| 1889 | `taenia_mesocolica` | Organ bölümü | 2994 | Taenia mesocolica | Mesocolic taenia |  | EN: Mesocolic tenia |  |
+| 1890 | `taenia_omentalis` | Organ bölümü | 2995 | Taenia omentalis | Omental taenia |  | EN: Omental tenia |  |
+| 1891 | `taenia_libera` | Organ bölümü | 2996 | Taenia libera | Free taenia |  | EN: Free tenia |  |
+| 1892 | `hepar` | Organ | 3023 | Hepar | Liver |  |  |  |
+| 1893 | `segmentum_posterius_laterale_sinistrum_hepatis` | Organ bölümü | 3068 | Segmentum posterius laterale sinistrum hepatis | Left posterior lateral segment of liver |  | LA: Segmentum II hepatis · EN: Segment II of liver |  |
+| 1894 | `segmentum_anterius_laterale_sinistrum_hepatis` | Organ bölümü | 3069 | Segmentum anterius laterale sinistrum hepatis | Left anterior lateral segment of liver |  | LA: Segmentum III hepatis · EN: Segment III of liver |  |
+| 1895 | `segmentum_mediale_sinistrum_hepatis` | Organ bölümü | 3071 | Segmentum mediale sinistrum hepatis | Left medial segment of liver |  | LA: Segmentum IV hepatis · EN: Segment IV of liver |  |
+| 1896 | `segmentum_posterius_hepatis` | Organ bölümü | 3073 | Segmentum posterius hepatis | Posterior segment of liver |  | LA: Segmentum I hepatis · EN: Segment I of liver |  |
+| 1897 | `segmentum_anterius_mediale_dextrum_hepatis` | Organ bölümü | 3076 | Segmentum anterius mediale dextrum hepatis | Anterior medial segment of liver |  | LA: Segmentum V hepatis · EN: Segment V of liver |  |
+| 1898 | `segmentum_posterius_mediale_dextrum_hepatis` | Organ bölümü | 3077 | Segmentum posterius mediale dextrum hepatis | Posterior medial segment of liver |  | LA: Segmentum VIII hepatis · EN: Segment VIII of liver |  |
+| 1899 | `segmentum_anterius_laterale_dextrum_hepatis` | Organ bölümü | 3079 | Segmentum anterius laterale dextrum hepatis | Anterior lateral segment of liver |  | LA: Segmentum VI hepatis · EN: Segment VI of liver |  |
+| 1900 | `segmentum_posterius_laterale_dextrum_hepatis` | Organ bölümü | 3080 | Segmentum posterius laterale dextrum hepatis | Posterior lateral segment of liver |  | LA: Segmentum VII hepatis · EN: Segment VII of liver |  |
+| 1901 | `vesica_biliaris` | Organ | 3081 | Vesica biliaris | Gallbladder |  | LA: Vesica fellea |  |
+| 1902 | `ductus_biliares_extrahepatici` | Grup | 3091 | Ductus biliares extrahepatici | Extrahepatic bile ducts |  |  |  |
+| 1903 | `ductus_biliaris` | Organ | 3103 | Ductus biliaris | Bile duct |  | LA: Ductus choledochus · EN: Common bile duct |  |
+| 1904 | `pancreas` | Organ | 3114 | Pancreas | Pancreas |  |  |  |
+| 1905 | `ductus_pancreaticus` | Organ bölümü | 3129 | Ductus pancreaticus | Pancreatic duct |  |  |  |
+| 1906 | `ductus_pancreaticus_accessorius` | Organ bölümü | 3131 | Ductus pancreaticus accessorius | Accessory pancreatic duct |  |  |  |
+
+## Cavitas abdominopelvica
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1907 | `cavitas_abdominopelvica` | Grup | 3699 | Cavitas abdominopelvica | Abdominopelvic cavity |  |  |  |
+| 1908 | `structurae_peritoneales` | Grup | 3739 | Structurae peritoneales | Peritoneal structures |  |  |  |
+| 1909 | `mesocolon` | Zar | 3744 | Mesocolon | Mesocolon |  |  |  |
+| 1910 | `mesoappendix` | Zar | 3749 | Mesoappendix | Meso-appendix |  | EN: Mesoappendix |  |
+| 1911 | `omentum_minus` | Zar | 3750 | Omentum minus | Lesser omentum |  |  |  |
+| 1912 | `omentum_majus` | Zar | 3757 | Omentum majus | Greater omentum |  |  |  |
+
+## Systema urinarium
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1913 | `systema_urinarium` | Grup | 3357 | Systema urinarium | Urinary system |  |  |  |
+| 1914 | `ren` | Organ, çift | 3358 | Ren | Kidney |  | LA: Nephros |  |
+| 1915 | `pelvis_renalis` | Organ bölümü, çift | 3384 | Pelvis renalis | Renal pelvis |  |  |  |
+| 1916 | `ureter` | Organ, çift | 3394 | Ureter | Ureter |  |  |  |
+| 1917 | `vesica_urinaria` | Organ | 3401 | Vesica urinaria | Urinary bladder |  |  |  |
+| 1918 | `urethra` | Organ | 3425 | Urethra | Urethra |  |  |  |
+
+## Systemata genitalia
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1919 | `systemata_genitalia` | Grup | 3467 | Systemata genitalia | Genital systems |  |  |  |
+| 1920 | `systema_genitale_masculinum` | Grup | 3574 | Systema genitale masculinum | Male genital system |  |  |  |
+| 1921 | `organa_genitalia_masculina_interna` | Grup | 3575 | Organa genitalia masculina interna | Male internal genitalia |  | EN: Male internal genital organs |  |
+| 1922 | `testis` | Organ, çift | 3576 | Testis | Testis |  | LA: Orchis |  |
+| 1923 | `epididymis` | Organ, çift | 3603 | Epididymis | Epididymis |  |  |  |
+| 1924 | `ductus_deferens` | Organ, çift | 3621 | Ductus deferens | Ductus deferens |  | EN: Vas deferens |  |
+| 1925 | `glandula_seminalis` | Bez, çift | 3631 | Glandula seminalis | Seminal gland |  | LA: Glandula vesiculosa; Vesicula seminalis · EN: Seminal vesicle |  |
+| 1926 | `ductus_ejaculatorius` | Organ, çift | 3636 | Ductus ejaculatorius | Ejaculatory duct |  |  |  |
+| 1927 | `prostata` | Bez | 3637 | Prostata | Prostate |  | EN: Prostate gland |  |
+| 1928 | `organa_genitalia_masculina_externa` | Grup | 3661 | Organa genitalia masculina externa | Male external genitalia |  | EN: Male external genital organs |  |
+| 1929 | `penis` | Organ | 3662 | Penis | Penis |  |  |  |
+| 1930 | `glans_penis` | Organ bölümü | 3668 | Glans penis | Glans penis |  |  |  |
+| 1931 | `corpus_cavernosum_penis` | Organ bölümü | 3678 | Corpus cavernosum penis | Corpus cavernosum of penis |  |  |  |
+| 1932 | `corpus_spongiosum_penis` | Organ bölümü | 3681 | Corpus spongiosum penis | Corpus spongiosum of penis |  | EN: Corpus cavernosum urethrae |  |
+
+## Glandulae endocrinae
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1933 | `glandulae_endocrinae` | Grup | 3852 | Glandulae endocrinae | Endocrine glands |  |  |  |
+| 1934 | `hypophysis` | Bez | 3853 | Hypophysis | Hypophysis |  |  |  |
+| 1935 | `adenohypophysis` | Organ bölümü | 3855 | Adenohypophysis | Adenohypophysis |  |  |  |
+| 1936 | `neurohypophysis` | Organ bölümü | 3859 | Neurohypophysis | Neurohypophysis |  |  |  |
+| 1937 | `glandula_pinealis` | Bez | 3862 | Glandula pinealis | Pineal gland |  | LA: Corpus pineale · EN: Pineal body |  |
+| 1938 | `glandula_thyreoidea` | Bez | 3863 | Glandula thyreoidea | Thyroid gland |  | LA: Glandula thyroidea |  |
+| 1939 | `glandulae_parathyreoideae` | Grup | 3870 | Glandulae parathyreoideae | Parathyroid glands |  | LA: Glandulae parathyroideae |  |
+| 1940 | `glandula_parathyreoidea_superior` | Bez, çift | 3871 | Glandula parathyreoidea superior | Superior parathyroid gland |  | LA: Glandula parathyroidea superior |  |
+| 1941 | `glandula_parathyreoidea_inferior` | Bez, çift | 3872 | Glandula parathyreoidea inferior | Inferior parathyroid gland |  | LA: Glandula parathyroidea inferior |  |
+| 1942 | `glandula_suprarenalis` | Bez, çift | 3874 | Glandula suprarenalis | Suprarenal gland |  | EN: Adrenal gland |  |
+
+## Oculus
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1943 | `oculus` | Organ, çift | 6734 | Oculus | Eye |  | LA: Organum visus |  |
+| 1944 | `bulbus_oculi` | Organ bölümü, çift | 6735 | Bulbus oculi | Eyeball |  |  |  |
+| 1945 | `cornea` | Organ bölümü, çift | 6744 | Cornea | Cornea |  |  |  |
+| 1946 | `sclera` | Organ bölümü, çift | 6750 | Sclera | Sclera |  |  |  |
+| 1947 | `iris` | Organ bölümü, çift | 6753 | Iris | Iris |  |  |  |
+| 1948 | `retina` | Organ bölümü, çift | 6776 | Retina | Retina |  |  |  |
+| 1949 | `segmentum_anterius_bulbi_oculi` | Organ bölümü, çift | 6790 | Segmentum anterius bulbi oculi | Anterior segment of eyeball |  |  |  |
+| 1950 | `camera_anterior_bulbi_oculi` | Organ bölümü, çift | 6792 | Camera anterior bulbi oculi | Anterior chamber of eyeball |  |  |  |
+| 1951 | `fibrae_zonulares` | Organ bölümü, çift | 6796 | Fibrae zonulares | Zonular fibres |  | EN: Zonular fibers; Suspensory ligaments of lens |  |
+| 1952 | `lens` | Organ bölümü, çift | 6798 | Lens | Lens |  |  |  |
+| 1953 | `segmentum_posterius_bulbi_oculi` | Organ bölümü, çift | 6806 | Segmentum posterius bulbi oculi | Posterior segment of eyeball |  |  |  |
+| 1954 | `corpus_vitreum` | Organ bölümü, çift | 6809 | Corpus vitreum | Vitreous body |  |  |  |
+| 1955 | `structurae_accessoriae_oculi` | Grup | 6815 | Structurae accessoriae oculi | Accessory visual structures |  |  |  |
+| 1956 | `ligamentum_suspensorium_bulbi` | Bağ, çift | 6818 | Ligamentum suspensorium bulbi | Suspensory ligament of eyeball |  |  |  |
+| 1957 | `apparatus_lacrimalis` | Grup | 6845 | Apparatus lacrimalis | Lacrimal apparatus |  |  |  |
+| 1958 | `glandula_lacrimalis` | Bez, çift | 6846 | Glandula lacrimalis | Lacrimal gland |  |  |  |
+| 1959 | `canaliculus_lacrimalis` | Organ bölümü, çift | 6855 | Canaliculus lacrimalis | Lacrimal canaliculus |  |  |  |
+| 1960 | `ampulla_canaliculi_lacrimalis` | Organ bölümü, çift | 6856 | Ampulla canaliculi lacrimalis | Ampulla of lacrimal canaliculus |  |  |  |
+| 1961 | `saccus_lacrimalis` | Organ bölümü, çift | 6857 | Saccus lacrimalis | Lacrimal sac |  |  |  |
+| 1962 | `ductus_nasolacrimalis` | Organ bölümü, çift | 6859 | Ductus nasolacrimalis | Nasolacrimal duct |  |  |  |
+
+## Auris
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1963 | `auris` | Organ, çift | 6861 | Auris | Ear |  | LA: Organum auditus |  |
+| 1964 | `auris_externa` | Organ bölümü, çift | 6862 | Auris externa | External ear |  |  |  |
+| 1965 | `membrana_tympanica` | Zar, çift | 6870 | Membrana tympanica | Tympanic membrane |  |  |  |
+| 1966 | `auris_media` | Organ bölümü, çift | 6877 | Auris media | Middle ear |  |  |  |
+| 1967 | `tuba_auditiva` | Organ bölümü, çift | 6926 | Tuba auditiva | Auditory tube |  | LA: Tuba auditoria · EN: Pharyngotympanic tube |  |
+| 1968 | `auris_interna` | Organ bölümü, çift | 6935 | Auris interna | Internal ear |  |  |  |
+| 1969 | `vestibulum` | Organ bölümü, çift | 6942 | Vestibulum | Vestibule |  |  |  |
+| 1970 | `cochlea` | Organ bölümü, çift | 6964 | Cochlea | Cochlea |  |  |  |

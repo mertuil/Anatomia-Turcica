@@ -1,11 +1,16 @@
 ta2,alan,zanatomy,fipat,fark
 880,la,Ossicula auditus (part of skeletal system),Ossicula auditus,parantez
 880,en,Auditory ossicles (part of skeletal system),Auditory ossicles,parantez
+939,la,Cartilagines nasi (part of skeletal system),Cartilagines nasi,parantez
+939,en,Nasal cartilages (part of skeletal system),Nasal cartilages,parantez
+964,la,Cartilagines laryngis (part of skeletal system),Cartilagines laryngis,parantez
+964,en,Laryngeal cartilages (part of skeletal system),Laryngeal cartilages,parantez
 1038,la,Atlas (C1),Atlas,parantez
 1038,en,Atlas (C1),Atlas,parantez
 1050,la,Axis (C2),Axis,parantez
 1050,en,Axis (C2),Axis,parantez
 1141,la,Ossa membri superiori,Ossa membri superioris,yazim
+1664,la,Articultiones laryngis,Articulationes laryngis,yazim
 1670,la,Juncturae columnar vertebralis,Juncturae columnae vertebralis,yazim
 1737,la,Juncturae membri superiori,Juncturae membri superioris,yazim
 1742,la,Ligamentum transversum inferius scapulae,(Ligamentum transversum inferius scapulae),yazim
@@ -46,6 +51,62 @@ ta2,alan,zanatomy,fipat,fark
 2737,en,Subtendinous prepatellar bursa,(Subtendinous prepatellar bursa),yazim
 2750,la,Bursa subcutanea malleoli,Bursa subcutanea malleoli medialis,yazim
 2760,la,Vagina tendinis flexoris digitorum longus,Vagina tendinum flexoris longi digitorum,yazim
+3068,la,Segmentum posterius laterale sinistrum hepatis (II),Segmentum posterius laterale sinistrum hepatis,parantez
+3068,en,Left posterior lateral segment of liver (II),Left posterior lateral segment of liver,parantez
+3069,la,Segmentum anterius laterale sinistrum hepatis (III),Segmentum anterius laterale sinistrum hepatis,parantez
+3069,en,Left anterior lateral segment of liver (III),Left anterior lateral segment of liver,parantez
+3071,la,Segmentum mediale sinistrum hepatis (IV),Segmentum mediale sinistrum hepatis,parantez
+3071,en,Left medial segment of liver (IV),Left medial segment of liver,parantez
+3073,la,Segmentum posterius hepatis (I),Segmentum posterius hepatis,parantez
+3073,en,Posterior segment of liver (I),Posterior segment of liver,parantez
+3076,la,Segmentum anterius mediale dextrum hepatis (V),Segmentum anterius mediale dextrum hepatis,parantez
+3076,en,Anterior medial segment of liver (V),Anterior medial segment of liver,parantez
+3077,la,Segmentum posterius mediale dextrum hepatis (VIII),Segmentum posterius mediale dextrum hepatis,parantez
+3077,en,Posterior medial segment of liver (VIII),Posterior medial segment of liver,parantez
+3079,la,Segmentum anterius laterale dextrum hepatis (VI),Segmentum anterius laterale dextrum hepatis,parantez
+3079,en,Anterior lateral segment of liver (VI),Anterior lateral segment of liver,parantez
+3080,la,Segmentum posterius laterale dextrum hepatis (VII),Segmentum posterius laterale dextrum hepatis,parantez
+3080,en,Posterior lateral segment of liver (VII),Posterior lateral segment of liver,parantez
+3239,la,Bronchus segmentalis apicalis pulmonis dextri (BI),Bronchus segmentalis apicalis pulmonis dextri,parantez
+3239,en,Apical segmental bronchus of right lung (BI),Apical segmental bronchus of right lung,parantez
+3240,la,Bronchus segmentalis posterior pulmonis dextri (BII),Bronchus segmentalis posterior pulmonis dextri,parantez
+3240,en,Posterior segmental bronchus of right lung (BII),Posterior segmental bronchus of right lung,parantez
+3241,la,Bronchus segmentalis anterior pulmonis dextri (BIII),Bronchus segmentalis anterior pulmonis dextri,parantez
+3241,en,Anterior segmental bronchus of right lung (BIII),Anterior segmental bronchus of right lung,parantez
+3244,la,Bronchus segmentalis lateralis pulmonis dextri (BIV),Bronchus segmentalis lateralis pulmonis dextri,parantez
+3244,en,Lateral segmental bronchus of right lung (BIV),Lateral segmental bronchus of right lung,parantez
+3245,la,Bronchus segmentalis medialis pulmonis dextri (BV),Bronchus segmentalis medialis pulmonis dextri,parantez
+3245,en,Medial segmental bronchus of right lung (BV),Medial segmental bronchus of right lung,parantez
+3247,la,Bronchus segmentalis superior pulmonis dextri (BVI),Bronchus segmentalis superior pulmonis dextri,parantez
+3247,en,Superior segmental bronchus of right lung (BVI),Superior segmental bronchus of right lung,parantez
+3248,la,Bronchus segmentalis basalis med. pulmonis dextri (BVII),Bronchus segmentalis basalis medialis pulmonis dextri,yazim
+3248,en,Medial basal segmental bronchus of right lung (BVII),Medial basal segmental bronchus of right lung,parantez
+3249,la,Bronchus segmentalis basalis ant. pulmonis dextri (BVIII),Bronchus segmentalis basalis anterior pulmonis dextri,yazim
+3249,en,Anterior basal segmental bronchus of right lung (BVIII),Anterior basal segmental bronchus of right lung,parantez
+3250,la,Bronchus segmentalis basalis lat. pulmonis dextri (BIX),Bronchus segmentalis basalis lateralis pulmonis dextri,yazim
+3250,en,Lateral basal segmental bronchus of right lung (BIX),Lateral basal segmental bronchus of right lung,parantez
+3251,la,Bronchus segmentalis basalis posterior pulmonis dextri (BX),Bronchus segmentalis basalis posterior pulmonis dextri,parantez
+3251,en,Posterior basal segmental bronchus of right lung (BX),Posterior basal segmental bronchus of right lung,parantez
+3254,la,Bronchus segmentalis apicopost. pulmonis sinistri (BI+BII),Bronchus segmentalis apicoposterior pulmonis sinistri,yazim
+3254,en,Apicoposterior segmental bronchus of left lung (BI+BII),Apicoposterior segmental bronchus of left lung,parantez
+3255,la,Bronchus segmentalis anterior pulmonis sinistri (BIII),Bronchus segmentalis anterior pulmonis sinistri,parantez
+3255,en,Anterior segmental bronchus of left lung (BIII),Anterior segmental bronchus of left lung,parantez
+3256,la,Bronchus segm. lingularis sup. pulmonis sinistri (BIV),Bronchus segmentalis lingularis superior pulmonis sinistri,yazim
+3256,en,Superior lingular segmental bronchus of left lung (BIV),Superior lingular segmental bronchus of left lung,parantez
+3257,la,Bronchus segmentalis lingularis inf. pulmonis sinistri (BV),Bronchus segmentalis lingularis inferior pulmonis sinistri,yazim
+3257,en,Inferior lingular segmental bronchus of left lung (BV),Inferior lingular segmental bronchus of left lung,parantez
+3259,la,Bronchus segmentalis superior pulmonis sinistri(bvi),Bronchus segmentalis superior pulmonis sinistri,parantez
+3259,en,Superior segmental bronchus of left lung (BVI),Superior segmental bronchus of left lung,parantez
+3260,la,Bronchus segmentalis basalis med. pulmonis sinistri (BVII),Bronchus segmentalis basalis medialis pulmonis sinistri,yazim
+3260,en,Medial basal segmental bronchus of left lung (BVII),Medial basal segmental bronchus of left lung,parantez
+3261,la,(Bronchus segmentalis basalis anteromed. pulmonis sinistri),(Bronchus segmentalis basalis anteromedialis pulmonis sinistri),yazim
+3262,la,Bronchus segmentalis basalis ant. pulmonis sinistri (BVIII),Bronchus segmentalis basalis anterior pulmonis sinistri,yazim
+3262,en,Anterior basal segmental bronchus of left lung (BVIII),Anterior basal segmental bronchus of left lung,parantez
+3263,la,Bronchus segmentalis basalis lat. pulmonis sinistri (BIX),Bronchus segmentalis basalis lateralis pulmonis sinistri,yazim
+3263,en,Lateral basal segmental bronchus of left lung (BIX),Lateral basal segmental bronchus of left lung,parantez
+3264,la,Bronchus segmentalis basalis posterior pulmonis sinistri (BX),Bronchus segmentalis basalis posterior pulmonis sinistri,parantez
+3264,en,Posterior basal segmental bronchus of left lung (BX),Posterior basal segmental bronchus of left lung,parantez
+3757,la,Omentum maius,Omentum majus,yazim
 3995,la,Valvula coronaria dextra aortae,Valvula coronaria dextra,yazim
 3996,la,Valvula coronaria sinistra aortae,Valvula coronaria sinistra,yazim
 3997,la,Valvula noncoronaria valvae aortae,Valvula noncoronaria,yazim

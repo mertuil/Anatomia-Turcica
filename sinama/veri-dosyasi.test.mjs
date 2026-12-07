@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
 import { ara, aramaDizini } from '../site/js/arama.js';
-import { ALT_KATMAN_AYRIKSILARI, agKatmanlari, gerekenModeller, ilkDurum, katmanlariKur } from '../site/js/katman.js';
+import { ALT_KATMANLAR, ALT_KATMAN_AYRIKSILARI, agKatmanlari, gerekenModeller, ilkDurum, katmanlariKur } from '../site/js/katman.js';
 import { dizinKur, kapsananAglar, quizAdaylari, yapiAdi, yapilariBirlestir } from '../site/js/veri.js';
 import { ILK_YUKLEME_SINIRI, dosyaListesi, ilkYukleme, tumDenetimler, veriOku } from '../veri-hatti/dogrula.mjs';
 import { semaDogrula } from '../veri-hatti/sema-dogrula.mjs';
@@ -206,9 +206,78 @@ test('sinir: beyin, omurilik ve sinirler modelleriyle yayında; özel malzemeli 
   assert.deepEqual(kapsananAglar(medianus, d.cocuklar, 'sag'), [`${medianus.id}_sag`]);
 });
 
+test('iç organlar ve duyu organları: yapılar modelleriyle yayında; ticari olmayan lisanslı parçalar ayrı dosyada', () => {
+  const d = dizinKur(yapilar, false);
+  const dosyalar = {
+    solunum: ['solunum'], sindirim: ['sindirim'], urogenital: ['urogenital', 'bobrek-nc'], endokrin: ['endokrin'], duyu: ['duyu', 'ic-kulak-nc'],
+  };
+  for (const [sistem, izinli] of Object.entries(dosyalar)) {
+    const kayitlar = temel.filter((y) => y.sistem === sistem);
+    assert.ok(kayitlar.filter((y) => y.model).length >= 7, sistem);
+    for (const y of kayitlar) {
+      assert.ok(d.kimlikten.has(y.id), `${y.id} yayın görünümünde yok`);
+      if (y.model) assert.ok(izinli.includes(y.model.dosya), `${y.id}: ${y.model.dosya}`);
+      assert.notEqual(y.tur, 'diger', `${y.id}: türü belirlenmemiş`);
+    }
+  }
+  // Ticari olmayan lisanslı parçalar (54. karar): böbrek ve pelvis renalis, iç kulak.
+  const ncDosyasi = (/** @type {number} */ ta2) => temel.find((y) => y.ta2 === ta2)?.model?.dosya;
+  assert.deepEqual([3358, 3384].map(ncDosyasi), ['bobrek-nc', 'bobrek-nc']);
+  assert.deepEqual([6942, 6964].map(ncDosyasi), ['ic-kulak-nc', 'ic-kulak-nc']);
+  assert.deepEqual(temel.filter((y) => y.model?.dosya.endsWith('-nc')).map((y) => y.ta2).sort(), [3358, 3384, 6942, 6964]);
+  // Bronşlar dallanan hava yollarıdır: ana bronş seçilince yalnız kendisi gelir, başlık bütün ağacı kapsar.
+  const anaBrons = /** @type {any} */ (d.gorunur.find((y) => y.ta2 === 3252));
+  assert.equal(anaBrons?.tur, 'hava-yolu');
+  assert.deepEqual(kapsananAglar(anaBrons, d.cocuklar), [anaBrons.id]);
+  const bronslar = /** @type {any} */ (d.gorunur.find((y) => y.ta2 === 3226));
+  assert.ok(kapsananAglar(bronslar, d.cocuklar).length >= 25);
+  // Gırtlak orta hatta tek bir organdır; kaynakta iskelet ve eklem koleksiyonlarında duran
+  // kıkırdakları ve bağları onun altındadır.
+  const larynx = /** @type {any} */ (d.gorunur.find((y) => y.ta2 === 3184));
+  assert.equal(larynx?.taraf, 'tek');
+  const girtlakAglari = kapsananAglar(larynx, d.cocuklar);
+  assert.ok(girtlakAglari.includes('cartilago_thyreoidea') && girtlakAglari.includes('ligamentum_cricothyreoideum_medianum'));
+  // Kaynakta yerinden başka bir başlığın altında duran parçalar TA2'deki yerinde.
+  const ust = (/** @type {number} */ ta2) => temel.find((y) => y.ta2 === ta2)?.ust;
+  assert.equal(ust(2976), 'intestinum_crassum');
+  assert.equal(ust(2781), 'palatum_molle');
+  assert.equal(ust(3384), 'ren');
+  assert.equal(ust(3322), 'systema_respiratorium');
+  // Kaynakta yalnız erkek genital organları vardır; başlığı TA2'deki ♂ işaretini taşır.
+  assert.equal(temel.find((y) => y.ta2 === 3574)?.cinsiyet, 'erkek');
+  // Göz küresinin ön ve arka segmenti kaynakta bölge hacmidir; ağları alınmaz, kayıtları
+  // modelsizdir ve alt yapılarını kapsar.
+  for (const [ta2, alt] of /** @type {const} */ ([[6790, 'camera_anterior_bulbi_oculi_sag'], [6806, 'corpus_vitreum_sag']])) {
+    const segment = /** @type {any} */ (d.gorunur.find((y) => y.ta2 === ta2));
+    assert.equal(segment?.model, undefined, `${ta2}: kendi ağı yok`);
+    assert.ok(kapsananAglar(segment, d.cocuklar).includes(alt), `${ta2}: ${alt} ağını kapsar`);
+  }
+});
+
 test('katmanlar: her ağ tek bir alt katmandadır; ilk açılışta yalnız ilk modeller gerekir', () => {
   const katmanlar = katmanlariKur(temel);
-  assert.deepEqual(katmanlar.map((k) => k.sistem), ['iskelet', 'eklem', 'kas', 'dolasim', 'lenf', 'sinir']);
+  assert.deepEqual(katmanlar.map((k) => k.sistem), ['iskelet', 'eklem', 'kas', 'dolasim', 'lenf', 'sinir', 'solunum', 'sindirim', 'urogenital', 'endokrin', 'duyu']);
+  // İç organlar ve duyu organları: alt katmanlar tür ya da kaynak ağaçtaki bölümle (göz, kulak) ayrılır.
+  const altlari = (/** @type {string} */ s) => katmanlar.find((k) => k.sistem === s)?.altlar.map((a) => a.id);
+  assert.deepEqual(altlari('solunum'), ['solunum/organ', 'solunum/kikirdak', 'solunum/plevra']);
+  assert.deepEqual(altlari('sindirim'), ['sindirim/kanal', 'sindirim/bez', 'sindirim/segment', 'sindirim/periton']);
+  // Karaciğer segmentleri ayrı alt katmandadır; açılınca karaciğerin bütün ağının yerini alır.
+  const segmentler = katmanlar.find((k) => k.sistem === 'sindirim')?.altlar.find((a) => a.id === 'sindirim/segment');
+  assert.equal(segmentler?.aglar.length, 8);
+  assert.deepEqual(segmentler?.yerine, ['hepar']);
+  assert.ok(katmanlar.find((k) => k.sistem === 'sindirim')?.altlar.find((a) => a.id === 'sindirim/bez')?.aglar.includes('hepar'));
+  assert.deepEqual(altlari('urogenital'), ['urogenital/idrar', 'urogenital/genital']);
+  assert.deepEqual(altlari('endokrin'), ['endokrin/diger']);
+  assert.deepEqual(altlari('duyu'), ['duyu/goz', 'duyu/kulak']);
+  const idrar = katmanlar.find((k) => k.sistem === 'urogenital')?.altlar.find((a) => a.id === 'urogenital/idrar');
+  assert.deepEqual([...(idrar?.modeller ?? [])].sort(), ['bobrek-nc', 'urogenital']);
+  const kulak = katmanlar.find((k) => k.sistem === 'duyu')?.altlar.find((a) => a.id === 'duyu/kulak');
+  assert.deepEqual([...(kulak?.modeller ?? [])].sort(), ['duyu', 'ic-kulak-nc']);
+  // "altinda" ve "yerine" koşullarındaki kimlikler veride var; "yerine" yapılarının ağı var.
+  for (const [sistem, altlar] of Object.entries(ALT_KATMANLAR)) {
+    for (const k of altlar.flatMap((a) => a.altinda ?? [])) assert.ok(temel.some((y) => y.id === k && y.sistem === sistem), `${sistem}: ${k} kaydı yok`);
+    for (const k of altlar.flatMap((a) => a.yerine ?? [])) assert.ok(temel.some((y) => y.id === k && y.sistem === sistem && y.model), `${sistem}: ${k} kaydı ya da ağı yok`);
+  }
   // Sinir: beyin ve omurilik (iki model dosyası), sinirler, zarlar. Zarlar beyni örter, kapalı gelir.
   const sinir = katmanlar.find((k) => k.sistem === 'sinir');
   assert.deepEqual(sinir?.altlar.map((a) => a.id), ['sinir/merkez', 'sinir/sinir', 'sinir/zar']);
@@ -238,8 +307,9 @@ test('katmanlar: her ağ tek bir alt katmandadır; ilk açılışta yalnız ilk 
   assert.deepEqual([...ilk.acik], ['iskelet']);
   assert.deepEqual(gerekenModeller(katmanlar, ilk).sort(), [...AYAR.ilkModeller].sort());
   // Fasyalar kasları örter, bursalar altlarında kalır: kas katmanı açıldığında ikisi kapalı gelir.
-  // Beyin ve omurilik zarları da sinir katmanı açıldığında kapalı gelir.
-  assert.deepEqual([...ilk.altKapali].sort(), ['kas/bursa', 'kas/fasya', 'sinir/zar']);
+  // Beyin ve omurilik zarları, plevra, periton ve karaciğer segmentleri de kendi sistemleri
+  // açıldığında kapalı gelir.
+  assert.deepEqual([...ilk.altKapali].sort(), ['kas/bursa', 'kas/fasya', 'sindirim/periton', 'sindirim/segment', 'sinir/zar', 'solunum/plevra']);
   for (const [id, alt] of Object.entries(ALT_KATMAN_AYRIKSILARI)) {
     const y = temel.find((k) => k.id === id);
     assert.ok(y?.model, `${id}: ayrıksı listesindeki yapı veride yok ya da modeli yok`);

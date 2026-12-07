@@ -27,7 +27,8 @@
 //
 // Kural dosyası:
 //   sistem, model       Kayıtların sistemi ve varsayılan model dosyası
-//   koleksiyon          Z-Anatomy'deki üst koleksiyonun adının başı ("4:")
+//   koleksiyon          Z-Anatomy'deki üst koleksiyonun adının başı ("4:"); birden çok koleksiyon
+//                       gerekiyorsa liste (["8:", "1:"])
 //   kokler              Yalnız bu başlıkların altı alınır (boşsa koleksiyonun tamamı)
 //   disKokler           Bu başlıkların altı alınmaz
 //   ustKok              Ağacın tepesindeki kaydın üstü (başka bir tablodaki kimlik); isteğe bağlı
@@ -61,10 +62,12 @@
 //                       bölümleri) modellenmiş yapının kendi kaydı. Kayıt yoksa modelsiz olarak, ilk
 //                       alt kaydın yerinde ve onun üstüne (ust verilmişse o TA2 kimlikli kayda) bağlı
 //                       açılır; sayılan alt kayıtlar ve verilen kalıbın kayıtları ona bağlanır. Kayıt
-//                       zaten varsa (bir nesneyle açılmışsa) alt kayıtlar ona bağlanır; ust verilmişse
-//                       kaydın kendisi de o kayda taşınır, tur değişmez. Liste sırayla işlenir (iç içe
-//                       yapılarda önce içteki yazılır). Parçaları iki yanda ayrı modellenmişse kayıt
-//                       çift yapıdır (başlıktan açılan modelsiz yapılarda da böyle)
+//                       zaten varsa (bir nesneyle ya da başlıktan açılmışsa) alt kayıtlar ona bağlanır;
+//                       ust verilmişse kaydın kendisi de o kayda taşınır, tur değişmez. Yalnız ta2 ve ust
+//                       verilirse var olan kayıt taşınır (kaynakta TA2'deki yerinden başka bir başlığın
+//                       altında duran yapı). Liste sırayla işlenir (iç içe yapılarda önce içteki yazılır).
+//                       Parçaları iki yanda ayrı modellenmişse kayıt çift yapıdır (başlıktan açılan
+//                       modelsiz yapılarda da böyle)
 //
 // Çıktılar Z-Anatomy'den türetilir ve CC BY-SA 4.0 ile paylaşılır.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -84,7 +87,7 @@ const ESLEME_BASLIKLARI = ['z_anatomy_adi', 'islem', 'yapi_id', 'taraf', 'z_anat
  * @typedef {{ ad: string, tur: string, ust: string | null, koleksiyonlar: string[], ucgen: number, malzemeler: (string | null)[] }} Nesne
  * @typedef {{ ta2?: number[], la?: string, en?: string, malzeme?: string | string[], yalnizMalzeme?: string[], ustTur?: string | string[],
  *             nesne?: string, altinda?: string | string[], tur: string, sistem?: string, model?: string }} TurKurali
- * @typedef {{ sistem: string, model: string, koleksiyon: string, kokler?: string[], disKokler?: string[], ustKok?: string,
+ * @typedef {{ sistem: string, model: string, koleksiyon: string | string[], kokler?: string[], disKokler?: string[], ustKok?: string,
  *             grupTuru?: TurKurali[], tur: TurKurali[], bolge?: Record<string, string>,
  *             esle?: Record<string, { ta2: number, not?: string }>, disarida?: Record<string, string>,
  *             kimlik?: Record<string, string>, tekYapi?: string[], ortaHat?: number[], yanAdi?: Record<string, string>,
@@ -131,7 +134,8 @@ function ayir(ad) {
 }
 
 const adindan = new Map(nesneler.map((n) => [n.ad, n]));
-const icinde = nesneler.filter((n) => n.koleksiyonlar.some((k) => k.startsWith(kural.koleksiyon)));
+const koleksiyonOnekleri = [kural.koleksiyon].flat();
+const icinde = nesneler.filter((n) => n.koleksiyonlar.some((k) => koleksiyonOnekleri.some((on) => k.startsWith(on))));
 
 // ---------------------------------------------------------------------------
 // 1) Düğümler: başlıklar (".g") ve anatomik nesneler (sağ ve sol tek düğümde)
@@ -495,13 +499,14 @@ for (const u of kural.ustYapi ?? []) {
   }
   // Tablodaki sırayla: yeni kayıt ilk alt kaydın yerinde açılır.
   const altlar = [...sayilan, ...kaliptan].sort((a, b) => yapiSatirlari.indexOf(/** @type {any} */ (a)) - yapiSatirlari.indexOf(/** @type {any} */ (b)));
-  if (!altlar.length) {
+  let ustKimlik = ta2denKimlik.get(u.ta2);
+  // Alt kayıt sayılmamışsa kural yalnız var olan kaydı taşır (ust verilmiş olmalı).
+  if (!altlar.length && !(ustKimlik && u.ust !== undefined)) {
     hatalar.push(`ustYapi ${u.ta2}: alt kayıt verilmemiş`);
     continue;
   }
-  const ilk = /** @type {Record<string, string>} */ (altlar[0]);
-  let ustKimlik = ta2denKimlik.get(u.ta2);
   if (!ustKimlik) {
+    const ilk = /** @type {Record<string, string>} */ (altlar[0]);
     const la = latince(u.ta2);
     if (!la) {
       hatalar.push(`ustYapi ${u.ta2}: Latince ad yok`);
@@ -527,6 +532,10 @@ for (const u of kural.ustYapi ?? []) {
     const kayit = yapiSatirlari.find((y) => y.id === ustKimlik);
     if (ust === undefined || !kayit) {
       hatalar.push(`ustYapi ${u.ta2}: üst kayıt bulunamadı (${u.ust})`);
+      continue;
+    }
+    if (ustZincirinde(ust, kayit.id)) {
+      hatalar.push(`ustYapi ${u.ta2}: ${u.ust} kaydı bu kaydın altında; taşıma döngü kurar`);
       continue;
     }
     kayit.ust = ust;

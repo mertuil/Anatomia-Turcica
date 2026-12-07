@@ -155,6 +155,12 @@ TANINMAYAN = set()
 # Bu nesnelerin bütün yüzleri malzemeye bakılmadan bu sınıfın rengini alır.
 MALZEME_DUZELTMESI = {
     "Hypoglossal nerve (XII)": "sinir",  # kaynakta "Bone-4" malzemesi taşır
+    # Hipofizin iki lobu ve epifiz kaynakta beyin çekirdeklerinin malzemesini ("Nucleus") taşır.
+    "Adenohypophysis": "bez",
+    "Neurohypophysis": "bez",
+    "Pineal gland": "bez",
+    # Zonula lifleri kaynakta kas malzemesi taşır; merceği asan bağ lifleridir.
+    "Zonular fibres": "bag",
 }
 DUZELTILEN = set()
 

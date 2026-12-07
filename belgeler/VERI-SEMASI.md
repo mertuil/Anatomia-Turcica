@@ -55,21 +55,23 @@ Dosya elle düzenlenmez; `npm run uret` ile `veri-hatti/yapilar/*.csv` tablolar�
 | `dis` | Diş |
 | `eklem` | Eklem. Ağı çoğunlukla eklem kapsülüdür, çünkü TA2'de bu eklemlerin kapsülü için ayrı terim yoktur; Symphysis pubica gibi eklemlerde ağ eklemin kendisidir |
 | `bag` | Bağ |
-| `zar` | Kemikler arası zarlar ile interkostal ve obturator zarları (Membrana interossea antebrachii); sinir sisteminde beyin ve omurilik zarları (Falx cerebri, Dura spinalis) ve TA2'de pia mater'in altında sayılan Plexus chorioideus |
+| `zar` | Kemikler arası zarlar ile interkostal ve obturator zarları (Membrana interossea antebrachii); sinir sisteminde beyin ve omurilik zarları (Falx cerebri, Dura spinalis) ve TA2'de pia mater'in altında sayılan Plexus chorioideus; iç organlarda plevra, periton yapıları (Omentum majus), gırtlağın zarları ve Membrana tympanica |
 | `kas`, `kas-bolumu` | Kas; kasın ayrı modellenmiş bölümü ya da başı (Caput longum musculi bicipitis brachii) |
 | `tendon` | Tendon, aponevroz (Galea aponeurotica) |
 | `fasya` | Fasya |
 | `bursa`, `tendon-kilifi` | Bursa; tendon kılıfı |
 | `arter`, `ven`, `sinir` | Arter, ven, sinir. Dallanan türlerdir: alt kayıtları damarın ya da sinirin parçası değil, dallarıdır (`KARARLAR.md`, 109 ve 123. kararlar) |
+| `hava-yolu` | Trakea ve bronşlar. Dallanan türdür: bir bronşun altındaki lob ve segment bronşları ayrı yapıdır (`KARARLAR.md`, 132. karar) |
 | `lenf` | Lenf düğümü ya da adı olan düğüm öbeği (Nodi axillares) |
-| `organ`, `organ-bolumu` | Organ (Cor, Splen, Encephalon); organın ayrı modellenmiş bölümü (kalbin odacıkları ve kapak yaprakçıkları, timusun lobları, beynin ve omuriliğin bölümleri) |
-| `bez`, `bolge` | Sonraki sistemler için ayrılmış |
+| `organ`, `organ-bolumu` | Organ (Cor, Splen, Encephalon, Hepar, Ren); organın ayrı modellenmiş bölümü (kalbin odacıkları ve kapak yaprakçıkları, timusun lobları, beynin ve omuriliğin bölümleri, akciğer lobları, karaciğer segmentleri, göz küresinin katmanları) |
+| `bez` | Bez (tükürük bezleri, prostat, endokrin bezler, Glandula lacrimalis) |
+| `bolge` | Sonraki sistemler için ayrılmış |
 | `grup` | Modeli olmayan üst başlık (Costae verae, Musculi capitis) |
 | `diger` | Başka türe oturmayan yapı (Nucleus pulposus, Corpus adiposum infrapatellare); arayüzde "Yapı" |
 
 **Modeli olmayan kayıtlar.** İki türlüdür. `grup`, birkaç yapıyı bir araya toplayan üst başlıktır. Öbürü kendi türünü taşıyan bütün bir yapıdır: yapının kendisi kaynakta tek ağ olarak yoktur, parçaları ayrı modellenmiştir (Musculus biceps brachii ve iki başı; Discus intervertebralis ve seviye seviye diskler). İkisinde de kayıt seçilince altındaki modelli kayıtların hepsi birlikte vurgulanır. Kartta `grup` için yapı sayısı, bütün yapı için bölüm sayısı yazar; aramada "Grup" rozeti yalnız `grup` kayıtlarında görünür.
 
-**Katmanlar türden türer.** Katman panelindeki sistemler `sistem` alanından, alt katmanlar `tur` alanından çıkar; veride ayrı bir katman alanı yoktur (`site/js/katman.js`, `ALT_KATMANLAR`):
+**Katmanlar türden türer.** Katman panelindeki sistemler `sistem` alanından, alt katmanlar `tur` alanından ya da kaydın hangi kaydın altında durduğundan (`ust` zinciri) çıkar; veride ayrı bir katman alanı yoktur (`site/js/katman.js`, `ALT_KATMANLAR`). "altında" sütunu, kaydın kendisinin ya da üst kayıtlarından birinin o kayıt olması gerektiğini söyler. Bir kayda iki tanım uyarsa dar olan kazanır: önce tür ve "altında" koşulunu birlikte taşıyan, sonra yalnız "altında" koşullu, en son yalnız türe bakan tanım (`KARARLAR.md`, 134. karar). "Yerine" yazan alt katman açıkken o kaydın ağı çizilmez (135. karar):
 
 | Sistem | Alt katman | Türler | Sistem açılınca |
 |---|---|---|---|
@@ -90,8 +92,19 @@ Dosya elle düzenlenmez; `npm run uret` ile `veri-hatti/yapilar/*.csv` tablolar�
 | Sinir sistemi | Beyin ve omurilik | `organ`, `organ-bolumu` | açık |
 | Sinir sistemi | Sinirler | `sinir` | açık |
 | Sinir sistemi | Beyin ve omurilik zarları | `zar` | kapalı |
+| Solunum | Hava yolları ve akciğerler | `organ`, `organ-bolumu`, `hava-yolu` | açık |
+| Solunum | Kıkırdaklar, eklemler ve bağlar | `kikirdak`, `eklem`, `bag`, `zar` | açık |
+| Solunum | Plevra | altında: `pleura` | kapalı |
+| Sindirim | Ağız, yutak ve sindirim kanalı | `organ`, `organ-bolumu`, `bez` | açık |
+| Sindirim | Karaciğer, safra yolları ve pankreas | altında: `hepar`, `vesica_biliaris`, `ductus_biliares_extrahepatici`, `pancreas` | açık |
+| Sindirim | Karaciğer segmentleri | `organ-bolumu`, altında: `hepar`; yerine: `hepar` | kapalı |
+| Sindirim | Periton | altında: `cavitas_abdominopelvica` | kapalı |
+| Ürogenital | İdrar organları | altında: `systema_urinarium` | açık |
+| Ürogenital | Genital organlar | altında: `systemata_genitalia` | açık |
+| Duyu organları | Göz | altında: `oculus` | açık |
+| Duyu organları | Kulak | altında: `auris` | açık |
 
-Tabloda olmayan bir tür, sisteminin "Diğer" alt katmanına düşer (eklemlerde `diger` türündeki iki yapı). Birkaç fasya, kasın kirişi gibi çalıştığı için türünden ayrılıp kaslarla gösterilir (`ALT_KATMAN_AYRIKSILARI`): Tractus iliotibialis, Linea alba, Ligamentum inguinale, Retinaculum mediale patellae ve Retinaculum laterale patellae. Öbür sistemlerin alt katmanları sistem eklendikçe bu tabloya yazılır.
+Endokrin sistemin alt katmanı yoktur. Tabloda olmayan bir tür, sisteminin "Diğer" alt katmanına düşer (eklemlerde `diger` türündeki iki yapı). Birkaç fasya, kasın kirişi gibi çalıştığı için türünden ayrılıp kaslarla gösterilir (`ALT_KATMAN_AYRIKSILARI`): Tractus iliotibialis, Linea alba, Ligamentum inguinale, Retinaculum mediale patellae ve Retinaculum laterale patellae. Öbür sistemlerin alt katmanları sistem eklendikçe bu tabloya yazılır.
 
 ## adlar.json
 

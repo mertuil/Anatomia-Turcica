@@ -23,7 +23,7 @@ Sıra, her adımın sonunda sayfada görülür bir yenilik olacak biçimdedir:
 2. **Sistemler tek tek eklenir:** kaslar; eklemler ve bağlar; arterler ve venler; sinirler; lenfatikler; solunum, sindirim, ürogenital, endokrin ve duyu organları. Katman paneli ikinci sistemle birlikte gelir. Her sistem eklendiğinde sayfa gösterilir.
 3. **Keşif araçları:** sistem ve bölge sahneleri, aramadan yapı ekleme, karşılaştırma, sahnedeki yapıların listesi, sahne quizi, açık ve koyu görünüm, hata bildirme.
 
-**Durum (7 Aralık 2026):** 1. adım bitti. 2. adımda kaslar, eklemler ve bağlar, dolaşım, lenf sistemi ve sinir sistemi (beyin dahil) eklendi; katman paneli kaslarla birlikte geldi. Sırada iç organlar ve duyu organları var. Keşif araçlarından aramadan yapı ekleme ve sahne quizi kuruldu.
+**Durum (7 Aralık 2026):** 1. ve 2. adımlar bitti. 2. adımda kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin dahil), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; katman paneli kaslarla birlikte geldi. Kaynakta modeli olmayan yapılar eksiktir (`KARARLAR.md`, açık karar 38). Sırada 3. adım, keşif araçları var; bunlardan aramadan yapı ekleme ve sahne quizi kuruldu.
 
 Faz şu durumda bitmiş sayılır:
 

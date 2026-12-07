@@ -1,0 +1,45 @@
+{
+  "aciklama": "Sindirim sistemi ve karın-pelvis boşluğunun periton yapıları (Z-Anatomy koleksiyonu \"8: Visceral systems\"). Ağız başlığı Z-Anatomy tablosunda genel anatomi bölümündeki terimle (119) eşleşir; sindirim sistemindeki terime (2774) bağlandı. Kaynakta kardeş duran parçalar TA2'deki yerlerine taşındı: uvula yumuşak damağa, tükürük bezlerinin kanalları ve aksesuvar parotis bezi kendi bezlerine, apendiks (kaynakta kolonun altında) kalın bağırsağa.",
+  "sistem": "sindirim",
+  "model": "sindirim",
+  "koleksiyon": "8:",
+  "kokler": ["Digestive system", "Abdominopelvic cavity"],
+  "esle": {
+    "Mouth": { "ta2": 2774, "not": "Z-Anatomy tablosunda Mouth adı genel anatomi bölümündeki terimle (119) eşleşir; sindirim sistemindeki ağız 2774" }
+  },
+  "grupTuru": [
+    { "ta2": [2855, 2933, 2963], "tur": "organ" },
+    { "ta2": [2981], "tur": "organ-bolumu" }
+  ],
+  "tur": [
+    { "altinda": "Peritoneal structures", "tur": "zar" },
+    { "ta2": [2800, 2806, 2807, 2810], "tur": "bez" },
+    { "ta2": [2781, 2805, 2811], "tur": "organ-bolumu" },
+    { "altinda": "Taeniae coli", "tur": "organ-bolumu" },
+    { "ustTur": ["organ", "organ-bolumu"], "tur": "organ-bolumu" },
+    { "tur": "organ" }
+  ],
+  "ustYapi": [
+    { "ta2": 2781, "ust": 2780 },
+    { "ta2": 2805, "ust": 2800 },
+    { "ta2": 2806, "ust": 2800 },
+    { "ta2": 2811, "ust": 2810 },
+    { "ta2": 2976, "ust": 2963 }
+  ],
+  "bolge": {
+    "2774": "bas",
+    "2810": "boyun",
+    "2855": "boyun",
+    "2862": "bas",
+    "2887": "govde/gogus",
+    "2901": "govde/karin",
+    "2933": "govde/karin",
+    "2963": "govde/karin",
+    "2987": "govde/pelvis",
+    "3023": "govde/karin",
+    "3081": "govde/karin",
+    "3091": "govde/karin",
+    "3114": "govde/karin",
+    "3699": "govde/karin"
+  }
+}

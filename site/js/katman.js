@@ -7,8 +7,17 @@
 
 /**
  * @typedef {import('./veri.js').TemelYapi} TemelYapi
- * @typedef {{ id: string, turler: string[], varsayilan?: boolean }} AltTanim
- * @typedef {{ id: string, sistem: string, alt: string, aglar: string[], modeller: string[], yapiSayisi: number, varsayilan: boolean }} AltKatman
+ * @typedef {{ id: string, turler?: string[], altinda?: string[], varsayilan?: boolean, yerine?: string[] }} AltTanim
+ *   turler: kaydın türü bunlardan biri olmalı. altinda: kaydın kendisi ya da üst kayıtlarından
+ *   biri bu kimliklerden biri olmalı (göz ve kulak gibi, türün ayırmadığı bölümler). İkisi
+ *   birlikte verilmişse ikisi de sağlanmalı. Dar tanım önce denenir: önce iki koşulu birlikte
+ *   taşıyanlar, sonra yalnız altinda koşullular, en son yalnız türe bakanlar; her öbekte tanım
+ *   sırası geçerlidir. Paneldeki sıra tanım sırasıdır.
+ *   yerine: alt katman açıkken çizilmeyen yapıların kimlikleri. Alt katmanın yapıları bunların
+ *   bölümleridir ve aynı yeri kaplar; ikisi birlikte çizilirse yüzeyler iç içe geçer ve tıklama
+ *   hangisini seçeceğini bilemez (karaciğer segmentleri karaciğerin bütün ağının yerini alır).
+ * @typedef {{ id: string, sistem: string, alt: string, aglar: string[], modeller: string[], yapiSayisi: number, varsayilan: boolean, yerine: string[] }} AltKatman
+ *   yerine: alt katman açıkken çizilmeyen ağlar (tanımdaki yapıların ağları)
  * @typedef {{ sistem: string, altlar: AltKatman[], modeller: string[], yapiSayisi: number }} Katman
  * @typedef {{ acik: Set<string>, altKapali: Set<string>, opaklik: Map<string, number> }} KatmanDurumu
  *   acik: açık sistemler; altKapali: kapatılmış alt katmanların kimlikleri ("kas/fasya");
@@ -69,6 +78,29 @@ export const ALT_KATMANLAR = Object.freeze({
     { id: 'sinir', turler: ['sinir'] },
     { id: 'zar', turler: ['zar'], varsayilan: false },
   ],
+  // Gırtlak ve burun kıkırdakları gırtlağın eklemleri, bağları ve zarlarıyla birliktedir;
+  // plevra akciğerleri örter, kapalı gelir.
+  solunum: [
+    { id: 'organ', turler: ['organ', 'organ-bolumu', 'hava-yolu'] },
+    { id: 'kikirdak', turler: ['kikirdak', 'eklem', 'bag', 'zar'] },
+    { id: 'plevra', altinda: ['pleura'], varsayilan: false },
+  ],
+  // Karaciğer segmentleri karaciğerin bütün ağıyla aynı yeri kaplar: kapalı gelir, açılınca
+  // bütün ağın yerini alır. Periton (büyük omentum) bağırsakları örter, kapalı gelir.
+  sindirim: [
+    { id: 'kanal', turler: ['organ', 'organ-bolumu', 'bez'] },
+    { id: 'bez', altinda: ['hepar', 'vesica_biliaris', 'ductus_biliares_extrahepatici', 'pancreas'] },
+    { id: 'segment', turler: ['organ-bolumu'], altinda: ['hepar'], varsayilan: false, yerine: ['hepar'] },
+    { id: 'periton', altinda: ['cavitas_abdominopelvica'], varsayilan: false },
+  ],
+  urogenital: [
+    { id: 'idrar', altinda: ['systema_urinarium'] },
+    { id: 'genital', altinda: ['systemata_genitalia'] },
+  ],
+  duyu: [
+    { id: 'goz', altinda: ['oculus'] },
+    { id: 'kulak', altinda: ['auris'] },
+  ],
 });
 
 /**
@@ -86,13 +118,30 @@ export const ALT_KATMAN_AYRIKSILARI = Object.freeze({
 });
 
 /**
- * Kaydın alt katman kimliği ("kas/fasya").
- * @param {{ id: string, sistem: string, tur: string }} yapi
+ * Kaydın kendisinin ve üst kayıtlarının kimlikleri.
+ * @param {{ id: string, ust?: string | null }} yapi
+ * @param {ReadonlyMap<string, { ust?: string | null }>} kayitlar
  */
-export function altKatmanKimligi(yapi) {
+function soyKimlikleri(yapi, kayitlar) {
+  const soy = new Set([yapi.id]);
+  for (let ust = yapi.ust; ust && !soy.has(ust); ust = kayitlar.get(ust)?.ust) soy.add(ust);
+  return soy;
+}
+
+/**
+ * Kaydın alt katman kimliği ("kas/fasya").
+ * @param {{ id: string, sistem: string, tur: string, ust?: string | null }} yapi
+ * @param {ReadonlyMap<string, { ust?: string | null }>} [kayitlar] Kimlikten kayda; "altinda"
+ *   koşulu kaydın üst zincirini bunun üzerinden izler
+ */
+export function altKatmanKimligi(yapi, kayitlar = new Map()) {
   const ayriksi = ALT_KATMAN_AYRIKSILARI[yapi.id];
   if (ayriksi) return ayriksi;
-  const tanim = (ALT_KATMANLAR[yapi.sistem] ?? []).find((a) => a.turler.includes(yapi.tur));
+  const tanimlar = ALT_KATMANLAR[yapi.sistem] ?? [];
+  const soy = tanimlar.some((t) => t.altinda) ? soyKimlikleri(yapi, kayitlar) : new Set();
+  const uyar = (/** @type {AltTanim} */ t) => (!t.turler || t.turler.includes(yapi.tur)) && (!t.altinda || t.altinda.some((k) => soy.has(k)));
+  const darlik = (/** @type {AltTanim} */ t) => (t.altinda ? 2 : 0) + (t.turler ? 1 : 0);
+  const tanim = [...tanimlar].sort((a, b) => darlik(b) - darlik(a)).find(uyar);
   return `${yapi.sistem}/${tanim?.id ?? OBUR_ALT}`;
 }
 
@@ -105,19 +154,24 @@ export function altKatmanKimligi(yapi) {
 export function katmanlariKur(temel) {
   /** @type {Map<string, AltKatman>} */
   const altlar = new Map();
+  const kayitlar = new Map(temel.map((y) => [y.id, y]));
   for (const y of temel) {
     if (!y.model || !y.model.aglar.length) continue;
-    const id = altKatmanKimligi(y);
+    const id = altKatmanKimligi(y, kayitlar);
     const [sistem, alt] = id.split('/');
     let a = altlar.get(id);
     if (!a) {
       const tanim = (ALT_KATMANLAR[sistem] ?? []).find((t) => t.id === alt);
-      a = { id, sistem, alt, aglar: [], modeller: [], yapiSayisi: 0, varsayilan: tanim?.varsayilan !== false };
+      a = { id, sistem, alt, aglar: [], modeller: [], yapiSayisi: 0, varsayilan: tanim?.varsayilan !== false, yerine: [] };
       altlar.set(id, a);
     }
     a.aglar.push(...y.model.aglar);
     a.yapiSayisi++;
     if (!a.modeller.includes(y.model.dosya)) a.modeller.push(y.model.dosya);
+  }
+  for (const a of altlar.values()) {
+    const tanim = (ALT_KATMANLAR[a.sistem] ?? []).find((t) => t.id === a.alt);
+    for (const id of tanim?.yerine ?? []) a.yerine.push(...(kayitlar.get(id)?.model?.aglar ?? []));
   }
   const sira = (/** @type {string} */ s) => (SISTEM_SIRASI.includes(s) ? SISTEM_SIRASI.indexOf(s) : SISTEM_SIRASI.length);
   const sistemler = [...new Set([...altlar.values()].map((a) => a.sistem))].sort((a, b) => sira(a) - sira(b) || a.localeCompare(b));
@@ -185,8 +239,8 @@ export function gerekenModeller(katmanlar, durum) {
 }
 
 /**
- * Katmanı kapalı olduğu için çizilmeyen ağlar. Tek tek eklenmiş ağlar (aramadan
- * seçilen yapı) katmanı kapalı olsa da çizilir.
+ * Katmanı kapalı olduğu için ya da yerini açık bir alt katman aldığı için (yerine)
+ * çizilmeyen ağlar. Tek tek eklenmiş ağlar (aramadan seçilen yapı) yine de çizilir.
  * @param {Katman[]} katmanlar
  * @param {KatmanDurumu} durum
  * @param {ReadonlySet<string>} [ekli]
@@ -197,8 +251,8 @@ export function kapaliAglar(katmanlar, durum, ekli = new Set()) {
   const kapali = new Set();
   for (const k of katmanlar) {
     for (const a of k.altlar) {
-      if (altAcik(a, durum)) continue;
-      for (const ag of a.aglar) if (!ekli.has(ag)) kapali.add(ag);
+      const cizilmeyen = altAcik(a, durum) ? a.yerine : a.aglar;
+      for (const ag of cizilmeyen) if (!ekli.has(ag)) kapali.add(ag);
     }
   }
   return kapali;
