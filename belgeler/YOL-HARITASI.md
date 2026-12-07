@@ -23,7 +23,7 @@ Sıra, her adımın sonunda sayfada görülür bir yenilik olacak biçimdedir:
 2. **Sistemler tek tek eklenir:** kaslar; eklemler ve bağlar; arterler ve venler; sinirler; lenfatikler; solunum, sindirim, ürogenital, endokrin ve duyu organları. Katman paneli ikinci sistemle birlikte gelir. Her sistem eklendiğinde sayfa gösterilir.
 3. **Keşif araçları:** sistem ve bölge sahneleri, aramadan yapı ekleme, karşılaştırma, sahnedeki yapıların listesi, sahne quizi, açık ve koyu görünüm, hata bildirme.
 
-**Durum (7 Aralık 2026):** Üç adım da bitti; 2. faz bitti ve yayın sahibinin onayını bekliyor. 2. adımda kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin dahil), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; katman paneli kaslarla birlikte geldi. Kaynakta modeli olmayan yapılar eksiktir (`KARARLAR.md`, açık karar 38). 3. adımda sistem ve bölge sahneleri, iki yapıyı karşılaştırma, sahnedeki yapıların listesi, açık ve koyu görünüm ve hata bildirme yolu kuruldu (`KARARLAR.md`, 141-151); aramadan yapı ekleme ve sahne quizi 2. adımda gelmişti. Aşağıdaki ölçütler sağlanıyor: telefonda ilk açılış 4,44 MB (sınır 5 MB); bütün modeller birlikte 23,78 MB, en büyük dosya ayrıntılı kas modeli (5,78 MB), yani `YAYIN.md` bütçesinin içinde. Sırada 3. faz, kartlar ve kas ayrıntısı var.
+**Durum (7 Aralık 2026):** Üç adım da bitti; 2. faz bitti ve yayın sahibinin onayını bekliyor. 2. adımda kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin dahil), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; katman paneli kaslarla birlikte geldi. Kaynakta modeli olmayan yapılar eksiktir (`KARARLAR.md`, açık karar 38). 3. adımda sistem ve bölge sahneleri, iki yapıyı karşılaştırma, sahnedeki yapıların listesi, açık ve koyu görünüm ve hata bildirme yolu kuruldu (`KARARLAR.md`, 141-151); aramadan yapı ekleme ve sahne quizi 2. adımda gelmişti. Aşağıdaki ölçütler sağlanıyor: telefonda ilk açılış 4,44 MB (sınır 5 MB); bütün modeller birlikte 23,78 MB, en büyük dosya ayrıntılı kas modeli (5,78 MB), yani `YAYIN.md` bütçesinin içinde. Sırada 3. faz var; iç sırası aşağıda.
 
 Faz şu durumda bitmiş sayılır:
 
@@ -32,6 +32,25 @@ Faz şu durumda bitmiş sayılır:
 - Telefonda ilk açılış 5 MB sınırının altında kalıyor; öbür sistemler istendiğinde yükleniyor. `YAYIN.md` içindeki boyut bütçesi aşılıyorsa seçenekleriyle sahibine bildirilmiş.
 - Her sistemin adları FIPAT belgesiyle karşılaştırılmış; farklar düzeltme tablosunda (46. karar).
 - Kaynağı ya da lisansı ayrı olan parçalar ayrı model dosyalarında ve atıflarıyla alınmış: beyin parçaları (52 ve 55. kararlar), ticari olmayan lisanslı iç kulak ve böbrek (54. karar). `LISANSLAR.md` 3. bölüm ve "Kaynaklar ve lisans" sayfası buna göre güncel.
+- Sınamalar ve veri doğrulaması geçiyor.
+
+## 3. fazın iç sırası ve bitiş ölçütleri
+
+Sıra, 2. fazdaki gibi her adımın sonunda sayfada görülür bir yenilik olacak biçimdedir (`KARARLAR.md`, 152). Önce kaynak modelde hazır duran ve içerik onayı beklemeyen veriler gelir; kart metinleri sahibinin kaynak ve onay kararlarıyla koşut yürür.
+
+1. **Kas yapışma alanları.** Z-Anatomy'nin `2: Muscular insertions` koleksiyonundaki 705 alan (origo ve insersiyo, sağ ve sol; her biri üzerinde durduğu kemiğe bağlı) ayrı bir model dosyasına alınır ve kas kayıtlarına bağlanır. Kas seçilince origo ve insersiyo alanları kemikte iki ayrı renkle görünür; kemik seçilince ona tutunan kaslar listelenir. Kaynaktaki 167 kas adının 144'ü kas eşleme tablosunda birebir vardır; kalanlar (bölümleriyle modellenmiş kaslar, ortak kirişler, kas grupları) kural dosyasıyla bağlanır.
+2. **Kemik işaretleri.** İskelet koleksiyonundaki 974 etiket ve işaret çizgileri incelenir; TA2 terimi olan işaretler kemik üzerinde noktalar ve kartta liste olarak gösterilir. Latince ve İngilizce adlar TA2 tablosundan gelir ve FIPAT belgesiyle karşılaştırılır (46. karar); Türkçe adlar onay bekler.
+3. **Kart iskeleti.** Kemik, kas, damar, sinir, organ ve diş kartlarının bölümleri kurulur. Veriden çıkan bilgiler hemen görünür: bölge, üst ve alt yapılar, kasın yapışma yerleri, kemiğe tutunan kaslar, kemik işaretleri. Metin bölümleri (özet, innervasyon, fonksiyon, klinik notlar) sahibinin onayladığı metinlerle dolar (49. karar).
+4. **Kas kartlarının içeriği.** Üst ve alt ekstremite kaslarının origo, insersiyo, innervasyon ve fonksiyon bilgisi. Kaynağı sahibinin kararıdır: kas simülatöründeki kayıtlar (aşağıda, fazlar arası notlar) ya da 16. karardaki kitaplardan sayfa gösterilerek yazılacak taslaklar (açık karar 14).
+5. **Öbür kartların içeriği:** kemik (ilk set 17. kararda), damar, sinir, organ ve diş kartları. İçerik işi olduğu için sıraya koşut yürür.
+
+**Durum (7 Aralık 2026):** Faz başladı; 1. adımın kaynağı incelendi (yukarıdaki sayılar envanterden).
+
+Faz şu durumda bitmiş sayılır:
+
+- Üst ve alt ekstremite kasları kartlarıyla görülebiliyor; kartlarda yalnız sahibinin onayladığı metinler var.
+- Kasların yapışma alanları kemik üzerinde görülüyor; en az bir kemiğin işaretleri noktalar ve liste olarak var.
+- Yapışma ve işaret verisi ilk açılışta inmiyor; telefonda ilk açılış 5 MB sınırının altında kalıyor.
 - Sınamalar ve veri doğrulaması geçiyor.
 
 ## Fazlar arası notlar

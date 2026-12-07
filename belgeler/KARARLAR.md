@@ -243,6 +243,12 @@ Geliştirme oturumunun verdiği teknik kararlar (45. karar; sahibi değiştirebi
 150. **Sahnenin adresi.** Sistem sahnesi `#/sahne/sistem/dolasim`, bölge sahnesi `#/sahne/bolge/kol/kemik-kas/sag` biçiminde adrese yazılır; taraf yazılmamışsa iki taraf gösterilir. Adres sahneyi yalnız hiçbir yapı seçili değilken gösterir: bir yapı seçilince yapının adresi gelir, kart kapanınca sahnenin adresi döner. Katman ya da alt katman değişince sahne bozulmuş sayılır ve adres `#/` olur; bölge süzgeci ve etiketi kalır. Saydamlık değişikliği, gizleme ve tek tek ekleme sahneyi bozmaz. Sekmenin başlığı sahnenin adını taşır ("Kol · Sağ · Kemikler ve kaslar").
 151. **Yan paneller ve kısayollar.** Sahneler, katmanlar ve yapı listesi yan paneldir; aynı anda yalnız biri açık durur. 820 pikselden dar ekranda üçü de alttan açılır (86. karar). Kamera, açık panelin ve kartın örttüğü kenarları hesaba katarak yapıyı açık kalan alanın ortasına yerleştirir; bölge etiketi de açık alanın ortasında durur. Yeni kısayollar: S sahneler, L yapı listesi; K, rakamlar ve "/" 84. karardaki gibidir. Esc'nin sırası da 84. karardaki gibidir (menü, yan panel, seçim); karşılaştırma açıksa seçimden önce karşılaştırma biter. *84 ve 86. kararları genişletir.*
 
+### 7 Aralık 2026, 3. fazın başlangıcı
+
+Geliştirme oturumunun verdiği teknik karar (45. karar; sahibi değiştirebilir):
+
+152. **3. fazın iç sırası.** 3. faz (kartlar ve kas ayrıntısı) beş adımla kurulur: kas yapışma alanları, kemik işaretleri, kart iskeleti, kas kartlarının içeriği, öbür kartların içeriği (`YOL-HARITASI.md`). Önce kaynak modelde hazır duran ve sahibinin içerik onayını beklemeyen veriler gelir: yapışma alanları ve işaret noktaları Z-Anatomy'nin model verisidir, adları TA2 tablosundan alınır. Kart metinleri sahibinin kaynak ve onay kararlarıyla koşut yürür (açık karar 14). Yapışma alanları ayrı bir model dosyasında durur ve ilk açılışta inmez.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
