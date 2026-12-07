@@ -5,7 +5,7 @@ Bu dosya `npm run ad-tablosu` ile `site/veri/yapilar.json` ve `site/veri/adlar.j
 **Durum:** 1970 kayıt (1721 yapı, 249 grup başlığı).
 
 - Latince ve İngilizce ad: 1859 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 111 kayıt kalıpla kuruldu.
-- Türkçe ad: 0 onaylı, 175 taslak, 1795 kayıtta henüz yok.
+- Türkçe ad: 0 onaylı, 354 taslak, 1616 kayıtta henüz yok.
 
 ## Neye bakılacak
 
@@ -250,22 +250,22 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 174 | `phalanx_distalis_pedis_5` | Kemik, çift |  | Phalanx distalis digiti V pedis | Distal phalanx of fifth toe | Ayak 5. parmağının distal falanksı |  | kalıp: phalanx-pedis (en yakın terim: TA2 1512 Phalanx distalis pedis) |
 | 175 | `ossa_sesamoidea_pedis` | Kemik, çift | 1514 | Ossa sesamoidea pedis | Sesamoid bones of foot | Ayağın sesamoid kemikleri |  |  |
 
-## Juncturae
+## Eklemler (Juncturae)
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 176 | `juncturae` | Grup | 1515 | Juncturae | Joints |  | LA: Juncturae ossium · EN: Bony joints |  |
-| 177 | `juncturae_cranii` | Grup | 1563 | Juncturae cranii | Joints of skull |  |  |  |
+| 176 | `juncturae` | Grup | 1515 | Juncturae | Joints | Eklemler | LA: Juncturae ossium · EN: Bony joints |  |
+| 177 | `juncturae_cranii` | Grup | 1563 | Juncturae cranii | Joints of skull | Kafatası eklemleri |  |  |
 | 178 | `juncturae_fibrosae_cranii` | Grup | 1564 | Juncturae fibrosae cranii | Cranial fibrous joints |  |  |  |
 | 179 | `syndesmoses_cranii` | Grup | 1565 | Syndesmoses cranii | Cranial syndesmoses |  |  |  |
 | 180 | `ligamentum_pterygospinale` | Bağ, çift | 1566 | Ligamentum pterygospinale | Pterygospinous ligament |  |  |  |
 | 181 | `ligamentum_stylohyoideum` | Bağ, çift | 1567 | Ligamentum stylohyoideum | Stylohyoid ligament |  |  |  |
 | 182 | `ligamentum_sphenomandibulare` | Bağ, çift | 1568 | Ligamentum sphenomandibulare | Sphenomandibular ligament |  |  |  |
 | 183 | `ligamentum_stylomandibulare` | Bağ, çift | 1569 | Ligamentum stylomandibulare | Stylomandibular ligament |  |  |  |
-| 184 | `articulatio_temporomandibularis` | Eklem, çift | 1622 | Articulatio temporomandibularis | Temporomandibular joint |  |  |  |
+| 184 | `articulatio_temporomandibularis` | Eklem, çift | 1622 | Articulatio temporomandibularis | Temporomandibular joint | Çene eklemi | TR: Temporomandibular eklem |  |
 | 185 | `discus_articulationis_temporomandibularis` | Kıkırdak, çift | 1623 | Discus articulationis temporomandibularis | Articular disc of temporomandibular joint |  | LA: Discus articularis temporomandibularis |  |
 | 186 | `ligamentum_temporomandibulare_laterale` | Bağ, çift | 1624 | Ligamentum temporomandibulare laterale | Lateral temporomandibular ligament |  | LA: Ligamentum laterale articulationis temporomandibularis · EN: Lateral ligament of temporomandibular joint |  |
-| 187 | `juncturae_columnae_vertebralis` | Grup | 1670 | Juncturae columnae vertebralis | Joints of vertebral column |  | EN: Vertebral joints |  |
+| 187 | `juncturae_columnae_vertebralis` | Grup | 1670 | Juncturae columnae vertebralis | Joints of vertebral column | Omurga eklemleri | EN: Vertebral joints |  |
 | 188 | `juncturae_fibrosae_columnae_vertebralis` | Grup | 1671 | Juncturae fibrosae columnae vertebralis | Fibrous joints of vertebral column |  |  |  |
 | 189 | `ligamenta_interspinalia` | Bağ | 1674 | Ligamenta interspinalia | Interspinous ligaments |  |  |  |
 | 190 | `ligamenta_flava` | Bağ | 1675 | Ligamenta flava | Ligamenta flava |  |  |  |
@@ -313,7 +313,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 232 | `ligamentum_intraarticulare_capitis_costae` | Bağ, çift | 1723 | Ligamentum intraarticulare capitis costae | Intra-articular ligament of head of rib |  | LA: Ligamentum capitis costae intraarticulare · EN: Intraarticular ligament of head of rib |  |
 | 233 | `articulatio_costotransversaria` | Eklem, çift | 1724 | Articulatio costotransversaria | Costotransverse joint |  |  |  |
 | 234 | `ligamentum_costotransversarium` | Bağ, çift | 1725 | Ligamentum costotransversarium | Costotransverse ligament |  |  |  |
-| 235 | `juncturae_membri_superioris` | Grup | 1737 | Juncturae membri superioris | Joints of upper limb |  |  |  |
+| 235 | `juncturae_membri_superioris` | Grup | 1737 | Juncturae membri superioris | Joints of upper limb | Üst ekstremite eklemleri |  |  |
 | 236 | `juncturae_cinguli_pectoralis` | Grup | 1738 | Juncturae cinguli pectoralis | Joints of pectoral girdle |  | LA: Juncturae cinguli membrorum superiorum · EN: Joints of shoulder girdle |  |
 | 237 | `juncturae_fibrosae_cinguli_pectoralis` | Grup | 1739 | Juncturae fibrosae cinguli pectoralis | Fibrous joints of pectoral girdle |  | LA: Juncturae fibrosae cinguli membrorum superiorum · EN: Fibrous joints of shoulder girdle |  |
 | 238 | `ligamentum_coracoacromiale` | Bağ, çift | 1740 | Ligamentum coracoacromiale | Coraco-acromial ligament |  | EN: Coracoacromial ligament |  |
@@ -338,7 +338,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 257 | `membrana_interossea_antebrachii` | Zar, çift | 1761 | Membrana interossea antebrachii | Interosseous membrane of forearm |  |  |  |
 | 258 | `chorda_obliqua` | Bağ, çift | 1762 | Chorda obliqua | Oblique cord |  |  |  |
 | 259 | `articulationes_partis_liberae_membri_superioris` | Grup | 1763 | Articulationes partis liberae membri superioris | Synovial joints of free upper limb |  | LA: Juncturae synoviales partis liberae membri superioris |  |
-| 260 | `articulatio_glenohumeralis` | Eklem, çift | 1764 | Articulatio glenohumeralis | Glenohumeral joint |  | LA: Articulatio humeri · EN: Shoulder joint |  |
+| 260 | `articulatio_glenohumeralis` | Eklem, çift | 1764 | Articulatio glenohumeralis | Glenohumeral joint | Omuz eklemi | LA: Articulatio humeri · EN: Shoulder joint |  |
 | 261 | `labrum_glenoideum` | Kıkırdak, çift | 1765 | Labrum glenoideum | Glenoid labrum |  | LA: Labrum glenoidale |  |
 | 262 | `ligamenta_glenohumeralia` | Grup | 1766 | Ligamenta glenohumeralia | Glenohumeral ligaments |  | EN: Glenohumeral bands |  |
 | 263 | `ligamentum_glenohumerale_superius` | Bağ, çift | 1767 | Ligamentum glenohumerale superius | Superior glenohumeral ligament |  | EN: Superior glenohumeral band |  |
@@ -346,7 +346,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 265 | `ligamentum_glenohumerale_inferius` | Bağ, çift | 1769 | Ligamentum glenohumerale inferius | Inferior glenohumeral ligament |  | EN: Inferior glenohumeral band |  |
 | 266 | `ligamentum_coracohumerale` | Bağ, çift | 1770 | Ligamentum coracohumerale | Coracohumeral ligament |  |  |  |
 | 267 | `ligamentum_transversum_humeri` | Bağ, çift | 1771 | Ligamentum transversum humeri | Transverse humeral ligament |  |  |  |
-| 268 | `articulatio_cubiti` | Eklem, çift | 1772 | Articulatio cubiti | Elbow joint |  |  |  |
+| 268 | `articulatio_cubiti` | Eklem, çift | 1772 | Articulatio cubiti | Elbow joint | Dirsek eklemi |  |  |
 | 269 | `ligamentum_collaterale_ulnare_cubiti` | Bağ, çift | 1776 | Ligamentum collaterale ulnare cubiti | Ulnar collateral ligament |  |  |  |
 | 270 | `ligamentum_collaterale_radiale_cubiti` | Bağ, çift | 1777 | Ligamentum collaterale radiale cubiti | Radial collateral ligament |  |  |  |
 | 271 | `ligamentum_anulare_radii` | Bağ, çift | 1778 | Ligamentum anulare radii | Annular ligament of radius |  | EN: Anular ligament of radius |  |
@@ -355,7 +355,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 274 | `discus_articulationis_radioulnaris_distalis` | Kıkırdak, çift | 1782 | Discus articulationis radioulnaris distalis | Articular disc of distal radio-ulnar joint |  | LA: Discus articularis radioulnaris · EN: Articular disc of distal radioulnar joint |  |
 | 275 | `ligamentum_radioulnare_dorsale` | Bağ, çift | 1784 | Ligamentum radioulnare dorsale | Dorsal radio-ulnar ligament |  | EN: Dorsal radioulnar ligament |  |
 | 276 | `ligamentum_radioulnare_palmare` | Bağ, çift | 1785 | Ligamentum radioulnare palmare | Palmar radio-ulnar ligament |  | EN: Palmar radioulnar ligament |  |
-| 277 | `articulatio_radiocarpea` | Eklem, çift | 1786 | Articulatio radiocarpea | Radiocarpal joint |  | LA: Articulatio radiocarpalis · EN: Wrist joint |  |
+| 277 | `articulatio_radiocarpea` | Eklem, çift | 1786 | Articulatio radiocarpea | Radiocarpal joint | El bileği eklemi | LA: Articulatio radiocarpalis · EN: Wrist joint |  |
 | 278 | `ligamentum_radiocarpeum_dorsale` | Bağ, çift | 1787 | Ligamentum radiocarpeum dorsale | Dorsal radiocarpal ligament |  | LA: Ligamentum radiocarpale dorsale · EN: Dorsal radiotriquetral ligament |  |
 | 279 | `ligamentum_radioscaphocapitatum` | Bağ, çift | 1789 | Ligamentum radioscaphocapitatum | Radioscaphocapitate ligament |  |  |  |
 | 280 | `ligamentum_radiocapitatum` | Bağ, çift | 1790 | Ligamentum radiocapitatum | Radiocapitate ligament |  |  |  |
@@ -365,7 +365,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 284 | `ligamentum_ulnopisiforme` | Bağ, çift | 1799 | Ligamentum ulnopisiforme | Ulnopisiform ligament |  |  |  |
 | 285 | `ligamentum_collaterale_ulnare_carpi` | Bağ, çift | 1800 | Ligamentum collaterale ulnare carpi | Ulnar collateral ligament of wrist joint |  | EN: Ulnotriquetral ligament |  |
 | 286 | `ligamentum_collaterale_radiale_carpi` | Bağ, çift | 1801 | Ligamentum collaterale radiale carpi | Radial collateral ligament of wrist joint |  |  |  |
-| 287 | `articulationes_manus` | Grup | 1802 | Articulationes manus | Joints of hand |  |  |  |
+| 287 | `articulationes_manus` | Grup | 1802 | Articulationes manus | Joints of hand | El eklemleri |  |  |
 | 288 | `articulationes_intercarpeae` | Eklem, çift | 1803 | Articulationes intercarpeae | Intercarpal joints |  | LA: Articulationes intercarpales; Articulationes carpi · EN: Carpal joints |  |
 | 289 | `ligamentum_ulnocarpeum_dorsale` | Bağ, çift | 1794 | Ligamentum ulnocarpeum dorsale | Dorsal ulnocarpal ligament |  | LA: Ligamentum ulnocarpale dorsale |  |
 | 290 | `ligamentum_radiatum_carpi` | Bağ, çift | 1805 | Ligamentum radiatum carpi | Radiate carpal ligament |  |  |  |
@@ -402,7 +402,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 321 | `articulationes_interphalangeae_distales_manus` | Eklem, çift | 1841 | Articulationes interphalangeae distales manus | Distal interphalangeal joints of hand |  |  |  |
 | 322 | `ligamenta_interphalangea_collateralia_manus` | Bağ, çift | 1843 | Ligamenta interphalangea collateralia manus | Collateral interphalangeal ligaments of hand |  |  |  |
 | 323 | `ligamenta_interphalangea_palmaria` | Bağ, çift | 1844 | Ligamenta interphalangea palmaria | Palmar interphalangeal ligaments |  |  |  |
-| 324 | `juncturae_membri_inferioris` | Grup | 1845 | Juncturae membri inferioris | Joints of lower limb |  |  |  |
+| 324 | `juncturae_membri_inferioris` | Grup | 1845 | Juncturae membri inferioris | Joints of lower limb | Alt ekstremite eklemleri |  |  |
 | 325 | `juncturae_cinguli_pelvici` | Grup | 1846 | Juncturae cinguli pelvici | Joints of pelvic girdle |  | LA: Juncturae cinguli membrorum inferiorum |  |
 | 326 | `juncturae_fibrosae_cinguli_pelvici` | Grup | 1847 | Juncturae fibrosae cinguli pelvici | Fibrous joints of pelvic girdle |  | LA: Juncturae fibrosae cinguli membrorum inferiorum |  |
 | 327 | `membrana_obturatoria` | Zar, çift | 1848 | Membrana obturatoria | Obturator membrane |  |  |  |
@@ -427,7 +427,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 346 | `ligamentum_tibiofibulare_posterius` | Bağ, çift | 1870 | Ligamentum tibiofibulare posterius | Posterior tibiofibular ligament |  |  |  |
 | 347 | `ligamentum_tibiofibulare_transversum` | Bağ, çift | 1871 | Ligamentum tibiofibulare transversum | Transverse tibiofibular ligament |  |  |  |
 | 348 | `articulationes_partis_liberae_membri_inferioris` | Grup | 1872 | Articulationes partis liberae membri inferioris | Synovial joints of free lower limb |  | LA: Juncturae synoviales partis liberae membri inferioris |  |
-| 349 | `articulatio_coxae` | Eklem, çift | 1873 | Articulatio coxae | Hip joint |  | LA: Articulatio coxofemoralis |  |
+| 349 | `articulatio_coxae` | Eklem, çift | 1873 | Articulatio coxae | Hip joint | Kalça eklemi | LA: Articulatio coxofemoralis |  |
 | 350 | `ligamentum_iliofemorale` | Bağ, çift | 1875 | Ligamentum iliofemorale | Iliofemoral ligament |  |  |  |
 | 351 | `pars_transversa_ligamenti_iliofemoralis` | Bağ, çift | 1876 | Pars transversa ligamenti iliofemoralis | Transverse part of iliofemoral ligament |  |  |  |
 | 352 | `pars_descendens_ligamenti_iliofemoralis` | Bağ, çift | 1877 | Pars descendens ligamenti iliofemoralis | Descending part of iliofemoral ligament |  |  |  |
@@ -436,12 +436,12 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 355 | `labrum_acetabuli` | Kıkırdak, çift | 1880 | Labrum acetabuli | Acetabular labrum |  | EN: Glenoid labrum of hip |  |
 | 356 | `ligamentum_transversum_acetabuli` | Bağ, çift | 1881 | Ligamentum transversum acetabuli | Transverse acetabular ligament |  |  |  |
 | 357 | `ligamentum_capitis_femoris` | Bağ, çift | 1882 | Ligamentum capitis femoris | Ligament of head of femur |  | LA: Ligamentum capitis ossis femoris · EN: Ligamentum teres of femur |  |
-| 358 | `articulatio_genus` | Eklem, çift | 1883 | Articulatio genus | Knee joint |  |  |  |
-| 359 | `meniscus_lateralis` | Kıkırdak, çift | 1885 | Meniscus lateralis | Lateral meniscus |  |  |  |
-| 360 | `meniscus_medialis` | Kıkırdak, çift | 1888 | Meniscus medialis | Medial meniscus |  |  |  |
+| 358 | `articulatio_genus` | Eklem, çift | 1883 | Articulatio genus | Knee joint | Diz eklemi |  |  |
+| 359 | `meniscus_lateralis` | Kıkırdak, çift | 1885 | Meniscus lateralis | Lateral meniscus | Lateral menisküs | TR: Dış menisküs |  |
+| 360 | `meniscus_medialis` | Kıkırdak, çift | 1888 | Meniscus medialis | Medial meniscus | Medial menisküs | TR: İç menisküs |  |
 | 361 | `ligamentum_transversum_genus` | Bağ, çift | 1889 | Ligamentum transversum genus | Transverse ligament of knee |  | EN: Transverse genicular ligament |  |
-| 362 | `ligamentum_cruciatum_anterius` | Bağ, çift | 1890 | Ligamentum cruciatum anterius | Anterior cruciate ligament |  |  |  |
-| 363 | `ligamentum_cruciatum_posterius` | Bağ, çift | 1891 | Ligamentum cruciatum posterius | Posterior cruciate ligament |  |  |  |
+| 362 | `ligamentum_cruciatum_anterius` | Bağ, çift | 1890 | Ligamentum cruciatum anterius | Anterior cruciate ligament | Ön çapraz bağ |  |  |
+| 363 | `ligamentum_cruciatum_posterius` | Bağ, çift | 1891 | Ligamentum cruciatum posterius | Posterior cruciate ligament | Arka çapraz bağ |  |  |
 | 364 | `ligamentum_collaterale_fibulare` | Bağ, çift | 1895 | Ligamentum collaterale fibulare | Fibular collateral ligament |  | EN: Lateral collateral ligament of knee |  |
 | 365 | `ligamentum_collaterale_tibiale` | Bağ, çift | 1896 | Ligamentum collaterale tibiale | Tibial collateral ligament |  | EN: Medial collateral ligament of knee |  |
 | 366 | `pars_superficialis_ligamenti_collateralis_tibialis` | Bağ, çift | 1897 | Pars superficialis ligamenti collateralis tibialis | Superficial part of tibial collateral ligament |  | EN: Superficial part of medial collateral ligament of knee |  |
@@ -454,7 +454,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 373 | `articulatio_tibiofibularis` | Eklem, çift | 1909 | Articulatio tibiofibularis | Superior tibiofibular joint |  | LA: Junctura tibiofibularis superior |  |
 | 374 | `ligamentum_anterius_capitis_fibulae` | Bağ, çift | 1910 | Ligamentum anterius capitis fibulae | Anterior ligament of fibular head |  |  |  |
 | 375 | `ligamentum_posterius_capitis_fibulae` | Bağ, çift | 1911 | Ligamentum posterius capitis fibulae | Posterior ligament of fibular head |  |  |  |
-| 376 | `articulatio_talocruralis` | Eklem, çift | 1912 | Articulatio talocruralis | Ankle joint |  |  |  |
+| 376 | `articulatio_talocruralis` | Eklem, çift | 1912 | Articulatio talocruralis | Ankle joint | Ayak bileği eklemi |  |  |
 | 377 | `ligamentum_collaterale_mediale_articulationis_talocruralis` | Bağ, çift | 1913 | Ligamentum collaterale mediale articulationis talocruralis | Medial collateral ligament of ankle |  | LA: Ligamentum deltoideum · EN: Deltoid ligament |  |
 | 378 | `ligamentum_tibionaviculare` | Bağ, çift | 1914 | Ligamentum tibionaviculare | Tibionavicular ligament |  | LA: Pars tibionavicularis · EN: Tibionavicular part |  |
 | 379 | `ligamentum_calcaneotibiale` | Bağ, çift | 1915 | Ligamentum calcaneotibiale | Tibiocalcaneal ligament |  | LA: Pars tibiocalcanea · EN: Tibiocalcaneal part |  |
@@ -463,7 +463,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 382 | `ligamentum_talofibulare_anterius` | Bağ, çift | 1919 | Ligamentum talofibulare anterius | Anterior talofibular ligament |  |  |  |
 | 383 | `ligamentum_talofibulare_posterius` | Bağ, çift | 1920 | Ligamentum talofibulare posterius | Posterior talofibular ligament |  |  |  |
 | 384 | `ligamentum_calcaneofibulare` | Bağ, çift | 1921 | Ligamentum calcaneofibulare | Calcaneofibular ligament |  |  |  |
-| 385 | `articulationes_pedis` | Grup | 1922 | Articulationes pedis | Joints of foot |  |  |  |
+| 385 | `articulationes_pedis` | Grup | 1922 | Articulationes pedis | Joints of foot | Ayak eklemleri |  |  |
 | 386 | `articulationes_intertarseae` | Eklem, çift | 1923 | Articulationes intertarseae | Intertarsal joints |  | LA: Articulationes intertarsales; Articulationes tarsi · EN: Tarsal joints |  |
 | 387 | `ligamentum_talocalcaneum_laterale` | Bağ, çift | 1925 | Ligamentum talocalcaneum laterale | Lateral talocalcaneal ligament |  |  |  |
 | 388 | `ligamentum_talocalcaneum_mediale` | Bağ, çift | 1926 | Ligamentum talocalcaneum mediale | Medial talocalcaneal ligament |  |  |  |
@@ -669,7 +669,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 583 | `musculi_intercostales_interni` | Kas, çift | 2312 | Musculi intercostales interni | Internal intercostal muscles |  |  |  |
 | 584 | `musculi_intercostales_intimi` | Kas, çift | 2313 | Musculi intercostales intimi | Innermost intercostal muscles |  |  |  |
 | 585 | `transversus_thoracis` | Kas, çift | 2315 | Musculus transversus thoracis | Transversus thoracis muscle |  |  |  |
-| 586 | `diaphragma` | Kas | 2327 | Diaphragma | Diaphragm |  | LA: Diaphragma thoracicum · EN: Thoracic diaphragm |  |
+| 586 | `diaphragma` | Kas | 2327 | Diaphragma | Diaphragm | Diyafram | LA: Diaphragma thoracicum · EN: Thoracic diaphragm |  |
 | 587 | `pars_abdominalis_systematis_muscularis` | Grup | 2355 | Pars abdominalis systematis muscularis | Abdominal part of muscular system |  |  |  |
 | 588 | `musculi_abdominis` | Grup | 2356 | Musculi abdominis | Muscles of abdomen |  |  |  |
 | 589 | `rectus_abdominis` | Kas, çift | 2357 | Musculus rectus abdominis | Rectus abdominis muscle |  |  |  |
@@ -971,34 +971,34 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 870 | `aponeurosis_plantaris` | Fasya, çift | 2718 | Aponeurosis plantaris | Plantar aponeurosis |  |  |  |
 | 871 | `ligamentum_metatarseum_transversum_superficiale` | Fasya, çift | 2721 | Ligamentum metatarseum transversum superficiale | Superficial transverse metatarsal ligament |  | LA: Ligamentum metatarsale transversum superficiale |  |
 
-## Cor
+## Kalp (Cor)
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 872 | `cor` | Organ | 3932 | Cor | Heart |  |  |  |
-| 873 | `complexus_valvularis_cordis` | Grup | 3973 | Complexus valvularis cordis | Valvular complex of heart |  |  |  |
-| 874 | `valva_atrioventricularis_dextra` | Organ bölümü | 3982 | Valva atrioventricularis dextra | Right atrioventricular valve |  | LA: Valva tricuspidalis · EN: Tricuspid valve |  |
+| 872 | `cor` | Organ | 3932 | Cor | Heart | Kalp |  |  |
+| 873 | `complexus_valvularis_cordis` | Grup | 3973 | Complexus valvularis cordis | Valvular complex of heart | Kalp kapakları |  |  |
+| 874 | `valva_atrioventricularis_dextra` | Organ bölümü | 3982 | Valva atrioventricularis dextra | Right atrioventricular valve | Triküspit kapak | LA: Valva tricuspidalis · EN: Tricuspid valve · TR: Sağ atriyoventriküler kapak |  |
 | 875 | `cuspis_inferior_valvae_atrioventricularis_dextrae` | Organ bölümü | 3985 | Cuspis inferior valvae atrioventricularis dextrae | Inferior leaflet of right atrioventricular valve |  | LA: Cuspis posterior valvae atrioventricularis dextrae · EN: Posterior leaflet of right atrioventricular valve; Posterior cusp of right atrioventricular valve |  |
 | 876 | `cuspis_septalis_valvae_atrioventricularis_dextrae` | Organ bölümü | 3986 | Cuspis septalis valvae atrioventricularis dextrae | Septal leaflet of right atrioventricular valve |  | EN: Septal cusp of right atrioventricular valve |  |
 | 877 | `cuspis_posterior_valvae_atrioventricularis_sinistrae` | Organ bölümü | 3990 | Cuspis posterior valvae atrioventricularis sinistrae | Posterior leaflet of left atrioventricular valve |  | LA: Cuspis muralis valvae atrioventricularis sinistrae · EN: Mural leaflet of left atrioventricular valve; Posterior cusp of left atrioventricular valve |  |
-| 878 | `valva_atrioventricularis_sinistra` | Grup | 3987 | Valva atrioventricularis sinistra | Left atrioventricular valve |  | LA: Valva mitralis · EN: Mitral valve |  |
-| 879 | `radix_aortae` | Organ bölümü | 3992 | Radix aortae | Root of aorta |  | LA: Bulbus aortae · EN: Aortic bulb |  |
-| 880 | `valva_aortae` | Organ bölümü | 3993 | Valva aortae | Aortic valve |  |  |  |
+| 878 | `valva_atrioventricularis_sinistra` | Grup | 3987 | Valva atrioventricularis sinistra | Left atrioventricular valve | Mitral kapak | LA: Valva mitralis · EN: Mitral valve · TR: Sol atriyoventriküler kapak |  |
+| 879 | `radix_aortae` | Organ bölümü | 3992 | Radix aortae | Root of aorta | Aort kökü | LA: Bulbus aortae · EN: Aortic bulb |  |
+| 880 | `valva_aortae` | Organ bölümü | 3993 | Valva aortae | Aortic valve | Aort kapağı |  |  |
 | 881 | `valvula_coronaria_dextra` | Organ bölümü | 3995 | Valvula coronaria dextra | Right coronary leaflet |  | LA: Valvula semilunaris dextra valvae aortae · EN: Right semilunar leaflet of aortic valve |  |
 | 882 | `valvula_coronaria_sinistra` | Organ bölümü | 3996 | Valvula coronaria sinistra | Left coronary leaflet |  | LA: Valvula semilunaris sinistra valvae aortae · EN: Left semilunar leaflet of aortic valve |  |
 | 883 | `valvula_noncoronaria` | Organ bölümü | 3997 | Valvula noncoronaria | Non-coronary leaflet |  | LA: Valvula semilunaris posterior valvae aortae · EN: Noncoronary leaflet; Posterior semilunar leaflet of aortic valve; Nonadjacent leaflet of aortic valve |  |
 | 884 | `radix_trunci_pulmonalis` | Organ bölümü | 4007 | Radix trunci pulmonalis | Root of pulmonary trunk |  |  |  |
-| 885 | `valva_trunci_pulmonalis` | Organ bölümü | 4008 | Valva trunci pulmonalis | Pulmonary valve |  | EN: Valve of pulmonary trunk |  |
+| 885 | `valva_trunci_pulmonalis` | Organ bölümü | 4008 | Valva trunci pulmonalis | Pulmonary valve | Pulmoner kapak | EN: Valve of pulmonary trunk |  |
 | 886 | `valvula_semilunaris_dextra_valvae_trunci_pulmonalis` | Organ bölümü | 4010 | Valvula semilunaris dextra valvae trunci pulmonalis | Right semilunar leaflet of pulmonary valve |  | LA: Valvula adjacens dextra valvae trunci pulmonalis · EN: Right adjacent leaflet of pulmonary valve; Right semilunar cusp of pulmonary valve |  |
 | 887 | `valvula_semilunaris_sinistra_valvae_trunci_pulmonalis` | Organ bölümü | 4011 | Valvula semilunaris sinistra valvae trunci pulmonalis | Left semilunar leaflet of pulmonary valve |  | LA: Valvula adjacens sinistra valvae trunci pulmonalis · EN: Left adjacent leaflet of pulmonary valve; Left semilunar cusp of pulmonary valve |  |
 | 888 | `valvula_semilunaris_anterior_valvae_trunci_pulmonalis` | Organ bölümü | 4012 | Valvula semilunaris anterior valvae trunci pulmonalis | Anterior semilunar leaflet of pulmonary valve |  | LA: Valvula nonadjacens valvae trunci pulmonalis · EN: Non-adjacent leaflet of pulmonary valve; Anterior semilunar cusp of pulmonary valve |  |
-| 889 | `atrium_dextrum` | Organ bölümü | 4022 | Atrium dextrum | Right atrium |  |  |  |
-| 890 | `ventriculus_dexter` | Organ bölümü | 4038 | Ventriculus dexter | Right ventricle |  |  |  |
+| 889 | `atrium_dextrum` | Organ bölümü | 4022 | Atrium dextrum | Right atrium | Sağ kulakçık | TR: Sağ atriyum |  |
+| 890 | `ventriculus_dexter` | Organ bölümü | 4038 | Ventriculus dexter | Right ventricle | Sağ karıncık | TR: Sağ ventrikül |  |
 | 891 | `papillaris_anterior_ventriculi_dextri` | Organ bölümü | 4044 | Musculus papillaris anterior ventriculi dextri | Anterior papillary muscle of right ventricle |  |  |  |
 | 892 | `papillaris_inferior_ventriculi_dextri` | Organ bölümü | 4045 | Musculus papillaris inferior ventriculi dextri | Inferior papillary muscle of right ventricle |  | LA: Musculus papillaris posterior ventriculi dextri · EN: Posterior papillary muscle of right ventricle |  |
 | 893 | `papillaris_septalis_ventriculi_dextri` | Organ bölümü | 4046 | Musculus papillaris septalis ventriculi dextri | Septal papillary muscle of right ventricle |  |  |  |
-| 894 | `atrium_sinistrum` | Organ bölümü | 4054 | Atrium sinistrum | Left atrium |  |  |  |
-| 895 | `ventriculus_sinister` | Organ bölümü | 4062 | Ventriculus sinister | Left ventricle |  |  |  |
+| 894 | `atrium_sinistrum` | Organ bölümü | 4054 | Atrium sinistrum | Left atrium | Sol kulakçık | TR: Sol atriyum |  |
+| 895 | `ventriculus_sinister` | Organ bölümü | 4062 | Ventriculus sinister | Left ventricle | Sol karıncık | TR: Sol ventrikül |  |
 | 896 | `papillaris_inferior_ventriculi_sinistri` | Organ bölümü | 4068 | Musculus papillaris inferior ventriculi sinistri | Inferior papillary muscle of left ventricle |  | LA: Musculus papillaris posterior ventriculi sinistri · EN: Posterior papillary muscle of left ventricle |  |
 
 ## Arteriae pulmonales
@@ -1041,9 +1041,9 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
 | 927 | `arteriae_cardiacae` | Grup | 4130 | Arteriae cardiacae | Arteries of heart |  | LA: Arteriae cordis · EN: Cardiac arteries |  |
-| 928 | `arteria_coronaria_dextra` | Arter | 4131 | Arteria coronaria dextra | Right coronary artery |  |  |  |
+| 928 | `arteria_coronaria_dextra` | Arter | 4131 | Arteria coronaria dextra | Right coronary artery | Sağ koroner arter |  |  |
 | 929 | `ramus_inferolateralis_dexter_arteriae_coronariae_dextrae` | Arter | 4141 | Ramus inferolateralis dexter arteriae coronariae dextrae | Right inferolateral branch of right coronary artery |  | LA: Ramus posterolateralis dexter arteriae coronariae dextrae · EN: Right posterolateral branch of right coronary artery |  |
-| 930 | `arteria_coronaria_sinistra` | Arter | 4142 | Arteria coronaria sinistra | Left coronary artery |  |  |  |
+| 930 | `arteria_coronaria_sinistra` | Arter | 4142 | Arteria coronaria sinistra | Left coronary artery | Sol koroner arter |  |  |
 | 931 | `arteria_interventricularis_anterior` | Arter | 4143 | Arteria interventricularis anterior | Anterior interventricular artery |  | LA: Ramus interventricularis anterior arteriae coronariae sinistrae · EN: Anterior interventricular branch of left coronary artery |  |
 | 932 | `rami_septales_arteriae_interventricularis_anterioris` | Arter | 4147 | Rami septales arteriae interventricularis anterioris | Septal branches of anterior interventricular artery |  | LA: Rami interventriculares septales arteriae coronariae sinistrae · EN: Interventricular septal branches of left coronary artery |  |
 | 933 | `arteria_circumflexa_cordis` | Arter | 4148 | Arteria circumflexa cordis | Circumflex artery of heart |  | LA: Ramus circumflexus arteriae coronariae sinistrae · EN: Circumflex branch of left coronary artery |  |
@@ -1053,15 +1053,15 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
 | 934 | `arteriae_systemicae` | Grup | 4174 | Arteriae systemicae | Systemic arteries |  |  |  |
-| 935 | `aorta` | Arter, çift | 4175 | Aorta | Aorta |  |  |  |
-| 936 | `aorta_ascendens` | Arter | 4176 | Aorta ascendens | Ascending aorta |  | LA: Pars ascendens aortae |  |
-| 937 | `arcus_aortae` | Arter | 4177 | Arcus aortae | Aortic arch |  | EN: Arch of aorta |  |
+| 935 | `aorta` | Arter, çift | 4175 | Aorta | Aorta | Aort |  |  |
+| 936 | `aorta_ascendens` | Arter | 4176 | Aorta ascendens | Ascending aorta | Çıkan aort | LA: Pars ascendens aortae |  |
+| 937 | `arcus_aortae` | Arter | 4177 | Arcus aortae | Aortic arch | Aort kavsi | EN: Arch of aorta · TR: Aort yayı |  |
 | 938 | `truncus_brachiocephalicus` | Arter | 4179 | Truncus brachiocephalicus | Brachiocephalic trunk |  | EN: Innominate artery |  |
-| 939 | `aorta_thoracica` | Arter | 4186 | Aorta thoracica | Thoracic aorta |  | LA: Pars thoracica aortae · EN: Descending thoracic aorta |  |
+| 939 | `aorta_thoracica` | Arter | 4186 | Aorta thoracica | Thoracic aorta | Torasik aort | LA: Pars thoracica aortae · EN: Descending thoracic aorta |  |
 | 940 | `arteriae_intercostales_posteriores` | Arter, çift | 4191 | Arteriae intercostales posteriores | Posterior intercostal arteries |  |  |  |
 | 941 | `arteriae_phrenicae_superiores` | Arter | 4201 | Arteriae phrenicae superiores | Superior phrenic arteries |  |  |  |
 | 942 | `arteria_subcostalis` | Arter, çift | 4202 | Arteria subcostalis | Subcostal artery |  |  |  |
-| 943 | `aorta_abdominalis` | Arter | 4205 | Aorta abdominalis | Abdominal aorta |  | LA: Pars abdominalis aortae |  |
+| 943 | `aorta_abdominalis` | Arter | 4205 | Aorta abdominalis | Abdominal aorta | Abdominal aort | LA: Pars abdominalis aortae |  |
 | 944 | `arteria_phrenica_inferior` | Arter | 4206 | Arteria phrenica inferior | Inferior phrenic artery |  |  |  |
 | 945 | `arteriae_lumbales` | Arter, çift | 4208 | Arteriae lumbales | Lumbar arteries |  |  |  |
 | 946 | `truncus_coeliacus` | Arter | 4211 | Truncus coeliacus | Coeliac trunk |  | EN: Celiac trunk |  |
@@ -1301,7 +1301,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
 | 1167 | `venae_systemicae` | Grup | 4744 | Venae systemicae | Systemic veins |  |  |  |
-| 1168 | `vena_cava_superior` | Ven | 4745 | Vena cava superior | Superior vena cava |  |  |  |
+| 1168 | `vena_cava_superior` | Ven | 4745 | Vena cava superior | Superior vena cava | Üst ana toplardamar | TR: Superior vena kava |  |
 | 1169 | `vena_azyga` | Ven | 4747 | Vena azyga | Azygos vein |  | LA: Vena azygos |  |
 | 1170 | `vena_intercostalis_superior_dextra` | Ven | 4749 | Vena intercostalis superior dextra | Right superior intercostal vein |  |  |  |
 | 1171 | `vena_phrenica_superior_dextra` | Ven | 4755 | Vena phrenica superior dextra | Right superior phrenic vein |  |  |  |
@@ -1374,7 +1374,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1238 | `venae_digitales_palmares` | Ven, çift | 4987 | Venae digitales palmares | Palmar digital veins |  |  |  |
 | 1239 | `venae_radiales` | Ven, çift | 4988 | Venae radiales | Radial veins |  |  |  |
 | 1240 | `arcus_venosus_palmaris_profundus` | Ven, çift | 4989 | Arcus venosus palmaris profundus | Deep venous palmar arch |  |  |  |
-| 1241 | `vena_cava_inferior` | Ven | 4991 | Vena cava inferior | Inferior vena cava |  |  |  |
+| 1241 | `vena_cava_inferior` | Ven | 4991 | Vena cava inferior | Inferior vena cava | Alt ana toplardamar | TR: İnferior vena kava |  |
 | 1242 | `venae_lumbales` | Ven, çift | 4993 | Venae lumbales | Lumbar veins |  |  |  |
 | 1243 | `vena_renalis_dextra` | Ven | 5000 | Vena renalis dextra | Right renal vein |  |  |  |
 | 1244 | `venae_intrarenales_renis_dextri` | Ven | 5002 | Venae intrarenales renis dextri | Intrarenal veins of right kidney |  |  |  |
@@ -1417,7 +1417,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1281 | `venae_metatarseae_dorsales` | Ven, çift | 5089 | Venae metatarseae dorsales | Dorsal metatarsal veins |  | LA: Venae metatarsales dorsales |  |
 | 1282 | `venae_digitales_dorsales_pedis` | Ven, çift | 5090 | Venae digitales dorsales pedis | Dorsal digital veins of foot |  |  |  |
 | 1283 | `venae_intercapitulares_pedis` | Ven, çift | 5091 | Venae intercapitulares pedis | Intercapitular veins of foot |  |  |  |
-| 1284 | `vena_portae_hepatis` | Ven | 5092 | Vena portae hepatis | Hepatic portal vein |  |  |  |
+| 1284 | `vena_portae_hepatis` | Ven | 5092 | Vena portae hepatis | Hepatic portal vein | Kapı toplardamarı | TR: Portal ven |  |
 | 1285 | `affluentes_venae_portae_hepatis` | Grup | 5106 | Affluentes venae portae hepatis | Tributaries of hepatic portal vein |  |  |  |
 | 1286 | `vena_mesenterica_superior` | Ven | 5113 | Vena mesenterica superior | Superior mesenteric vein |  |  |  |
 | 1287 | `vena_gastroomentalis_dextra` | Ven | 5116 | Vena gastroomentalis dextra | Right gastro-omental vein |  | LA: Vena gastroepiploica dextra · EN: Right gastroomental vein; Right gastroepiploic vein; Right gastro-epiploic vein |  |
@@ -1428,19 +1428,19 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1292 | `vena_mesenterica_inferior` | Ven | 5127 | Vena mesenterica inferior | Inferior mesenteric vein |  |  |  |
 | 1293 | `venae_sigmoideae` | Ven | 5129 | Venae sigmoideae | Sigmoid veins |  |  |  |
 
-## Organa lymphoidea
+## Lenfoid organlar (Organa lymphoidea)
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 1294 | `organa_lymphoidea` | Grup | 5149 | Organa lymphoidea | Lymphoid organs |  | LA: Systema lymphoideum · EN: Lymphoid system |  |
+| 1294 | `organa_lymphoidea` | Grup | 5149 | Organa lymphoidea | Lymphoid organs | Lenfoid organlar | LA: Systema lymphoideum · EN: Lymphoid system |  |
 | 1295 | `organa_lymphoidea_primaria` | Grup | 5150 | Organa lymphoidea primaria | Primary lymphoid organs |  |  |  |
-| 1296 | `thymus` | Organ | 5152 | Thymus | Thymus |  |  |  |
+| 1296 | `thymus` | Organ | 5152 | Thymus | Thymus | Timus |  |  |
 | 1297 | `lobus_thymi` | Organ bölümü, çift | 5153 | Lobus thymi | Lobe of thymus |  |  |  |
 | 1298 | `organa_lymphoidea_secundaria` | Grup | 5158 | Organa lymphoidea secundaria | Secondary lymphoid organs |  |  |  |
-| 1299 | `splen` | Organ | 5159 | Splen | Spleen |  | LA: Lien |  |
-| 1300 | `anulus_lymphoideus_pharyngis` | Grup | 5178 | Anulus lymphoideus pharyngis | Pharyngeal lymphoid ring |  |  |  |
-| 1301 | `tonsilla_palatina` | Organ, çift | 2853 | Tonsilla palatina | Palatine tonsil |  |  |  |
-| 1302 | `nodi_lymphoidei` | Grup | 5191 | Nodi lymphoidei | Lymph nodes |  | LA: Nodi lymphatici; Lymphonodi · EN: Lymphatic nodes |  |
+| 1299 | `splen` | Organ | 5159 | Splen | Spleen | Dalak | LA: Lien |  |
+| 1300 | `anulus_lymphoideus_pharyngis` | Grup | 5178 | Anulus lymphoideus pharyngis | Pharyngeal lymphoid ring | Waldeyer halkası |  |  |
+| 1301 | `tonsilla_palatina` | Organ, çift | 2853 | Tonsilla palatina | Palatine tonsil | Damak bademciği | TR: Bademcik |  |
+| 1302 | `nodi_lymphoidei` | Grup | 5191 | Nodi lymphoidei | Lymph nodes | Lenf düğümleri | LA: Nodi lymphatici; Lymphonodi · EN: Lymphatic nodes · TR: Lenf nodları |  |
 | 1303 | `nodi_lymphoidei_capitis` | Grup | 5198 | Nodi lymphoidei capitis | Lymph nodes of head |  | LA: Nodi lymphatici capitis |  |
 | 1304 | `nodi_occipitales` | Lenf düğümü, çift | 5199 | Nodi occipitales | Occipital nodes |  |  |  |
 | 1305 | `nodi_mastoidei` | Lenf düğümü, çift | 5200 | Nodi mastoidei | Mastoid nodes |  | EN: Postauricular nodes |  |
@@ -1581,13 +1581,13 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1440 | `nodus_tibialis_posterior` | Lenf düğümü, çift | 5361 | Nodus tibialis posterior | Posterior tibial node |  |  |  |
 | 1441 | `nodus_fibularis` | Lenf düğümü, çift | 5362 | Nodus fibularis | Fibular node |  | LA: Nodus peroneus · EN: Peroneal node |  |
 
-## Systema nervosum
+## Sinir sistemi (Systema nervosum)
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 1442 | `systema_nervosum` | Grup | 5363 | Systema nervosum | Nervous system |  |  |  |
-| 1443 | `systema_nervosum_centrale` | Grup | 5364 | Systema nervosum centrale | Central nervous system |  | LA: Pars centralis systematis nervosi |  |
-| 1444 | `meninges` | Grup | 5369 | Meninges | Meninges |  |  |  |
+| 1442 | `systema_nervosum` | Grup | 5363 | Systema nervosum | Nervous system | Sinir sistemi |  |  |
+| 1443 | `systema_nervosum_centrale` | Grup | 5364 | Systema nervosum centrale | Central nervous system | Merkezî sinir sistemi | LA: Pars centralis systematis nervosi |  |
+| 1444 | `meninges` | Grup | 5369 | Meninges | Meninges | Beyin zarları | TR: Meninksler |  |
 | 1445 | `dura` | Grup | 5370 | Dura | Dura |  | LA: Dura mater; Pachymeninx · EN: Dura mater; Pachymeninx |  |
 | 1446 | `dura_cranialis` | Grup | 5371 | Dura cranialis | Cranial dura |  | LA: Dura mater cranialis · EN: Cranial dura mater |  |
 | 1447 | `falx_cerebri` | Zar | 5374 | Falx cerebri | Falx cerebri |  | EN: Cerebral falx |  |
@@ -1597,9 +1597,9 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1451 | `pia` | Grup | 5405 | Pia | Pia |  | LA: Pia mater · EN: Pia mater |  |
 | 1452 | `pia_cranialis` | Grup | 5406 | Pia cranialis | Cranial pia |  | LA: Pia mater cranialis · EN: Cranial pia mater |  |
 | 1453 | `plexus_chorioideus` | Zar, çift | 5409 | Plexus chorioideus | Choroid plexus |  | LA: Plexus choroideus |  |
-| 1454 | `encephalon` | Organ | 5415 | Encephalon | Brain |  |  |  |
+| 1454 | `encephalon` | Organ | 5415 | Encephalon | Brain | Beyin |  |  |
 | 1455 | `cerebrum` | Organ bölümü | 5416 | Cerebrum | Cerebrum |  | LA: Prosencephalon · EN: Forebrain |  |
-| 1456 | `telencephalon` | Organ bölümü | 5430 | Telencephalon | Telencephalon |  |  |  |
+| 1456 | `telencephalon` | Organ bölümü | 5430 | Telencephalon | Telencephalon | Uç beyin | TR: Telensefalon |  |
 | 1457 | `sulci_interlobares` | Grup | 5434 | Sulci interlobares | Interlobar sulci |  |  |  |
 | 1458 | `sulcus_centralis` | Organ bölümü, çift | 5435 | Sulcus centralis | Central sulcus |  |  |  |
 | 1459 | `sulcus_parietooccipitalis` | Organ bölümü, çift | 5437 | Sulcus parietooccipitalis | Parieto-occipital sulcus |  | EN: Parietooccipital sulcus |  |
@@ -1608,7 +1608,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1462 | `sulcus_circularis_insulae` | Organ bölümü, çift | 5444 | Sulcus circularis insulae | Circular sulcus of insula |  |  |  |
 | 1463 | `lobulus_parietalis_inferior` | Organ bölümü, çift | 5471 | Lobulus parietalis inferior | Inferior parietal lobule |  |  |  |
 | 1464 | `ramus_posterior_sulci_lateralis` | Organ bölümü, çift | 5474 | Ramus posterior sulci lateralis | Posterior ramus of lateral sulcus |  |  |  |
-| 1465 | `lobus_frontalis` | Organ bölümü, çift | 5445 | Lobus frontalis | Frontal lobe |  |  |  |
+| 1465 | `lobus_frontalis` | Organ bölümü, çift | 5445 | Lobus frontalis | Frontal lobe | Frontal lob |  |  |
 | 1466 | `polus_frontalis` | Organ bölümü, çift | 5419 | Polus frontalis | Frontal pole |  |  |  |
 | 1467 | `pars_orbitalis_gyri_frontalis_inferioris` | Organ bölümü, çift | 5448 | Pars orbitalis gyri frontalis inferioris | Orbital part of inferior frontal gyrus |  |  |  |
 | 1468 | `ramus_anterior_sulci_lateralis` | Organ bölümü, çift | 5449 | Ramus anterior sulci lateralis | Anterior ramus of lateral sulcus |  |  |  |
@@ -1627,7 +1627,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1481 | `gyri_orbitales` | Organ bölümü, çift | 5464 | Gyri orbitales | Orbital gyri |  |  |  |
 | 1482 | `sulci_orbitales` | Organ bölümü, çift | 5465 | Sulci orbitales | Orbital sulci |  |  |  |
 | 1483 | `lobulus_paracentralis` | Organ bölümü, çift | 5466 | Lobulus paracentralis | Paracentral lobule |  |  |  |
-| 1484 | `lobus_parietalis` | Organ bölümü, çift | 5467 | Lobus parietalis | Parietal lobe |  |  |  |
+| 1484 | `lobus_parietalis` | Organ bölümü, çift | 5467 | Lobus parietalis | Parietal lobe | Parietal lob |  |  |
 | 1485 | `gyrus_postcentralis` | Organ bölümü, çift | 5469 | Gyrus postcentralis | Postcentral gyrus |  |  |  |
 | 1486 | `sulcus_postcentralis` | Organ bölümü, çift | 5470 | Sulcus postcentralis | Postcentral sulcus |  |  |  |
 | 1487 | `gyrus_angularis` | Organ bölümü, çift | 5472 | Gyrus angularis | Angular gyrus |  |  |  |
@@ -1635,7 +1635,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1489 | `sulcus_intraparietalis` | Organ bölümü, çift | 5475 | Sulcus intraparietalis | Intraparietal sulcus |  |  |  |
 | 1490 | `lobulus_parietalis_superior` | Organ bölümü, çift | 5476 | Lobulus parietalis superior | Superior parietal lobule |  |  |  |
 | 1491 | `precuneus` | Organ bölümü, çift | 5479 | Precuneus | Precuneus |  | LA: Praecuneus |  |
-| 1492 | `lobus_occipitalis` | Organ bölümü, çift | 5480 | Lobus occipitalis | Occipital lobe |  |  |  |
+| 1492 | `lobus_occipitalis` | Organ bölümü, çift | 5480 | Lobus occipitalis | Occipital lobe | Oksipital lob |  |  |
 | 1493 | `polus_occipitalis` | Organ bölümü, çift | 5421 | Polus occipitalis | Occipital pole |  |  |  |
 | 1494 | `gyri_occipitales_superiores` | Organ bölümü, çift | 5481 | Gyri occipitales superiores | Superior occipital gyri |  |  |  |
 | 1495 | `gyri_occipitales_laterales` | Organ bölümü, çift | 5482 | Gyri occipitales laterales | Lateral occipital gyri |  |  |  |
@@ -1644,7 +1644,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1498 | `cuneus` | Organ bölümü, çift | 5485 | Cuneus | Cuneus |  |  |  |
 | 1499 | `sulcus_calcarinus` | Organ bölümü, çift | 5486 | Sulcus calcarinus | Calcarine sulcus |  |  |  |
 | 1500 | `gyrus_lingualis` | Organ bölümü, çift | 5487 | Gyrus lingualis | Lingual gyrus |  |  |  |
-| 1501 | `lobus_temporalis` | Organ bölümü, çift | 5488 | Lobus temporalis | Temporal lobe |  |  |  |
+| 1501 | `lobus_temporalis` | Organ bölümü, çift | 5488 | Lobus temporalis | Temporal lobe | Temporal lob |  |  |
 | 1502 | `polus_temporalis` | Organ bölümü, çift | 5420 | Polus temporalis | Temporal pole |  |  |  |
 | 1503 | `gyrus_temporalis_superior` | Organ bölümü, çift | 5489 | Gyrus temporalis superior | Superior temporal gyrus |  |  |  |
 | 1504 | `gyri_temporales_transversi` | Organ bölümü, çift | 5491 | Gyri temporales transversi | Transverse temporal gyri |  |  |  |
@@ -1656,7 +1656,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1510 | `sulcus_occipitotemporalis` | Organ bölümü, çift | 5498 | Sulcus occipitotemporalis | Occipitotemporal sulcus |  |  |  |
 | 1511 | `gyrus_occipitotemporalis_lateralis` | Organ bölümü, çift | 5500 | Gyrus occipitotemporalis lateralis | Lateral occipitotemporal gyrus |  |  |  |
 | 1512 | `gyrus_occipitotemporalis_medialis` | Organ bölümü, çift | 5501 | Gyrus occipitotemporalis medialis | Medial occipitotemporal gyrus |  |  |  |
-| 1513 | `lobus_limbicus` | Organ bölümü, çift | 5507 | Lobus limbicus | Limbic lobe |  |  |  |
+| 1513 | `lobus_limbicus` | Organ bölümü, çift | 5507 | Lobus limbicus | Limbic lobe | Limbik lob |  |  |
 | 1514 | `ramus_marginalis_sulci_cinguli` | Organ bölümü, çift | 5478 | Ramus marginalis sulci cinguli | Marginal branch of cingulate sulcus |  | LA: Sulcus marginalis |  |
 | 1515 | `gyrus_cinguli` | Organ bölümü, çift | 5513 | Gyrus cinguli | Cingulate gyrus |  |  |  |
 | 1516 | `hippocampus` | Organ bölümü, çift | 5518 | Hippocampus | Hippocampus |  | EN: Hippocampal formation |  |
@@ -1677,23 +1677,23 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1531 | `commissura_hippocampi` | Organ bölümü | 5616 | Commissura hippocampi | Hippocampal commissure |  | LA: Commissura fornicis · EN: Commissure of fornix |  |
 | 1532 | `fibrae_projectionis_telencephali` | Grup | 5617 | Fibrae projectionis telencephali | Projection fibres of telencephalon |  | EN: Projection fibers of telencephalon |  |
 | 1533 | `fornix` | Organ bölümü, çift | 5633 | Fornix | Fornix |  |  |  |
-| 1534 | `ventriculus_lateralis` | Organ bölümü, çift | 5639 | Ventriculus lateralis | Lateral ventricle |  |  |  |
+| 1534 | `ventriculus_lateralis` | Organ bölümü, çift | 5639 | Ventriculus lateralis | Lateral ventricle | Lateral ventrikül | TR: Yan ventrikül |  |
 | 1535 | `parietes_ventriculi_lateralis` | Grup | 5646 | Parietes ventriculi lateralis | Walls of lateral ventricle |  |  |  |
 | 1536 | `septum_pellucidum` | Organ bölümü | 5647 | Septum pellucidum | Septum pellucidum |  |  |  |
-| 1537 | `diencephalon` | Organ bölümü | 5661 | Diencephalon | Diencephalon |  |  |  |
+| 1537 | `diencephalon` | Organ bölümü | 5661 | Diencephalon | Diencephalon | Ara beyin | TR: Diensefalon |  |
 | 1538 | `habenula` | Organ bölümü | 5662 | Habenula | Habenula |  |  |  |
 | 1539 | `corpus_geniculatum_laterale` | Organ bölümü, çift | 5666 | Corpus geniculatum laterale | Lateral geniculate body |  |  |  |
 | 1540 | `corpus_geniculatum_mediale` | Organ bölümü, çift | 5667 | Corpus geniculatum mediale | Medial geniculate body |  |  |  |
-| 1541 | `chiasma_opticum` | Organ bölümü, çift | 5668 | Chiasma opticum | Optic chiasm |  | EN: Optic chiasma |  |
+| 1541 | `chiasma_opticum` | Organ bölümü, çift | 5668 | Chiasma opticum | Optic chiasm | Optik kiazma | EN: Optic chiasma |  |
 | 1542 | `tractus_opticus` | Organ bölümü, çift | 5669 | Tractus opticus | Optic tract |  |  |  |
 | 1543 | `corpus_mamillare` | Organ bölümü, çift | 5674 | Corpus mamillare | Mamillary body |  | EN: Mammillary body |  |
-| 1544 | `thalamus` | Organ bölümü, çift | 5678 | Thalamus | Thalamus |  | LA: Thalamus dorsalis · EN: Dorsal thalamus |  |
-| 1545 | `hypothalamus` | Organ bölümü | 5714 | Hypothalamus | Hypothalamus |  |  |  |
+| 1544 | `thalamus` | Organ bölümü, çift | 5678 | Thalamus | Thalamus | Talamus | LA: Thalamus dorsalis · EN: Dorsal thalamus |  |
+| 1545 | `hypothalamus` | Organ bölümü | 5714 | Hypothalamus | Hypothalamus | Hipotalamus |  |  |
 | 1546 | `substantia_alba_diencephali` | Grup | 5746 | Substantia alba diencephali | White matter of diencephalon |  |  |  |
 | 1547 | `stria_medullaris_thalami` | Organ bölümü, çift | 5747 | Stria medullaris thalami | Stria medullaris thalami |  |  |  |
 | 1548 | `commissura_posterior` | Organ bölümü | 5749 | Commissura posterior | Posterior commissure |  |  |  |
-| 1549 | `ventriculus_tertius` | Organ bölümü | 5769 | Ventriculus tertius | Third ventricle |  |  |  |
-| 1550 | `cerebellum` | Organ bölümü | 5788 | Cerebellum | Cerebellum |  |  |  |
+| 1549 | `ventriculus_tertius` | Organ bölümü | 5769 | Ventriculus tertius | Third ventricle | Üçüncü ventrikül |  |  |
+| 1550 | `cerebellum` | Organ bölümü | 5788 | Cerebellum | Cerebellum | Beyincik |  |  |
 | 1551 | `ala_lobuli_centralis` | Organ bölümü, çift | 5805 | Ala lobuli centralis | Wing of central lobule |  |  |  |
 | 1552 | `lobulus_quadrangularis_anterior` | Organ bölümü, çift | 5808 | Lobulus quadrangularis anterior | Anterior quadrangular lobule |  |  |  |
 | 1553 | `lobulus_quadrangularis_posterior` | Organ bölümü, çift | 5811 | Lobulus quadrangularis posterior | Posterior quadrangular lobule |  | LA: Lobulus VI hemisphaerii cerebelli; Lobulus simplex · EN: Lobule VI of cerebellar hemisphere; Simple lobule |  |
@@ -1714,8 +1714,8 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1568 | `nodulus_vermis` | Organ bölümü | 5832 | Nodulus vermis | Nodule of vermis |  | LA: Lobulus X vermis · EN: Lobule X of vermis |  |
 | 1569 | `pedunculus_flocculi` | Organ bölümü, çift | 5844 | Pedunculus flocculi | Peduncle of flocculus |  |  |  |
 | 1570 | `pedunculus_cerebellaris_superior` | Organ bölümü, çift | 5846 | Pedunculus cerebellaris superior | Superior cerebellar peduncle |  |  |  |
-| 1571 | `truncus_encephali` | Organ bölümü | 5856 | Truncus encephali | Brainstem |  | LA: Truncus encephalicus |  |
-| 1572 | `mesencephalon` | Organ bölümü | 5874 | Mesencephalon | Midbrain |  |  |  |
+| 1571 | `truncus_encephali` | Organ bölümü | 5856 | Truncus encephali | Brainstem | Beyin sapı | LA: Truncus encephalicus |  |
+| 1572 | `mesencephalon` | Organ bölümü | 5874 | Mesencephalon | Midbrain | Orta beyin | TR: Mezensefalon |  |
 | 1573 | `fossa_interpeduncularis` | Organ bölümü | 5875 | Fossa interpeduncularis | Interpeduncular fossa |  |  |  |
 | 1574 | `pedunculus_cerebri` | Grup | 5878 | Pedunculus cerebri | Cerebral peduncle |  |  |  |
 | 1575 | `basis_pedunculi` | Organ bölümü, çift | 5879 | Basis pedunculi | Base of peduncle |  | LA: Pars anterior pedunculi cerebri |  |
@@ -1731,15 +1731,15 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1585 | `tectum_mesencephali` | Grup | 5911 | Tectum mesencephali | Tectum of midbrain |  | LA: Lamina tecti; Lamina quadrigemina · EN: Tectal plate; Quadrigeminal plate |  |
 | 1586 | `colliculus_superior` | Organ bölümü, çift | 5912 | Colliculus superior | Superior colliculus |  |  |  |
 | 1587 | `colliculus_inferior` | Organ bölümü, çift | 5916 | Colliculus inferior | Inferior colliculus |  |  |  |
-| 1588 | `pons` | Organ bölümü | 5921 | Pons | Pons |  |  |  |
+| 1588 | `pons` | Organ bölümü | 5921 | Pons | Pons | Pons |  |  |
 | 1589 | `tegmentum_pontis` | Grup | 5929 | Tegmentum pontis | Tegmentum of pons |  | LA: Pars dorsalis pontis · EN: Pontine tegmentum |  |
 | 1590 | `substantia_grisea_tegmenti_pontis` | Grup | 5930 | Substantia grisea tegmenti pontis | Grey matter of pontine tegmentum |  | EN: Gray matter of pontine tegmentum |  |
 | 1591 | `nuclei_vestibulares` | Organ bölümü, çift | 5933 | Nuclei vestibulares | Vestibular nuclei |  |  |  |
 | 1592 | `nucleus_nervi_facialis` | Organ bölümü, çift | 5939 | Nucleus nervi facialis | Motor nucleus of facial nerve |  | EN: Nucleus of facial nerve; Facial nucleus |  |
 | 1593 | `nucleus_nervi_abducentis` | Organ bölümü, çift | 5941 | Nucleus nervi abducentis | Nucleus of abducens nerve |  | EN: Abducens nucleus |  |
 | 1594 | `nucleus_salivatorius_superior` | Organ bölümü, çift | 5942 | Nucleus salivatorius superior | Superior salivatory nucleus |  |  |  |
-| 1595 | `ventriculus_quartus` | Organ bölümü | 5966 | Ventriculus quartus | Fourth ventricle |  |  |  |
-| 1596 | `medulla_oblongata` | Organ bölümü | 5983 | Medulla oblongata | Medulla oblongata |  | LA: Myelencephalon; Bulbus · EN: Myelencephalon; Bulb |  |
+| 1595 | `ventriculus_quartus` | Organ bölümü | 5966 | Ventriculus quartus | Fourth ventricle | Dördüncü ventrikül |  |  |
+| 1596 | `medulla_oblongata` | Organ bölümü | 5983 | Medulla oblongata | Medulla oblongata | Omurilik soğanı | LA: Myelencephalon; Bulbus · EN: Myelencephalon; Bulb |  |
 | 1597 | `pyramis_medullae_oblongatae` | Organ bölümü, çift | 5985 | Pyramis medullae oblongatae | Pyramid of medulla oblongata |  | LA: Pyramis bulbi |  |
 | 1598 | `oliva` | Organ bölümü, çift | 5988 | Oliva | Olive |  |  |  |
 | 1599 | `nucleus_cochlearis_anterior` | Organ bölümü, çift | 6006 | Nucleus cochlearis anterior | Anterior cochlear nucleus |  | EN: Ventral cochlear nucleus |  |
@@ -1748,7 +1748,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1602 | `nucleus_ambiguus` | Organ bölümü, çift | 6011 | Nucleus ambiguus | Nucleus ambiguus |  |  |  |
 | 1603 | `nucleus_posterior_nervi_vagi` | Organ bölümü, çift | 6013 | Nucleus posterior nervi vagi | Posterior nucleus of vagus nerve |  | LA: Nucleus dorsalis nervi vagi; Nucleus vagalis dorsalis · EN: Dorsal nucleus of vagus nerve; Dorsal vagal nucleus |  |
 | 1604 | `nucleus_salivatorius_inferior` | Organ bölümü, çift | 6014 | Nucleus salivatorius inferior | Inferior salivatory nucleus |  |  |  |
-| 1605 | `medulla_spinalis` | Organ | 6049 | Medulla spinalis | Spinal cord |  |  |  |
+| 1605 | `medulla_spinalis` | Organ | 6049 | Medulla spinalis | Spinal cord | Omurilik |  |  |
 | 1606 | `substantia_grisea_medullae_spinalis` | Grup | 6063 | Substantia grisea medullae spinalis | Grey matter of spinal cord |  | LA: Columnae griseae medullae spinalis · EN: Gray matter of spinal cord; Grey columns of spinal cord; Gray columns of spinal cord |  |
 | 1607 | `cornu_posterius_medullae_spinalis` | Organ bölümü | 6064 | Cornu posterius medullae spinalis | Posterior horn of spinal cord |  | LA: Columna grisea posterior · EN: Dorsal horn of spinal cord |  |
 | 1608 | `nucleus_proprius` | Organ bölümü | 6068 | Nucleus proprius | Nucleus proprius |  |  |  |
@@ -1788,9 +1788,9 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1642 | `cauda_equina` | Sinir | 6163 | Cauda equina | Cauda equina |  |  |  |
 | 1643 | `ganglia` | Grup | 6164 | Ganglia | Ganglia |  |  |  |
 | 1644 | `ganglion_spinale` | Sinir, çift | 6167 | Ganglion spinale | Spinal ganglion |  | LA: Ganglion sensorium nervi spinalis · EN: Sensory ganglion of spinal nerve; Dorsal root ganglion |  |
-| 1645 | `nervi_craniales` | Grup | 6178 | Nervi craniales | Cranial nerves |  |  |  |
-| 1646 | `nervus_olfactorius` | Sinir, çift | 6181 | Nervus olfactorius | Olfactory nerve |  | LA: Nervus cranialis I · EN: Cranial nerve I |  |
-| 1647 | `nervus_opticus` | Sinir, çift | 6183 | Nervus opticus | Optic nerve |  | LA: Nervus cranialis II · EN: Cranial nerve II |  |
+| 1645 | `nervi_craniales` | Grup | 6178 | Nervi craniales | Cranial nerves | Kafa çiftleri | TR: Kraniyal sinirler |  |
+| 1646 | `nervus_olfactorius` | Sinir, çift | 6181 | Nervus olfactorius | Olfactory nerve | Koku siniri | LA: Nervus cranialis I · EN: Cranial nerve I |  |
+| 1647 | `nervus_opticus` | Sinir, çift | 6183 | Nervus opticus | Optic nerve | Görme siniri | LA: Nervus cranialis II · EN: Cranial nerve II |  |
 | 1648 | `nervus_oculomotorius` | Sinir, çift | 6187 | Nervus oculomotorius | Oculomotor nerve |  | LA: Nervus cranialis III · EN: Cranial nerve III |  |
 | 1649 | `nervus_trochlearis` | Sinir, çift | 6191 | Nervus trochlearis | Trochlear nerve |  | LA: Nervus cranialis IV · EN: Cranial nerve IV |  |
 | 1650 | `nervus_trigeminus` | Sinir, çift | 6192 | Nervus trigeminus | Trigeminal nerve |  | LA: Nervus cranialis V · EN: Cranial nerve V |  |
@@ -1808,7 +1808,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1662 | `nervus_mylohyoideus` | Sinir, çift | 6275 | Nervus mylohyoideus | Nerve to mylohyoid muscle |  |  |  |
 | 1663 | `nervus_mentalis` | Sinir, çift | 6279 | Nervus mentalis | Mental nerve |  |  |  |
 | 1664 | `nervus_abducens` | Sinir, çift | 6283 | Nervus abducens | Abducens nerve |  | LA: Nervus cranialis VI · EN: Cranial nerve VI; Abducent nerve |  |
-| 1665 | `nervus_facialis` | Sinir, çift | 6284 | Nervus facialis | Facial nerve |  | LA: Nervus cranialis VII · EN: Cranial nerve VII |  |
+| 1665 | `nervus_facialis` | Sinir, çift | 6284 | Nervus facialis | Facial nerve | Yüz siniri | LA: Nervus cranialis VII · EN: Cranial nerve VII |  |
 | 1666 | `chorda_tympani` | Sinir, çift | 6292 | Chorda tympani | Chorda tympani |  |  |  |
 | 1667 | `nervus_vestibulocochlearis` | Sinir, çift | 6307 | Nervus vestibulocochlearis | Vestibulocochlear nerve |  | LA: Nervus cranialis VIII · EN: Cranial nerve VIII |  |
 | 1668 | `nervus_vestibularis` | Sinir, çift | 6308 | Nervus vestibularis | Vestibular nerve |  |  |  |
@@ -1816,7 +1816,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1670 | `nervus_glossopharyngeus` | Sinir, çift | 6320 | Nervus glossopharyngeus | Glossopharyngeal nerve |  | LA: Nervus cranialis IX · EN: Cranial nerve IX |  |
 | 1671 | `nervus_vagus` | Sinir, çift | 6332 | Nervus vagus | Vagus nerve |  | LA: Nervus cranialis X · EN: Cranial nerve X |  |
 | 1672 | `nervus_hypoglossus` | Sinir, çift | 6357 | Nervus hypoglossus | Hypoglossal nerve |  | LA: Nervus cranialis XII · EN: Cranial nerve XII |  |
-| 1673 | `nervi_spinales` | Grup | 6362 | Nervi spinales | Spinal nerves |  |  |  |
+| 1673 | `nervi_spinales` | Grup | 6362 | Nervi spinales | Spinal nerves | Omurilik sinirleri | TR: Spinal sinirler |  |
 | 1674 | `radix_anterior_nervi_spinalis` | Sinir, çift | 6145 | Radix anterior nervi spinalis | Anterior root of spinal nerve |  | LA: Radix motoria nervi spinalis; Radix ventralis nervi spinalis · EN: Motor root of spinal nerve; Ventral root of spinal nerve |  |
 | 1675 | `radix_posterior_nervi_spinalis` | Sinir, çift | 6146 | Radix posterior nervi spinalis | Posterior root of spinal nerve |  | LA: Radix sensoria nervi spinalis; Radix dorsalis nervi spinalis · EN: Sensory root of spinal nerve; Dorsal root of spinal nerve |  |
 | 1676 | `nervi_cervicales` | Grup | 6363 | Nervi cervicales | Cervical nerves |  | LA: Nervi spinales C1-C8 · EN: Spinal nerves C1-C8 |  |
@@ -1911,7 +1911,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1765 | `nervus_pudendalis` | Sinir, çift | 6554 | Nervus pudendalis | Pudendal nerve |  |  |  |
 | 1766 | `radix_anterior_nervi_cutanei_posterioris_femoris` | Sinir, çift | 6564 | Radix anterior nervi cutanei posterioris femoris | Anterior root of posterior femoral cutaneous nerve |  | LA: Radix anterior nervi cutanei femoris posterioris |  |
 | 1767 | `nervus_cutaneus_posterior_femoris` | Sinir, çift | 6566 | Nervus cutaneus posterior femoris | Posterior femoral cutaneous nerve |  | LA: Nervus cutaneus femoris posterior · EN: Posterior cutaneous nerve of thigh |  |
-| 1768 | `nervus_ischiadicus` | Sinir, çift | 6569 | Nervus ischiadicus | Sciatic nerve |  |  |  |
+| 1768 | `nervus_ischiadicus` | Sinir, çift | 6569 | Nervus ischiadicus | Sciatic nerve | Siyatik sinir |  |  |
 | 1769 | `nervus_fibularis_communis` | Sinir, çift | 6571 | Nervus fibularis communis | Common fibular nerve |  | LA: Nervus peroneus communis · EN: Common peroneal nerve |  |
 | 1770 | `ramus_communicans_suralis_nervi_fibularis_communis` | Sinir, çift | 6573 | Ramus communicans suralis nervi fibularis communis | Sural communicating branch of common fibular nerve |  | EN: Sural communicating branch of common peroneal nerve |  |
 | 1771 | `nervus_fibularis_superficialis` | Sinir, çift | 6574 | Nervus fibularis superficialis | Superficial fibular nerve |  | LA: Nervus peroneus superficialis · EN: Superficial peroneal nerve |  |
@@ -1930,24 +1930,24 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1784 | `nervus_plantaris_lateralis` | Sinir, çift | 6593 | Nervus plantaris lateralis | Lateral plantar nerve |  |  |  |
 | 1785 | `rami_digitales_plantares_communes_nervi_plantaris_lateralis` | Sinir, çift | 6595 | Rami digitales plantares communes nervi plantaris lateralis | Common plantar digital branches of lateral plantar nerve |  | LA: Nervi digitales plantares laterales communes · EN: Common lateral plantar digital nerves |  |
 | 1786 | `rami_digitales_plantares_proprii_nervi_plantaris_lateralis` | Sinir, çift | 6596 | Rami digitales plantares proprii nervi plantaris lateralis | Proper plantar digital branches of lateral plantar nerve |  | LA: Nervi digitales plantares laterales proprii · EN: Proper lateral plantar digital nerves |  |
-| 1787 | `divisio_autonomica_systematis_nervosi_peripherici` | Grup | 6600 | Divisio autonomica systematis nervosi peripherici | Autonomic division of peripheral nervous system |  |  |  |
+| 1787 | `divisio_autonomica_systematis_nervosi_peripherici` | Grup | 6600 | Divisio autonomica systematis nervosi peripherici | Autonomic division of peripheral nervous system | Otonom sinir sistemi |  |  |
 | 1788 | `pars_thoracolumbalis_divisionis_autonomicae` | Grup | 6601 | Pars thoracolumbalis divisionis autonomicae | Thoracolumbar part of autonomic division |  | LA: Pars sympathica divisionis autonomicae · EN: Sympathetic part of autonomic division |  |
 | 1789 | `truncus_sympathicus` | Sinir, çift | 6602 | Truncus sympathicus | Sympathetic trunk |  |  |  |
 | 1790 | `ganglia_trunci_sympathici` | Sinir, çift | 6606 | Ganglia trunci sympathici | Ganglia of sympathetic trunk |  |  |  |
 | 1791 | `nervi_sympathici` | Sinir, çift | 6617 | Nervi sympathici | Sympathetic nerves |  |  |  |
 
-## Systema respiratorium
+## Solunum sistemi (Systema respiratorium)
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 1792 | `cartilagines_nasi` | Grup | 939 | Cartilagines nasi | Nasal cartilages |  |  |  |
+| 1792 | `cartilagines_nasi` | Grup | 939 | Cartilagines nasi | Nasal cartilages | Burun kıkırdakları |  |  |
 | 1793 | `cartilago_alaris_major` | Kıkırdak, çift | 940 | Cartilago alaris major | Major alar cartilage |  |  |  |
 | 1794 | `cartilago_septi_nasi` | Kıkırdak | 946 | Cartilago septi nasi | Nasal septal cartilage |  | EN: Septal nasal cartilage |  |
 | 1795 | `processus_lateralis_cartilaginis_septi_nasi` | Kıkırdak, çift | 947 | Processus lateralis cartilaginis septi nasi | Lateral process of nasal septal cartilage |  | EN: Lateral process of septal nasal cartilage |  |
-| 1796 | `cartilagines_laryngis` | Grup | 964 | Cartilagines laryngis | Laryngeal cartilages |  |  |  |
-| 1797 | `cartilago_thyreoidea` | Kıkırdak | 967 | Cartilago thyreoidea | Thyroid cartilage |  | LA: Cartilago thyroidea |  |
-| 1798 | `cartilago_cricoidea` | Kıkırdak | 978 | Cartilago cricoidea | Cricoid cartilage |  |  |  |
-| 1799 | `cartilago_arytenoidea` | Kıkırdak, çift | 983 | Cartilago arytenoidea | Arytenoid cartilage |  |  |  |
+| 1796 | `cartilagines_laryngis` | Grup | 964 | Cartilagines laryngis | Laryngeal cartilages | Gırtlak kıkırdakları |  |  |
+| 1797 | `cartilago_thyreoidea` | Kıkırdak | 967 | Cartilago thyreoidea | Thyroid cartilage | Kalkan kıkırdak | LA: Cartilago thyroidea · TR: Tiroid kıkırdak |  |
+| 1798 | `cartilago_cricoidea` | Kıkırdak | 978 | Cartilago cricoidea | Cricoid cartilage | Yüzük kıkırdak | TR: Krikoid kıkırdak |  |
+| 1799 | `cartilago_arytenoidea` | Kıkırdak, çift | 983 | Cartilago arytenoidea | Arytenoid cartilage | Aritenoid kıkırdak |  |  |
 | 1800 | `cartilago_corniculata` | Kıkırdak, çift | 997 | Cartilago corniculata | Corniculate cartilage |  |  |  |
 | 1801 | `juncturae_laryngis` | Grup | 1649 | Juncturae laryngis | Laryngeal joints |  |  |  |
 | 1802 | `juncturae_fibrosae_laryngis` | Grup | 1650 | Juncturae fibrosae laryngis | Fibrous joints of larynx |  |  |  |
@@ -1960,16 +1960,16 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1809 | `articulationes_laryngis` | Grup | 1664 | Articulationes laryngis | Synovial joints of larynx |  | LA: Juncturae synoviales laryngis |  |
 | 1810 | `articulatio_cricoarytenoidea` | Eklem, çift | 1667 | Articulatio cricoarytenoidea | Crico-arytenoid joint |  | EN: Cricoarytenoid joint |  |
 | 1811 | `ligamentum_cricopharyngeum` | Bağ, çift | 1669 | Ligamentum cricopharyngeum | Cricopharyngeal ligament |  |  |  |
-| 1812 | `pleura` | Zar | 3322 | Pleura | Pleura |  |  |  |
-| 1813 | `systema_respiratorium` | Grup | 3133 | Systema respiratorium | Respiratory system |  |  |  |
-| 1814 | `nasus` | Organ | 3134 | Nasus | Nose |  |  |  |
-| 1815 | `tunica_mucosa_nasi` | Organ bölümü | 3158 | Tunica mucosa nasi | Mucosa of nasal cavity |  | EN: Mucous membrane of nasal cavity; Nasal mucosa |  |
-| 1816 | `larynx` | Organ | 3184 | Larynx | Larynx |  |  |  |
-| 1817 | `epiglottis` | Kıkırdak | 3190 | Epiglottis | Epiglottis |  |  |  |
+| 1812 | `pleura` | Zar | 3322 | Pleura | Pleura | Plevra | TR: Akciğer zarı |  |
+| 1813 | `systema_respiratorium` | Grup | 3133 | Systema respiratorium | Respiratory system | Solunum sistemi |  |  |
+| 1814 | `nasus` | Organ | 3134 | Nasus | Nose | Burun |  |  |
+| 1815 | `tunica_mucosa_nasi` | Organ bölümü | 3158 | Tunica mucosa nasi | Mucosa of nasal cavity | Burun mukozası | EN: Mucous membrane of nasal cavity; Nasal mucosa |  |
+| 1816 | `larynx` | Organ | 3184 | Larynx | Larynx | Gırtlak | TR: Larinks |  |
+| 1817 | `epiglottis` | Kıkırdak | 3190 | Epiglottis | Epiglottis | Epiglot | TR: Gırtlak kapağı |  |
 | 1818 | `arbor_tracheobronchialis` | Grup | 3212 | Arbor tracheobronchialis | Tracheobronchial tree |  | LA: Arbor bronchialis · EN: Bronchial tree |  |
-| 1819 | `trachea` | Hava yolu | 3213 | Trachea | Trachea |  |  |  |
-| 1820 | `bronchi` | Grup | 3226 | Bronchi | Bronchi |  |  |  |
-| 1821 | `bronchus_principalis_dexter` | Hava yolu | 3237 | Bronchus principalis dexter | Right main bronchus |  |  |  |
+| 1819 | `trachea` | Hava yolu | 3213 | Trachea | Trachea | Soluk borusu | TR: Trakea |  |
+| 1820 | `bronchi` | Grup | 3226 | Bronchi | Bronchi | Bronşlar |  |  |
+| 1821 | `bronchus_principalis_dexter` | Hava yolu | 3237 | Bronchus principalis dexter | Right main bronchus | Sağ ana bronş |  |  |
 | 1822 | `bronchus_lobaris_superior_dexter` | Hava yolu | 3238 | Bronchus lobaris superior dexter | Right superior lobar bronchus |  | LA: Bronchus eparterialis · EN: Eparterial bronchus |  |
 | 1823 | `bronchus_segmentalis_apicalis_pulmonis_dextri` | Hava yolu | 3239 | Bronchus segmentalis apicalis pulmonis dextri | Apical segmental bronchus of right lung |  | LA: Bronchus I pulmonis dextri · EN: Bronchus 1 of right lung; B1 |  |
 | 1824 | `bronchus_segmentalis_posterior_pulmonis_dextri` | Hava yolu | 3240 | Bronchus segmentalis posterior pulmonis dextri | Posterior segmental bronchus of right lung |  | LA: Bronchus II pulmonis dextri · EN: Bronchus 2 of right lung; B2 |  |
@@ -1984,7 +1984,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1833 | `bronchus_segmentalis_basalis_anterior_pulmonis_dextri` | Hava yolu | 3249 | Bronchus segmentalis basalis anterior pulmonis dextri | Anterior basal segmental bronchus of right lung |  | LA: Bronchus VIII pulmonis dextri · EN: Bronchus 8 of right lung; B8 |  |
 | 1834 | `bronchus_segmentalis_basalis_lateralis_pulmonis_dextri` | Hava yolu | 3250 | Bronchus segmentalis basalis lateralis pulmonis dextri | Lateral basal segmental bronchus of right lung |  | LA: Bronchus IX pulmonis dextri · EN: Bronchus 9 of right lung; B9 |  |
 | 1835 | `bronchus_segmentalis_basalis_posterior_pulmonis_dextri` | Hava yolu | 3251 | Bronchus segmentalis basalis posterior pulmonis dextri | Posterior basal segmental bronchus of right lung |  | LA: Bronchus X pulmonis dextri · EN: Bronchus 10 of right lung; B10 |  |
-| 1836 | `bronchus_principalis_sinister` | Hava yolu | 3252 | Bronchus principalis sinister | Left main bronchus |  |  |  |
+| 1836 | `bronchus_principalis_sinister` | Hava yolu | 3252 | Bronchus principalis sinister | Left main bronchus | Sol ana bronş |  |  |
 | 1837 | `bronchus_lobaris_superior_sinister` | Hava yolu | 3253 | Bronchus lobaris superior sinister | Left superior lobar bronchus |  |  |  |
 | 1838 | `bronchus_segmentalis_apicoposterior_pulmonis_sinistri` | Hava yolu | 3254 | Bronchus segmentalis apicoposterior pulmonis sinistri | Apicoposterior segmental bronchus of left lung |  | LA: Bronchus I+II pulmonis sinistri · EN: Bronchus 1+2; B1+2 |  |
 | 1839 | `bronchus_segmentalis_anterior_pulmonis_sinistri` | Hava yolu | 3255 | Bronchus segmentalis anterior pulmonis sinistri | Anterior segmental bronchus of left lung |  | LA: Bronchus III pulmonis sinistri · EN: Bronchus 3 of left lung; B3 |  |
@@ -1997,55 +1997,55 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1846 | `bronchus_segmentalis_basalis_anterior_pulmonis_sinistri` | Hava yolu | 3262 | Bronchus segmentalis basalis anterior pulmonis sinistri | Anterior basal segmental bronchus of left lung |  | LA: Bronchus VIII pulmonis sinistri · EN: Bronchus 8 of left lung; B8 |  |
 | 1847 | `bronchus_segmentalis_basalis_lateralis_pulmonis_sinistri` | Hava yolu | 3263 | Bronchus segmentalis basalis lateralis pulmonis sinistri | Lateral basal segmental bronchus of left lung |  | LA: Bronchus IX pulmonis sinistri · EN: Bronchus 9 of left lung; B9 |  |
 | 1848 | `bronchus_segmentalis_basalis_posterior_pulmonis_sinistri` | Hava yolu | 3264 | Bronchus segmentalis basalis posterior pulmonis sinistri | Posterior basal segmental bronchus of left lung |  | LA: Bronchus X pulmonis sinistri · EN: Bronchus 10 of left lung; B10 |  |
-| 1849 | `pulmones` | Grup | 3265 | Pulmones | Lungs |  |  |  |
-| 1850 | `pulmo_dexter` | Organ | 3283 | Pulmo dexter | Right lung |  |  |  |
-| 1851 | `lobus_superior_pulmonis_dextri` | Organ bölümü | 3284 | Lobus superior pulmonis dextri | Superior lobe of right lung |  | EN: Upper lobe of right lung |  |
-| 1852 | `lobus_medius_pulmonis_dextri` | Organ bölümü | 3289 | Lobus medius pulmonis dextri | Middle lobe of right lung |  |  |  |
-| 1853 | `lobus_inferior_pulmonis_dextri` | Organ bölümü | 3293 | Lobus inferior pulmonis dextri | Inferior lobe of right lung |  | EN: Lower lobe of right lung |  |
-| 1854 | `pulmo_sinister` | Organ | 3299 | Pulmo sinister | Left lung |  |  |  |
-| 1855 | `lobus_superior_pulmonis_sinistri` | Organ bölümü | 3300 | Lobus superior pulmonis sinistri | Superior lobe of left lung |  | EN: Upper lobe of left lung |  |
-| 1856 | `lobus_inferior_pulmonis_sinistri` | Organ bölümü | 3308 | Lobus inferior pulmonis sinistri | Inferior lobe of left lung |  | EN: Lower lobe of left lung |  |
+| 1849 | `pulmones` | Grup | 3265 | Pulmones | Lungs | Akciğerler |  |  |
+| 1850 | `pulmo_dexter` | Organ | 3283 | Pulmo dexter | Right lung | Sağ akciğer |  |  |
+| 1851 | `lobus_superior_pulmonis_dextri` | Organ bölümü | 3284 | Lobus superior pulmonis dextri | Superior lobe of right lung | Sağ akciğer üst lobu | EN: Upper lobe of right lung |  |
+| 1852 | `lobus_medius_pulmonis_dextri` | Organ bölümü | 3289 | Lobus medius pulmonis dextri | Middle lobe of right lung | Sağ akciğer orta lobu |  |  |
+| 1853 | `lobus_inferior_pulmonis_dextri` | Organ bölümü | 3293 | Lobus inferior pulmonis dextri | Inferior lobe of right lung | Sağ akciğer alt lobu | EN: Lower lobe of right lung |  |
+| 1854 | `pulmo_sinister` | Organ | 3299 | Pulmo sinister | Left lung | Sol akciğer |  |  |
+| 1855 | `lobus_superior_pulmonis_sinistri` | Organ bölümü | 3300 | Lobus superior pulmonis sinistri | Superior lobe of left lung | Sol akciğer üst lobu | EN: Upper lobe of left lung |  |
+| 1856 | `lobus_inferior_pulmonis_sinistri` | Organ bölümü | 3308 | Lobus inferior pulmonis sinistri | Inferior lobe of left lung | Sol akciğer alt lobu | EN: Lower lobe of left lung |  |
 
-## Systema digestorium
+## Sindirim sistemi (Systema digestorium)
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 1857 | `systema_digestorium` | Grup | 2773 | Systema digestorium | Digestive system |  | LA: Systema alimentarium · EN: Alimentary system |  |
-| 1858 | `stoma` | Grup | 2774 | Stoma | Mouth |  | LA: Ostium orale; Os |  |
-| 1859 | `palatum_molle` | Organ | 2780 | Palatum molle | Soft palate |  | LA: Velum palatinum |  |
-| 1860 | `uvula_palatina` | Organ bölümü | 2781 | Uvula palatina | Uvula of palate |  |  |  |
-| 1861 | `gingiva` | Organ | 2790 | Gingiva | Gingiva |  | EN: Gum |  |
-| 1862 | `glandulae_salivariae` | Grup | 2798 | Glandulae salivariae | Salivary glands |  | LA: Glandulae oris · EN: Glands of mouth |  |
-| 1863 | `glandulae_salivariae_majores` | Grup | 2799 | Glandulae salivariae majores | Major salivary glands |  |  |  |
-| 1864 | `glandula_parotidea` | Bez, çift | 2800 | Glandula parotidea | Parotid gland |  |  |  |
+| 1857 | `systema_digestorium` | Grup | 2773 | Systema digestorium | Digestive system | Sindirim sistemi | LA: Systema alimentarium · EN: Alimentary system |  |
+| 1858 | `stoma` | Grup | 2774 | Stoma | Mouth | Ağız | LA: Ostium orale; Os |  |
+| 1859 | `palatum_molle` | Organ | 2780 | Palatum molle | Soft palate | Yumuşak damak | LA: Velum palatinum |  |
+| 1860 | `uvula_palatina` | Organ bölümü | 2781 | Uvula palatina | Uvula of palate | Küçük dil | TR: Uvula |  |
+| 1861 | `gingiva` | Organ | 2790 | Gingiva | Gingiva | Diş eti | EN: Gum |  |
+| 1862 | `glandulae_salivariae` | Grup | 2798 | Glandulae salivariae | Salivary glands | Tükürük bezleri | LA: Glandulae oris · EN: Glands of mouth |  |
+| 1863 | `glandulae_salivariae_majores` | Grup | 2799 | Glandulae salivariae majores | Major salivary glands | Büyük tükürük bezleri |  |  |
+| 1864 | `glandula_parotidea` | Bez, çift | 2800 | Glandula parotidea | Parotid gland | Kulak altı tükürük bezi | TR: Parotis bezi |  |
 | 1865 | `ductus_parotideus` | Organ bölümü, çift | 2805 | Ductus parotideus | Parotid duct |  |  |  |
 | 1866 | `glandula_parotidea_accessoria` | Bez, çift | 2806 | Glandula parotidea accessoria | Accessory parotid gland |  | EN: Socia parotidis |  |
-| 1867 | `glandula_sublingualis` | Bez, çift | 2807 | Glandula sublingualis | Sublingual gland |  |  |  |
-| 1868 | `glandula_submandibularis` | Bez, çift | 2810 | Glandula submandibularis | Submandibular gland |  |  |  |
+| 1867 | `glandula_sublingualis` | Bez, çift | 2807 | Glandula sublingualis | Sublingual gland | Dil altı tükürük bezi |  |  |
+| 1868 | `glandula_submandibularis` | Bez, çift | 2810 | Glandula submandibularis | Submandibular gland | Çene altı tükürük bezi |  |  |
 | 1869 | `ductus_submandibularis` | Organ bölümü, çift | 2811 | Ductus submandibularis | Submandibular duct |  | EN: Submaxillary duct |  |
-| 1870 | `lingua` | Organ | 2820 | Lingua | Tongue |  |  |  |
-| 1871 | `pharynx` | Organ | 2855 | Pharynx | Pharynx |  |  |  |
-| 1872 | `pars_nasalis_pharyngis` | Organ bölümü | 2862 | Pars nasalis pharyngis | Nasopharynx |  | LA: Nasopharynx |  |
-| 1873 | `pars_oralis_pharyngis` | Organ bölümü | 2875 | Pars oralis pharyngis | Oropharynx |  | LA: Oropharynx |  |
-| 1874 | `pars_laryngea_pharyngis` | Organ bölümü | 2879 | Pars laryngea pharyngis | Laryngopharynx |  | LA: Laryngopharynx · EN: Hypopharynx |  |
-| 1875 | `canalis_digestorius` | Grup | 2886 | Canalis digestorius | Digestive canal |  | LA: Canalis oesophagogastrointestinalis · EN: Alimentary canal |  |
-| 1876 | `oesophagus` | Organ | 2887 | Oesophagus | Oesophagus |  | EN: Esophagus |  |
-| 1877 | `gaster` | Organ | 2901 | Gaster | Stomach |  |  |  |
-| 1878 | `intestinum_tenue` | Organ | 2933 | Intestinum tenue | Small intestine |  | EN: Small bowel |  |
-| 1879 | `duodenum` | Organ bölümü | 2944 | Duodenum | Duodenum |  |  |  |
+| 1870 | `lingua` | Organ | 2820 | Lingua | Tongue | Dil |  |  |
+| 1871 | `pharynx` | Organ | 2855 | Pharynx | Pharynx | Yutak | TR: Farinks |  |
+| 1872 | `pars_nasalis_pharyngis` | Organ bölümü | 2862 | Pars nasalis pharyngis | Nasopharynx | Nazofarinks | LA: Nasopharynx |  |
+| 1873 | `pars_oralis_pharyngis` | Organ bölümü | 2875 | Pars oralis pharyngis | Oropharynx | Orofarinks | LA: Oropharynx |  |
+| 1874 | `pars_laryngea_pharyngis` | Organ bölümü | 2879 | Pars laryngea pharyngis | Laryngopharynx | Laringofarinks | LA: Laryngopharynx · EN: Hypopharynx · TR: Hipofarinks |  |
+| 1875 | `canalis_digestorius` | Grup | 2886 | Canalis digestorius | Digestive canal | Sindirim kanalı | LA: Canalis oesophagogastrointestinalis · EN: Alimentary canal |  |
+| 1876 | `oesophagus` | Organ | 2887 | Oesophagus | Oesophagus | Yemek borusu | EN: Esophagus · TR: Özofagus |  |
+| 1877 | `gaster` | Organ | 2901 | Gaster | Stomach | Mide |  |  |
+| 1878 | `intestinum_tenue` | Organ | 2933 | Intestinum tenue | Small intestine | İnce bağırsak | EN: Small bowel |  |
+| 1879 | `duodenum` | Organ bölümü | 2944 | Duodenum | Duodenum | Onikiparmak bağırsağı |  |  |
 | 1880 | `jejunum` | Organ bölümü | 2958 | Jejunum | Jejunum |  |  |  |
-| 1881 | `intestinum_crassum` | Organ | 2963 | Intestinum crassum | Large intestine |  | EN: Large bowel |  |
-| 1882 | `colon` | Organ bölümü | 2981 | Colon | Colon |  |  |  |
-| 1883 | `appendix_vermiformis` | Organ bölümü | 2976 | Appendix vermiformis | Vermiform appendix |  | EN: Appendix |  |
-| 1884 | `colon_ascendens` | Organ bölümü | 2982 | Colon ascendens | Ascending colon |  |  |  |
-| 1885 | `colon_transversum` | Organ bölümü | 2984 | Colon transversum | Transverse colon |  |  |  |
-| 1886 | `colon_descendens` | Organ bölümü | 2986 | Colon descendens | Descending colon |  |  |  |
-| 1887 | `colon_sigmoideum` | Organ bölümü | 2987 | Colon sigmoideum | Sigmoid colon |  |  |  |
+| 1881 | `intestinum_crassum` | Organ | 2963 | Intestinum crassum | Large intestine | Kalın bağırsak | EN: Large bowel |  |
+| 1882 | `colon` | Organ bölümü | 2981 | Colon | Colon | Kolon |  |  |
+| 1883 | `appendix_vermiformis` | Organ bölümü | 2976 | Appendix vermiformis | Vermiform appendix | Apendiks | EN: Appendix · TR: Apandis |  |
+| 1884 | `colon_ascendens` | Organ bölümü | 2982 | Colon ascendens | Ascending colon | Çıkan kolon |  |  |
+| 1885 | `colon_transversum` | Organ bölümü | 2984 | Colon transversum | Transverse colon | Transvers kolon |  |  |
+| 1886 | `colon_descendens` | Organ bölümü | 2986 | Colon descendens | Descending colon | İnen kolon |  |  |
+| 1887 | `colon_sigmoideum` | Organ bölümü | 2987 | Colon sigmoideum | Sigmoid colon | Sigmoid kolon |  |  |
 | 1888 | `taeniae_coli` | Grup | 2993 | Taeniae coli | Taeniae coli |  | EN: Teniae coli |  |
 | 1889 | `taenia_mesocolica` | Organ bölümü | 2994 | Taenia mesocolica | Mesocolic taenia |  | EN: Mesocolic tenia |  |
 | 1890 | `taenia_omentalis` | Organ bölümü | 2995 | Taenia omentalis | Omental taenia |  | EN: Omental tenia |  |
 | 1891 | `taenia_libera` | Organ bölümü | 2996 | Taenia libera | Free taenia |  | EN: Free tenia |  |
-| 1892 | `hepar` | Organ | 3023 | Hepar | Liver |  |  |  |
+| 1892 | `hepar` | Organ | 3023 | Hepar | Liver | Karaciğer |  |  |
 | 1893 | `segmentum_posterius_laterale_sinistrum_hepatis` | Organ bölümü | 3068 | Segmentum posterius laterale sinistrum hepatis | Left posterior lateral segment of liver |  | LA: Segmentum II hepatis · EN: Segment II of liver |  |
 | 1894 | `segmentum_anterius_laterale_sinistrum_hepatis` | Organ bölümü | 3069 | Segmentum anterius laterale sinistrum hepatis | Left anterior lateral segment of liver |  | LA: Segmentum III hepatis · EN: Segment III of liver |  |
 | 1895 | `segmentum_mediale_sinistrum_hepatis` | Organ bölümü | 3071 | Segmentum mediale sinistrum hepatis | Left medial segment of liver |  | LA: Segmentum IV hepatis · EN: Segment IV of liver |  |
@@ -2054,11 +2054,11 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1898 | `segmentum_posterius_mediale_dextrum_hepatis` | Organ bölümü | 3077 | Segmentum posterius mediale dextrum hepatis | Posterior medial segment of liver |  | LA: Segmentum VIII hepatis · EN: Segment VIII of liver |  |
 | 1899 | `segmentum_anterius_laterale_dextrum_hepatis` | Organ bölümü | 3079 | Segmentum anterius laterale dextrum hepatis | Anterior lateral segment of liver |  | LA: Segmentum VI hepatis · EN: Segment VI of liver |  |
 | 1900 | `segmentum_posterius_laterale_dextrum_hepatis` | Organ bölümü | 3080 | Segmentum posterius laterale dextrum hepatis | Posterior lateral segment of liver |  | LA: Segmentum VII hepatis · EN: Segment VII of liver |  |
-| 1901 | `vesica_biliaris` | Organ | 3081 | Vesica biliaris | Gallbladder |  | LA: Vesica fellea |  |
+| 1901 | `vesica_biliaris` | Organ | 3081 | Vesica biliaris | Gallbladder | Safra kesesi | LA: Vesica fellea |  |
 | 1902 | `ductus_biliares_extrahepatici` | Grup | 3091 | Ductus biliares extrahepatici | Extrahepatic bile ducts |  |  |  |
-| 1903 | `ductus_biliaris` | Organ | 3103 | Ductus biliaris | Bile duct |  | LA: Ductus choledochus · EN: Common bile duct |  |
-| 1904 | `pancreas` | Organ | 3114 | Pancreas | Pancreas |  |  |  |
-| 1905 | `ductus_pancreaticus` | Organ bölümü | 3129 | Ductus pancreaticus | Pancreatic duct |  |  |  |
+| 1903 | `ductus_biliaris` | Organ | 3103 | Ductus biliaris | Bile duct | Koledok | LA: Ductus choledochus · EN: Common bile duct · TR: Ortak safra kanalı |  |
+| 1904 | `pancreas` | Organ | 3114 | Pancreas | Pancreas | Pankreas |  |  |
+| 1905 | `ductus_pancreaticus` | Organ bölümü | 3129 | Ductus pancreaticus | Pancreatic duct | Pankreas kanalı | TR: Wirsung kanalı |  |
 | 1906 | `ductus_pancreaticus_accessorius` | Organ bölümü | 3131 | Ductus pancreaticus accessorius | Accessory pancreatic duct |  |  |  |
 
 ## Cavitas abdominopelvica
@@ -2067,90 +2067,90 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 |---|---|---|---|---|---|---|---|---|
 | 1907 | `cavitas_abdominopelvica` | Grup | 3699 | Cavitas abdominopelvica | Abdominopelvic cavity |  |  |  |
 | 1908 | `structurae_peritoneales` | Grup | 3739 | Structurae peritoneales | Peritoneal structures |  |  |  |
-| 1909 | `mesocolon` | Zar | 3744 | Mesocolon | Mesocolon |  |  |  |
-| 1910 | `mesoappendix` | Zar | 3749 | Mesoappendix | Meso-appendix |  | EN: Mesoappendix |  |
-| 1911 | `omentum_minus` | Zar | 3750 | Omentum minus | Lesser omentum |  |  |  |
-| 1912 | `omentum_majus` | Zar | 3757 | Omentum majus | Greater omentum |  |  |  |
+| 1909 | `mesocolon` | Zar | 3744 | Mesocolon | Mesocolon | Mezokolon |  |  |
+| 1910 | `mesoappendix` | Zar | 3749 | Mesoappendix | Meso-appendix | Mezoapendiks | EN: Mesoappendix |  |
+| 1911 | `omentum_minus` | Zar | 3750 | Omentum minus | Lesser omentum | Küçük omentum |  |  |
+| 1912 | `omentum_majus` | Zar | 3757 | Omentum majus | Greater omentum | Büyük omentum |  |  |
 
-## Systema urinarium
+## Üriner sistem (Systema urinarium)
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 1913 | `systema_urinarium` | Grup | 3357 | Systema urinarium | Urinary system |  |  |  |
-| 1914 | `ren` | Organ, çift | 3358 | Ren | Kidney |  | LA: Nephros |  |
+| 1913 | `systema_urinarium` | Grup | 3357 | Systema urinarium | Urinary system | Üriner sistem | TR: Boşaltım sistemi |  |
+| 1914 | `ren` | Organ, çift | 3358 | Ren | Kidney | Böbrek | LA: Nephros |  |
 | 1915 | `pelvis_renalis` | Organ bölümü, çift | 3384 | Pelvis renalis | Renal pelvis |  |  |  |
-| 1916 | `ureter` | Organ, çift | 3394 | Ureter | Ureter |  |  |  |
-| 1917 | `vesica_urinaria` | Organ | 3401 | Vesica urinaria | Urinary bladder |  |  |  |
-| 1918 | `urethra` | Organ | 3425 | Urethra | Urethra |  |  |  |
+| 1916 | `ureter` | Organ, çift | 3394 | Ureter | Ureter | Üreter |  |  |
+| 1917 | `vesica_urinaria` | Organ | 3401 | Vesica urinaria | Urinary bladder | Mesane | TR: İdrar kesesi |  |
+| 1918 | `urethra` | Organ | 3425 | Urethra | Urethra | Üretra |  |  |
 
 ## Systemata genitalia
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
 | 1919 | `systemata_genitalia` | Grup | 3467 | Systemata genitalia | Genital systems |  |  |  |
-| 1920 | `systema_genitale_masculinum` | Grup | 3574 | Systema genitale masculinum | Male genital system |  |  |  |
-| 1921 | `organa_genitalia_masculina_interna` | Grup | 3575 | Organa genitalia masculina interna | Male internal genitalia |  | EN: Male internal genital organs |  |
-| 1922 | `testis` | Organ, çift | 3576 | Testis | Testis |  | LA: Orchis |  |
-| 1923 | `epididymis` | Organ, çift | 3603 | Epididymis | Epididymis |  |  |  |
+| 1920 | `systema_genitale_masculinum` | Grup | 3574 | Systema genitale masculinum | Male genital system | Erkek genital sistemi | TR: Erkek üreme sistemi |  |
+| 1921 | `organa_genitalia_masculina_interna` | Grup | 3575 | Organa genitalia masculina interna | Male internal genitalia | Erkek iç genital organları | EN: Male internal genital organs |  |
+| 1922 | `testis` | Organ, çift | 3576 | Testis | Testis | Testis | LA: Orchis |  |
+| 1923 | `epididymis` | Organ, çift | 3603 | Epididymis | Epididymis | Epididim |  |  |
 | 1924 | `ductus_deferens` | Organ, çift | 3621 | Ductus deferens | Ductus deferens |  | EN: Vas deferens |  |
 | 1925 | `glandula_seminalis` | Bez, çift | 3631 | Glandula seminalis | Seminal gland |  | LA: Glandula vesiculosa; Vesicula seminalis · EN: Seminal vesicle |  |
 | 1926 | `ductus_ejaculatorius` | Organ, çift | 3636 | Ductus ejaculatorius | Ejaculatory duct |  |  |  |
-| 1927 | `prostata` | Bez | 3637 | Prostata | Prostate |  | EN: Prostate gland |  |
-| 1928 | `organa_genitalia_masculina_externa` | Grup | 3661 | Organa genitalia masculina externa | Male external genitalia |  | EN: Male external genital organs |  |
-| 1929 | `penis` | Organ | 3662 | Penis | Penis |  |  |  |
+| 1927 | `prostata` | Bez | 3637 | Prostata | Prostate | Prostat | EN: Prostate gland |  |
+| 1928 | `organa_genitalia_masculina_externa` | Grup | 3661 | Organa genitalia masculina externa | Male external genitalia | Erkek dış genital organları | EN: Male external genital organs |  |
+| 1929 | `penis` | Organ | 3662 | Penis | Penis | Penis |  |  |
 | 1930 | `glans_penis` | Organ bölümü | 3668 | Glans penis | Glans penis |  |  |  |
 | 1931 | `corpus_cavernosum_penis` | Organ bölümü | 3678 | Corpus cavernosum penis | Corpus cavernosum of penis |  |  |  |
 | 1932 | `corpus_spongiosum_penis` | Organ bölümü | 3681 | Corpus spongiosum penis | Corpus spongiosum of penis |  | EN: Corpus cavernosum urethrae |  |
 
-## Glandulae endocrinae
+## Endokrin bezler (Glandulae endocrinae)
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 1933 | `glandulae_endocrinae` | Grup | 3852 | Glandulae endocrinae | Endocrine glands |  |  |  |
-| 1934 | `hypophysis` | Bez | 3853 | Hypophysis | Hypophysis |  |  |  |
-| 1935 | `adenohypophysis` | Organ bölümü | 3855 | Adenohypophysis | Adenohypophysis |  |  |  |
-| 1936 | `neurohypophysis` | Organ bölümü | 3859 | Neurohypophysis | Neurohypophysis |  |  |  |
-| 1937 | `glandula_pinealis` | Bez | 3862 | Glandula pinealis | Pineal gland |  | LA: Corpus pineale · EN: Pineal body |  |
-| 1938 | `glandula_thyreoidea` | Bez | 3863 | Glandula thyreoidea | Thyroid gland |  | LA: Glandula thyroidea |  |
-| 1939 | `glandulae_parathyreoideae` | Grup | 3870 | Glandulae parathyreoideae | Parathyroid glands |  | LA: Glandulae parathyroideae |  |
-| 1940 | `glandula_parathyreoidea_superior` | Bez, çift | 3871 | Glandula parathyreoidea superior | Superior parathyroid gland |  | LA: Glandula parathyroidea superior |  |
-| 1941 | `glandula_parathyreoidea_inferior` | Bez, çift | 3872 | Glandula parathyreoidea inferior | Inferior parathyroid gland |  | LA: Glandula parathyroidea inferior |  |
-| 1942 | `glandula_suprarenalis` | Bez, çift | 3874 | Glandula suprarenalis | Suprarenal gland |  | EN: Adrenal gland |  |
+| 1933 | `glandulae_endocrinae` | Grup | 3852 | Glandulae endocrinae | Endocrine glands | Endokrin bezler | TR: İç salgı bezleri |  |
+| 1934 | `hypophysis` | Bez | 3853 | Hypophysis | Hypophysis | Hipofiz | TR: Hipofiz bezi |  |
+| 1935 | `adenohypophysis` | Organ bölümü | 3855 | Adenohypophysis | Adenohypophysis | Adenohipofiz |  |  |
+| 1936 | `neurohypophysis` | Organ bölümü | 3859 | Neurohypophysis | Neurohypophysis | Nörohipofiz |  |  |
+| 1937 | `glandula_pinealis` | Bez | 3862 | Glandula pinealis | Pineal gland | Epifiz | LA: Corpus pineale · EN: Pineal body · TR: Pineal bez |  |
+| 1938 | `glandula_thyreoidea` | Bez | 3863 | Glandula thyreoidea | Thyroid gland | Tiroid bezi | LA: Glandula thyroidea · TR: Kalkan bezi |  |
+| 1939 | `glandulae_parathyreoideae` | Grup | 3870 | Glandulae parathyreoideae | Parathyroid glands | Paratiroid bezleri | LA: Glandulae parathyroideae |  |
+| 1940 | `glandula_parathyreoidea_superior` | Bez, çift | 3871 | Glandula parathyreoidea superior | Superior parathyroid gland | Üst paratiroid bezi | LA: Glandula parathyroidea superior |  |
+| 1941 | `glandula_parathyreoidea_inferior` | Bez, çift | 3872 | Glandula parathyreoidea inferior | Inferior parathyroid gland | Alt paratiroid bezi | LA: Glandula parathyroidea inferior |  |
+| 1942 | `glandula_suprarenalis` | Bez, çift | 3874 | Glandula suprarenalis | Suprarenal gland | Böbreküstü bezi | EN: Adrenal gland · TR: Adrenal bez |  |
 
-## Oculus
+## Göz (Oculus)
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 1943 | `oculus` | Organ, çift | 6734 | Oculus | Eye |  | LA: Organum visus |  |
-| 1944 | `bulbus_oculi` | Organ bölümü, çift | 6735 | Bulbus oculi | Eyeball |  |  |  |
-| 1945 | `cornea` | Organ bölümü, çift | 6744 | Cornea | Cornea |  |  |  |
-| 1946 | `sclera` | Organ bölümü, çift | 6750 | Sclera | Sclera |  |  |  |
-| 1947 | `iris` | Organ bölümü, çift | 6753 | Iris | Iris |  |  |  |
-| 1948 | `retina` | Organ bölümü, çift | 6776 | Retina | Retina |  |  |  |
+| 1943 | `oculus` | Organ, çift | 6734 | Oculus | Eye | Göz | LA: Organum visus |  |
+| 1944 | `bulbus_oculi` | Organ bölümü, çift | 6735 | Bulbus oculi | Eyeball | Göz küresi | TR: Göz yuvarı |  |
+| 1945 | `cornea` | Organ bölümü, çift | 6744 | Cornea | Cornea | Kornea | TR: Saydam tabaka |  |
+| 1946 | `sclera` | Organ bölümü, çift | 6750 | Sclera | Sclera | Sklera |  |  |
+| 1947 | `iris` | Organ bölümü, çift | 6753 | Iris | Iris | İris |  |  |
+| 1948 | `retina` | Organ bölümü, çift | 6776 | Retina | Retina | Retina | TR: Ağ tabaka |  |
 | 1949 | `segmentum_anterius_bulbi_oculi` | Organ bölümü, çift | 6790 | Segmentum anterius bulbi oculi | Anterior segment of eyeball |  |  |  |
-| 1950 | `camera_anterior_bulbi_oculi` | Organ bölümü, çift | 6792 | Camera anterior bulbi oculi | Anterior chamber of eyeball |  |  |  |
-| 1951 | `fibrae_zonulares` | Organ bölümü, çift | 6796 | Fibrae zonulares | Zonular fibres |  | EN: Zonular fibers; Suspensory ligaments of lens |  |
-| 1952 | `lens` | Organ bölümü, çift | 6798 | Lens | Lens |  |  |  |
+| 1950 | `camera_anterior_bulbi_oculi` | Organ bölümü, çift | 6792 | Camera anterior bulbi oculi | Anterior chamber of eyeball | Ön kamara |  |  |
+| 1951 | `fibrae_zonulares` | Organ bölümü, çift | 6796 | Fibrae zonulares | Zonular fibres | Zonül lifleri | EN: Zonular fibers; Suspensory ligaments of lens |  |
+| 1952 | `lens` | Organ bölümü, çift | 6798 | Lens | Lens | Lens | TR: Göz merceği |  |
 | 1953 | `segmentum_posterius_bulbi_oculi` | Organ bölümü, çift | 6806 | Segmentum posterius bulbi oculi | Posterior segment of eyeball |  |  |  |
-| 1954 | `corpus_vitreum` | Organ bölümü, çift | 6809 | Corpus vitreum | Vitreous body |  |  |  |
+| 1954 | `corpus_vitreum` | Organ bölümü, çift | 6809 | Corpus vitreum | Vitreous body | Camsı cisim | TR: Vitreus |  |
 | 1955 | `structurae_accessoriae_oculi` | Grup | 6815 | Structurae accessoriae oculi | Accessory visual structures |  |  |  |
 | 1956 | `ligamentum_suspensorium_bulbi` | Bağ, çift | 6818 | Ligamentum suspensorium bulbi | Suspensory ligament of eyeball |  |  |  |
-| 1957 | `apparatus_lacrimalis` | Grup | 6845 | Apparatus lacrimalis | Lacrimal apparatus |  |  |  |
-| 1958 | `glandula_lacrimalis` | Bez, çift | 6846 | Glandula lacrimalis | Lacrimal gland |  |  |  |
-| 1959 | `canaliculus_lacrimalis` | Organ bölümü, çift | 6855 | Canaliculus lacrimalis | Lacrimal canaliculus |  |  |  |
+| 1957 | `apparatus_lacrimalis` | Grup | 6845 | Apparatus lacrimalis | Lacrimal apparatus | Gözyaşı aygıtı |  |  |
+| 1958 | `glandula_lacrimalis` | Bez, çift | 6846 | Glandula lacrimalis | Lacrimal gland | Gözyaşı bezi |  |  |
+| 1959 | `canaliculus_lacrimalis` | Organ bölümü, çift | 6855 | Canaliculus lacrimalis | Lacrimal canaliculus | Gözyaşı kanalcığı |  |  |
 | 1960 | `ampulla_canaliculi_lacrimalis` | Organ bölümü, çift | 6856 | Ampulla canaliculi lacrimalis | Ampulla of lacrimal canaliculus |  |  |  |
-| 1961 | `saccus_lacrimalis` | Organ bölümü, çift | 6857 | Saccus lacrimalis | Lacrimal sac |  |  |  |
-| 1962 | `ductus_nasolacrimalis` | Organ bölümü, çift | 6859 | Ductus nasolacrimalis | Nasolacrimal duct |  |  |  |
+| 1961 | `saccus_lacrimalis` | Organ bölümü, çift | 6857 | Saccus lacrimalis | Lacrimal sac | Gözyaşı kesesi |  |  |
+| 1962 | `ductus_nasolacrimalis` | Organ bölümü, çift | 6859 | Ductus nasolacrimalis | Nasolacrimal duct | Nazolakrimal kanal |  |  |
 
-## Auris
+## Kulak (Auris)
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 1963 | `auris` | Organ, çift | 6861 | Auris | Ear |  | LA: Organum auditus |  |
-| 1964 | `auris_externa` | Organ bölümü, çift | 6862 | Auris externa | External ear |  |  |  |
-| 1965 | `membrana_tympanica` | Zar, çift | 6870 | Membrana tympanica | Tympanic membrane |  |  |  |
-| 1966 | `auris_media` | Organ bölümü, çift | 6877 | Auris media | Middle ear |  |  |  |
-| 1967 | `tuba_auditiva` | Organ bölümü, çift | 6926 | Tuba auditiva | Auditory tube |  | LA: Tuba auditoria · EN: Pharyngotympanic tube |  |
-| 1968 | `auris_interna` | Organ bölümü, çift | 6935 | Auris interna | Internal ear |  |  |  |
+| 1963 | `auris` | Organ, çift | 6861 | Auris | Ear | Kulak | LA: Organum auditus |  |
+| 1964 | `auris_externa` | Organ bölümü, çift | 6862 | Auris externa | External ear | Dış kulak |  |  |
+| 1965 | `membrana_tympanica` | Zar, çift | 6870 | Membrana tympanica | Tympanic membrane | Kulak zarı |  |  |
+| 1966 | `auris_media` | Organ bölümü, çift | 6877 | Auris media | Middle ear | Orta kulak |  |  |
+| 1967 | `tuba_auditiva` | Organ bölümü, çift | 6926 | Tuba auditiva | Auditory tube | Östaki borusu | LA: Tuba auditoria · EN: Pharyngotympanic tube · TR: İşitme borusu |  |
+| 1968 | `auris_interna` | Organ bölümü, çift | 6935 | Auris interna | Internal ear | İç kulak |  |  |
 | 1969 | `vestibulum` | Organ bölümü, çift | 6942 | Vestibulum | Vestibule |  |  |  |
-| 1970 | `cochlea` | Organ bölümü, çift | 6964 | Cochlea | Cochlea |  |  |  |
+| 1970 | `cochlea` | Organ bölümü, çift | 6964 | Cochlea | Cochlea | Koklea | TR: Salyangoz |  |

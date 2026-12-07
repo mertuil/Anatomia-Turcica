@@ -63,7 +63,11 @@ Sıra, 2. fazdaki gibi her adımın sonunda sayfada görülür bir yenilik olaca
 - **Kart.** Kas kartında künyeden sonra Origo, İnsersiyo, Sinir ve Hareket bölümleri gelir; etiketler ve gösterim simülatördekini izler. Kasların andığı 40 sinirin 32'si bizdeki sinir kaydına bağlantıdır. Kartlar onaylı olduğu için yayın görünümünde de görünür.
 - **İndirme.** Kas bilgisi kart dosyasındadır; ilk açılış 4,61 MB.
 
-Sırada sahibinin bu faz için verdiği iki iş var: yerleşik Türkçe adı olan yapılar için taslaklar (160. karar) ve eksik yapılar için açık kaynak araştırması (162. karar). Öbür kartların metni (5. adım) sahibinin metinleriyle koşut yürür.
+Sahibinin bu faz için verdiği iki iş:
+- **Türkçe taslaklar.** Yerleşik Türkçe adı olan 179 yapıya taslak yazıldı; Türkçe taslak sayısı 354 oldu (`KARARLAR.md`, 160 ve 170). Taslaklar onay bekler; yalnız taslak görünümünde görünür.
+- **Eksik yapılar.** Z-Anatomy'de olmayan yapılar için açık kaynak araştırması (162. karar) sırada.
+
+Öbür kartların metni (5. adım) sahibinin metinleriyle koşut yürür.
 
 Faz şu durumda bitmiş sayılır:
 
