@@ -45,6 +45,16 @@ export function isaretDizini(dosya, taslak) {
 }
 
 /**
+ * Yayına çıkacak işaret dosyası: adı FIPAT belgesiyle denetlenmemiş işaretler çıkarılır
+ * (veri-hatti/yayin-verisi.mjs; 276. karar).
+ * @param {IsaretDosyasi} dosya
+ * @returns {IsaretDosyasi}
+ */
+export function yayinIsaretleri(dosya) {
+  return { ...dosya, isaretler: dosya.isaretler.filter((i) => i.denetlendi === true) };
+}
+
+/**
  * Seçili kayıt için işaret verisi indirilsin mi. Veri yüklenmeden sorulur; bu yüzden yalnız
  * sistemine ve türüne bakılır: iskelet (kemikler, kemik bölümleri, kemik grupları),
  * kıkırdaklar (cartilago arytenoidea başka sistemdedir) ve dişler. İşareti olmayan aday için

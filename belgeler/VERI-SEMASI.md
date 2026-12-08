@@ -226,6 +226,7 @@ Dosya elle düzenlenmez; `node veri-hatti/yapisma-tablosu.mjs` ile `veri-hatti/e
 | `tur` | `origo`, `insersiyo`, `tutunma` (bağ) ya da `belirsiz` (türü sahibinin onayını bekler; `KARARLAR.md`, 156. karar ve açık karar 45) |
 | `taraf` | `sag` ya da `sol` |
 | `kemik` | Alanın üzerinde durduğu kemiğin kaydı (kaynaktaki üst nesne). Alan komşu kemiklere de yayılabilir; kayıtta yalnız biri yazar (155. karar) |
+| `taslak` | Yalnız `true` olabilir: alanın yeri kuşkuludur ve alan yalnız taslak görünümünde çıkar (209. karar). Yayın kopyasına girmez (276. karar) |
 
 ## isaretler.json
 
@@ -259,7 +260,7 @@ Dosya elle düzenlenmez; `node veri-hatti/isaret-tablosu.mjs` ile `veri-hatti/es
 | `esanlam` | İsteğe bağlı: `la` ve `en` eş anlamlıları |
 | `degisken` | İsteğe bağlı, `true`: yapı her bireyde bulunmaz (TA2'de terim parantez içindedir); kartta ayrı listelenir, modelde halka olarak çizilir |
 | `cinsiyet` | İsteğe bağlı: `erkek` ya da `kadin`; terim yalnız bir cinsiyete aitse |
-| `denetlendi` | Ad FIPAT belgesiyle denetlendi mi; `false` ise işaret yalnız taslak görünümünde çıkar |
+| `denetlendi` | Ad FIPAT belgesiyle denetlendi mi; `false` ise işaret yalnız taslak görünümünde çıkar ve yayın kopyasına girmez (276. karar) |
 | `noktalar` | Bir ya da iki nokta. `taraf`: çift kemikte `sag` ve `sol`, tek kemikte `tek`. `konum`: kemiğin yüzeyindeki nokta (metre, modellerle aynı düzen). `normal`: o noktadaki birim yüzey normali |
 
 ## quiz-yolu.json
@@ -342,7 +343,7 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Hareket sahn
 | Alan | İçerik |
 |---|---|
 | `id` | Eklemin kimliği; kas kartlarındaki eklem kimliğidir (`kartlar.json`, `kasTerimleri.eklemler`) ve `site/js/hareket.js` içindeki tariflerden birine karşılık gelir |
-| `dogrulandi` | Sahibinin onayı. Onaysız eklemin sahnesi yalnız taslak görünümünde görünür. Yalnız sahibi çevirir |
+| `dogrulandi` | Sahibinin onayı. Onaysız eklemin sahnesi yalnız taslak görünümünde görünür ve eklem yayın kopyasına girmez (276. karar). Yalnız sahibi çevirir |
 | `hareket` | Hareketin kimliği (`kasTerimleri.hareketler`); eklem tarifindeki bir eksenin artı ya da eksi ucu olmalıdır |
 | `aci` | Anatomik duruştan derece (1-180); sürgünün o yöndeki ucu |
 | `aralik` | Kaynak bir aralık veriyorsa yazıldığı gibi; `aci` aralığın üst ucudur |
@@ -391,7 +392,7 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Hareket sahn
 ## Kurallar
 
 - **Yayın görünümü** (`KARARLAR.md`, 48. karar): adı yayınlanabilen her yapı seçilebilir, aranabilir ve quizde sorulabilir. Ad yayınlanabilir sayılır: TA2 terimi denetlenmişse (`denetlendi: true`) ya da kalıbı onaylanmışsa. Öbür yapılar gri bağlam olarak çizilir. Türkçe ad yalnız onaylıysa görünür. Türkçe arayüzde başlıkta her zaman Latince ad durur, onaylı Türkçe ad varsa altında çıkar (159 ve 167. kararlar). Taslakların hepsi yalnız `?taslak=1` ile görünür.
-- **Yayın kopyası** (42. karar): `veri-hatti/yayin-verisi.mjs` üç dosyayı süzer. Denetlenmemiş adlar, onaylanmamış Türkçe adlar, onaylanmamış kalıpla kurulmuş adlar, onaylanmamış kartlar ve düzenleme notları kopyaya girmez; yapı kaydı, model eşlemesi ve kart dosyasının tabloları kalır.
+- **Yayın kopyası** (42, 224 ve 276. kararlar): `veri-hatti/yayin-verisi.mjs` yedi dosyayı süzer. Denetlenmemiş adlar, onaylanmamış Türkçe adlar, onaylanmamış kalıpla kurulmuş adlar, onaylanmamış kartlar ve atlas kartları, düzenleme notları, onaylanmamış eklemlerin hareket açıklıkları, yeri kuşkulu yapışma alanları ve adı denetlenmemiş kemik işaretleri kopyaya girmez; yapı kaydı, model eşlemesi ve kart dosyasının tabloları kalır. Böylece yayın kopyasında taslak görünümü (`?taslak=1`) de yalnız onaylı içeriği gösterir.
 - Onaylı kartta en az bir `kaynak` bulunur.
 - `taraf: "cift"` olan ve modeli bulunan kayıtta `model.aglar` içinde `<id>_sag` ve `<id>_sol` bulunur; tek yapıda ağın adı kimliğin kendisidir.
 - Kimlik Latince addan türer; terim FIPAT tablosundaysa oradaki addan (`VERI-HATTI.md`, terim hattı 1. adım). Bu yüzden kimlik, ad FIPAT belgesiyle denetlenince kesinleşir. Kesinleştikten sonra değişmez; ilerleme kayıtları ve bağlantılar kimliğe dayanır.

@@ -48,6 +48,17 @@ export function yapismaDizini(dosya, taslak = false) {
 }
 
 /**
+ * Yayına çıkacak yapışma dosyası: yeri kuşkulu alanlar (taslak: true) çıkarılır
+ * (veri-hatti/yayin-verisi.mjs; 276. karar). Alanların ağları model dosyasında kalır; sayfa yalnız
+ * verisi olan alanın ağını gösterir (yapisma-arayuz.js), bu yüzden çıkan alan hiçbir görünümde görünmez.
+ * @param {YapismaDosyasi} dosya
+ * @returns {YapismaDosyasi}
+ */
+export function yayinYapismalari(dosya) {
+  return { ...dosya, alanlar: dosya.alanlar.filter((a) => !a.taslak) };
+}
+
+/**
  * Kaydın ve altındaki kayıtların kimlikleri.
  * @param {Yapi} yapi
  * @param {Map<string, Yapi[]>} cocuklar

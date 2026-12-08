@@ -337,6 +337,16 @@ export function acikliklar(dosya, eklem, taslak) {
 }
 
 /**
+ * Yayına çıkacak hareket dosyası: yalnız sahibinin onayladığı eklemler kalır (veri-hatti/yayin-verisi.mjs;
+ * 276. karar). Onaysız eklemin açıklıkları yayın kopyasında taslak görünümünde de görünmez.
+ * @param {HareketDosyasi} dosya
+ * @returns {HareketDosyasi}
+ */
+export function yayinHareketleri(dosya) {
+  return { ...dosya, eklemler: dosya.eklemler.filter((e) => e.dogrulandi === true) };
+}
+
+/**
  * Eklemin onaylı mı olduğu (taslak işareti için).
  * @param {HareketDosyasi | null} dosya @param {string} eklem
  */

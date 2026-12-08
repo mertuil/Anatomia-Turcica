@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gosterilecekIsaretler, isaretAdayi, isaretAdi, isaretDizini, isaretGruplari } from '../site/js/isaret.js';
+import { gosterilecekIsaretler, isaretAdayi, isaretAdi, isaretDizini, isaretGruplari, yayinIsaretleri } from '../site/js/isaret.js';
 import { cocukDizini } from '../site/js/veri.js';
 import { ISARET_DOSYASI, ISARET_TABLOSU, isaretVerisi } from '../veri-hatti/isaret-tablosu.mjs';
 import { csvOku } from '../veri-hatti/ortak.mjs';
@@ -71,6 +71,12 @@ test('adı denetlenmemiş işaret yalnız taslak görünümünde dizine girer', 
   assert.equal(isaretDizini(dosya, false).kimlikten.has('linea_aspera'), false);
   assert.equal(isaretDizini(dosya, true).kimlikten.has('linea_aspera'), true);
   assert.deepEqual(isaretDizini(dosya, false).kemikten.get('femur')?.map((i) => i.id), ['trochanter_major', 'trochanter_tertius']);
+
+  // Yayın kopyası: denetlenmemiş işaret dosyadan çıkar; taslak görünümü de onu göstermez (276).
+  const yayin = yayinIsaretleri(dosya);
+  assert.equal(yayin.isaretler.some((i) => i.id === 'linea_aspera'), false);
+  assert.deepEqual([...isaretDizini(yayin, true).kimlikten.keys()], [...isaretDizini(dosya, false).kimlikten.keys()]);
+  assert.ok(dosya.isaretler.some((i) => i.id === 'linea_aspera'), 'süzgeç girdiyi değiştirmez');
 });
 
 test('işaret verisi iskeletin kayıtları, kıkırdaklar ve dişler için indirilir', () => {

@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cocukDizini, dizinKur } from '../site/js/veri.js';
-import { ALAN_TURLERI, gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from '../site/js/yapisma.js';
+import { ALAN_TURLERI, gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti, yayinYapismalari } from '../site/js/yapisma.js';
 import { YAPISMA_DOSYASI, YAPISMA_TABLOSU, YAPISMA_TURLERI, adKimligi, yapismaVerisi } from '../veri-hatti/yapisma-tablosu.mjs';
 import { veriOku } from '../veri-hatti/dogrula.mjs';
 
@@ -220,4 +220,11 @@ test('yeri kuşkulu alan yalnız taslak görünümünde dizine girer (209. karar
   assert.deepEqual(yapismaDizini(dosya).alanlar.map((a) => a.ag), ['b_e_sag']);
   assert.equal(yapismaDizini(dosya).kemikten.has('os_frontale'), false);
   assert.deepEqual(yapismaDizini(dosya, true).alanlar.map((a) => a.ag), ['a_o_sag', 'b_e_sag']);
+
+  // Yayın kopyası: yeri kuşkulu alan dosyadan çıkar; taslak görünümü de onu göstermez (276).
+  const yayin = yayinYapismalari(dosya);
+  assert.deepEqual(yayin.alanlar.map((a) => a.ag), ['b_e_sag']);
+  assert.deepEqual(yapismaDizini(yayin, true).alanlar, yapismaDizini(dosya, false).alanlar);
+  assert.equal(yayin.atif, dosya.atif);
+  assert.equal(dosya.alanlar.length, 2, 'süzgeç girdiyi değiştirmez');
 });

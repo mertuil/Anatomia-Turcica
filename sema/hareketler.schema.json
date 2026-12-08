@@ -9,7 +9,7 @@
   "properties": {
     "surum": { "type": "integer", "minimum": 1 },
     "haklar": { "type": "string", "minLength": 1 },
-    "eklemler": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/eklem" } }
+    "eklemler": { "type": "array", "items": { "$ref": "#/$defs/eklem" } }
   },
   "$defs": {
     "kimlik": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },

@@ -514,11 +514,13 @@ Kod, JSDoc ve `// @ts-check` ile yazılır; toplu tip denetimi TypeScript'le yap
 npm run tip
 ```
 
-Yayına `site/` klasörünün kendisi değil, taslaklardan arındırılmış kopyası çıkar (`KARARLAR.md`, 42. karar): denetlenmemiş adlar, onaylanmamış Türkçe adlar, onaylanmamış kart metinleri ve düzenleme notları kopyaya girmez. Kopya boş bir klasöre üretilir:
+Yayına `site/` klasörünün kendisi değil, taslaklardan arındırılmış kopyası çıkar (`KARARLAR.md`, 42 ve 276. kararlar): denetlenmemiş adlar, onaylanmamış Türkçe adlar, onaylanmamış kart metinleri ve atlas kartları, düzenleme notları, onaylanmamış eklemlerin açıklıkları, yeri kuşkulu yapışma alanları ve adı denetlenmemiş kemik işaretleri kopyaya girmez. Kopya boş bir klasöre üretilir; depo kökündeki `yayin/` klasörü depoya girmez:
 
 ```bash
-node veri-hatti/yayin-verisi.mjs /tmp/anatomia-turcica-yayin
+node veri-hatti/yayin-verisi.mjs yayin
 ```
+
+Yayını GitHub'daki "Yayın" iş akışı yapar (`.github/workflows/yayin.yml`): sınamalardan sonra kopyayı aynı komutla çıkarır ve GitHub Pages'e yükler. Yalnız elle çalışır; adımları `belgeler/YAYIN.md` dosyasındadır.
 
 ## Dosyaların lisansı
 

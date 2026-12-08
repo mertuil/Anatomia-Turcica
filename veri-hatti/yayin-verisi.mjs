@@ -13,12 +13,20 @@
 //   adlar.json    onaylanmamış Türkçe adlar, onaylanmamış kalıpla kurulmuş adlar
 //                 ve düzenleme notları çıkarılır
 //   kartlar.json  yalnız onaylı kartlar kalır
+//   atlas-kartlari.json  yalnız onaylı atlas kartları kalır, düzenleme notları çıkarılır
+//   hareketler.json  yalnız onaylı eklemlerin açıklıkları kalır (276)
+//   yapisma.json  yeri kuşkulu (taslak) alanlar çıkarılır (276)
+//   isaretler.json  adı FIPAT belgesiyle denetlenmemiş işaretler çıkarılır (276)
+// Böylece yayın kopyasında taslak görünümü (?taslak=1) de yalnız onaylı içeriği gösterir.
 // Betik hiçbir onay bayrağını değiştirmez; yalnız süzer.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { AYAR } from '../site/js/ayar.js';
+import { yayinHareketleri } from '../site/js/hareket.js';
+import { yayinIsaretleri } from '../site/js/isaret.js';
 import { yayinAdlari, yayinAtlasKartlari, yayinKartlari, yayinYapilari } from '../site/js/veri.js';
+import { yayinYapismalari } from '../site/js/yapisma.js';
 import { semaDogrula } from './sema-dogrula.mjs';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,11 +34,20 @@ const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ATLANAN = new Set(['.DS_Store', 'Thumbs.db']);
 
 /** Yayın kopyasında yeniden yazılan dosyalar (site/ klasörüne göre) */
-export const SUZULEN_DOSYALAR = ['veri/yapilar.json', 'veri/adlar.json', 'veri/kartlar.json', `veri/${AYAR.atlasKartlari}`];
+export const SUZULEN_DOSYALAR = [
+  'veri/yapilar.json',
+  'veri/adlar.json',
+  'veri/kartlar.json',
+  `veri/${AYAR.atlasKartlari}`,
+  `veri/${AYAR.hareket.veri}`,
+  `veri/${AYAR.yapisma.veri}`,
+  `veri/${AYAR.isaret.veri}`,
+];
 
 /**
  * @param {string} hedef Yayın kopyasının yazılacağı klasör
- * @returns {{ hedef: string, kayit: number, adiYayinda: number, trAd: number, kurulmusAd: number, kart: number }}
+ * @returns {{ hedef: string, kayit: number, adiYayinda: number, trAd: number, kurulmusAd: number, kart: number,
+ *   atlasKarti: number, eklem: number, yapismaAlani: number, isaret: number }}
  */
 export function yayinKopyasi(hedef) {
   const site = path.join(kok, 'site');
@@ -51,8 +68,20 @@ export function yayinKopyasi(hedef) {
     'veri/adlar.json': yayinAdlari(oku('site/veri/adlar.json')),
     'veri/kartlar.json': yayinKartlari(oku('site/veri/kartlar.json')),
     [`veri/${AYAR.atlasKartlari}`]: yayinAtlasKartlari(oku(`site/veri/${AYAR.atlasKartlari}`)),
+    [`veri/${AYAR.hareket.veri}`]: yayinHareketleri(oku(`site/veri/${AYAR.hareket.veri}`)),
+    [`veri/${AYAR.yapisma.veri}`]: yayinYapismalari(oku(`site/veri/${AYAR.yapisma.veri}`)),
+    [`veri/${AYAR.isaret.veri}`]: yayinIsaretleri(oku(`site/veri/${AYAR.isaret.veri}`)),
   };
-  const semalar = { 'veri/yapilar.json': 'sema/yapilar.schema.json', 'veri/adlar.json': 'sema/adlar.schema.json', 'veri/kartlar.json': 'sema/kartlar.schema.json', [`veri/${AYAR.atlasKartlari}`]: 'sema/atlas-kartlari.schema.json' };
+  const semalar = {
+    'veri/yapilar.json': 'sema/yapilar.schema.json',
+    'veri/adlar.json': 'sema/adlar.schema.json',
+    'veri/kartlar.json': 'sema/kartlar.schema.json',
+    [`veri/${AYAR.atlasKartlari}`]: 'sema/atlas-kartlari.schema.json',
+    [`veri/${AYAR.hareket.veri}`]: 'sema/hareketler.schema.json',
+    [`veri/${AYAR.yapisma.veri}`]: 'sema/yapisma.schema.json',
+    [`veri/${AYAR.isaret.veri}`]: 'sema/isaretler.schema.json',
+  };
+  if (Object.keys(semalar).sort().join() !== [...SUZULEN_DOSYALAR].sort().join()) throw new Error('Süzülen her dosyanın şeması olmalı');
   for (const [dosya, sema] of Object.entries(semalar)) {
     const hatalar = semaDogrula(oku(sema), /** @type {Record<string, unknown>} */ (cikti)[dosya]);
     if (hatalar.length) throw new Error(`Yayın verisi şemaya uymuyor (${dosya}):\n  ${hatalar.join('\n  ')}`);
@@ -70,6 +99,10 @@ export function yayinKopyasi(hedef) {
     trAd: adlar.filter((a) => a.tr).length,
     kurulmusAd: adlar.filter((a) => a.kalip).length,
     kart: cikti['veri/kartlar.json'].kartlar.length,
+    atlasKarti: cikti[`veri/${AYAR.atlasKartlari}`].kartlar.length,
+    eklem: cikti[`veri/${AYAR.hareket.veri}`].eklemler.length,
+    yapismaAlani: cikti[`veri/${AYAR.yapisma.veri}`].alanlar.length,
+    isaret: cikti[`veri/${AYAR.isaret.veri}`].isaretler.length,
   };
 }
 
@@ -83,6 +116,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const o = yayinKopyasi(hedef);
     console.log(`Yayın kopyası: ${o.hedef}`);
     console.log(`Kayıt: ${o.kayit}; adı yayında: ${o.adiYayinda} (kalıpla kurulmuş ${o.kurulmusAd}); onaylı Türkçe ad: ${o.trAd}; onaylı kart: ${o.kart}`);
+    console.log(`Onaylı atlas kartı: ${o.atlasKarti}; onaylı eklem: ${o.eklem}; yapışma alanı: ${o.yapismaAlani}; işaret: ${o.isaret}`);
   } catch (hata) {
     console.error(`HATA: ${/** @type {Error} */ (hata).message}`);
     process.exit(1);

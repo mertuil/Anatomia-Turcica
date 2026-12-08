@@ -2,6 +2,9 @@
 ham/
 *.blend1
 
+# Yerelde cikarilan yayin kopyasi (node veri-hatti/yayin-verisi.mjs yayin)
+/yayin/
+
 # Gelistirme araclari
 node_modules/
 .venv/

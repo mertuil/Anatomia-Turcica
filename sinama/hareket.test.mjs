@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   EKLEMLER, acikliklar, dondur, donusIsareti, eklemOnayli, katilanKaslar, kureUydur, sunulanEklemler,
-  surguSiniri, tarifGerekleri, yanaCevir, yapilanHareket,
+  surguSiniri, tarifGerekleri, yanaCevir, yapilanHareket, yayinHareketleri,
 } from '../site/js/hareket.js';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -94,6 +94,13 @@ test('açıklıklar: onaysız eklem yalnız taslak görünümünde gelir', () =>
   assert.equal(yapilanHareket(diz.eksenler[0], -5), 'ekstansiyon');
   assert.equal(yapilanHareket(diz.eksenler[0], 0), null);
   assert.deepEqual(sunulanEklemler(null, true), []);
+
+  // Yayın kopyası: onaysız eklem çıkar; taslak görünümü de yalnız onaylıyı sunar (276).
+  const yayin = yayinHareketleri(d);
+  assert.deepEqual(yayin.eklemler.map((e) => e.id), ['diz']);
+  assert.deepEqual(sunulanEklemler(yayin, true).map((x) => x.eklem.id), ['diz']);
+  assert.deepEqual(yayin.eklemler[0], d.eklemler[1], 'onaylı eklem olduğu gibi kalır');
+  assert.equal(d.eklemler.length, 2, 'süzgeç girdiyi değiştirmez');
 });
 
 test('katılan kaslar: rol sırası, onay süzgeci, tek kayıt', () => {

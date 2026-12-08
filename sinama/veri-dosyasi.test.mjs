@@ -10,8 +10,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
 import { ara, aramaDizini } from '../site/js/arama.js';
+import { isaretDizini } from '../site/js/isaret.js';
 import { ALT_KATMANLAR, ALT_KATMAN_AYRIKSILARI, agKatmanlari, gerekenModeller, ilkDurum, katmanlariKur } from '../site/js/katman.js';
 import { dizinKur, kapsananAglar, kartlariBagla, quizAdaylari, yapiAdi, yapilariBirlestir } from '../site/js/veri.js';
+import { yapismaDizini } from '../site/js/yapisma.js';
 import { durgunIceAktarmalar, iceAktarmaCoz } from '../veri-hatti/acilis.mjs';
 import { ILK_YUKLEME_SINIRI, SONRADAN_INEN_KOD, SONRADAN_INEN_VERI, dosyaListesi, ilkYukleme, tumDenetimler, veriOku } from '../veri-hatti/dogrula.mjs';
 import { semaDogrula } from '../veri-hatti/sema-dogrula.mjs';
@@ -456,6 +458,26 @@ test('yayın kopyası: taslaklar çıkar; öbür dosyalar site/ ile aynı', () =
       if (SUZULEN_DOSYALAR.includes(ad)) continue;
       assert.ok(readFileSync(path.join(hedef, ad)).equals(readFileSync(path.join(site, ad))), `${ad} değişmemeli`);
     }
+
+    // Hareket açıklıkları, yapışma alanları ve kemik işaretleri (276): yayın kopyasında taslak
+    // görünümü de depodaki verinin yayın görünümüyle aynı içeriği gösterir.
+    const yeni = (/** @type {string} */ ad) => JSON.parse(readFileSync(path.join(hedef, 'veri', ad), 'utf8'));
+    const depo = (/** @type {string} */ ad) => oku(`site/veri/${ad}`);
+    const hareket = yeni(AYAR.hareket.veri);
+    const yapisma = yeni(AYAR.yapisma.veri);
+    const isaret = yeni(AYAR.isaret.veri);
+    for (const [ad, icerik, sema] of /** @type {const} */ ([[AYAR.hareket.veri, hareket, 'hareketler'], [AYAR.yapisma.veri, yapisma, 'yapisma'], [AYAR.isaret.veri, isaret, 'isaretler']])) {
+      assert.deepEqual(semaDogrula(oku(`sema/${sema}.schema.json`), icerik), [], ad);
+    }
+    assert.ok(hareket.eklemler.every((/** @type {any} */ e) => e.dogrulandi === true), 'onaysız eklem yayına çıkmaz');
+    assert.deepEqual(hareket.eklemler, depo(AYAR.hareket.veri).eklemler.filter((/** @type {any} */ e) => e.dogrulandi === true));
+    assert.equal(yapisma.alanlar.some((/** @type {any} */ a) => a.taslak), false, 'yeri kuşkulu alan yayına çıkmaz');
+    assert.deepEqual(yapismaDizini(yapisma, true).alanlar, yapismaDizini(depo(AYAR.yapisma.veri), false).alanlar);
+    assert.ok(isaret.isaretler.every((/** @type {any} */ i) => i.denetlendi === true), 'denetlenmemiş işaret yayına çıkmaz');
+    assert.deepEqual([...isaretDizini(isaret, true).kimlikten.keys()], [...isaretDizini(depo(AYAR.isaret.veri), false).kimlikten.keys()]);
+    assert.equal(ozet.eklem, hareket.eklemler.length);
+    assert.equal(ozet.yapismaAlani, yapisma.alanlar.length);
+    assert.equal(ozet.isaret, isaret.isaretler.length);
 
     assert.throws(() => yayinKopyasi(hedef), /boş değil/, 'dolu klasörün üzerine yazılmaz');
     assert.throws(() => yayinKopyasi(site), /olamaz/);
