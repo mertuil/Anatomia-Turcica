@@ -647,9 +647,10 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
 
 ### 8 Aralık 2026, taslak kartlardaki boş yerler
 
-268. **Çıkarılan ve işaretli cümlelerin yerleri** (237, 4). Gece denetiminde 44 taslak karttan çıkarılan 111 cümlenin ve kaynakta bulunamayan ya da kaynakla çelişen 21 cümlenin yerleri 100 yerde toplandı. Bunların 68'ine yeni cümle yazıldı (38 kart).
-    - **Kaynak ve not.** Yeni cümlelerin dayandığı kitap sayfaları kartın `kaynak` alanına eklendi. İki kitabın ayrıştığı yerler ve kayıtlarda bulunmayan terimler kartın `not` alanına yazıldı (220).
-    - **Kalanlar.** Yeni cümlesi hazır olmayan 32 yerde taslak olduğu gibi kaldı: çıkarılan cümlelerin yeri boş, işaretli cümlelerden 6'sı yerinde.
+268. **Çıkarılan ve işaretli cümlelerin yerleri** (237, 4). Gece denetiminde 44 taslak karttan çıkarılan 111 cümlenin ve kaynakta bulunamayan ya da kaynakla çelişen 21 cümlenin yerleri 100 yerde toplandı. Bunların 99'una yeni cümle yazıldı (44 kart).
+    - **Kaynak ve not.** Yeni cümlelerin dayandığı kitap sayfaları kartın `kaynak` alanına eklendi. İki kitabın ayrıştığı yerler ve kayıtlarda bulunmayan terimler kartın `not` alanına yazıldı (220). Kayıt kimliğiyle aynı olan adlar (femur, talus) bu listeye girmez.
+    - **Kalanlar.** Bir yer bilerek boş bırakıldı (nervus_ischiadicus, Kısaca); bilgisi kartın Dalları bölümünde var. İşaretli 21 cümlenin hepsinin yerine yeni metin girdi.
+    - **Kısaltılan yerler.** Bazı yerlerde bilginin yalnız bir kısmı metne girdi; düşen ayrıntılar kart onaylanırken eklenebilir.
     - **Adlar.** Yeni cümlelerde yapı adları TA2'nin ana terimiyle yazıldı (255).
     - **Onay.** Kartların hepsi onaysızdır (`dogrulandi: false`); onaylı kartlara dokunulmadı.
 
