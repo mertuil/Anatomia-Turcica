@@ -809,21 +809,36 @@ export function levhaEkraniKur(g) {
       }
     }
     if (acik && yanda) {
-      const ogeler = cizim.gorunenler.map((y) => ({ kimlik: y.kimlik, capa: capa(y) }));
-      const yerler = etiketYerlesimi(ogeler, { orta: sol + gEn / 2, ust: 8, alt: gBoy - 8, aralik: 17 });
+      // Sütuna sığmayan ad kesilmez, satır satır iner. Adlar önce yerleştirilmeden yazılıp
+      // ölçülür; birden çok satıra inenlere komşularıyla arasında pay bırakılır (etiketYerlesimi).
+      const sutun = Math.max(40, Math.min(sol - 14, alanEn - sol - gEn - 14));
+      /** @type {Map<number, HTMLElement>} */
+      const adlar = new Map();
       for (const y of cizim.gorunenler) {
+        const d = dugme(y, 'levhaAd terim', `max-width:${sutun}px;visibility:hidden`, y.ad);
+        etiketler.append(d);
+        adlar.set(y.kimlik, d);
+      }
+      const ilk = adlar.values().next().value;
+      const satir = ilk ? parseFloat(getComputedStyle(ilk).lineHeight) || 15 : 15;
+      const ogeler = cizim.gorunenler.map((y) => ({
+        kimlik: y.kimlik, capa: capa(y), ek: Math.max(0, (adlar.get(y.kimlik)?.offsetHeight ?? satir) - satir),
+      }));
+      const yerler = etiketYerlesimi(ogeler, { orta: sol + gEn / 2, ust: 8, alt: gBoy - 8, aralik: satir + 2 });
+      for (const y of cizim.gorunenler) {
+        const d = /** @type {HTMLElement} */ (adlar.get(y.kimlik));
         const p = yerler.get(y.kimlik);
-        if (!p) continue;
-        const [ax, ay] = capa(y);
-        if (p.yan === 'sol') {
-          const uc = sol - 6;
-          cizgi(y, ax, ay, uc, p.y);
-          etiketler.append(dugme(y, 'levhaAd sol terim', `right:${(alanEn - uc + 4).toFixed(1)}px;top:${p.y.toFixed(1)}px;max-width:${Math.max(40, uc - 8).toFixed(0)}px`, y.ad));
-        } else {
-          const uc = sol + gEn + 6;
-          cizgi(y, ax, ay, uc, p.y);
-          etiketler.append(dugme(y, 'levhaAd sag terim', `left:${(uc + 4).toFixed(1)}px;top:${p.y.toFixed(1)}px;max-width:${Math.max(40, alanEn - uc - 8).toFixed(0)}px`, y.ad));
+        if (!p) {
+          d.remove();
+          continue;
         }
+        const [ax, ay] = capa(y);
+        const uc = p.yan === 'sol' ? sol - 6 : sol + gEn + 6;
+        cizgi(y, ax, ay, uc, p.y);
+        d.classList.add(p.yan);
+        d.style.cssText = p.yan === 'sol'
+          ? `right:${(alanEn - uc + 4).toFixed(1)}px;top:${p.y.toFixed(1)}px;max-width:${sutun}px`
+          : `left:${(uc + 4).toFixed(1)}px;top:${p.y.toFixed(1)}px;max-width:${sutun}px`;
       }
     } else if (acik) {
       cizim.gorunenler.forEach((y, i) => {

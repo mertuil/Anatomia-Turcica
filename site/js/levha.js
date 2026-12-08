@@ -208,32 +208,39 @@ export function gorunurBolge(b, esik) {
 /**
  * @typedef {object} EtiketYeri
  * @property {'sol' | 'sag'} yan
- * @property {number} y etiket satırının ortası (piksel)
+ * @property {number} y etiketin dikey ortası (piksel)
  */
 
 /**
  * Etiketleri levhanın iki yanına dizer. Çapası ortanın solunda kalan
  * yapı sola, sağında kalan sağa yazılır; bir yan sığmazsa ortaya en yakın etiketler öbür yana
  * geçer. Her yanda etiketler çapalarının yüksekliğine göre sıralanır (çizgiler kesişmesin diye)
- * ve aralarında en az `aralik` kalır; ikisi de sığmazsa aralık daralır.
- * @param {{ kimlik: number, capa: [number, number] }[]} ogeler
- * @param {{ orta: number, ust: number, alt: number, aralik: number }} o ust ve alt: etiket
- *   satırlarının ortalarının inebileceği en üst ve en alt y
+ * ve aralarında en az `aralik` kalır; ikisi de sığmazsa aralık daralır. Sütuna sığmayıp birkaç
+ * satıra inen adın fazla yüksekliği `ek` ile verilir: komşularıyla arasına bunun yarısı kadar
+ * daha pay kalır ve ortası üst ve alt sınırdan bunun yarısı kadar içeride durur.
+ * @param {{ kimlik: number, capa: [number, number], ek?: number }[]} ogeler ek: etiketin tek
+ *   satırdan fazla yüksekliği (piksel; yoksa 0)
+ * @param {{ orta: number, ust: number, alt: number, aralik: number }} o ust ve alt: tek satırlık
+ *   etiketlerin ortalarının inebileceği en üst ve en alt y; aralik: iki tek satırlık etiketin
+ *   ortaları arasındaki en az uzaklık
  * @returns {Map<number, EtiketYeri>}
  */
 export function etiketYerlesimi(ogeler, o) {
   const yukseklik = Math.max(0, o.alt - o.ust);
-  const sigar = Math.max(1, Math.floor(yukseklik / o.aralik) + 1);
+  /** @param {{ ek?: number }} e */
+  const ek = (e) => e.ek ?? 0;
+  /** Bir yanın etiketleri üst üste binmeden sığıyor mu. @param {typeof ogeler} liste */
+  const sigar = (liste) => liste.length <= 1 || (liste.length - 1) * o.aralik + liste.reduce((t, e) => t + ek(e), 0) <= yukseklik;
   const sol = ogeler.filter((e) => e.capa[0] < o.orta);
   const sag = ogeler.filter((e) => e.capa[0] >= o.orta);
   // Ortaya en yakın olanlar önce taşınır.
-  if (sol.length > sigar) {
+  if (!sigar(sol)) {
     sol.sort((p, q) => q.capa[0] - p.capa[0]);
-    while (sol.length > sigar && sag.length < sigar) sag.push(/** @type {typeof sol[number]} */ (sol.shift()));
+    while (!sigar(sol) && sigar([...sag, sol[0]])) sag.push(/** @type {typeof sol[number]} */ (sol.shift()));
   }
-  if (sag.length > sigar) {
+  if (!sigar(sag)) {
     sag.sort((p, q) => p.capa[0] - q.capa[0]);
-    while (sag.length > sigar && sol.length < sigar) sol.push(/** @type {typeof sag[number]} */ (sag.shift()));
+    while (!sigar(sag) && sigar([...sol, sag[0]])) sol.push(/** @type {typeof sag[number]} */ (sag.shift()));
   }
   /** @type {Map<number, EtiketYeri>} */
   const sonuc = new Map();
@@ -243,16 +250,22 @@ export function etiketYerlesimi(ogeler, o) {
     const s = [...liste].sort((p, q) => p.capa[1] - q.capa[1] || p.capa[0] - q.capa[0]);
     const n = s.length;
     if (!n) continue;
-    const aralik = n > sigar ? yukseklik / Math.max(1, n - 1) : o.aralik;
-    const y = s.map((e) => Math.min(Math.max(e.capa[1], o.ust), o.alt));
-    for (let i = 1; i < n; i++) y[i] = Math.max(y[i], y[i - 1] + aralik);
-    if (y[n - 1] > o.alt) {
-      y[n - 1] = o.alt;
-      for (let i = n - 2; i >= 0; i--) y[i] = Math.min(y[i], y[i + 1] - aralik);
+    const ust = s.map((e) => o.ust + ek(e) / 2);
+    const alt = s.map((e) => o.alt - ek(e) / 2);
+    // Ardışık iki etiketin ortaları arasındaki en az uzaklık; yan sığmıyorsa hepsi aynı oranda daralır.
+    const pay = s.map((e, i) => (i ? o.aralik + (ek(s[i - 1]) + ek(e)) / 2 : 0));
+    const gereken = pay.reduce((t, p) => t + p, 0);
+    const olan = Math.max(0, alt[n - 1] - ust[0]);
+    if (gereken > olan) for (let i = 1; i < n; i++) pay[i] *= olan / gereken;
+    const y = s.map((e, i) => Math.min(Math.max(e.capa[1], ust[i]), alt[i]));
+    for (let i = 1; i < n; i++) y[i] = Math.max(y[i], y[i - 1] + pay[i]);
+    if (y[n - 1] > alt[n - 1]) {
+      y[n - 1] = alt[n - 1];
+      for (let i = n - 2; i >= 0; i--) y[i] = Math.min(y[i], y[i + 1] - pay[i + 1]);
     }
-    if (y[0] < o.ust) {
-      y[0] = o.ust;
-      for (let i = 1; i < n; i++) y[i] = Math.max(y[i], y[i - 1] + aralik);
+    if (y[0] < ust[0]) {
+      y[0] = ust[0];
+      for (let i = 1; i < n; i++) y[i] = Math.max(y[i], y[i - 1] + pay[i]);
     }
     s.forEach((e, i) => sonuc.set(e.kimlik, { yan, y: y[i] }));
   }

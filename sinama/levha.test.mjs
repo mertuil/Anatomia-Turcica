@@ -151,6 +151,29 @@ test('alta taşan etiketler yukarı itilir, sığmayan yan öbür yana taşar', 
   for (let i = 1; i < sol.length; i++) assert.ok(sol[i] - sol[i - 1] >= 30 - 1e-9);
 });
 
+test('birkaç satıra inen etiketin komşularıyla arasında fazladan pay kalır', () => {
+  /** @type {{ kimlik: number, capa: [number, number], ek?: number }[]} */
+  const ogeler = [{ kimlik: 1, capa: [10, 50] }, { kimlik: 2, capa: [10, 52], ek: 15 }, { kimlik: 3, capa: [10, 54] }];
+  const y = etiketYerlesimi(ogeler, { orta: 50, ust: 0, alt: 300, aralik: 17 });
+  const [a, b, c] = [1, 2, 3].map((k) => y.get(k)?.y ?? NaN);
+  assert.equal(a, 50);
+  assert.equal(b - a, 17 + 7.5);
+  assert.equal(c - b, 17 + 7.5);
+});
+
+test('birkaç satıra inen etiket yerden sayılır ve sınırdan içeride durur', () => {
+  // Altı tek satırlık etiket bir yana sığar (0, 20, ..., 100); biri iki satır olunca (ek 20) beşi sığar.
+  const ogeler = Array.from({ length: 6 }, (_, i) => ({ kimlik: i + 1, capa: /** @type {[number, number]} */ ([10 + i, 0]), ek: i === 0 ? 20 : 0 }));
+  const tek = etiketYerlesimi(ogeler.map((e) => ({ ...e, ek: 0 })), { orta: 50, ust: 0, alt: 100, aralik: 20 });
+  assert.equal([...tek.values()].filter((v) => v.yan === 'sol').length, 6);
+  const y = etiketYerlesimi(ogeler, { orta: 50, ust: 0, alt: 100, aralik: 20 });
+  assert.equal([...y.values()].filter((v) => v.yan === 'sol').length, 5);
+  assert.equal(y.get(6)?.yan, 'sag');
+  assert.equal(y.get(1)?.y, 10);
+  assert.equal((y.get(2)?.y ?? NaN) - (y.get(1)?.y ?? NaN), 30);
+  for (const v of y.values()) assert.ok(v.y >= 0 && v.y <= 100, `y ${v.y}`);
+});
+
 test('levha soruları yinelenmez, seçenekleri doğru yapıyı içerir', () => {
   const kimlikler = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   const sorular = levhaSorulari(kimlikler, { sayi: 10, rastgele: tohumlu(3) });
