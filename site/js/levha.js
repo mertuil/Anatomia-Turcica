@@ -294,10 +294,11 @@ const bolumTuru = (tur) => tur.endsWith('-bolumu');
 /**
  * Levhada etiketlenecek ve sorulacak yapılar: adayların iç içe olmayan bir seçkisi. Bölüm
  * türündeki bir yapı, onu kapsayan bir aday varsa etiketlenmez (deltoid kasının bölümleri yerine
- * kasın kendisi, biceps brachii'nin başları yerine kasın kendisi). Bölüm olmayan başka bir adayı
- * kapsayan yapı da etiketlenmez (quadriceps femoris yerine dört kası). Kapsama, levhada çizilen
- * ağlar üzerinden bakılır; ağları aynı olan iki adaydan bölüm olmayan, ikisi de aynı türdense
- * önce gelen kalır.
+ * kasın kendisi, biceps brachii'nin başları yerine kasın kendisi). Bölüm olmayan adayları
+ * kapsayan yapı, bütün ağları onlarda kalıyorsa etiketlenmez (quadriceps femoris yerine dört
+ * kası); onlarda olmayan kendi ağı da varsa etiketlenir (m. obliquus externus abdominis, altındaki
+ * ligamentum inguinale ile birlikte). Kapsama, levhada çizilen ağlar üzerinden bakılır; ağları
+ * aynı olan iki adaydan bölüm olmayan, ikisi de aynı türdense önce gelen kalır.
  * @param {LevhaAdayi[]} adaylar
  * @returns {LevhaAdayi[]} verilen sırayla
  */
@@ -307,7 +308,7 @@ export function etiketlenecekler(adaylar) {
   const tasir = (i, j) => kume[j].size > 0 && kume[j].size <= kume[i].size && [...kume[j]].every((g) => kume[i].has(g));
   return adaylar.filter((a, i) => {
     if (!kume[i].size) return false;
-    return !adaylar.some((b, j) => {
+    const elenir = adaylar.some((b, j) => {
       if (j === i) return false;
       if (kume[i].size === kume[j].size) {
         // Ağları aynı iki aday: biri kalır.
@@ -315,9 +316,16 @@ export function etiketlenecekler(adaylar) {
         if (bolumTuru(a.tur) !== bolumTuru(b.tur)) return bolumTuru(a.tur);
         return j < i;
       }
-      if (bolumTuru(a.tur) && tasir(j, i)) return true; // a, b'nin bölümü
-      return !bolumTuru(b.tur) && tasir(i, j); // a, bölüm olmayan b'yi kapsıyor
+      return bolumTuru(a.tur) && tasir(j, i); // a, b'nin bölümü
     });
+    if (elenir) return false;
+    // a'nın kapsadığı bölüm olmayan adayların ağları: a'nın bütün ağları bunlardaysa a etiketlenmez.
+    /** @type {Set<string>} */
+    const kapsanan = new Set();
+    adaylar.forEach((b, j) => {
+      if (j !== i && !bolumTuru(b.tur) && kume[j].size < kume[i].size && tasir(i, j)) for (const g of kume[j]) kapsanan.add(g);
+    });
+    return !kapsanan.size || [...kume[i]].some((g) => !kapsanan.has(g));
   });
 }
 

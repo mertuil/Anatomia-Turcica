@@ -205,6 +205,20 @@ test('bölümleri ayrı modellenmiş kasta kasın kendisi, kas topluluğunda kas
   ]);
 });
 
+test('bölüm olmayan bir adayı kapsayan yapı, kapsanmayan kendi ağı da varsa etiketlenir', () => {
+  const adaylar = [
+    aday('obliquus_externus_abdominis', 'kas', ['oe1', 'oe2', 'li']),
+    aday('ligamentum_inguinale', 'fasya', ['li']),
+    aday('levator_ani', 'kas', ['ic', 'pc', 'at']),
+    aday('iliococcygeus', 'kas', ['ic']),
+    aday('pubococcygeus', 'kas', ['pc']),
+    aday('arcus_tendineus_levatoris_ani', 'tendon', ['at']),
+  ];
+  assert.deepEqual(etiketlenecekler(adaylar).map((a) => a.kimlik), [
+    'obliquus_externus_abdominis', 'ligamentum_inguinale', 'iliococcygeus', 'pubococcygeus', 'arcus_tendineus_levatoris_ani',
+  ]);
+});
+
 test('ağları aynı iki adaydan bölüm olmayan, ikisi de aynı türdense önceki kalır', () => {
   assert.deepEqual(etiketlenecekler([aday('bolum', 'kas-bolumu', ['a']), aday('kas', 'kas', ['a'])]).map((a) => a.kimlik), ['kas']);
   assert.deepEqual(etiketlenecekler([aday('ilk', 'kemik', ['a', 'b']), aday('ikinci', 'kemik', ['b', 'a'])]).map((a) => a.kimlik), ['ilk']);

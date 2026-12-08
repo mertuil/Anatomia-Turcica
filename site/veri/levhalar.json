@@ -122,6 +122,59 @@
           "sahne": "bolge/bas/kemik-kas",
           "yon": "sag",
           "yapilar": ["frontalis", "occipitalis", "temporoparietalis", "galea_aponeurotica", "procerus", "nasalis", "depressor_septi_nasi", "orbicularis_oculi", "corrugator_supercilii", "orbicularis_oris", "depressor_anguli_oris", "risorius", "zygomaticus_major", "zygomaticus_minor", "levator_labii_superioris", "levator_nasolabialis", "depressor_labii_inferioris", "levator_anguli_oris", "bucinator", "mentalis", "masseter", "temporalis", "pterygoideus_lateralis", "pterygoideus_medialis"]
+        },
+        {
+          "id": "govde-kaslari-on",
+          "ad": { "tr": "Gövde kasları, önden (yüzeyel)", "en": "Muscles of the trunk, anterior view (superficial)" },
+          "sahne": "bolge/govde/kemik-kas",
+          "yon": "on",
+          "yapilar": ["trapezius", "pectoralis_major", "serratus_anterior", "latissimus_dorsi", "obliquus_externus_abdominis", "linea_alba", "ligamentum_inguinale"]
+        },
+        {
+          "id": "govde-kaslari-on-orta",
+          "ad": { "tr": "Gövde kasları, önden (orta katman)", "en": "Muscles of the trunk, anterior view (middle layer)" },
+          "sahne": "bolge/govde/kemik-kas",
+          "yon": "on",
+          "gizli": ["pectoralis_major", "obliquus_externus_abdominis"],
+          "yapilar": ["trapezius", "subclavius", "pectoralis_minor", "serratus_anterior", "latissimus_dorsi", "musculi_intercostales_externi", "musculi_intercostales_interni", "rectus_abdominis", "obliquus_internus_abdominis", "linea_alba"]
+        },
+        {
+          "id": "govde-kaslari-on-derin",
+          "ad": { "tr": "Gövde kasları, önden (derin katman)", "en": "Muscles of the trunk, anterior view (deep layer)" },
+          "sahne": "bolge/govde/kemik-kas",
+          "yon": "on",
+          "gizli": ["pectoralis_major", "pectoralis_minor", "obliquus_externus_abdominis", "obliquus_internus_abdominis"],
+          "yapilar": ["trapezius", "subclavius", "serratus_anterior", "latissimus_dorsi", "musculi_intercostales_externi", "musculi_intercostales_interni", "rectus_abdominis", "pyramidalis", "transversus_abdominis", "linea_alba"]
+        },
+        {
+          "id": "govde-kaslari-arka",
+          "ad": { "tr": "Gövde kasları, arkadan (yüzeyel)", "en": "Muscles of the trunk, posterior view (superficial)" },
+          "sahne": "bolge/govde/kemik-kas",
+          "yon": "arka",
+          "yapilar": ["trapezius", "latissimus_dorsi", "splenius_capitis", "serratus_anterior", "obliquus_externus_abdominis", "obliquus_internus_abdominis"]
+        },
+        {
+          "id": "govde-kaslari-arka-orta",
+          "ad": { "tr": "Gövde kasları, arkadan (orta katman)", "en": "Muscles of the trunk, posterior view (middle layer)" },
+          "sahne": "bolge/govde/kemik-kas",
+          "yon": "arka",
+          "gizli": ["trapezius", "latissimus_dorsi"],
+          "yapilar": ["levator_scapulae", "rhomboideus_minor", "rhomboideus_major", "serratus_posterior_superior", "serratus_posterior_inferior", "splenius_capitis", "splenius_colli", "serratus_anterior", "musculi_intercostales_externi", "obliquus_externus_abdominis", "obliquus_internus_abdominis", "iliocostalis_thoracis", "iliocostalis_lumborum", "longissimus_thoracis", "spinalis_thoracis", "spinalis_capitis", "semispinalis_thoracis"]
+        },
+        {
+          "id": "govde-kaslari-arka-derin",
+          "ad": { "tr": "Gövde kasları, arkadan (derin katman)", "en": "Muscles of the trunk, posterior view (deep layer)" },
+          "sahne": "bolge/govde/kemik-kas",
+          "yon": "arka",
+          "gizli": ["trapezius", "latissimus_dorsi", "rhomboideus_major", "rhomboideus_minor", "levator_scapulae", "serratus_posterior_superior", "serratus_posterior_inferior", "splenius_capitis", "splenius_colli"],
+          "yapilar": ["iliocostalis_colli", "iliocostalis_thoracis", "iliocostalis_lumborum", "longissimus_capitis", "longissimus_colli", "longissimus_thoracis", "spinalis_capitis", "spinalis_colli", "spinalis_thoracis", "semispinalis_colli", "semispinalis_thoracis", "levatores_longi_costarum", "musculi_intercostales_externi", "serratus_anterior", "obliquus_externus_abdominis", "obliquus_internus_abdominis"]
+        },
+        {
+          "id": "govde-kaslari-yan",
+          "ad": { "tr": "Gövde kasları, yandan", "en": "Muscles of the trunk, lateral view" },
+          "sahne": "bolge/govde/kemik-kas",
+          "yon": "sag",
+          "yapilar": ["trapezius", "levator_scapulae", "splenius_capitis", "pectoralis_major", "serratus_anterior", "latissimus_dorsi", "musculi_intercostales_externi", "obliquus_externus_abdominis", "obliquus_internus_abdominis", "ligamentum_inguinale"]
         }
       ]
     },
@@ -194,6 +247,14 @@
           "yalniz": ["femur"]
         },
         {
+          "id": "femur-isaretleri-yan",
+          "ad": { "tr": "Femur, yandan", "en": "Femur, lateral view" },
+          "tur": "isaret",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sag",
+          "yalniz": ["femur"]
+        },
+        {
           "id": "tibia-fibula-isaretleri-on",
           "ad": { "tr": "Tibia ve fibula, önden", "en": "Tibia and fibula, anterior view" },
           "tur": "isaret",
@@ -207,6 +268,14 @@
           "tur": "isaret",
           "sahne": "bolge/alt-ekstremite/kemik/sag",
           "yon": "arka",
+          "yalniz": ["tibia", "fibula"]
+        },
+        {
+          "id": "tibia-fibula-isaretleri-yan",
+          "ad": { "tr": "Tibia ve fibula, yandan", "en": "Tibia and fibula, lateral view" },
+          "tur": "isaret",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sag",
           "yalniz": ["tibia", "fibula"]
         },
         {
@@ -296,6 +365,14 @@
           "yalniz": ["femur"]
         },
         {
+          "id": "femur-yapisma-yan",
+          "ad": { "tr": "Femur, yandan", "en": "Femur, lateral view" },
+          "tur": "yapisma",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sag",
+          "yalniz": ["femur"]
+        },
+        {
           "id": "tibia-fibula-yapisma-on",
           "ad": { "tr": "Tibia ve fibula, önden", "en": "Tibia and fibula, anterior view" },
           "tur": "yapisma",
@@ -309,6 +386,14 @@
           "tur": "yapisma",
           "sahne": "bolge/alt-ekstremite/kemik/sag",
           "yon": "arka",
+          "yalniz": ["tibia", "fibula"]
+        },
+        {
+          "id": "tibia-fibula-yapisma-yan",
+          "ad": { "tr": "Tibia ve fibula, yandan", "en": "Tibia and fibula, lateral view" },
+          "tur": "yapisma",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sag",
           "yalniz": ["tibia", "fibula"]
         },
         {

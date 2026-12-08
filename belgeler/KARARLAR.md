@@ -555,7 +555,7 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
     Her levha bir hazır sahneyi bir yönden çizer; taraflı bölgelerde sağ taraf çizilir. Önden bakışta hastanın sağı levhanın solunda kalır; anatomik duruşta karşıdan bakılan görünüm budur. Üstten bakışta levhanın yukarısı hastanın önüdür; ayak sırtında parmaklar yukarıdadır.
 248. **Etiketlenen ve sorulan yapılar.**
     - **Aday.** Sahnede çizilen ve 3B quizin kuralına göre sorulabilen yapılar adaydır: adı yayında, grup, ağsız ya da quiz dışı değil.
-    - **Seçki.** Adaylardan iç içe olmayan bir seçki etiketlenir (`site/js/levha.js`, `etiketlenecekler`). Kas başı ya da kemik bölümü gibi bölüm türündeki bir kayıt, onu kapsayan bir aday varsa etiketlenmez: deltoideus'un bölümleri yerine kasın kendisi etiketlenir. Bölüm olmayan bir adayı kapsayan yapı da etiketlenmez: quadriceps femoris yerine dört kası etiketlenir.
+    - **Seçki.** Adaylardan iç içe olmayan bir seçki etiketlenir (`site/js/levha.js`, `etiketlenecekler`). Kas başı ya da kemik bölümü gibi bölüm türündeki bir kayıt, onu kapsayan bir aday varsa etiketlenmez: deltoideus'un bölümleri yerine kasın kendisi etiketlenir. Bölüm olmayan bir adayı kapsayan yapı da etiketlenmez: quadriceps femoris yerine dört kası etiketlenir. *Değişti: bkz. 280.*
     - **Görünürlük eşiği.** Yapı levhada yeterince görünüyorsa etiketlenir ve sorulur. En az (uzun kenar / 50)² pikseli olmalı. Sınırdan en az max(3, uzun kenar / 230) piksel içeride bir noktası da olmalı ki parmakla dokunulabilsin.
     - **Etiketlenmeyenler.** Bu ağlar da çizilir, önündekini örter ve sınırları çizgiyle ayrılır. Listede olmayan ya da az görünen bir adaya dokununca adı yine görünür.
     - **Adın dili.** Adlar quiz ve görüntüleme ekranındaki kuralla yazılır. Türkçe arayüzde onaylı Türkçe ad, yoksa Latince ad; İngilizce arayüzde İngilizce ad.
@@ -660,7 +660,7 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
     - **Çalışma biçimi.** Bundan sonraki işler ayrı bir dalda yapılır ve PR'la sunulur. Birleştirme sahibinin sözüyle olur.
     - **Sıra.** Önce yayın hazırlığı yapılır (274-277), sonra yeni levhalar. İlk açılıştan sonra internetsiz çalışma 8. faz olur ve yayından sonra kurulur (`YOL-HARITASI.md`).
     - **Kalanlar** (açık kararlar 61-64). Küp görünümü kalır; küp paneline voksel sekmesine bir bağ eklendi (272). Şunlar şimdilik olduğu gibi kalır: levha listesi ve yapı listeleri, keşfet kipindeki ad düzeni, levha, küp ve voksel ekranlarının metinleri, kartın yükleme notları, görüntüleme ekranının metinleri. Sahibi ekrana bakınca değişeni söyler.
-    - **Yeni levhalar** (63). Sıradaki levhalar gövde kaslarıdır; sonra damarlar ve sinirler gelir. İşaret ve yapışma levhalarına femur ve tibia için yandan bakış eklenir. İkisi de yayın hazırlığından sonra yapılır.
+    - **Yeni levhalar** (63). Sıradaki levhalar gövde kaslarıdır; sonra damarlar ve sinirler gelir. İşaret ve yapışma levhalarına femur ve tibia için yandan bakış eklenir. İkisi de yayın hazırlığından sonra yapılır. *Uygulandı: 278-280.*
     - **Kas adlarının gösterimi.** Başlıklarda, listelerde ve levha etiketlerinde ad TA2'deki gibi kalır ("Adductor magnus", "Musculus gluteus medius"). "M." ile birörnek yazılmaz.
     - **İşaret ve yapışma verisi** (65). Femurun suprakondiler çizgileri, adları takas edilerek geri alındı (270). M. flexor ulnaris carpi'nin ulnar başının alanı dışarıda kalır (271). Kaynakta eksik alanlar için levhada not gösterilmez.
     - **Taslak kartlar.** Beş düzeltme yalnız taslak kartlarda yapıldı (273). Kısaltılan yerlerde düşen ayrıntılar için (268) yeni bir çalışma yapılmaz; bu yerlere kartlar onaylanırken bakılır.
@@ -722,6 +722,29 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
     - **Ham dosyalar gerekmez.** İş akışı `ham/` klasörü olmadan çalışır. Bu, dal ham klasörü olmayan yeni bir kopyaya alınıp aynı komutlarla denendi.
     - **Yerel kopya.** Yayın kopyası yerelde de aynı komutla çıkarılır; depo kökündeki `yayin/` klasörü depoya girmez (`.gitignore`).
     - **Henüz çalıştırılmadı.** Pages ayarları ve alan adı sahibinin işidir (`belgeler/YAYIN.md`). Sahibi "yayınla" demeden iş akışı çalıştırılmaz.
+
+### 8 Aralık 2026, levhalar: gövde kasları ve yandan bakışlar
+
+278. **Gövde kası levhaları** (269). "Baş ve gövde" bölümüne yedi levha eklendi. Hepsi gövdenin kemik ve kas sahnesini (`bolge/govde/kemik-kas`) çizer: gövdenin kasları ve kemikleri, bağlam olarak da boyun omurları, os occipitale, os temporale, clavicula, scapula ve humerus.
+    - **Katmanlar.** Önden ve arkadan üçer levha var: yüzeyel, orta katman ve derin katman. Alttaki katman, üstteki kaslar levhada çizilmeyerek (`gizli`) açılır.
+        - Önden orta katman: M. pectoralis major ve m. obliquus externus abdominis çizilmez. M. pectoralis minor, m. subclavius, interkostal kaslar ve m. obliquus internus abdominis görünür.
+        - Önden derin katman: Ayrıca m. pectoralis minor ve m. obliquus internus abdominis çizilmez. M. rectus abdominis ve m. transversus abdominis görünür.
+        - Arkadan orta katman: M. trapezius ve m. latissimus dorsi çizilmez. Rhomboid kaslar, levator scapulae, iki serratus posterior kası, splenius kasları ve erector spinae'nin kolları görünür.
+        - Arkadan derin katman: Ayrıca rhomboid kaslar, levator scapulae, serratus posterior ve splenius kasları çizilmez. Erector spinae'nin kolları ve semispinalis kasları görünür.
+    - **Yandan.** Bir levha gövdeyi sağdan çizer (`sag`); levhada ön sağdadır. M. serratus anterior'un dişleri ve m. obliquus externus abdominis görünür. Humerus bağlam kemiği olarak çizilir ve göğüs yan duvarının bir kısmını örter.
+    - **Yapı listeleri.** Her levhanın listesinde o bakışta görünmesi beklenen kaslar var; ön ve yan levhalarda ayrıca linea alba ya da ligamentum inguinale. Kemikler listelenmedi. Etiketlenen yapı sayıları: önden 7, 10 ve 9; arkadan 6, 17 ve 14; yandan 10. Listede olup görünürlük eşiğinin altında kaldığı için etiketlenmeyenler: derin ön levhada m. pyramidalis, derin arka levhada levatores longi costarum ve m. spinalis colli.
+    - **Pelvis tabanı.** Arkadan bakışta sacrum'un altında görünen pelvis tabanı kasları (m. coccygeus, levator ani'nin bölümleri) listelenmedi; dokununca adlarıyla tanınır.
+    - **Adlar.** "Gövde kasları, önden (yüzeyel)", "Gövde kasları, önden (orta katman)", "Gövde kasları, arkadan (derin katman)", "Gövde kasları, yandan" gibi. İngilizcesi "Muscles of the trunk, anterior view (superficial)" biçimindedir.
+    - **Kaynak.** Levhalar yalnız modelden ve kayıtlarımızdan çizilir; başka bir platformdan ya da atlastan görüntü ya da düzen alınmadı (261).
+279. **Femur ile tibia ve fibula yandan** (269). Kemik işaretleri ve kas yapışma yerleri bölümlerinin her birine iki levha eklendi: "Femur, yandan" ve "Tibia ve fibula, yandan" (İngilizcesi "Femur, lateral view", "Tibia and fibula, lateral view"). Os coxae'nin yandan levhaları gibi kamera hastanın sağındadır (`sag`); sağ kemik dış yanından görünür ve levhada ön sağdadır.
+    - **Sayılar.** Kemik işareti: femur 8, tibia ve fibula 19. Yapışma alanı: femur 8, tibia ve fibula 9.
+    - **Görünürlük.** İşaret ve alanların görünürlük kuralı değişmedi (263-264). Kemiğin kenarına yakın öğeler yandan da görünür sayılır, örneğin facies posterior tibiae. Talus çizilmediği için iç malleolün dışa bakan eklem yüzü (facies articularis malleoli medialis) de yandan görünür. Yapışma levhasında m. tibialis posterior'un ve extensor longus hallucis'in origoları tibia ile fibula arasındaki aralıkta görünür.
+    - **Levha sayısı.** 278 ve 279 ile levha sayısı 39'dan 50'ye çıktı.
+    - **Denetim.** Yeni 11 levha yerelde masaüstü ve telefon genişliğinde çizildi. Keşfet, Bul ve Adlandır kipleri ve İngilizce adlar denendi; konsolda hata çıkmadı.
+280. **Etiket seçkisinde kapsama kuralı** (248'in değişmesi).
+    - **Sorun.** Kayıtlarda ligamentum inguinale, m. obliquus externus abdominis'in alt kaydıdır. 248'deki kural, bölüm olmayan bir adayı kapsayan yapıyı etiketlemiyordu. Bu yüzden m. obliquus externus abdominis gövde levhalarında etiketlenmiyordu ve dokununca adı çıkmıyordu. Karnın önünü bu kasın ağı örttüğü için ön levhanın büyük bir bölümü adsız kalıyordu.
+    - **Şimdi.** Bölüm olmayan adayları kapsayan yapı, bütün ağları o adaylarda kalıyorsa yine etiketlenmez: quadriceps femoris yerine dört kası etiketlenir. Onlarda olmayan kendi ağı da varsa yapı da etiketlenir (`site/js/levha.js`, `etiketlenecekler`). Bir ağ birden çok yapıdaysa en az ağlı yapının olur (248): ligamentum inguinale'nin ağı bağın, öbür ağlar kasın kimliğini alır.
+    - **Etki.** Önceki 39 levhada etiket seçkisi iki kuralla da hesaplandı; hiçbiri değişmedi. Gövde levhalarında seçkiye yalnız m. obliquus externus abdominis eklendi. Kuralın sınaması eklendi (`sinama/levha.test.mjs`).
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
@@ -885,3 +908,10 @@ Kart dosyasının sonradan inişi kurulurken çıkan, sahibinin kararını bekle
     - (b) M. flexor carpi ulnaris'in ulnar başının ulnanın ön yüzündeki alanı taslağa alındı. Taslakta mı kalsın, dışarıda mı bırakılsın? Öneri: dışarıda bırakılsın.
     - (c) Levhalarda görünen boşluklar. Kaynakta m. flexor digitorum profundus'un origosu ve m. adductor brevis'in hiçbir alanı yoktur. M. trapezius'un alanları kaynakta karışık olduğu için alınmamıştı (156). Bu yüzden scapula levhalarında trapezius da yoktur. Bu eksikler levhada bir notla söylensin mi? Öneri: hayır. Açık bir kaynak bulunursa eklenir (47); trapezius alanları sahibi baktıktan sonra düzeltilerek alınabilir.
     - *Karara bağlandı: (a) 270, (b) 271, (c) 269, not gösterilmez.*
+
+Yeni levhalar kurulurken çıkan, sahibinin kararını bekleyen:
+
+66. **Gövde kası levhaları ve yandan bakışlar** (278-280). Sahibi ekrana bakınca değişeni söyler (269).
+    - **Gövde kasları.** Katmanlar (önden ve arkadan üçer levha, bir de yandan levha), her levhanın yapı listesi ve adlar: "yüzeyel", "orta katman", "derin katman".
+    - **Yandan bakışlar.** Femur ile tibia ve fibulanın yandan levhaları. Kemiğin kenarındaki ve iç malleolün eklem yüzündeki öğeler de soruluyor (279). Çıkarılması istenen öğe olursa levhaya özel bir dışarıda bırakma listesi eklenebilir.
+    - **Pelvis tabanı.** Pelvis tabanı kasları için ayrı bir levha istenir mi?
