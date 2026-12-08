@@ -50,7 +50,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 - [x] Günlük quiz
 - [x] Puan, günlük hedef, seri, düzeyler
 - [x] Görüntüleme quizleri (etiketli BT; `KARARLAR.md`, 233)
-- [x] 2B levhalar: keşfet, adlandır, bul (`KARARLAR.md`, 246-252; üç bölümde 15 levha)
+- [x] 2B levhalar: keşfet, adlandır, bul (`KARARLAR.md`, 246-252 ve 261-267; beş bölümde 39 levha: yapı levhaları, kemik işaretleri, kas yapışma yerleri)
 
 ## 6. Diğer
 

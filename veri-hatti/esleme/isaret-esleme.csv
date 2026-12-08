@@ -646,8 +646,7 @@ Lateral process of talus.t,disarida,,1461,,,,,,,"Konum belirsiz: çizginin ucu 2
 Lateral pterygoid plate.t,disarida,,629,,,,,,,"Konum belirsiz: çizginin ucu 66.0 mm, etiket 16.4 mm uzakta (sınır 5 mm)"
 Lateral sacral crest.t,al,crista_sacralis_lateralis,1087,os_sacrum,tek,uc,0.0,0.0376 0.9182 -0.0764,0.226 0.194 -0.954,
 Lateral supracondylar line.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
-Lateral supracondylar line.t,al,linea_supracondylaris_lateralis,1379,femur,sag,uc,0.0,-0.0557 0.4932 -0.0272,0.602 0.548 -0.581,
-Lateral supracondylar line.t,aynala,linea_supracondylaris_lateralis,1379,femur,sol,uc,0.0,0.0557 0.4932 -0.0272,-0.602 0.548 -0.581,Sağdaki noktanın orta düzleme göre aynası
+Lateral supracondylar line.t,disarida,,1379,,,,,,,Kaynakta yeri karışık: çizginin ucu femurun iç yanındadır (linea supracondylaris medialis'in yeri); yanlış yer gösterilmesin diye alınmaz.
 Lateral supracondylar ridge.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
 Lateral supracondylar ridge.t,al,crista_supracondylaris_lateralis,1195,humerus,sag,uc,0.0,-0.2393 1.1357 -0.0505,-0.826 0.289 -0.483,
 Lateral supracondylar ridge.t,aynala,crista_supracondylaris_lateralis,1195,humerus,sol,uc,0.0,0.2393 1.1357 -0.0505,0.826 0.289 -0.483,Sağdaki noktanın orta düzleme göre aynası
@@ -752,8 +751,7 @@ Medial process of calcaneal tuberosity.s,disarida,,,,,,,,,Sol etiket: kaynakta k
 Medial process of calcaneal tuberosity.t,disarida,,1470,,,,,,,"Konum belirsiz: çizginin ucu 32.4 mm, etiket 7.2 mm uzakta (sınır 5 mm)"
 Medial pterygoid plate.t,disarida,,630,,,,,,,"Konum belirsiz: çizginin ucu 59.8 mm, etiket 8.3 mm uzakta (sınır 5 mm)"
 Medial supracondylar line.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
-Medial supracondylar line.t,al,linea_supracondylaris_medialis,1378,femur,sag,uc,0.0,-0.1025 0.4915 -0.0289,-0.733 0.43 -0.527,
-Medial supracondylar line.t,aynala,linea_supracondylaris_medialis,1378,femur,sol,uc,0.0,0.1025 0.4915 -0.0289,0.733 0.43 -0.527,Sağdaki noktanın orta düzleme göre aynası
+Medial supracondylar line.t,disarida,,1378,,,,,,,Kaynakta yeri karışık: çizginin ucu femurun dış yanındadır (linea supracondylaris lateralis'in yeri); yanlış yer gösterilmesin diye alınmaz.
 Medial supracondylar ridge.s,disarida,,,,,,,,,Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır
 Medial supracondylar ridge.t,al,crista_supracondylaris_medialis,1199,humerus,sag,uc,0.0,-0.194 1.1226 -0.0367,0.89 0.442 -0.107,
 Medial supracondylar ridge.t,aynala,crista_supracondylaris_medialis,1199,humerus,sol,uc,0.0,0.194 1.1226 -0.0367,-0.89 0.442 -0.107,Sağdaki noktanın orta düzleme göre aynası

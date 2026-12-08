@@ -26,6 +26,22 @@
           "sahne": "bolge/el/kemik/sag",
           "yon": "on",
           "kadrajDisi": ["radius", "ulna"]
+        },
+        {
+          "id": "ornek-isaret",
+          "ad": { "tr": "Örnek işaret levhası", "en": "Sample landmark plate" },
+          "tur": "isaret",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "yalniz": ["humerus"]
+        },
+        {
+          "id": "ornek-yapisma",
+          "ad": { "tr": "Örnek yapışma levhası", "en": "Sample attachment plate" },
+          "tur": "yapisma",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yalniz": ["tibia", "fibula"]
         }
       ]
     }

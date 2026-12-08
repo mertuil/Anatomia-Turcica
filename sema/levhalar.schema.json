@@ -40,6 +40,12 @@
       "type": "object",
       "required": ["id", "ad", "sahne", "yon"],
       "additionalProperties": false,
+      "if": { "required": ["tur"] },
+      "then": {
+        "description": "İşaret ve yapışma levhasında yalniz gerekir; yapilar verilmez (en az 4 ve en çok 0 öğe istenir).",
+        "required": ["yalniz"],
+        "properties": { "yapilar": { "maxItems": 0 } }
+      },
       "properties": {
         "id": { "$ref": "#/$defs/kimlik" },
         "ad": { "$ref": "#/$defs/ad" },
@@ -51,6 +57,17 @@
         "yon": {
           "description": "Kameranın durduğu yan: on (önden), arka (arkadan), sag (sağdan), sol (soldan), ust (yukarıdan), alt (aşağıdan).",
           "enum": ["on", "arka", "sag", "sol", "ust", "alt"]
+        },
+        "tur": {
+          "description": "Levhanın türü. Verilmezse yapı levhasıdır: yapılar etiketlenir ve sorulur. isaret: çizilen kemiklerin kemik işaretleri (isaretler.json) nokta olarak; yapisma: kemiklerin üzerindeki origo ve insersiyo alanları (yapisma.json) renkli alan olarak etiketlenir ve sorulur. İkisinde de yalniz gerekir, yapilar verilmez.",
+          "enum": ["isaret", "yapisma"]
+        },
+        "yalniz": {
+          "description": "Levhada yalnız bu yapılar (altındakilerle birlikte) çizilir; sahnenin öbür yapıları çizilmez.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
         },
         "yapilar": {
           "description": "Etiketlenecek ve sorulacak yapıların kimlikleri; listedekilerden levhada yeterince görünenler etiketlenir. Verilmezse yeterince görünen bütün sorulabilir yapılar etiketlenir. Listede olmayan yapılar da dokununca adıyla tanınır.",

@@ -6,7 +6,7 @@ import test from 'node:test';
 import { adresCoz, adresKur } from '../site/js/adres.js';
 import { tohumlu } from '../site/js/goruntu.js';
 import {
-  ARKA, agKimlikleri, bolgeler, cizgileriKoyulastir, doluKutu, etiketlenecekler, etiketYerlesimi, gorunurBolge, haritaKes,
+  ARKA, agKimlikleri, bolgeler, cizgileriKoyulastir, diskDamgala, doluKutu, etiketlenecekler, etiketYerlesimi, gorunurBolge, haritaKes,
   kimlikHaritasi, kimlikRengi, levhaSorulari, renkGoruntusu, sinirPikselleri, sinirUzakligi,
 } from '../site/js/levha.js';
 import { LEVHA_METINLERI } from '../site/js/levha-dil.js';
@@ -88,6 +88,30 @@ test('L biçimli bölgenin çapası kalın kolundadır', () => {
   assert.ok(b);
   assert.ok(b.capa[0] >= 6 && b.capa[0] <= 9, `çapa ${b.capa}`);
   assert.ok(b.derinlik >= 5);
+});
+
+test('işaret diskleri yalnız zemine basılır; çakışan piksel en yakın noktanın olur', () => {
+  const en = 20;
+  const boy = 10;
+  const harita = new Uint16Array(en * boy).fill(5);
+  for (let y = 0; y < boy; y++) harita[y * en + 19] = ARKA;
+  harita[4 * en + 1] = 7;
+  const zemin = new Set([5]);
+  diskDamgala(harita, en, boy, [
+    { kimlik: 1, x: 3.5, y: 4.5, zemin },
+    { kimlik: 2, x: 8.5, y: 4.5, zemin },
+    { kimlik: 3, x: 17.5, y: 4.5, zemin },
+  ], 3);
+  const at = (/** @type {number} */ x, /** @type {number} */ y) => harita[y * en + x];
+  assert.equal(at(3, 4), 1);
+  assert.equal(at(8, 4), 2);
+  assert.equal(at(5, 4), 1, '1. noktaya 2, 2. noktaya 3 piksel');
+  assert.equal(at(6, 4), 2, '1. noktaya 3, 2. noktaya 2 piksel');
+  assert.equal(at(1, 4), 7, 'başka yapının pikseli zemin değil');
+  assert.equal(at(19, 4), ARKA, 'arka plana disk basılmaz');
+  assert.equal(at(13, 4), 5, 'yarıçapın dışı');
+  assert.equal(at(3, 0), 5, 'yarıçapın dışı (yukarı)');
+  assert.equal(at(3, 2), 1, 'yarıçapın içi (yukarı)');
 });
 
 test('görünür bölge eşiği piksel ve derinliğe bakar', () => {
@@ -235,6 +259,14 @@ test('levha ekranında kullanılan her metin anahtarı tanımlı, tanımlı her 
   const kullanilan = new Set([...kod.matchAll(/\bm\('([a-zA-Z]+)'/g)].map((x) => x[1]));
   // Kip adları m(k) ile alınır.
   for (const k of ['kesfet', 'bul', 'adlandir']) kullanilan.add(k);
+  // Levhanın türüne göre metinler mt('anahtar') ile alınır: anahtarın kendisi ve iki türdeki biçimi.
+  for (const [, a] of kod.matchAll(/\bmt\('([a-zA-Z]+)'/g)) for (const ek of ['', '.isaret', '.yapisma']) kullanilan.add(a + ek);
+  // Kaynak satırı levhanın türüyle, alanın adı ve renk açıklaması alanın türüyle alınır.
+  for (const t of ['isaret', 'yapisma']) kullanilan.add(`kaynak.${t}`);
+  for (const t of ['origo', 'insersiyo']) {
+    kullanilan.add(t);
+    kullanilan.add(`lejant.${t}`);
+  }
   assert.deepEqual([...kullanilan].sort(), Object.keys(LEVHA_METINLERI.tr).sort());
 });
 

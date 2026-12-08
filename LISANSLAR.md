@@ -36,7 +36,7 @@ Lisans sınırı dosya sınırıdır: CC BY-SA lisanslı veri ya da kod ile koru
 | `site/veri/goruntuleme.json`: görüntüleme setlerinin listesi, etiketlerin yapı kayıtlarına eşlemesi ve her setin kaynağı; `veri-hatti/kurallar/goruntu-etiketleri.json` ve `veri-hatti/kurallar/goruntu-setleri/` | CC BY-SA 4.0; setlerin kaynak atfıyla (6. bölüm) |
 | `site/kitaplik/`: three.js | MIT |
 | Kodumuz: `site/index.html`, `site/css/`, `site/js/`, `sema/`, `sinama/`, `tipler/`, `veri-hatti/` içindeki betikler, `package.json` ve yapılandırma dosyaları | CC BY-SA 4.0 (1. bölüm) |
-| İçeriğimiz: `site/veri/adlar.json` (Türkçe adlar, kalıpla kurulmuş adlar), `site/veri/kartlar.json` (kart metinleri), quiz içeriği, `site/veri/levhalar.json` (levhaların listesi, yönleri ve yapı listeleri), `site/gorsel/`, `belgeler/` ile `veri-hatti/` altındaki belgeler (`.md`) ve kökteki belgeler | © Tüm hakları saklıdır |
+| İçeriğimiz: `site/veri/adlar.json` (Türkçe adlar, kalıpla kurulmuş adlar), `site/veri/kartlar.json` (kart metinleri), quiz içeriği, `site/veri/levhalar.json` (levhaların listesi, türleri, yönleri ve yapı listeleri), `site/gorsel/`, `belgeler/` ile `veri-hatti/` altındaki belgeler (`.md`) ve kökteki belgeler | © Tüm hakları saklıdır |
 
 ## Baş-Boyun Anatomi Atlası
 
@@ -109,6 +109,7 @@ Levhalar (2B) ve küp görünümü depoda görüntü dosyası olarak durmaz. Say
 
 - **Levhalar.** Z-Anatomy'den türetilen modellerden çizilen levha görüntüsü CC BY-SA 4.0 ile, Z-Anatomy ve BodyParts3D atıflarıyla paylaşılır. Ek kaynaklardan gelen bir model (BodyParts3D, HRA, IE-Map; yukarıda) çizime girerse onun atfı da eklenir; o modellerin lisansı (CC BY 4.0) uyarlamanın CC BY-SA 4.0 ile paylaşılmasına izin verir. Ticari olmayan lisanslı böbrek dosyası (`bobrek-nc`) levhaya çizilmez; böylece her levha görüntüsü tek lisansla paylaşılabilir. Levhanın altında çizime giren modellerin atıfları ve lisansı yazar (`site/js/levha-arayuz.js`, `kaynakCiz`; atıflar `site/js/kaynaklar.js`, `modelAtiflari`); ayrıntılar "Kaynaklar ve lisans" sayfasındadır.
 - **Levhalardaki adlar.** Adlar görüntüye işlenmez, üstüne ayrı bir katman olarak yazılır. Latince ve İngilizce adlar yapı dosyasından (`site/veri/yapilar.json`, CC BY-SA 4.0), Türkçe adlar ad dosyasından (`site/veri/adlar.json`, kendi içeriğimiz) gelir. Levhaların listesi, bakış yönleri ve etiketlenecek yapı listeleri (`site/veri/levhalar.json`) kendi içeriğimizdir.
+- **Kemik işareti ve yapışma levhaları.** Bu levhalarda yalnız kemik modeli çizilir. İşaretlerin yerleri ve adları `site/veri/isaretler.json` dosyasından gelir. Yapışma alanları `site/veri/yapisma.json` dosyasından ve yapışma modelinden (`yapisma-hafif.glb`) gelir. Üçü de Z-Anatomy'den türetilmiştir ve CC BY-SA 4.0 lisanslıdır. Bu levhaların görüntüsü de CC BY-SA 4.0 ile, Z-Anatomy ve BodyParts3D atıflarıyla paylaşılır. Levhanın altındaki kaynak satırı veri dosyasını ve lisansını da anar (`belgeler/KARARLAR.md`, 261-265).
 - **Küp görünümü.** 3B sahnede görünen ağlar küplere çevrilir; küplerin rengi ağın köşe renginden gelir. Görüntü 3B sahnenin kendisi gibi sahnedeki modellerin lisanslarını ve atıflarını taşır; böbrek görünüyorsa onun ticari olmayan şartı da geçerlidir.
 
 ## 4. Terimler
@@ -130,6 +131,7 @@ Levhalar (2B) ve küp görünümü depoda görüntü dosyası olarak durmaz. Say
   - Her işaretin noktası, çizginin işaret eden ucuna (o uç uzaksa etiketin ucuna) en yakın kemik yüzeyi noktasıdır.
   - Kaynakta sol etiketlerin konumu kullanılamadığı için sol nokta, sağdaki noktanın orta düzleme göre aynasına sol kemiğin yüzeyinde en yakın noktadır.
   - Konumu kemiğin yüzeyinden 5 mm'den uzak kalan etiketler alınmadı; liste ve gerekçeler tablodadır.
+  - Kaynakta adları yer değiştirmiş görünen iki etiket (femurun linea supracondylaris medialis ve lateralis'i) alınmadı; gerekçe kural dosyasındadır (`belgeler/KARARLAR.md`, 266).
 
   Adlar `yapilar.json` dosyasındaki kurallarla yazılır. CC BY-SA 4.0; dosyanın içinde Z-Anatomy'ye atıf yazar.
 - `site/veri/adlar.json`: Türkçe adlar ile TA2'de tekil terimi olmayan yapıların TA2'deki kalıba göre kurulmuş Latince ve İngilizce adları. Kendi içeriğimizdir.

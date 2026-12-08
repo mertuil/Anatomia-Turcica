@@ -50,6 +50,7 @@
     "Short head of biceps femoris.e": {"tur": "origo"},
     "External abdominal oblique muscle.o4": {"tur": "insersiyo"},
     "External abdominal oblique muscle.o5": {"taslak": "alanın çoğu kemik yüzeyinden uzakta (açık karar 45 e)", "tur": "insersiyo"},
+    "Ulnar head of flexor carpi ulnaris.o": {"taslak": "alan ulnanın ön yüzünde; m. flexor carpi ulnaris'in caput ulnare'si olecranon'dan ve ulnanın arka kenarından başlar, ön yüz m. flexor digitorum profundus'un yeridir (açık karar 45 e)"},
     "Internal abdominal oblique muscle.o": {"tur": "insersiyo"},
     "Internal abdominal oblique muscle.o1": {"tur": "insersiyo"},
     "Internal abdominal oblique muscle.o2": {"tur": "insersiyo"},

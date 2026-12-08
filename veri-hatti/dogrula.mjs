@@ -639,6 +639,27 @@ export function tumDenetimler() {
           if (!y) hatalar.push(`${ad}: kadraj dışı "${id}" kaydı yok`);
           else if (!aglari(y).some((a) => cizilir(a) && !gizliAglar.has(a))) hatalar.push(`${ad}: kadraj dışı "${id}" bu levhada çizilmiyor`);
         }
+        for (const id of l.yalniz ?? []) {
+          const y = kayit.get(id);
+          if (!y) hatalar.push(`${ad}: yalnız çizilen "${id}" kaydı yok`);
+          else if (!aglari(y).some((a) => cizilir(a) && !gizliAglar.has(a))) hatalar.push(`${ad}: yalnız çizilen "${id}" bu levhada çizilmiyor`);
+        }
+        // İşaret ve yapışma levhası: çizilen kemiklerin sorulacak öğesi olmalı (sayfadaki seçkiyle aynı).
+        const altKimlikler = (/** @type {string} */ id) => {
+          const sonuc = new Set([id]);
+          const yigin = [id];
+          while (yigin.length) for (const c of cocuk.get(/** @type {string} */ (yigin.pop())) ?? []) if (!sonuc.has(c.id)) { sonuc.add(c.id); yigin.push(c.id); }
+          return sonuc;
+        };
+        const levhaKemikleri = new Set((l.yalniz ?? []).flatMap((/** @type {string} */ id) => [...altKimlikler(id)]));
+        if (l.tur === 'isaret') {
+          const n = isaretler.filter((i) => i.denetlendi === true && !i.degisken && levhaKemikleri.has(i.kemik)).length;
+          if (n < 4) hatalar.push(`${ad}: çizilen kemiklerde sorulacak kadar işaret yok (${n})`);
+        }
+        if (l.tur === 'yapisma') {
+          const n = alanlar.filter((a) => !a.taslak && (a.tur === 'origo' || a.tur === 'insersiyo') && levhaKemikleri.has(a.kemik)).length;
+          if (n < 4) hatalar.push(`${ad}: çizilen kemiklerde sorulacak kadar yapışma alanı yok (${n})`);
+        }
         const cizilen = (/** @type {string} */ ag) => cizilir(ag) && !gizliAglar.has(ag)
           && !kurulum.durum.opaklik.has(/** @type {any} */ (sahneVerisi.agKatmani.get(ag)).sistem);
         const adaylar = yayinda.filter((y) => y.tur !== 'grup' && !quizDisi.has(y.id))

@@ -124,6 +124,210 @@
           "yapilar": ["frontalis", "occipitalis", "temporoparietalis", "galea_aponeurotica", "procerus", "nasalis", "depressor_septi_nasi", "orbicularis_oculi", "corrugator_supercilii", "orbicularis_oris", "depressor_anguli_oris", "risorius", "zygomaticus_major", "zygomaticus_minor", "levator_labii_superioris", "levator_nasolabialis", "depressor_labii_inferioris", "levator_anguli_oris", "bucinator", "mentalis", "masseter", "temporalis", "pterygoideus_lateralis", "pterygoideus_medialis"]
         }
       ]
+    },
+    {
+      "id": "kemik-isaretleri",
+      "ad": { "tr": "Kemik işaretleri", "en": "Bony landmarks" },
+      "levhalar": [
+        {
+          "id": "humerus-isaretleri-on",
+          "ad": { "tr": "Humerus, önden", "en": "Humerus, anterior view" },
+          "tur": "isaret",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "yalniz": ["humerus"]
+        },
+        {
+          "id": "humerus-isaretleri-arka",
+          "ad": { "tr": "Humerus, arkadan", "en": "Humerus, posterior view" },
+          "tur": "isaret",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yalniz": ["humerus"]
+        },
+        {
+          "id": "radius-ulna-isaretleri-on",
+          "ad": { "tr": "Radius ve ulna, önden", "en": "Radius and ulna, anterior view" },
+          "tur": "isaret",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "yalniz": ["radius", "ulna"]
+        },
+        {
+          "id": "radius-ulna-isaretleri-arka",
+          "ad": { "tr": "Radius ve ulna, arkadan", "en": "Radius and ulna, posterior view" },
+          "tur": "isaret",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yalniz": ["radius", "ulna"]
+        },
+        {
+          "id": "scapula-isaretleri-on",
+          "ad": { "tr": "Scapula, önden", "en": "Scapula, anterior view" },
+          "tur": "isaret",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "yalniz": ["scapula"]
+        },
+        {
+          "id": "scapula-isaretleri-arka",
+          "ad": { "tr": "Scapula, arkadan", "en": "Scapula, posterior view" },
+          "tur": "isaret",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yalniz": ["scapula"]
+        },
+        {
+          "id": "femur-isaretleri-on",
+          "ad": { "tr": "Femur, önden", "en": "Femur, anterior view" },
+          "tur": "isaret",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "on",
+          "yalniz": ["femur"]
+        },
+        {
+          "id": "femur-isaretleri-arka",
+          "ad": { "tr": "Femur, arkadan", "en": "Femur, posterior view" },
+          "tur": "isaret",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yalniz": ["femur"]
+        },
+        {
+          "id": "tibia-fibula-isaretleri-on",
+          "ad": { "tr": "Tibia ve fibula, önden", "en": "Tibia and fibula, anterior view" },
+          "tur": "isaret",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "on",
+          "yalniz": ["tibia", "fibula"]
+        },
+        {
+          "id": "tibia-fibula-isaretleri-arka",
+          "ad": { "tr": "Tibia ve fibula, arkadan", "en": "Tibia and fibula, posterior view" },
+          "tur": "isaret",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yalniz": ["tibia", "fibula"]
+        },
+        {
+          "id": "os-coxae-isaretleri-yan",
+          "ad": { "tr": "Os coxae, yandan", "en": "Hip bone, lateral view" },
+          "tur": "isaret",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sag",
+          "yalniz": ["os_coxae"]
+        },
+        {
+          "id": "os-coxae-isaretleri-ic",
+          "ad": { "tr": "Os coxae, içten", "en": "Hip bone, medial view" },
+          "tur": "isaret",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sol",
+          "yalniz": ["os_coxae"]
+        }
+      ]
+    },
+    {
+      "id": "kas-yapisma-yerleri",
+      "ad": { "tr": "Kas yapışma yerleri", "en": "Muscle attachments" },
+      "levhalar": [
+        {
+          "id": "humerus-yapisma-on",
+          "ad": { "tr": "Humerus, önden", "en": "Humerus, anterior view" },
+          "tur": "yapisma",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "yalniz": ["humerus"]
+        },
+        {
+          "id": "humerus-yapisma-arka",
+          "ad": { "tr": "Humerus, arkadan", "en": "Humerus, posterior view" },
+          "tur": "yapisma",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yalniz": ["humerus"]
+        },
+        {
+          "id": "radius-ulna-yapisma-on",
+          "ad": { "tr": "Radius ve ulna, önden", "en": "Radius and ulna, anterior view" },
+          "tur": "yapisma",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "yalniz": ["radius", "ulna"]
+        },
+        {
+          "id": "radius-ulna-yapisma-arka",
+          "ad": { "tr": "Radius ve ulna, arkadan", "en": "Radius and ulna, posterior view" },
+          "tur": "yapisma",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yalniz": ["radius", "ulna"]
+        },
+        {
+          "id": "scapula-yapisma-on",
+          "ad": { "tr": "Scapula, önden", "en": "Scapula, anterior view" },
+          "tur": "yapisma",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "yalniz": ["scapula"]
+        },
+        {
+          "id": "scapula-yapisma-arka",
+          "ad": { "tr": "Scapula, arkadan", "en": "Scapula, posterior view" },
+          "tur": "yapisma",
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yalniz": ["scapula"]
+        },
+        {
+          "id": "femur-yapisma-on",
+          "ad": { "tr": "Femur, önden", "en": "Femur, anterior view" },
+          "tur": "yapisma",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "on",
+          "yalniz": ["femur"]
+        },
+        {
+          "id": "femur-yapisma-arka",
+          "ad": { "tr": "Femur, arkadan", "en": "Femur, posterior view" },
+          "tur": "yapisma",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yalniz": ["femur"]
+        },
+        {
+          "id": "tibia-fibula-yapisma-on",
+          "ad": { "tr": "Tibia ve fibula, önden", "en": "Tibia and fibula, anterior view" },
+          "tur": "yapisma",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "on",
+          "yalniz": ["tibia", "fibula"]
+        },
+        {
+          "id": "tibia-fibula-yapisma-arka",
+          "ad": { "tr": "Tibia ve fibula, arkadan", "en": "Tibia and fibula, posterior view" },
+          "tur": "yapisma",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yalniz": ["tibia", "fibula"]
+        },
+        {
+          "id": "os-coxae-yapisma-yan",
+          "ad": { "tr": "Os coxae, yandan", "en": "Hip bone, lateral view" },
+          "tur": "yapisma",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sag",
+          "yalniz": ["os_coxae"]
+        },
+        {
+          "id": "os-coxae-yapisma-ic",
+          "ad": { "tr": "Os coxae, içten", "en": "Hip bone, medial view" },
+          "tur": "yapisma",
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sol",
+          "yalniz": ["os_coxae"]
+        }
+      ]
     }
   ]
 }

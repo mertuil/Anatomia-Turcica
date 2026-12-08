@@ -715,8 +715,8 @@ Triceps surae muscle.el,al,triceps_surae_muscle_e_sol,triceps_surae,insersiyo,so
 Triceps surae muscle.er,al,triceps_surae_muscle_e_sag,triceps_surae,insersiyo,sag,calcaneus,Calcaneus.r,,
 Trochanteric insertion.el,disarida,trochanteric_insertion_e_sol,,insersiyo,sol,femur,Femur.l,hangi kasların ortak insersiyosu olduğu kaynakta yazmıyor (büyük olasılıkla m. obturator internus ve mm. gemelli),
 Trochanteric insertion.er,disarida,trochanteric_insertion_e_sag,,insersiyo,sag,femur,Femur.r,hangi kasların ortak insersiyosu olduğu kaynakta yazmıyor (büyük olasılıkla m. obturator internus ve mm. gemelli),
-Ulnar head of flexor carpi ulnaris.ol,al,ulnar_head_of_flexor_carpi_ulnaris_o_sol,caput_ulnare_flexoris_ulnaris_carpi,origo,sol,ulna,Ulna.l,,
-Ulnar head of flexor carpi ulnaris.or,al,ulnar_head_of_flexor_carpi_ulnaris_o_sag,caput_ulnare_flexoris_ulnaris_carpi,origo,sag,ulna,Ulna.r,,
+Ulnar head of flexor carpi ulnaris.ol,al,ulnar_head_of_flexor_carpi_ulnaris_o_sol,caput_ulnare_flexoris_ulnaris_carpi,origo,sol,ulna,Ulna.l,"yeri kuşkulu, yalnız taslak görünümünde: alan ulnanın ön yüzünde; m. flexor carpi ulnaris'in caput ulnare'si olecranon'dan ve ulnanın arka kenarından başlar, ön yüz m. flexor digitorum profundus'un yeridir (açık karar 45 e)",taslak
+Ulnar head of flexor carpi ulnaris.or,al,ulnar_head_of_flexor_carpi_ulnaris_o_sag,caput_ulnare_flexoris_ulnaris_carpi,origo,sag,ulna,Ulna.r,"yeri kuşkulu, yalnız taslak görünümünde: alan ulnanın ön yüzünde; m. flexor carpi ulnaris'in caput ulnare'si olecranon'dan ve ulnanın arka kenarından başlar, ön yüz m. flexor digitorum profundus'un yeridir (açık karar 45 e)",taslak
 Vastus intermedius muscle.ol,al,vastus_intermedius_muscle_o_sol,vastus_intermedius,origo,sol,femur,Femur.l,,
 Vastus intermedius muscle.or,al,vastus_intermedius_muscle_o_sag,vastus_intermedius,origo,sag,femur,Femur.r,,
 Vastus lateralis muscle.ol,al,vastus_lateralis_muscle_o_sol,vastus_lateralis,origo,sol,femur,Femur.l,,

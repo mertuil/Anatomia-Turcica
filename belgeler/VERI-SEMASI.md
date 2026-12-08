@@ -10,7 +10,7 @@ Sayfanın verisi `site/veri/` altında altı dosyada durur. Ayrımın nedeni lis
 | `yapisma.json` | Kas yapışma alanları: alanın ağ adı, bağlı olduğu kayıtlar, tür (origo, insersiyo, tutunma, belirsiz), taraf, üzerinde durduğu kemik | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/yapisma.schema.json` |
 | `isaretler.json` | Kemik işaretleri: TA2 kimliği, Latince ve İngilizce ad, üzerinde durduğu kemik, kemiğin yüzeyindeki noktası ya da noktaları | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/isaretler.schema.json` |
 | `quiz-yolu.json` | Quiz yolunun bölümleri ve üniteleri: ünitenin adı, sahnesi ve sorulabilecek yapıları | © Tüm hakları saklıdır | `sema/quiz-yolu.schema.json` |
-| `levhalar.json` | 2B levhaların bölümleri ve levhaları: levhanın adı, çizdiği sahne, bakış yönü ve isteğe bağlı olarak etiketlenecek yapıları | © Tüm hakları saklıdır | `sema/levhalar.schema.json` |
+| `levhalar.json` | 2B levhaların bölümleri ve levhaları: levhanın adı, çizdiği sahne, bakış yönü ve isteğe bağlı olarak etiketlenecek yapıları; işaret ve yapışma levhalarında türü ve çizilecek kemikleri | © Tüm hakları saklıdır | `sema/levhalar.schema.json` |
 
 İlk üç dosya yapı kimliğiyle (`id`) birbirine bağlanır; sayfa açılırken birleştirilir (`site/js/veri.js`, `yapilariBirlestir`). Yapışma ve işaret dosyaları da kayıtlara kimlikle bağlanır (`yapilar`, `kemik`). Örnek kayıtlar `sema/ornek/` altındadır; şemalar ve örnekler kod sayıldığı için örneklerde yer tutucu metin kullanılır. Alan adları, sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'ndeki veriyle aynı dildedir; iki veri kümesi kimlikler üzerinden bağlanabilir.
 
@@ -290,7 +290,7 @@ Elle düzenlenir. Bölümler ve üniteler yoldaki sırayla durur; ünitenin yap�
 
 ## levhalar.json
 
-Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Levhalar sayfada tarayıcıda, sayfanın indirdiği 3B modelden çizilir. Dosya yalnız hangi sahnenin hangi yönden çizileceğini ve hangi yapıların etiketleneceğini söyler (246-249. kararlar). Levha ekranı ilk açılınca iner. Şeması `sema/levhalar.schema.json`, örneği `sema/ornek/levhalar.ornek.json`.
+Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Levhalar sayfada tarayıcıda, sayfanın indirdiği 3B modelden çizilir. Dosya yalnız hangi sahnenin hangi yönden çizileceğini ve hangi yapıların etiketleneceğini söyler (246-249. kararlar). Kemik işareti ve yapışma levhalarında levhanın türünü ve çizilecek kemikleri söyler; sorulan öğeler işaret ve yapışma verisinden gelir (261-264. kararlar). Levha ekranı ilk açılınca iner. Şeması `sema/levhalar.schema.json`, örneği `sema/ornek/levhalar.ornek.json`.
 
 ```json
 {
@@ -316,6 +316,8 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Levhalar say
 | `yapilar` | İsteğe bağlı. Etiketlenecek ve sorulacak yapıların kimlikleri (en az 4). Her biri adı yayında, sorulabilir ve levhada çizilen bir kayıt olmalı ve etiket seçkisinde kalmalıdır: bölümü olduğu bir yapı ya da kapsadığı başka bir aday levhada etiketlenmez (`npm run dogrula`; 248. karar). Liste yalnız etiketleri ve soruları sınırlar; öbür sorulabilir yapılar çizilir ve dokununca adlarıyla tanınır. Verilmezse levhada yeterince görünen bütün sorulabilir yapılar etiketlenir |
 | `gizli` | İsteğe bağlı. Bu levhada hiç çizilmeyen yapıların kimlikleri; alt yapılarıyla birlikte çıkar. Her biri sahnede çizilen bir kayıt olmalıdır. Örnek: üstten bakılan ayak levhasında ayak sırtını örten tibia ve fibula |
 | `kadrajDisi` | İsteğe bağlı. Çizilen ama levhanın çerçevesini belirlemeyen yapıların kimlikleri. Çerçeve öbür yapılara göre kurulur, uzun kenarının %12'si kadar genişletilir; bu yapılar kenarda kesilir. Her biri levhada çizilen bir kayıt olmalıdır. Örnek: el levhalarında radius ve ulna |
+| `tur` | İsteğe bağlı. `isaret` ya da `yapisma`. Verilirse yapılar etiketlenmez; levhada çizilen kemiklerin işaretleri (`isaretler.json`) ya da origo ve insersiyo alanları (`yapisma.json`) etiketlenir ve sorulur. Bu levhada `yalniz` zorunludur, `yapilar` verilmez. `npm run dogrula` çizilen kemiklerde en az 4 işaret ya da alan olduğuna bakar (262. karar) |
+| `yalniz` | İsteğe bağlı. Levhada yalnız çizilecek kayıtların kimlikleri; alt yapılarıyla birlikte çizilir, sahnenin öbür yapıları çizilmez. Her biri levhada çizilen bir kayıt olmalıdır. Örnek: `{ "tur": "isaret", "yalniz": ["radius", "ulna"] }` |
 
 ## hareketler.json
 

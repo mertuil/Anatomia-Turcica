@@ -30,7 +30,7 @@ import { sahnePaneliKur } from './sahneler-arayuz.js';
 import { cihazTercihiniIzle, gecerliTema, temaSec } from './tema.js';
 import { adinDili, atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, kartlariBagla, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
 import { gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from './yapisma.js';
-import { YapismaGorunumu } from './yapisma-arayuz.js';
+import { ALAN_RENGI, YapismaGorunumu } from './yapisma-arayuz.js';
 
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
@@ -343,9 +343,12 @@ async function basla() {
    * yapılar döner. Gezintideki katman durumuna, gizlenenlere ve seçime dokunmaz. Saydam çizilen
    * bağlam sistemi (damar ve sinir sahnesindeki iskelet) ve levhada gizlenen yapılar (ayak
    * sırtını üstten kapatan bacak kemikleri) levhaya girmez.
+   * İşaret ve yapışma levhasında yapılar etiketlenmez; onların yerine çizilen kemiklerin
+   * işaretleri ya da yapışma alanları öğe olarak döner (levhaIsaretleri, levhaAlanlari).
    * @param {string} metin Sahnenin adresteki yazımı ("bolge/el/kemik/sag")
-   * @param {{ gizli: string[], kadrajDisi: string[] }} secenek gizli: bu levhada çizilmeyen
-   *   yapılar; kadrajDisi: çizilen ama çerçeveyi belirlemeyen yapılar (kimlikleriyle)
+   * @param {{ gizli: string[], kadrajDisi: string[], yalniz: string[], tur: import('./levha-arayuz.js').LevhaTuru | null }} secenek
+   *   gizli: bu levhada çizilmeyen yapılar; kadrajDisi: çizilen ama çerçeveyi belirlemeyen yapılar;
+   *   yalniz: boş değilse yalnız bu yapılar çizilir (kimlikleriyle); tur: levhanın türü (yoksa yapı levhası)
    * @returns {Promise<import('./levha-arayuz.js').LevhaSahnesi | null>}
    */
   async function levhaSahnesi(metin, secenek) {
@@ -360,6 +363,7 @@ async function basla() {
       return y ? kapsananAglar(y, dizin.cocuklar) : [];
     }));
     const gizliAglar = yapilarinAglari(secenek.gizli);
+    const yalnizAglar = secenek.yalniz.length ? yapilarinAglari(secenek.yalniz) : null;
     /** @type {Map<string, any>} */
     const aglar = new Map();
     /** Çizime giren model dosyaları: levhanın altındaki atıf satırı için. @type {string[]} */
@@ -370,7 +374,7 @@ async function basla() {
       if (modelAdi.endsWith('-nc')) continue;
       const once = aglar.size;
       for (const [ad, ag] of model.aglar) {
-        if (kapali.has(ad) || gizliAglar.has(ad) || (kurulum.suzgec && !kurulum.suzgec.has(ad))) continue;
+        if (kapali.has(ad) || gizliAglar.has(ad) || (yalnizAglar && !yalnizAglar.has(ad)) || (kurulum.suzgec && !kurulum.suzgec.has(ad))) continue;
         const sistem = agKatmani.get(ad)?.sistem;
         if (sistem && kurulum.durum.opaklik.has(sistem)) continue;
         aglar.set(ad, ag);
@@ -378,10 +382,90 @@ async function basla() {
       if (aglar.size > once) modeller.push(modelAdi);
     }
     const cizilen = new Set(aglar.keys());
+    const kadrajDisi = new Set([...yapilarinAglari(secenek.kadrajDisi)].filter((a) => cizilen.has(a)));
+    if (secenek.tur === 'isaret') return { aglar, adaylar: [], kadrajDisi, modeller, ogeler: await levhaIsaretleri(secenek.yalniz, cizilen) };
+    if (secenek.tur === 'yapisma') {
+      const ogeler = await levhaAlanlari(secenek.yalniz, cizilen);
+      return { aglar, adaylar: [], kadrajDisi, modeller: [...modeller, AYAR.yapisma.model], ogeler };
+    }
     const adaylar = quizAdaylari(dizin.gorunur, dizin.cocuklar, cizilen, quizDisi)
       .map((y) => ({ kimlik: y.id, tur: y.tur, aglar: kapsananAglar(y, dizin.cocuklar).filter((a) => cizilen.has(a)) }));
-    const kadrajDisi = new Set([...yapilarinAglari(secenek.kadrajDisi)].filter((a) => cizilen.has(a)));
     return { aglar, adaylar, kadrajDisi, modeller };
+  }
+
+  /**
+   * Kemik işareti levhasının öğeleri: verilen kemiklerin (ve altlarındaki kayıtların) adı
+   * denetlenmiş işaretleri, levhada çizilen yandaki noktalarıyla. Değişken (her bireyde
+   * bulunmayan) işaretler sorulmaz. Ad, kartın kemik işaretleri listesindeki gibidir (Türkçe
+   * arayüzde Latince; 159. karar).
+   * @param {string[]} kemikler
+   * @param {Set<string>} cizilen levhada çizilen ağlar
+   * @returns {Promise<import('./levha-arayuz.js').LevhaOgesi[]>}
+   */
+  async function levhaIsaretleri(kemikler, cizilen) {
+    if (isaret.durum === 'bekliyor' || isaret.durum === 'hata') isaretIndir();
+    const dosya = await isaretCizimi.yukle(veriAdresi(AYAR.isaret.veri));
+    const idz = isaret.durum === 'hazir' ? isaret.dizin : isaretDizini(dosya, taslak);
+    /** @type {import('./levha-arayuz.js').LevhaOgesi[]} */
+    const ogeler = [];
+    for (const id of kemikler) {
+      const kayit = dizin.kimlikten.get(id);
+      if (!kayit) continue;
+      for (const { isaret: i, noktalar } of gosterilecekIsaretler(idz, kayit, null, dizin.cocuklar)) {
+        if (i.degisken) continue;
+        const kemik = dizin.kimlikten.get(i.kemik);
+        if (!kemik) continue;
+        for (const n of noktalar) {
+          const taraf = n.taraf === 'tek' ? null : n.taraf;
+          const zemin = kapsananAglar(kemik, dizin.cocuklar, taraf).filter((a) => cizilen.has(a));
+          if (!zemin.length) continue;
+          const { ad, dil } = isaretAdi(i, terimDili);
+          ogeler.push({ ad, dil, kart: adresKur({ kip: 'gezinti', yapi: { id: kemik.id, taraf } }), nokta: { konum: n.konum, normal: n.normal, zemin } });
+        }
+      }
+    }
+    return ogeler;
+  }
+
+  /**
+   * Yapışma levhasının öğeleri: verilen kemiklerin (ve altlarındaki kayıtların) üzerindeki
+   * origo ve insersiyo alanları, levhada çizilen yandakiler. Aynı kayıtların aynı türdeki alanları
+   * tek öğedir (bir kasın iki parçalı origosu). Türü belirsiz alanlar, bağların tutunma yerleri ve
+   * adı yayında olmayan kayıtların alanları levhaya girmez.
+   * @param {string[]} kemikler
+   * @param {Set<string>} cizilen levhada çizilen ağlar
+   * @returns {Promise<import('./levha-arayuz.js').LevhaOgesi[]>}
+   */
+  async function levhaAlanlari(kemikler, cizilen) {
+    if (yapisma.durum === 'bekliyor' || yapisma.durum === 'hata') yapismaIndir();
+    const dosya = await yapismaCizimi.yukle(veriAdresi(AYAR.yapisma.veri), modelAdresi(AYAR.yapisma.model, duzey));
+    const ydz = yapisma.durum === 'hazir' ? yapisma.dizin : yapismaDizini(dosya, taslak);
+    /** @type {Map<string, import('./levha-arayuz.js').LevhaOgesi & { ortuAglari: any[] }>} */
+    const ogeler = new Map();
+    for (const id of kemikler) {
+      const kayit = dizin.kimlikten.get(id);
+      if (!kayit) continue;
+      for (const k of kapsananYapilar(kayit, dizin.cocuklar)) {
+        for (const a of ydz.kemikten.get(k.id) ?? []) {
+          if (a.tur !== 'origo' && a.tur !== 'insersiyo') continue;
+          const ag = yapismaCizimi.aglar.get(a.ag);
+          if (!ag || !kapsananAglar(k, dizin.cocuklar, a.taraf).some((x) => cizilen.has(x))) continue;
+          const sahipler = a.yapilar.map((y) => dizin.kimlikten.get(y)).filter((y) => y !== undefined);
+          if (!sahipler.length) continue;
+          const anahtar = `${a.tur}:${sahipler.map((y) => y.id).join(',')}`;
+          let o = ogeler.get(anahtar);
+          if (!o) {
+            o = {
+              ad: sahipler.map((y) => yapiAdi(y, terimDili)).join(', '), dil: adinDili(sahipler[0], terimDili),
+              kart: adresKur({ kip: 'gezinti', yapi: { id: sahipler[0].id, taraf: null } }), tur: a.tur, renk: ALAN_RENGI[a.tur], ortuAglari: [],
+            };
+            ogeler.set(anahtar, o);
+          }
+          o.ortuAglari.push(ag);
+        }
+      }
+    }
+    return [...ogeler.values()];
   }
 
   function levhaAc() {

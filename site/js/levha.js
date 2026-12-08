@@ -161,6 +161,41 @@ export function sinirPikselleri(harita, en, boy) {
 }
 
 /**
+ * Noktaların çevresine disk damgalar (kemik işareti levhası). İşaret bir noktadır; levhada
+ * dokunulabilsin, vurgulansın ve sorulabilsin diye çevresindeki disk onun bölgesi olur. Disk
+ * yalnız noktanın zeminindeki (üzerinde durduğu kemiğin) piksellere basılır; iki disk
+ * çakışırsa piksel en yakın noktanın olur. Haritayı yerinde değiştirir.
+ * @param {Uint16Array} harita
+ * @param {number} en
+ * @param {number} boy
+ * @param {{ kimlik: number, x: number, y: number, zemin: Set<number> }[]} noktalar x, y: haritadaki
+ *   yeri (piksel; pikselin ortası +0,5); zemin: diskin basılabileceği piksellerin kimlikleri
+ * @param {number} yaricap piksel
+ */
+export function diskDamgala(harita, en, boy, noktalar, yaricap) {
+  const ilk = harita.slice();
+  const enYakin = new Float32Array(en * boy).fill(Infinity);
+  const r2 = yaricap * yaricap;
+  for (const n of noktalar) {
+    const x0 = Math.max(0, Math.floor(n.x - yaricap));
+    const x1 = Math.min(en - 1, Math.ceil(n.x + yaricap));
+    const y0 = Math.max(0, Math.floor(n.y - yaricap));
+    const y1 = Math.min(boy - 1, Math.ceil(n.y + yaricap));
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const dx = x + 0.5 - n.x;
+        const dy = y + 0.5 - n.y;
+        const d2 = dx * dx + dy * dy;
+        const i = y * en + x;
+        if (d2 > r2 || d2 >= enYakin[i] || !n.zemin.has(ilk[i])) continue;
+        enYakin[i] = d2;
+        harita[i] = n.kimlik;
+      }
+    }
+  }
+}
+
+/**
  * Bir bölge levhada sorulacak ve etiketlenecek kadar görünüyor mu: yeterince büyük ve çapası
  * sınırdan yeterince içeride (parmakla dokunulabilir).
  * @param {Bolge} b
