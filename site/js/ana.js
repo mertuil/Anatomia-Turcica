@@ -408,7 +408,10 @@ async function basla() {
       return { aglar, soluklar, adaylar: [], kadrajDisi, modeller: [...modeller, AYAR.yapisma.model], ogeler };
     }
     const adaylar = quizAdaylari(dizin.gorunur, dizin.cocuklar, cizilen, quizDisi)
-      .map((y) => ({ kimlik: y.id, tur: y.tur, aglar: kapsananAglar(y, dizin.cocuklar).filter((a) => cizilen.has(a)) }));
+      .map((y) => ({
+        kimlik: y.id, tur: y.tur, aglar: kapsananAglar(y, dizin.cocuklar).filter((a) => cizilen.has(a)),
+        kendi: (y.model?.aglar ?? []).some((a) => cizilen.has(a)),
+      }));
     return { aglar, soluklar, adaylar, kadrajDisi, modeller };
   }
 

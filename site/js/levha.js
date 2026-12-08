@@ -339,6 +339,8 @@ export function yakinYapi(harita, en, boy, x, y, yaricap, uygun) {
  * @property {string} kimlik yapının kimliği
  * @property {string} tur yapının türü (kas, kas-bolumu, kemik...)
  * @property {string[]} aglar levhada çizilen ağlarından kapsadıkları
+ * @property {boolean} [kendi] çizilen ağlardan en az biri yapının kendi modelinde (yoksa yalnız alt
+ *   kayıtlarının ağlarını kapsar)
  */
 
 /** Bölüm türü mü (kas-bolumu, kemik-bolumu): kendisi bir yapının parçası olan kayıt. @param {string} tur */
@@ -351,7 +353,9 @@ const bolumTuru = (tur) => tur.endsWith('-bolumu');
  * kapsayan yapı, bütün ağları onlarda kalıyorsa etiketlenmez (quadriceps femoris yerine dört
  * kası); onlarda olmayan kendi ağı da varsa etiketlenir (m. obliquus externus abdominis, altındaki
  * ligamentum inguinale ile birlikte). Kapsama, levhada çizilen ağlar üzerinden bakılır; ağları
- * aynı olan iki adaydan bölüm olmayan, ikisi de aynı türdense önce gelen kalır.
+ * aynı olan iki adaydan bölüm olmayan kalır. İkisi de aynı türdense ağların sahibi kalır (pars
+ * infraclavicularis yerine tek modellenmiş parçası fasciculus posterior; 3B görünümde de o seçilir);
+ * o da ayırmıyorsa önce gelen kalır.
  * @param {LevhaAdayi[]} adaylar
  * @returns {LevhaAdayi[]} verilen sırayla
  */
@@ -367,6 +371,8 @@ export function etiketlenecekler(adaylar) {
         // Ağları aynı iki aday: biri kalır.
         if (!tasir(i, j)) return false;
         if (bolumTuru(a.tur) !== bolumTuru(b.tur)) return bolumTuru(a.tur);
+        // Ağların sahibi kalır: kendi ağı çizilmeyen üst kayıt, tek çizilen alt kaydına yer bırakır.
+        if (Boolean(a.kendi) !== Boolean(b.kendi)) return !a.kendi;
         return j < i;
       }
       return bolumTuru(a.tur) && tasir(j, i); // a, b'nin bölümü

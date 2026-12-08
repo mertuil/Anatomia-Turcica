@@ -248,6 +248,18 @@ test('ağları aynı iki adaydan bölüm olmayan, ikisi de aynı türdense önce
   assert.deepEqual(etiketlenecekler([aday('ilk', 'kemik', ['a', 'b']), aday('ikinci', 'kemik', ['b', 'a'])]).map((a) => a.kimlik), ['ilk']);
 });
 
+test('ağları aynı iki adaydan ağların sahibi kalır', () => {
+  // Kendi ağı olmayan üst kayıt (pars infraclavicularis) tek modellenmiş parçasıyla (fasciculus
+  // posterior) aynı ağları kapsar: ağların sahibi etiketlenir, önce gelse de üst kayıt etiketlenmez.
+  const ust = aday('pars_infraclavicularis', 'sinir', ['fp']);
+  const sahip = { ...aday('fasciculus_posterior', 'sinir', ['fp']), kendi: true };
+  assert.deepEqual(etiketlenecekler([ust, sahip]).map((a) => a.kimlik), ['fasciculus_posterior']);
+  assert.deepEqual(etiketlenecekler([sahip, ust]).map((a) => a.kimlik), ['fasciculus_posterior']);
+  // İkisi de sahipse ya da ikisi de değilse önce gelen kalır; bölüm kuralı önce gelir.
+  assert.deepEqual(etiketlenecekler([{ ...ust, kendi: true }, sahip]).map((a) => a.kimlik), ['pars_infraclavicularis']);
+  assert.deepEqual(etiketlenecekler([{ ...aday('kas', 'kas', ['a']) }, { ...aday('bolum', 'kas-bolumu', ['a']), kendi: true }]).map((a) => a.kimlik), ['kas']);
+});
+
 test('ağ kimlikleri: etiketli yapının ağları onun kimliğini, öbürleri sonraki kimlikleri alır', () => {
   const k = agKimlikleri(['a', 'b', 'c', 'x', 'y'], [{ aglar: ['a', 'b'] }, { aglar: ['c'] }, { aglar: ['b'] }]);
   assert.deepEqual([...k], [['a', 1], ['b', 3], ['c', 2], ['x', 4], ['y', 5]]);

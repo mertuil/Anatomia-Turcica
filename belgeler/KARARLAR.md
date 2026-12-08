@@ -790,6 +790,34 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
     - **Kaynak.** Levhalar yalnız modelden ve kayıtlarımızdan çizilir; başka bir platformdan ya da atlastan görüntü ya da düzen alınmadı (261).
     - **Denetim.** 18 levha yerelde masaüstü ve telefon genişliğinde çizildi. Keşfet, Bul ve Adlandır kipleri denendi. İnce yapıya yanından dokunma ve İngilizce adlar da denendi. Konsolda hata çıkmadı.
 
+### 8 Aralık 2026, levhalar: omuz, el ve diz arkası
+
+283. **Omuz, el ve diz arkası levhaları** (282; açık karar 67). Sahibi bu üç bölgenin levhalarına başlanmasını onayladı. Kol ve bacak bölümlerine 5 levha eklendi; levha sayısı 68'den 73'e çıktı.
+    - **Sahne.** Levhalar bütün kolun ve bütün bacağın damar ve sinir sahnesinden çizilir (`bolge/ust-ekstremite/damar-sinir/sag`, `bolge/alt-ekstremite/damar-sinir/sag`). El ve diz sahneleri kullanılmadı: el sahnesine ön koldan gelen a. radialis ve a. ulnaris girmiyor, diz sahnesine bacakta kaydı olan n. tibialis ve n. fibularis communis girmiyor.
+        - Levhaya girecek damarlar ve sinirler `yalniz` ile seçilir.
+        - Uzun gövdeler ve uzun kemikler `kadrajDisi` ile çizilir: çerçeveyi belirlemezler, levhanın kenarında kesilirler.
+        - Uzaktaki kemikler `gizli` ile çizilmez. El levhalarında clavicula, scapula, humerus, manubrium sterni ve 1. kaburga; omuz levhalarında radius, ulna ve el kemikleri; diz levhasında os coxae, sacrum, coccyx, bel omurları ve ayak kemikleri.
+    - **Omuz.** Önden ve arkadan iki levha (`omuz-damar-sinir-on`, `omuz-damar-sinir-arka`). İkisinde de aynı 27 yapı çizilir: a. axillaris ve dalları, a. brachialis'in başı, plexus brachialis'in omuzdaki dalları, fasciculus posterior, n. axillaris'in dalları, kola inen beş uç dal ile kolun ve ön kolun iç deri sinirleri. Listeler kol levhalarındaki gibi yüze göredir (282).
+        - Önden koltuk altı sorulur (20 yapı): a. thoracoacromialis ve rami pectorales, a. thoracica lateralis, a. subscapularis, a. thoracodorsalis, a. circumflexa anterior humeri, n. subclavius, n. thoracicus longus, iki n. subscapularis, n. thoracodorsalis, kolun ve ön kolun iç deri sinirleri.
+        - Arkadan kürek bölgesi sorulur (14 yapı): a. circumflexa scapulae, a. circumflexa posterior humeri, n. dorsalis scapulae, n. suprascapularis, fasciculus posterior, n. axillaris'in kas dalları ve n. cutaneus lateralis superior brachii.
+        - A. axillaris, a. brachialis ve beş uç dal iki bakışta da sorulur.
+        - Önerilen tek levha yerine iki levha kuruldu. Fasciculus posterior a. axillaris'in hemen arkasında durur; önden bakışta arter onu örter. Arkadan bakışta görünür.
+        - Plexus brachialis'in kökleri ve gövdeleri ile gövdelerin bölümleri boyun bölgesindedir; bu sahneye girmezler. Fasciculus lateralis ve medialis kaydı yoktur. A. suprascapularis ve a. transversa colli de boyun bölgesindedir. Bunlar ileride bir boyun levhasında gösterilebilir.
+    - **El.** Avuç içinden ve el sırtından iki levha. Kemikler soluk çizildiği için avuç içinin ve el sırtının yapıları bu bakışlarda üst üste düşer. Bu yüzden her levhada yalnız o yüzün yapıları çizilir.
+        - Avuç içi (`el-damar-sinir-on`, 19 yapı): a. radialis ve a. ulnaris, a. radialis'in palmar karpal dalı, iki arcus palmaris ve dalları, n. medianus ve n. ulnaris ile eldeki dalları. Avuç içi venleri arterlerin üstüne düştüğü için çizilmedi. N. medianus ve n. ulnaris'in palmar dalları ön kolun ortasından başlar; levhayı ön kola doğru büyütmesinler diye kadraj dışıdırlar.
+        - El sırtı (`el-damar-sinir-arka`, 13 yapı): rete venosum dorsale manus ve parmak venleri, v. cephalica ve v. basilica, a. radialis, rete dorsale carpi, el sırtının parmak ve metakarp arterleri, a. ulnaris'in dorsal karpal dalı, n. radialis'in yüzeyel dalı ve n. ulnaris'in dorsal dalı ile ikisinin parmak dalları.
+        - 282'deki "El" maddesi böylece değişti. Kol levhalarının listeleri değişmedi; elin damarları ve sinirleri orada da sorulur.
+    - **Diz arkası.** Arkadan bir levha (`diz-damar-sinir-arka`, 17 yapı): a. poplitea ve beş diz arteri, a. tibialis anterior ve a. tibialis posterior'un başı, v. poplitea, vv. geniculares, v. saphena parva, v. saphena magna, n. ischiadicus, n. tibialis, n. fibularis communis, n. cutaneus medialis surae ve r. communicans suralis. Rete patellare önde olduğu için çizilmedi. N. cutaneus posterior femoris modelde diz arkasına inmiyor, çerçevenin üstünde bitiyor; levhaya alınmadı.
+    - **Adlar.** "Omuz arterleri ve sinirleri, önden", "El arterleri ve sinirleri, önden", "El damarları ve sinirleri, arkadan", "Diz arkası damarları ve sinirleri, arkadan". İngilizcesi "Arteries and nerves of the shoulder, anterior view", "Vessels and nerves of the hand, dorsal view", "Vessels and nerves of the popliteal fossa, posterior view" biçimindedir. Omuz ve el levhaları kol bölümünde sinir levhalarından sonra, diz levhası bacak bölümünün sonunda durur.
+    - **Kaynak.** Levhalar yalnız modelden ve kayıtlarımızdan çizilir; başka bir platformdan ya da atlastan görüntü ya da düzen alınmadı (261).
+    - **Denetim.** Beş levha yerelde 1000, 1200 ve 1700 piksel genişliğindeki pencerelerde ve telefon genişliğinde çizildi. Listedeki her yapı levhasında görünüyor ve etiketleniyor; hiçbir ad kesilmiyor, hiçbiri üst üste binmiyor. Keşfet, Bul ve Adlandır kipleri Türkçe ve İngilizce arayüzde denendi. Konsolda hata çıkmadı.
+284. **Etiket seçkisinde ağların sahibi** (`site/js/levha.js`, `etiketlenecekler`). Levhada ağları aynı olan iki yapıdan yalnız biri etiketlenir.
+    - **Eski kural.** İki yapı aynı türdeyse kayıt sırasında önce gelen kalıyordu. Kendi modeli olmayan bir üst kayıt tek modellenmiş alt kaydıyla aynı ağları kapsayınca levhada üst kaydın adı çıkıyordu. Örnek: plexus brachialis'in pars infraclavicularis'i kayıtta yalnız fasciculus posterior'u kapsar, çünkü fasciculus lateralis ve medialis kaydı yoktur. Fasciculus posterior'un ağı levhada "Pars infraclavicularis plexus brachialis" adıyla tanınıyordu. 3B görünümde aynı ağa dokununca fasciculus posterior seçilir.
+    - **Yeni kural.** Artık ağların sahibi kalır, yani ağı kendi modelinde olan kayıt. İkisi de sahipse ya da ikisi de değilse önce gelen kalır. Bölüm kuralı (kasın kendisi ve başları) önce uygulanır.
+    - **Etkisi.** Bütün levhaların etiketlenebilir yapıları kuralın öncesiyle ve sonrasıyla karşılaştırıldı. Yalnız üç levha değişti: kolun iki sinir levhası ve yeni omuz levhası. Kol sinir levhalarının listeleri değişmedi. Fasciculus posterior o listelerde yok; dokununca artık kendi adıyla tanınır. 282'deki "Listede olmayanlar" maddesinde "pars infraclavicularis" diye anılan yapı budur.
+    - **Doğrulayıcı ve sınama.** Doğrulayıcı aynı kuralı kullanır (`veri-hatti/dogrula.mjs`). Kuralın sınaması eklendi (`sinama/levha.test.mjs`).
+    - **Yükleme.** Ana koda (`site/js/ana.js`) 82 bayt eklendi; ilk açılış 3,16 MB'tır.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
@@ -962,4 +990,8 @@ Yeni levhalar kurulurken çıkan, sahibinin kararını bekleyen:
 67. **Damar ve sinir levhaları** (281-282). Sahibi ekrana bakınca değişeni söyler (269).
     - **Yüze göre listeler.** Dallar seyrettikleri yüzün bakışında, ana gövdeler iki bakışta soruluyor. Bunun yerine iki bakışta da görünen her yapı sorulsun mu?
     - **Soluk kemikler.** Kemikler yüzde 35 örtücülükle çiziliyor. Daha belirgin ya da daha silik mi olsun?
-    - **Eklenebilecek levhalar.** El damarları ve sinirleri için avuç içinden ve el sırtından iki levha eklenebilir. Omuz ve koltuk altı için bir levha eklenebilir; plexus brachialis'in parçaları bütün kol levhasında görünmüyor. Diz arkası için bir levha eklenebilir. Gövdenin ve başın damarları ve sinirleri de eklenebilir.
+    - **Eklenebilecek levhalar.** El damarları ve sinirleri için avuç içinden ve el sırtından iki levha eklenebilir. Omuz ve koltuk altı için bir levha eklenebilir; plexus brachialis'in parçaları bütün kol levhasında görünmüyor. Diz arkası için bir levha eklenebilir. Gövdenin ve başın damarları ve sinirleri de eklenebilir. *El, omuz ve diz arkası levhaları sahibinin onayıyla kuruldu (283); gövde ve baş bekliyor.*
+68. **Omuz, el ve diz arkası levhaları** (283-284). Sahibi ekrana bakınca değişeni söyler (269).
+    - **Omuz.** Önerilen tek levha yerine önden ve arkadan iki levha kuruldu, çünkü fasciculus posterior önden görünmüyor. İki levha kalsın mı?
+    - **Avuç içi venleri.** Avuç içi levhasında venler çizilmedi, çünkü arterlerin üstüne düşüyorlar. Ayrı bir levhada gösterilsinler mi?
+    - **Boyun.** Plexus brachialis'in kökleri ve gövdeleri ile a. subclavia'nın dalları için bir boyun levhası eklensin mi?

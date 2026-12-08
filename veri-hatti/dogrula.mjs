@@ -679,7 +679,7 @@ export function tumDenetimler() {
         const cizilen = (/** @type {string} */ ag) => cizilir(ag) && !gizliAglar.has(ag) && !soluk(ag) && katmanda(ag)
           && (!yalnizAglar || yalnizAglar.has(ag));
         const adaylar = yayinda.filter((y) => y.tur !== 'grup' && !quizDisi.has(y.id))
-          .map((y) => ({ kimlik: y.id, tur: y.tur, aglar: kapsanan(y).filter(cizilen) }))
+          .map((y) => ({ kimlik: y.id, tur: y.tur, aglar: kapsanan(y).filter(cizilen), kendi: (y.model?.aglar ?? []).some(cizilen) }))
           .filter((a) => a.aglar.length > 0);
         const etiketlenebilir = new Set(etiketlenecekler(adaylar).map((a) => a.kimlik));
         for (const id of l.yapilar ?? []) {

@@ -95,6 +95,46 @@
           "yon": "arka",
           "katmanlar": ["sinir/sinir"],
           "yapilar": ["nervus_dorsalis_scapulae", "nervus_suprascapularis", "nervus_musculocutaneus", "nervus_axillaris", "nervus_cutaneus_lateralis_superior_brachii", "nervus_radialis", "nervus_cutaneus_posterior_antebrachii", "rami_musculares_nervi_radialis", "ramus_profundus_nervi_radialis", "nervus_interosseus_posterior_antebrachii", "ramus_superficialis_nervi_radialis", "rami_digitales_dorsales_nervi_radialis", "ramus_posterior_nervi_cutanei_medialis_antebrachii", "nervus_ulnaris", "ramus_dorsalis_nervi_ulnaris", "rami_digitales_dorsales_nervi_ulnaris", "nervus_medianus"]
+        },
+        {
+          "id": "omuz-damar-sinir-on",
+          "ad": { "tr": "Omuz arterleri ve sinirleri, önden", "en": "Arteries and nerves of the shoulder, anterior view" },
+          "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
+          "yon": "on",
+          "yalniz": ["arteria_axillaris", "arteria_thoracoacromialis", "rami_pectorales_arteriae_thoracoacromialis", "arteria_thoracica_lateralis", "arteria_subscapularis", "arteria_thoracodorsalis", "arteria_circumflexa_scapulae", "arteria_circumflexa_anterior_humeri", "arteria_circumflexa_posterior_humeri", "arteria_brachialis", "nervus_dorsalis_scapulae", "nervus_thoracicus_longus", "nervus_suprascapularis", "nervus_subclavius", "fasciculus_posterior_plexus_brachialis", "nervus_subscapularis_superior", "nervus_subscapularis_inferior", "nervus_thoracodorsalis", "nervus_axillaris", "rami_musculares_nervi_axillaris", "nervus_cutaneus_lateralis_superior_brachii", "nervus_musculocutaneus", "nervus_medianus", "nervus_ulnaris", "nervus_radialis", "nervus_cutaneus_medialis_brachii", "nervus_cutaneus_medialis_antebrachii"],
+          "yapilar": ["arteria_axillaris", "arteria_thoracoacromialis", "rami_pectorales_arteriae_thoracoacromialis", "arteria_thoracica_lateralis", "arteria_subscapularis", "arteria_thoracodorsalis", "arteria_circumflexa_anterior_humeri", "arteria_brachialis", "nervus_subclavius", "nervus_thoracicus_longus", "nervus_subscapularis_superior", "nervus_subscapularis_inferior", "nervus_thoracodorsalis", "nervus_cutaneus_medialis_brachii", "nervus_cutaneus_medialis_antebrachii", "nervus_musculocutaneus", "nervus_axillaris", "nervus_radialis", "nervus_medianus", "nervus_ulnaris"],
+          "gizli": ["radius", "ulna", "ossa_manus"],
+          "kadrajDisi": ["humerus", "arteria_brachialis", "nervus_musculocutaneus", "nervus_medianus", "nervus_ulnaris", "nervus_radialis", "nervus_cutaneus_medialis_brachii", "nervus_cutaneus_medialis_antebrachii"]
+        },
+        {
+          "id": "omuz-damar-sinir-arka",
+          "ad": { "tr": "Omuz arterleri ve sinirleri, arkadan", "en": "Arteries and nerves of the shoulder, posterior view" },
+          "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
+          "yon": "arka",
+          "yalniz": ["arteria_axillaris", "arteria_thoracoacromialis", "rami_pectorales_arteriae_thoracoacromialis", "arteria_thoracica_lateralis", "arteria_subscapularis", "arteria_thoracodorsalis", "arteria_circumflexa_scapulae", "arteria_circumflexa_anterior_humeri", "arteria_circumflexa_posterior_humeri", "arteria_brachialis", "nervus_dorsalis_scapulae", "nervus_thoracicus_longus", "nervus_suprascapularis", "nervus_subclavius", "fasciculus_posterior_plexus_brachialis", "nervus_subscapularis_superior", "nervus_subscapularis_inferior", "nervus_thoracodorsalis", "nervus_axillaris", "rami_musculares_nervi_axillaris", "nervus_cutaneus_lateralis_superior_brachii", "nervus_musculocutaneus", "nervus_medianus", "nervus_ulnaris", "nervus_radialis", "nervus_cutaneus_medialis_brachii", "nervus_cutaneus_medialis_antebrachii"],
+          "yapilar": ["arteria_axillaris", "arteria_circumflexa_scapulae", "arteria_circumflexa_posterior_humeri", "arteria_brachialis", "nervus_dorsalis_scapulae", "nervus_suprascapularis", "fasciculus_posterior_plexus_brachialis", "rami_musculares_nervi_axillaris", "nervus_cutaneus_lateralis_superior_brachii", "nervus_musculocutaneus", "nervus_axillaris", "nervus_radialis", "nervus_medianus", "nervus_ulnaris"],
+          "gizli": ["radius", "ulna", "ossa_manus"],
+          "kadrajDisi": ["humerus", "arteria_brachialis", "nervus_musculocutaneus", "nervus_medianus", "nervus_ulnaris", "nervus_radialis", "nervus_cutaneus_medialis_brachii", "nervus_cutaneus_medialis_antebrachii"]
+        },
+        {
+          "id": "el-damar-sinir-on",
+          "ad": { "tr": "El arterleri ve sinirleri, önden", "en": "Arteries and nerves of the hand, palmar view" },
+          "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
+          "yon": "on",
+          "yalniz": ["arteria_radialis", "arteria_ulnaris", "ramus_carpeus_palmaris_arteriae_radialis", "arcus_palmaris_profundus", "arteriae_metacarpeae_palmares", "arcus_palmaris_superficialis", "arteriae_digitales_palmares_communes", "arteriae_digitales_palmares_propriae", "nervus_medianus", "ramus_palmaris_nervi_mediani", "ramus_communicans_ulnaris_nervi_mediani", "rami_digitales_palmares_communes_nervi_mediani", "rami_digitales_palmares_proprii_nervi_mediani", "nervus_ulnaris", "ramus_palmaris_nervi_ulnaris", "ramus_superficialis_nervi_ulnaris", "rami_digitales_palmares_communes_nervi_ulnaris", "rami_digitales_palmares_proprii_nervi_ulnaris", "ramus_profundus_nervi_ulnaris"],
+          "yapilar": ["arteria_radialis", "arteria_ulnaris", "ramus_carpeus_palmaris_arteriae_radialis", "arcus_palmaris_profundus", "arteriae_metacarpeae_palmares", "arcus_palmaris_superficialis", "arteriae_digitales_palmares_communes", "arteriae_digitales_palmares_propriae", "nervus_medianus", "ramus_palmaris_nervi_mediani", "ramus_communicans_ulnaris_nervi_mediani", "rami_digitales_palmares_communes_nervi_mediani", "rami_digitales_palmares_proprii_nervi_mediani", "nervus_ulnaris", "ramus_palmaris_nervi_ulnaris", "ramus_superficialis_nervi_ulnaris", "rami_digitales_palmares_communes_nervi_ulnaris", "rami_digitales_palmares_proprii_nervi_ulnaris", "ramus_profundus_nervi_ulnaris"],
+          "gizli": ["ossa_cinguli_pectoralis", "humerus", "manubrium_sterni", "costa_1"],
+          "kadrajDisi": ["radius", "ulna", "arteria_radialis", "arteria_ulnaris", "nervus_medianus", "nervus_ulnaris", "ramus_palmaris_nervi_mediani", "ramus_palmaris_nervi_ulnaris"]
+        },
+        {
+          "id": "el-damar-sinir-arka",
+          "ad": { "tr": "El damarları ve sinirleri, arkadan", "en": "Vessels and nerves of the hand, dorsal view" },
+          "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
+          "yon": "arka",
+          "yalniz": ["arteria_radialis", "rete_dorsale_carpi", "arteriae_metacarpeae_dorsales", "arteriae_digitales_dorsales_manus", "ramus_carpeus_dorsalis_arteriae_ulnaris", "vena_cephalica", "vena_basilica", "rete_venosum_dorsale_manus", "venae_digitales_dorsales_manus", "ramus_superficialis_nervi_radialis", "rami_digitales_dorsales_nervi_radialis", "ramus_dorsalis_nervi_ulnaris", "rami_digitales_dorsales_nervi_ulnaris"],
+          "yapilar": ["arteria_radialis", "rete_dorsale_carpi", "arteriae_metacarpeae_dorsales", "arteriae_digitales_dorsales_manus", "ramus_carpeus_dorsalis_arteriae_ulnaris", "vena_cephalica", "vena_basilica", "rete_venosum_dorsale_manus", "venae_digitales_dorsales_manus", "ramus_superficialis_nervi_radialis", "rami_digitales_dorsales_nervi_radialis", "ramus_dorsalis_nervi_ulnaris", "rami_digitales_dorsales_nervi_ulnaris"],
+          "gizli": ["ossa_cinguli_pectoralis", "humerus", "manubrium_sterni", "costa_1"],
+          "kadrajDisi": ["radius", "ulna", "arteria_radialis", "vena_cephalica", "vena_basilica", "ramus_superficialis_nervi_radialis"]
         }
       ]
     },
@@ -244,6 +284,16 @@
           "katmanlar": ["sinir/sinir"],
           "yapilar": ["nervus_plantaris_medialis", "rami_digitales_plantares_communes_nervi_plantaris_medialis", "rami_digitales_plantares_proprii_nervi_plantaris_medialis", "nervus_plantaris_lateralis", "rami_digitales_plantares_communes_nervi_plantaris_lateralis", "rami_digitales_plantares_proprii_nervi_plantaris_lateralis"],
           "gizli": ["tibia", "fibula", "nervus_ischiadicus"]
+        },
+        {
+          "id": "diz-damar-sinir-arka",
+          "ad": { "tr": "Diz arkası damarları ve sinirleri, arkadan", "en": "Vessels and nerves of the popliteal fossa, posterior view" },
+          "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
+          "yon": "arka",
+          "yalniz": ["arteria_poplitea", "arteria_superior_lateralis_genus", "arteria_superior_medialis_genus", "arteria_media_genus", "arteria_inferior_lateralis_genus", "arteria_inferior_medialis_genus", "arteria_tibialis_anterior", "arteria_tibialis_posterior", "vena_poplitea", "venae_geniculares", "vena_saphena_parva", "vena_saphena_magna", "nervus_ischiadicus", "nervus_tibialis", "nervus_fibularis_communis", "ramus_communicans_suralis_nervi_fibularis_communis", "nervus_cutaneus_medialis_surae"],
+          "yapilar": ["arteria_poplitea", "arteria_superior_lateralis_genus", "arteria_superior_medialis_genus", "arteria_media_genus", "arteria_inferior_lateralis_genus", "arteria_inferior_medialis_genus", "arteria_tibialis_anterior", "arteria_tibialis_posterior", "vena_poplitea", "venae_geniculares", "vena_saphena_parva", "vena_saphena_magna", "nervus_ischiadicus", "nervus_tibialis", "nervus_fibularis_communis", "ramus_communicans_suralis_nervi_fibularis_communis", "nervus_cutaneus_medialis_surae"],
+          "gizli": ["os_coxae", "os_sacrum", "os_coccygis", "vertebra_t12", "vertebra_l1", "vertebra_l2", "vertebra_l3", "vertebra_l4", "vertebra_l5", "ossa_pedis"],
+          "kadrajDisi": ["femur", "tibia", "fibula", "arteria_tibialis_anterior", "arteria_tibialis_posterior", "vena_saphena_parva", "vena_saphena_magna", "nervus_ischiadicus", "nervus_tibialis"]
         }
       ]
     },

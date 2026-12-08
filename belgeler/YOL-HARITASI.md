@@ -114,9 +114,9 @@ Faz şu durumda bitmiş sayılır:
 
 **Durum (8 Aralık 2026):** Bitti. Yayın ve levha listelerinin gözden geçirilmesi sahibini bekler (`KARARLAR.md`, 246-267; açık kararlar 63-65).
 
-**Yeni levhalar** (`KARARLAR.md`, 269 ve 278-282): Gövde kasları ile femurun, tibia ve fibulanın yandan bakışları eklendi. Kol, bacak ve ayak için arter, ven ve sinir levhaları eklendi. Yeni levhaların listeleri ve adları sahibinin gözden geçirmesini bekler (açık kararlar 66 ve 67).
+**Yeni levhalar** (`KARARLAR.md`, 269 ve 278-284): Gövde kasları ile femurun, tibia ve fibulanın yandan bakışları eklendi. Kol, bacak ve ayak için arter, ven ve sinir levhaları eklendi. Omuz, el ve diz arkası için damar ve sinir levhaları eklendi. Yeni levhaların listeleri ve adları sahibinin gözden geçirmesini bekler (açık kararlar 66, 67 ve 68).
 
-- **Levhalar.** Üç bölümde 40 levha: üst ekstremite, alt ekstremite, baş ve gövde. Gövde kasları önden ve arkadan üç katmanda (yüzeyel, orta, derin), bir de yandan çizilir. Kolun, bacağın ve ayağın arterleri, venleri ve sinirleri ayrı levhalardadır; bu levhalarda kemikler soluk çizilir. Levhalar görüntü dosyası değildir; sayfa indirdiği 3B modelden dik izdüşümle çizer. Keşfet kipinde adlar levhanın iki yanına yazılır, dar ekranda numarayla gösterilir. Dokunulan yapının adı ve kartı açılır. Bul ve Adlandır kiplerinde on soruluk tur oynanır; her levha ve kip için en iyi sonuç saklanır.
+- **Levhalar.** Üç bölümde 45 levha: üst ekstremite, alt ekstremite, baş ve gövde. Gövde kasları önden ve arkadan üç katmanda (yüzeyel, orta, derin), bir de yandan çizilir. Kolun, bacağın ve ayağın arterleri, venleri ve sinirleri ayrı levhalardadır; bu levhalarda kemikler soluk çizilir. Omuz, el ve diz arkası levhalarında bölgenin damarları ve sinirleri birlikte çizilir. Levhalar görüntü dosyası değildir; sayfa indirdiği 3B modelden dik izdüşümle çizer. Keşfet kipinde adlar levhanın iki yanına yazılır, dar ekranda numarayla gösterilir. Dokunulan yapının adı ve kartı açılır. Bul ve Adlandır kiplerinde on soruluk tur oynanır; her levha ve kip için en iyi sonuç saklanır.
 - **Kemik işareti ve yapışma levhaları.** İki bölümde 28 levha: humerus, radius ve ulna, scapula, femur, tibia ve fibula önden ve arkadan; femur, tibia ve fibula ayrıca yandan; os coxae yandan ve içten. Sorulan öğeler doğrulanmış işaret ve yapışma verisinden gelir. İşaretler noktayla, origo ve insersiyo alanları türün rengiyle çizilir; levhanın altında verinin kaynağı yazar.
 - **Küp görünümü.** Araç çubuğundaki düğme, görünen yapıları sahneye hizalı küplerle çizer. Üç küp boyu var; bütün iskelette yaklaşık 26, 13 ve 6,6 mm. Seçim, gizleme, kesit ve saydamlık küplerde de çalışır, küplere tıklanarak yapı seçilir.
 - **Levhanın kaynağı.** Levhanın altında çizime giren modellerin atıfları ve görüntünün lisansı yazar; ticari olmayan lisanslı böbrek dosyası levhaya çizilmez (`LISANSLAR.md`, "Modelden çizilen görüntüler").
@@ -125,7 +125,7 @@ Faz şu durumda bitmiş sayılır:
 
 Faz şu durumda bitmiş sayılır:
 
-- En az bir bölgenin levhaları keşfet, bul ve adlandır kiplerinde oynanabiliyor. Beş bölümün hepsi oynanabiliyor; 68 levha yerelde çizildi.
+- En az bir bölgenin levhaları keşfet, bul ve adlandır kiplerinde oynanabiliyor. Beş bölümün hepsi oynanabiliyor; 73 levha yerelde çizildi.
 - Voksel görünümü gezintide açılıp kapanabiliyor; gizleme, izole etme, seçim ve kesitle birlikte çalışıyor. Görüntüleme setlerinin vokselleri de üç sette 3B çiziliyor.
 - Sınamalar, tip denetimi ve veri doğrulaması geçiyor; ilk açılış 5 MB'ın altında.
 
