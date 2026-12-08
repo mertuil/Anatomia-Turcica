@@ -645,6 +645,14 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
 266. **Femurun suprakondiler çizgileri alınmadı.** Z-Anatomy'de "Lateral supracondylar line" etiketinin çizgisi femurun iç yanına iner. "Medial supracondylar line" etiketininki dış yanına iner; yani iki adın yeri yer değiştirmiştir. Yanlış yer gösterilmesin diye iki işaret (linea supracondylaris medialis ve lateralis) alınmadı (`veri-hatti/kurallar/isaret.json`, `disarida`, gerekçesiyle). İşaret sayısı 283'ten 281'e indi. Bütün kemiklerde medialis ve lateralis çiftleri tarandı; böyle başka bir çift çıkmadı. Doğru yerleriyle geri alınması açık karar 65'tedir.
 267. **M. flexor carpi ulnaris'in ulnar başının alanı taslağa alındı.** Kaynaktaki alan ulnanın ön yüzündedir. Standart tanıma göre bu baş olecranon'un iç kenarından ve ulnanın arka kenarından başlar; ulnanın ön yüzü m. flexor digitorum profundus'un origosudur. Alan 45 (e)'deki düzenekle sahibi bakana kadar yalnız taslak görünümünde çizilir (`veri-hatti/kurallar/yapisma.json`, `taslak`, gerekçesiyle). Levhaya da girmez. Taslak satır sayısı 18'den 20'ye çıktı. Kaynakta m. flexor digitorum profundus'un origo alanı yoktur. Açık karar 65.
 
+### 8 Aralık 2026, taslak kartlardaki boş yerler
+
+268. **Çıkarılan ve işaretli cümlelerin yerleri** (237, 4). Gece denetiminde 44 taslak karttan çıkarılan 111 cümlenin ve kaynakta bulunamayan ya da kaynakla çelişen 21 cümlenin yerleri 100 yerde toplandı. Bunların 41'ine yeni cümle yazıldı (34 kart).
+    - **Kaynak ve not.** Yeni cümlelerin dayandığı kitap sayfaları kartın `kaynak` alanına eklendi. İki kitabın ayrıştığı yerler ve kayıtlarda bulunmayan terimler kartın `not` alanına yazıldı (220).
+    - **Kalanlar.** Yeni cümlesi hazır olmayan 59 yerde taslak olduğu gibi kaldı: çıkarılan cümlelerin yeri boş, işaretli cümlelerden 12'si yerinde.
+    - **Adlar.** Yeni cümlelerde yapı adları TA2'nin ana terimiyle yazıldı (255).
+    - **Onay.** Kartların hepsi onaysızdır (`dogrulandi: false`); onaylı kartlara dokunulmadı.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
