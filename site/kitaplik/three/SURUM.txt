@@ -3,4 +3,6 @@ Kaynak: https://registry.npmjs.org/three/-/three-0.187.0.tgz
 Paketin sha256 özeti: ff540832ded0cfe919764d24a3d88f3e2a05f23303f876423e4f893841e90728
 Lisans: MIT (LICENSE dosyası). meshopt_decoder.module.js, meshoptimizer
 kitaplığının parçasıdır (MIT, Arseny Kapoulkine).
+Betik dosyaları terser 5.51.4 ile küçültüldü (--module --compress --mangle --comments /@license|@preserve|copyright|license/i);
+lisans ve telif yorumları korundu. Küçültülmemiş hâlleri yukarıdaki pakettedir.
 Bu klasör veri-hatti/kitaplik-guncelle.sh ile üretilir; elle değiştirilmez.

@@ -492,7 +492,7 @@ Kaslardan bu yana her sistem şu adımlarla eklendi:
 
 ## Kitaplık
 
-three.js'in depodaki kopyası (`site/kitaplik/three/`) npm paketinden çıkarılır; elle değiştirilmez. Sürüm betiğin içindedir.
+three.js'in depodaki kopyası (`site/kitaplik/three/`) npm paketinden çıkarılır ve betik dosyaları terser ile küçültülür (`KARARLAR.md`, 275); elle değiştirilmez. Sürüm betiğin içindedir; terser'in sürümü `package.json`'da sabittir. Betikten önce `npm ci`, ardından `node veri-hatti/three-tipleri.mjs` çalıştırılır.
 
 ```bash
 bash veri-hatti/kitaplik-guncelle.sh
@@ -508,7 +508,7 @@ npm test
 npm run dogrula
 ```
 
-Kod, JSDoc ve `// @ts-check` ile yazılır; toplu tip denetimi TypeScript'le yapılır (yalnız geliştirme aracıdır, yayına girmez). three.js depoda kaynak olarak durduğu için kitaplığın adları `tipler/three.d.ts` içinde "any" olarak bildirilir; bu dosya `node veri-hatti/three-tipleri.mjs` ile üretilir.
+Kod, JSDoc ve `// @ts-check` ile yazılır; toplu tip denetimi TypeScript'le yapılır (yalnız geliştirme aracıdır, yayına girmez). three.js depoda tür bildirimi olmadan (küçültülmüş betik olarak) durduğu için kitaplığın adları `tipler/three.d.ts` içinde "any" olarak bildirilir; bu dosya `node veri-hatti/three-tipleri.mjs` ile üretilir.
 
 ```bash
 npm run tip

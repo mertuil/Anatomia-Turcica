@@ -27,15 +27,17 @@ export function iceAktarmaHaritasi(html) {
 }
 
 /**
- * Bir modülün durağan içe aktarma adresleri: satır başındaki import ... from, export ... from ve
- * import '...' bildirimleri. import() ile yapılan yüklemeler ve yorumlardaki tür başvuruları sayılmaz.
+ * Bir modülün durağan içe aktarma adresleri: import ... from, export ... from ve import '...'
+ * bildirimleri. Bildirim satır başında ya da ";" veya "}" ardından gelir (küçültülmüş three.js'te
+ * bütün bildirimler aynı satırdadır). import() ile yapılan yüklemeler ve yorumlardaki tür
+ * başvuruları sayılmaz.
  * @param {string} kaynak
  * @returns {string[]}
  */
 export function durgunIceAktarmalar(kaynak) {
   return [
-    ...[...kaynak.matchAll(/^\s*(?:import|export)\b[^'"`;]*?\bfrom\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]),
-    ...[...kaynak.matchAll(/^\s*import\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]),
+    ...[...kaynak.matchAll(/(?:^|[;}])\s*(?:import|export)\b[^'"`;]*?\bfrom\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]),
+    ...[...kaynak.matchAll(/(?:^|[;}])\s*import\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]),
   ];
 }
 

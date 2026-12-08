@@ -17,6 +17,7 @@
   "devDependencies": {
     "@types/node": "22.20.7",
     "gltfpack": "1.3.0",
+    "terser": "5.51.4",
     "typescript": "6.0.3"
   }
 }

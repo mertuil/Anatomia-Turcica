@@ -5,7 +5,7 @@
 // Kullanım (depo kökünde):  node veri-hatti/three-tipleri.mjs
 // three.js sürümü değişince (veri-hatti/kitaplik-guncelle.sh) yeniden çalıştırılır.
 //
-// Neden: three.js depoda kaynak olarak durur (site/kitaplik/three/) ve tür
+// Neden: three.js depoda küçültülmüş betik olarak durur (site/kitaplik/three/) ve tür
 // bildirimi taşımaz. Kitaplığın dışa aktardığı her ad burada hem değer hem tür
 // olarak "any" bildirilir; böylece kendi modüllerimiz denetlenirken kitaplığın
 // adları tanınır (yanlış yazılan bir sınıf adı yakalanır), ama kitaplığın
@@ -23,7 +23,9 @@ const HEDEF = 'tipler/three.d.ts';
 const adlar = new Set();
 for (const dosya of KAYNAKLAR) {
   const metin = readFileSync(path.join(kok, dosya), 'utf8');
-  for (const blok of metin.matchAll(/^export\s*\{([^}]*)\}/gmu)) {
+  // Dosyalar küçültülmüştür (kitaplik-guncelle.sh): dışa aktarma bildirimi satır başında ya da
+  // ";" veya "}" ardından gelir.
+  for (const blok of metin.matchAll(/(?:^|[;}])\s*export\s*\{([^}]*)\}/gmu)) {
     for (const parca of blok[1].split(',')) {
       // "ic as dis" biçiminde dışa aktarılan adın dıştaki adı alınır.
       const ad = parca.trim().split(/\s+as\s+/u).pop();

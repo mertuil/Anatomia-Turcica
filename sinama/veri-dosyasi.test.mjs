@@ -37,6 +37,8 @@ test('ilk açılışta inen toplam veri 5 MB sınırının altında; yalnız ilk
     assert.ok(adlar.includes(ad), ad);
   }
   assert.ok(adlar.some((ad) => ad.startsWith('kitaplik/three/')), 'three.js açılışta iner');
+  // Yalnız kitaplığın kendi içinden içe aktarılan dosya (GLTFLoader'dan) da sayılır.
+  assert.ok(adlar.includes('kitaplik/three/examples/jsm/utils/BufferGeometryUtils.js'));
   assert.equal(new Set(adlar).size, adlar.length, 'her dosya bir kez sayılır');
 });
 
@@ -61,6 +63,9 @@ test('ilk açılış hesabı: durağan içe aktarmalar ve içe aktarma haritası
     'export const h = 1;',
   ].join('\n');
   assert.deepEqual(durgunIceAktarmalar(kaynak).sort(), ['../c.js', './a.js', './yan.js', 'three', 'three/addons/d.js'].sort());
+  // Küçültülmüş kitaplıkta bildirimler aynı satırdadır.
+  const kucuk = 'import{a as b}from"three";import{c}from"../utils/c.js";const d=1;export{d};export{e}from"./e.js";import"./f.js";const g=()=>import("./h.js")';
+  assert.deepEqual(durgunIceAktarmalar(kucuk).sort(), ['../utils/c.js', './e.js', './f.js', 'three'].sort());
   const harita = { three: './kitaplik/three/build/three.module.js', 'three/addons/': './kitaplik/three/examples/jsm/', 'three/addons/x/': './baska/' };
   assert.equal(iceAktarmaCoz('./b.js', 'js/a.js', harita), 'js/b.js');
   assert.equal(iceAktarmaCoz('../c.js', 'js/a.js', harita), 'c.js');
