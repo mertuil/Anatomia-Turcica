@@ -538,6 +538,60 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
     - **İnerken ve inemezse.** Kartta önce "Kart metni yükleniyor…" notu durur; "kart metni henüz yayınlanmadı" yazısı dosya inmeden çıkmaz. Dosya inemezse "Kart metni yüklenemedi…" notu çıkar; kart kapanıp yeniden açılınca ya da başka bir kart açılınca yeniden denenir. Bu iki not yeni arayüz metnidir (Türkçe ve İngilizce, `site/js/dil.js`, `kart.iniyor` ve `kart.inemedi`); sahibinin gözden geçirmesini bekler.
     - **Ölçü.** İlk açılış (sıkıştırılmamış) 4,94 MB'tan 4,62 MB'a indi. Atlas kart dosyası 220. karardaki gibi açılıştan sonra arka planda inmeye devam eder.
 
+### 8 Aralık 2026, 7. faz: levhalar ve voksel
+
+246. **Levhalar modelden çizilir.** 2B levhalar görüntü dosyası olarak üretilmez, depoya da girmez. Sayfa, indirdiği 3B modelden levhayı tarayıcıda çizer (`site/js/levha-arayuz.js`).
+    - **Çizim.** Dik izdüşümdür, derinlikle küçülme yoktur. İki geçişte çizilir. Renk geçişinde yüzey köşe rengiyle, önden yumuşak bir ışık ve tepeden hafif bir gök ışığıyla boyanır; kenarlar yumuşatılır. Kimlik geçişinde her yapı kendi renk koduyla, yumuşatmasız çizilir.
+    - **Kimlik görüntüsünden çıkanlar.** Yapıların bölgeleri, sınırları ve etiket çapaları bu görüntüden bulunur. Çapa, yapının sınırdan en içerideki noktasıdır. Yapıların sınırı renk görüntüsünde koyulaştırılır.
+    - **Gezintiyle ilişkisi.** Levha ağları ayrı bir katmanda çizilir; seçim örtüsü ve kemik işaretleri levhaya girmez. Levha çizilince gezintideki görünüm olduğu gibi geri gelir.
+    - **Boyut.** Çizim tamponunun uzun kenarı 1400 pikseldir.
+    - **Lisans.** Levha yeni bir kaynak getirmez; modellerin lisansı ve atfı değişmez. Levha listesi (`site/veri/levhalar.json`) kendi içeriğimizdir (tüm hakları saklıdır).
+    - **Yükleme.** Liste ve ekranın kodu ekran ilk açılınca iner; ilk açılış değişmedi.
+247. **Levha listesi.** Üç bölümde 15 levha var:
+    - **Üst ekstremite.** Kemikler önden ve arkadan, el kemikleri önden ve arkadan, kaslar önden ve arkadan.
+    - **Alt ekstremite.** Kemikler önden ve arkadan, ayak kemikleri üstten, kaslar önden ve arkadan.
+    - **Baş ve gövde.** Kafatası önden ve sağdan, gövde iskeleti önden, baş kasları sağdan.
+
+    Her levha bir hazır sahneyi bir yönden çizer; taraflı bölgelerde sağ taraf çizilir. Önden bakışta hastanın sağı levhanın solunda kalır, atlaslardaki anatomik görünüm gibi. Üstten bakışta levhanın yukarısı hastanın önüdür; ayak sırtında parmaklar yukarıdadır.
+248. **Etiketlenen ve sorulan yapılar.**
+    - **Aday.** Sahnede çizilen ve 3B quizin kuralına göre sorulabilen yapılar adaydır: adı yayında, grup, ağsız ya da quiz dışı değil.
+    - **Seçki.** Adaylardan iç içe olmayan bir seçki etiketlenir (`site/js/levha.js`, `etiketlenecekler`). Kas başı ya da kemik bölümü gibi bölüm türündeki bir kayıt, onu kapsayan bir aday varsa etiketlenmez: deltoideus'un bölümleri yerine kasın kendisi etiketlenir. Bölüm olmayan bir adayı kapsayan yapı da etiketlenmez: quadriceps femoris yerine dört kası etiketlenir.
+    - **Görünürlük eşiği.** Yapı levhada yeterince görünüyorsa etiketlenir ve sorulur. En az (uzun kenar / 50)² pikseli olmalı. Sınırdan en az max(3, uzun kenar / 230) piksel içeride bir noktası da olmalı ki parmakla dokunulabilsin.
+    - **Etiketlenmeyenler.** Bu ağlar da çizilir, önündekini örter ve sınırları çizgiyle ayrılır. Listede olmayan ya da az görünen bir adaya dokununca adı yine görünür.
+    - **Adın dili.** Adlar quiz ve görüntüleme ekranındaki kuralla yazılır. Türkçe arayüzde onaylı Türkçe ad, yoksa Latince ad; İngilizce arayüzde İngilizce ad.
+249. **Levha dosyasındaki seçenekler** (`site/veri/levhalar.json`):
+    - **`yapilar`.** Yalnız etiketlenecek ve sorulacak yapıları sınırlar; öbür adaylar çizilir ve dokununca adlarıyla tanınır. Liste verilmezse yeterince görünen bütün adaylar etiketlenir; el ve ayak levhaları böyledir.
+    - **`gizli`.** Levhada hiç çizilmeyen yapılardır. Ayak sırtını üstten örten tibia ve fibula buna örnektir.
+    - **`kadrajDisi`.** Bu yapılar çizilir ama levhanın çerçevesini belirlemez. Çerçeve öbür yapılara göre kurulur ve uzun kenarının %12'si kadar genişletilir; bu yapılar kenarda kesilir. El levhalarındaki radius ve ulna böyledir.
+    - **Denetim.** `npm run dogrula` her yapının kaydına ve levhada çizildiğine bakar. Listedeki yapıların etiketlenebildiğine de bakar.
+250. **Ekran ve kipler.** Menüde ekranın adı "Levhalar (2B)".
+    - **Adresler.** `#/levha`, `#/levha/<levha>`, `#/levha/<levha>/bul`, `#/levha/<levha>/adlandir`.
+    - **Keşfet.** Adlar levhanın iki yanına çizgiyle yazılır, atlas levhalarındaki gibi; düğmeyle gizlenebilir. Çerçeve 640 pikselden darsa adlar başta kapalıdır. Açılınca adların yerine numaralı işaretler konur, adlar listede durur. Dokunulan yapının adı ve "Kartı aç" bağı görünür.
+    - **Bul.** Ad verilir, yapıya dokunulur.
+    - **Adlandır.** Yapı vurgulanır, dört seçenekten adı seçilir.
+    - **Tur ve sonuç.** Tur on sorudur. Her levha ve kip için en iyi sonuç tarayıcıda saklanır (`levhaQuiz:<levha>:<kip>`). Levha turları quizin puanına, serisine ve yolun ilerlemesine sayılmaz.
+251. **Levhaların yapı listeleri.**
+    - **Gövde iskeleti.** Numaralı kaburgalar ve omurlar etiketlenmez, sorulmaz. Görüntüleme quizindeki kural (239) burada da uygulandı. Listede atlas, axis, sternumun üç parçası, clavicula, scapula, os sacrum, os coccygis ve os coxae var. Processus xiphoideus levhada küçük kaldığı için etiketlenmez; levhada 9 etiket olur.
+    - **Kafatası.** Dişler listelenmedi.
+    - **Kaslar.** Üst ekstremitede 30, alt ekstremitede 40 kas listelendi.
+    - **Kemikler.** Ana kemikler listelendi; el ve ayak kemiklerinin kendi levhaları var.
+    - **Onay.** Listeler sahibinin gözden geçirmesini bekler (açık karar 63).
+252. **Arka plandaki sekme.** Levha çizimi tarayıcının bir sonraki karesini bekliyordu. Arka plandaki sekmede kare gelmediği için çizim takılabiliyordu. Artık çizim, kare ile 150 ms'lik sayaçtan hangisi önce gelirse onunla başlar.
+253. **Küp (voksel) görünümü.** Araç çubuğunda "Küp görünümü" düğmesi ve paneli vardır; quizde gizlenir. Görünen yapılar, sahneye hizalı tek bir ızgaranın küpleriyle çizilir.
+    - **Küp boyu.** Üç seçenek vardır: görünen yapıların sınır kutusunun uzun kenarında 64, 128 ya da 256 küp. Bütün iskelette bu yaklaşık 26, 13 ve 6,6 mm eder. Başlangıçta ortadaki seçilidir.
+    - **Hangi hücreler küp olur.** Yapının yüzeyinin geçtiği hücreler küp olur. İki yapının değdiği hücre tek küptür ve ona önce düşen yapıya aittir. Dört bir yanı dolu, dışarıdan görünmeyen hücreler çizilmez.
+    - **Renk.** Küpün rengi, hücreye düşen yüzeyin köşe renginden gelir; kemik ve eklem kıkırdağı ayrı renkte kalır.
+    - **Amaç.** BT ve MR görüntülerinin de böyle küplerden (voksel) oluştuğunu göstermektir; panelin açıklaması bunu söyler.
+254. **Küplerin çizimi ve davranışı.**
+    - **Çizim.** Her ağın küpleri, o ağın çocuğu olan tek bir çoklu çizimdir (`THREE.InstancedMesh`). Asıl ağ kameranın çizmediği bir katmana alınır.
+    - **Görünümle eşleşme.** Görünüm her uygulandığında ağın malzemesi ve katmanı küplere geçer (`gorunum.js`, `uygulamaSonrasi`). Seçim, üzerine gelme, saydam sistem ve kesit küplerde de görünür. Seçili yapının öbür yapıların arkasından görünen izi küplerde kalkar.
+    - **Tıklama.** Tıklama ışını küplere çarpar ve küpün yapısını seçer.
+    - **Yeniden kurulum.** Gizleme, izole etme, sahne değişimi ya da ayrıntılı model görünen yapıları değiştirir. O zaman küpler 250 ms sonra yeniden kurulur.
+    - **Hız.** Hesap 24 ms'lik dilimlerle yapılır, sayfa takılmaz. Bütün iskelet orta boyda 7.534, ince boyda 33.789 küptür; ikisi de bir saniyenin altında kurulur.
+    - **Aynalanmış ağlar.** Karşı taraftaki ağlarda küp kendi ortasında yansıtılır. Yansıtılmazsa three.js yüz yönünü iki kez çevirir ve küpler karanlık görünür.
+    - **Kalkması.** Küpler panel kapansa da kalır. "Küpleri kaldır" ile ya da gezinti dışındaki bir ekrana (quiz, levha, görüntüleme, kaynaklar) geçince kalkar; ağlar eski hâline döner.
+    - **Kod.** Saf mantık `site/js/voksel.js` dosyasındadır (`sinama/voksel.test.mjs`), arayüz `site/js/voksel-arayuz.js` dosyasında. İkisi de panel ilk açılınca iner.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
@@ -684,3 +738,10 @@ Eksik yapılar kurulurken çıkan, sahibinin kararını bekleyenler:
 Kart dosyasının sonradan inişi kurulurken çıkan, sahibinin kararını bekleyen:
 
 62. **Kartın yükleme notları** (245. karar). Kart dosyası inerken kartta "Kart metni yükleniyor…" (İngilizcesi "Loading the card text…"), inemezse "Kart metni yüklenemedi. Bağlantınızı denetleyip kartı kapatıp yeniden açın." (İngilizcesi "The card text could not be loaded. Check your connection, then close the card and open it again.") yazar (`site/js/dil.js`, `kart.iniyor` ve `kart.inemedi`). Metinler gözden geçirilmeyi bekler.
+
+7. faz (levhalar ve voksel) kurulurken çıkan, sahibinin kararını bekleyen:
+
+63. **Levhaların içeriği ve yeni ekranların metinleri.**
+    - **Levha seçimi** (247 ve 251). 15 levha ve her levhanın etiketlenen yapı listesi `site/veri/levhalar.json` dosyasında. Kas levhalarında üst ekstremitede 30, alt ekstremitede 40 kas var. Kafatasında dişler yok. Gövde iskeletinde numaralı kaburga ve omur yok.
+    - **Eklenebilecek levhalar.** Gövde kasları, damarlar, sinirler ve iç organlar.
+    - **Metinler.** Türkçe ve İngilizce metinler gözden geçirilmeyi bekler: levha ekranı (`site/js/levha-dil.js`; kip adları "Keşfet, Bul, Adlandır"), menüdeki "Levhalar (2B)", araç çubuğundaki "Küp görünümü" ve küp panelinin metinleri (`site/js/arac-dil.js`, `voksel.*`).

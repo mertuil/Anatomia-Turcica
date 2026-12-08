@@ -69,6 +69,10 @@ const SIMGELER = /** @type {const} */ ({
   sahne: 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z',
   /** Kesit: yarısı dolu kutu ve onu kesen düzlem */
   goruntu: 'M3 4h18v16H3V4Zm2 2v12h14V6H5Zm7 1.5c2.9 0 5 2 5 4.5s-2.1 4.5-5 4.5-5-2-5-4.5 2.1-4.5 5-4.5Zm0 2c-1.7 0-3 1.1-3 2.5s1.3 2.5 3 2.5 3-1.1 3-2.5-1.3-2.5-3-2.5Z',
+  /** Küp (voksel) görünümü: eş ölçülü bir küp */
+  voksel: 'M12 2 21 7v10l-9 5-9-5V7l9-5Zm0 2.3L5.6 7.8l6.4 3.5 6.4-3.5L12 4.3ZM5 9.5v6.3l6 3.4v-6.4L5 9.5Zm14 0-6 3.3v6.4l6-3.4V9.5Z',
+  /** 2B levha: kâğıt, üstünde bir yapı ve etiket çizgisi */
+  levha: 'M4 3h16v18H4V3Zm2 2v14h12V5H6Zm3 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm3.5 1.75h4.5v1.5h-4.5v-1.5Z',
   kesit: 'M4 4h16v16H4V4Zm2 2v5.1L17.1 6H6Zm12 1.9L6 13.5V18h12V7.9ZM2 12.6l20-9.3.8 1.8-20 9.3-.8-1.8Z',
   /** Eklem hareketi: dönme oku */
   hareket: 'M12 4a8 8 0 0 1 7.7 5.8l1.8-1 1 1.7-4.5 2.6-2.6-4.5 1.7-1 .7 1.1A6 6 0 0 0 6 12H4a8 8 0 0 1 8-8Zm-1.5 9.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM4.6 15l1.8-.9A6 6 0 0 0 18 12h2a8 8 0 0 1-15.4 3Z',

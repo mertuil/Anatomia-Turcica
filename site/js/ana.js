@@ -3,7 +3,7 @@
 // arayüz parçalarını (üst çubuk, sahne, katman paneli, kart, quiz, kaynaklar)
 // birbirine bağlar. Sahne sistem başına bir model dosyasından oluşur; ilk açılışta
 // yalnız AYAR.ilkModeller yüklenir, öbürleri kullanıcı istediğinde gelir.
-import { adresCoz, adresKur } from './adres.js';
+import { adresCoz, adresKur, sahneMetniCoz } from './adres.js';
 import { AYAR, modelDosyaAdi, varlikAdresi } from './ayar.js';
 import { ara, aramaDizini } from './arama.js';
 import { aramaKur } from './arama-arayuz.js';
@@ -37,7 +37,7 @@ import { YapismaGorunumu } from './yapisma-arayuz.js';
  * @typedef {import('./veri.js').TerimDili} TerimDili
  * @typedef {import('./sahneler.js').SahneKimligi} SahneKimligi
  * @typedef {import('./sahneler.js').Taraf} Taraf
- * @typedef {'gezinti' | 'quiz' | 'kaynaklar' | 'goruntu'} Kip
+ * @typedef {'gezinti' | 'quiz' | 'kaynaklar' | 'goruntu' | 'levha'} Kip
  * @typedef {import('./yapisma.js').YapismaDizini} YapismaDizini
  * @typedef {import('./kart.js').YapismaBolumu} YapismaBolumu
  * @typedef {import('./isaret.js').IsaretDizini} IsaretDizini
@@ -70,8 +70,9 @@ const katmanKabi = bul('katmanPaneli');
 const listeKabi = bul('listePaneli');
 const kesitKabi = bul('kesitPaneli');
 const hareketKabi = bul('hareketPaneli');
+const vokselKabi = bul('vokselPaneli');
 /** Yan panellerin kapları (sahneler, katmanlar, sahnedeki yapılar): aynı anda yalnız biri açıktır. */
-const yanKaplar = [sahnelerKabi, katmanKabi, listeKabi, kesitKabi, hareketKabi];
+const yanKaplar = [sahnelerKabi, katmanKabi, listeKabi, kesitKabi, hareketKabi, vokselKabi];
 const panel = bul('panel');
 const yukleme = bul('yukleme');
 const yuklemeMetin = bul('yuklemeMetin');
@@ -119,6 +120,7 @@ async function basla() {
   listeKabi.setAttribute('aria-label', t('liste.baslik'));
   kesitKabi.setAttribute('aria-label', t('arac.kesit'));
   hareketKabi.setAttribute('aria-label', t('arac.hareket'));
+  vokselKabi.setAttribute('aria-label', t('arac.voksel'));
 
   /**
    * Adların dili arayüz dilini izler (159. karar): Türkçe arayüzde Latince (onaylı Türkçe ad
@@ -325,6 +327,90 @@ async function basla() {
       },
     );
   }
+  // -------------------------------------------------------------------------
+  // Levhalar (7. faz): levha listesi ve ekranın kodu ekran ilk açılınca iner. Levha yüklü
+  // modellerden tarayıcıda çizilir; gereken model yüklü değilse önce o iner.
+  // -------------------------------------------------------------------------
+  /** Levha ekranının istenen durumu (adresten). @type {{ levha: string | null, kip: import('./adres.js').LevhaKipi }} */
+  let levhaHedefi = { levha: null, kip: 'kesfet' };
+  /** @type {Promise<ReturnType<import('./levha-arayuz.js').levhaEkraniKur>> | null} */
+  let levhaEkrani = null;
+  /** @type {Promise<import('./levha-arayuz.js').LevhaDosyasi> | null} */
+  let levhaSozu = null;
+
+  /**
+   * Levhanın sahnesi: gereken modeller iner (inemezse hata atılır); çizilecek ağlar ve sorulabilir
+   * yapılar döner. Gezintideki katman durumuna, gizlenenlere ve seçime dokunmaz. Saydam çizilen
+   * bağlam sistemi (damar ve sinir sahnesindeki iskelet) ve levhada gizlenen yapılar (ayak
+   * sırtını üstten kapatan bacak kemikleri) levhaya girmez.
+   * @param {string} metin Sahnenin adresteki yazımı ("bolge/el/kemik/sag")
+   * @param {{ gizli: string[], kadrajDisi: string[] }} secenek gizli: bu levhada çizilmeyen
+   *   yapılar; kadrajDisi: çizilen ama çerçeveyi belirlemeyen yapılar (kimlikleriyle)
+   * @returns {Promise<import('./levha-arayuz.js').LevhaSahnesi | null>}
+   */
+  async function levhaSahnesi(metin, secenek) {
+    const kimlik = sahneMetniCoz(metin);
+    const kurulum = kimlik ? sahneKur(sahneVerisi, kimlik) : null;
+    if (!kurulum) return null;
+    const eksik = gerekenModeller(katmanlar, kurulum.durum).filter((m) => !gorunum.modelVar(m));
+    if (eksik.length) await modelleriGetir(eksik);
+    const kapali = kapaliAglar(katmanlar, kurulum.durum);
+    const yapilarinAglari = (/** @type {string[]} */ kimlikler) => new Set(kimlikler.flatMap((id) => {
+      const y = dizin.kimlikten.get(id);
+      return y ? kapsananAglar(y, dizin.cocuklar) : [];
+    }));
+    const gizliAglar = yapilarinAglari(secenek.gizli);
+    /** @type {Map<string, any>} */
+    const aglar = new Map();
+    for (const [ad, ag] of gorunum.aglar) {
+      if (kapali.has(ad) || gizliAglar.has(ad) || (kurulum.suzgec && !kurulum.suzgec.has(ad))) continue;
+      const sistem = agKatmani.get(ad)?.sistem;
+      if (sistem && kurulum.durum.opaklik.has(sistem)) continue;
+      aglar.set(ad, ag);
+    }
+    const cizilen = new Set(aglar.keys());
+    const adaylar = quizAdaylari(dizin.gorunur, dizin.cocuklar, cizilen, quizDisi)
+      .map((y) => ({ kimlik: y.id, tur: y.tur, aglar: kapsananAglar(y, dizin.cocuklar).filter((a) => cizilen.has(a)) }));
+    const kadrajDisi = new Set([...yapilarinAglari(secenek.kadrajDisi)].filter((a) => cizilen.has(a)));
+    return { aglar, adaylar, kadrajDisi };
+  }
+
+  function levhaAc() {
+    levhaSozu ??= /** @type {Promise<import('./levha-arayuz.js').LevhaDosyasi>} */ (jsonIndir(veriAdresi(AYAR.levhalar)));
+    levhaSozu.catch(() => { levhaSozu = null; });
+    levhaEkrani ??= Promise.all([levhaSozu, import('./levha-arayuz.js'), import('./levha-dil.js')]).then(([dosya, { levhaEkraniKur }, { levhaCevirisi }]) => levhaEkraniKur({
+      kap: sayfa,
+      m: levhaCevirisi(arayuzDili),
+      dosya,
+      dil: arayuzDili,
+      cizici: sahne.cizici,
+      sahne: sahne.sahne,
+      geriYukle: () => gorunum.uygula(),
+      sahneHazirla: levhaSahnesi,
+      ad: (id) => {
+        const y = dizin.kimlikten.get(id);
+        return y ? { metin: yapiAdi(y, terimDili), dil: adinDili(y, terimDili) } : null;
+      },
+      kartAdresi: (id) => adresKur({ kip: 'gezinti', yapi: { id, taraf: null } }),
+      depoOku,
+      depoYaz,
+      adresDegisti: (h) => {
+        levhaHedefi = { levha: h.levha, kip: h.kip };
+        if (kip === 'levha') adresYaz();
+      },
+    }));
+    levhaEkrani.then(
+      (ekran) => {
+        if (kip === 'levha') ekran.goster(levhaHedefi);
+      },
+      (hata) => {
+        console.error(hata);
+        levhaEkrani = null;
+        if (kip === 'levha') doldur(sayfa, el('article', { sinif: 'sayfaIc' }, el('p', {}, el('a', { href: '#/', sinif: 'geriBag' }, `← ${t('kaynak.geri')}`)), el('p', {}, t('arac.yuklenemedi'))));
+      },
+    );
+  }
+
   /** Kartın "Kesit görüntüsü" bağlantısı: yapının (ve tarafının) etiketi varsa. @param {Yapi} yapi @param {'sag' | 'sol' | null} taraf */
   function goruntuAdresi(yapi, taraf) {
     const taraflar = goruntuYapilari.get(yapi.id);
@@ -421,6 +507,7 @@ async function basla() {
         ? el('a', { href: '#/' }, simge('kapat'), el('span', {}, t('quiz.cik')))
         : el('a', { href: '#/quiz' }, simge('quiz'), el('span', {}, t('menu.quiz'))),
       kip === 'goruntu' ? null : el('a', { href: '#/goruntu' }, simge('goruntu'), el('span', {}, t('menu.goruntu'))),
+      kip === 'levha' ? null : el('a', { href: '#/levha' }, simge('levha'), el('span', {}, t('menu.levha'))),
       el(
         'button',
         { type: 'button', disabled: yuklemeSayisi > 0, onclick: () => { menuAc(false); duzeyDegistir(duzey === 'hafif' ? 'ayrintili' : 'hafif'); } },
@@ -475,7 +562,7 @@ async function basla() {
   const aracDugmesi = (simgeAdi, ad, tikla) => el('button', { type: 'button', sinif: 'simgeDugme', 'aria-label': ad, title: ad, onclick: tikla }, simge(simgeAdi));
   /**
    * Yan paneli açıp kapatan araç düğmesi.
-   * @param {'sahne' | 'katman' | 'liste' | 'kesit' | 'hareket'} ad
+   * @param {'sahne' | 'katman' | 'liste' | 'kesit' | 'hareket' | 'voksel'} ad
    * @param {Parameters<typeof simge>[0]} simgeAdi
    * @param {string} baslik
    * @param {string} kapKimligi
@@ -492,10 +579,11 @@ async function basla() {
   const dugmeListe = yanDugmesi('liste', 'liste', t('liste.baslik'), 'listePaneli');
   const dugmeKesit = yanDugmesi('kesit', 'kesit', t('arac.kesit'), 'kesitPaneli');
   const dugmeHareket = yanDugmesi('hareket', 'hareket', t('arac.hareket'), 'hareketPaneli');
+  const dugmeVoksel = yanDugmesi('voksel', 'voksel', t('arac.voksel'), 'vokselPaneli');
   const dugmeOn = aracDugmesi('on', t('arac.onGorunum'), () => sahne.ondenBak(gorunum.kutu(gorunum.gorunenler())));
   const dugmeTumu = /** @type {HTMLButtonElement} */ (aracDugmesi('goster', t('arac.tumu'), () => { gorunum.tumunuGoster(); gorunurlukDegisti(); }));
   const dugmeGeri = /** @type {HTMLButtonElement} */ (aracDugmesi('geri', t('arac.geriAl'), () => { gorunum.geriAl(); gorunurlukDegisti(); }));
-  doldur(araclar, dugmeSahne, dugmeKatman, dugmeListe, dugmeKesit, dugmeHareket, dugmeOn, dugmeTumu, dugmeGeri);
+  doldur(araclar, dugmeSahne, dugmeKatman, dugmeListe, dugmeKesit, dugmeHareket, dugmeVoksel, dugmeOn, dugmeTumu, dugmeGeri);
 
   // -------------------------------------------------------------------------
   // Kesit ve eklem hareketleri (5. faz): kodları ve verileri ilk açılışta inmez, panel ilk
@@ -631,6 +719,19 @@ async function basla() {
     });
   });
 
+  // Küp (voksel) görünümü (7. faz): kodu ilk açılışta inmez, panel ilk açılınca yüklenir.
+  const vokselPaneli = tembelPanel(vokselKabi, async () => {
+    const [{ vokselPaneliKur }, m] = await Promise.all([import('./voksel-arayuz.js'), aracMetinleri()]);
+    return vokselPaneliKur({
+      kap: vokselKabi, m, dil: arayuzDili, gorunum,
+      kapat: () => {
+        yanPanelAc('voksel', false);
+        dugmeVoksel.focus({ preventScroll: true });
+      },
+      degisti: araclariGuncelle,
+    });
+  });
+
   function araclariGuncelle() {
     const quizde = kip === 'quiz';
     dugmeSahne.hidden = quizde;
@@ -638,12 +739,18 @@ async function basla() {
     dugmeListe.hidden = quizde;
     dugmeKesit.hidden = quizde;
     dugmeHareket.hidden = quizde;
-    // Kesit panel kapalıyken de kalır: düğme modelin kesili olduğunu gösterir.
+    dugmeVoksel.hidden = quizde;
+    // Kesit ve küpler panel kapalıyken de kalır: düğme modelin kesili ya da küplü olduğunu gösterir.
     const kesili = kesitPaneli.etkin();
     dugmeKesit.classList.toggle('etkin', kesili);
     const kesitAdi = t(kesili ? 'arac.kesitAcik' : 'arac.kesit');
     dugmeKesit.title = kesitAdi;
     dugmeKesit.setAttribute('aria-label', kesitAdi);
+    const kuplu = vokselPaneli.etkin();
+    dugmeVoksel.classList.toggle('etkin', kuplu);
+    const vokselAdi = t(kuplu ? 'arac.vokselAcik' : 'arac.voksel');
+    dugmeVoksel.title = vokselAdi;
+    dugmeVoksel.setAttribute('aria-label', vokselAdi);
     dugmeTumu.hidden = quizde;
     dugmeGeri.hidden = quizde;
     dugmeTumu.disabled = gorunum.gizli.size === 0;
@@ -1009,6 +1116,7 @@ async function basla() {
     liste: { panel: listePaneli, dugme: dugmeListe, kap: listeKabi },
     kesit: { panel: kesitPaneli, dugme: dugmeKesit, kap: kesitKabi },
     hareket: { panel: hareketPaneli, dugme: dugmeHareket, kap: hareketKabi },
+    voksel: { panel: vokselPaneli, dugme: dugmeVoksel, kap: vokselKabi },
   });
 
   /** @param {keyof typeof yanPaneller} ad */
@@ -1162,6 +1270,7 @@ async function basla() {
       const h = goruntuHedefi;
       return adresKur({ kip: 'goruntu', set: h.set, yapi: h.yapi ? { id: h.yapi, taraf: h.taraf } : null, quiz: h.quiz });
     }
+    if (kip === 'levha') return adresKur({ kip: 'levha', levha: levhaHedefi.levha, levhaKipi: levhaHedefi.kip });
     if (kip !== 'gezinti') return adresKur({ kip });
     const yer = (/** @type {{ yapi: Yapi, taraf: 'sag' | 'sol' | null }} */ s) => ({ id: s.yapi.id, taraf: s.taraf });
     if (secim && karsi) return adresKur({ kip: 'karsilastir', a: yer(secim), b: karsi.b ? yer(karsi.b) : null });
@@ -1625,20 +1734,23 @@ async function basla() {
       panel.hidden = true;
       doldur(panel);
     }
-    if (kip === 'kaynaklar' || kip === 'goruntu') {
+    if (kip === 'kaynaklar' || kip === 'goruntu' || kip === 'levha') {
       if (kip === 'goruntu') goruntuEkrani?.then((e) => e.birak(), () => {});
+      if (kip === 'levha') levhaEkrani?.then((e) => e.birak(), () => {});
       sayfa.hidden = true;
       doldur(sayfa);
       atlas.inert = false;
     }
     kip = yeni;
     gorunum.saydamDelinir = kip === 'quiz';
-    // Kesit ve hareket sahnesi yalnız gezintidedir: quizde ve kaynaklar sayfasında kalkar.
+    // Kesit, hareket sahnesi ve küpler yalnız gezintidedir: quizde, levhalarda ve kaynaklar
+    // sayfasında kalkar (quizin tıklanabilirlik ölçümü de levha çizimi de asıl ağlara bakar).
     if (kip !== 'gezinti') {
       const yan = acikYanPanel();
-      if (yan === 'kesit' || yan === 'hareket') yanPanelAc(yan, false);
+      if (yan === 'kesit' || yan === 'hareket' || yan === 'voksel') yanPanelAc(yan, false);
       kesitPaneli.birak();
       hareketPaneli.birak();
+      vokselPaneli.birak();
     }
     // Kullanım ipucu yalnız gezintide görünür; quizde kartın arkasında soluk kalıyordu
     // (görüldü sayılmaz, gezintiye dönülünce kart açık değilse yine çıkar).
@@ -1664,6 +1776,12 @@ async function basla() {
       sayfa.scrollTop = 0;
       atlas.inert = true;
       goruntuAc();
+    } else if (kip === 'levha') {
+      doldur(sayfa, el('article', { sinif: 'sayfaIc' }, el('p', { sinif: 'listeBos' }, t('arac.yukleniyor'))));
+      sayfa.hidden = false;
+      sayfa.scrollTop = 0;
+      atlas.inert = true;
+      levhaAc();
     }
     balon.hidden = true;
     aramaDurumu();
@@ -1686,6 +1804,10 @@ async function basla() {
       goruntuHedefi = { set: d.set === '-' ? null : d.set, yapi: d.yapi?.id ?? null, taraf: d.yapi?.taraf ?? null, quiz: d.quiz };
       if (kip === 'goruntu') goruntuEkrani?.then((e) => e.goster(goruntuHedefi), () => {});
       else kipAyarla('goruntu');
+    } else if (d.kip === 'levha') {
+      levhaHedefi = { levha: d.levha, kip: d.levhaKipi };
+      if (kip === 'levha') levhaEkrani?.then((e) => e.goster(levhaHedefi), () => {});
+      else kipAyarla('levha');
     } else if (d.kip === 'sahne') {
       kipAyarla('gezinti');
       // Bilinmeyen sahne adresi gezintiye döner (adres o anki duruma göre yeniden yazılır).

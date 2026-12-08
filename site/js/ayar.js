@@ -60,7 +60,7 @@ export const AYAR = Object.freeze({
    * İlk açılışta inmeyen kod dosyaları (js/ altında): kesit ve hareket araçları panelleri ilk
    * açılınca import() ile yüklenir. veri-hatti/dogrula.mjs ilk açılış ölçüsünde bunları saymaz.
    */
-  sonradanInenKod: Object.freeze(['arac-dil.js', 'kesit.js', 'kesit-arayuz.js', 'hareket.js', 'hareket-arayuz.js', 'goruntu.js', 'goruntu-arayuz.js', 'goruntu-dil.js']),
+  sonradanInenKod: Object.freeze(['arac-dil.js', 'kesit.js', 'kesit-arayuz.js', 'hareket.js', 'hareket-arayuz.js', 'goruntu.js', 'goruntu-arayuz.js', 'goruntu-dil.js', 'levha.js', 'levha-arayuz.js', 'levha-dil.js', 'voksel.js', 'voksel-arayuz.js']),
   /**
    * Görüntüleme (6. faz): setlerin listesi ve etiketleri (veri) ile hacim dosyalarının klasörü
    * (taban). Liste açılıştan sonra iner (kartlardaki "Görüntülemede göster" için); hacimler
@@ -69,6 +69,8 @@ export const AYAR = Object.freeze({
   goruntu: Object.freeze({ veri: 'goruntuleme.json', taban: 'goruntuleme/' }),
   /** Quiz yolunun dosyası (site/veri/ altında; quize ilk girilince iner). */
   quizYolu: 'quiz-yolu.json',
+  /** 2B levhaların listesi (kendi içeriğimiz, site/veri/ altında; levha ekranı ilk açılınca iner). */
+  levhalar: 'levhalar.json',
   /**
    * Kart dosyası: kart metinleri, kas kartlarının bilgileri ve tabloları (site/veri/ altında).
    * Açılışta inmez; ilk kart açılınca ya da eklem hareketleri paneli ilk açılınca iner

@@ -1,0 +1,237 @@
+// @ts-check
+// 2B levhaların saf mantığı (site/js/levha.js).
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { adresCoz, adresKur } from '../site/js/adres.js';
+import { tohumlu } from '../site/js/goruntu.js';
+import {
+  ARKA, agKimlikleri, bolgeler, cizgileriKoyulastir, doluKutu, etiketlenecekler, etiketYerlesimi, gorunurBolge, haritaKes,
+  kimlikHaritasi, kimlikRengi, levhaSorulari, renkGoruntusu, sinirPikselleri, sinirUzakligi,
+} from '../site/js/levha.js';
+import { LEVHA_METINLERI } from '../site/js/levha-dil.js';
+
+/**
+ * Satırları üstten alta verilen bir kimlik ızgarasından WebGL sırasında (alttan üste) RGBA üretir.
+ * @param {number[][]} izgara
+ */
+function rgbaYap(izgara) {
+  const boy = izgara.length;
+  const en = izgara[0].length;
+  const rgba = new Uint8Array(en * boy * 4);
+  izgara.forEach((satir, y) => satir.forEach((k, x) => {
+    const i = ((boy - 1 - y) * en + x) * 4;
+    if (k === ARKA) return;
+    const [r, g, b] = kimlikRengi(k);
+    rgba.set([r, g, b, 255], i);
+  }));
+  return { rgba, en, boy };
+}
+
+/** @param {number} en @param {number} boy @param {(x: number, y: number) => number} f */
+function izgaraYap(en, boy, f) {
+  return Array.from({ length: boy }, (_, y) => Array.from({ length: en }, (_, x) => f(x, y)));
+}
+
+test('kimlik rengi ve kimlik haritası birbirini çözer, satırlar ters çevrilir', () => {
+  const izgara = [[0, 1, 2], [300, 0, 65535]];
+  const { rgba, en, boy } = rgbaYap(izgara);
+  const harita = kimlikHaritasi(rgba, en, boy);
+  assert.deepEqual([...harita], izgara.flat());
+  assert.deepEqual(kimlikRengi(300), [44, 1, 0]);
+});
+
+test('saydam piksel rengi ne olursa olsun arka plandır', () => {
+  const rgba = new Uint8Array([5, 0, 0, 0, 5, 0, 0, 255]);
+  assert.deepEqual([...kimlikHaritasi(rgba, 2, 1)], [ARKA, 5]);
+});
+
+test('karenin çapası ortasında, derinliği sınıra uzaklığıdır', () => {
+  const en = 9;
+  const boy = 9;
+  const izgara = izgaraYap(en, boy, (x, y) => (x >= 1 && x <= 7 && y >= 1 && y <= 7 ? 4 : ARKA));
+  const harita = kimlikHaritasi(rgbaYap(izgara).rgba, en, boy);
+  const b = bolgeler(harita, sinirUzakligi(harita, en, boy), en, boy).get(4);
+  assert.ok(b);
+  assert.equal(b.piksel, 49);
+  assert.deepEqual(b.kutu, [1, 1, 7, 7]);
+  assert.deepEqual(b.capa, [4, 4]);
+  assert.equal(b.derinlik, 4);
+});
+
+test('komşu iki yapının ortak kenarı ikisinin de sınırıdır', () => {
+  const en = 12;
+  const boy = 5;
+  const izgara = izgaraYap(en, boy, (x) => (x < 6 ? 1 : 2));
+  const harita = kimlikHaritasi(rgbaYap(izgara).rgba, en, boy);
+  const s = sinirPikselleri(harita, en, boy);
+  assert.equal(s[2 * en + 5], 1);
+  assert.equal(s[2 * en + 6], 1);
+  assert.equal(s[2 * en + 3], 0);
+  const b = bolgeler(harita, sinirUzakligi(harita, en, boy), en, boy);
+  // Görüntünün kenarı da sınırdır: 5 piksel boyunda bir şeridin en derin yeri ortasıdır.
+  assert.equal(b.get(1)?.capa[1], 2);
+  assert.equal(b.get(2)?.capa[1], 2);
+  assert.ok((b.get(1)?.capa[0] ?? 0) < 6);
+  assert.ok((b.get(2)?.capa[0] ?? 0) >= 6);
+});
+
+test('L biçimli bölgenin çapası kalın kolundadır', () => {
+  const en = 30;
+  const boy = 30;
+  // Kalın dikey kol (x 2-13) ve ince yatay kol (y 25-27).
+  const izgara = izgaraYap(en, boy, (x, y) => ((x >= 2 && x <= 13 && y >= 2 && y <= 27) || (y >= 25 && y <= 27 && x <= 27) ? 7 : ARKA));
+  const harita = kimlikHaritasi(rgbaYap(izgara).rgba, en, boy);
+  const b = bolgeler(harita, sinirUzakligi(harita, en, boy), en, boy).get(7);
+  assert.ok(b);
+  assert.ok(b.capa[0] >= 6 && b.capa[0] <= 9, `çapa ${b.capa}`);
+  assert.ok(b.derinlik >= 5);
+});
+
+test('görünür bölge eşiği piksel ve derinliğe bakar', () => {
+  const b = { kimlik: 1, piksel: 500, kutu: /** @type {[number, number, number, number]} */ ([0, 0, 1, 1]), capa: /** @type {[number, number]} */ ([0, 0]), derinlik: 3 };
+  assert.equal(gorunurBolge(b, { enAzPiksel: 400, enAzDerinlik: 2 }), true);
+  assert.equal(gorunurBolge(b, { enAzPiksel: 600, enAzDerinlik: 2 }), false);
+  assert.equal(gorunurBolge(b, { enAzPiksel: 400, enAzDerinlik: 4 }), false);
+});
+
+test('etiketler yanlara ayrılır, sıralanır ve en az aralık kadar ayrık durur', () => {
+  /** @type {{ kimlik: number, capa: [number, number] }[]} */
+  const ogeler = [
+    { kimlik: 1, capa: [10, 50] }, { kimlik: 2, capa: [20, 52] }, { kimlik: 3, capa: [30, 200] },
+    { kimlik: 4, capa: [80, 40] }, { kimlik: 5, capa: [90, 41] },
+  ];
+  const y = etiketYerlesimi(ogeler, { orta: 50, ust: 10, alt: 290, aralik: 20 });
+  assert.equal(y.get(1)?.yan, 'sol');
+  assert.equal(y.get(4)?.yan, 'sag');
+  const sol = [1, 2, 3].map((k) => y.get(k)?.y ?? NaN);
+  assert.ok(sol[1] - sol[0] >= 20 && sol[2] - sol[1] >= 20, `sol ${sol}`);
+  assert.equal(sol[2], 200);
+  const sag = [4, 5].map((k) => y.get(k)?.y ?? NaN);
+  assert.ok(sag[1] - sag[0] >= 20);
+});
+
+test('alta taşan etiketler yukarı itilir, sığmayan yan öbür yana taşar', () => {
+  /** @type {{ kimlik: number, capa: [number, number] }[]} */
+  const ogeler = Array.from({ length: 6 }, (_, i) => ({ kimlik: i + 1, capa: /** @type {[number, number]} */ ([10 + i, 95]) }));
+  const y = etiketYerlesimi(ogeler, { orta: 50, ust: 0, alt: 100, aralik: 30 });
+  // Her yana 4 satır sığar (0, 30, 60, 90 → 100'e dek): 6 etiket 4 sol, 2 sağ olur.
+  const yanlar = ogeler.map((e) => y.get(e.kimlik)?.yan);
+  assert.equal(yanlar.filter((v) => v === 'sol').length, 4);
+  assert.equal(yanlar.filter((v) => v === 'sag').length, 2);
+  for (const v of y.values()) assert.ok(v.y >= 0 && v.y <= 100, `y ${v.y}`);
+  const sol = [...y.values()].filter((v) => v.yan === 'sol').map((v) => v.y).sort((a, b) => a - b);
+  for (let i = 1; i < sol.length; i++) assert.ok(sol[i] - sol[i - 1] >= 30 - 1e-9);
+});
+
+test('levha soruları yinelenmez, seçenekleri doğru yapıyı içerir', () => {
+  const kimlikler = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const sorular = levhaSorulari(kimlikler, { sayi: 10, rastgele: tohumlu(3) });
+  assert.equal(sorular.length, 10);
+  assert.equal(new Set(sorular.map((s) => s.dogru)).size, 10);
+  for (const s of sorular) {
+    assert.equal(s.secenekler.length, 4);
+    assert.equal(new Set(s.secenekler).size, 4);
+    assert.ok(s.secenekler.includes(s.dogru));
+  }
+  assert.deepEqual(levhaSorulari(kimlikler, { rastgele: tohumlu(3) }), sorular);
+});
+
+test('az yapılı levhada soru ve seçenek sayısı yapı sayısıyla sınırlıdır', () => {
+  const sorular = levhaSorulari([4, 9], { sayi: 10, rastgele: tohumlu(1) });
+  assert.equal(sorular.length, 2);
+  for (const s of sorular) assert.deepEqual([...s.secenekler].sort((a, b) => a - b), [4, 9]);
+});
+
+test('levha ekranının metinleri iki dilde aynı anahtarlarla ve boş olmadan durur', () => {
+  const tr = Object.keys(LEVHA_METINLERI.tr).sort();
+  assert.deepEqual(Object.keys(LEVHA_METINLERI.en).sort(), tr);
+  for (const dil of /** @type {const} */ (['tr', 'en'])) for (const k of tr) assert.ok(LEVHA_METINLERI[dil][k].trim(), `${dil}.${k}`);
+  // Yer tutucular iki dilde aynı olmalı.
+  for (const k of tr) {
+    const yer = (/** @type {string} */ s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+    assert.deepEqual(yer(LEVHA_METINLERI.en[k]), yer(LEVHA_METINLERI.tr[k]), k);
+  }
+});
+
+/** @param {string} kimlik @param {string} tur @param {string[]} aglar */
+const aday = (kimlik, tur, aglar) => ({ kimlik, tur, aglar });
+
+test('bölümleri ayrı modellenmiş kasta kasın kendisi, kas topluluğunda kasları etiketlenir', () => {
+  const adaylar = [
+    aday('deltoideus', 'kas', ['d1', 'd2', 'd3']),
+    aday('pars_clavicularis', 'kas-bolumu', ['d1']),
+    aday('pars_acromialis', 'kas-bolumu', ['d2']),
+    aday('quadriceps_femoris', 'kas', ['r', 'vl', 'vm']),
+    aday('rectus_femoris', 'kas', ['r']),
+    aday('vastus_lateralis', 'kas', ['vl']),
+    aday('vastus_medialis', 'kas', ['vm']),
+    aday('triceps_surae', 'kas', ['g1', 'g2', 's', 't']),
+    aday('gastrocnemius', 'kas', ['g1', 'g2']),
+    aday('caput_laterale', 'kas-bolumu', ['g1']),
+    aday('soleus', 'kas', ['s']),
+    aday('tendo_calcaneus', 'tendon', ['t']),
+    aday('femur', 'kemik', ['f']),
+    aday('gorunmeyen', 'kemik', []),
+  ];
+  assert.deepEqual(etiketlenecekler(adaylar).map((a) => a.kimlik), [
+    'deltoideus', 'rectus_femoris', 'vastus_lateralis', 'vastus_medialis', 'gastrocnemius', 'soleus', 'tendo_calcaneus', 'femur',
+  ]);
+});
+
+test('ağları aynı iki adaydan bölüm olmayan, ikisi de aynı türdense önceki kalır', () => {
+  assert.deepEqual(etiketlenecekler([aday('bolum', 'kas-bolumu', ['a']), aday('kas', 'kas', ['a'])]).map((a) => a.kimlik), ['kas']);
+  assert.deepEqual(etiketlenecekler([aday('ilk', 'kemik', ['a', 'b']), aday('ikinci', 'kemik', ['b', 'a'])]).map((a) => a.kimlik), ['ilk']);
+});
+
+test('ağ kimlikleri: etiketli yapının ağları onun kimliğini, öbürleri sonraki kimlikleri alır', () => {
+  const k = agKimlikleri(['a', 'b', 'c', 'x', 'y'], [{ aglar: ['a', 'b'] }, { aglar: ['c'] }, { aglar: ['b'] }]);
+  assert.deepEqual([...k], [['a', 1], ['b', 3], ['c', 2], ['x', 4], ['y', 5]]);
+});
+
+test('dolu kutu payla genişler, görüntüden taşmaz; boş haritada null', () => {
+  const en = 10;
+  const boy = 6;
+  const harita = new Uint16Array(en * boy);
+  harita[2 * en + 3] = 5;
+  harita[4 * en + 8] = 5;
+  assert.deepEqual(doluKutu(harita, en, boy, 2), [1, 0, 9, 5]);
+  assert.equal(doluKutu(new Uint16Array(4), 2, 2, 1), null);
+  const kesik = haritaKes(harita, en, [3, 2, 8, 4]);
+  assert.equal(kesik.length, 6 * 3);
+  assert.equal(kesik[0], 5);
+  assert.equal(kesik[2 * 6 + 5], 5);
+});
+
+test('renk görüntüsü satırları çevirir, kenardaki alfa çarpımını geri alır ve keser', () => {
+  // 2x2: alt satır (WebGL'de ilk) [kırmızı yarı saydam, boş], üst satır [boş, mavi]
+  const rgba = new Uint8Array([100, 0, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 200, 255]);
+  const g = renkGoruntusu(rgba, 2, 2, [0, 0, 1, 1]);
+  assert.deepEqual([...g.slice(0, 8)], [0, 0, 0, 0, 0, 0, 200, 255]);
+  assert.deepEqual([...g.slice(8, 12)], [199, 0, 0, 128]);
+  const kesik = renkGoruntusu(rgba, 2, 2, [1, 0, 1, 0]);
+  assert.deepEqual([...kesik], [0, 0, 200, 255]);
+  const s = new Uint8Array([0, 1]);
+  const h = new Uint8ClampedArray([10, 10, 10, 255, 100, 50, 20, 255]);
+  cizgileriKoyulastir(h, s, 0.5);
+  assert.deepEqual([...h], [10, 10, 10, 255, 50, 25, 10, 255]);
+});
+
+test('adres: levha ekranı, levha ve kip', () => {
+  assert.deepEqual(adresCoz('#/levha'), { kip: 'levha', levha: null, levhaKipi: 'kesfet' });
+  assert.deepEqual(adresCoz('#/levha/el-kemikleri-on'), { kip: 'levha', levha: 'el-kemikleri-on', levhaKipi: 'kesfet' });
+  assert.deepEqual(adresCoz('#/levha/el-kemikleri-on/adlandir'), { kip: 'levha', levha: 'el-kemikleri-on', levhaKipi: 'adlandir' });
+  assert.deepEqual(adresCoz('#/levha/el-kemikleri-on/baska'), { kip: 'levha', levha: 'el-kemikleri-on', levhaKipi: 'kesfet' });
+  assert.deepEqual(adresCoz('#/levha/Kotu_ad'), { kip: 'levha', levha: null, levhaKipi: 'kesfet' });
+  for (const h of ['#/levha', '#/levha/el-kemikleri-on', '#/levha/el-kemikleri-on/bul', '#/levha/el-kemikleri-on/adlandir']) {
+    assert.equal(adresKur(adresCoz(h)), h);
+  }
+});
+
+test('levha ekranında kullanılan her metin anahtarı tanımlı, tanımlı her anahtar kullanılıyor', () => {
+  const kod = readFileSync(new URL('../site/js/levha-arayuz.js', import.meta.url), 'utf8');
+  const kullanilan = new Set([...kod.matchAll(/\bm\('([a-zA-Z]+)'/g)].map((x) => x[1]));
+  // Kip adları m(k) ile alınır.
+  for (const k of ['kesfet', 'bul', 'adlandir']) kullanilan.add(k);
+  assert.deepEqual([...kullanilan].sort(), Object.keys(LEVHA_METINLERI.tr).sort());
+});

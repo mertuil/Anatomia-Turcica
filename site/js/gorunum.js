@@ -118,6 +118,11 @@ export class Gorunum {
     this.kimlikMalzemeleri = [];
     /** Ağların yüzey alanı (m²), bir kez hesaplanır @type {WeakMap<THREE.Mesh, number>} */
     this.alanlar = new WeakMap();
+    /**
+     * Durum ağlara yansıdıktan sonra, çizimden önce çağrılanlar (küp görünümü, voksel-arayuz.js:
+     * küplere ağın malzemesi ve katmanı geçer) @type {Set<() => void>}
+     */
+    this.uygulamaSonrasi = new Set();
   }
 
   /**
@@ -226,6 +231,7 @@ export class Gorunum {
       if (this.ortucu.has(ad)) ag.layers.enable(ORTUCU_KATMANI);
     }
     this.sahne.saydamKatmanlar = [...saydamKatmanlar].sort((a, b) => a - b);
+    for (const f of this.uygulamaSonrasi) f();
     this.sahne.ciz();
   }
 

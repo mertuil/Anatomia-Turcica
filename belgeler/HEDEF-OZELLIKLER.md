@@ -50,13 +50,13 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 - [x] Günlük quiz
 - [x] Puan, günlük hedef, seri, düzeyler
 - [x] Görüntüleme quizleri (etiketli BT; `KARARLAR.md`, 233)
-- [ ] 2B levhalar: keşfet, adlandır, bul
+- [x] 2B levhalar: keşfet, adlandır, bul (`KARARLAR.md`, 246-252; üç bölümde 15 levha)
 
 ## 6. Diğer
 
 - [x] Türkçe ve İngilizce arayüz, tek dil düğmesiyle; Türkçe arayüzde Latince ad ve altında onaylı Türkçe ad, İngilizce arayüzde İngilizce ad (`KARARLAR.md`, 159 ve 167)
 - [x] Telefon düzeni
-- [ ] Voksel (küp) görünümü
+- [x] Voksel (küp) görünümü (`KARARLAR.md`, 253-254)
 
 ## 7. Bizi öne geçirecekler
 
@@ -85,7 +85,7 @@ Fazların ayrıntısı ve bitiş ölçütleri `YOL-HARITASI.md` dosyasındadır.
 4. Quiz yolu, günlük quiz, puanlama (bitti).
 5. Kesit görünümü ve hareketler.
 6. Görüntüleme.
-7. Levhalar ve voksel görünümü.
+7. Levhalar ve voksel görünümü (bitti).
 
 İçerik işi (Türkçe adların onayı, kart metinleri) bu sıraya koşut yürür.
 

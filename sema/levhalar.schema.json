@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mertuil/Anatomia-Turcica/blob/main/sema/levhalar.schema.json",
+  "title": "Anatomia Turcica 2B levhaları",
+  "description": "Kendi içeriğimiz: 2B levhaların bölümleri ve levhaları. Her levha bir hazır sahneyi sabit bir yönden çizer; etiketlenen ve sorulan yapılar o bakışta yeterince görünenlerdir. Açıklaması belgeler/VERI-SEMASI.md dosyasındadır.",
+  "type": "object",
+  "required": ["surum", "haklar", "bolumler"],
+  "additionalProperties": false,
+  "properties": {
+    "surum": { "type": "integer", "minimum": 1 },
+    "haklar": { "type": "string", "minLength": 1 },
+    "bolumler": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/bolum" }
+    }
+  },
+  "$defs": {
+    "kimlik": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "ad": {
+      "type": "object",
+      "required": ["tr", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "tr": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "bolum": {
+      "type": "object",
+      "required": ["id", "ad", "levhalar"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/kimlik" },
+        "ad": { "$ref": "#/$defs/ad" },
+        "levhalar": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/levha" } }
+      }
+    },
+    "levha": {
+      "type": "object",
+      "required": ["id", "ad", "sahne", "yon"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/kimlik" },
+        "ad": { "$ref": "#/$defs/ad" },
+        "sahne": {
+          "description": "Levhanın çizdiği hazır sahne, adresteki yazımıyla (#/sahne/ sonrası): sistem/iskelet, bolge/ust-ekstremite/kemik/sag.",
+          "type": "string",
+          "pattern": "^(sistem|bolge)/[a-z0-9-]+(/[a-z0-9-]+)*$"
+        },
+        "yon": {
+          "description": "Kameranın durduğu yan: on (önden), arka (arkadan), sag (sağdan), sol (soldan), ust (yukarıdan), alt (aşağıdan).",
+          "enum": ["on", "arka", "sag", "sol", "ust", "alt"]
+        },
+        "yapilar": {
+          "description": "Etiketlenecek ve sorulacak yapıların kimlikleri; listedekilerden levhada yeterince görünenler etiketlenir. Verilmezse yeterince görünen bütün sorulabilir yapılar etiketlenir. Listede olmayan yapılar da dokununca adıyla tanınır.",
+          "type": "array",
+          "minItems": 4,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        },
+        "gizli": {
+          "description": "Bu levhada çizilmeyen yapıların kimlikleri (altındakilerle birlikte): bakışı kapatan bağlam yapıları, örneğin ayak sırtını üstten kapatan bacak kemikleri.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        },
+        "kadrajDisi": {
+          "description": "Çizilen ama levhanın çerçevesini belirlemeyen yapıların kimlikleri: çerçeve öbür yapılara göre kurulur, bunlar levhanın kenarında kesilir (el levhasında radius ve ulna).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        }
+      }
+    }
+  }
+}

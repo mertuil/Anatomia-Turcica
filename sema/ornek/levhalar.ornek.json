@@ -1,0 +1,33 @@
+{
+  "surum": 1,
+  "haklar": "Tüm hakları saklıdır (LISANSLAR.md, 1. bölüm).",
+  "bolumler": [
+    {
+      "id": "ornek-bolum",
+      "ad": { "tr": "Örnek bölüm", "en": "Sample section" },
+      "levhalar": [
+        {
+          "id": "ornek-levha",
+          "ad": { "tr": "Örnek levha", "en": "Sample plate" },
+          "sahne": "sistem/iskelet",
+          "yon": "on",
+          "yapilar": ["femur", "humerus", "tibia", "fibula"]
+        },
+        {
+          "id": "ornek-ust-bakis",
+          "ad": { "tr": "Örnek üstten bakış", "en": "Sample superior view" },
+          "sahne": "bolge/ayak/kemik/sag",
+          "yon": "ust",
+          "gizli": ["tibia", "fibula"]
+        },
+        {
+          "id": "ornek-kadraj",
+          "ad": { "tr": "Örnek kadraj", "en": "Sample framing" },
+          "sahne": "bolge/el/kemik/sag",
+          "yon": "on",
+          "kadrajDisi": ["radius", "ulna"]
+        }
+      ]
+    }
+  ]
+}

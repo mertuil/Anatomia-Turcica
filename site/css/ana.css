@@ -771,3 +771,60 @@ ul { padding: 0; list-style: none; }
   .goruntuGovde { grid-template-columns: minmax(0, 1fr) 300px; }
 }
 .goruntuQuiz .secenek:disabled { opacity: 1; }
+
+/* Levha ekranı (7. faz; js/levha-arayuz.js) */
+.levhaIc { max-width: 1320px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); display: grid; gap: 12px; }
+.levhaIc h1 { font-family: var(--yazi-serif); font-weight: 500; font-size: 26px; line-height: 1.2; }
+.levhaIc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--metin-3); font-weight: 600; }
+.levhaUst { display: grid; gap: 8px; }
+.levhaUstSatir { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.levhaSec { display: flex; align-items: center; gap: 8px; color: var(--metin-2); max-width: 100%; }
+.levhaSec select { min-height: 34px; max-width: 100%; background: var(--zemin-3); color: var(--metin); border: 1px solid var(--cizgi); border-radius: 8px; padding: 0 8px; }
+.levhaDurum { color: var(--metin-2); }
+.levhaDurum:empty { display: none; }
+.levhaGovde { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.levhaSol { min-width: 0; }
+.levhaCerceve { position: relative; width: 100%; }
+.levhaTuval { position: absolute; top: 0; display: block; cursor: pointer; touch-action: manipulation; }
+.levhaCizgiler { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.levhaCizgiler line { stroke: var(--metin-3); stroke-width: 1; }
+.levhaCizgiler circle { fill: var(--metin); stroke: var(--zemin); stroke-width: 1; }
+.levhaCizgiler .secili line { stroke: var(--vurgu); stroke-width: 1.5; }
+.levhaCizgiler .secili circle { fill: var(--vurgu); }
+.levhaEtiketler { position: absolute; inset: 0; pointer-events: none; }
+.levhaAd { position: absolute; transform: translateY(-50%); pointer-events: auto; border: 0; background: none; padding: 0 3px; font-size: 12.5px; line-height: 15px; color: var(--metin-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 4px; cursor: pointer; }
+.levhaAd.sol { text-align: right; }
+.levhaAd:hover { color: var(--metin); background: var(--zemin-3); }
+.levhaAd.secili { color: var(--vurgu); font-weight: 600; }
+.levhaNumara { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; border: 1px solid var(--zemin); background: var(--metin); color: var(--zemin); font-size: 10px; font-weight: 700; line-height: 16px; cursor: pointer; }
+.levhaNumara.secili { background: var(--vurgu); color: var(--vurgu-ustu); }
+.levhaHalka { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 2px solid var(--vurgu); pointer-events: none; animation: levhaHalka 1.6s ease-in-out infinite; }
+@keyframes levhaHalka { 50% { transform: scale(1.25); opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .levhaHalka { animation: none; } }
+.levhaBalon { position: absolute; z-index: 2; pointer-events: none; padding: 4px 8px; border-radius: 6px; background: var(--balon); color: var(--metin); font-size: 13px; white-space: nowrap; }
+.levhaYan { display: grid; gap: 14px; align-content: start; }
+.levhaYan section { display: grid; gap: 8px; }
+.levhaSeciliIc { display: grid; gap: 6px; }
+.levhaSeciliAd { color: var(--metin); font-size: 17px; }
+.levhaEylem { display: flex; flex-wrap: wrap; gap: 6px; }
+.levhaYan .onay { display: inline-flex; align-items: center; gap: 8px; color: var(--metin-2); }
+.levhaYan .onay input { accent-color: var(--vurgu); }
+.levhaListe ul { list-style: none; padding: 0; display: grid; gap: 2px; max-height: 440px; overflow: auto; }
+.levhaSatir { border: 0; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 2px 8px; border-radius: 6px; text-align: left; color: var(--metin-2); background: none; }
+.levhaSatir:hover { background: var(--zemin-3); }
+.levhaSatir.secili { background: var(--zemin-4); color: var(--metin); font-weight: 600; }
+.levhaSatirNo { flex: none; min-width: 22px; font-size: 12px; color: var(--metin-3); font-variant-numeric: tabular-nums; }
+.levhaQuiz { display: grid; gap: 10px; }
+.levhaSoru { font-size: 18px; color: var(--metin); }
+.levhaQuiz .secenekler { display: grid; gap: 6px; }
+.levhaQuiz .secenek { justify-content: flex-start; text-align: left; }
+.levhaQuiz .secenek.dogru { border-color: var(--dogru); color: var(--dogru); }
+.levhaQuiz .secenek.yanlis { border-color: var(--yanlis); color: var(--yanlis); }
+.levhaQuiz .secenek:disabled { opacity: 1; }
+.levhaQuiz .geriBildirim.dogru { color: var(--dogru); }
+.levhaQuiz .geriBildirim.yanlis { color: var(--yanlis); }
+.levhaQuiz .quizSonuc { font-size: 20px; color: var(--metin); }
+.levhaKaynak { border-top: 1px solid var(--cizgi); padding-top: 10px; }
+@media (min-width: 1000px) {
+  .levhaGovde { grid-template-columns: minmax(0, 1fr) 300px; }
+}

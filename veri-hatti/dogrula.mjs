@@ -5,7 +5,7 @@
 // Hata varsa çıkış kodu 1'dir. Her veri değişikliğinden sonra çalıştırılır.
 //
 // Denetlenenler:
-//  1. site/veri/ altındaki dosyalar (yapilar, adlar, kartlar, yapisma, isaretler, quiz-yolu) ve sema/ornek/
+//  1. site/veri/ altındaki dosyalar (yapilar, adlar, kartlar, yapisma, isaretler, quiz-yolu, levhalar) ve sema/ornek/
 //     altındaki örnekleri şemalarına uyuyor mu
 //  2. yapilar.json, yapı tablolarından üretilen çıktıyla aynı mı (elle düzenlenmemiş mi)
 //  3. Kimlikler tekil mi; "ust" bağlantıları var mı, döngü yok mu; modeli olmayan
@@ -43,6 +43,11 @@
 // 16. Görüntüleme setleri: dosyalar var mı ve boyutları kayıtla uyuşuyor mu; tek dosya 25 MB'ı,
 //     toplam 100 MB'ı geçiyor mu; etiket numaraları tekil mi, yapı kayıtları var mı, merkezler
 //     hacmin içinde mi, voksel sayıları etiket hacmiyle uyuşuyor mu; kullanılmayan dosya var mı
+// 17. Levhalar: bölüm ve levha kimlikleri tekil mi; her levhanın sahnesi kurulabiliyor mu;
+//     levhaya yazılan her yapının kaydı var mı, adı yayında mı, sorulabilir mi, sahnede
+//     çizilen bir ağı var mı ve levhada ayrı etiketlenebiliyor mu (kapsadığı başka bir aday
+//     yüzünden düşmüyor mu); gizlenen ve kadraj dışı bırakılan her yapının kaydı var mı ve
+//     sahnede çiziliyor mu
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
@@ -55,6 +60,7 @@ import { KART_BOLUMLERI, yapilariBirlestir } from '../site/js/veri.js';
 import { ATLAS_ESLEME } from './atlas-kartlari.mjs';
 import { csvOku, glbJson } from './ortak.mjs';
 import { semaDogrula } from './sema-dogrula.mjs';
+import { etiketlenecekler } from '../site/js/levha.js';
 import { ISARET_DOSYASI, ISARET_TABLOSU, isaretVerisi } from './isaret-tablosu.mjs';
 import { KAS_KARTI_TABLOSU } from './kas-kartlari.mjs';
 import { DUZELTME_TABLOSU, duzeltmeTablosu } from './terim-karsilastir.mjs';
@@ -75,10 +81,11 @@ export const VERI_DOSYALARI = /** @type {const} */ ([
   { ad: 'hareketler', yol: `site/veri/${AYAR.hareket.veri}`, sema: 'sema/hareketler.schema.json', ornek: 'sema/ornek/hareketler.ornek.json' },
   { ad: 'atlasKartlari', yol: `site/veri/${AYAR.atlasKartlari}`, sema: 'sema/atlas-kartlari.schema.json', ornek: 'sema/ornek/atlas-kartlari.ornek.json' },
   { ad: 'goruntuleme', yol: `site/veri/${AYAR.goruntu.veri}`, sema: 'sema/goruntuleme.schema.json', ornek: 'sema/ornek/goruntuleme.ornek.json' },
+  { ad: 'levhalar', yol: `site/veri/${AYAR.levhalar}`, sema: 'sema/levhalar.schema.json', ornek: 'sema/ornek/levhalar.ornek.json' },
 ]);
 
 /** İlk açılışta inmeyen veri dosyaları (site/ klasörüne göre): ilk gerektiğinde indirilir. */
-export const SONRADAN_INEN_VERI = [`veri/${AYAR.kartlar}`, `veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`, `veri/${AYAR.atlasKartlari}`, `veri/${AYAR.goruntu.veri}`];
+export const SONRADAN_INEN_VERI = [`veri/${AYAR.kartlar}`, `veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`, `veri/${AYAR.atlasKartlari}`, `veri/${AYAR.goruntu.veri}`, `veri/${AYAR.levhalar}`];
 
 /** Görüntüleme hacimlerinin sınırları (bayt): tek dosya ve bütün görüntüler (6. faz; belgeler/YAYIN.md). */
 export const GORUNTU_DOSYA_SINIRI = 25e6;
@@ -592,6 +599,60 @@ export function tumDenetimler() {
           else if (!y.ad) hatalar.push(`${ad}: "${id}" kaydının adı yayında değil (sorulamaz)`);
           else if (y.tur === 'grup' || y.agsiz || quizDisi.has(id)) hatalar.push(`${ad}: "${id}" quizde sorulmaz (grup, ağsız ya da quiz dışı)`);
           else if (!aglari(y).some(cizilir)) hatalar.push(`${ad}: "${id}" bu sahnede çizilmiyor`);
+        }
+      }
+    }
+
+    // 17. Levhalar (sahne yardımcıları quiz yoluyla ortaktır). Etiketlenebilirlik sayfadaki gibi
+    // kurulur (ana.js, levhaSahnesi): yayındaki adlı kayıtlar, levhada çizilen ağlar ve
+    // etiketlenecekler() seçkisi.
+    const yayinda = yapilariBirlestir(yapilar, dosya.adlar, kartlar).filter((y) => y.adYayinda === true);
+    const levhaBolumu = new Set();
+    const levhaKimlik = new Set();
+    for (const b of dosya.levhalar?.bolumler ?? []) {
+      if (levhaBolumu.has(b.id)) hatalar.push(`levhalar.json: "${b.id}" bölümü yineleniyor`);
+      levhaBolumu.add(b.id);
+      for (const l of b.levhalar ?? []) {
+        const ad = `levhalar.json: "${l.id}" levhası`;
+        if (levhaKimlik.has(l.id)) hatalar.push(`${ad} yineleniyor`);
+        levhaKimlik.add(l.id);
+        const kimlik = sahneMetniCoz(String(l.sahne));
+        const kurulum = kimlik ? sahneKur(sahneVerisi, kimlik) : null;
+        if (!kurulum) {
+          hatalar.push(`${ad}: "${l.sahne}" sahnesi kurulamıyor`);
+          continue;
+        }
+        const cizilir = (/** @type {string} */ ag) => {
+          const k = sahneVerisi.agKatmani.get(ag);
+          return !!k && kurulum.durum.acik.has(k.sistem) && !kurulum.durum.altKapali.has(k.alt) && (!kurulum.suzgec || kurulum.suzgec.has(ag));
+        };
+        /** @type {Set<string>} */
+        const gizliAglar = new Set();
+        for (const id of l.gizli ?? []) {
+          const y = kayit.get(id);
+          if (!y) hatalar.push(`${ad}: gizlenen "${id}" kaydı yok`);
+          else if (!aglari(y).some(cizilir)) hatalar.push(`${ad}: gizlenen "${id}" bu sahnede zaten çizilmiyor`);
+          else for (const a of aglari(y)) gizliAglar.add(a);
+        }
+        for (const id of l.kadrajDisi ?? []) {
+          const y = kayit.get(id);
+          if (!y) hatalar.push(`${ad}: kadraj dışı "${id}" kaydı yok`);
+          else if (!aglari(y).some((a) => cizilir(a) && !gizliAglar.has(a))) hatalar.push(`${ad}: kadraj dışı "${id}" bu levhada çizilmiyor`);
+        }
+        const cizilen = (/** @type {string} */ ag) => cizilir(ag) && !gizliAglar.has(ag)
+          && !kurulum.durum.opaklik.has(/** @type {any} */ (sahneVerisi.agKatmani.get(ag)).sistem);
+        const adaylar = yayinda.filter((y) => y.tur !== 'grup' && !quizDisi.has(y.id))
+          .map((y) => ({ kimlik: y.id, tur: y.tur, aglar: aglari(y).filter(cizilen) }))
+          .filter((a) => a.aglar.length > 0);
+        const etiketlenebilir = new Set(etiketlenecekler(adaylar).map((a) => a.kimlik));
+        for (const id of l.yapilar ?? []) {
+          const y = kayit.get(id);
+          if (!y) hatalar.push(`${ad}: "${id}" kaydı yok`);
+          else if (!y.ad) hatalar.push(`${ad}: "${id}" kaydının adı yayında değil (sorulamaz)`);
+          else if (y.tur === 'grup' || y.agsiz || quizDisi.has(id)) hatalar.push(`${ad}: "${id}" sorulmaz (grup, ağsız ya da quiz dışı)`);
+          else if (!aglari(y).some(cizilir)) hatalar.push(`${ad}: "${id}" bu sahnede çizilmiyor`);
+          else if (gizliAglar.size && !aglari(y).some(cizilen)) hatalar.push(`${ad}: "${id}" levhada gizlenen yapıların içinde`);
+          else if (!etiketlenebilir.has(id)) hatalar.push(`${ad}: "${id}" levhada ayrı etiketlenmez (kapsadığı yapılar etiketlenir)`);
         }
       }
     }

@@ -10,6 +10,7 @@ Sayfanın verisi `site/veri/` altında altı dosyada durur. Ayrımın nedeni lis
 | `yapisma.json` | Kas yapışma alanları: alanın ağ adı, bağlı olduğu kayıtlar, tür (origo, insersiyo, tutunma, belirsiz), taraf, üzerinde durduğu kemik | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/yapisma.schema.json` |
 | `isaretler.json` | Kemik işaretleri: TA2 kimliği, Latince ve İngilizce ad, üzerinde durduğu kemik, kemiğin yüzeyindeki noktası ya da noktaları | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/isaretler.schema.json` |
 | `quiz-yolu.json` | Quiz yolunun bölümleri ve üniteleri: ünitenin adı, sahnesi ve sorulabilecek yapıları | © Tüm hakları saklıdır | `sema/quiz-yolu.schema.json` |
+| `levhalar.json` | 2B levhaların bölümleri ve levhaları: levhanın adı, çizdiği sahne, bakış yönü ve isteğe bağlı olarak etiketlenecek yapıları | © Tüm hakları saklıdır | `sema/levhalar.schema.json` |
 
 İlk üç dosya yapı kimliğiyle (`id`) birbirine bağlanır; sayfa açılırken birleştirilir (`site/js/veri.js`, `yapilariBirlestir`). Yapışma ve işaret dosyaları da kayıtlara kimlikle bağlanır (`yapilar`, `kemik`). Örnek kayıtlar `sema/ornek/` altındadır; şemalar ve örnekler kod sayıldığı için örneklerde yer tutucu metin kullanılır. Alan adları, sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'ndeki veriyle aynı dildedir; iki veri kümesi kimlikler üzerinden bağlanabilir.
 
@@ -286,6 +287,35 @@ Elle düzenlenir. Bölümler ve üniteler yoldaki sırayla durur; ünitenin yap�
 | `ad` | `tr` ve `en`: arayüz diline göre gösterilen ad |
 | `sahne` | Ünitenin kurduğu hazır sahne, adresteki yazımıyla (`#/sahne/` sonrası): `sistem/kas`, `bolge/el/kemik/sag` |
 | `yapilar` | Sorulabilecek yapıların kimlikleri (en az 4). Her biri adı yayında, sorulabilir (grup, ağsız ya da quiz dışı değil) ve o sahnede çizilen bir kayıt olmalıdır; `npm run dogrula` denetler. Sahnede başka yapıların altında kalıp tıklanamayan yapı sorulmaz |
+
+## levhalar.json
+
+Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Levhalar sayfada tarayıcıda, sayfanın indirdiği 3B modelden çizilir. Dosya yalnız hangi sahnenin hangi yönden çizileceğini ve hangi yapıların etiketleneceğini söyler (246-249. kararlar). Levha ekranı ilk açılınca iner. Şeması `sema/levhalar.schema.json`, örneği `sema/ornek/levhalar.ornek.json`.
+
+```json
+{
+  "surum": 1,
+  "haklar": "Tüm hakları saklıdır (LISANSLAR.md, 1. bölüm).",
+  "bolumler": [
+    {
+      "id": "ust-ekstremite", "ad": { "tr": "Üst ekstremite", "en": "Upper limb" },
+      "levhalar": [
+        { "id": "ust-ekstremite-kemikleri-on", "ad": { "tr": "Kemikler, önden", "en": "Bones, anterior view" }, "sahne": "bolge/ust-ekstremite/kemik/sag", "yon": "on" }
+      ]
+    }
+  ]
+}
+```
+
+| Alan | İçerik |
+|---|---|
+| `id` | Bölümün ya da levhanın kimliği: küçük harf, rakam ve tire. Levhanın kimliği adreste (`#/levha/<id>`) ve en iyi sonucun kaydında kullanılır |
+| `ad` | `tr` ve `en`: arayüz diline göre gösterilen ad |
+| `sahne` | Levhanın çizdiği hazır sahne, adresteki yazımıyla (`#/sahne/` sonrası): `bolge/el/kemik/sag`. Taraflı bölgelerde tek taraf çizilir |
+| `yon` | Kameranın durduğu yan: `on`, `arka`, `sag`, `sol`, `ust`, `alt`. Çizim ortografiktir (derinlikle küçülme yoktur) |
+| `yapilar` | İsteğe bağlı. Etiketlenecek ve sorulacak yapıların kimlikleri (en az 4). Her biri adı yayında, sorulabilir ve levhada çizilen bir kayıt olmalı ve etiket seçkisinde kalmalıdır: bölümü olduğu bir yapı ya da kapsadığı başka bir aday levhada etiketlenmez (`npm run dogrula`; 248. karar). Liste yalnız etiketleri ve soruları sınırlar; öbür sorulabilir yapılar çizilir ve dokununca adlarıyla tanınır. Verilmezse levhada yeterince görünen bütün sorulabilir yapılar etiketlenir |
+| `gizli` | İsteğe bağlı. Bu levhada hiç çizilmeyen yapıların kimlikleri; alt yapılarıyla birlikte çıkar. Her biri sahnede çizilen bir kayıt olmalıdır. Örnek: üstten bakılan ayak levhasında ayak sırtını örten tibia ve fibula |
+| `kadrajDisi` | İsteğe bağlı. Çizilen ama levhanın çerçevesini belirlemeyen yapıların kimlikleri. Çerçeve öbür yapılara göre kurulur, uzun kenarının %12'si kadar genişletilir; bu yapılar kenarda kesilir. Her biri levhada çizilen bir kayıt olmalıdır. Örnek: el levhalarında radius ve ulna |
 
 ## hareketler.json
 

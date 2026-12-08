@@ -9,20 +9,26 @@
 //   #/quiz, #/kaynaklar
 //   #/goruntu, #/goruntu/bt-karin-pelvis, #/goruntu/bt-karin-pelvis/ren/sol, #/goruntu/bt-karin-pelvis/quiz
 //                                         görüntüleme ekranı (set, yapı ve taraf ya da quiz isteğe bağlı)
+//   #/levha, #/levha/ust-ekstremite-kemikleri-on, #/levha/ust-ekstremite-kemikleri-on/bul
+//                                         levha ekranı (levha ve kip isteğe bağlı: keşfet, bul, adlandır)
 
 /**
  * @typedef {'sag' | 'sol'} SeciliTaraf
+ * @typedef {'kesfet' | 'bul' | 'adlandir'} LevhaKipi
  * @typedef {{ id: string, taraf: SeciliTaraf | null }} AdresYapisi
  * @typedef {import('./sahneler.js').SahneKimligi} SahneKimligi
  * @typedef {{ kip: 'gezinti', yapi: AdresYapisi | null }
  *   | { kip: 'karsilastir', a: AdresYapisi, b: AdresYapisi | null }
  *   | { kip: 'sahne', sahne: SahneKimligi }
  *   | { kip: 'quiz' } | { kip: 'kaynaklar' }
- *   | { kip: 'goruntu', set: string | null, yapi: AdresYapisi | null, quiz: boolean }} AdresDurumu
+ *   | { kip: 'goruntu', set: string | null, yapi: AdresYapisi | null, quiz: boolean }
+ *   | { kip: 'levha', levha: string | null, levhaKipi: LevhaKipi }} AdresDurumu
  */
 
 /** @param {string | undefined} x @returns {x is SeciliTaraf} */
 const tarafMi = (x) => x === 'sag' || x === 'sol';
+/** @param {string | undefined} x @returns {x is 'bul' | 'adlandir'} */
+const levhaQuiziMi = (x) => x === 'bul' || x === 'adlandir';
 
 /** Sahne adresindeki kimlikler: küçük harf, rakam ve tire. Sahnenin varlığına ana modül bakar. */
 const SAHNE_PARCASI = /^[a-z0-9-]+$/;
@@ -83,6 +89,10 @@ export function adresCoz(hash) {
     if (set && c === 'quiz') return { kip: 'goruntu', set, yapi: null, quiz: true };
     return { kip: 'goruntu', set, yapi: set && c ? { id: c, taraf: tarafMi(d) ? d : null } : null, quiz: false };
   }
+  if (bolum === 'levha') {
+    const levha = a && SAHNE_PARCASI.test(a) ? a : null;
+    return { kip: 'levha', levha, levhaKipi: levha && levhaQuiziMi(b) ? b : 'kesfet' };
+  }
   if (bolum === 'yapi' && a) return { kip: 'gezinti', yapi: { id: a, taraf: tarafMi(b) ? b : null } };
   if (bolum === 'karsilastir') {
     const ilk = parcaCoz(a);
@@ -108,6 +118,10 @@ export function adresKur(d) {
     if (d.quiz) return `#/goruntu/${encodeURIComponent(d.set)}/quiz`;
     if (!d.yapi) return `#/goruntu/${encodeURIComponent(d.set)}`;
     return `#/goruntu/${encodeURIComponent(d.set)}/${encodeURIComponent(d.yapi.id)}${d.yapi.taraf ? `/${d.yapi.taraf}` : ''}`;
+  }
+  if (d.kip === 'levha') {
+    if (!d.levha) return '#/levha';
+    return `#/levha/${encodeURIComponent(d.levha)}${d.levhaKipi === 'kesfet' ? '' : `/${d.levhaKipi}`}`;
   }
   if (d.kip === 'karsilastir') return `#/karsilastir/${parcaYaz(d.a)}${d.b ? `/${parcaYaz(d.b)}` : ''}`;
   if (d.kip === 'sahne') {

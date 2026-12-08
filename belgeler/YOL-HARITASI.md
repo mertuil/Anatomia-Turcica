@@ -11,7 +11,7 @@ Hedef, `HEDEF-OZELLIKLER.md` içindeki listenin tamamıdır. Fazlar aşağıdaki
 | 4. Quiz | Ünitelere bölünmüş yol, serbest ve süreli mod, günlük quiz, puan, günlük hedef ve seri | Bitti (7 Aralık 2026); yayın bekliyor |
 | 5. Kesit ve hareket | Üç düzlemde kesit görünümü; eklem hareketleri ve katılan kaslar | Bitti (7 Aralık 2026); yayın ve açıklık değerlerinin onayı bekliyor |
 | 6. Görüntüleme | Etiketli BT ve MR; etiketsiz normal incelemeler; gerçek kesitler; görüntüleme quizleri | En az bir bölge için etiketli kesit seti var. Bitiş ölçütü sağlandı (7 Aralık 2026): karın ve pelvis için etiketli BT seti, bel omurgası ve karın için etiketli MR setleri, karttan kesite geçiş ve görüntüleme quizi var (`KARARLAR.md`, 227-236). Beyin ve diz MR'ı, etiketsiz incelemeler ve gerçek kesitler sırada |
-| 7. Levhalar ve voksel | 2B levhalar (keşfet, adlandır, bul); voksel görünümü | En az bir bölgenin levhaları oynanabiliyor |
+| 7. Levhalar ve voksel | 2B levhalar (keşfet, adlandır, bul); voksel görünümü | En az bir bölgenin levhaları oynanabiliyor. Bitti (8 Aralık 2026); yayın ve levha listelerinin gözden geçirilmesi bekliyor |
 
 İçerik işi (Türkçe adların onayı, kart metinleri) bu sıraya koşut yürür.
 
@@ -106,6 +106,20 @@ Faz şu durumda bitmiş sayılır:
 
 - Model üç düzlemde kesilebiliyor (sağlandı).
 - En az bir eklem için hareket sahnesi var (yedi eklem; yayında görünmeleri açıklık değerlerinin onayına bağlı).
+- Sınamalar, tip denetimi ve veri doğrulaması geçiyor; ilk açılış 5 MB'ın altında.
+
+## 7. faz: levhalar ve voksel
+
+**Durum (8 Aralık 2026):** Bitti. Yayın ve levha listelerinin gözden geçirilmesi sahibini bekler (`KARARLAR.md`, 246-254; açık karar 63).
+
+- **Levhalar.** Üç bölümde 15 levha: üst ekstremite, alt ekstremite, baş ve gövde. Levhalar görüntü dosyası değildir; sayfa indirdiği 3B modelden dik izdüşümle çizer. Keşfet kipinde adlar levhanın iki yanına yazılır, dar ekranda numarayla gösterilir. Dokunulan yapının adı ve kartı açılır. Bul ve Adlandır kiplerinde on soruluk tur oynanır; her levha ve kip için en iyi sonuç saklanır.
+- **Küp görünümü.** Araç çubuğundaki düğme, görünen yapıları sahneye hizalı küplerle çizer. Üç küp boyu var; bütün iskelette yaklaşık 26, 13 ve 6,6 mm. Seçim, gizleme, kesit ve saydamlık küplerde de çalışır, küplere tıklanarak yapı seçilir.
+- **İndirme.** Levha listesi ve iki ekranın kodu ilk açılışta inmez; ilk açılış 4,64 MB.
+
+Faz şu durumda bitmiş sayılır:
+
+- En az bir bölgenin levhaları keşfet, bul ve adlandır kiplerinde oynanabiliyor. Üç bölümün hepsi oynanabiliyor; 15 levha yerelde çizildi.
+- Voksel görünümü gezintide açılıp kapanabiliyor; gizleme, izole etme, seçim ve kesitle birlikte çalışıyor.
 - Sınamalar, tip denetimi ve veri doğrulaması geçiyor; ilk açılış 5 MB'ın altında.
 
 ## Fazlar arası notlar

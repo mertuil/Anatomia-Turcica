@@ -1,5 +1,5 @@
 // @ts-check
-// Kesit ve eklem hareketi panellerinin arayüz metinleri (5. faz). dil.js ilk açılışta iner;
+// Kesit ve eklem hareketi (5. faz) ile küp görünümü (7. faz) panellerinin arayüz metinleri. dil.js ilk açılışta iner;
 // bu paneller isteğe bağlı yüklendiği için metinleri de onlarla birlikte gelir (belgeler/
 // KARARLAR.md, 201). Panellerde metin m('anahtar') ile alınır; anahtarların iki dilde aynı
 // olduğunu ve kullanıldığını sinama/arac-dil.test.mjs denetler.
@@ -49,6 +49,18 @@ export const ARAC_METINLERI = Object.freeze({
     'hareket.yaklasikDiz': 'Patella, diz açısının yarısı kadar döndürülür; bu yalnız görsel bir yaklaşıktır.',
     'hareket.yaklasikOmuz': 'Yalnız glenohumeral eklem hareket eder; skapula ve klavikula yerinde kalır.',
     'hareket.yaklasikElBilegi': 'El bileği kemikleri ve el tek parça olarak döner.',
+    'voksel.baslik': 'Küp görünümü',
+    'voksel.boyut': 'Küp boyu',
+    'voksel.kaba': 'Kaba',
+    'voksel.orta': 'Orta',
+    'voksel.ince': 'İnce',
+    'voksel.goster': 'Küplerle göster',
+    'voksel.kaldir': 'Küpleri kaldır',
+    'voksel.hesaplaniyor': 'Küpler kuruluyor…',
+    'voksel.bilgi': 'Küp kenarı {mm} mm; {n} küp.',
+    'voksel.bos': 'Sahnede küplere çevrilecek yapı yok.',
+    'voksel.aciklama': 'Görünen yapılar sahneye hizalı küplerle çizilir. Küp küçüldükçe ayrıntı artar; BT ve MR görüntüleri de böyle küplerden (voksel) oluşur. Yapılara yine dokunulabilir. Küpler, panel kapansa da kaldırılana kadar kalır.',
+    'voksel.kapat': 'Küp panelini kapat',
   }),
   en: Object.freeze({
     'kesit.baslik': 'Section',
@@ -93,6 +105,18 @@ export const ARAC_METINLERI = Object.freeze({
     'hareket.yaklasikDiz': 'The patella turns through half the knee angle; this is only a visual approximation.',
     'hareket.yaklasikOmuz': 'Only the glenohumeral joint moves; the scapula and clavicle stay in place.',
     'hareket.yaklasikElBilegi': 'The carpal bones and the hand turn as one piece.',
+    'voksel.baslik': 'Voxel view',
+    'voksel.boyut': 'Cube size',
+    'voksel.kaba': 'Coarse',
+    'voksel.orta': 'Medium',
+    'voksel.ince': 'Fine',
+    'voksel.goster': 'Show as cubes',
+    'voksel.kaldir': 'Remove cubes',
+    'voksel.hesaplaniyor': 'Building the cubes…',
+    'voksel.bilgi': 'Cube edge {mm} mm; {n} cubes.',
+    'voksel.bos': 'There is nothing in the scene to turn into cubes.',
+    'voksel.aciklama': 'Visible structures are drawn with cubes aligned to the scene. Smaller cubes show more detail; CT and MR images are made of such cubes (voxels) too. Structures can still be tapped. The cubes stay until they are removed, even when the panel is closed.',
+    'voksel.kapat': 'Close the voxel panel',
   }),
 });
 

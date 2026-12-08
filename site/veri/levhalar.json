@@ -1,0 +1,129 @@
+{
+  "surum": 1,
+  "haklar": "Tüm hakları saklıdır (LISANSLAR.md, 1. bölüm).",
+  "bolumler": [
+    {
+      "id": "ust-ekstremite",
+      "ad": { "tr": "Üst ekstremite", "en": "Upper limb" },
+      "levhalar": [
+        {
+          "id": "ust-ekstremite-kemikleri-on",
+          "ad": { "tr": "Kemikler, önden", "en": "Bones, anterior view" },
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "yapilar": ["clavicula", "scapula", "humerus", "radius", "ulna"]
+        },
+        {
+          "id": "ust-ekstremite-kemikleri-arka",
+          "ad": { "tr": "Kemikler, arkadan", "en": "Bones, posterior view" },
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yapilar": ["clavicula", "scapula", "humerus", "radius", "ulna"]
+        },
+        {
+          "id": "el-kemikleri-on",
+          "ad": { "tr": "El kemikleri, önden", "en": "Bones of the hand, palmar view" },
+          "sahne": "bolge/el/kemik/sag",
+          "yon": "on",
+          "kadrajDisi": ["radius", "ulna"]
+        },
+        {
+          "id": "el-kemikleri-arka",
+          "ad": { "tr": "El kemikleri, arkadan", "en": "Bones of the hand, dorsal view" },
+          "sahne": "bolge/el/kemik/sag",
+          "yon": "arka",
+          "kadrajDisi": ["radius", "ulna"]
+        },
+        {
+          "id": "ust-ekstremite-kaslari-on",
+          "ad": { "tr": "Kaslar, önden", "en": "Muscles, anterior view" },
+          "sahne": "bolge/ust-ekstremite/kemik-kas/sag",
+          "yon": "on",
+          "yapilar": ["deltoideus", "supraspinatus", "infraspinatus", "teres_minor", "subscapularis", "teres_major", "biceps_brachii", "coracobrachialis", "brachialis", "triceps_brachii", "pronator_teres", "flexor_radialis_carpi", "palmaris_longus", "flexor_ulnaris_carpi", "flexor_superficialis_digitorum", "flexor_profundus_digitorum", "flexor_longus_pollicis", "pronator_quadratus", "brachioradialis", "extensor_radialis_longus_carpi", "extensor_radialis_brevis_carpi", "extensor_digitorum", "extensor_digiti_minimi", "extensor_ulnaris_carpi", "anconeus", "supinator", "extensor_indicis", "extensor_longus_pollicis", "abductor_longus_pollicis", "extensor_brevis_pollicis"]
+        },
+        {
+          "id": "ust-ekstremite-kaslari-arka",
+          "ad": { "tr": "Kaslar, arkadan", "en": "Muscles, posterior view" },
+          "sahne": "bolge/ust-ekstremite/kemik-kas/sag",
+          "yon": "arka",
+          "yapilar": ["deltoideus", "supraspinatus", "infraspinatus", "teres_minor", "subscapularis", "teres_major", "biceps_brachii", "coracobrachialis", "brachialis", "triceps_brachii", "pronator_teres", "flexor_radialis_carpi", "palmaris_longus", "flexor_ulnaris_carpi", "flexor_superficialis_digitorum", "flexor_profundus_digitorum", "flexor_longus_pollicis", "pronator_quadratus", "brachioradialis", "extensor_radialis_longus_carpi", "extensor_radialis_brevis_carpi", "extensor_digitorum", "extensor_digiti_minimi", "extensor_ulnaris_carpi", "anconeus", "supinator", "extensor_indicis", "extensor_longus_pollicis", "abductor_longus_pollicis", "extensor_brevis_pollicis"]
+        }
+      ]
+    },
+    {
+      "id": "alt-ekstremite",
+      "ad": { "tr": "Alt ekstremite", "en": "Lower limb" },
+      "levhalar": [
+        {
+          "id": "alt-ekstremite-kemikleri-on",
+          "ad": { "tr": "Kemikler, önden", "en": "Bones, anterior view" },
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "on",
+          "yapilar": ["os_coxae", "os_sacrum", "femur", "patella", "tibia", "fibula", "talus", "calcaneus"]
+        },
+        {
+          "id": "alt-ekstremite-kemikleri-arka",
+          "ad": { "tr": "Kemikler, arkadan", "en": "Bones, posterior view" },
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "arka",
+          "yapilar": ["os_coxae", "os_sacrum", "femur", "patella", "tibia", "fibula", "talus", "calcaneus"]
+        },
+        {
+          "id": "ayak-kemikleri-ust",
+          "ad": { "tr": "Ayak kemikleri, üstten", "en": "Bones of the foot, dorsal view" },
+          "sahne": "bolge/ayak/kemik/sag",
+          "yon": "ust",
+          "gizli": ["tibia", "fibula"]
+        },
+        {
+          "id": "alt-ekstremite-kaslari-on",
+          "ad": { "tr": "Kaslar, önden", "en": "Muscles, anterior view" },
+          "sahne": "bolge/alt-ekstremite/kemik-kas/sag",
+          "yon": "on",
+          "yapilar": ["iliacus", "psoas_major", "gluteus_maximus", "gluteus_medius", "gluteus_minimus", "tensor_fasciae_latae", "tractus_iliotibialis", "piriformis", "obturator_internus", "gemellus_superior", "gemellus_inferior", "quadratus_femoris", "sartorius", "rectus_femoris", "vastus_lateralis", "vastus_intermedius", "vastus_medialis", "pectineus", "adductor_longus", "adductor_brevis", "adductor_magnus", "gracilis", "obturator_externus", "biceps_femoris", "semitendinosus", "semimembranosus", "tibialis_anterior", "extensor_longus_digitorum", "fibularis_tertius", "extensor_longus_hallucis", "fibularis_longus", "fibularis_brevis", "gastrocnemius", "soleus", "tendo_calcaneus", "plantaris", "popliteus", "tibialis_posterior", "flexor_longus_digitorum", "flexor_longus_hallucis"]
+        },
+        {
+          "id": "alt-ekstremite-kaslari-arka",
+          "ad": { "tr": "Kaslar, arkadan", "en": "Muscles, posterior view" },
+          "sahne": "bolge/alt-ekstremite/kemik-kas/sag",
+          "yon": "arka",
+          "yapilar": ["iliacus", "psoas_major", "gluteus_maximus", "gluteus_medius", "gluteus_minimus", "tensor_fasciae_latae", "tractus_iliotibialis", "piriformis", "obturator_internus", "gemellus_superior", "gemellus_inferior", "quadratus_femoris", "sartorius", "rectus_femoris", "vastus_lateralis", "vastus_intermedius", "vastus_medialis", "pectineus", "adductor_longus", "adductor_brevis", "adductor_magnus", "gracilis", "obturator_externus", "biceps_femoris", "semitendinosus", "semimembranosus", "tibialis_anterior", "extensor_longus_digitorum", "fibularis_tertius", "extensor_longus_hallucis", "fibularis_longus", "fibularis_brevis", "gastrocnemius", "soleus", "tendo_calcaneus", "plantaris", "popliteus", "tibialis_posterior", "flexor_longus_digitorum", "flexor_longus_hallucis"]
+        }
+      ]
+    },
+    {
+      "id": "bas-ve-govde",
+      "ad": { "tr": "Baş ve gövde", "en": "Head and trunk" },
+      "levhalar": [
+        {
+          "id": "kafatasi-on",
+          "ad": { "tr": "Kafatası, önden", "en": "Skull, anterior view" },
+          "sahne": "bolge/bas/kemik",
+          "yon": "on",
+          "yapilar": ["os_frontale", "os_parietale", "os_occipitale", "os_temporale", "os_sphenoideum", "os_ethmoideum", "concha_nasalis_inferior", "os_lacrimale", "os_nasale", "vomer", "maxilla", "os_palatinum", "os_zygomaticum", "mandibula", "os_hyoideum"]
+        },
+        {
+          "id": "kafatasi-yan",
+          "ad": { "tr": "Kafatası, yandan", "en": "Skull, lateral view" },
+          "sahne": "bolge/bas/kemik",
+          "yon": "sag",
+          "yapilar": ["os_frontale", "os_parietale", "os_occipitale", "os_temporale", "os_sphenoideum", "os_ethmoideum", "concha_nasalis_inferior", "os_lacrimale", "os_nasale", "vomer", "maxilla", "os_palatinum", "os_zygomaticum", "mandibula", "os_hyoideum"]
+        },
+        {
+          "id": "govde-iskeleti-on",
+          "ad": { "tr": "Gövde iskeleti, önden", "en": "Skeleton of the trunk, anterior view" },
+          "sahne": "bolge/govde/kemik",
+          "yon": "on",
+          "yapilar": ["atlas", "axis", "manubrium_sterni", "corpus_sterni", "processus_xiphoideus", "clavicula", "scapula", "os_sacrum", "os_coccygis", "os_coxae"]
+        },
+        {
+          "id": "bas-kaslari-yan",
+          "ad": { "tr": "Baş kasları, yandan", "en": "Muscles of the head, lateral view" },
+          "sahne": "bolge/bas/kemik-kas",
+          "yon": "sag",
+          "yapilar": ["frontalis", "occipitalis", "temporoparietalis", "galea_aponeurotica", "procerus", "nasalis", "depressor_septi_nasi", "orbicularis_oculi", "corrugator_supercilii", "orbicularis_oris", "depressor_anguli_oris", "risorius", "zygomaticus_major", "zygomaticus_minor", "levator_labii_superioris", "levator_nasolabialis", "depressor_labii_inferioris", "levator_anguli_oris", "bucinator", "mentalis", "masseter", "temporalis", "pterygoideus_lateralis", "pterygoideus_medialis"]
+        }
+      ]
+    }
+  ]
+}
