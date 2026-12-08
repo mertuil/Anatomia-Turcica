@@ -6,25 +6,84 @@ Platform bu depodan, GitHub Pages ile `https://turcica.mertocak.com` adresinde y
 
 Baş-Boyun Anatomi Atlası aynı yöntemle `atlas.mertocak.com` adresinde yayınlanıyor. Bir fark var: o depoda sayfa depo kökündedir, burada `site/` klasöründedir. Bu yüzden yayın bir iş akışıyla (GitHub Actions) yapılır; depodaki belgeler ve betikler yayına çıkmaz.
 
-## Kurulum (bir kez)
+## Yayın kopyası
 
-1. **İş akışı.** `.github/workflows/` altına, `site/` klasörünü GitHub Pages'e yükleyen bir iş akışı eklenir. Her işlemede değil, elle ya da sürüm etiketiyle çalışır; böylece yarım kalmış iş yanlışlıkla yayına çıkmaz. İş akışı klasörün kendisini değil, süzülmüş yayın kopyasını yükler (aşağıda "Her yayında", 3. adım). İş akışı henüz yazılmadı; ilk yayın sırasında sahibinin onayıyla eklenir.
-2. **Pages ayarı.** Deponun ayarlarında Pages kaynağı olarak "GitHub Actions" seçilir. Bunu sahibi yapar.
-3. **Alan adı.** Alan adının DNS panelinde, `turcica` alt alan adı için `mertuil.github.io` adresini gösteren bir CNAME kaydı açılır. Deponun Pages ayarına özel alan adı olarak `turcica.mertocak.com` yazılır ve HTTPS zorunlu kılınır. Bunu sahibi yapar; `atlas.mertocak.com` için yapılanın aynısıdır.
-4. **Yönlendirme ve araç kartı.** Site deposunda (`mertuil/mertocak.com`) `araclar/3b-atlas/index.html` adlı küçük bir sayfa alt alan adına yönlendirir. Ana sayfadaki `TOOLS` dizisine kart, `sitemap.xml` dosyasına satır eklenir. Site deposundaki her değişiklik sahibinin onayıyla yapılır.
+Yayına `site/` klasörünün kendisi değil, taslaklardan arındırılmış kopyası çıkar. Betik klasörü kopyalar ve kopyadaki yedi veri dosyasını süzer (`KARARLAR.md`, 42, 224 ve 276):
+
+| Dosya | Kopyaya girmeyen |
+|---|---|
+| `yapilar.json` | FIPAT belgesiyle denetlenmemiş adlar |
+| `adlar.json` | Onaylanmamış Türkçe adlar, onaylanmamış kalıpla kurulmuş adlar, düzenleme notları |
+| `kartlar.json` | Onaylanmamış kartlar |
+| `atlas-kartlari.json` | Onaylanmamış atlas kartları, düzenleme notları |
+| `hareketler.json` | Onaylanmamış eklemlerin hareket açıklıkları |
+| `yapisma.json` | Yeri kuşkulu (taslak) yapışma alanları |
+| `isaretler.json` | Adı FIPAT belgesiyle denetlenmemiş kemik işaretleri |
+
+Yapı kayıtları ve model eşlemesi kalır; model dosyalarındaki ağ adları süzülmez. Böylece kopyada taslak görünümü (`?taslak=1`) de yalnız onaylı içeriği gösterir. Betik depodaki dosyalara ve onay bayraklarına dokunmaz.
+
+Kopya yerelde de çıkarılıp açılabilir. Depo kökünde:
+
+```bash
+rm -rf yayin
+node veri-hatti/yayin-verisi.mjs yayin
+```
+
+Betik dolu bir klasöre yazmaz; bu yüzden önceki kopya önce silinir. `yayin/` klasörü depoya girmez. Depo kökünde `python3 -m http.server 8000` açıkken kopya `http://localhost:8000/yayin/` adresinde görünür.
+
+## İş akışı
+
+`.github/workflows/yayin.yml` ("Yayın") şunları sırayla yapar: depoyu alır, geliştirme araçlarını kurar (`npm ci`), sınamaları, veri doğrulamasını ve tip denetimini çalıştırır, yayın kopyasını çıkarır ve GitHub Pages'e yükler (`KARARLAR.md`, 277).
+
+- **Yalnız elle çalışır.** main'e birleştirmek yayın yapmaz.
+- **Yalnız main'den yükler.** Başka bir dalda başlatılırsa kopya çıkarılıp denetlenir ama yüklenmez.
+- **Bir adım başarısız olursa yükleme yapılmaz;** yayındaki sürüm olduğu gibi kalır. Hatanın ayrıntısı Actions sayfasında, o adımın kaydındadır.
+- **Kopyada ham dosyalar gerekmez;** iş akışı `ham/` klasörü olmadan çalışır.
+
+## İlk yayın: sahibinin yapacakları
+
+Sıra önemlidir: alan adı GitHub'a DNS kaydından önce yazılır. Tersi yapılırsa, kayıt GitHub'ı gösterirken alan adını başka biri kendi deposuna yazabilir.
+
+1. **PR'ı birleştir.** GitHub, elle başlatılan bir iş akışını ancak varsayılan dalda (main) duruyorsa gösterir ve çalıştırır.
+2. **Pages kaynağı.** GitHub'da deponun sayfası: **Settings → Pages → Build and deployment → Source** → **GitHub Actions**. GitHub hazır iş akışları önerebilir; hiçbirini seçmeye gerek yok, iş akışı depoda.
+3. **Özel alan adı.** Aynı sayfada **Custom domain** kutusuna `turcica.mertocak.com` yazılır, **Save** düğmesine basılır. GitHub alan adını hemen denetler; DNS kaydı açılana kadar uyarı göstermesi olağandır. Yayın iş akışla yapıldığı için depoda `CNAME` dosyası gerekmez; GitHub ayarı kendisi saklar.
+4. **DNS kaydı.** `mertocak.com` alan adının DNS panelinde yeni bir CNAME kaydı açılır:
+    - Ad (host): `turcica`
+    - Değer (hedef): `mertuil.github.io` (deponun adı eklenmez)
+
+    `atlas.mertocak.com` için yapılanın aynısıdır. Kaydın yayıldığı terminalde denetlenebilir; yanıtta `mertuil.github.io` görünmelidir:
+
+    ```bash
+    dig turcica.mertocak.com +noall +answer
+    ```
+5. **Alan adını hesapta doğrulama (isteğe bağlı).** GitHub'da kişisel **Settings → Pages → Add a domain** ile `mertocak.com` eklenir ve GitHub'ın verdiği TXT kaydı DNS paneline yazılır. Böylece `mertocak.com`'un hiçbir alt alan adı başka bir GitHub hesabınca kullanılamaz. Atlas için daha önce yapıldıysa bu adım atlanır.
+6. **Yayın.** Sahibi "yayınla" der; iş akışı main'de başlatılır:
+    - GitHub'da **Actions → Yayın → Run workflow**, dal olarak `main` seçilir, **Run workflow** düğmesine basılır;
+    - ya da terminalde: `gh workflow run yayin.yml --ref main`, sonra izlemek için `gh run watch`.
+
+    İş akışı birkaç dakika sürer. Bitince sayfa özel alan adında açılır.
+7. **HTTPS.** GitHub alan adı için sertifikayı birkaç dakika ile birkaç saat içinde kurar. Sertifika hazır olunca Pages sayfasındaki **Enforce HTTPS** kutusu işaretlenir; işaretlenemiyorsa sertifika henüz hazır değildir.
+8. **Yönlendirme ve araç kartı.** Site deposunda (`mertuil/mertocak.com`) `araclar/3b-atlas/index.html` adlı küçük bir sayfa alt alan adına yönlendirir. Ana sayfadaki `TOOLS` dizisine kart, `sitemap.xml` dosyasına satır eklenir. Site deposundaki her değişiklik sahibinin onayıyla yapılır.
 
 ## Her yayında
 
 1. `site/` yerelde denenir (`http://localhost:8000/site/`); dış istek olmadığı tarayıcının ağ sekmesinden doğrulanır.
-2. Veri doğrulaması, sınamalar ve tip denetimi geçer (`npm run dogrula`, `npm test`, `npm run tip`).
-3. Yayın kopyası çıkarılır: `node veri-hatti/yayin-verisi.mjs <boş klasör>`. `site/veri/` altındaki dosyalar taslakları da taşıdığı için yayına `site/` klasörünün kendisi çıkmaz. Betik klasörü kopyalar ve kopyadaki üç veri dosyasını süzer: `yapilar.json` içinde FIPAT belgesiyle denetlenmemiş adlar, `adlar.json` içinde onaylanmamış Türkçe adlar, onaylanmamış kalıpla kurulmuş adlar ve düzenleme notları, `kartlar.json` içinde onaylanmamış kartlar kopyaya girmez. Yapı kayıtları ve model eşlemesi kalır; model dosyalarındaki ağ adları süzülmez. Betik depodaki dosyalara ve onay bayraklarına dokunmaz (`KARARLAR.md`, 42. karar).
-4. İş akışı çalıştırılır.
-5. Canlı adres telefonda ve masaüstünde açılıp denenir.
-6. Değişen dosyalar önbelleğe takılmasın diye sürüm, dosya adresine sorgu olarak eklenir (`?v=2` gibi). Sürüm `site/js/ayar.js` içindeki `surum` alanıdır; veri ve model adreslerine oradan eklenir. Veri ya da model değişince bu alan artırılır.
+2. Veri doğrulaması, sınamalar ve tip denetimi geçer (`npm run dogrula`, `npm test`, `npm run tip`). İş akışı bunları yeniden çalıştırır.
+3. Yayın kopyası yerelde çıkarılıp açılır (yukarıda "Yayın kopyası"). `?taslak=1` eklenince de taslak görünmemelidir.
+4. Sahibi "yayınla" der; iş akışı main'de başlatılır (yukarıda 6. adım).
+5. Canlı adres telefonda ve masaüstünde açılıp denenir. Ağ sekmesinde yalnız `turcica.mertocak.com` adresine istek gitmelidir.
+6. Değişen dosyalar önbelleğe takılmasın diye sürüm, dosya adresine sorgu olarak eklenir (`?v=2` gibi). Sürüm `site/js/ayar.js` içindeki `surum` alanıdır; veri ve model adreslerine oradan eklenir. Veri ya da model değişince bu alan artırılır. GitHub Pages dosyaları tarayıcıda 10 dakika önbellekte tutar; sürümü değişmeyen bir dosyanın yenisi ziyaretçiye en geç 10 dakika sonra ulaşır.
+
+## Sorun çıkarsa
+
+- **"Branch "main" is not allowed to deploy to github-pages due to environment protection rules."** Deponun **Settings → Environments → github-pages** sayfasında, yükleme yapabilecek dallar listesine `main` eklenir.
+- **Sınama, doğrulama ya da tip denetimi adımı başarısız.** Yükleme yapılmamıştır; yayındaki sürüm değişmez. Hata giderilip main'e alınır, iş akışı yeniden başlatılır.
+- **Alan adı denetimi geçmiyor** (Pages sayfasında "DNS check unsuccessful"). DNS kaydının yayılması zaman alabilir; `dig` komutuyla kayıt denetlenir, sonra Pages sayfasında alan adı yeniden kaydedilir.
+- **Önceki sürüme dönmek.** main'deki değişiklik geri alınır (`git revert`) ve iş akışı yeniden başlatılır.
 
 ## Sınırlar
 
-- GitHub Pages: yayınlanan site en çok 1 GB olabilir; ayda 100 GB'lık esnek bir bant genişliği sınırı vardır.
+- GitHub Pages: yayınlanan site en çok 1 GB olabilir; ayda 100 GB'lık esnek bir bant genişliği sınırı vardır. Yayın kopyası bugün 58 MB'tır (109 dosya); ilk açılışta 3,12 MB iner.
 - GitHub 100 MiB'den büyük dosyayı kabul etmez.
 - Bütçe önerisi: tek bir model dosyası 10 MB'ı, bir fazın yayına eklediği toplam 50 MB'ı geçmesin. Görüntüleme fazındaki veriler (BT, MR) bu bütçeye sığmayacağı için ayrı bir sunucuda tutulabilir; varlıkların taban adresi bu yüzden tek yerden ayarlanır. Görüntüleme setleri (üç set, 26,3 MB) şimdilik depoda durur; `npm run dogrula` görüntüleme dosyalarında tek dosyayı 25 MB, toplamı 100 MB ile sınırlar (`KARARLAR.md`, 229; açık karar 59).
 
