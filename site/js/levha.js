@@ -282,6 +282,46 @@ export function levhaSorulari(kimlikler, s = {}) {
 }
 
 /**
+ * İnce yapıların türleri: damarlar ve sinirler levhada çizgi gibi görünür. Levhada biraz
+ * kalınlaştırılarak çizilirler, görünürlük eşikleri ayrıdır ve yanlarına dokunmak da onları seçer.
+ */
+export const INCE_TURLER = Object.freeze(new Set(['arter', 'ven', 'sinir']));
+
+/**
+ * Noktaya en yakın, koşula uyan yapının kimliği: yarıçap içindeki pikseller, merkezlerinin
+ * uzaklığıyla taranır; eşit uzaklıkta önce bulunan kalır. Yoksa null. Damar ve sinir gibi ince
+ * yapılara parmakla tam dokunmak zordur; boşluğa dokununca yakındaki ince yapı seçilir.
+ * @param {Uint16Array} harita
+ * @param {number} en
+ * @param {number} boy
+ * @param {number} x
+ * @param {number} y
+ * @param {number} yaricap piksel
+ * @param {(kimlik: number) => boolean} uygun
+ * @returns {number | null}
+ */
+export function yakinYapi(harita, en, boy, x, y, yaricap, uygun) {
+  let sonuc = null;
+  let enYakin = Infinity;
+  const sinir = yaricap * yaricap;
+  for (let dy = -yaricap; dy <= yaricap; dy++) {
+    const yy = y + dy;
+    if (yy < 0 || yy >= boy) continue;
+    for (let dx = -yaricap; dx <= yaricap; dx++) {
+      const xx = x + dx;
+      if (xx < 0 || xx >= en) continue;
+      const u = dx * dx + dy * dy;
+      if (u > sinir || u >= enYakin) continue;
+      const k = harita[yy * en + xx];
+      if (k === ARKA || !uygun(k)) continue;
+      sonuc = k;
+      enYakin = u;
+    }
+  }
+  return sonuc;
+}
+
+/**
  * @typedef {object} LevhaAdayi
  * @property {string} kimlik yapının kimliği
  * @property {string} tur yapının türü (kas, kas-bolumu, kemik...)
@@ -404,6 +444,44 @@ export function haritaKes(harita, en, kutu) {
   const sonuc = new Uint16Array(w * (alt - ust + 1));
   for (let y = ust; y <= alt; y++) sonuc.set(harita.subarray(y * en + sol, y * en + sag + 1), (y - ust) * w);
   return sonuc;
+}
+
+/**
+ * Soluk bağlamı levhanın arkasına koyar. İki görüntü de renk geçişinden okunduğu gibidir
+ * (renkler alfayla çarpılmış); bağlam `oran` kadar örtücüdür ve yalnız levhanın boş ya da
+ * yarı dolu piksellerinde görünür: sonuç = renk + soluk × oran × (1 − renk alfası).
+ * `renk` yerinde değişir ve döner.
+ * @param {Uint8Array} renk
+ * @param {Uint8Array} soluk renkle aynı boyda
+ * @param {number} oran 0-1
+ * @returns {Uint8Array}
+ */
+export function solukBirlestir(renk, soluk, oran) {
+  for (let i = 0; i < renk.length; i += 4) {
+    if (!soluk[i + 3]) continue;
+    const pay = ((255 - renk[i + 3]) / 255) * oran;
+    if (pay <= 0) continue;
+    for (let c = 0; c < 4; c++) renk[i + c] = Math.min(255, Math.round(renk[i + c] + soluk[i + c] * pay));
+  }
+  return renk;
+}
+
+/**
+ * Renk geçişinin dolu pikselleri (alfası sıfır olmayanlar), üstten alta: soluk bağlam varken
+ * levhanın kesileceği kutu yapılara değil, bağlamla birlikte bütün çizime göre bulunur.
+ * @param {Uint8Array} rgba satırlar alttan üste
+ * @param {number} en
+ * @param {number} boy
+ * @returns {Uint16Array} dolu piksel 1, boş piksel ARKA
+ */
+export function doluHarita(rgba, en, boy) {
+  const harita = new Uint16Array(en * boy);
+  for (let y = 0; y < boy; y++) {
+    const kaynak = (boy - 1 - y) * en * 4;
+    const hedef = y * en;
+    for (let x = 0; x < en; x++) if (rgba[kaynak + x * 4 + 3] !== 0) harita[hedef + x] = 1;
+  }
+  return harita;
 }
 
 /**

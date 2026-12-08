@@ -47,6 +47,54 @@
           "sahne": "bolge/ust-ekstremite/kemik-kas/sag",
           "yon": "arka",
           "yapilar": ["deltoideus", "supraspinatus", "infraspinatus", "teres_minor", "subscapularis", "teres_major", "biceps_brachii", "coracobrachialis", "brachialis", "triceps_brachii", "pronator_teres", "flexor_radialis_carpi", "palmaris_longus", "flexor_ulnaris_carpi", "flexor_superficialis_digitorum", "flexor_profundus_digitorum", "flexor_longus_pollicis", "pronator_quadratus", "brachioradialis", "extensor_radialis_longus_carpi", "extensor_radialis_brevis_carpi", "extensor_digitorum", "extensor_digiti_minimi", "extensor_ulnaris_carpi", "anconeus", "supinator", "extensor_indicis", "extensor_longus_pollicis", "abductor_longus_pollicis", "extensor_brevis_pollicis"]
+        },
+        {
+          "id": "ust-ekstremite-arterleri-on",
+          "ad": { "tr": "Arterler, önden", "en": "Arteries, anterior view" },
+          "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
+          "yon": "on",
+          "katmanlar": ["dolasim/arter"],
+          "yapilar": ["arteria_axillaris", "rami_pectorales_arteriae_thoracoacromialis", "arteria_thoracica_lateralis", "arteria_thoracodorsalis", "arteria_circumflexa_anterior_humeri", "arteria_brachialis", "arteria_profunda_brachii", "arteria_collateralis_radialis", "arteria_collateralis_ulnaris_superior", "arteria_collateralis_ulnaris_inferior", "arteria_radialis", "arteria_ulnaris", "arteria_recurrens_ulnaris", "arcus_palmaris_superficialis", "arcus_palmaris_profundus", "arteriae_metacarpeae_palmares", "arteriae_digitales_palmares_communes", "arteriae_digitales_palmares_propriae"]
+        },
+        {
+          "id": "ust-ekstremite-arterleri-arka",
+          "ad": { "tr": "Arterler, arkadan", "en": "Arteries, posterior view" },
+          "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
+          "yon": "arka",
+          "katmanlar": ["dolasim/arter"],
+          "yapilar": ["arteria_axillaris", "arteria_circumflexa_scapulae", "arteria_circumflexa_posterior_humeri", "arteria_brachialis", "arteria_profunda_brachii", "arteria_collateralis_media", "arteria_collateralis_radialis", "arteria_collateralis_ulnaris_superior", "arteria_radialis", "arteria_ulnaris", "arteria_recurrens_ulnaris", "arteria_interossea_posterior", "arteria_interossea_recurrens", "ramus_carpeus_dorsalis_arteriae_ulnaris", "arteriae_metacarpeae_dorsales", "arteriae_digitales_dorsales_manus"]
+        },
+        {
+          "id": "ust-ekstremite-venleri-on",
+          "ad": { "tr": "Venler, önden", "en": "Veins, anterior view" },
+          "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
+          "yon": "on",
+          "katmanlar": ["dolasim/ven"],
+          "yapilar": ["vena_axillaris", "vena_cephalica", "vena_thoracica_lateralis", "vena_subscapularis", "vena_thoracodorsalis", "vena_circumflexa_anterior_humeri", "vena_basilica", "vena_mediana_cubiti", "vena_mediana_antebrachii", "venae_brachiales", "venae_radiales", "venae_ulnares", "arcus_venosus_palmaris_superficialis", "arcus_venosus_palmaris_profundus", "venae_digitales_palmares"]
+        },
+        {
+          "id": "ust-ekstremite-venleri-arka",
+          "ad": { "tr": "Venler, arkadan", "en": "Veins, posterior view" },
+          "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
+          "yon": "arka",
+          "katmanlar": ["dolasim/ven"],
+          "yapilar": ["vena_axillaris", "vena_cephalica", "vena_circumflexa_scapulae", "vena_circumflexa_posterior_humeri", "vena_basilica", "venae_brachiales", "venae_radiales", "venae_ulnares", "rete_venosum_dorsale_manus", "venae_digitales_dorsales_manus"]
+        },
+        {
+          "id": "ust-ekstremite-sinirleri-on",
+          "ad": { "tr": "Sinirler, önden", "en": "Nerves, anterior view" },
+          "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
+          "yon": "on",
+          "katmanlar": ["sinir/sinir"],
+          "yapilar": ["nervus_thoracicus_longus", "nervus_subclavius", "nervus_subscapularis_superior", "nervus_subscapularis_inferior", "nervus_thoracodorsalis", "nervus_musculocutaneus", "nervus_cutaneus_lateralis_antebrachii", "nervus_axillaris", "nervus_radialis", "ramus_profundus_nervi_radialis", "ramus_superficialis_nervi_radialis", "nervus_cutaneus_medialis_brachii", "nervus_cutaneus_medialis_antebrachii", "ramus_anterior_nervi_cutanei_medialis_antebrachii", "nervus_ulnaris", "ramus_palmaris_nervi_ulnaris", "ramus_superficialis_nervi_ulnaris", "rami_digitales_palmares_communes_nervi_ulnaris", "rami_digitales_palmares_proprii_nervi_ulnaris", "nervus_medianus", "nervus_interosseus_anterior_antebrachii", "rami_musculares_nervi_mediani", "ramus_palmaris_nervi_mediani", "rami_digitales_palmares_communes_nervi_mediani", "rami_digitales_palmares_proprii_nervi_mediani"]
+        },
+        {
+          "id": "ust-ekstremite-sinirleri-arka",
+          "ad": { "tr": "Sinirler, arkadan", "en": "Nerves, posterior view" },
+          "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
+          "yon": "arka",
+          "katmanlar": ["sinir/sinir"],
+          "yapilar": ["nervus_dorsalis_scapulae", "nervus_suprascapularis", "nervus_musculocutaneus", "nervus_axillaris", "nervus_cutaneus_lateralis_superior_brachii", "nervus_radialis", "nervus_cutaneus_posterior_antebrachii", "rami_musculares_nervi_radialis", "ramus_profundus_nervi_radialis", "nervus_interosseus_posterior_antebrachii", "ramus_superficialis_nervi_radialis", "rami_digitales_dorsales_nervi_radialis", "ramus_posterior_nervi_cutanei_medialis_antebrachii", "nervus_ulnaris", "ramus_dorsalis_nervi_ulnaris", "rami_digitales_dorsales_nervi_ulnaris", "nervus_medianus"]
         }
       ]
     },
@@ -88,6 +136,114 @@
           "sahne": "bolge/alt-ekstremite/kemik-kas/sag",
           "yon": "arka",
           "yapilar": ["iliacus", "psoas_major", "gluteus_maximus", "gluteus_medius", "gluteus_minimus", "tensor_fasciae_latae", "tractus_iliotibialis", "piriformis", "obturator_internus", "gemellus_superior", "gemellus_inferior", "quadratus_femoris", "sartorius", "rectus_femoris", "vastus_lateralis", "vastus_intermedius", "vastus_medialis", "pectineus", "adductor_longus", "adductor_brevis", "adductor_magnus", "gracilis", "obturator_externus", "biceps_femoris", "semitendinosus", "semimembranosus", "tibialis_anterior", "extensor_longus_digitorum", "fibularis_tertius", "extensor_longus_hallucis", "fibularis_longus", "fibularis_brevis", "gastrocnemius", "soleus", "tendo_calcaneus", "plantaris", "popliteus", "tibialis_posterior", "flexor_longus_digitorum", "flexor_longus_hallucis"]
+        },
+        {
+          "id": "alt-ekstremite-arterleri-on",
+          "ad": { "tr": "Arterler, önden", "en": "Arteries, anterior view" },
+          "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
+          "yon": "on",
+          "katmanlar": ["dolasim/arter"],
+          "yapilar": ["arteria_femoralis", "arteria_profunda_femoris", "arteria_circumflexa_lateralis_femoris", "ramus_descendens_arteriae_circumflexae_lateralis_femoris", "arteria_poplitea", "arteria_superior_lateralis_genus", "arteria_superior_medialis_genus", "arteria_inferior_lateralis_genus", "arteria_inferior_medialis_genus", "rete_patellare", "arteria_tibialis_anterior", "arteria_tibialis_posterior", "arteria_fibularis", "arteria_dorsalis_pedis", "arteria_tarsea_lateralis", "arteria_arcuata", "arteriae_metatarseae_dorsales", "arteriae_digitales_dorsales_pedis"],
+          "gizli": ["vertebra_t12", "vertebra_l1", "vertebra_l2", "vertebra_l3", "vertebra_l4", "vertebra_l5"]
+        },
+        {
+          "id": "alt-ekstremite-arterleri-arka",
+          "ad": { "tr": "Arterler, arkadan", "en": "Arteries, posterior view" },
+          "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
+          "yon": "arka",
+          "katmanlar": ["dolasim/arter"],
+          "yapilar": ["arteria_glutea_superior", "arteria_glutea_inferior", "arteria_femoralis", "arteria_profunda_femoris", "arteria_circumflexa_medialis_femoris", "arteriae_perforantes_femoris", "arteria_poplitea", "arteria_superior_lateralis_genus", "arteria_superior_medialis_genus", "arteria_media_genus", "arteria_inferior_lateralis_genus", "arteria_inferior_medialis_genus", "arteria_tibialis_anterior", "arteria_tibialis_posterior", "arteria_fibularis"],
+          "gizli": ["vertebra_t12", "vertebra_l1", "vertebra_l2", "vertebra_l3", "vertebra_l4", "vertebra_l5"]
+        },
+        {
+          "id": "ayak-arterleri-ust",
+          "ad": { "tr": "Ayak arterleri, üstten", "en": "Arteries of the foot, dorsal view" },
+          "sahne": "bolge/ayak/damar-sinir/sag",
+          "yon": "ust",
+          "katmanlar": ["dolasim/arter"],
+          "yapilar": ["arteria_dorsalis_pedis", "arteria_tarsea_lateralis", "arteria_arcuata", "arteriae_metatarseae_dorsales", "arteriae_digitales_dorsales_pedis", "arteria_plantaris_profunda", "rami_perforantes_arteriarum_metatarsearum_plantarium"],
+          "gizli": ["tibia", "fibula"]
+        },
+        {
+          "id": "ayak-arterleri-alt",
+          "ad": { "tr": "Ayak arterleri, alttan", "en": "Arteries of the foot, plantar view" },
+          "sahne": "bolge/ayak/damar-sinir/sag",
+          "yon": "alt",
+          "katmanlar": ["dolasim/arter"],
+          "yapilar": ["rami_calcanei_arteriae_tibialis_posterioris", "rami_calcanei_arteriae_fibularis", "arteria_plantaris_medialis", "ramus_superficialis_arteriae_plantaris_medialis", "arteria_plantaris_lateralis", "arcus_plantaris", "arteriae_metatarseae_plantares", "rami_perforantes_arteriarum_metatarsearum_plantarium", "arteriae_digitales_plantares_communes", "arteriae_digitales_plantares_propriae", "arteria_plantaris_profunda"],
+          "gizli": ["tibia", "fibula"]
+        },
+        {
+          "id": "alt-ekstremite-venleri-on",
+          "ad": { "tr": "Venler, önden", "en": "Veins, anterior view" },
+          "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
+          "yon": "on",
+          "katmanlar": ["dolasim/ven"],
+          "yapilar": ["vena_femoralis", "venae_circumflexae_laterales_femoris", "vena_saphena_magna", "vena_profunda_femoris", "vena_poplitea", "venae_geniculares", "venae_tibiales_anteriores", "venae_tibiales_posteriores", "venae_fibulares", "vena_saphena_parva", "arcus_venosus_dorsalis_pedis", "venae_metatarseae_dorsales", "venae_digitales_dorsales_pedis", "venae_intercapitulares_pedis"],
+          "gizli": ["vertebra_t12", "vertebra_l1", "vertebra_l2", "vertebra_l3", "vertebra_l4", "vertebra_l5"]
+        },
+        {
+          "id": "alt-ekstremite-venleri-arka",
+          "ad": { "tr": "Venler, arkadan", "en": "Veins, posterior view" },
+          "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
+          "yon": "arka",
+          "katmanlar": ["dolasim/ven"],
+          "yapilar": ["venae_gluteae_superiores", "venae_gluteae_inferiores", "vena_femoralis", "venae_circumflexae_mediales_femoris", "vena_saphena_magna", "vena_profunda_femoris", "venae_perforantes", "vena_poplitea", "venae_geniculares", "venae_tibiales_anteriores", "venae_tibiales_posteriores", "venae_fibulares", "vena_saphena_parva"],
+          "gizli": ["vertebra_t12", "vertebra_l1", "vertebra_l2", "vertebra_l3", "vertebra_l4", "vertebra_l5"]
+        },
+        {
+          "id": "ayak-venleri-ust",
+          "ad": { "tr": "Ayak venleri, üstten", "en": "Veins of the foot, dorsal view" },
+          "sahne": "bolge/ayak/damar-sinir/sag",
+          "yon": "ust",
+          "katmanlar": ["dolasim/ven"],
+          "yapilar": ["arcus_venosus_dorsalis_pedis", "venae_metatarseae_dorsales", "venae_digitales_dorsales_pedis", "venae_intercapitulares_pedis"],
+          "gizli": ["tibia", "fibula", "vena_saphena_magna"]
+        },
+        {
+          "id": "ayak-venleri-alt",
+          "ad": { "tr": "Ayak venleri, alttan", "en": "Veins of the foot, plantar view" },
+          "sahne": "bolge/ayak/damar-sinir/sag",
+          "yon": "alt",
+          "katmanlar": ["dolasim/ven"],
+          "yapilar": ["venae_plantares_mediales", "venae_plantares_laterales", "arcus_venosus_plantaris", "venae_metatarseae_plantares", "venae_digitales_plantares", "venae_intercapitulares_pedis"],
+          "gizli": ["tibia", "fibula", "vena_saphena_magna"]
+        },
+        {
+          "id": "alt-ekstremite-sinirleri-on",
+          "ad": { "tr": "Sinirler, önden", "en": "Nerves, anterior view" },
+          "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
+          "yon": "on",
+          "katmanlar": ["sinir/sinir"],
+          "yapilar": ["nervus_cutaneus_lateralis_femoris", "nervus_femoralis", "rami_cutanei_anteriores_nervi_femoralis", "nervus_saphenus", "rami_cutanei_mediales_cruris_nervi_sapheni", "ramus_femoralis_nervi_genitofemoralis", "nervus_obturatorius", "ramus_anterior_nervi_obturatorii", "ramus_posterior_nervi_obturatorii", "nervus_ischiadicus", "nervus_fibularis_communis", "nervus_tibialis", "nervus_fibularis_superficialis", "nervus_cutaneus_medialis_dorsalis_pedis", "nervus_cutaneus_intermedius_dorsalis_pedis", "rami_digitales_dorsales_nervi_fibularis_superficialis", "nervus_fibularis_profundus", "rami_digitales_dorsales_nervi_fibularis_profundi"],
+          "gizli": ["vertebra_t12", "vertebra_l1", "vertebra_l2", "vertebra_l3", "vertebra_l4", "vertebra_l5"]
+        },
+        {
+          "id": "alt-ekstremite-sinirleri-arka",
+          "ad": { "tr": "Sinirler, arkadan", "en": "Nerves, posterior view" },
+          "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
+          "yon": "arka",
+          "katmanlar": ["sinir/sinir"],
+          "yapilar": ["nervus_femoralis", "nervus_obturatorius", "nervus_gluteus_superior", "nervus_musculi_piriformis", "nervus_musculi_quadrati_femoris", "nervus_cutaneus_posterior_femoris", "nervus_ischiadicus", "nervus_fibularis_communis", "ramus_communicans_suralis_nervi_fibularis_communis", "nervus_tibialis", "nervus_cutaneus_medialis_surae", "nervus_suralis"],
+          "gizli": ["vertebra_t12", "vertebra_l1", "vertebra_l2", "vertebra_l3", "vertebra_l4", "vertebra_l5"]
+        },
+        {
+          "id": "ayak-sinirleri-ust",
+          "ad": { "tr": "Ayak sinirleri, üstten", "en": "Nerves of the foot, dorsal view" },
+          "sahne": "bolge/ayak/damar-sinir/sag",
+          "yon": "ust",
+          "katmanlar": ["sinir/sinir"],
+          "yapilar": ["nervus_cutaneus_medialis_dorsalis_pedis", "nervus_cutaneus_intermedius_dorsalis_pedis", "rami_digitales_dorsales_nervi_fibularis_superficialis", "rami_digitales_dorsales_nervi_fibularis_profundi"],
+          "gizli": ["tibia", "fibula", "nervus_ischiadicus"]
+        },
+        {
+          "id": "ayak-sinirleri-alt",
+          "ad": { "tr": "Ayak sinirleri, alttan", "en": "Nerves of the foot, plantar view" },
+          "sahne": "bolge/ayak/damar-sinir/sag",
+          "yon": "alt",
+          "katmanlar": ["sinir/sinir"],
+          "yapilar": ["nervus_plantaris_medialis", "rami_digitales_plantares_communes_nervi_plantaris_medialis", "rami_digitales_plantares_proprii_nervi_plantaris_medialis", "nervus_plantaris_lateralis", "rami_digitales_plantares_communes_nervi_plantaris_lateralis", "rami_digitales_plantares_proprii_nervi_plantaris_lateralis"],
+          "gizli": ["tibia", "fibula", "nervus_ischiadicus"]
         }
       ]
     },

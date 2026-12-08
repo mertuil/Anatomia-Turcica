@@ -6,8 +6,9 @@ import test from 'node:test';
 import { adresCoz, adresKur } from '../site/js/adres.js';
 import { tohumlu } from '../site/js/goruntu.js';
 import {
-  ARKA, agKimlikleri, bolgeler, cizgileriKoyulastir, diskDamgala, doluKutu, etiketlenecekler, etiketYerlesimi, gorunurBolge, haritaKes,
-  kimlikHaritasi, kimlikRengi, levhaSorulari, renkGoruntusu, sinirPikselleri, sinirUzakligi,
+  ARKA, INCE_TURLER, agKimlikleri, bolgeler, cizgileriKoyulastir, diskDamgala, doluHarita, doluKutu, etiketlenecekler, etiketYerlesimi,
+  gorunurBolge, haritaKes, kimlikHaritasi, kimlikRengi, levhaSorulari, renkGoruntusu, sinirPikselleri, sinirUzakligi, solukBirlestir,
+  yakinYapi,
 } from '../site/js/levha.js';
 import { LEVHA_METINLERI } from '../site/js/levha-dil.js';
 import { AYAR } from '../site/js/ayar.js';
@@ -241,6 +242,44 @@ test('dolu kutu payla genişler, görüntüden taşmaz; boş haritada null', () 
   assert.equal(kesik.length, 6 * 3);
   assert.equal(kesik[0], 5);
   assert.equal(kesik[2 * 6 + 5], 5);
+});
+
+test('soluk bağlam yalnız levhanın boş ve yarı dolu piksellerinde, örtücülük oranıyla görünür', () => {
+  // Pikseller: dolu, boş, yarı dolu (alfa 51), bağlamın olmadığı boş piksel.
+  const renk = new Uint8Array([10, 20, 30, 255, 0, 0, 0, 0, 40, 0, 0, 51, 0, 0, 0, 0]);
+  const soluk = new Uint8Array([200, 200, 200, 255, 200, 200, 200, 255, 100, 100, 100, 255, 0, 0, 0, 0]);
+  const sonuc = solukBirlestir(renk, soluk, 0.5);
+  assert.equal(sonuc, renk);
+  assert.deepEqual([...renk.slice(0, 4)], [10, 20, 30, 255]);
+  assert.deepEqual([...renk.slice(4, 8)], [100, 100, 100, 128]);
+  assert.deepEqual([...renk.slice(8, 12)], [80, 40, 40, 153]);
+  assert.deepEqual([...renk.slice(12, 16)], [0, 0, 0, 0]);
+});
+
+test('dolu harita: alfası olan pikseller, satırlar üstten alta', () => {
+  // Alt satır (WebGL'de ilk): [boş, az saydam]; üst satır: [dolu, boş].
+  const rgba = new Uint8Array([0, 0, 0, 0, 5, 5, 5, 10, 9, 9, 9, 255, 0, 0, 0, 0]);
+  assert.deepEqual([...doluHarita(rgba, 2, 2)], [1, ARKA, ARKA, 1]);
+});
+
+test('ince yapı türleri: arter, ven ve sinir', () => {
+  assert.ok(INCE_TURLER.has('arter') && INCE_TURLER.has('ven') && INCE_TURLER.has('sinir'));
+  assert.ok(!INCE_TURLER.has('kas') && !INCE_TURLER.has('kemik'));
+});
+
+test('yakın yapı: yarıçap içinde koşula uyan en yakın yapı, yoksa null', () => {
+  const en = 7;
+  const boy = 7;
+  const harita = new Uint16Array(en * boy);
+  for (let y = 0; y < boy; y++) harita[y * en + 5] = 2; // dikey çizgi, x = 5
+  harita[3 * en + 0] = 3; // tek piksel, (0, 3)
+  assert.equal(yakinYapi(harita, en, boy, 3, 3, 3, () => true), 2);
+  assert.equal(yakinYapi(harita, en, boy, 3, 3, 3, (k) => k === 3), 3);
+  assert.equal(yakinYapi(harita, en, boy, 3, 3, 1, () => true), null);
+  assert.equal(yakinYapi(harita, en, boy, 5, 1, 2, () => true), 2);
+  // Kenardaki nokta: görüntünün dışına taşan pikseller atlanır.
+  assert.equal(yakinYapi(harita, en, boy, 0, 0, 3, () => true), 3);
+  assert.equal(yakinYapi(harita, en, boy, 0, 0, 3, () => false), null);
 });
 
 test('renk görüntüsü satırları çevirir, kenardaki alfa çarpımını geri alır ve keser', () => {

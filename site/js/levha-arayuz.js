@@ -10,8 +10,9 @@ import * as THREE from 'three';
 import { doldur, el } from './dom.js';
 import { modelAtiflari } from './kaynaklar.js';
 import {
-  agKimlikleri, bolgeler, cizgileriKoyulastir, diskDamgala, doluKutu, etiketlenecekler, etiketYerlesimi, gorunurBolge,
-  haritaKes, kimlikHaritasi, kimlikRengi, levhaSorulari, renkGoruntusu, sinirPikselleri, sinirUzakligi,
+  agKimlikleri, bolgeler, cizgileriKoyulastir, diskDamgala, doluHarita, doluKutu, etiketlenecekler, etiketYerlesimi, gorunurBolge,
+  haritaKes, INCE_TURLER, kimlikHaritasi, kimlikRengi, levhaSorulari, renkGoruntusu, sinirPikselleri, sinirUzakligi, solukBirlestir,
+  yakinYapi,
 } from './levha.js';
 
 /**
@@ -21,9 +22,10 @@ import {
  * @typedef {'on' | 'arka' | 'sag' | 'sol' | 'ust' | 'alt'} LevhaYonu
  * @typedef {'isaret' | 'yapisma'} LevhaTuru
  * @typedef {{ id: string, ad: { tr: string, en: string }, sahne: string, yon: LevhaYonu, tur?: LevhaTuru, yalniz?: string[],
- *   yapilar?: string[], gizli?: string[], kadrajDisi?: string[] }} LevhaTanimi
+ *   katmanlar?: string[], yapilar?: string[], gizli?: string[], kadrajDisi?: string[] }} LevhaTanimi
  *   tur: yoksa yapı levhası; isaret: kemik işaretleri, yapisma: kas yapışma alanları sorulur; yalniz: yalnız bu
- *   yapılar çizilir; yapilar: etiketlenecek ve sorulacak yapılar (yoksa yeterince görünen bütün adaylar); gizli: bu
+ *   yapılar çizilir; katmanlar: yalnız bu alt katmanların ağları çizilir ("dolasim/arter"; sahnenin soluk
+ *   bağlamı yine çizilir); yapilar: etiketlenecek ve sorulacak yapılar (yoksa yeterince görünen bütün adaylar); gizli: bu
  *   levhada çizilmeyen yapılar; kadrajDisi: çizilen ama levhanın çerçevesini belirlemeyen yapılar (kenarda kesilirler)
  * @typedef {{ id: string, ad: { tr: string, en: string }, levhalar: LevhaTanimi[] }} LevhaBolumu
  * @typedef {{ surum: number, haklar: string, bolumler: LevhaBolumu[] }} LevhaDosyasi
@@ -35,19 +37,22 @@ import {
  *   İşaret ya da yapışma levhasında sorulan öğe. kart: "Kartı aç" bağlantısı; tur ve renk: yapışma alanının türü ve
  *   rengi (0xRRGGBB); ortuAglari: kemiğin üzerine çizilen alan ağları (THREE.Mesh); nokta: işaretin yeri, yüzey
  *   normali ve üzerinde durduğu kemiğin çizilen ağları
- * @typedef {{ aglar: Map<string, any>, adaylar: LevhaAdayi[], kadrajDisi: Set<string>, modeller: string[],
+ * @typedef {{ aglar: Map<string, any>, soluklar?: Map<string, any>, adaylar: LevhaAdayi[], kadrajDisi: Set<string>, modeller: string[],
  *   ogeler?: LevhaOgesi[] }} LevhaSahnesi
- *   aglar: çizilecek ağlar (ad -> THREE.Mesh); adaylar: sorulabilir yapılar ve çizilen ağları;
+ *   aglar: çizilecek ağlar (ad -> THREE.Mesh); soluklar: sahnede saydam çizilen sistemin ağları (damar ve sinir
+ *   sahnesindeki iskelet), levhada öbür ağların arkasında soluk çizilir, dokunulmaz; adaylar: sorulabilir yapılar ve çizilen ağları;
  *   kadrajDisi: çerçeveyi belirlemeyen ağların adları; modeller: çizime giren model dosyaları (atıf için);
  *   ogeler: işaret ve yapışma levhasında yapıların yerine sorulan öğeler (yapılar o zaman etiketlenmez)
  * @typedef {(anahtar: string, d?: Record<string, string | number>) => string} Ceviri
  * @typedef {{ kimlik: number, ad: string, dil: string, kart: string | null, tur: OgeTuru | null, nokta: [number, number] | null,
- *   istenen: boolean, bolge: Bolge | null, gorunur: boolean }} LevhaYapisi
+ *   istenen: boolean, bolge: Bolge | null, gorunur: boolean, ince: boolean }} LevhaYapisi
  *   kimlik: levha içi kimlik (sırası + 1); tur: yapışma alanının türü; nokta: işaretin levhadaki yeri (piksel);
+ *   ince: damar ya da sinir (INCE_TURLER): görünürlük eşiği ayrıdır, yanına dokunmak da onu seçer;
  *   istenen: levhanın yapı listesinde (liste yoksa hepsi); gorunur: istenen ve etiketlenecek, sorulacak kadar
  *   görünüyor. Öbür yapılar dokununca adlarıyla tanınır.
- * @typedef {{ ag: any, kimlik: number, renk?: number }} CizilenAg
- *   renk varsa ağ bir yapışma alanıdır: bu renkle, altındaki kemiğin önünde çizilir
+ * @typedef {{ ag: any, kimlik: number, renk?: number, ince?: boolean }} CizilenAg
+ *   renk varsa ağ bir yapışma alanıdır: bu renkle, altındaki kemiğin önünde çizilir; ince: damar ya da sinir
+ *   ağıdır, her yandan INCE_ORANI kadar kalın çizilir
  * @typedef {{ kimlik: number, konum: number[], normal: number[], zemin: Set<number> }} LevhaNoktasi
  * @typedef {{ x: number, y: number, gorunur: boolean }} NoktaYeri
  * @typedef {{ levha: LevhaTanimi, en: number, boy: number, harita: Uint16Array, uzaklik: Uint16Array,
@@ -83,6 +88,19 @@ const ISARET_PAYI = 0.003;
 const ISARET_YONU = -0.3;
 /** İşaret diskinin yarıçapı: levhanın uzun kenarına oranı. */
 const DISK_ORANI = 1 / 40;
+/**
+ * Soluk bağlamın örtücülüğü (0-1). Damar ve sinir sahnesinde iskelet 3B görünümde de saydamdır;
+ * levhada kemikler damarların ve sinirlerin arkasında bu oranda görünür, önlerini örtmez.
+ */
+const SOLUK_ORTUCULUK = 0.35;
+/**
+ * İnce yapıların (damar, sinir) levhada her yandan kalınlaştırılması: çizimin uzun kenarına oranı
+ * (1400 piksellik çizimde 2 piksel). İnce dallar da görünür ve dokunulabilir olsun diye ağ, yüzey
+ * normali boyunca bu kadar şişirilir; yeri ve gidişi değişmez.
+ */
+const INCE_ORANI = 1 / 700;
+/** Boşluğa dokununca bu kadar (CSS pikseli) yakındaki ince yapı seçilir. */
+const DOKUNMA_PAYI = 10;
 
 /**
  * Bakış yönleri: hedeften kameraya doğru yön ve levhanın yukarısı. glTF ekseninde +Y yukarı,
@@ -111,21 +129,24 @@ const VURGU = Object.freeze({
  * Renk geçişinin malzemesi: köşe rengi (ya da verilen tek renk), önden gelen yumuşak ışık ve
  * tepeden hafif gök ışığı. Sonuç sRGB'ye çevrilerek yazılır (çizim tamponu doğrusal çalışır).
  * `kayma` ağı kameraya doğru bu kadar (metre) yaklaştırır; dik izdüşümde levhadaki yeri değişmez.
- * @param {{ renk?: any, kayma?: number }} [s] renk: tek renk (THREE.Color, doğrusal)
+ * `genislet` ağı yüzey normali boyunca bu kadar (metre) şişirir: ince yapılar levhada kalın görünür.
+ * @param {{ renk?: any, kayma?: number, genislet?: number }} [s] renk: tek renk (THREE.Color, doğrusal)
  */
 function renkMalzemesiKur(s = {}) {
   /** @type {Record<string, string>} */
   const tanimlar = {};
   if (s.renk) tanimlar.TEK_RENK = '';
   if (s.kayma) tanimlar.YUZ_SINAMASI = '';
+  if (s.genislet) tanimlar.GENISLET = '';
   return new THREE.ShaderMaterial({
     vertexColors: !s.renk,
     side: THREE.DoubleSide,
     defines: tanimlar,
-    uniforms: { uRenk: { value: s.renk ?? new THREE.Color(0.8, 0.8, 0.8) }, uKayma: { value: s.kayma ?? 0 } },
+    uniforms: { uRenk: { value: s.renk ?? new THREE.Color(0.8, 0.8, 0.8) }, uKayma: { value: s.kayma ?? 0 }, uGenislet: { value: s.genislet ?? 0 } },
     vertexShader: /* glsl */ `
       uniform vec3 uRenk;
       uniform float uKayma;
+      uniform float uGenislet;
       varying vec3 vNormal;
       varying vec3 vKonum;
       varying vec3 vRenk;
@@ -141,6 +162,9 @@ function renkMalzemesiKur(s = {}) {
         #endif
         vNormal = normalMatrix * normal;
         vec4 gorus = modelViewMatrix * vec4(position, 1.0);
+        #if defined( GENISLET )
+          if (length(vNormal) > 1e-4) gorus.xyz += normalize(vNormal) * uGenislet;
+        #endif
         vKonum = gorus.xyz;
         #if defined( YUZ_SINAMASI )
           gorus.z += uKayma;
@@ -176,12 +200,33 @@ function renkMalzemesiKur(s = {}) {
 }
 
 /**
- * Kimlik geçişinin malzemesi; `kayma` ve yüz sınaması (yapışma alanlarında) renk malzemesindekiyle aynıdır.
+ * Kimlik geçişinin malzemesi; `kayma` ve yüz sınaması (yapışma alanlarında) ve `genislet` (ince
+ * yapılarda) renk malzemesindekiyle aynıdır.
  * @param {number} kimlik
  * @param {number} [kayma]
+ * @param {number} [genislet]
  */
-function kimlikMalzemesi(kimlik, kayma = 0) {
+function kimlikMalzemesi(kimlik, kayma = 0, genislet = 0) {
   const [r, g, b] = kimlikRengi(kimlik);
+  if (genislet) {
+    return new THREE.ShaderMaterial({
+      side: THREE.DoubleSide,
+      uniforms: { uRenk: { value: new THREE.Vector3(r / 255, g / 255, b / 255) }, uGenislet: { value: genislet } },
+      vertexShader: /* glsl */ `
+        uniform float uGenislet;
+        void main() {
+          vec3 n = normalMatrix * normal;
+          vec4 gorus = modelViewMatrix * vec4(position, 1.0);
+          if (length(n) > 1e-4) gorus.xyz += normalize(n) * uGenislet;
+          gl_Position = projectionMatrix * gorus;
+        }`,
+      fragmentShader: /* glsl */ `
+        uniform vec3 uRenk;
+        void main() {
+          gl_FragColor = vec4(uRenk, 1.0);
+        }`,
+    });
+  }
   if (!kayma) {
     const m = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false });
     m.color.setRGB(r / 255, g / 255, b / 255, THREE.LinearSRGBColorSpace);
@@ -216,15 +261,17 @@ function kimlikMalzemesi(kimlik, kayma = 0) {
  * @param {any} cizici THREE.WebGLRenderer
  * @param {any} sahne THREE.Scene
  * @param {CizilenAg[]} aglar
+ * @param {any[]} soluklar soluk bağlam ağları: ayrı bir geçişte çizilip öbür ağların arkasına
+ *   konur (SOLUK_ORTUCULUK); kimlik geçişine girmez, çerçeveye katılır
  * @param {LevhaYonu} yon
  * @param {Set<any>} kadrajDisi çerçeveyi belirlemeyen ağlar: çerçeve öbürlerine göre kurulur,
  *   bunlardan KADRAJ_PAYI kadarı kalır (boş kalan kenarlar sonra kesilir)
  * @param {{ konum: number[], normal: number[] }[]} noktalar levhaya izdüşürülecek işaret noktaları
  * @param {() => void} geriYukle
- * @returns {{ en: number, boy: number, renk: Uint8Array, kimlik: Uint8Array, yerler: NoktaYeri[] }}
- *   yerler: noktaların çizimdeki yeri (piksel, üstten) ve görünüp görünmediği
+ * @returns {{ en: number, boy: number, renk: Uint8Array, kimlik: Uint8Array, yerler: NoktaYeri[], soluk: boolean }}
+ *   yerler: noktaların çizimdeki yeri (piksel, üstten) ve görünüp görünmediği; soluk: renkte soluk bağlam var
  */
-function levhaCiz(cizici, sahne, aglar, yon, kadrajDisi, noktalar, geriYukle) {
+function levhaCiz(cizici, sahne, aglar, soluklar, yon, kadrajDisi, noktalar, geriYukle) {
   const y = YONLER[yon];
   const zc = new THREE.Vector3(...y.bakis).normalize();
   const xc = new THREE.Vector3().crossVectors(new THREE.Vector3(...y.ust), zc).normalize();
@@ -233,11 +280,13 @@ function levhaCiz(cizici, sahne, aglar, yon, kadrajDisi, noktalar, geriYukle) {
   const alanlar = aglar.filter((a) => a.renk !== undefined);
   // Çerçeve (x, y) kadraj içindeki ağlara göre, derinlik (z) bütün ağlara göre kurulur. Yapışma
   // alanları kemiğin yüzeyinde durduğu için çerçeveye katılmaz.
-  const kadrajli = kemikler.some((ag) => !kadrajDisi.has(ag)) && kadrajDisi.size > 0;
+  // Soluk bağlam da çerçeveye katılır (kadraj dışı yazılmadıysa).
+  const cerceve = [...kemikler, ...soluklar];
+  const kadrajli = cerceve.some((ag) => !kadrajDisi.has(ag)) && kadrajDisi.size > 0;
   const sinir = [Infinity, -Infinity, Infinity, -Infinity, Infinity, -Infinity];
   const k = new THREE.Vector3();
-  for (const ag of [...kemikler, ...alanlar.map((a) => a.ag)]) ag.updateWorldMatrix(true, false);
-  for (const ag of kemikler) {
+  for (const ag of [...cerceve, ...alanlar.map((a) => a.ag)]) ag.updateWorldMatrix(true, false);
+  for (const ag of cerceve) {
     if (!ag.geometry.boundingBox) ag.geometry.computeBoundingBox();
     const b = ag.geometry.boundingBox;
     const disarida = kadrajli && kadrajDisi.has(ag);
@@ -273,7 +322,10 @@ function levhaCiz(cizici, sahne, aglar, yon, kadrajDisi, noktalar, geriYukle) {
   const eskiAlanlar = alanlar.map(({ ag }) => ({ ag, malzeme: ag.material, gorunur: ag.visible, sira: ag.renderOrder, maske: ag.layers.mask }));
   const renkHedefi = new THREE.WebGLRenderTarget(en, boy, { samples: ORNEK, depthBuffer: true });
   const kimlikHedefi = new THREE.WebGLRenderTarget(en, boy, { depthBuffer: true });
+  const solukHedefi = soluklar.length ? new THREE.WebGLRenderTarget(en, boy, { samples: ORNEK, depthBuffer: true }) : null;
   const renkMalzemesi = renkMalzemesiKur();
+  // İnce yapıların şişirilmesi (metre): çizimin uzun kenarına göre.
+  const genislet = INCE_ORANI * 2 * Math.max(yariEn, yariBoy);
   /** @type {Map<string, any>} */
   const malzemeler = new Map();
   /** @param {string} anahtar @param {() => any} kur */
@@ -286,10 +338,27 @@ function levhaCiz(cizici, sahne, aglar, yon, kadrajDisi, noktalar, geriYukle) {
     cizici.clippingPlanes = []; // kesit aracının düzlemi levhayı kesmesin
     cizici.autoClear = true;
     cizici.setClearColor(0x000000, 0);
-    for (const ag of kemikler) {
+    // Soluk bağlam önce, tek başına çizilir (öbür ağlar henüz levha katmanında değildir); sonra
+    // gizlenir ve renk geçişinin arkasına konur. Kimlik geçişinde yoktur: dokunulmaz, sorulmaz.
+    /** @type {Uint8Array | null} */
+    let soluk = null;
+    if (solukHedefi) {
+      for (const ag of soluklar) {
+        ag.visible = true;
+        ag.layers.set(LEVHA_KATMANI);
+        ag.material = renkMalzemesi;
+      }
+      cizici.setRenderTarget(solukHedefi);
+      cizici.render(sahne, kamera);
+      soluk = new Uint8Array(en * boy * 4);
+      cizici.readRenderTargetPixels(solukHedefi, 0, 0, en, boy, soluk);
+      for (const ag of soluklar) ag.visible = false;
+    }
+    for (const { ag, renk, ince } of aglar) {
+      if (renk !== undefined) continue;
       ag.visible = true;
       ag.layers.set(LEVHA_KATMANI);
-      ag.material = renkMalzemesi;
+      ag.material = ince ? malzeme('renk:ince', () => renkMalzemesiKur({ genislet })) : renkMalzemesi;
     }
     // Alanlar kemiklerden sonra çizilir (eşit derinlikte önde kalsınlar diye).
     for (const { ag, renk } of alanlar) {
@@ -330,15 +399,16 @@ function levhaCiz(cizici, sahne, aglar, yon, kadrajDisi, noktalar, geriYukle) {
     cizici.render(sahne, kamera);
     const renk = new Uint8Array(en * boy * 4);
     cizici.readRenderTargetPixels(renkHedefi, 0, 0, en, boy, renk);
-    for (const { ag, kimlik, renk: alanRengi } of aglar) {
+    if (soluk) solukBirlestir(renk, soluk, SOLUK_ORTUCULUK);
+    for (const { ag, kimlik, renk: alanRengi, ince } of aglar) {
       const alan = alanRengi !== undefined;
-      ag.material = malzeme(`kimlik:${kimlik}:${alan ? 1 : 0}`, () => kimlikMalzemesi(kimlik, alan ? ALAN_KAYMASI : 0));
+      ag.material = malzeme(`kimlik:${kimlik}:${alan ? 1 : 0}:${ince ? 1 : 0}`, () => kimlikMalzemesi(kimlik, alan ? ALAN_KAYMASI : 0, ince ? genislet : 0));
     }
     cizici.setRenderTarget(kimlikHedefi);
     cizici.render(sahne, kamera);
     const kimlik = new Uint8Array(en * boy * 4);
     cizici.readRenderTargetPixels(kimlikHedefi, 0, 0, en, boy, kimlik);
-    return { en, boy, renk, kimlik, yerler };
+    return { en, boy, renk, kimlik, yerler, soluk: soluk !== null };
   } finally {
     cizici.setRenderTarget(eskiHedef);
     cizici.setClearColor(eskiRenk, eskiAlfa);
@@ -346,6 +416,7 @@ function levhaCiz(cizici, sahne, aglar, yon, kadrajDisi, noktalar, geriYukle) {
     cizici.autoClear = eskiTemizle;
     renkHedefi.dispose();
     kimlikHedefi.dispose();
+    solukHedefi?.dispose();
     renkMalzemesi.dispose();
     for (const m of malzemeler.values()) m.dispose();
     for (const e of eskiAlanlar) {
@@ -363,14 +434,15 @@ function levhaCiz(cizici, sahne, aglar, yon, kadrajDisi, noktalar, geriYukle) {
  * yapıların bölgelerini ve etiket çapalarını bulur. İşaret noktalarının çevresine disk basılır
  * (çevre çizgisinden sonra: diskler levhada çizgiyle görünmez) ve çapaları noktanın kendisidir.
  * @param {LevhaTanimi} levha
- * @param {{ en: number, boy: number, renk: Uint8Array, kimlik: Uint8Array, yerler: NoktaYeri[] }} ham
+ * @param {{ en: number, boy: number, renk: Uint8Array, kimlik: Uint8Array, yerler: NoktaYeri[], soluk: boolean }} ham
  * @param {LevhaYapisi[]} yapilar
  * @param {LevhaNoktasi[]} noktalar ham.yerler ile aynı sırada
  * @returns {Cizim | null}
  */
 function cizimKur(levha, ham, yapilar, noktalar) {
   const tam = kimlikHaritasi(ham.kimlik, ham.en, ham.boy);
-  const kutu = doluKutu(tam, ham.en, ham.boy, Math.round(Math.max(ham.en, ham.boy) * 0.012));
+  // Soluk bağlam varsa levha onunla birlikte kesilir (kemiklerin uçları yapılardan dışarı taşar).
+  const kutu = doluKutu(ham.soluk ? doluHarita(ham.renk, ham.en, ham.boy) : tam, ham.en, ham.boy, Math.round(Math.max(ham.en, ham.boy) * 0.012));
   if (!kutu) return null;
   const en = kutu[2] - kutu[0] + 1;
   const boy = kutu[3] - kutu[1] + 1;
@@ -382,6 +454,11 @@ function cizimKur(levha, ham, yapilar, noktalar) {
   const uzun = Math.max(en, boy);
   const esik = { enAzPiksel: Math.round((uzun / 50) ** 2), enAzDerinlik: Math.max(3, Math.round(uzun / 230)) };
   const alanEsigi = { enAzPiksel: Math.round((uzun / 75) ** 2), enAzDerinlik: Math.max(2, Math.round(uzun / 320)) };
+  // İnce yapılar (damar, sinir) şişirilse de dardır: yeterince uzun görünmeleri (1400 piksellik
+  // levhada 6 piksel genişlikte yaklaşık 40 piksel) ve iki piksel içeride bir noktaları olması
+  // yeter; dokunmak için yanlarına dokunmak da sayılır (DOKUNMA_PAYI). Kısa dallar da böylece
+  // sorulabilir; hangilerinin sorulacağını levhanın listesi seçer.
+  const inceEsik = { enAzPiksel: Math.round((uzun / 90) ** 2), enAzDerinlik: 2 };
   const yaricap = Math.max(6, Math.round(uzun * DISK_ORANI));
   /** @type {{ kimlik: number, x: number, y: number, zemin: Set<number> }[]} */
   const diskler = [];
@@ -404,7 +481,7 @@ function cizimKur(levha, ham, yapilar, noktalar) {
     if (y.nokta) {
       if (b) b.capa = [Math.min(en - 1, Math.floor(y.nokta[0])), Math.min(boy - 1, Math.floor(y.nokta[1]))];
       y.gorunur = y.istenen && Boolean(b && b.piksel >= enAzDisk);
-    } else y.gorunur = y.istenen && Boolean(b && gorunurBolge(b, y.tur ? alanEsigi : esik));
+    } else y.gorunur = y.istenen && Boolean(b && gorunurBolge(b, y.tur ? alanEsigi : y.ince ? inceEsik : esik));
   }
   const taban = /** @type {HTMLCanvasElement} */ (document.createElement('canvas'));
   taban.width = en;
@@ -418,7 +495,7 @@ function cizimKur(levha, ham, yapilar, noktalar) {
 /**
  * @param {{ kap: HTMLElement, m: Ceviri, dosya: LevhaDosyasi, dil: 'tr' | 'en',
  *   cizici: any, sahne: any, geriYukle: () => void,
- *   sahneHazirla: (sahne: string, secenek: { gizli: string[], kadrajDisi: string[], yalniz: string[], tur: LevhaTuru | null }) => Promise<LevhaSahnesi | null>,
+ *   sahneHazirla: (sahne: string, secenek: { gizli: string[], kadrajDisi: string[], yalniz: string[], katmanlar: string[], tur: LevhaTuru | null }) => Promise<LevhaSahnesi | null>,
  *   ad: (yapi: string) => { metin: string, dil: string } | null,
  *   kartAdresi: (yapi: string) => string,
  *   depoOku: (anahtar: string, varsayilan: any) => any, depoYaz: (anahtar: string, deger: any) => void,
@@ -524,7 +601,7 @@ export function levhaEkraniKur(g) {
     doldur(lejant);
     durumYaz(m('modelIniyor'));
     try {
-      const s = await g.sahneHazirla(l.sahne, { gizli: l.gizli ?? [], kadrajDisi: l.kadrajDisi ?? [], yalniz: l.yalniz ?? [], tur: l.tur ?? null });
+      const s = await g.sahneHazirla(l.sahne, { gizli: l.gizli ?? [], kadrajDisi: l.kadrajDisi ?? [], yalniz: l.yalniz ?? [], katmanlar: l.katmanlar ?? [], tur: l.tur ?? null });
       if (b !== belirtec) return;
       if (!s) throw new Error(`${l.id}: sahne kurulamadı (${l.sahne})`);
       durumYaz(m('ciziliyor'));
@@ -535,7 +612,7 @@ export function levhaEkraniKur(g) {
         setTimeout(tamam, 150);
       });
       if (b !== belirtec) return;
-      const kadrajDisi = new Set([...s.kadrajDisi].map((ad) => s.aglar.get(ad)).filter(Boolean));
+      const kadrajDisi = new Set([...s.kadrajDisi].map((ad) => s.aglar.get(ad) ?? s.soluklar?.get(ad)).filter(Boolean));
       /** @type {CizilenAg[]} */
       let aglar;
       /** @type {LevhaYapisi[]} */
@@ -554,23 +631,24 @@ export function levhaEkraniKur(g) {
             const zemin = new Set(o.nokta.zemin.map((ad) => agKimligi.get(ad) ?? 0).filter((k) => k > 0));
             noktalar.push({ kimlik: i + 1, konum: o.nokta.konum, normal: o.nokta.normal, zemin });
           }
-          return { kimlik: i + 1, ad: o.ad, dil: o.dil, kart: o.kart, tur: o.tur ?? null, nokta: null, istenen: true, bolge: null, gorunur: false };
+          return { kimlik: i + 1, ad: o.ad, dil: o.dil, kart: o.kart, tur: o.tur ?? null, nokta: null, istenen: true, bolge: null, gorunur: false, ince: false };
         });
       } else {
         // Bütün adaylar dokununca tanınır; levhanın listesi yalnız etiketlenenleri ve sorulanları sınırlar.
         const etiketli = etiketlenecekler(s.adaylar);
         const liste = l.yapilar ? new Set(l.yapilar) : null;
         const kimlikler = agKimlikleri([...s.aglar.keys()], etiketli);
-        aglar = [...kimlikler].map(([ad, kimlik]) => ({ ag: s.aglar.get(ad), kimlik }));
+        const inceAglar = new Set(s.adaylar.filter((a) => INCE_TURLER.has(a.tur)).flatMap((a) => a.aglar));
+        aglar = [...kimlikler].map(([ad, kimlik]) => ({ ag: s.aglar.get(ad), kimlik, ince: inceAglar.has(ad) }));
         yapilar = etiketli.map((a, i) => {
           const ad = g.ad(a.kimlik);
           return {
             kimlik: i + 1, ad: ad?.metin ?? a.kimlik, dil: ad?.dil ?? 'la', kart: g.kartAdresi(a.kimlik), tur: null, nokta: null,
-            istenen: !liste || liste.has(a.kimlik), bolge: null, gorunur: false,
+            istenen: !liste || liste.has(a.kimlik), bolge: null, gorunur: false, ince: INCE_TURLER.has(a.tur),
           };
         });
       }
-      const ham = levhaCiz(g.cizici, g.sahne, aglar, l.yon, kadrajDisi, noktalar, g.geriYukle);
+      const ham = levhaCiz(g.cizici, g.sahne, aglar, [...(s.soluklar?.values() ?? [])], l.yon, kadrajDisi, noktalar, g.geriYukle);
       const c = cizimKur(l, ham, yapilar, noktalar);
       if (!c) throw new Error(`${l.id}: levhada çizilen yapı yok`);
       cizim = c;
@@ -775,7 +853,11 @@ export function levhaEkraniKur(g) {
     const y = Math.floor(((olay.clientY - r.top) / r.height) * cizim.boy);
     if (x < 0 || y < 0 || x >= cizim.en || y >= cizim.boy) return null;
     const k = cizim.harita[y * cizim.en + x];
-    return k > 0 && k <= cizim.yapilar.length ? k : null;
+    if (k > 0) return k <= cizim.yapilar.length ? k : null;
+    // Boşluğa (ya da soluk bağlama) dokunuldu: yakındaki ince yapı (damar, sinir) seçilir.
+    const c = cizim;
+    const pay = Math.max(1, Math.round((DOKUNMA_PAYI * c.en) / r.width));
+    return yakinYapi(c.harita, c.en, c.boy, x, y, pay, (kk) => kk <= c.yapilar.length && c.yapilar[kk - 1].ince);
   }
 
   /** @param {number | null} kimlik */

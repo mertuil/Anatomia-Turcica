@@ -746,6 +746,49 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
     - **Şimdi.** Bölüm olmayan adayları kapsayan yapı, bütün ağları o adaylarda kalıyorsa yine etiketlenmez: quadriceps femoris yerine dört kası etiketlenir. Onlarda olmayan kendi ağı da varsa yapı da etiketlenir (`site/js/levha.js`, `etiketlenecekler`). Bir ağ birden çok yapıdaysa en az ağlı yapının olur (248): ligamentum inguinale'nin ağı bağın, öbür ağlar kasın kimliğini alır.
     - **Etki.** Önceki 39 levhada etiket seçkisi iki kuralla da hesaplandı; hiçbiri değişmedi. Gövde levhalarında seçkiye yalnız m. obliquus externus abdominis eklendi. Kuralın sınaması eklendi (`sinama/levha.test.mjs`).
 
+### 8 Aralık 2026, levhalar: damarlar ve sinirler
+
+281. **Damar ve sinir levhalarının çizimi** (269).
+    - **Soluk kemikler.** Damar ve sinir sahnesinde iskelet saydamdır (3B görünümde yüzde 30). Levhada da kemikler soluk çizilir: ayrı bir geçişte çizilir ve levhanın boş yerlerine yüzde 35 örtücülükle konur (`site/js/levha.js`, `solukBirlestir`). Soluk kemikler damarları ve sinirleri örtmez, dokununca seçilmez ve sorulmaz. Levhanın çerçevesine ve kesimine girerler. Bu yalnız saydam sistemi olan sahnede, bugün yalnız damar ve sinir sahnesinde olur; önceki levhalar değişmedi.
+    - **Alt katman süzgeci.** Levha tanımına `katmanlar` alanı eklendi (`sema/levhalar.schema.json`). Alan verilirse sahnenin opak sistemlerinden yalnız bu alt katmanlar çizilir: `dolasim/arter`, `dolasim/ven` ya da `sinir/sinir`. Böylece aynı sahneden arter, ven ve sinir levhaları ayrı çizilir. `yalniz` alanı bu iş için uygun değildi. Arterin dalları ayrı yapı olduğu için (109) `yalniz` alanına a. axillaris yazılınca yalnız a. axillaris çizilir.
+    - **İnce yapılar.** Damarlar ve sinirler 1400 piksellik levhada birkaç piksel kalınlığındadır. Levhada ağları yüzeylerine dik olarak, levhanın uzun kenarının 1/700'ü kadar kalınlaştırılır; 1400 pikselde bu iki yana yaklaşık 2 pikseldir. Böylece kenar çizgileri okunur. İnce yapıların görünürlük eşiği ayrıdır. Yapı en az (uzun kenar / 90)² piksel kaplamalıdır; 1400 pikselde bu 242 pikseldir, 6 piksel genişlikte yaklaşık 40 piksel boy eder. Bir noktası da sınırdan en az 2 piksel içeride olmalıdır. Kısa dallar da böylece sorulabilir (n. axillaris, a. circumflexa scapulae). Hangilerinin sorulacağını levhanın listesi seçer (282).
+    - **Dokunma payı.** İnce yapıya tam dokunmak zordur. Boşluğa dokununca ekranda 10 CSS piksel içindeki en yakın ince yapı seçilir (`yakinYapi`). Kemik ve kas gibi öbür yapılarda bu pay yoktur.
+    - **Doğrulayıcı.** Veri doğrulaması levhanın yapılarını artık sayfadaki kuralla bulur (`kapsananAglar`). Arter, ven ve sinirin dalları ayrı yapıdır: gövdeyle birlikte gizlenmez ve gövdenin ağlarına katılmaz. Doğrulayıcı önceden dalları gövdeye katıyordu. Bu yüzden a. axillaris'i "ayrı etiketlenmez" sayıyordu. N. ischiadicus gizlenince ayak sinirlerini de gizli sayıyordu. `katmanlar` alanı da denetlenir: alt katman var olmalı ve sahnede çizilmelidir. Listedeki yapı da süzgeçten geçmelidir. Önceki levhaların denetimi değişmedi.
+    - **Sınama.** Yeni yardımcıların sınamaları eklendi (`sinama/levha.test.mjs`).
+    - **Yükleme.** Levha kodu ilk açılışta inmez. Açılışta inen ana koda (`site/js/ana.js`) 638 bayt eklendi; ilk açılış 3,16 MB'tır (sınır 5 MB).
+282. **Damar ve sinir levhaları** (269). Kol ve bacak bölümlerine 18 levha eklendi; levha sayısı 50'den 68'e çıktı.
+    - **Kol.** Arterler, venler ve sinirler önden ve arkadan çizilir (6 levha; `bolge/ust-ekstremite/damar-sinir/sag`).
+    - **Bacak.** Aynı altı levha (`bolge/alt-ekstremite/damar-sinir/sag`). Bel omurları (T12-L5) bacak sahnesinde bağlam olarak durur, ama levhayı yukarı doğru boşuna büyütüyorlardı. Bu yüzden levhada çizilmezler (`gizli`). Sacrum ve coccyx kalır.
+    - **Ayak.** Arterler, venler ve sinirler üstten ve alttan çizilir (6 levha; `bolge/ayak/damar-sinir/sag`). Bütün bacak levhasında ayak kısa göründüğü için a. dorsalis pedis ve taban damarları orada sorulamıyordu. Ayak kemikleri levhasındaki gibi tibia ve fibula çizilmez. Alt bölgesi yazılmamış uzun yapılar da ayak sahnesine girer: ven levhasında v. saphena magna, sinir levhasında n. ischiadicus. Üstten ve alttan bakışta bacaktan inen uzun bir çizgi olarak ayağın üstüne düşecekleri için bunlar da çizilmez.
+    - **Yüze göre listeler.** Soluk kemikler hiçbir şeyi örtmez. Bu yüzden önden ve arkadan bakışta aynı damarlar görünür; kas levhalarındaki gibi görünürlük yüzleri ayırmaz. Listeler bu yüzden yüze göre kuruldu. Her dal, seyrettiği yüzün bakışında sorulur.
+        - Önden: koltuk altı, ön bölmeler, avuç içi, uyluğun ön ve iç yüzü, ayak sırtı.
+        - Arkadan: kürek bölgesi, arka bölmeler, el sırtı, kalça, diz arkası, baldır.
+    - **İki bakışta da sorulanlar.** Ana gövdeler iki bakışta da sorulur. Kolda bunlar şöyledir:
+        - Arterler: a. axillaris, a. brachialis, a. radialis ve a. ulnaris.
+        - Venler: v. axillaris, vv. brachiales, vv. radiales, vv. ulnares, v. cephalica ve v. basilica.
+        - Sinirler: plexus brachialis'in beş uç dalı.
+
+      Bacakta bunlar şöyledir:
+        - Arterler: a. femoralis, a. profunda femoris, a. poplitea ve bacağın üç arteri.
+        - Venler: bu arterlerin venleri, v. saphena magna ve v. saphena parva.
+        - Sinirler: n. femoralis, n. obturatorius, n. ischiadicus, n. tibialis ve n. fibularis communis.
+
+      Bir kemiğin çevresini dolanan ya da bir yüzden öbürüne geçen dallar da iki bakışta sorulur. A. profunda brachii, a. media genus dışındaki diz arterleri ve r. profundus n. radialis bunlara örnektir. Taban dalları bütün bacak levhalarında sorulmaz; ayak levhasında sorulur.
+    - **Sayılar.** Etiketlenen yapılar (önden ya da üstten / arkadan ya da alttan):
+
+      | Bölge | Arterler | Venler | Sinirler |
+      |---|---|---|---|
+      | Kol | 18 / 16 | 15 / 10 | 25 / 17 |
+      | Bacak | 18 / 15 | 14 / 13 | 18 / 12 |
+      | Ayak | 7 / 11 | 4 / 6 | 4 / 6 |
+
+      Listedeki her yapı levhasında görünür.
+    - **Listede olmayanlar.** Görünürlük eşiğinin altında kalan kısa gövde ve dallar listede yok: a. thoracoacromialis'in gövdesi, a. subscapularis, a. interossea communis, rete dorsale carpi, plexus brachialis'in pars infraclavicularis'i, n. axillaris'in ve n. ulnaris'in kas dalları. Bunlar dokununca adlarıyla tanınır.
+    - **Adlar.** Kol ve bacakta "Arterler, önden", "Venler, arkadan", "Sinirler, önden" biçimindedir. Ayakta "Ayak arterleri, üstten", "Ayak sinirleri, alttan" biçimindedir. İngilizcesi "Arteries, anterior view", "Veins of the foot, plantar view" biçimindedir.
+    - **El.** El için ayrı damar ve sinir levhası eklenmedi; avuç içinin ve el sırtının damarları ve sinirleri kol levhalarında sorulur.
+    - **Kaynak.** Levhalar yalnız modelden ve kayıtlarımızdan çizilir; başka bir platformdan ya da atlastan görüntü ya da düzen alınmadı (261).
+    - **Denetim.** 18 levha yerelde masaüstü ve telefon genişliğinde çizildi. Keşfet, Bul ve Adlandır kipleri denendi. İnce yapıya yanından dokunma ve İngilizce adlar da denendi. Konsolda hata çıkmadı.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
@@ -915,3 +958,7 @@ Yeni levhalar kurulurken çıkan, sahibinin kararını bekleyen:
     - **Gövde kasları.** Katmanlar (önden ve arkadan üçer levha, bir de yandan levha), her levhanın yapı listesi ve adlar: "yüzeyel", "orta katman", "derin katman".
     - **Yandan bakışlar.** Femur ile tibia ve fibulanın yandan levhaları. Kemiğin kenarındaki ve iç malleolün eklem yüzündeki öğeler de soruluyor (279). Çıkarılması istenen öğe olursa levhaya özel bir dışarıda bırakma listesi eklenebilir.
     - **Pelvis tabanı.** Pelvis tabanı kasları için ayrı bir levha istenir mi?
+67. **Damar ve sinir levhaları** (281-282). Sahibi ekrana bakınca değişeni söyler (269).
+    - **Yüze göre listeler.** Dallar seyrettikleri yüzün bakışında, ana gövdeler iki bakışta soruluyor. Bunun yerine iki bakışta da görünen her yapı sorulsun mu?
+    - **Soluk kemikler.** Kemikler yüzde 35 örtücülükle çiziliyor. Daha belirgin ya da daha silik mi olsun?
+    - **Eklenebilecek levhalar.** El damarları ve sinirleri için avuç içinden ve el sırtından iki levha eklenebilir. Omuz ve koltuk altı için bir levha eklenebilir; plexus brachialis'in parçaları bütün kol levhasında görünmüyor. Diz arkası için bir levha eklenebilir. Gövdenin ve başın damarları ve sinirleri de eklenebilir.

@@ -63,11 +63,18 @@
           "enum": ["isaret", "yapisma"]
         },
         "yalniz": {
-          "description": "Levhada yalnız bu yapılar (altındakilerle birlikte) çizilir; sahnenin öbür yapıları çizilmez.",
+          "description": "Levhada yalnız bu yapılar, kapsadıkları kayıtlarla (bölümleri, grubun üyeleri) birlikte çizilir; sahnenin öbür yapıları çizilmez. Arter, ven ve sinirin dalları ayrı yapıdır, gövdeyle birlikte gelmez. Sahnede saydam olan sistem (damar ve sinir sahnesinde iskelet) soluk bağlam olarak yine çizilir.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
           "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        },
+        "katmanlar": {
+          "description": "Levhada çizilecek alt katmanlar, sistem/alt yazımıyla (dolasim/arter, dolasim/ven, sinir/sinir). Verilirse sahnenin opak sistemlerinden yalnız bu alt katmanların yapıları çizilir, etiketlenir ve sorulur; saydam sistem soluk bağlam olarak yine çizilir.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z]+/[a-z-]+$" }
         },
         "yapilar": {
           "description": "Etiketlenecek ve sorulacak yapıların kimlikleri; listedekilerden levhada yeterince görünenler etiketlenir. Verilmezse yeterince görünen bütün sorulabilir yapılar etiketlenir. Listede olmayan yapılar da dokununca adıyla tanınır.",
@@ -77,7 +84,7 @@
           "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
         },
         "gizli": {
-          "description": "Bu levhada çizilmeyen yapıların kimlikleri (altındakilerle birlikte): bakışı kapatan bağlam yapıları, örneğin ayak sırtını üstten kapatan bacak kemikleri.",
+          "description": "Bu levhada çizilmeyen yapıların kimlikleri, kapsadıkları kayıtlarla (bölümleri, grubun üyeleri) birlikte; arter, ven ve sinirin dalları ayrı yapıdır, gövdeyle gizlenmez. Bakışı kapatan ya da çerçeveyi gereksiz büyüten bağlam yapıları: ayak sırtını üstten kapatan bacak kemikleri, bacak levhasında bel omurları.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,

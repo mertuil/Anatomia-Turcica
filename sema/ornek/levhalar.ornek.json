@@ -28,6 +28,14 @@
           "kadrajDisi": ["radius", "ulna"]
         },
         {
+          "id": "ornek-katman",
+          "ad": { "tr": "Örnek alt katman levhası", "en": "Sample sublayer plate" },
+          "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
+          "yon": "on",
+          "katmanlar": ["dolasim/arter"],
+          "yapilar": ["arteria_axillaris", "arteria_brachialis", "arteria_radialis", "arteria_ulnaris"]
+        },
+        {
           "id": "ornek-isaret",
           "ad": { "tr": "Örnek işaret levhası", "en": "Sample landmark plate" },
           "tur": "isaret",

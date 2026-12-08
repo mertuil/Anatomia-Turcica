@@ -56,7 +56,7 @@ import { sahneMetniCoz } from '../site/js/adres.js';
 import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
 import { agKatmanlari, katmanlariKur } from '../site/js/katman.js';
 import { sahneKur } from '../site/js/sahneler.js';
-import { KART_BOLUMLERI, yapilariBirlestir } from '../site/js/veri.js';
+import { KART_BOLUMLERI, kapsananAglar, yapilariBirlestir } from '../site/js/veri.js';
 import { acilisDosyalari } from './acilis.mjs';
 import { ATLAS_ESLEME } from './atlas-kartlari.mjs';
 import { csvOku, glbJson } from './ortak.mjs';
@@ -602,8 +602,12 @@ export function tumDenetimler() {
 
     // 17. Levhalar (sahne yardımcıları quiz yoluyla ortaktır). Etiketlenebilirlik sayfadaki gibi
     // kurulur (ana.js, levhaSahnesi): yayındaki adlı kayıtlar, levhada çizilen ağlar ve
-    // etiketlenecekler() seçkisi.
+    // etiketlenecekler() seçkisi. Bir kaydın ağları da sayfadaki gibi bulunur (kapsananAglar):
+    // arter, ven ve sinirin dalları ayrı yapıdır, gövdenin ağlarına katılmaz.
     const yayinda = yapilariBirlestir(yapilar, dosya.adlar, kartlar).filter((y) => y.adYayinda === true);
+    /** Kaydın levhadaki ağları (sayfadaki gibi). @param {any} y @returns {string[]} */
+    const kapsanan = (y) => kapsananAglar(y, cocuk);
+    const altKatmanlar = new Set(sahneVerisi.katmanlar.flatMap((k) => k.altlar.map((a) => a.id)));
     const levhaBolumu = new Set();
     const levhaKimlik = new Set();
     for (const b of dosya.levhalar?.bolumler ?? []) {
@@ -623,23 +627,38 @@ export function tumDenetimler() {
           const k = sahneVerisi.agKatmani.get(ag);
           return !!k && kurulum.durum.acik.has(k.sistem) && !kurulum.durum.altKapali.has(k.alt) && (!kurulum.suzgec || kurulum.suzgec.has(ag));
         };
+        /** Saydam sistemin ağı: levhada soluk bağlamdır, dokunulmaz. @param {string} ag */
+        const soluk = (ag) => kurulum.durum.opaklik.has(/** @type {any} */ (sahneVerisi.agKatmani.get(ag)).sistem);
+        const katmanSuzgeci = l.katmanlar ? new Set(l.katmanlar) : null;
+        for (const k of l.katmanlar ?? []) {
+          if (!altKatmanlar.has(k)) hatalar.push(`${ad}: "${k}" alt katmanı yok`);
+          else if (![...(kurulum.suzgec ?? sahneVerisi.agKatmani.keys())].some((ag) => cizilir(ag) && !soluk(ag) && sahneVerisi.agKatmani.get(ag)?.alt === k)) {
+            hatalar.push(`${ad}: "${k}" alt katmanından bu sahnede çizilen yapı yok`);
+          }
+        }
+        /** Ağ levhanın alt katman süzgecinden geçiyor mu. @param {string} ag */
+        const katmanda = (ag) => !katmanSuzgeci || katmanSuzgeci.has(/** @type {any} */ (sahneVerisi.agKatmani.get(ag)).alt);
         /** @type {Set<string>} */
         const gizliAglar = new Set();
         for (const id of l.gizli ?? []) {
           const y = kayit.get(id);
           if (!y) hatalar.push(`${ad}: gizlenen "${id}" kaydı yok`);
-          else if (!aglari(y).some(cizilir)) hatalar.push(`${ad}: gizlenen "${id}" bu sahnede zaten çizilmiyor`);
-          else for (const a of aglari(y)) gizliAglar.add(a);
+          else if (!kapsanan(y).some(cizilir)) hatalar.push(`${ad}: gizlenen "${id}" bu sahnede zaten çizilmiyor`);
+          else for (const a of kapsanan(y)) gizliAglar.add(a);
         }
         for (const id of l.kadrajDisi ?? []) {
           const y = kayit.get(id);
           if (!y) hatalar.push(`${ad}: kadraj dışı "${id}" kaydı yok`);
-          else if (!aglari(y).some((a) => cizilir(a) && !gizliAglar.has(a))) hatalar.push(`${ad}: kadraj dışı "${id}" bu levhada çizilmiyor`);
+          else if (!kapsanan(y).some((a) => cizilir(a) && !gizliAglar.has(a) && (soluk(a) || katmanda(a)))) hatalar.push(`${ad}: kadraj dışı "${id}" bu levhada çizilmiyor`);
         }
+        // Yalnız çizilenler sahnenin dokunulan yapılarını sınırlar; soluk bağlam yine çizilir.
+        /** @type {Set<string> | null} */
+        const yalnizAglar = l.yalniz ? new Set() : null;
         for (const id of l.yalniz ?? []) {
           const y = kayit.get(id);
           if (!y) hatalar.push(`${ad}: yalnız çizilen "${id}" kaydı yok`);
-          else if (!aglari(y).some((a) => cizilir(a) && !gizliAglar.has(a))) hatalar.push(`${ad}: yalnız çizilen "${id}" bu levhada çizilmiyor`);
+          else if (!kapsanan(y).some((a) => cizilir(a) && !gizliAglar.has(a) && !soluk(a) && katmanda(a))) hatalar.push(`${ad}: yalnız çizilen "${id}" bu levhada çizilmiyor`);
+          else for (const a of kapsanan(y)) yalnizAglar?.add(a);
         }
         // İşaret ve yapışma levhası: çizilen kemiklerin sorulacak öğesi olmalı (sayfadaki seçkiyle aynı).
         const altKimlikler = (/** @type {string} */ id) => {
@@ -657,10 +676,10 @@ export function tumDenetimler() {
           const n = alanlar.filter((a) => !a.taslak && (a.tur === 'origo' || a.tur === 'insersiyo') && levhaKemikleri.has(a.kemik)).length;
           if (n < 4) hatalar.push(`${ad}: çizilen kemiklerde sorulacak kadar yapışma alanı yok (${n})`);
         }
-        const cizilen = (/** @type {string} */ ag) => cizilir(ag) && !gizliAglar.has(ag)
-          && !kurulum.durum.opaklik.has(/** @type {any} */ (sahneVerisi.agKatmani.get(ag)).sistem);
+        const cizilen = (/** @type {string} */ ag) => cizilir(ag) && !gizliAglar.has(ag) && !soluk(ag) && katmanda(ag)
+          && (!yalnizAglar || yalnizAglar.has(ag));
         const adaylar = yayinda.filter((y) => y.tur !== 'grup' && !quizDisi.has(y.id))
-          .map((y) => ({ kimlik: y.id, tur: y.tur, aglar: aglari(y).filter(cizilen) }))
+          .map((y) => ({ kimlik: y.id, tur: y.tur, aglar: kapsanan(y).filter(cizilen) }))
           .filter((a) => a.aglar.length > 0);
         const etiketlenebilir = new Set(etiketlenecekler(adaylar).map((a) => a.kimlik));
         for (const id of l.yapilar ?? []) {
@@ -668,8 +687,8 @@ export function tumDenetimler() {
           if (!y) hatalar.push(`${ad}: "${id}" kaydı yok`);
           else if (!y.ad) hatalar.push(`${ad}: "${id}" kaydının adı yayında değil (sorulamaz)`);
           else if (y.tur === 'grup' || y.agsiz || quizDisi.has(id)) hatalar.push(`${ad}: "${id}" sorulmaz (grup, ağsız ya da quiz dışı)`);
-          else if (!aglari(y).some(cizilir)) hatalar.push(`${ad}: "${id}" bu sahnede çizilmiyor`);
-          else if (gizliAglar.size && !aglari(y).some(cizilen)) hatalar.push(`${ad}: "${id}" levhada gizlenen yapıların içinde`);
+          else if (!kapsanan(y).some(cizilir)) hatalar.push(`${ad}: "${id}" bu sahnede çizilmiyor`);
+          else if (!kapsanan(y).some(cizilen)) hatalar.push(`${ad}: "${id}" levhada çizilmiyor (gizlenen, soluk ya da süzülen yapılarda)`);
           else if (!etiketlenebilir.has(id)) hatalar.push(`${ad}: "${id}" levhada ayrı etiketlenmez (kapsadığı yapılar etiketlenir)`);
         }
       }

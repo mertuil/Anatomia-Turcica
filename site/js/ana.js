@@ -354,15 +354,17 @@ async function basla() {
 
   /**
    * Levhanın sahnesi: gereken modeller iner (inemezse hata atılır); çizilecek ağlar ve sorulabilir
-   * yapılar döner. Gezintideki katman durumuna, gizlenenlere ve seçime dokunmaz. Saydam çizilen
-   * bağlam sistemi (damar ve sinir sahnesindeki iskelet) ve levhada gizlenen yapılar (ayak
-   * sırtını üstten kapatan bacak kemikleri) levhaya girmez.
+   * yapılar döner. Gezintideki katman durumuna, gizlenenlere ve seçime dokunmaz. Levhada
+   * gizlenen yapılar (ayak sırtını üstten kapatan bacak kemikleri) levhaya girmez. Sahnede saydam
+   * çizilen sistemin ağları (damar ve sinir sahnesindeki iskelet) ayrı döner: levhada soluk bağlam
+   * olarak, öbür yapıların arkasında çizilir; dokunulmaz, sorulmaz ve `yalniz` onları sınırlamaz.
    * İşaret ve yapışma levhasında yapılar etiketlenmez; onların yerine çizilen kemiklerin
    * işaretleri ya da yapışma alanları öğe olarak döner (levhaIsaretleri, levhaAlanlari).
    * @param {string} metin Sahnenin adresteki yazımı ("bolge/el/kemik/sag")
-   * @param {{ gizli: string[], kadrajDisi: string[], yalniz: string[], tur: import('./levha-arayuz.js').LevhaTuru | null }} secenek
+   * @param {{ gizli: string[], kadrajDisi: string[], yalniz: string[], katmanlar: string[], tur: import('./levha-arayuz.js').LevhaTuru | null }} secenek
    *   gizli: bu levhada çizilmeyen yapılar; kadrajDisi: çizilen ama çerçeveyi belirlemeyen yapılar;
-   *   yalniz: boş değilse yalnız bu yapılar çizilir (kimlikleriyle); tur: levhanın türü (yoksa yapı levhası)
+   *   yalniz: boş değilse yalnız bu yapılar çizilir (kimlikleriyle); katmanlar: boş değilse yalnız bu alt
+   *   katmanların ağları çizilir ("dolasim/arter"); tur: levhanın türü (yoksa yapı levhası)
    * @returns {Promise<import('./levha-arayuz.js').LevhaSahnesi | null>}
    */
   async function levhaSahnesi(metin, secenek) {
@@ -378,33 +380,36 @@ async function basla() {
     }));
     const gizliAglar = yapilarinAglari(secenek.gizli);
     const yalnizAglar = secenek.yalniz.length ? yapilarinAglari(secenek.yalniz) : null;
+    const katmanSuzgeci = secenek.katmanlar.length ? new Set(secenek.katmanlar) : null;
     /** @type {Map<string, any>} */
     const aglar = new Map();
+    /** Saydam sistemin ağları: levhada soluk bağlam. @type {Map<string, any>} */
+    const soluklar = new Map();
     /** Çizime giren model dosyaları: levhanın altındaki atıf satırı için. @type {string[]} */
     const modeller = [];
     for (const [modelAdi, model] of gorunum.modeller) {
       // Ticari olmayan lisanslı model (böbrek) levhaya çizilmez: levha görüntüsü tek lisansla
       // (CC BY-SA 4.0) paylaşılabilsin (LISANSLAR.md, 3. bölüm).
       if (modelAdi.endsWith('-nc')) continue;
-      const once = aglar.size;
+      const once = aglar.size + soluklar.size;
       for (const [ad, ag] of model.aglar) {
-        if (kapali.has(ad) || gizliAglar.has(ad) || (yalnizAglar && !yalnizAglar.has(ad)) || (kurulum.suzgec && !kurulum.suzgec.has(ad))) continue;
-        const sistem = agKatmani.get(ad)?.sistem;
-        if (sistem && kurulum.durum.opaklik.has(sistem)) continue;
-        aglar.set(ad, ag);
+        if (kapali.has(ad) || gizliAglar.has(ad) || (kurulum.suzgec && !kurulum.suzgec.has(ad))) continue;
+        const katman = agKatmani.get(ad);
+        if (katman && kurulum.durum.opaklik.has(katman.sistem)) soluklar.set(ad, ag);
+        else if ((!yalnizAglar || yalnizAglar.has(ad)) && (!katmanSuzgeci || (katman && katmanSuzgeci.has(katman.alt)))) aglar.set(ad, ag);
       }
-      if (aglar.size > once) modeller.push(modelAdi);
+      if (aglar.size + soluklar.size > once) modeller.push(modelAdi);
     }
     const cizilen = new Set(aglar.keys());
-    const kadrajDisi = new Set([...yapilarinAglari(secenek.kadrajDisi)].filter((a) => cizilen.has(a)));
-    if (secenek.tur === 'isaret') return { aglar, adaylar: [], kadrajDisi, modeller, ogeler: await levhaIsaretleri(secenek.yalniz, cizilen) };
+    const kadrajDisi = new Set([...yapilarinAglari(secenek.kadrajDisi)].filter((a) => cizilen.has(a) || soluklar.has(a)));
+    if (secenek.tur === 'isaret') return { aglar, soluklar, adaylar: [], kadrajDisi, modeller, ogeler: await levhaIsaretleri(secenek.yalniz, cizilen) };
     if (secenek.tur === 'yapisma') {
       const ogeler = await levhaAlanlari(secenek.yalniz, cizilen);
-      return { aglar, adaylar: [], kadrajDisi, modeller: [...modeller, AYAR.yapisma.model], ogeler };
+      return { aglar, soluklar, adaylar: [], kadrajDisi, modeller: [...modeller, AYAR.yapisma.model], ogeler };
     }
     const adaylar = quizAdaylari(dizin.gorunur, dizin.cocuklar, cizilen, quizDisi)
       .map((y) => ({ kimlik: y.id, tur: y.tur, aglar: kapsananAglar(y, dizin.cocuklar).filter((a) => cizilen.has(a)) }));
-    return { aglar, adaylar, kadrajDisi, modeller };
+    return { aglar, soluklar, adaylar, kadrajDisi, modeller };
   }
 
   /**
