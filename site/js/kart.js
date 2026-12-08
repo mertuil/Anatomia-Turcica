@@ -32,7 +32,8 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  *   yapi: Yapi, taraf: 'sag' | 'sol' | null, terimDili: TerimDili, arayuzDili: 'tr' | 'en', t: Ceviri,
  *   taslak: boolean, kimlikten: Map<string, Yapi>, altYapilar?: Yapi[], uyeSayisi: number, gizli: boolean, daraltilmis: boolean,
  *   hataAdresi: string | null, yapisma?: YapismaBolumu | null, isaret?: IsaretBolumu | null,
- *   tablolar?: KartTablolari, atlasKart?: AtlasKarti | null, goruntuAdresi?: string | null,
+ *   tablolar?: KartTablolari, kartDurumu?: 'hazir' | 'iniyor' | 'hata', atlasKart?: AtlasKarti | null,
+ *   goruntuAdresi?: string | null,
  *   olay: { kapat: () => void, odakla: () => void, izole: () => void, gizle: () => void,
  *           karsilastir: () => void, yapiSec: (yapi: Yapi) => void, daralt: () => void,
  *           isaretSec?: (id: string) => void }
@@ -43,6 +44,8 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  *   yapisma: kas yapışma alanları bölümü; null ise bölüm yok
  *   isaret: kemik işaretleri bölümü; null ise bölüm yok
  *   tablolar: kart dosyasının kas terimleri ve sinir tablosu (kas kartları için)
+ *   kartDurumu: kart dosyası ilk gerektiğinde iner (245. karar); inene kadar 'iniyor', inemezse
+ *     'hata'. İkisinde de kartın içeriği yerine kısa bir not çıkar. Verilmezse 'hazir'.
  *   atlasKart: Baş-Boyun Anatomi Atlası'ndan gelen kart (gösterilebilecekse; ana.js süzer)
  *   goruntuAdresi: yapının etiketli kesit görüntüsü varsa görüntüleme ekranının adresi (6. faz)
  */
@@ -400,7 +403,11 @@ export function kartOlustur(g) {
   if (yapi.model?.dosya === 'genital-hra') govde.append(el('p', { sinif: 'kartModelNot' }, t('kart.baskaBeden')));
   // Kartın içeriği (kasın bilgileri ve kart metni): yalnız onaylıysa (ya da taslak görünümünde).
   // Taslak rozeti içeriğin ilk bölümünün üstünde durur.
-  const kart = kartGorunur(yapi, g.taslak) ? yapi.kart ?? null : null;
+  const kartDurumu = g.kartDurumu ?? 'hazir';
+  if (kartDurumu !== 'hazir') {
+    govde.append(el('p', { sinif: 'soluk kucuk kartIniyor', role: 'status' }, t(kartDurumu === 'iniyor' ? 'kart.iniyor' : 'kart.inemedi')));
+  }
+  const kart = kartDurumu === 'hazir' && kartGorunur(yapi, g.taslak) ? yapi.kart ?? null : null;
   let rozet = !!kart && !kart.dogrulandi;
   const taslakRozeti = () => {
     if (rozet) govde.append(el('p', { sinif: 'rozet rozetTaslak tekSatir' }, t('kart.taslak')));
@@ -430,7 +437,7 @@ export function kartOlustur(g) {
   }
   const atlas = g.atlasKart ?? null;
   if (atlas) govde.append(...atlasBolumleri(g, atlas));
-  if (!kart && !atlas && !grup) govde.append(el('p', { sinif: 'soluk kucuk' }, t('kart.metinYok')));
+  if (kartDurumu === 'hazir' && !kart && !atlas && !grup) govde.append(el('p', { sinif: 'soluk kucuk' }, t('kart.metinYok')));
 
   const kaynaklar = kart?.kaynak ?? [];
   if (kaynaklar.length) {

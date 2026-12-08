@@ -327,7 +327,7 @@ Kas kartlarının bilgileri (origo, insersiyo, sinir, hareket, klinik not ve kay
 
 3. **Denetle.** `npm run dogrula` (13. denetim) kartların kas kayıtlarında durduğuna, andıkları sinirlerin ve kodların tablolarda bulunduğuna, sinir bağlantılarının sinir kayıtlarına gittiğine ve kart dosyasının eşleme tablosuyla uyuştuğuna bakar. Simülatör dosyaları depoda olmadığı için kartların simülatörle aynı olduğu yalnız betik yeniden çalıştırılınca görülür: betik aynı girdilerle aynı dosyayı üretir.
 
-   Kas kartları ilk açılışta inen kart dosyasındadır (yaklaşık 0,1 MB). Kart metinleri çoğaldıkça ilk gerektiğinde inen ayrı bir dosyaya taşınır (169. karar).
+   Kart dosyası (kas kartları ve öbür kart metinleri; yaklaşık 0,3 MB) ilk açılış bütçesine sayılmaz: sayfa onu ilk kart açılınca ya da eklem hareketleri paneli ilk açılınca indirir (245. karar; `veri-hatti/dogrula.mjs`, `SONRADAN_INEN_VERI`). Yayın kopyasına yalnız onaylı kartlar, notları olmadan girer.
 
 ## Atlas kartları
 

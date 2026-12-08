@@ -28,7 +28,7 @@ import { Sahne } from './sahne.js';
 import { BOLGELER, bolgeCesitleri, bolgeDisi, bolgeTanimi, sahneKur } from './sahneler.js';
 import { sahnePaneliKur } from './sahneler-arayuz.js';
 import { cihazTercihiniIzle, gecerliTema, temaSec } from './tema.js';
-import { adinDili, atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
+import { adinDili, atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, kartlariBagla, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
 import { gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from './yapisma.js';
 import { YapismaGorunumu } from './yapisma-arayuz.js';
 
@@ -209,8 +209,37 @@ async function basla() {
   cihazTercihiniIzle((tema) => gorunum.temaYap(tema));
 
   const veriAdresi = (/** @type {string} */ dosya) => surumlu(varlikAdresi(AYAR.veriTabani, dosya));
-  const { temel, yapilar, tablolar } = await veriYukle({ yapilar: veriAdresi('yapilar.json'), adlar: veriAdresi('adlar.json'), kartlar: veriAdresi('kartlar.json') });
+  const { temel, yapilar } = await veriYukle({ yapilar: veriAdresi('yapilar.json'), adlar: veriAdresi('adlar.json') });
   const dizin = dizinKur(yapilar, taslak);
+  /**
+   * Kart dosyası (kart metinleri, kas kartları ve tabloları; 245. karar): açılışta inmez, ilk
+   * kart açılınca ya da eklem hareketleri paneli ilk açılınca iner. Gelince kartlar gösterilen
+   * kayıtlara eklenir ve açık kart yeniden çizilir. İnemezse kartta bir not çıkar; kart kapanıp
+   * yeniden açılınca ya da başka bir kart açılınca yeniden denenir.
+   * @type {import('./veri.js').KartTablolari | null}
+   */
+  let tablolar = null;
+  /** @type {Promise<import('./veri.js').KartTablolari> | null} */
+  let kartSozu = null;
+  /** Kart dosyası inemediğinde açık olan kartın kimliği (aynı kartta yeniden denenmez). */
+  let kartHatasi = /** @type {string | null} */ (null);
+  const kartlariIste = () => {
+    kartSozu ??= jsonIndir(veriAdresi(AYAR.kartlar)).then(
+      (dosya) => {
+        tablolar = kartlariBagla(dizin.gorunur, dosya, taslak);
+        kartHatasi = null;
+        panelCiz();
+        return tablolar;
+      },
+      (hata) => {
+        kartSozu = null;
+        kartHatasi = secim?.yapi.id ?? '';
+        panelCiz();
+        throw hata;
+      },
+    );
+    return kartSozu;
+  };
   const aramaVerisi = aramaDizini(dizin.gorunur);
   const quizDisi = new Set(AYAR.quizDisi);
   /**
@@ -551,7 +580,7 @@ async function basla() {
     const [{ hareketPaneliKur }, m] = await Promise.all([import('./hareket-arayuz.js'), aracMetinleri()]);
     return hareketPaneliKur({
       kap: hareketKabi, m, dil: arayuzDili, sahne, gorunum, taslak,
-      kasTerimleri: tablolar.kasTerimleri ?? { roller: {}, eklemler: {}, hareketler: {} },
+      kasTerimleri: (await kartlariIste()).kasTerimleri ?? { roller: {}, eklemler: {}, hareketler: {} },
       kayitlar: dizin.gorunur,
       yapiAdi: (yapi) => yapiAdi(yapi, terimDili),
       kimlikten: (id) => dizin.kimlikten.get(id),
@@ -1313,6 +1342,7 @@ async function basla() {
     isaretGuncelle();
     if (kip === 'quiz') return; // paneli quiz çizer
     if (!secim) {
+      kartHatasi = null; // kart kapanınca kart dosyası bir sonraki açılışta yeniden denenir
       panel.hidden = true;
       doldur(panel);
       return;
@@ -1348,6 +1378,7 @@ async function basla() {
       return;
     }
     const aglar = secimAglari();
+    if (!tablolar && !kartSozu && kartHatasi !== s.yapi.id) kartlariIste().catch((hata) => console.error(hata));
     doldur(
       panel,
       kartOlustur({
@@ -1367,7 +1398,8 @@ async function basla() {
         isaret: isaretKarti(s),
         atlasKart: atlasKartlari.get(s.yapi.id) ?? null,
         goruntuAdresi: goruntuAdresi(s.yapi, s.taraf),
-        tablolar,
+        tablolar: tablolar ?? undefined,
+        kartDurumu: tablolar ? 'hazir' : kartSozu ? 'iniyor' : 'hata',
         olay: {
           kapat: () => secimiKaldir(),
           odakla: () => {

@@ -69,6 +69,12 @@ export const AYAR = Object.freeze({
   goruntu: Object.freeze({ veri: 'goruntuleme.json', taban: 'goruntuleme/' }),
   /** Quiz yolunun dosyası (site/veri/ altında; quize ilk girilince iner). */
   quizYolu: 'quiz-yolu.json',
+  /**
+   * Kart dosyası: kart metinleri, kas kartlarının bilgileri ve tabloları (site/veri/ altında).
+   * Açılışta inmez; ilk kart açılınca ya da eklem hareketleri paneli ilk açılınca iner
+   * (belgeler/KARARLAR.md, 245).
+   */
+  kartlar: 'kartlar.json',
   /** Baş-Boyun Anatomi Atlası'ndan gelen kartlar (site/veri/ altında; açılıştan sonra iner). */
   atlasKartlari: 'atlas-kartlari.json',
   /** Bir quiz turundaki soru sayısı. */

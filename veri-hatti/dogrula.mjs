@@ -68,7 +68,7 @@ const oku = (/** @type {string} */ yol) => JSON.parse(readFileSync(path.join(kok
 export const VERI_DOSYALARI = /** @type {const} */ ([
   { ad: 'yapilar', yol: YAPI_DOSYASI, sema: 'sema/yapilar.schema.json', ornek: 'sema/ornek/yapilar.ornek.json' },
   { ad: 'adlar', yol: 'site/veri/adlar.json', sema: 'sema/adlar.schema.json', ornek: 'sema/ornek/adlar.ornek.json' },
-  { ad: 'kartlar', yol: 'site/veri/kartlar.json', sema: 'sema/kartlar.schema.json', ornek: 'sema/ornek/kartlar.ornek.json' },
+  { ad: 'kartlar', yol: `site/veri/${AYAR.kartlar}`, sema: 'sema/kartlar.schema.json', ornek: 'sema/ornek/kartlar.ornek.json' },
   { ad: 'yapisma', yol: YAPISMA_DOSYASI, sema: 'sema/yapisma.schema.json', ornek: 'sema/ornek/yapisma.ornek.json' },
   { ad: 'isaretler', yol: ISARET_DOSYASI, sema: 'sema/isaretler.schema.json', ornek: 'sema/ornek/isaretler.ornek.json' },
   { ad: 'quizYolu', yol: `site/veri/${AYAR.quizYolu}`, sema: 'sema/quiz-yolu.schema.json', ornek: 'sema/ornek/quiz-yolu.ornek.json' },
@@ -78,7 +78,7 @@ export const VERI_DOSYALARI = /** @type {const} */ ([
 ]);
 
 /** İlk açılışta inmeyen veri dosyaları (site/ klasörüne göre): ilk gerektiğinde indirilir. */
-export const SONRADAN_INEN_VERI = [`veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`, `veri/${AYAR.atlasKartlari}`, `veri/${AYAR.goruntu.veri}`];
+export const SONRADAN_INEN_VERI = [`veri/${AYAR.kartlar}`, `veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`, `veri/${AYAR.atlasKartlari}`, `veri/${AYAR.goruntu.veri}`];
 
 /** Görüntüleme hacimlerinin sınırları (bayt): tek dosya ve bütün görüntüler (6. faz; belgeler/YAYIN.md). */
 export const GORUNTU_DOSYA_SINIRI = 25e6;

@@ -1,6 +1,6 @@
 # Veri şeması
 
-Sayfanın verisi `site/veri/` altında altı dosyada durur. Ayrımın nedeni lisanstır: lisans sınırı dosya sınırıdır (`KARARLAR.md`, 36. karar). Son üç dosya (kas yapışma alanları, kemik işaretleri ve quiz yolu) ilk açılışta inmez, ilk gerektiğinde iner (154, 164 ve 188. kararlar).
+Sayfanın verisi `site/veri/` altında altı dosyada durur. Ayrımın nedeni lisanstır: lisans sınırı dosya sınırıdır (`KARARLAR.md`, 36. karar). Son üç dosya (kas yapışma alanları, kemik işaretleri ve quiz yolu) ilk açılışta inmez, ilk gerektiğinde iner (154, 164 ve 188. kararlar). Kart dosyası (`kartlar.json`) da ilk açılışta inmez: ilk kart açılınca ya da eklem hareketleri paneli ilk açılınca iner (245. karar).
 
 | Dosya | İçerik | Lisans | Şema |
 |---|---|---|---|
@@ -143,6 +143,8 @@ Endokrin sistemin alt katmanı yoktur. Tabloda olmayan bir tür, sisteminin "Di�
 ```json
 { "surum": 2, "haklar": "...", "kasTerimleri": {}, "sinirler": {}, "kartlar": [] }
 ```
+
+Dosya ilk açılışta inmez. Sayfa onu ilk kart açılınca ya da eklem hareketleri paneli ilk açılınca indirir ve kartları gösterilen kayıtlara ekler (`site/js/veri.js`, `kartlariBagla`; 245. karar). İnene kadar kartta "Kart metni yükleniyor…" notu durur. Arama, quiz ve liste kart dosyasına bakmaz.
 
 Metin bölümleri Baş-Boyun Anatomi Atlası'ndaki kartlarla aynıdır. Her bölüm `tr` ve isteğe bağlı `en` metni taşır; İngilizce arayüzde İngilizcesi yoksa Türkçesi görünür (27. karar). Kas kartlarında bunlara kasın bilgileri (`kas`) eklenir (158 ve 169. kararlar). Sürüm 2 kas bilgisini ve iki tabloyu getirdi.
 

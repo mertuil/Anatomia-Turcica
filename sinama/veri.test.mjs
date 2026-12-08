@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  adinDili, agTarafi, altAd, cocukDizini, dizinKur, esanlamlar, gorunurYapilar, kapsananAglar, kapsananYapilar, kartGorunur,
+  adinDili, agTarafi, altAd, cocukDizini, dizinKur, esanlamlar, gorunurYapilar, kapsananAglar, kapsananYapilar, kartGorunur, kartlariBagla,
   quizAdaylari, ustZinciri, yapiAdi, yapiAglari, yapilariBirlestir, yayinAdlari, yayinGorunumu, yayinKartlari, yayinYapilari,
 } from '../site/js/veri.js';
 import { ornekYapilar, yapi } from './ornekler.mjs';
@@ -407,6 +407,20 @@ test('yayinKartlari: yalnız onaylı kartlar, düzenleme notu olmadan', () => {
   assert.deepEqual(yayin.kartlar, [{ id: 'femur', kisaca: { tr: 'Onaylı metin.' }, kaynak, dogrulandi: true }]);
   assert.equal(kartlar.length, 2, 'girdi değişmez');
   assert.equal('kasTerimleri' in yayin || 'sinirler' in yayin, false, 'tablo yoksa eklenmez');
+});
+
+test('kartlariBagla: sonradan inen kartlar açılışta birleştirilmiş gibi bağlanır (245. karar)', () => {
+  const d = dosyalar();
+  const kasTerimleri = { roller: {}, eklemler: {}, hareketler: {} };
+  for (const taslak of [false, true]) {
+    const beklenen = dizinKur(yapilariBirlestir(d.temel, d.adDosyasi, d.kartlar), taslak);
+    const dizin = dizinKur(yapilariBirlestir(d.temel, d.adDosyasi), taslak);
+    assert.equal(dizin.gorunur.some((y) => y.kart), false, 'kartlar açılışta yok');
+    const tablolar = kartlariBagla(dizin.gorunur, { surum: 2, haklar: 'Örnek', kasTerimleri, kartlar: d.kartlar }, taslak);
+    assert.deepEqual(dizin.gorunur, beklenen.gorunur, taslak ? 'taslak görünümü' : 'yayın görünümü');
+    assert.deepEqual(tablolar, { kasTerimleri, sinirler: undefined });
+  }
+  assert.throws(() => kartlariBagla([], /** @type {any} */ ({ surum: 2 }), false), /Kart dosyası/);
 });
 
 test('yayinKartlari: kas terimleri ve sinir tablosu olduğu gibi kalır', () => {

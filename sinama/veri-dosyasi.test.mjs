@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
 import { ara, aramaDizini } from '../site/js/arama.js';
 import { ALT_KATMANLAR, ALT_KATMAN_AYRIKSILARI, agKatmanlari, gerekenModeller, ilkDurum, katmanlariKur } from '../site/js/katman.js';
-import { dizinKur, kapsananAglar, quizAdaylari, yapiAdi, yapilariBirlestir } from '../site/js/veri.js';
+import { dizinKur, kapsananAglar, kartlariBagla, quizAdaylari, yapiAdi, yapilariBirlestir } from '../site/js/veri.js';
 import { ILK_YUKLEME_SINIRI, dosyaListesi, ilkYukleme, tumDenetimler, veriOku } from '../veri-hatti/dogrula.mjs';
 import { semaDogrula } from '../veri-hatti/sema-dogrula.mjs';
 import { SUZULEN_DOSYALAR, yayinKopyasi } from '../veri-hatti/yayin-verisi.mjs';
@@ -32,6 +32,21 @@ test('ilk açılışta inen toplam veri 5 MB sınırının altında; yalnız ilk
   assert.deepEqual(modeller, AYAR.ilkModeller.map((ad) => `modeller/${modelDosyaAdi(ad, AYAR.ilkDuzey)}`).sort());
   assert.ok(dosyalar.some((d) => d.ad === 'veri/yapilar.json'));
   assert.ok(dosyalar.some((d) => d.ad === 'veri/adlar.json'));
+  assert.equal(dosyalar.some((d) => d.ad === `veri/${AYAR.kartlar}`), false, 'kart dosyası ilk gerektiğinde iner (245. karar)');
+});
+
+test('sonradan inen kart dosyası: kayıtlara bağlanan kartlar alan alan açılıştaki birleştirmeyle aynı', () => {
+  for (const taslak of [false, true]) {
+    const beklenen = dizinKur(yapilariBirlestir(temel, adDosyasi, kartDosyasi.kartlar), taslak);
+    const dizin = dizinKur(yapilariBirlestir(temel, adDosyasi), taslak);
+    const tablolar = kartlariBagla(dizin.gorunur, kartDosyasi, taslak);
+    assert.equal(dizin.gorunur.length, beklenen.gorunur.length);
+    for (let i = 0; i < dizin.gorunur.length; i++) assert.deepEqual(dizin.gorunur[i], beklenen.gorunur[i], dizin.gorunur[i].id);
+    assert.deepEqual(tablolar, { kasTerimleri: kartDosyasi.kasTerimleri, sinirler: kartDosyasi.sinirler });
+    const kartli = dizin.gorunur.filter((y) => y.kart);
+    if (taslak) assert.equal(kartli.length, kartDosyasi.kartlar.length, 'taslak görünümünde her kart bağlanır');
+    else assert.ok(kartli.every((y) => y.kart?.dogrulandi === true && !('not' in /** @type {object} */ (y.kart))), 'yayında yalnız onaylı kartlar, notsuz');
+  }
 });
 
 test('her yapı ayrı seçilebilir, sağ ve sol ayrı ağdır', () => {

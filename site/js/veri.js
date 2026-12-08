@@ -7,8 +7,10 @@
 //   yapilar.json  Yapının temel bilgisi, Latince ve İngilizce adı (CC BY-SA 4.0)
 //   adlar.json    Türkçe adlar ve kalıpla kurulmuş adlar (kendi içeriğimiz)
 //   kartlar.json  Kart metinleri ve kas kartlarının bilgileri (kendi içeriğimiz)
-// Üçü yapı kimliğiyle bağlanır ve sayfada tek bir kayıtta birleştirilir. Kart dosyasındaki
-// tablolar (kas terimleri, sinirler) kayıtlara değil kartın çizimine gider (KartTablolari).
+// Üçü yapı kimliğiyle bağlanır ve sayfada tek bir kayıtta birleştirilir. Açılışta ilk ikisi
+// iner; kart dosyası ilk gerektiğinde iner ve kayıtlara sonradan eklenir (kartlariBagla).
+// Kart dosyasındaki tablolar (kas terimleri, sinirler) kayıtlara değil kartın çizimine gider
+// (KartTablolari).
 
 /**
  * @typedef {'la' | 'tr' | 'en'} TerimDili
@@ -544,24 +546,45 @@ export async function jsonIndir(adres) {
 }
 
 /**
- * Üç veri dosyasını indirir ve birleştirir.
- * @param {{ yapilar: string, adlar: string, kartlar: string }} adresler
- * @returns {Promise<{ temel: TemelYapi[], yapilar: Yapi[], tablolar: KartTablolari }>} temel: yapı
- *   dosyasındaki kayıtlar (adı yayınlanmayanlar dahil; katmanlar bunlardan kurulur); yapilar:
- *   birleştirilmiş kayıtlar; tablolar: kart dosyasının kas terimleri ve sinir tablosu
+ * Açılışta gereken iki veri dosyasını (yapilar.json, adlar.json) indirir ve birleştirir. Kart
+ * dosyası (kartlar.json) burada inmez: ilk gerektiğinde indirilir ve kartlariBagla ile kayıtlara
+ * eklenir (belgeler/KARARLAR.md, 245).
+ * @param {{ yapilar: string, adlar: string }} adresler
+ * @returns {Promise<{ temel: TemelYapi[], yapilar: Yapi[] }>} temel: yapı dosyasındaki kayıtlar
+ *   (adı yayınlanmayanlar dahil; katmanlar bunlardan kurulur); yapilar: birleştirilmiş kayıtlar
+ *   (kartsız)
  */
 export async function veriYukle(adresler) {
-  const [yapiDosyasi, adDosyasi, kartDosyasi] = await Promise.all([
-    jsonIndir(adresler.yapilar), jsonIndir(adresler.adlar), jsonIndir(adresler.kartlar),
-  ]);
+  const [yapiDosyasi, adDosyasi] = await Promise.all([jsonIndir(adresler.yapilar), jsonIndir(adresler.adlar)]);
   if (!yapiDosyasi || !Array.isArray(yapiDosyasi.yapilar)) throw new Error('Yapı dosyası beklenen biçimde değil');
   if (!adDosyasi || !Array.isArray(adDosyasi.adlar) || !Array.isArray(adDosyasi.kaliplar)) throw new Error('Ad dosyası beklenen biçimde değil');
-  if (!kartDosyasi || !Array.isArray(kartDosyasi.kartlar)) throw new Error('Kart dosyası beklenen biçimde değil');
-  return {
-    temel: yapiDosyasi.yapilar,
-    yapilar: yapilariBirlestir(yapiDosyasi.yapilar, adDosyasi, kartDosyasi.kartlar),
-    tablolar: { kasTerimleri: kartDosyasi.kasTerimleri, sinirler: kartDosyasi.sinirler },
-  };
+  return { temel: yapiDosyasi.yapilar, yapilar: yapilariBirlestir(yapiDosyasi.yapilar, adDosyasi) };
+}
+
+/**
+ * Sonradan inen kart dosyasının kartlarını gösterilen kayıtlara ekler (kayıtlar yerinde
+ * değişir) ve kas kartlarının tablolarını döndürür. Sonuç, kartlar açılışta birleştirilmiş
+ * olsaydı dizinKur'un vereceği kartla aynıdır: yayın görünümünde yalnız onaylı kartlar,
+ * düzenleme notu olmadan; taslak görünümünde hepsi (yayinGorunumu; sinama/veri.test.mjs).
+ * @param {Iterable<Yapi>} yapilar dizinKur'un gösterdiği kayıtlar (dizin.gorunur)
+ * @param {KartDosyasi} dosya
+ * @param {boolean} taslak
+ * @returns {KartTablolari}
+ */
+export function kartlariBagla(yapilar, dosya, taslak) {
+  if (!dosya || !Array.isArray(dosya.kartlar)) throw new Error('Kart dosyası beklenen biçimde değil');
+  const kartlar = new Map(dosya.kartlar.map((k) => [k.id, k]));
+  for (const y of yapilar) {
+    const k = kartlar.get(y.id);
+    if (!k) continue;
+    const { id: _id, ...kart } = k;
+    if (taslak) y.kart = kart;
+    else if (kart.dogrulandi === true) {
+      const { not: _not, ...yayinKarti } = kart;
+      y.kart = yayinKarti;
+    }
+  }
+  return { kasTerimleri: dosya.kasTerimleri, sinirler: dosya.sinirler };
 }
 
 /**
