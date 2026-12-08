@@ -12,7 +12,8 @@ import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
 import { ara, aramaDizini } from '../site/js/arama.js';
 import { ALT_KATMANLAR, ALT_KATMAN_AYRIKSILARI, agKatmanlari, gerekenModeller, ilkDurum, katmanlariKur } from '../site/js/katman.js';
 import { dizinKur, kapsananAglar, kartlariBagla, quizAdaylari, yapiAdi, yapilariBirlestir } from '../site/js/veri.js';
-import { ILK_YUKLEME_SINIRI, dosyaListesi, ilkYukleme, tumDenetimler, veriOku } from '../veri-hatti/dogrula.mjs';
+import { durgunIceAktarmalar, iceAktarmaCoz } from '../veri-hatti/acilis.mjs';
+import { ILK_YUKLEME_SINIRI, SONRADAN_INEN_KOD, SONRADAN_INEN_VERI, dosyaListesi, ilkYukleme, tumDenetimler, veriOku } from '../veri-hatti/dogrula.mjs';
 import { semaDogrula } from '../veri-hatti/sema-dogrula.mjs';
 import { SUZULEN_DOSYALAR, yayinKopyasi } from '../veri-hatti/yayin-verisi.mjs';
 
@@ -26,13 +27,47 @@ test('veri dosyaları, modeller ve ayarlar bütün denetimlerden geçiyor', () =
 });
 
 test('ilk açılışta inen toplam veri 5 MB sınırının altında; yalnız ilk modeller hafif düzeyde iner', () => {
-  const { toplam, dosyalar } = ilkYukleme();
+  const { toplam, dosyalar, hatalar } = ilkYukleme();
+  assert.deepEqual(hatalar, []);
   assert.ok(toplam <= ILK_YUKLEME_SINIRI, `${toplam} bayt`);
-  const modeller = dosyalar.map((d) => d.ad).filter((ad) => ad.startsWith('modeller/')).sort();
+  const adlar = dosyalar.map((d) => d.ad);
+  const modeller = adlar.filter((ad) => ad.startsWith('modeller/')).sort();
   assert.deepEqual(modeller, AYAR.ilkModeller.map((ad) => `modeller/${modelDosyaAdi(ad, AYAR.ilkDuzey)}`).sort());
-  assert.ok(dosyalar.some((d) => d.ad === 'veri/yapilar.json'));
-  assert.ok(dosyalar.some((d) => d.ad === 'veri/adlar.json'));
-  assert.equal(dosyalar.some((d) => d.ad === `veri/${AYAR.kartlar}`), false, 'kart dosyası ilk gerektiğinde iner (245. karar)');
+  for (const ad of ['index.html', 'gorsel/simge.svg', 'css/ana.css', 'js/tema-ilk.js', 'js/ana.js', 'veri/yapilar.json', 'veri/adlar.json']) {
+    assert.ok(adlar.includes(ad), ad);
+  }
+  assert.ok(adlar.some((ad) => ad.startsWith('kitaplik/three/')), 'three.js açılışta iner');
+  assert.equal(new Set(adlar).size, adlar.length, 'her dosya bir kez sayılır');
+});
+
+test('ilk açılış hesabında sonradan inen veri ve kod yok (245 ve 274)', () => {
+  const adlar = new Set(ilkYukleme().dosyalar.map((d) => d.ad));
+  for (const ad of [...SONRADAN_INEN_VERI, ...SONRADAN_INEN_KOD]) assert.equal(adlar.has(ad), false, ad);
+  for (const ad of adlar) assert.equal(ad.startsWith(AYAR.goruntu.taban), false, ad);
+});
+
+test('ilk açılış hesabı: durağan içe aktarmalar ve içe aktarma haritası', () => {
+  const kaynak = [
+    "import { a } from './a.js';",
+    "import * as b from 'three';",
+    "export { c } from '../c.js';",
+    "import './yan.js';",
+    'import {',
+    '  d,',
+    "} from 'three/addons/d.js';",
+    "const e = await import('./e.js');",
+    "// import { f } from './f.js';",
+    "/** @param {import('./g.js').G} g */",
+    'export const h = 1;',
+  ].join('\n');
+  assert.deepEqual(durgunIceAktarmalar(kaynak).sort(), ['../c.js', './a.js', './yan.js', 'three', 'three/addons/d.js'].sort());
+  const harita = { three: './kitaplik/three/build/three.module.js', 'three/addons/': './kitaplik/three/examples/jsm/', 'three/addons/x/': './baska/' };
+  assert.equal(iceAktarmaCoz('./b.js', 'js/a.js', harita), 'js/b.js');
+  assert.equal(iceAktarmaCoz('../c.js', 'js/a.js', harita), 'c.js');
+  assert.equal(iceAktarmaCoz('three', 'js/a.js', harita), 'kitaplik/three/build/three.module.js');
+  assert.equal(iceAktarmaCoz('three/addons/d.js', 'js/a.js', harita), 'kitaplik/three/examples/jsm/d.js');
+  assert.equal(iceAktarmaCoz('three/addons/x/y.js', 'js/a.js', harita), 'baska/y.js', 'en uzun önek');
+  assert.equal(iceAktarmaCoz('yok', 'js/a.js', harita), null);
 });
 
 test('sonradan inen kart dosyası: kayıtlara bağlanan kartlar alan alan açılıştaki birleştirmeyle aynı', () => {

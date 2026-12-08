@@ -21,7 +21,7 @@
 //     12. denetimde)
 //  9. Sayfanın ayarları (site/js/ayar.js) dosyalarla uyuşuyor mu: model listesi,
 //     model boyutları, ilk açılışta yüklenen modeller, quiz dışında tutulan yapılar
-// 10. Boyut bütçesi: ilk açılışta inen toplam 5 MB'ı geçiyor mu (hata);
+// 10. Boyut bütçesi: ilk açılışta inen toplam 5 MB'ı geçiyor mu (hata; sayfanın açılışta istediği dosyalar, acilis.mjs);
 //     tek bir model dosyası 10 MB'ı geçiyor mu (uyarı; bkz. belgeler/YAYIN.md)
 // 11. Kas yapışma alanları: yapisma.json eşleme tablosundan üretilmiş mi; alanların
 //     bağlı olduğu kayıtlar ve kemikler var mı; dışarıda bırakılan alanın gerekçesi
@@ -57,6 +57,7 @@ import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
 import { agKatmanlari, katmanlariKur } from '../site/js/katman.js';
 import { sahneKur } from '../site/js/sahneler.js';
 import { KART_BOLUMLERI, yapilariBirlestir } from '../site/js/veri.js';
+import { acilisDosyalari } from './acilis.mjs';
 import { ATLAS_ESLEME } from './atlas-kartlari.mjs';
 import { csvOku, glbJson } from './ortak.mjs';
 import { semaDogrula } from './sema-dogrula.mjs';
@@ -84,7 +85,7 @@ export const VERI_DOSYALARI = /** @type {const} */ ([
   { ad: 'levhalar', yol: `site/veri/${AYAR.levhalar}`, sema: 'sema/levhalar.schema.json', ornek: 'sema/ornek/levhalar.ornek.json' },
 ]);
 
-/** İlk açılışta inmeyen veri dosyaları (site/ klasörüne göre): ilk gerektiğinde indirilir. */
+/** İlk açılışta inmeyen veri dosyaları (site/ klasörüne göre): ilk gerektiğinde indirilir; ilk açılış listesinde olmadıkları sınanır. */
 export const SONRADAN_INEN_VERI = [`veri/${AYAR.kartlar}`, `veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`, `veri/${AYAR.atlasKartlari}`, `veri/${AYAR.goruntu.veri}`, `veri/${AYAR.levhalar}`];
 
 /** Görüntüleme hacimlerinin sınırları (bayt): tek dosya ve bütün görüntüler (6. faz; belgeler/YAYIN.md). */
@@ -137,21 +138,17 @@ export function veriOku() {
 }
 
 /**
- * İlk açılışta inen dosyaların sıkıştırılmamış toplam boyutu. site/ altındaki
- * her dosya sayılır; yalnız ilk açılışta yüklenmeyen model dosyaları (öbür
- * sistemler, ayrıntılı düzey, kas yapışma alanları) ve sonradan inen veri
- * dosyaları dışarıda kalır. Sunucu metin dosyalarını sıkıştırarak gönderdiği
- * için gerçekte inen veri bundan azdır; ölçü bilerek sıkı tutulmuştur.
- * @returns {{ toplam: number, dosyalar: { ad: string, bayt: number }[] }}
+ * İlk açılışta inen dosyaların sıkıştırılmamış toplam boyutu: sayfanın açılışta istediği dosyalar
+ * (index.html, simge, stil, betikler ve durağan içe aktarmaları, açılış verisi, ilk modeller;
+ * acilis.mjs, 274. karar). Sunucu metin dosyalarını sıkıştırarak gönderdiği için gerçekte inen
+ * veri bundan azdır.
+ * @returns {{ toplam: number, dosyalar: { ad: string, bayt: number }[], hatalar: string[] }}
  */
 export function ilkYukleme() {
-  const ilk = new Set(AYAR.ilkModeller.map((ad) => `modeller/${modelDosyaAdi(ad, AYAR.ilkDuzey)}`));
-  const sonradan = new Set([...SONRADAN_INEN_VERI, ...SONRADAN_INEN_KOD]);
   const site = path.join(kok, 'site');
-  const dosyalar = dosyaListesi(site)
-    .filter((ad) => (!ad.startsWith('modeller/') || ilk.has(ad)) && !ad.startsWith(AYAR.goruntu.taban) && !sonradan.has(ad))
-    .map((ad) => ({ ad, bayt: statSync(path.join(site, ad)).size }));
-  return { toplam: dosyalar.reduce((t, d) => t + d.bayt, 0), dosyalar };
+  const { dosyalar, hatalar } = acilisDosyalari(site);
+  const liste = dosyalar.map((ad) => ({ ad, bayt: statSync(path.join(site, ad)).size }));
+  return { toplam: liste.reduce((t, d) => t + d.bayt, 0), dosyalar: liste, hatalar };
 }
 
 /**
@@ -750,6 +747,7 @@ export function tumDenetimler() {
 
   // 10. Boyut bütçesi
   const ilk = ilkYukleme();
+  for (const h of ilk.hatalar) hatalar.push(`İlk açılış hesabı: ${h}`);
   if (ilk.toplam > ILK_YUKLEME_SINIRI) {
     hatalar.push(`İlk açılışta inen toplam ${ilk.toplam} bayt; sınır ${ILK_YUKLEME_SINIRI} bayt (5 MB)`);
   }

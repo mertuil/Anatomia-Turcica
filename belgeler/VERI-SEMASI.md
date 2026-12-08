@@ -351,7 +351,7 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Hareket sahn
 
 ## goruntuleme.json
 
-`veri-hatti/goruntu-hazirla.py` üretir; elle düzenlenmez. Görüntüleme setlerinin listesi ve etiketleri (`KARARLAR.md`, 227-234). Görüntü ve etiket hacimleri ayrı dosyalarda (`site/goruntuleme/<set>/`) durur; kaynaklarının lisansını taşır. Bu dosya CC BY-SA 4.0'dır. İlk açılışta inmez. Şeması `sema/goruntuleme.schema.json`.
+`veri-hatti/goruntu-hazirla.py` üretir; elle düzenlenmez. Görüntüleme setlerinin listesi ve etiketleri (`KARARLAR.md`, 227-234). Görüntü ve etiket hacimleri ayrı dosyalarda (`site/goruntuleme/<set>/`) durur; kaynaklarının lisansını taşır. Bu dosya CC BY-SA 4.0'dır. İlk açılışta inmez; sayfa onu ilk kart ya da görüntüleme ekranı açılınca indirir (274. karar). Şeması `sema/goruntuleme.schema.json`.
 
 ```json
 {

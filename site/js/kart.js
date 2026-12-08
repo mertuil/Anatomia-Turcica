@@ -44,8 +44,9 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  *   yapisma: kas yapışma alanları bölümü; null ise bölüm yok
  *   isaret: kemik işaretleri bölümü; null ise bölüm yok
  *   tablolar: kart dosyasının kas terimleri ve sinir tablosu (kas kartları için)
- *   kartDurumu: kart dosyası ilk gerektiğinde iner (245. karar); inene kadar 'iniyor', inemezse
- *     'hata'. İkisinde de kartın içeriği yerine kısa bir not çıkar. Verilmezse 'hazir'.
+ *   kartDurumu: kart dosyası ve atlas kartları ilk gerektiğinde iner (245 ve 274. kararlar); ikisi
+ *     de inene kadar 'iniyor', biri inemezse 'hata'. İkisinde de kartın içeriği yerine kısa bir not
+ *     çıkar. Verilmezse 'hazir'.
  *   atlasKart: Baş-Boyun Anatomi Atlası'ndan gelen kart (gösterilebilecekse; ana.js süzer)
  *   goruntuAdresi: yapının etiketli kesit görüntüsü varsa görüntüleme ekranının adresi (6. faz)
  */

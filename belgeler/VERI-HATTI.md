@@ -176,7 +176,7 @@ Komutlar depo kökünde çalıştırılır. Blender 4.4.0 ve Node.js 22 ile dene
    - `site/modeller/<model>-hafif.glb`: telefonda ve ilk açılışta kullanılan düzey. İskelette, eklemlerde, lenf, ürogenital ve endokrin modellerinde ve ticari olmayan böbrek dosyasında üçgenlerin yarısı; kaslarda, dolaşımda, sinirde, beyinde, solunumda, sindirimde ve duyu organlarında dörtte biri bırakılır: bu modeller çok üçgen taşır ve hafif dosya telefonda küçük kalmalıdır (`KARARLAR.md`, 79. karar).
    - Seçenekler: adlı düğümler ve ek bilgi korunur (`-kn -ke`), meshopt sıkıştırması (`-cc`), 16 bit konum (`-vp 16`; 14 bitte kulak kemikçikleri basamaklı görünüyordu), hafif modelde `-si <oran>`, `kenar` verilince ayrıca `-slb`.
    - Betik iki dosyanın boyutunu ve özetini yazar. Dosya boyutu değişince `site/js/ayar.js` içindeki `modelBoyutu` ve `veri-hatti/KAYNAK-SURUM.md` güncellenir.
-7. **Denetle.** Her yapı kaydının modelde karşılığı, her ağın da bir yapı kaydı olduğu sınanır (hafif ve ayrıntılı dosyada ayrı ayrı). Boyut bütçesi de denetlenir: ilk açılışta inen toplam (sıkıştırılmamış) 5 MB'ı geçerse hata, tek bir model dosyası 10 MB'ı geçerse uyarı verilir (`belgeler/YAYIN.md`).
+7. **Denetle.** Her yapı kaydının modelde karşılığı, her ağın da bir yapı kaydı olduğu sınanır (hafif ve ayrıntılı dosyada ayrı ayrı). Boyut bütçesi de denetlenir: ilk açılışta inen toplam (sıkıştırılmamış) 5 MB'ı geçerse hata, tek bir model dosyası 10 MB'ı geçerse uyarı verilir (`belgeler/YAYIN.md`). Toplam, sayfanın açılışta istediği dosyalardan hesaplanır (`veri-hatti/acilis.mjs`; `KARARLAR.md`, 274).
 
    ```bash
    npm run dogrula
@@ -351,7 +351,7 @@ Baş ve boyun yapılarının bir kısmının kart metni sahibinin Baş-Boyun Ana
 
 3. **Denetle.** `npm run dogrula` (15. denetim) her kartın kaydı olduğuna, kimliklerin tekil olduğuna, kart dosyasının eşleme tablosuyla uyuştuğuna, atlas kartı olan yapıya `kartlar.json`'da metin yazılmadığına ve onaylı kartın kaynağı olduğuna bakar.
 
-   Atlas kart dosyası (yaklaşık 0,7 MB) sayfa açıldıktan sonra arka planda iner; ilk açılış bütçesine sayılmaz. Yayın kopyasına yalnız onaylı kartlar, notları olmadan girer.
+   Atlas kart dosyası (yaklaşık 0,7 MB) ilk açılışta inmez; sayfa onu ilk kart açılınca indirir (`KARARLAR.md`, 274). Yayın kopyasına yalnız onaylı kartlar, notları olmadan girer.
 
 ## Görüntüleme
 

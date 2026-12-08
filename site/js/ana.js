@@ -211,7 +211,7 @@ async function basla() {
   cihazTercihiniIzle((tema) => gorunum.temaYap(tema));
 
   const veriAdresi = (/** @type {string} */ dosya) => surumlu(varlikAdresi(AYAR.veriTabani, dosya));
-  const { temel, yapilar } = await veriYukle({ yapilar: veriAdresi('yapilar.json'), adlar: veriAdresi('adlar.json') });
+  const { temel, yapilar } = await veriYukle({ yapilar: veriAdresi(AYAR.acilisVerisi.yapilar), adlar: veriAdresi(AYAR.acilisVerisi.adlar) });
   const dizin = dizinKur(yapilar, taslak);
   /**
    * Kart dosyası (kart metinleri, kas kartları ve tabloları; 245. karar): açılışta inmez, ilk
@@ -245,48 +245,62 @@ async function basla() {
   const aramaVerisi = aramaDizini(dizin.gorunur);
   const quizDisi = new Set(AYAR.quizDisi);
   /**
-   * Baş-Boyun Anatomi Atlası'ndan gelen kartlar (220. karar): açılıştan sonra iner, gelince açık
-   * kart yeniden çizilir. Yayın görünümünde yalnız onaylılar.
-   * @type {Map<string, import('./veri.js').AtlasKarti>}
+   * Baş-Boyun Anatomi Atlası'ndan gelen kartlar (220. karar): kart dosyası gibi açılışta inmez, ilk
+   * kart açılınca iner (274); gelince açık kart yeniden çizilir. Yayın görünümünde yalnız onaylılar.
+   * İnemezse kart dosyasındaki gibi kartta bir not çıkar ve aynı kartta yeniden denenmez.
+   * @type {Map<string, import('./veri.js').AtlasKarti> | null}
    */
-  let atlasKartlari = new Map();
-  jsonIndir(veriAdresi(AYAR.atlasKartlari)).then(
-    (dosya) => {
-      atlasKartlari = atlasKartDizini(dosya, taslak);
-      if (atlasKartlari.size) panelCiz();
-    },
-    (hata) => console.error(hata),
-  );
+  let atlasKartlari = null;
+  /** @type {Promise<Map<string, import('./veri.js').AtlasKarti>> | null} */
+  let atlasSozu = null;
+  const atlasKartlariIste = () => {
+    atlasSozu ??= jsonIndir(veriAdresi(AYAR.atlasKartlari)).then(
+      (dosya) => {
+        const dizi = atlasKartDizini(dosya, taslak);
+        atlasKartlari = dizi;
+        panelCiz();
+        return dizi;
+      },
+      (hata) => {
+        atlasSozu = null;
+        kartHatasi = secim?.yapi.id ?? '';
+        panelCiz();
+        throw hata;
+      },
+    );
+    return atlasSozu;
+  };
 
   // -------------------------------------------------------------------------
-  // Görüntüleme (6. faz): set listesi açılıştan sonra iner (kartlardaki "Kesit görüntüsü"
-  // bağlantısı için); ekranın kodu ve hacim dosyaları ekran ilk açılınca iner.
+  // Görüntüleme (6. faz): set listesi ilk kart açılınca (kartlardaki "Kesit görüntüsü" bağlantısı
+  // için) ya da ekran ilk açılınca iner (274); ekranın kodu ve hacim dosyaları ekran ilk açılınca iner.
   // -------------------------------------------------------------------------
 
+  /** Görüntüleme setlerinde etiketi olan yapılar ve tarafları; liste inince kurulur. @type {Map<string, Set<string>> | null} */
+  let goruntuYapilari = null;
+  /** Liste inemediğinde açık olan kartın kimliği (aynı kartta yeniden denenmez). */
+  let goruntuHatasi = /** @type {string | null} */ (null);
   /** @type {Promise<import('./goruntu.js').GoruntuDosyasi> | null} */
   let goruntuSozu = null;
   const goruntuDosyasi = () => {
-    goruntuSozu ??= /** @type {Promise<import('./goruntu.js').GoruntuDosyasi>} */ (jsonIndir(veriAdresi(AYAR.goruntu.veri)));
-    goruntuSozu.catch(() => { goruntuSozu = null; });
-    return goruntuSozu;
-  };
-  /** Görüntüleme setlerinde etiketi olan yapılar ve tarafları. @type {Map<string, Set<string>>} */
-  let goruntuYapilari = new Map();
-  goruntuDosyasi().then(
-    (dosya) => {
-      goruntuYapilari = new Map();
+    goruntuSozu ??= /** @type {Promise<import('./goruntu.js').GoruntuDosyasi>} */ (jsonIndir(veriAdresi(AYAR.goruntu.veri))).then((dosya) => {
+      /** @type {Map<string, Set<string>>} */
+      const harita = new Map();
       for (const s of dosya.setler) {
         for (const e of s.etiketler) {
           for (const y of [e.yapi, ...(e.ekYapilar ?? [])]) {
-            if (!goruntuYapilari.has(y)) goruntuYapilari.set(y, new Set());
-            /** @type {Set<string>} */ (goruntuYapilari.get(y)).add(e.taraf ?? 'tek');
+            if (!harita.has(y)) harita.set(y, new Set());
+            /** @type {Set<string>} */ (harita.get(y)).add(e.taraf ?? 'tek');
           }
         }
       }
-      if (goruntuYapilari.size) panelCiz();
-    },
-    (hata) => console.error(hata),
-  );
+      goruntuYapilari = harita;
+      if (harita.size) panelCiz();
+      return dosya;
+    });
+    goruntuSozu.catch(() => { goruntuSozu = null; });
+    return goruntuSozu;
+  };
   /** Görüntüleme ekranının istenen durumu (adresten). @type {{ set: string | null, yapi: string | null, taraf: 'sag' | 'sol' | null, quiz: boolean, voksel: boolean }} */
   let goruntuHedefi = { set: null, yapi: null, taraf: null, quiz: false, voksel: false };
   /** @type {Promise<ReturnType<import('./goruntu-arayuz.js').goruntuEkraniKur>> | null} */
@@ -506,7 +520,7 @@ async function basla() {
 
   /** Kartın "Kesit görüntüsü" bağlantısı: yapının (ve tarafının) etiketi varsa. @param {Yapi} yapi @param {'sag' | 'sol' | null} taraf */
   function goruntuAdresi(yapi, taraf) {
-    const taraflar = goruntuYapilari.get(yapi.id);
+    const taraflar = goruntuYapilari?.get(yapi.id);
     if (!taraflar) return null;
     const t2 = taraf && (taraflar.has(taraf) || taraflar.has('tek')) ? taraf : null;
     return adresKur({ kip: 'goruntu', set: '-', yapi: { id: yapi.id, taraf: t2 }, quiz: false });
@@ -1544,7 +1558,8 @@ async function basla() {
     isaretGuncelle();
     if (kip === 'quiz') return; // paneli quiz çizer
     if (!secim) {
-      kartHatasi = null; // kart kapanınca kart dosyası bir sonraki açılışta yeniden denenir
+      kartHatasi = null; // kart kapanınca kart dosyaları bir sonraki açılışta yeniden denenir
+      goruntuHatasi = null;
       panel.hidden = true;
       doldur(panel);
       return;
@@ -1580,7 +1595,17 @@ async function basla() {
       return;
     }
     const aglar = secimAglari();
-    if (!tablolar && !kartSozu && kartHatasi !== s.yapi.id) kartlariIste().catch((hata) => console.error(hata));
+    // Kart dosyası, atlas kartları ve görüntüleme listesi ilk kart açılınca iner (245 ve 274).
+    if (kartHatasi !== s.yapi.id) {
+      if (!tablolar && !kartSozu) kartlariIste().catch((hata) => console.error(hata));
+      if (!atlasKartlari && !atlasSozu) atlasKartlariIste().catch((hata) => console.error(hata));
+    }
+    if (!goruntuYapilari && !goruntuSozu && goruntuHatasi !== s.yapi.id) {
+      goruntuDosyasi().catch((hata) => {
+        goruntuHatasi = secim?.yapi.id ?? '';
+        console.error(hata);
+      });
+    }
     doldur(
       panel,
       kartOlustur({
@@ -1598,10 +1623,10 @@ async function basla() {
         hataAdresi: hataBagi(s),
         yapisma: yapismaKarti(s),
         isaret: isaretKarti(s),
-        atlasKart: atlasKartlari.get(s.yapi.id) ?? null,
+        atlasKart: atlasKartlari?.get(s.yapi.id) ?? null,
         goruntuAdresi: goruntuAdresi(s.yapi, s.taraf),
         tablolar: tablolar ?? undefined,
-        kartDurumu: tablolar ? 'hazir' : kartSozu ? 'iniyor' : 'hata',
+        kartDurumu: tablolar && atlasKartlari ? 'hazir' : (!tablolar && kartSozu) || (!atlasKartlari && atlasSozu) ? 'iniyor' : 'hata',
         olay: {
           kapat: () => secimiKaldir(),
           odakla: () => {
