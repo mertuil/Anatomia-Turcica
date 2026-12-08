@@ -5,13 +5,15 @@
 
 /**
  * @typedef {'aksiyel' | 'koronal' | 'sagital'} Duzlem
+ * @typedef {{ tr: string, en: string }} IkiDil
  * @typedef {{ no: number, sinif: string, yapi: string, ekYapilar?: string[], taraf?: 'sag' | 'sol',
  *   kategori: string, renk: string, merkez: [number, number, number],
- *   kutu: [number, number, number, number, number, number], voksel: number, yaklasik?: boolean }} GoruntuEtiketi
+ *   kutu: [number, number, number, number, number, number], voksel: number, yaklasik?: boolean,
+ *   sorulmaz?: boolean }} GoruntuEtiketi
  * @typedef {{ ad: string, tur: string, bolge: string, baslik: { tr: string, en: string }, inceleme?: string,
  *   boyut: [number, number, number], aralik: [number, number, number], kodlama: [number, number][],
  *   dosyalar: { hacim: { dosya: string, bayt: number }, etiket: { dosya: string, bayt: number } },
- *   kaynak: { ad: string, yazar: string, adres: string, lisans: string, degisiklik?: string },
+ *   kaynak: { ad: IkiDil, yazar: IkiDil, adres: string, lisans: string, degisiklik?: IkiDil },
  *   pencereler?: string[], etiketler: GoruntuEtiketi[] }} GoruntuSeti
  * @typedef {{ surum: number, setler: GoruntuSeti[] }} GoruntuDosyasi
  * @typedef {{ ad: string, merkez: number, genislik: number }} Pencere
@@ -237,9 +239,19 @@ export function yapiEtiketleri(dosya, yapi, taraf = null) {
 }
 
 /**
+ * Quizde soru olabilen etiket. Yaklaşık etiketler (yapıdan biraz farklı bir bölgeyi kapsayanlar)
+ * ve 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) soru olmaz.
+ * @param {GoruntuEtiketi} e
+ */
+export function sorulabilir(e) {
+  return !e.yaklasik && !e.sorulmaz;
+}
+
+/**
  * Görüntüleme quizinin soruları: her soru bir etiket, sorulacağı düzlem ve dilim, dört seçenek.
- * Küçük etiketler (en az enAzPiksel'i dilimde görünmeyenler) sorulmaz. Seçenekler aynı setin
- * başka yapılarındandır; aynı yapının iki tarafı aynı soruda seçenek olmaz.
+ * Küçük etiketler (en az enAzPiksel'i dilimde görünmeyenler) ve sorulabilir olmayanlar sorulmaz.
+ * Seçenekler aynı setin başka yapılarındandır; aynı yapının iki tarafı aynı soruda seçenek olmaz,
+ * 'sorulmaz' işaretli etiketler seçenek de olmaz.
  * @param {GoruntuSeti} set
  * @param {{ sayi: number, rastgele: () => number, enAzPiksel?: number,
  *   etiketDilimi: (d: Duzlem, dilim: number) => Uint8Array }} s
@@ -248,7 +260,7 @@ export function yapiEtiketleri(dosya, yapi, taraf = null) {
 export function quizSorulari(set, s) {
   const enAz = s.enAzPiksel ?? 40;
   const anahtar = (/** @type {GoruntuEtiketi} */ e) => e.yapi;
-  const adaylar = karistir(set.etiketler.filter((e) => e.voksel >= 300), s.rastgele);
+  const adaylar = karistir(set.etiketler.filter((e) => e.voksel >= 300 && sorulabilir(e)), s.rastgele);
   const sorular = [];
   const sorulan = new Set();
   for (const e of adaylar) {
@@ -267,7 +279,7 @@ export function quizSorulari(set, s) {
     if (!bulunan) continue;
     const yanlislar = [];
     const kullanilan = new Set([anahtar(e)]);
-    for (const o of karistir(set.etiketler.filter((x) => x.no !== e.no), s.rastgele)) {
+    for (const o of karistir(set.etiketler.filter((x) => x.no !== e.no && !x.sorulmaz), s.rastgele)) {
       if (kullanilan.has(anahtar(o))) continue;
       kullanilan.add(anahtar(o));
       yanlislar.push(o);

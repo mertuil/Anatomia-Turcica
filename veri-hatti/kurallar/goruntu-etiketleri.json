@@ -1,5 +1,5 @@
 {
- "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. Sınıf adının sonundaki _left/_right taraf olarak alınır.",
+ "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır.",
  "kategoriler": {
   "kemik": "#e8dcc0",
   "kikirdak": "#b9d7e8",
@@ -181,7 +181,12 @@
   },
   "spinal_cord": {
    "yapi": "medulla_spinalis",
-   "kategori": "sinir"
+   "ekYapilar": [
+    "cauda_equina"
+   ],
+   "kategori": "sinir",
+   "yaklasik": true,
+   "not": "Sınıf yalnız omuriliği değil, dura kesesinin içeriğini S1 düzeyine kadar kaplar; bel bölgesinde Cauda equina'yı da içine alır."
   },
   "femur": {
    "yapi": "femur",
@@ -237,11 +242,15 @@
   },
   "vertebrae_(C[3-7]|T[0-9]+|L[1-5])": {
    "yapiKalibi": "vertebra_{1}",
-   "kategori": "kemik"
+   "kategori": "kemik",
+   "sorulmaz": true,
+   "not": "Tek tek omurlar quizde sorulmaz."
   },
   "rib_(left|right)_([0-9]+)": {
    "yapiKalibi": "costa_{2}",
-   "kategori": "kemik"
+   "kategori": "kemik",
+   "sorulmaz": true,
+   "not": "Tek tek kaburgalar quizde sorulmaz."
   },
   "gluteus_maximus": {
    "yapi": "gluteus_maximus",

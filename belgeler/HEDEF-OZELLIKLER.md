@@ -28,7 +28,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 - [x] Kas kartı: origo, insersiyo, innervasyon, fonksiyon, klinik (üst ve alt ekstremitenin 99 kasında, sahibinin kas simülatöründen; öbür kasların kartı yok: `KARARLAR.md`, 158 ve 169)
 - [ ] Damar, sinir ve organ kartları
 - [ ] Diş kartı: numaralandırma, sürme yaşı, morfoloji
-- [ ] Karttan ilgili görüntüleme kesitine geçiş
+- [x] Karttan ilgili görüntüleme kesitine geçiş (`KARARLAR.md`, 232)
 
 ## 3. Kaslar: yapışma ve hareket
 
@@ -38,7 +38,6 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 ## 4. Görüntüleme
 
 - [x] Etiketli BT: bölgeler, üç düzlem, pencere seçenekleri, renkli etiket katmanı, kesitteki yapıların listesi, yapı arama (`KARARLAR.md`, 227-234; şimdilik bir bölge: karın ve pelvis)
-- [x] Karttan kesite geçiş
 - [ ] Etiketli MR: beyin, omurga, diz (omurga kuruldu: bel omurgası sagital T2; ayrıca karın MR; `KARARLAR.md`, 235-236. Beyin ve diz için veri setinde ayrıntılı etiket yok)
 - [ ] Etiketsiz normal incelemeler (eklem bölgeleri)
 - [ ] Gerçek kesitler (kadavra kesit fotoğrafları) ve BT, MR ile üst üste gösterim

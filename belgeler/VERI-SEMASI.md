@@ -195,7 +195,7 @@ Baş-Boyun Anatomi Atlası'nın kartları (221-226. kararlar). Atlasın lisansı
 | `kisaca` | Kısaca (`tr`, isteğe bağlı `en`) |
 | `bolumler` | Atlastaki bölümler, atlastaki sırasıyla: `tur` (bölüm kodu), `tr`, isteğe bağlı `en` (zorunlu) |
 | `ekler` | Bu platformda sahibinin onayıyla eklenen bölümler; biçimi `bolumler` gibi |
-| `kaynak` | Dayanılan kaynaklar: `eser` ve `sayfa` |
+| `kaynak` | Cümlelerin karşılaştırıldığı kitap sayfaları: `eser` ve `sayfa`; kartta "Karşılaştırılan kaynaklar" başlığıyla çıkar (238. karar) |
 | `dogrulandi` | Kartın sahibince onaylandığını gösterir (zorunlu); atlastan gelen kart taslak başlar |
 | `not` | Düzenleme notu; yayınlanmaz |
 
@@ -330,7 +330,7 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Hareket sahn
       "inceleme": "s0108", "boyut": [288, 255, 293], "aralik": [1.5, 1.5, 1.5],
       "kodlama": [[0, -1000], [80, -200], [230, 300], [255, 1800]],
       "dosyalar": { "hacim": { "dosya": "bt-karin-pelvis/hacim.u8.gz", "bayt": 16012345 }, "etiket": { "dosya": "…", "bayt": 0 } },
-      "kaynak": { "ad": "…", "yazar": "…", "adres": "https://doi.org/…", "lisans": "CC BY 4.0", "degisiklik": "…" },
+      "kaynak": { "ad": { "tr": "…", "en": "…" }, "yazar": { "tr": "…", "en": "…" }, "adres": "https://doi.org/…", "lisans": "CC BY 4.0", "degisiklik": { "tr": "…", "en": "…" } },
       "etiketler": [
         { "no": 1, "sinif": "kidney_left", "yapi": "ren", "taraf": "sol", "kategori": "organ", "renk": "#c46a4f",
           "merkez": [190, 170, 120], "kutu": [170, 140, 90, 215, 200, 150], "voksel": 52000 }
@@ -346,10 +346,12 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Hareket sahn
 | `aralik` | Voksel aralığı (mm) |
 | `kodlama` | 8 bitlik kodun HU karşılığı: (kod, HU) kırılma noktaları, aralarında doğrusal |
 | `dosyalar` | Gzip'li hacim ve etiket dosyası (taban adresine göre) ve bayt boyutu |
+| `kaynak` | Setin kaynağı: adı, yazarı ve değişiklik notu iki dilli (`tr`, `en`; ekrandaki kaynak satırı arayüz dilini izler), adres ve lisans |
 | `etiketler[].no` | Etiket hacmindeki değer (1-255) |
 | `etiketler[].sinif` | Veri setindeki sınıf adı |
-| `etiketler[].yapi`, `taraf`, `ekYapilar` | Bağlandığı yapı kaydı; ek yapılar aramada da bulunur |
-| `etiketler[].yaklasik` | Sınıf yapıdan biraz farklı bir bölgeyi kapsar; ekranda not çıkar |
+| `etiketler[].yapi`, `taraf`, `ekYapilar` | Bağlandığı yapı kaydı; ek yapılar aramada da bulunur, etiketin adı onlarla birlikte yazılır ("Medulla spinalis / Cauda equina") |
+| `etiketler[].yaklasik` | Sınıf yapıdan biraz farklı bir bölgeyi kapsar; ekranda not çıkar, quizde soru olmaz |
+| `etiketler[].sorulmaz` | Tek tek omur ya da kaburga: quizde ne soru ne seçenek olur (239. karar) |
 | `etiketler[].merkez`, `kutu`, `voksel` | Görünür vokselin ortancası, sınır kutusu ve sayısı |
 
 ## Kurallar

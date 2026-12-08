@@ -1,13 +1,25 @@
 {
  "tur": "MR",
  "bolge": "bel-omurgasi",
- "baslik": {"tr": "Bel omurgası MR (sagital T2)", "en": "Lumbar spine MRI (sagittal T2)"},
+ "baslik": {
+  "tr": "Bel omurgası MR (sagital T2)",
+  "en": "Lumbar spine MRI (sagittal T2)"
+ },
  "inceleme": "s0100",
  "kaynak": {
-  "ad": "TotalSegmentator MRI veri seti, sürüm 3.0.0 (inceleme s0100)",
-  "yazar": "Jakob Wasserthal, Tugba Akinci D'Antonoli ve ark., University Hospital Basel",
+  "ad": {
+   "tr": "TotalSegmentator MRI veri seti, sürüm 3.0.0 (inceleme s0100)",
+   "en": "TotalSegmentator MRI dataset, version 3.0.0 (study s0100)"
+  },
+  "yazar": {
+   "tr": "Jakob Wasserthal, Tugba Akinci D'Antonoli ve ark., University Hospital Basel",
+   "en": "Jakob Wasserthal, Tugba Akinci D'Antonoli et al., University Hospital Basel"
+  },
   "adres": "https://doi.org/10.5281/zenodo.22688334",
   "lisans": "CC BY 4.0",
-  "degisiklik": "Görüntü 8 bite kodlandı (vücuttaki sinyalin %0,5 ve %99,5 yüzdelikleri arası), kenarlar kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi."
+  "degisiklik": {
+   "tr": "Görüntü 8 bite kodlandı (vücuttaki sinyalin %0,5 ve %99,5 yüzdelikleri arası), kenarlar kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi.",
+   "en": "The image was encoded to 8 bits (between the 0.5th and 99.5th percentiles of the signal within the body), the edges were cropped and the axes were reoriented; the classes were mapped to this platform's structure records and merged into a single label volume."
+  }
  }
 }

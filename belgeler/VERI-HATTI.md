@@ -355,7 +355,7 @@ Baş ve boyun yapılarının bir kısmının kart metni sahibinin Baş-Boyun Ana
 
 ## Görüntüleme
 
-Etiketli kesit setleri herkese açık, kimliksizleştirilmiş araştırma verisinden üretilir (`KARARLAR.md`, 227-236). BT için TotalSegmentator v2.0.1, MR için TotalSegmentator MRI v3.0.0 kullanılır; MR arşivi: `https://zenodo.org/api/records/22688334/files/TotalsegmentatorMRI_dataset_v300.zip/content` (15,2 GB; md5 `33622489fbea62de33410031fd7cbf61`), üyeleri `Totalsegmentator_dataset_v300/` klasörü altındadır. MR'da yalnız `source` sütunu `usb` olan incelemeler alınır. Lisans ve atıf `LISANSLAR.md` 6. bölümdedir. Ham dosyalar `ham/goruntuleme/` altında durur ve depoya girmez. Komutlar depo kökünde çalıştırılır; Python 3 ve numpy gerekir.
+Etiketli kesit setleri herkese açık araştırma verisinden üretilir (`KARARLAR.md`, 227-236). BT için TotalSegmentator v2.0.1, MR için TotalSegmentator MRI v3.0.0 kullanılır; MR arşivi: `https://zenodo.org/api/records/22688334/files/TotalsegmentatorMRI_dataset_v300.zip/content` (15,2 GB; md5 `33622489fbea62de33410031fd7cbf61`), üyeleri `Totalsegmentator_dataset_v300/` klasörü altındadır. MR'da yalnız `source` sütunu `usb` olan incelemeler alınır. Lisans ve atıf `LISANSLAR.md` 6. bölümdedir. Ham dosyalar `ham/goruntuleme/` altında durur ve depoya girmez. Komutlar depo kökünde çalıştırılır; Python 3 ve numpy gerekir.
 
 1. **Arşivin listesi.** TotalSegmentator v2.0.1 tek bir zip arşividir (23,6 GB; md5 `fe250e5718e0a3b5df4c4ea9d58a62fe`). Betik arşivin sonundaki merkez dizini aralıklı isteklerle okur ve üyelerin listesini yazar:
 

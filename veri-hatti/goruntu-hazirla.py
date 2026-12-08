@@ -20,7 +20,8 @@ Kullanım (depo kökünde; Python 3 ve numpy):
   python3 -I veri-hatti/goruntu-hazirla.py <inceleme klasörü> <set adı> <set bilgisi JSON>
 
 Set bilgisi: {"tur": "BT" | "MR", "bolge": "karin-pelvis", "baslik": {"tr": "...", "en": "..."},
-              "kaynak": {...}, "inceleme": "s0108"}
+              "kaynak": {...}, "inceleme": "s0108"}; kaynağın ad, yazar ve degisiklik alanları
+              iki dillidir ({"tr": "...", "en": "..."}).
 """
 import gzip
 import json
@@ -191,6 +192,8 @@ def main():
             kayit["ekYapilar"] = e["ekYapilar"]
         if e.get("yaklasik"):
             kayit["yaklasik"] = True
+        if e.get("sorulmaz"):
+            kayit["sorulmaz"] = True
         kayitlar.append(kayit)
 
     # Üst üste binen sınıflarda sonraki yazılanın kalan voksel sayısı (görünür hacim)

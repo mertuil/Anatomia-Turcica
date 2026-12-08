@@ -248,9 +248,10 @@ export function goruntuEkraniKur(g) {
 
   function kaynakCiz() {
     const k = set.kaynak;
+    const dilde = (/** @type {{ tr: string, en: string }} */ x) => x[g.dil] ?? x.tr;
     doldur(kaynak,
-      el('p', {}, `${m('kaynak')}: `, m('kaynakMetin', { ad: k.ad, yazar: k.yazar, lisans: k.lisans }), ' ', el('a', { href: k.adres, rel: 'noopener noreferrer', target: '_blank' }, k.adres)),
-      k.degisiklik ? el('p', {}, m('degisiklik', { metin: k.degisiklik })) : null,
+      el('p', {}, `${m('kaynak')}: `, m('kaynakMetin', { ad: dilde(k.ad), yazar: dilde(k.yazar), lisans: k.lisans }), ' ', el('a', { href: k.adres, rel: 'noopener noreferrer', target: '_blank' }, k.adres)),
+      k.degisiklik ? el('p', {}, m('degisiklik', { metin: dilde(k.degisiklik) })) : null,
     );
   }
 
@@ -474,7 +475,7 @@ export function goruntuEkraniKur(g) {
     });
     doldur(yan, el('section', { sinif: 'goruntuQuiz' },
       el('p', { sinif: 'soluk' }, m('quizSoru', { i: soruNo + 1, n: sorular.length })),
-      el('p', { sinif: 'quizGiris soluk kucuk' }, m('quizGiris', { n: QUIZ_SORU })),
+      el('p', { sinif: 'quizGiris soluk kucuk' }, m('quizGiris', { n: sorular.length })),
       el('h2', {}, m('quizNe')),
       el('div', { sinif: 'secenekler' }, ...secenekler),
       yanit === null ? null : el('p', { sinif: yanit === s.etiket.no ? 'geriBildirim dogru' : 'geriBildirim yanlis' }, yanit === s.etiket.no ? m('dogru') : m('yanlis', { ad: etiketAdi(s.etiket) })),

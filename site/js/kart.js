@@ -283,7 +283,9 @@ function atlasBolumleri(g, atlas) {
   if (atlas.kaynak?.length) {
     const liste = el('ul', {});
     for (const k of atlas.kaynak) liste.append(el('li', {}, k.sayfa ? `${k.eser}, ${t('kart.sayfa')} ${k.sayfa}` : k.eser));
-    ogeler.push(el('section', { sinif: 'kartKaynak' }, el('h3', {}, t('kart.kaynak')), liste));
+    // Kitap sayfaları kartın dayandığı kaynak değil, cümlelerin karşılaştırıldığı yerlerdir: atlas
+    // kartlarının çoğunda cümlelerin yarısından azı o sayfalarda bulundu (238. karar).
+    ogeler.push(el('section', { sinif: 'kartKaynak' }, el('h3', {}, t('kart.karsilastirilan')), liste));
   }
   ogeler.push(el('p', { sinif: 'soluk kucuk kartAtif' }, t('kart.atlasAtif')));
   if (g.taslak && atlas.not) ogeler.push(el('section', { sinif: 'kartNot' }, el('h3', {}, t('kart.not')), el('p', {}, atlas.not)));

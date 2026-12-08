@@ -6,7 +6,7 @@ import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
 import { adresCoz, adresKur } from '../site/js/adres.js';
 import {
-  dilimAl, dilimBoya, dilimEtiketleri, duzlemOlcusu, griTablosu, huTablosu, merkezDilimi, quizSorulari, rgb, tohumlu, uygunDuzlemler, voksel, yapiEtiketleri,
+  dilimAl, dilimBoya, dilimEtiketleri, duzlemOlcusu, griTablosu, huTablosu, merkezDilimi, quizSorulari, rgb, sorulabilir, tohumlu, uygunDuzlemler, voksel, yapiEtiketleri,
 } from '../site/js/goruntu.js';
 import { GORUNTU_METINLERI } from '../site/js/goruntu-dil.js';
 
@@ -108,10 +108,12 @@ test('veri: her setin etiket hacmi ve etiketleri tutarlı; quiz on soru kurabili
       assert.equal(merkezDilimi(e, 'aksiyel'), z);
     }
     const sorular = quizSorulari(set, { sayi: 10, rastgele: tohumlu(7), etiketDilimi: (d, n) => dilimAl(etiket, set.boyut, d, n) });
-    const yapiSayisi = new Set(set.etiketler.map((/** @type {any} */ e) => e.yapi)).size;
+    const yapiSayisi = new Set(set.etiketler.filter((/** @type {any} */ e) => sorulabilir(e)).map((/** @type {any} */ e) => e.yapi)).size;
     assert.equal(sorular.length, Math.min(10, yapiSayisi), set.ad);
     for (const s of sorular) assert.ok(uygunDuzlemler(set).includes(s.duzlem));
     for (const s of sorular) {
+      assert.ok(sorulabilir(s.etiket), `${set.ad}: ${s.etiket.sinif} sorulmamalı`);
+      assert.ok(s.secenekler.every((/** @type {any} */ e) => !e.sorulmaz), `${set.ad}: tek tek omur ya da kaburga seçenek olmamalı`);
       assert.equal(s.secenekler.length, 4);
       assert.ok(s.secenekler.includes(s.etiket));
       assert.equal(new Set(s.secenekler.map((/** @type {any} */ e) => e.yapi)).size, 4, 'aynı yapı iki seçenekte olmaz');
@@ -129,4 +131,44 @@ test('karın BT setinde organların yönü: karaciğer hastanın sağında (ekra
   assert.ok(e('kidney_left').merkez[0] > e('kidney_right').merkez[0]);
   assert.equal(yapiEtiketleri(dosya, 'ren', 'sol')[0].etiket.sinif, 'kidney_left');
   assert.equal(yapiEtiketleri(dosya, 'vena_splenica')[0].etiket.sinif, 'portal_vein_and_splenic_vein');
+});
+
+test('quiz: yaklaşık ve sorulmaz etiketler soru olmaz; sorulmaz etiketler seçenek de olmaz', () => {
+  /** @type {[number, number, number]} */
+  const boyut = [20, 20, 6];
+  const etiket = new Uint8Array(20 * 20 * 6);
+  const yapilar = ['hepar', 'splen', 'ren', 'aorta', 'medulla_spinalis', 'vertebra_l1', 'costa_7', 'gaster'];
+  const etiketler = yapilar.map((yapi, i) => {
+    const no = i + 1;
+    for (let z = 0; z < 6; z++) for (let y = 0; y < 20; y++) for (let x = 0; x < 20; x++) if (Math.floor(x / 5) + 4 * Math.floor(y / 10) === i) etiket[z * 400 + y * 20 + x] = no;
+    return {
+      no, sinif: yapi, yapi, kategori: 'organ', renk: '#888888', merkez: [(i % 4) * 5 + 2, Math.floor(i / 4) * 10 + 5, 3], kutu: [0, 0, 0, 1, 1, 1], voksel: 300,
+      ...(yapi === 'medulla_spinalis' ? { yaklasik: true, ekYapilar: ['cauda_equina'] } : {}),
+      ...(yapi === 'vertebra_l1' || yapi === 'costa_7' ? { sorulmaz: true } : {}),
+    };
+  });
+  const set = /** @type {any} */ ({ aralik: [1, 1, 1], boyut, etiketler });
+  for (let tohum = 1; tohum <= 20; tohum++) {
+    const sorular = quizSorulari(set, { sayi: 10, rastgele: tohumlu(tohum), enAzPiksel: 10, etiketDilimi: (d, n) => dilimAl(etiket, boyut, d, n) });
+    assert.deepEqual(sorular.map((s) => s.etiket.yapi).sort(), ['aorta', 'gaster', 'hepar', 'ren', 'splen']);
+    for (const s of sorular) for (const o of s.secenekler) assert.ok(!['vertebra_l1', 'costa_7'].includes(o.yapi));
+  }
+});
+
+test('veri: omurilik etiketi yaklaşık ve Cauda equina\'yı da kapsar; tek tek omur ve kaburgalar sorulmaz; kaynak iki dilli', () => {
+  for (const set of dosya.setler) {
+    const omurilik = set.etiketler.find((/** @type {any} */ e) => e.sinif === 'spinal_cord');
+    assert.ok(omurilik, `${set.ad}: spinal_cord etiketi yok`);
+    assert.equal(omurilik.yapi, 'medulla_spinalis');
+    assert.deepEqual(omurilik.ekYapilar, ['cauda_equina']);
+    assert.equal(omurilik.yaklasik, true);
+    for (const e of set.etiketler) {
+      const tek = /^(rib_(left|right)_\d+|vertebrae_(C[3-7]|T\d+|L[1-5]))$/.test(e.sinif);
+      assert.equal(e.sorulmaz === true, tek, `${set.ad}: ${e.sinif}`);
+    }
+    for (const alan of ['ad', 'yazar', 'degisiklik']) {
+      assert.ok(set.kaynak[alan].tr && set.kaynak[alan].en, `${set.ad}: kaynak.${alan}`);
+      assert.doesNotMatch(set.kaynak[alan].en, /[ğışçöüĞİŞÇÖÜ]| ve ark\.|sürüm|inceleme/, `${set.ad}: kaynak.${alan}.en Türkçe kalmış`);
+    }
+  }
 });

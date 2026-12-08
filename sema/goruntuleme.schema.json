@@ -14,6 +14,10 @@
   "$defs": {
     "kimlik": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "uclu": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+    "ikiDil": {
+      "type": "object", "required": ["tr", "en"], "additionalProperties": false,
+      "properties": { "tr": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } }
+    },
     "dosya": {
       "type": "object",
       "required": ["dosya", "bayt"],
@@ -47,11 +51,11 @@
         "kaynak": {
           "type": "object", "required": ["ad", "yazar", "adres", "lisans"], "additionalProperties": false,
           "properties": {
-            "ad": { "type": "string", "minLength": 1 },
-            "yazar": { "type": "string", "minLength": 1 },
+            "ad": { "$ref": "#/$defs/ikiDil" },
+            "yazar": { "$ref": "#/$defs/ikiDil" },
             "adres": { "type": "string", "pattern": "^https://" },
             "lisans": { "enum": ["CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0", "Kamu malı"] },
-            "degisiklik": { "type": "string" }
+            "degisiklik": { "$ref": "#/$defs/ikiDil" }
           }
         },
         "etiketler": {
@@ -71,7 +75,8 @@
               "merkez": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0 } },
               "kutu": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "type": "integer", "minimum": 0 } },
               "voksel": { "type": "integer", "minimum": 1 },
-              "yaklasik": { "type": "boolean" }
+              "yaklasik": { "type": "boolean" },
+              "sorulmaz": { "type": "boolean" }
             }
           }
         }

@@ -50,11 +50,11 @@
     }
    },
    "kaynak": {
-    "ad": "TotalSegmentator veri seti, sürüm 2.0.1 (inceleme s0108)",
-    "yazar": "Jakob Wasserthal ve ark., University Hospital Basel",
+    "ad": { "tr": "TotalSegmentator veri seti, sürüm 2.0.1 (inceleme s0108)", "en": "TotalSegmentator dataset, version 2.0.1 (study s0108)" },
+    "yazar": { "tr": "Jakob Wasserthal ve ark., University Hospital Basel", "en": "Jakob Wasserthal et al., University Hospital Basel" },
     "adres": "https://doi.org/10.5281/zenodo.10047292",
     "lisans": "CC BY 4.0",
-    "degisiklik": "Görüntü 8 bite kodlandı, vücut dışındaki hava kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi."
+    "degisiklik": { "tr": "Görüntü 8 bite kodlandı, vücut dışındaki hava kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi.", "en": "The image was encoded to 8 bits, the air outside the body was cropped and the axes were reoriented; the classes were mapped to this platform's structure records and merged into a single label volume." }
    },
    "etiketler": [
     {
