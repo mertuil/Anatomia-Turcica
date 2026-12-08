@@ -58,6 +58,10 @@
           "description": "Kameranın durduğu yan: on (önden), arka (arkadan), sag (sağdan), sol (soldan), ust (yukarıdan), alt (aşağıdan).",
           "enum": ["on", "arka", "sag", "sol", "ust", "alt"]
         },
+        "taraf": {
+          "description": "Levhada çift yapıların yalnız bu yanı çizilir; tek yapılar (omurlar) çizilir. Taraf seçilemeyen bölgenin sahnesi içindir (boyun kökü); taraf seçilebilen bölgede taraf sahnenin adresinde yazılır (bolge/ust-ekstremite/damar-sinir/sag).",
+          "enum": ["sag", "sol"]
+        },
         "tur": {
           "description": "Levhanın türü. Verilmezse yapı levhasıdır: yapılar etiketlenir ve sorulur. isaret: çizilen kemiklerin kemik işaretleri (isaretler.json) nokta olarak; yapisma: kemiklerin üzerindeki origo ve insersiyo alanları (yapisma.json) renkli alan olarak etiketlenir ve sorulur. İkisinde de yalniz gerekir, yapilar verilmez.",
           "enum": ["isaret", "yapisma"]

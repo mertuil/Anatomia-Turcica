@@ -381,6 +381,17 @@
           "sahne": "bolge/govde/kemik-kas",
           "yon": "sag",
           "yapilar": ["trapezius", "levator_scapulae", "splenius_capitis", "pectoralis_major", "serratus_anterior", "latissimus_dorsi", "musculi_intercostales_externi", "obliquus_externus_abdominis", "obliquus_internus_abdominis", "ligamentum_inguinale"]
+        },
+        {
+          "id": "boyun-damar-sinir-on",
+          "ad": { "tr": "Boyun kökü arterleri ve sinirleri, önden", "en": "Arteries and nerves of the root of the neck, anterior view" },
+          "sahne": "bolge/boyun/damar-sinir",
+          "yon": "on",
+          "taraf": "sag",
+          "yalniz": ["arteria_subclavia", "carotis_communis", "arteria_vertebralis", "truncus_thyreocervicalis", "arteria_thyreoidea_inferior", "arteria_suprascapularis", "arteria_transversa_colli", "ramus_superficialis_arteriae_transversae_colli", "ramus_profundus_arteriae_transversae_colli", "truncus_costocervicalis", "arteria_cervicalis_profunda", "radices_plexus_brachialis", "truncus_superior_plexus_brachialis", "truncus_medius_plexus_brachialis", "truncus_inferior_plexus_brachialis", "divisio_anterior_trunci_superioris_plexus_brachialis", "divisio_posterior_trunci_superioris_plexus_brachialis", "divisio_anterior_trunci_medii_plexus_brachialis", "divisio_posterior_trunci_medii_plexus_brachialis", "divisio_anterior_trunci_inferioris_plexus_brachialis", "divisio_posterior_trunci_inferioris_plexus_brachialis", "nervus_accessorius"],
+          "yapilar": ["arteria_subclavia", "carotis_communis", "arteria_vertebralis", "truncus_thyreocervicalis", "arteria_thyreoidea_inferior", "arteria_suprascapularis", "arteria_transversa_colli", "ramus_superficialis_arteriae_transversae_colli", "ramus_profundus_arteriae_transversae_colli", "arteria_cervicalis_profunda", "radices_plexus_brachialis", "truncus_superior_plexus_brachialis", "truncus_medius_plexus_brachialis", "truncus_inferior_plexus_brachialis", "divisio_anterior_trunci_superioris_plexus_brachialis", "divisio_anterior_trunci_medii_plexus_brachialis", "divisio_posterior_trunci_medii_plexus_brachialis", "divisio_anterior_trunci_inferioris_plexus_brachialis", "divisio_posterior_trunci_inferioris_plexus_brachialis", "nervus_accessorius"],
+          "gizli": ["os_occipitale", "os_temporale", "mandibula", "scapula", "os_hyoideum"],
+          "kadrajDisi": ["clavicula", "manubrium_sterni", "costa_2", "atlas", "axis", "vertebra_c3", "vertebra_c4", "vertebra_c5", "vertebra_c6", "vertebra_c7", "vertebra_t1", "arteria_vertebralis", "arteria_suprascapularis", "ramus_superficialis_arteriae_transversae_colli", "ramus_profundus_arteriae_transversae_colli", "nervus_accessorius"]
         }
       ]
     },

@@ -21,8 +21,9 @@ import {
  * @typedef {import('./levha.js').LevhaSorusu} LevhaSorusu
  * @typedef {'on' | 'arka' | 'sag' | 'sol' | 'ust' | 'alt'} LevhaYonu
  * @typedef {'isaret' | 'yapisma'} LevhaTuru
- * @typedef {{ id: string, ad: { tr: string, en: string }, sahne: string, yon: LevhaYonu, tur?: LevhaTuru, yalniz?: string[],
- *   katmanlar?: string[], yapilar?: string[], gizli?: string[], kadrajDisi?: string[] }} LevhaTanimi
+ * @typedef {{ id: string, ad: { tr: string, en: string }, sahne: string, yon: LevhaYonu, taraf?: 'sag' | 'sol', tur?: LevhaTuru,
+ *   yalniz?: string[], katmanlar?: string[], yapilar?: string[], gizli?: string[], kadrajDisi?: string[] }} LevhaTanimi
+ *   taraf: çift yapıların yalnız bu yanı çizilir (taraf seçilemeyen bölgenin sahnesinde; öbürlerinde taraf sahnenin adresindedir);
  *   tur: yoksa yapı levhası; isaret: kemik işaretleri, yapisma: kas yapışma alanları sorulur; yalniz: yalnız bu
  *   yapılar çizilir; katmanlar: yalnız bu alt katmanların ağları çizilir ("dolasim/arter"; sahnenin soluk
  *   bağlamı yine çizilir); yapilar: etiketlenecek ve sorulacak yapılar (yoksa yeterince görünen bütün adaylar); gizli: bu
@@ -495,7 +496,8 @@ function cizimKur(levha, ham, yapilar, noktalar) {
 /**
  * @param {{ kap: HTMLElement, m: Ceviri, dosya: LevhaDosyasi, dil: 'tr' | 'en',
  *   cizici: any, sahne: any, geriYukle: () => void,
- *   sahneHazirla: (sahne: string, secenek: { gizli: string[], kadrajDisi: string[], yalniz: string[], katmanlar: string[], tur: LevhaTuru | null }) => Promise<LevhaSahnesi | null>,
+ *   sahneHazirla: (sahne: string, secenek: { gizli: string[], kadrajDisi: string[], yalniz: string[], katmanlar: string[], taraf: 'sag' | 'sol' | null,
+ *     tur: LevhaTuru | null }) => Promise<LevhaSahnesi | null>,
  *   ad: (yapi: string) => { metin: string, dil: string } | null,
  *   kartAdresi: (yapi: string) => string,
  *   depoOku: (anahtar: string, varsayilan: any) => any, depoYaz: (anahtar: string, deger: any) => void,
@@ -601,7 +603,9 @@ export function levhaEkraniKur(g) {
     doldur(lejant);
     durumYaz(m('modelIniyor'));
     try {
-      const s = await g.sahneHazirla(l.sahne, { gizli: l.gizli ?? [], kadrajDisi: l.kadrajDisi ?? [], yalniz: l.yalniz ?? [], katmanlar: l.katmanlar ?? [], tur: l.tur ?? null });
+      const s = await g.sahneHazirla(l.sahne, {
+        gizli: l.gizli ?? [], kadrajDisi: l.kadrajDisi ?? [], yalniz: l.yalniz ?? [], katmanlar: l.katmanlar ?? [], taraf: l.taraf ?? null, tur: l.tur ?? null,
+      });
       if (b !== belirtec) return;
       if (!s) throw new Error(`${l.id}: sahne kurulamadı (${l.sahne})`);
       durumYaz(m('ciziliyor'));

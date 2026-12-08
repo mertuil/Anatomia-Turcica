@@ -8,7 +8,7 @@
 // Saf mantıktır (ekran yok); sinama/sahneler.test.mjs içinde sınanır. Panelin ekranı
 // sahneler-arayuz.js, uygulanması ana.js içindedir. (Üç boyutlu çizim sahne.js'tedir.)
 import { altAcik } from './katman.js';
-import { agTarafi } from './veri.js';
+import { yandaMi } from './veri.js';
 
 /**
  * @typedef {import('./veri.js').TemelYapi} TemelYapi
@@ -210,10 +210,7 @@ export function sahneKur(veri, kimlik) {
   if (!bolge || !cesit) return null;
   const durum = sahneDurumu(katmanlar, cesit.sistemler, cesit.opaklik);
   const taraf = bolge.tarafli ? kimlik.taraf : null;
-  const yanda = (/** @type {string} */ ag) => {
-    const t = agTarafi(ag);
-    return !taraf || t === 'tek' || t === taraf;
-  };
+  const yanda = (/** @type {string} */ ag) => yandaMi(ag, taraf);
   const { kendi, baglam } = bolgeKayitlari(temel, bolge, cesit);
   const suzgec = new Set([...kendi, ...baglam].flatMap((y) => y.model?.aglar ?? []).filter(yanda));
   const asil = new Set(cesit.asil);

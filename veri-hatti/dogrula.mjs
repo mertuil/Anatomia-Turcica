@@ -55,8 +55,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { sahneMetniCoz } from '../site/js/adres.js';
 import { AYAR, modelDosyaAdi } from '../site/js/ayar.js';
 import { agKatmanlari, katmanlariKur } from '../site/js/katman.js';
-import { sahneKur } from '../site/js/sahneler.js';
-import { KART_BOLUMLERI, kapsananAglar, yapilariBirlestir } from '../site/js/veri.js';
+import { bolgeTanimi, sahneKur } from '../site/js/sahneler.js';
+import { KART_BOLUMLERI, kapsananAglar, yandaMi, yapilariBirlestir } from '../site/js/veri.js';
 import { acilisDosyalari } from './acilis.mjs';
 import { ATLAS_ESLEME } from './atlas-kartlari.mjs';
 import { csvOku, glbJson } from './ortak.mjs';
@@ -623,9 +623,12 @@ export function tumDenetimler() {
           hatalar.push(`${ad}: "${l.sahne}" sahnesi kurulamıyor`);
           continue;
         }
+        // Levhanın yanı (taraf) taraf seçilemeyen bölge içindir; öbürlerinde taraf sahnenin adresinde yazılır.
+        if (l.taraf && kimlik?.tur === 'bolge' && bolgeTanimi(kimlik.bolge)?.tarafli) hatalar.push(`${ad}: taraf, taraf seçilebilen bölgede sahnenin adresinde yazılır`);
         const cizilir = (/** @type {string} */ ag) => {
           const k = sahneVerisi.agKatmani.get(ag);
-          return !!k && kurulum.durum.acik.has(k.sistem) && !kurulum.durum.altKapali.has(k.alt) && (!kurulum.suzgec || kurulum.suzgec.has(ag));
+          return !!k && kurulum.durum.acik.has(k.sistem) && !kurulum.durum.altKapali.has(k.alt) && (!kurulum.suzgec || kurulum.suzgec.has(ag))
+            && yandaMi(ag, l.taraf ?? null);
         };
         /** Saydam sistemin ağı: levhada soluk bağlamdır, dokunulmaz. @param {string} ag */
         const soluk = (ag) => kurulum.durum.opaklik.has(/** @type {any} */ (sahneVerisi.agKatmani.get(ag)).sistem);

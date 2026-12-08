@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   adinDili, agTarafi, altAd, cocukDizini, dizinKur, esanlamlar, gorunurYapilar, kapsananAglar, kapsananYapilar, kartGorunur, kartlariBagla,
-  quizAdaylari, ustZinciri, yapiAdi, yapiAglari, yapilariBirlestir, yayinAdlari, yayinGorunumu, yayinKartlari, yayinYapilari,
+  quizAdaylari, ustZinciri, yandaMi, yapiAdi, yapiAglari, yapilariBirlestir, yayinAdlari, yayinGorunumu, yayinKartlari, yayinYapilari,
 } from '../site/js/veri.js';
 import { ornekYapilar, yapi } from './ornekler.mjs';
 
@@ -111,6 +111,15 @@ test('agTarafi ve yapiAglari: sağ, sol ve tek yapılar ayrılır', () => {
   assert.deepEqual(yapiAglari(sternum, 'tek'), ['sternum']);
   assert.deepEqual(yapiAglari(sternum, 'sag'), []);
   assert.deepEqual(yapiAglari(bul(ornekYapilar(), 'costae')), []);
+});
+
+test('yandaMi: taraf verilince öbür yanın ağı düşer, tek yapının ağı kalır', () => {
+  assert.equal(yandaMi('femur_sag', 'sag'), true);
+  assert.equal(yandaMi('femur_sol', 'sag'), false);
+  assert.equal(yandaMi('femur_sol', 'sol'), true);
+  assert.equal(yandaMi('sternum', 'sag'), true);
+  assert.equal(yandaMi('femur_sol'), true);
+  assert.equal(yandaMi('femur_sol', null), true);
 });
 
 test('yapilariBirlestir: TA2 terimi yapı dosyasından, Türkçe ad ve yerleşik eş anlamlılar ad dosyasından gelir', () => {

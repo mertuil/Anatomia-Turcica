@@ -28,7 +28,7 @@ import { Sahne } from './sahne.js';
 import { BOLGELER, bolgeCesitleri, bolgeDisi, bolgeTanimi, sahneKur } from './sahneler.js';
 import { sahnePaneliKur } from './sahneler-arayuz.js';
 import { cihazTercihiniIzle, gecerliTema, temaSec } from './tema.js';
-import { adinDili, atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, kartlariBagla, quizAdaylari, veriYukle, yapiAdi, yapiAglari } from './veri.js';
+import { adinDili, atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, kartlariBagla, quizAdaylari, veriYukle, yandaMi, yapiAdi, yapiAglari } from './veri.js';
 import { gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from './yapisma.js';
 import { ALAN_RENGI, YapismaGorunumu } from './yapisma-arayuz.js';
 
@@ -361,10 +361,12 @@ async function basla() {
    * İşaret ve yapışma levhasında yapılar etiketlenmez; onların yerine çizilen kemiklerin
    * işaretleri ya da yapışma alanları öğe olarak döner (levhaIsaretleri, levhaAlanlari).
    * @param {string} metin Sahnenin adresteki yazımı ("bolge/el/kemik/sag")
-   * @param {{ gizli: string[], kadrajDisi: string[], yalniz: string[], katmanlar: string[], tur: import('./levha-arayuz.js').LevhaTuru | null }} secenek
+   * @param {{ gizli: string[], kadrajDisi: string[], yalniz: string[], katmanlar: string[], taraf: 'sag' | 'sol' | null,
+   *   tur: import('./levha-arayuz.js').LevhaTuru | null }} secenek
    *   gizli: bu levhada çizilmeyen yapılar; kadrajDisi: çizilen ama çerçeveyi belirlemeyen yapılar;
    *   yalniz: boş değilse yalnız bu yapılar çizilir (kimlikleriyle); katmanlar: boş değilse yalnız bu alt
-   *   katmanların ağları çizilir ("dolasim/arter"); tur: levhanın türü (yoksa yapı levhası)
+   *   katmanların ağları çizilir ("dolasim/arter"); taraf: verilirse çift yapıların yalnız bu yanı çizilir
+   *   (taraf seçilemeyen bölgede, boyun kökünde); tur: levhanın türü (yoksa yapı levhası)
    * @returns {Promise<import('./levha-arayuz.js').LevhaSahnesi | null>}
    */
   async function levhaSahnesi(metin, secenek) {
@@ -393,7 +395,7 @@ async function basla() {
       if (modelAdi.endsWith('-nc')) continue;
       const once = aglar.size + soluklar.size;
       for (const [ad, ag] of model.aglar) {
-        if (kapali.has(ad) || gizliAglar.has(ad) || (kurulum.suzgec && !kurulum.suzgec.has(ad))) continue;
+        if (kapali.has(ad) || gizliAglar.has(ad) || !yandaMi(ad, secenek.taraf) || (kurulum.suzgec && !kurulum.suzgec.has(ad))) continue;
         const katman = agKatmani.get(ad);
         if (katman && kurulum.durum.opaklik.has(katman.sistem)) soluklar.set(ad, ag);
         else if ((!yalnizAglar || yalnizAglar.has(ad)) && (!katmanSuzgeci || (katman && katmanSuzgeci.has(katman.alt)))) aglar.set(ad, ag);

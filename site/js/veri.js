@@ -187,6 +187,17 @@ export function agTarafi(ag) {
 }
 
 /**
+ * Ağ verilen yanda mı: taraf verilmemişse ya da ağ tek bir yapınınsa her zaman.
+ * @param {string} ag
+ * @param {Taraf | null} [taraf]
+ * @returns {boolean}
+ */
+export function yandaMi(ag, taraf = null) {
+  const t = agTarafi(ag);
+  return !taraf || t === 'tek' || t === taraf;
+}
+
+/**
  * İki listeyi yinelemeden birleştirir; boşsa undefined döner.
  * @param {string[] | undefined} a
  * @param {string[] | undefined} b
