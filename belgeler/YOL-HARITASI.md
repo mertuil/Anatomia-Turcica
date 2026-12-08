@@ -110,16 +110,18 @@ Faz şu durumda bitmiş sayılır:
 
 ## 7. faz: levhalar ve voksel
 
-**Durum (8 Aralık 2026):** Bitti. Yayın ve levha listelerinin gözden geçirilmesi sahibini bekler (`KARARLAR.md`, 246-254; açık karar 63).
+**Durum (8 Aralık 2026):** Bitti. Yayın ve levha listelerinin gözden geçirilmesi sahibini bekler (`KARARLAR.md`, 246-260; açık kararlar 63 ve 64).
 
 - **Levhalar.** Üç bölümde 15 levha: üst ekstremite, alt ekstremite, baş ve gövde. Levhalar görüntü dosyası değildir; sayfa indirdiği 3B modelden dik izdüşümle çizer. Keşfet kipinde adlar levhanın iki yanına yazılır, dar ekranda numarayla gösterilir. Dokunulan yapının adı ve kartı açılır. Bul ve Adlandır kiplerinde on soruluk tur oynanır; her levha ve kip için en iyi sonuç saklanır.
 - **Küp görünümü.** Araç çubuğundaki düğme, görünen yapıları sahneye hizalı küplerle çizer. Üç küp boyu var; bütün iskelette yaklaşık 26, 13 ve 6,6 mm. Seçim, gizleme, kesit ve saydamlık küplerde de çalışır, küplere tıklanarak yapı seçilir.
-- **İndirme.** Levha listesi ve iki ekranın kodu ilk açılışta inmez; ilk açılış 4,64 MB.
+- **Levhanın kaynağı.** Levhanın altında çizime giren modellerin atıfları ve görüntünün lisansı yazar; ticari olmayan lisanslı böbrek dosyası levhaya çizilmez (`LISANSLAR.md`, "Modelden çizilen görüntüler").
+- **Görüntülemenin voksel sekmesi.** Etiketli BT ve MR setlerinin vokselleri küp olarak 3B çizilir: özgün ya da yaklaşık 3 mm'lik kaba ayrıntı, kesitten kesme ve kesitin gri görüntüsü, yapı gizleme, seçme ve kesite geçiş. Yeni veri getirmez; görüntü setlerin kendi hacimlerinden çizilir.
+- **İndirme.** Levha listesi ve üç aracın kodu ilk açılışta inmez; ilk açılış 4,64 MB.
 
 Faz şu durumda bitmiş sayılır:
 
 - En az bir bölgenin levhaları keşfet, bul ve adlandır kiplerinde oynanabiliyor. Üç bölümün hepsi oynanabiliyor; 15 levha yerelde çizildi.
-- Voksel görünümü gezintide açılıp kapanabiliyor; gizleme, izole etme, seçim ve kesitle birlikte çalışıyor.
+- Voksel görünümü gezintide açılıp kapanabiliyor; gizleme, izole etme, seçim ve kesitle birlikte çalışıyor. Görüntüleme setlerinin vokselleri de üç sette 3B çiziliyor.
 - Sınamalar, tip denetimi ve veri doğrulaması geçiyor; ilk açılış 5 MB'ın altında.
 
 ## Fazlar arası notlar

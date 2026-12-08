@@ -36,6 +36,34 @@ const ADRES_CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const ADRES_Z_ANATOMY = 'https://github.com/Z-Anatomy/Models-of-human-anatomy';
 const ADRES_DEPO = 'https://github.com/mertuil/Anatomia-Turcica';
 
+/** Modelden çizilen görüntülerin altındaki atıfların sırası (bu sayfadaki sırayla). */
+const MODEL_ATIF_SIRASI = [ATIF_Z_ANATOMY, ATIF_BODYPARTS3D, ATIF_BRAINDER_Z, ATIF_BRAINDER, ATIF_DUNDEE, ATIF_BOBREK, ATIF_HRA, ATIF_IEMAP, ATIF_DAVID];
+
+/**
+ * Sayfanın model dosyalarından çizdiği bir görüntünün (levha) atıfları: çizime giren model
+ * dosyalarının kaynakları, bu sayfadaki sırayla ve birer kez (LISANSLAR.md, 3. bölüm).
+ * Adı "-bp3d", "-hra" ya da "-iemap" ile biten dosyalar ek kaynaklardandır; öbürleri Z-Anatomy'den.
+ * @param {Iterable<string>} modeller Model dosyalarının adları ("iskelet", "sindirim-bp3d")
+ * @returns {string[]}
+ */
+export function modelAtiflari(modeller) {
+  /** @type {Set<string>} */
+  const atiflar = new Set();
+  for (const ad of modeller) {
+    if (ad.endsWith('-bp3d')) atiflar.add(ATIF_BODYPARTS3D);
+    else if (ad.endsWith('-hra')) atiflar.add(ATIF_HRA);
+    else if (ad.endsWith('-iemap')) { atiflar.add(ATIF_IEMAP); atiflar.add(ATIF_DAVID); }
+    else {
+      atiflar.add(ATIF_Z_ANATOMY);
+      atiflar.add(ATIF_BODYPARTS3D);
+      if (ad === 'beyin') { atiflar.add(ATIF_BRAINDER_Z); atiflar.add(ATIF_BRAINDER); }
+      if (ad === 'sinir') atiflar.add(ATIF_DUNDEE);
+      if (ad.endsWith('-nc')) atiflar.add(ATIF_BOBREK);
+    }
+  }
+  return MODEL_ATIF_SIRASI.filter((a) => atiflar.has(a));
+}
+
 /**
  * Dış bağlantı. Yalnız tıklanınca açılır; sayfa kendiliğinden dış istek yapmaz.
  * @param {string} adres
@@ -53,7 +81,7 @@ const METIN = {
     giris: 'Anatomia Turcica, lisansları farklı parçalardan oluşur. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; başka kaynaklardan türetilen dosyalar o kaynakların lisansını taşır.',
     modelBaslik: '3B modeller',
     goruntuBaslik: 'Görüntüleme',
-    goruntu: ['Görüntüleme ekranındaki kesit görüntüleri ve etiketleri herkese açık araştırma verisinden alınmıştır. Karın ve pelvis BT seti TotalSegmentator veri setinden, bel omurgası ve karın MR setleri TotalSegmentator MRI veri setinden birer incelemedir. Görüntü dosyaları (', 'goruntuleme/', ') ', ' lisansıyla, aşağıdaki atıflarla paylaşılır. Değişiklikler: görüntü 8 bite kodlandı, vücut dışındaki hava kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi. Eşleme ve setlerin listesi (', 'veri/goruntuleme.json', ') CC BY-SA 4.0 ile paylaşılır.'],
+    goruntu: ['Görüntüleme ekranındaki kesit görüntüleri ve etiketleri herkese açık araştırma verisinden alınmıştır. Karın ve pelvis BT seti TotalSegmentator veri setinden, bel omurgası ve karın MR setleri TotalSegmentator MRI veri setinden birer incelemedir. Görüntü dosyaları (', 'goruntuleme/', ') ', ' lisansıyla, aşağıdaki atıflarla paylaşılır. Değişiklikler: görüntü 8 bite kodlandı, vücut dışındaki hava kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi. Eşleme ve setlerin listesi (', 'veri/goruntuleme.json', ') CC BY-SA 4.0 ile paylaşılır. Voksel sekmesindeki 3B görünüm yeni bir veri değildir: sayfa onu bu setlerin etiketlerinden tarayıcıda çizer; görüntü setin lisansını ve atfını taşır.'],
     atlasBaslik: 'Baş-Boyun Anatomi Atlası',
     atlas: ['Baş ve boyun yapılarının bir kısmının kart metinleri Baş-Boyun Anatomi Atlası\'ndan alınmıştır. Bu kartlar ve onlara eklenen bilgiler ayrı bir veri dosyasında (', 'veri/atlas-kartlari.json', ') ', ' lisansıyla, şu atıfla paylaşılır:'],
     model1: 'İskelet, eklem, kas, dolaşım, lenf, sinir, beyin, solunum, sindirim, ürogenital, endokrin ve duyu organları modelleri, kas yapışma alanları ve kemik işaretleri Z-Anatomy\'den türetilmiştir. Z-Anatomy modelleri de BodyParts3D\'den türetilmiştir. İstenen atıflar:',
@@ -65,6 +93,7 @@ const METIN = {
     ekBaslik: 'Z-Anatomy\'de olmayan yapılar',
     ek: ['Z-Anatomy\'de ağı olmayan bazı yapılar başka açık kaynaklardan alındı ve modelimize oturtuldu. Bu dosyalar ', ' lisansıyla, aşağıdaki atıflarla paylaşılır. İleum (', 'sindirim-bp3d', ') ve corona ciliaris (', 'duyu-bp3d', ') BodyParts3D\'den; kadın iç genital organları (', 'genital-hra', ') HRA\'dan, başka bir bedenden (Visible Human Project, kadın), bu yüzden biçimleri ve konumları yaklaşıktır; iç kulağın kemik ve zar labirenti (', 'kulak-iemap', ') IE-Map\'ten gelir. İç kulak önceki sürümlerde ticari olmayan lisanslı bir modelden alınıyordu; artık kullanılmıyor.'],
     modelLisans: ['Z-Anatomy\'den türetilen öbür model dosyaları (', 'modeller/', ' klasörü) ', ' lisansıyla paylaşılır. Kaynak: '],
+    modelCizim: 'Levhalar (2B) ve küp görünümü görüntü dosyası değildir; sayfa onları bu modellerden tarayıcıda çizer. Görüntüler çizildikleri modellerin lisansını ve atıflarını taşır; levhanın altında o levhaya giren modellerin atıfları yazar. Ticari olmayan lisanslı böbrek dosyası levhalara çizilmez.',
     degisiklikBaslik: 'Yapılan değişiklikler',
     degisiklikler: [
       'İskelet modeli için kemikler, kaburga kıkırdakları ve dişler; eklem modeli için eklem kapsülleri, bağlar, zarlar, eklem diskleri, menisküsler, eklem dudakları ve corpus adiposum infrapatellare; kas modeli için kaslar, tendonlar, fasyalar, bursalar ve tendon kılıfları; dolaşım modeli için kalbin odacıkları, papiller kasları ve kapak yaprakçıkları, arterler ve venler; lenf modeli için lenf düğümleri ve lenfoid organlar (Thymus, Splen, Tonsilla palatina); sinir modeli için beyin sapı, beyincik, omurilik, beynin iç yapıları ve boşlukları, beyin ve omurilik zarları ile sinirler; beyin modeli için kaynakta ayrı malzemeyle ayırt edilen beyin parçaları (beyin korteksi, beyaz cevher yolları, komissürler, beyin sapı ve omuriliğin bazı parçaları); solunum modeli için burun ve gırtlak kıkırdakları, gırtlağın eklemi, bağları ve zarları, burun boşluğunun mukozası, epiglottis, soluk borusu, bronş ağacı (ana, lob ve segment bronşları), akciğer lobları ve plevra; sindirim modeli için dil, diş eti, yumuşak damak, tükürük bezleri ve kanalları, yutağın bölümleri, yemek borusu, mide, ince ve kalın bağırsağın modellenmiş bölümleri, karaciğer ve segmentleri, safra kesesi ve safra yolu, pankreas ve kanalları, periton yapıları (omentumlar, mezokolon, mezoappendiks); ürogenital model için üreter, mesane, üretra ve erkek genital organları; endokrin model için hipofizin iki lobu, epifiz, tiroid, paratiroidler ve böbreküstü bezleri; duyu organları modeli için göz küresinin katmanları ve içerikleri, gözyaşı aygıtı, göz küresinin asıcı bağı, kulak zarı ve östaki borusu; ayrı dosyada böbrek seçildi. Öbür yapılar bu sürüme alınmadı (örneğin sinüs ve etmoid hücre hacimleri ile göz küresinin ön ve arka segmentini gösteren iki bölge hacmi; ikincileri içlerindeki yapılarla aynı yeri kaplar).',
@@ -114,7 +143,7 @@ const METIN = {
     giris: 'Anatomia Turcica is made of parts under different licences. The platform\'s own content is protected and its code is shared under CC BY-SA 4.0; files derived from other sources carry the licences of those sources.',
     modelBaslik: '3D models',
     goruntuBaslik: 'Imaging',
-    goruntu: ['The cross-sectional images and labels on the imaging screen are taken from publicly available research data. The abdomen and pelvis CT set is one study from the TotalSegmentator dataset; the lumbar spine and abdomen MRI sets are one study each from the TotalSegmentator MRI dataset. The image files (', 'goruntuleme/', ') are shared under ', ' with the attributions below. Changes: the image was encoded to 8 bits, the air outside the body was cropped and the axes were reoriented; the classes were mapped to this platform\'s structure records and merged into one label volume. The mapping and the list of sets (', 'veri/goruntuleme.json', ') are shared under CC BY-SA 4.0.'],
+    goruntu: ['The cross-sectional images and labels on the imaging screen are taken from publicly available research data. The abdomen and pelvis CT set is one study from the TotalSegmentator dataset; the lumbar spine and abdomen MRI sets are one study each from the TotalSegmentator MRI dataset. The image files (', 'goruntuleme/', ') are shared under ', ' with the attributions below. Changes: the image was encoded to 8 bits, the air outside the body was cropped and the axes were reoriented; the classes were mapped to this platform\'s structure records and merged into one label volume. The mapping and the list of sets (', 'veri/goruntuleme.json', ') are shared under CC BY-SA 4.0. The 3D view on the voxel tab is not new data: the page draws it in the browser from the labels of these sets, and the image carries the licence and attribution of its set.'],
     atlasBaslik: 'Head and Neck Anatomy Atlas',
     atlas: ['Card texts for some head and neck structures are taken from the Head and Neck Anatomy Atlas (Baş-Boyun Anatomi Atlası). These cards and the information added to them are kept in a separate data file (', 'veri/atlas-kartlari.json', ') and shared under ', ' with this attribution:'],
     model1: 'The skeleton, joint, muscle, circulatory, lymphatic, nervous system, brain, respiratory, digestive, urogenital, endocrine and sense organ models, the muscle attachment areas and the bony landmarks are derived from Z-Anatomy. The Z-Anatomy models are in turn derived from BodyParts3D. Requested attributions:',
@@ -126,6 +155,7 @@ const METIN = {
     ekBaslik: 'Structures not in Z-Anatomy',
     ek: ['Some structures that have no mesh in Z-Anatomy were taken from other open sources and fitted to our model. These files are shared under ', ' with the attributions below. The ileum (', 'sindirim-bp3d', ') and the ciliary crown (', 'duyu-bp3d', ') come from BodyParts3D; the female internal genital organs (', 'genital-hra', ') from HRA, from another body (Visible Human Project, female), so their shape and position are approximate; the bony and membranous labyrinth of the inner ear (', 'kulak-iemap', ') from IE-Map. The inner ear was formerly taken from a model licensed for non-commercial use only; it is no longer used.'],
     modelLisans: ['The other model files derived from Z-Anatomy (the ', 'modeller/', ' folder) are shared under ', '. Source: '],
+    modelCizim: 'The plates (2D) and the cube view are not image files; the page draws them from these models in the browser. The images carry the licences and attributions of the models they are drawn from; below each plate, the attributions of the models in that plate are given. The non-commercial kidney file is not drawn on the plates.',
     degisiklikBaslik: 'Changes made',
     degisiklikler: [
       'For the skeleton model bones, costal cartilages and teeth were selected; for the joint model joint capsules, ligaments, membranes, articular discs, menisci, labra and the infrapatellar fat pad; for the muscle model muscles, tendons, fasciae, bursae and tendon sheaths; for the circulatory model the chambers, papillary muscles and valve leaflets of the heart, the arteries and the veins; for the lymphatic model the lymph nodes and the lymphoid organs (Thymus, Splen, Tonsilla palatina); for the nervous system model the brainstem, the cerebellum, the spinal cord, the inner structures and cavities of the brain, the meninges and the nerves; for the brain model the brain parts set apart in the source by their own materials (the cerebral cortex, white matter tracts, commissures and some parts of the brainstem and the spinal cord); for the respiratory model the nasal and laryngeal cartilages, the joints, ligaments and membranes of the larynx, the mucosa of the nasal cavity, the epiglottis, the trachea, the bronchial tree (main, lobar and segmental bronchi), the lobes of the lungs and the pleura; for the digestive model the tongue, the gingivae, the soft palate, the salivary glands and their ducts, the parts of the pharynx, the oesophagus, the stomach, the modelled parts of the small and large intestines, the liver and its segments, the gallbladder and the biliary tract, the pancreas and its ducts, and peritoneal structures (omenta, mesocolon, mesoappendix); for the urogenital model the ureter, the bladder, the urethra and the male genital organs; for the endocrine model the two lobes of the hypophysis, the pineal gland, the thyroid, the parathyroids and the suprarenal glands; for the sense organ model the layers and contents of the eyeball, the lacrimal apparatus, the suspensory ligament of the eyeball, the tympanic membrane and the pharyngotympanic tube; and, in a separate file, the kidney. Other structures are not included in this version (for example the volumes of the sinuses and the ethmoidal cells, and two region volumes showing the anterior and posterior segments of the eyeball; the latter occupy the same space as the structures inside them).',
@@ -204,6 +234,7 @@ export function kaynaklarSayfasi(dil, t) {
     el('p', {}, m.modelNc[0], kod(m.modelNc[1]), m.modelNc[2], kod(m.modelNc[3]), m.modelNc[4]),
     atif(ATIF_BOBREK),
     el('p', {}, m.modelLisans[0], kod(m.modelLisans[1]), m.modelLisans[2], bag(ADRES_CC_BY_SA, 'CC BY-SA 4.0'), m.modelLisans[3], bag(ADRES_Z_ANATOMY), '.'),
+    el('p', {}, m.modelCizim),
     el('h3', {}, m.degisiklikBaslik),
     liste(m.degisiklikler),
     el('h3', {}, m.ekBaslik),

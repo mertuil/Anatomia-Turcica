@@ -36,7 +36,7 @@ Lisans sınırı dosya sınırıdır: CC BY-SA lisanslı veri ya da kod ile koru
 | `site/veri/goruntuleme.json`: görüntüleme setlerinin listesi, etiketlerin yapı kayıtlarına eşlemesi ve her setin kaynağı; `veri-hatti/kurallar/goruntu-etiketleri.json` ve `veri-hatti/kurallar/goruntu-setleri/` | CC BY-SA 4.0; setlerin kaynak atfıyla (6. bölüm) |
 | `site/kitaplik/`: three.js | MIT |
 | Kodumuz: `site/index.html`, `site/css/`, `site/js/`, `sema/`, `sinama/`, `tipler/`, `veri-hatti/` içindeki betikler, `package.json` ve yapılandırma dosyaları | CC BY-SA 4.0 (1. bölüm) |
-| İçeriğimiz: `site/veri/adlar.json` (Türkçe adlar, kalıpla kurulmuş adlar), `site/veri/kartlar.json` (kart metinleri), quiz içeriği, `site/gorsel/`, `belgeler/` ile `veri-hatti/` altındaki belgeler (`.md`) ve kökteki belgeler | © Tüm hakları saklıdır |
+| İçeriğimiz: `site/veri/adlar.json` (Türkçe adlar, kalıpla kurulmuş adlar), `site/veri/kartlar.json` (kart metinleri), quiz içeriği, `site/veri/levhalar.json` (levhaların listesi, yönleri ve yapı listeleri), `site/gorsel/`, `belgeler/` ile `veri-hatti/` altındaki belgeler (`.md`) ve kökteki belgeler | © Tüm hakları saklıdır |
 
 ## Baş-Boyun Anatomi Atlası
 
@@ -48,7 +48,7 @@ Lisans sınırı dosya sınırıdır: CC BY-SA lisanslı veri ya da kod ile koru
 - **Z-Anatomy**: Gauthier Kervyn ve ark. Kaynak depolar: [The-blend](https://github.com/Z-Anatomy/The-blend) (Blender şablonu) ve [Models-of-human-anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy). Lisans: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). İstenen atıf: "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0".
 - **BodyParts3D**: © The Database Center for Life Science. Z-Anatomy modelleri BodyParts3D'den türetilmiştir. Lisans: [CC BY 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) (DBCLS, 27 Şubat 2025'te güncelledi; Z-Anatomy'nin güncel lisans belgesi de CC BY 4.0 yazar). Atıf: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". Not: Z-Anatomy şablonuyla gelen `License.txt` atfı eski biçimiyle verir: "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan" (`belgeler/KARARLAR.md`, 209).
 
-**Yükümlülük:** Bu modellerden türetilen her dosya (seçilmiş, sadeleştirilmiş, sıkıştırılmış ya da yeniden adlandırılmış ağlar ile bunlardan üretilen kesit ve etiket görüntüleri) CC BY-SA 4.0 ile paylaşılır ve yukarıdaki atıflar korunur. Yapılan değişiklikler bu dosyada belirtilir.
+**Yükümlülük:** Bu modellerden türetilen her dosya (seçilmiş, sadeleştirilmiş, sıkıştırılmış ya da yeniden adlandırılmış ağlar ile bunlardan üretilen kesit ve etiket görüntüleri) ve sayfanın bu modellerden çizdiği görüntüler (levhalar, küp görünümü; aşağıda, "Modelden çizilen görüntüler") CC BY-SA 4.0 ile paylaşılır ve yukarıdaki atıflar korunur. Yapılan değişiklikler bu dosyada belirtilir.
 
 **Kullanılan sürüm:** `Models-of-human-anatomy` deposundaki `Z-Anatomy.zip` (Blender şablonu), işleme `d999282f4d96cc2a478b985a2ce0689c022ac9da` (5 Aralık 2026). İndirme tarihi 6 Aralık 2026.
 
@@ -102,6 +102,14 @@ Sahibinin kararıyla (`belgeler/KARARLAR.md`, 172-176) Z-Anatomy'de ağı olmaya
 Z-Anatomy'deki yapı tanımları Wikipedia'dan (CC BY-SA 3.0) alınmıştır. Bu tanımlar kullanılmaz; kart metinleri özgün yazılır.
 
 **Z-Anatomy'nin lisans belgesi.** Z-Anatomy'nin güncel lisans belgesi ("Z-LICENSE"; bağlantısı proje deposundaki sorun kayıtlarında verilir) BodyParts3D için CC BY 4.0 yazar. Aynı belge, modeli okumak için yapılan bir uygulamanın değiştirilmiş modelle birlikte kodunu da paylaşmasını ister. Bu yüzden bu deponun kodu da CC BY-SA 4.0 ile paylaşılır (1. bölüm; `belgeler/KARARLAR.md`, 56. karar).
+
+### Modelden çizilen görüntüler: levhalar ve küp görünümü
+
+Levhalar (2B) ve küp görünümü depoda görüntü dosyası olarak durmaz. Sayfa onları, indirdiği model dosyalarından tarayıcıda çizer (`belgeler/KARARLAR.md`, 246 ve 253). Başka bir platformdan, atlastan ya da kitaptan görüntü alınmaz. Bu görüntüler yeni bir kaynak getirmez; çizildikleri modellerin türevidir ve onların lisansını ve atıflarını taşır.
+
+- **Levhalar.** Z-Anatomy'den türetilen modellerden çizilen levha görüntüsü CC BY-SA 4.0 ile, Z-Anatomy ve BodyParts3D atıflarıyla paylaşılır. Ek kaynaklardan gelen bir model (BodyParts3D, HRA, IE-Map; yukarıda) çizime girerse onun atfı da eklenir; o modellerin lisansı (CC BY 4.0) uyarlamanın CC BY-SA 4.0 ile paylaşılmasına izin verir. Ticari olmayan lisanslı böbrek dosyası (`bobrek-nc`) levhaya çizilmez; böylece her levha görüntüsü tek lisansla paylaşılabilir. Levhanın altında çizime giren modellerin atıfları ve lisansı yazar (`site/js/levha-arayuz.js`, `kaynakCiz`; atıflar `site/js/kaynaklar.js`, `modelAtiflari`); ayrıntılar "Kaynaklar ve lisans" sayfasındadır.
+- **Levhalardaki adlar.** Adlar görüntüye işlenmez, üstüne ayrı bir katman olarak yazılır. Latince ve İngilizce adlar yapı dosyasından (`site/veri/yapilar.json`, CC BY-SA 4.0), Türkçe adlar ad dosyasından (`site/veri/adlar.json`, kendi içeriğimiz) gelir. Levhaların listesi, bakış yönleri ve etiketlenecek yapı listeleri (`site/veri/levhalar.json`) kendi içeriğimizdir.
+- **Küp görünümü.** 3B sahnede görünen ağlar küplere çevrilir; küplerin rengi ağın köşe renginden gelir. Görüntü 3B sahnenin kendisi gibi sahnedeki modellerin lisanslarını ve atıflarını taşır; böbrek görünüyorsa onun ticari olmayan şartı da geçerlidir.
 
 ## 4. Terimler
 
@@ -160,6 +168,7 @@ Z-Anatomy'deki yapı tanımları Wikipedia'dan (CC BY-SA 3.0) alınmıştır. Bu
   > Akinci D'Antonoli T, Berger LK, Indrakanti AK, Vishwanathan N, Weiss J, Jung M, Berkarda Z, Rau A, Reisert M, Küstner T, Walter A, Merkle EM, Boll DT, Breit HC, Nicoli AP, Segeroth M, Cyriac J, Yang S, Wasserthal J. TotalSegmentator MRI: Robust Sequence-independent Segmentation of Multiple Anatomic Structures in MRI. Radiology 2025;314(2):e241613. doi:10.1148/radiol.241613.
 - Alınan: iki inceleme ve etiketleri: s0100 (bel omurgası, sagital T2, 3 T; 9 etiket) ve s0167 (karın, gradyan eko, 3 T; 42 etiket). Yalnız bu incelemelerin dosyaları arşivden okundu. Değişiklikler: görüntü 8 bite kodlandı (vücuttaki sinyalin %0,5 ve %99,5 yüzdelikleri 0 ve 255), vücut dışı kırpıldı, eksenler çevrildi (bel omurgası incelemesinin eksenleri hasta eksenlerinden 2,8° sapar, düzeltilmedi); sınıflar yapı kayıtlarına eşlendi ve tek etiket hacminde birleştirildi.
 - Görüntü dosyaları (`site/goruntuleme/`) CC BY 4.0 ile, yukarıdaki atıflarla paylaşılır. Etiketlerin yapı kayıtlarına eşlemesi ve set listesi (`site/veri/goruntuleme.json`) CC BY-SA 4.0'dır. Atıf "Kaynaklar ve lisans" sayfasında ve görüntüleme ekranının altında yazar.
+- **Voksel görünümü.** Görüntüleme ekranının voksel sekmesi yeni veri getirmez: sayfa, yukarıdaki setlerin etiket ve görüntü hacimlerinden (`site/goruntuleme/<set>/etiket.u8.gz`, `hacim.u8.gz`) yapıları küplerle tarayıcıda çizer; renkler ve adlar set listesinden gelir. Çizilen görüntü o setin türevidir ve setin lisansını (CC BY 4.0) ve atfını taşır; atıf sekmenin altında, setin kaynak satırında yazar.
 
 ## 7. İleride eklenecek kaynaklar
 

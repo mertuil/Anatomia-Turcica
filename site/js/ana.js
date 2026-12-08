@@ -287,8 +287,8 @@ async function basla() {
     },
     (hata) => console.error(hata),
   );
-  /** Görüntüleme ekranının istenen durumu (adresten). @type {{ set: string | null, yapi: string | null, taraf: 'sag' | 'sol' | null, quiz: boolean }} */
-  let goruntuHedefi = { set: null, yapi: null, taraf: null, quiz: false };
+  /** Görüntüleme ekranının istenen durumu (adresten). @type {{ set: string | null, yapi: string | null, taraf: 'sag' | 'sol' | null, quiz: boolean, voksel: boolean }} */
+  let goruntuHedefi = { set: null, yapi: null, taraf: null, quiz: false, voksel: false };
   /** @type {Promise<ReturnType<import('./goruntu-arayuz.js').goruntuEkraniKur>> | null} */
   let goruntuEkrani = null;
   /** Ham yapı kayıtları (adı yayın görünümünde süzülmüş yapılar için Latince ad). @type {Map<string, Yapi> | null} */
@@ -312,7 +312,7 @@ async function basla() {
       depoOku,
       depoYaz,
       adresDegisti: (h) => {
-        goruntuHedefi = { set: h.set ?? null, yapi: h.yapi ?? null, taraf: h.taraf ?? null, quiz: Boolean(h.quiz) };
+        goruntuHedefi = { set: h.set ?? null, yapi: h.yapi ?? null, taraf: h.taraf ?? null, quiz: Boolean(h.quiz), voksel: Boolean(h.voksel) };
         if (kip === 'goruntu') adresYaz();
       },
     }));
@@ -362,17 +362,26 @@ async function basla() {
     const gizliAglar = yapilarinAglari(secenek.gizli);
     /** @type {Map<string, any>} */
     const aglar = new Map();
-    for (const [ad, ag] of gorunum.aglar) {
-      if (kapali.has(ad) || gizliAglar.has(ad) || (kurulum.suzgec && !kurulum.suzgec.has(ad))) continue;
-      const sistem = agKatmani.get(ad)?.sistem;
-      if (sistem && kurulum.durum.opaklik.has(sistem)) continue;
-      aglar.set(ad, ag);
+    /** Çizime giren model dosyaları: levhanın altındaki atıf satırı için. @type {string[]} */
+    const modeller = [];
+    for (const [modelAdi, model] of gorunum.modeller) {
+      // Ticari olmayan lisanslı model (böbrek) levhaya çizilmez: levha görüntüsü tek lisansla
+      // (CC BY-SA 4.0) paylaşılabilsin (LISANSLAR.md, 3. bölüm).
+      if (modelAdi.endsWith('-nc')) continue;
+      const once = aglar.size;
+      for (const [ad, ag] of model.aglar) {
+        if (kapali.has(ad) || gizliAglar.has(ad) || (kurulum.suzgec && !kurulum.suzgec.has(ad))) continue;
+        const sistem = agKatmani.get(ad)?.sistem;
+        if (sistem && kurulum.durum.opaklik.has(sistem)) continue;
+        aglar.set(ad, ag);
+      }
+      if (aglar.size > once) modeller.push(modelAdi);
     }
     const cizilen = new Set(aglar.keys());
     const adaylar = quizAdaylari(dizin.gorunur, dizin.cocuklar, cizilen, quizDisi)
       .map((y) => ({ kimlik: y.id, tur: y.tur, aglar: kapsananAglar(y, dizin.cocuklar).filter((a) => cizilen.has(a)) }));
     const kadrajDisi = new Set([...yapilarinAglari(secenek.kadrajDisi)].filter((a) => cizilen.has(a)));
-    return { aglar, adaylar, kadrajDisi };
+    return { aglar, adaylar, kadrajDisi, modeller };
   }
 
   function levhaAc() {
@@ -1268,7 +1277,7 @@ async function basla() {
   function durumAdresi() {
     if (kip === 'goruntu') {
       const h = goruntuHedefi;
-      return adresKur({ kip: 'goruntu', set: h.set, yapi: h.yapi ? { id: h.yapi, taraf: h.taraf } : null, quiz: h.quiz });
+      return adresKur({ kip: 'goruntu', set: h.set, yapi: h.yapi ? { id: h.yapi, taraf: h.taraf } : null, quiz: h.quiz, voksel: h.voksel });
     }
     if (kip === 'levha') return adresKur({ kip: 'levha', levha: levhaHedefi.levha, levhaKipi: levhaHedefi.kip });
     if (kip !== 'gezinti') return adresKur({ kip });
@@ -1801,7 +1810,7 @@ async function basla() {
       kipAyarla(d.kip);
     } else if (d.kip === 'goruntu') {
       // "-" seti: yapının bulunduğu ilk set (karttan gelen bağlantı)
-      goruntuHedefi = { set: d.set === '-' ? null : d.set, yapi: d.yapi?.id ?? null, taraf: d.yapi?.taraf ?? null, quiz: d.quiz };
+      goruntuHedefi = { set: d.set === '-' ? null : d.set, yapi: d.yapi?.id ?? null, taraf: d.yapi?.taraf ?? null, quiz: d.quiz, voksel: Boolean(d.voksel) };
       if (kip === 'goruntu') goruntuEkrani?.then((e) => e.goster(goruntuHedefi), () => {});
       else kipAyarla('goruntu');
     } else if (d.kip === 'levha') {

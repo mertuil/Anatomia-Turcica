@@ -56,7 +56,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 
 - [x] Türkçe ve İngilizce arayüz, tek dil düğmesiyle; Türkçe arayüzde Latince ad ve altında onaylı Türkçe ad, İngilizce arayüzde İngilizce ad (`KARARLAR.md`, 159 ve 167)
 - [x] Telefon düzeni
-- [x] Voksel (küp) görünümü (`KARARLAR.md`, 253-254)
+- [x] Voksel (küp) görünümü (`KARARLAR.md`, 253-254; görüntüleme setlerinin vokselleri: 257-260)
 
 ## 7. Bizi öne geçirecekler
 

@@ -7,7 +7,8 @@
 //   #/sahne/sistem/kas                    sistem sahnesi
 //   #/sahne/bolge/kol/kemik-kas/sag       bölge sahnesi (taraf yazılmamışsa iki taraf)
 //   #/quiz, #/kaynaklar
-//   #/goruntu, #/goruntu/bt-karin-pelvis, #/goruntu/bt-karin-pelvis/ren/sol, #/goruntu/bt-karin-pelvis/quiz
+//   #/goruntu, #/goruntu/bt-karin-pelvis, #/goruntu/bt-karin-pelvis/ren/sol, #/goruntu/bt-karin-pelvis/quiz,
+//   #/goruntu/bt-karin-pelvis/voksel
 //                                         görüntüleme ekranı (set, yapı ve taraf ya da quiz isteğe bağlı)
 //   #/levha, #/levha/ust-ekstremite-kemikleri-on, #/levha/ust-ekstremite-kemikleri-on/bul
 //                                         levha ekranı (levha ve kip isteğe bağlı: keşfet, bul, adlandır)
@@ -21,7 +22,7 @@
  *   | { kip: 'karsilastir', a: AdresYapisi, b: AdresYapisi | null }
  *   | { kip: 'sahne', sahne: SahneKimligi }
  *   | { kip: 'quiz' } | { kip: 'kaynaklar' }
- *   | { kip: 'goruntu', set: string | null, yapi: AdresYapisi | null, quiz: boolean }
+ *   | { kip: 'goruntu', set: string | null, yapi: AdresYapisi | null, quiz: boolean, voksel?: boolean }
  *   | { kip: 'levha', levha: string | null, levhaKipi: LevhaKipi }} AdresDurumu
  */
 
@@ -87,6 +88,7 @@ export function adresCoz(hash) {
     const set = a && SAHNE_PARCASI.test(a) ? a : null;
     const [, c, d] = parcalar;
     if (set && c === 'quiz') return { kip: 'goruntu', set, yapi: null, quiz: true };
+    if (set && c === 'voksel') return { kip: 'goruntu', set, yapi: null, quiz: false, voksel: true };
     return { kip: 'goruntu', set, yapi: set && c ? { id: c, taraf: tarafMi(d) ? d : null } : null, quiz: false };
   }
   if (bolum === 'levha') {
@@ -116,6 +118,7 @@ export function adresKur(d) {
   if (d.kip === 'goruntu') {
     if (!d.set) return '#/goruntu';
     if (d.quiz) return `#/goruntu/${encodeURIComponent(d.set)}/quiz`;
+    if (d.voksel) return `#/goruntu/${encodeURIComponent(d.set)}/voksel`;
     if (!d.yapi) return `#/goruntu/${encodeURIComponent(d.set)}`;
     return `#/goruntu/${encodeURIComponent(d.set)}/${encodeURIComponent(d.yapi.id)}${d.yapi.taraf ? `/${d.yapi.taraf}` : ''}`;
   }

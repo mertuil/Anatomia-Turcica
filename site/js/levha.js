@@ -177,7 +177,7 @@ export function gorunurBolge(b, esik) {
  */
 
 /**
- * Etiketleri levhanın iki yanına dizer, atlas levhalarındaki gibi. Çapası ortanın solunda kalan
+ * Etiketleri levhanın iki yanına dizer. Çapası ortanın solunda kalan
  * yapı sola, sağında kalan sağa yazılır; bir yan sığmazsa ortaya en yakın etiketler öbür yana
  * geçer. Her yanda etiketler çapalarının yüksekliğine göre sıralanır (çizgiler kesişmesin diye)
  * ve aralarında en az `aralik` kalır; ikisi de sığmazsa aralık daralır.
@@ -395,7 +395,7 @@ export function renkGoruntusu(rgba, en, boy, kutu) {
 }
 
 /**
- * Yapıların çevre çizgisi: sınır piksellerini koyulaştırır (atlas levhalarındaki ince çizgi).
+ * Yapıların çevre çizgisi: sınır piksellerini koyulaştırır (yapıları ayıran ince çizgi).
  * @param {Uint8ClampedArray} goruntu RGBA, haritayla aynı boyda
  * @param {Uint8Array} sinir sinirPikselleri sonucu
  * @param {number} oran 0-1; pikselin rengi bu oranla çarpılır

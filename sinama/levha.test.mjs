@@ -10,6 +10,8 @@ import {
   kimlikHaritasi, kimlikRengi, levhaSorulari, renkGoruntusu, sinirPikselleri, sinirUzakligi,
 } from '../site/js/levha.js';
 import { LEVHA_METINLERI } from '../site/js/levha-dil.js';
+import { AYAR } from '../site/js/ayar.js';
+import { modelAtiflari } from '../site/js/kaynaklar.js';
 
 /**
  * Satırları üstten alta verilen bir kimlik ızgarasından WebGL sırasında (alttan üste) RGBA üretir.
@@ -234,4 +236,22 @@ test('levha ekranında kullanılan her metin anahtarı tanımlı, tanımlı her 
   // Kip adları m(k) ile alınır.
   for (const k of ['kesfet', 'bul', 'adlandir']) kullanilan.add(k);
   assert.deepEqual([...kullanilan].sort(), Object.keys(LEVHA_METINLERI.tr).sort());
+});
+
+test('levhanın atıfları: çizime giren modellerin kaynakları, sabit sırayla ve birer kez', () => {
+  const z = modelAtiflari(['iskelet', 'kas']);
+  assert.equal(z.length, 2);
+  assert.match(z[0], /^Z-Anatomy/);
+  assert.match(z[1], /^BodyParts3D/);
+  // Ek kaynaklar: BodyParts3D'den gelen dosya Z-Anatomy atfı istemez.
+  assert.deepEqual(modelAtiflari(['sindirim-bp3d']), [z[1]]);
+  assert.deepEqual(modelAtiflari(['kas', 'sindirim-bp3d', 'iskelet']), z);
+  assert.equal(modelAtiflari(['kulak-iemap']).length, 2);
+  assert.equal(modelAtiflari(['genital-hra']).length, 1);
+  // Beyin ve sinir modellerinin Z-Anatomy'nin istediği ek atıfları.
+  assert.equal(modelAtiflari(['beyin']).length, 4);
+  assert.equal(modelAtiflari(['sinir']).length, 3);
+  assert.deepEqual(modelAtiflari([]), []);
+  // Her model dosyasının en az bir atfı var.
+  for (const ad of Object.keys(AYAR.modelBoyutu)) assert.ok(modelAtiflari([ad]).length > 0, ad);
 });

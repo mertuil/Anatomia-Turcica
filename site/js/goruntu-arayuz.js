@@ -2,13 +2,15 @@
 // Görüntüleme ekranı (6. faz): etiketli BT ve MR kesitleri. Hacim ve etiket dosyaları ekran ilk
 // açılınca, kullanıcı "Görüntüyü yükle" deyince iner (ilk açılışta inmez; belgeler/KARARLAR.md).
 // Üç düzlem, pencere seçenekleri, renkli etiket katmanı, kesitteki yapıların listesi, yapı arama,
-// yapının kartına geçiş ve görüntüleme quizi. Saf mantık goruntu.js'tedir.
+// yapının kartına geçiş, görüntüleme quizi ve voksel sekmesi (etiketli hacmin 3B vokselleri;
+// çizimi goruntu-voksel.js, sekme ilk açılınca iner). Saf mantık goruntu.js ve voksel.js'tedir.
 import { doldur, el } from './dom.js';
 import {
   DUZLEMLER, dilimAl, dilimBoya, dilimEtiketleri, duzlemOlcusu, griTablosu, huTablosu,
   merkezDilimi, pencereleri, quizSorulari, rgb, uygunDuzlemler, voksel,
 } from './goruntu.js';
 import { gzIndir } from './veri.js';
+import { kucultmeKatsayisi, kutulariBirlestir } from './voksel.js';
 
 /**
  * @typedef {import('./goruntu.js').GoruntuDosyasi} GoruntuDosyasi
@@ -16,10 +18,15 @@ import { gzIndir } from './veri.js';
  * @typedef {import('./goruntu.js').GoruntuEtiketi} GoruntuEtiketi
  * @typedef {import('./goruntu.js').Duzlem} Duzlem
  * @typedef {(anahtar: string, d?: Record<string, string | number>) => string} Ceviri
- * @typedef {{ set?: string | null, yapi?: string | null, taraf?: 'sag' | 'sol' | null, quiz?: boolean }} Hedef
+ * @typedef {{ set?: string | null, yapi?: string | null, taraf?: 'sag' | 'sol' | null, quiz?: boolean, voksel?: boolean }} Hedef
+ * @typedef {'gezin' | 'quiz' | 'voksel'} GoruntuKipi
  */
 
 const QUIZ_SORU = 10;
+/** Voksel sekmesinde kaba ayrıntının hedef voksel boyu (mm; goruntu-voksel.js ile aynı). */
+const KABA_MM = 3;
+/** Voksel sekmesindeki yapı gruplarının sırası (etiketin kategorisi). */
+const GRUP_SIRASI = ['kemik', 'kikirdak', 'kas', 'organ', 'akciger', 'arter', 'ven', 'sinir'];
 
 /** Hacim ve etiket dosyalarının bellekteki kopyası (setin adına göre). @type {Map<string, Promise<{ kod: Uint8Array, etiket: Uint8Array }>>} */
 const bellek = new Map();
@@ -47,7 +54,7 @@ export function goruntuEkraniKur(g) {
   let saydamlik = 0.45;
   /** @type {number | null} */
   let secili = null;
-  let kip = /** @type {'gezin' | 'quiz'} */ ('gezin');
+  let kip = /** @type {GoruntuKipi} */ ('gezin');
   /** @type {ReturnType<typeof quizSorulari>} */
   let sorular = [];
   let soruNo = 0;
@@ -55,6 +62,15 @@ export function goruntuEkraniKur(g) {
   /** @type {number | null} */
   let yanit = null;
   let aramaMetni = '';
+  // Voksel sekmesi: ayrıntı, kesme, gizlenen yapılar (set değişince sıfırlanır).
+  /** @type {'ince' | 'kaba'} */
+  let vokselAyrinti = window.innerWidth < 700 ? 'kaba' : 'ince';
+  let vokselKes = false;
+  let vokselGoruntu = true;
+  /** Kesitte hangi yan kalır: 1 ise dizini büyük olan. Varsayılanlar kesit görüntüsündeki bakışı verir. @type {Record<Duzlem, 1 | -1>} */
+  const vokselYan = { aksiyel: -1, koronal: 1, sagital: -1 };
+  /** @type {Set<number>} */
+  const gizli = new Set();
 
   /** @type {Float32Array} */
   let hu = huTablosu(set.kodlama);
@@ -69,10 +85,11 @@ export function goruntuEkraniKur(g) {
   const balon = el('div', { sinif: 'goruntuBalon', hidden: true });
   const yonler = el('div', { sinif: 'goruntuYonler', 'aria-hidden': 'true' });
   const tuvalKabi = el('div', { sinif: 'goruntuTuvalKabi' }, tuval, yonler, balon);
+  const vokselKabi = el('div', { sinif: 'goruntuVokselKabi', hidden: true });
   const denetimler = el('div', { sinif: 'goruntuDenetim' });
   const yan = el('div', { sinif: 'goruntuYan' });
   const durum = el('div', { sinif: 'goruntuDurum', role: 'status' });
-  const govde = el('div', { sinif: 'goruntuGovde' }, el('div', { sinif: 'goruntuSol' }, tuvalKabi, denetimler), yan);
+  const govde = el('div', { sinif: 'goruntuGovde' }, el('div', { sinif: 'goruntuSol' }, tuvalKabi, vokselKabi, denetimler), yan);
   const ust = el('div', { sinif: 'goruntuUst' });
   const kaynak = el('footer', { sinif: 'goruntuKaynak soluk kucuk' });
   const makale = el('article', { sinif: 'goruntuIc' }, ust, durum, govde, kaynak);
@@ -94,6 +111,7 @@ export function goruntuEkraniKur(g) {
     etiketler = new Map(set.etiketler.map((e) => [e.no, e]));
     for (const e of set.etiketler) renkler[e.no] = rgb(e.renk);
     for (const d of DUZLEMLER) dilimler[d] = Math.floor(duzlemOlcusu(set.boyut, d).dilim / 2);
+    gizli.clear();
   }
 
   /** @param {string} anahtar */
@@ -204,6 +222,7 @@ export function goruntuEkraniKur(g) {
       doldur(denetimler);
       doldur(yan);
       tuvalKabi.hidden = true;
+      vokselKabi.hidden = true;
       if (!bellek.has(set.ad)) {
         const toplam = set.dosyalar.hacim.bayt + set.dosyalar.etiket.bayt;
         doldur(durum, el('p', {}, m('giris')), el('p', { sinif: 'soluk' }, m('boyut', { boyut: g.boyutYaz(toplam) })),
@@ -211,6 +230,11 @@ export function goruntuEkraniKur(g) {
       }
       return;
     }
+    if (kip === 'voksel') {
+      vokselCiz();
+      return;
+    }
+    vokselKabi.hidden = true;
     tuvalKabi.hidden = false;
     if (kip === 'quiz') {
       quizCiz();
@@ -222,7 +246,7 @@ export function goruntuEkraniKur(g) {
   }
 
   function ustCiz() {
-    const sekme = (/** @type {'gezin' | 'quiz'} */ k) => el('button', {
+    const sekme = (/** @type {GoruntuKipi} */ k) => el('button', {
       type: 'button', sinif: kip === k ? 'sekme secili' : 'sekme', 'aria-pressed': String(kip === k),
       onclick: () => {
         if (kip === k) return;
@@ -242,7 +266,7 @@ export function goruntuEkraniKur(g) {
     doldur(ust,
       el('p', {}, el('a', { href: '#/', sinif: 'geriBag' }, `← ${m('geri')}`)),
       el('h1', {}, m('baslik')),
-      el('div', { sinif: 'goruntuUstSatir' }, secici, el('div', { sinif: 'sekmeler', role: 'group' }, sekme('gezin'), sekme('quiz'))),
+      el('div', { sinif: 'goruntuUstSatir' }, secici, el('div', { sinif: 'sekmeler', role: 'group' }, sekme('gezin'), sekme('voksel'), sekme('quiz'))),
     );
   }
 
@@ -419,7 +443,169 @@ export function goruntuEkraniKur(g) {
 
   function bildir() {
     const e = secili !== null ? etiketler.get(secili) : undefined;
-    g.adresDegisti({ set: set.ad, yapi: e?.yapi ?? null, taraf: e?.taraf ?? null, quiz: kip === 'quiz' });
+    g.adresDegisti({ set: set.ad, yapi: e?.yapi ?? null, taraf: e?.taraf ?? null, quiz: kip === 'quiz', voksel: kip === 'voksel' });
+  }
+
+  // ---------------------------------------------------------------------------------------
+  // Voksel sekmesi: etiketli hacmin vokselleri 3B (çizimi goruntu-voksel.js)
+  // ---------------------------------------------------------------------------------------
+
+  /** @type {Promise<ReturnType<import('./goruntu-voksel.js').vokselGorunumuKur>> | null} */
+  let vokselSozu = null;
+
+  function vokselModulu() {
+    vokselSozu ??= import('./goruntu-voksel.js').then(({ vokselGorunumuKur }) => vokselGorunumuKur({
+      kap: vokselKabi,
+      m,
+      adi: (no) => {
+        const e = etiketler.get(no);
+        return e ? { metin: etiketAdi(e), dil: etiketDili(e) } : null;
+      },
+      secildi: (no) => sec(no, false),
+    }));
+    vokselSozu.catch(() => { vokselSozu = null; });
+    return vokselSozu;
+  }
+
+  /** @returns {import('./goruntu-voksel.js').VokselDurumu | null} */
+  function vokselDurumu() {
+    if (!veri) return null;
+    return {
+      anahtar: set.ad, kod: veri.kod, etiket: veri.etiket, boyut: set.boyut, aralik: set.aralik, renkler, gizli,
+      secili: secili !== null && !gizli.has(secili) ? secili : null,
+      ayrinti: vokselAyrinti,
+      kesit: vokselKes ? { duzlem, dilim: dilimler[duzlem], yan: vokselYan[duzlem], goruntu: vokselGoruntu, gri } : null,
+      kutu: kutulariBirlestir(set.etiketler.filter((e) => !gizli.has(e.no)).map((e) => e.kutu)),
+    };
+  }
+
+  /**
+   * Yalnız 3B çizimi günceller (kaydırıcı, kesme, gizleme); panelleri yeniden kurmaz.
+   * @param {'kesit' | 'onden'} [bakis] çizimden sonra kamera kesite ya da önden baksın
+   */
+  function vokselGuncelle(bakis) {
+    vokselModulu().then((v) => {
+      const d = vokselDurumu();
+      if (kip !== 'voksel' || !d) return;
+      v.ciz(d);
+      if (bakis === 'kesit') v.kesiteBak();
+      else if (bakis === 'onden') v.ondenBak();
+    }, (hata) => {
+      console.error(hata);
+      if (kip === 'voksel') doldur(vokselKabi, el('p', { sinif: 'goruntuVokselHata' }, m('vokselYuklenemedi')));
+    });
+  }
+
+  function vokselCiz() {
+    tuvalKabi.hidden = true;
+    vokselKabi.hidden = false;
+    balon.hidden = true;
+    vokselDenetimCiz();
+    vokselYanCiz();
+    vokselGuncelle();
+  }
+
+  /** Vokselin boyu (mm), arayüz dilinin sayı biçimiyle. */
+  function vokselBoyu() {
+    const k = vokselAyrinti === 'kaba' ? kucultmeKatsayisi(set.aralik, KABA_MM) : [1, 1, 1];
+    const bicim = new Intl.NumberFormat(g.dil, { maximumFractionDigits: 2 });
+    return set.aralik.map((a, i) => bicim.format(a * k[i])).join(' × ');
+  }
+
+  function vokselDenetimCiz() {
+    const { dilim } = duzlemOlcusu(set.boyut, duzlem);
+    const dugmeGrubu = (/** @type {string} */ baslik, /** @type {HTMLElement[]} */ dugmeler) => el('div', { sinif: 'goruntuGrup', role: 'group', 'aria-label': baslik }, el('span', { sinif: 'goruntuGrupAd' }, baslik), ...dugmeler);
+    const secDugme = (/** @type {string} */ metin, /** @type {boolean} */ secik, /** @type {() => void} */ tikla) => el('button', { type: 'button', sinif: secik ? 'cip secili' : 'cip', 'aria-pressed': String(secik), onclick: tikla }, metin);
+    const kaydirac = /** @type {HTMLInputElement} */ (el('input', {
+      type: 'range', min: 0, max: dilim - 1, step: 1, value: dilimler[duzlem], disabled: !vokselKes,
+      'aria-label': m('dilim', { n: dilimler[duzlem] + 1, toplam: dilim }),
+      oninput: (/** @type {Event} */ e) => {
+        dilimler[duzlem] = Number(/** @type {HTMLInputElement} */ (e.target).value);
+        const yazi = denetimler.querySelector('.dilimYazi');
+        if (yazi) yazi.textContent = m('dilim', { n: dilimler[duzlem] + 1, toplam: dilim });
+        vokselGuncelle();
+      },
+    }));
+    const kalin = Math.max(...set.aralik) / Math.min(...set.aralik) > 2;
+    doldur(denetimler,
+      el('p', { sinif: 'soluk kucuk goruntuVokselNot' }, m('vokselGiris')),
+      dugmeGrubu(m('ayrinti'), [
+        secDugme(m('ince'), vokselAyrinti === 'ince', () => { vokselAyrinti = 'ince'; vokselCiz(); }),
+        secDugme(m('kaba'), vokselAyrinti === 'kaba', () => { vokselAyrinti = 'kaba'; vokselCiz(); }),
+      ]),
+      el('p', { sinif: 'soluk kucuk goruntuVokselNot' }, m('vokselBoyu', { boyut: vokselBoyu() }), kalin ? ` ${m('kalinKesit')}` : ''),
+      el('div', { sinif: 'goruntuGrup' },
+        el('label', { sinif: 'onay' }, el('input', {
+          type: 'checkbox', checked: vokselKes,
+          onchange: (/** @type {Event} */ e) => { vokselKes = /** @type {HTMLInputElement} */ (e.target).checked; vokselDenetimCiz(); vokselGuncelle(vokselKes ? 'kesit' : undefined); },
+        }), el('span', {}, m('kes'))),
+        el('label', { sinif: 'onay' }, el('input', {
+          type: 'checkbox', checked: vokselGoruntu, disabled: !vokselKes,
+          onchange: (/** @type {Event} */ e) => { vokselGoruntu = /** @type {HTMLInputElement} */ (e.target).checked; vokselGuncelle(); },
+        }), el('span', {}, m('kesitGoruntusu')))),
+      dugmeGrubu(m('duzlem'), DUZLEMLER.map((d) => secDugme(m(d), d === duzlem, () => { duzlem = d; vokselDenetimCiz(); vokselGuncelle(vokselKes ? 'kesit' : undefined); bildir(); }))),
+      el('label', { sinif: 'goruntuKaydirac' }, el('span', { sinif: 'dilimYazi' }, m('dilim', { n: dilimler[duzlem] + 1, toplam: dilim })), kaydirac),
+      el('div', { sinif: 'goruntuGrup' },
+        el('button', { type: 'button', sinif: 'dugme', disabled: !vokselKes, onclick: () => { vokselYan[duzlem] = vokselYan[duzlem] > 0 ? -1 : 1; vokselGuncelle('kesit'); } }, m('yonuCevir')),
+        el('button', { type: 'button', sinif: 'dugme', disabled: !vokselKes, onclick: () => vokselGuncelle('kesit') }, m('kesiteBak')),
+        el('button', { type: 'button', sinif: 'dugme', onclick: () => vokselGuncelle('onden') }, m('ondenBak'))),
+    );
+  }
+
+  function vokselYanCiz() {
+    const s = secili !== null ? etiketler.get(secili) : null;
+    const seciliKutu = el('section', { sinif: 'goruntuSecili' }, el('h2', {}, m('secili')));
+    if (s) {
+      seciliKutu.append(
+        el('p', { sinif: 'goruntuSeciliAd' }, el('span', { sinif: 'renkNokta', style: `background:${s.renk}` }), el('span', { lang: etiketDili(s) }, etiketAdi(s))),
+        s.yaklasik ? el('p', { sinif: 'soluk kucuk' }, m('yaklasik')) : '',
+        el('div', { sinif: 'goruntuSeciliEylem' },
+          el('a', { href: g.kartAdresi(s.yapi, s.taraf ?? null), sinif: 'dugme' }, m('kartAc')),
+          el('button', { type: 'button', sinif: 'dugme', onclick: () => { kip = 'gezin'; merkezeGit(s); bildir(); } }, m('kesitteGoster')),
+          el('button', { type: 'button', sinif: 'dugme', onclick: () => { for (const e of set.etiketler) if (e.no !== s.no) gizli.add(e.no); gizli.delete(s.no); vokselCiz(); } }, m('yalnizBu')),
+          el('button', { type: 'button', sinif: 'dugme', onclick: () => { gizli.add(s.no); sec(null, false); } }, m('gizle')),
+          el('button', { type: 'button', sinif: 'dugme', onclick: () => sec(null, false) }, m('secimiKaldir'))),
+      );
+    } else seciliKutu.append(el('p', { sinif: 'soluk' }, m('secimYok')));
+
+    const grupAdlari = {
+      kemik: m('grupKemik'), kikirdak: m('grupKikirdak'), kas: m('grupKas'), organ: m('grupOrgan'),
+      akciger: m('grupAkciger'), arter: m('grupArter'), ven: m('grupVen'), sinir: m('grupSinir'),
+    };
+    const gruplar = [...new Set(set.etiketler.map((e) => e.kategori))]
+      .sort((a, b) => (GRUP_SIRASI.indexOf(a) + 1 || 99) - (GRUP_SIRASI.indexOf(b) + 1 || 99));
+    const grupBolumu = (/** @type {string} */ kategori) => {
+      const liste = set.etiketler.filter((e) => e.kategori === kategori).sort((a, b) => etiketAdi(a).localeCompare(etiketAdi(b), g.dil));
+      const gorunen = liste.filter((e) => !gizli.has(e.no)).length;
+      const kutu = /** @type {HTMLInputElement} */ (el('input', {
+        type: 'checkbox', checked: gorunen === liste.length, 'aria-label': /** @type {Record<string, string>} */ (grupAdlari)[kategori] ?? kategori,
+        onclick: (/** @type {Event} */ e) => e.stopPropagation(),
+        onchange: (/** @type {Event} */ e) => {
+          const ac = /** @type {HTMLInputElement} */ (e.target).checked;
+          for (const x of liste) if (ac) gizli.delete(x.no); else gizli.add(x.no);
+          vokselCiz();
+        },
+      }));
+      kutu.indeterminate = gorunen > 0 && gorunen < liste.length;
+      return el('details', { open: liste.length <= 12 },
+        el('summary', {}, kutu, el('span', {}, /** @type {Record<string, string>} */ (grupAdlari)[kategori] ?? kategori), el('span', { sinif: 'soluk kucuk' }, `${gorunen} / ${liste.length}`)),
+        el('ul', {}, ...liste.map((e) => el('li', {},
+          el('input', {
+            type: 'checkbox', checked: !gizli.has(e.no), 'aria-label': etiketAdi(e),
+            onchange: (/** @type {Event} */ olay) => {
+              if (/** @type {HTMLInputElement} */ (olay.target).checked) gizli.delete(e.no); else gizli.add(e.no);
+              vokselCiz();
+            },
+          }),
+          el('button', { type: 'button', sinif: e.no === secili ? 'goruntuSatir secili' : 'goruntuSatir', onclick: () => sec(e.no === secili ? null : e.no, false) },
+            el('span', { sinif: 'renkNokta', style: `background:${e.renk}` }),
+            el('span', { lang: etiketDili(e) }, etiketAdi(e)))))));
+    };
+    const yapilar = el('section', { sinif: 'goruntuListe goruntuGruplar' },
+      el('h2', {}, m('yapilar')),
+      gizli.size ? el('p', {}, el('button', { type: 'button', sinif: 'dugme', onclick: () => { gizli.clear(); vokselCiz(); } }, m('hepsiniGoster'))) : null,
+      ...gruplar.map(grupBolumu));
+    doldur(yan, seciliKutu, yapilar);
   }
 
   // ---------------------------------------------------------------------------------------
@@ -505,7 +691,7 @@ export function goruntuEkraniKur(g) {
           }
         }
       } else if (istenenSet && istenenSet !== set) setSec(istenenSet.ad);
-      kip = hedef.quiz ? 'quiz' : 'gezin';
+      kip = hedef.quiz ? 'quiz' : hedef.voksel ? 'voksel' : 'gezin';
       if (e) {
         secili = e.no;
         for (const d of DUZLEMLER) dilimler[d] = merkezDilimi(e, d);
@@ -518,6 +704,8 @@ export function goruntuEkraniKur(g) {
     },
     birak() {
       balon.hidden = true;
+      // Voksel sekmesinin çizim bağlamı ekrandan çıkınca bırakılır (3B model sahnesi de bir bağlam kullanır).
+      vokselSozu?.then((v) => v.birak(), () => {});
     },
   };
 }

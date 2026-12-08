@@ -81,14 +81,15 @@ test('adres: görüntüleme ekranı, set, yapı, taraf ve quiz', () => {
   assert.deepEqual(adresCoz('#/goruntu/bt-karin-pelvis/ren/sol'), { kip: 'goruntu', set: 'bt-karin-pelvis', yapi: { id: 'ren', taraf: 'sol' }, quiz: false });
   assert.deepEqual(adresCoz('#/goruntu/bt-karin-pelvis/quiz'), { kip: 'goruntu', set: 'bt-karin-pelvis', yapi: null, quiz: true });
   assert.deepEqual(adresCoz('#/goruntu/-/hepar'), { kip: 'goruntu', set: '-', yapi: { id: 'hepar', taraf: null }, quiz: false });
-  for (const h of ['#/goruntu', '#/goruntu/bt-karin-pelvis', '#/goruntu/bt-karin-pelvis/ren/sag', '#/goruntu/bt-karin-pelvis/quiz']) {
+  assert.deepEqual(adresCoz('#/goruntu/mr-karin/voksel'), { kip: 'goruntu', set: 'mr-karin', yapi: null, quiz: false, voksel: true });
+  for (const h of ['#/goruntu', '#/goruntu/bt-karin-pelvis', '#/goruntu/bt-karin-pelvis/ren/sag', '#/goruntu/bt-karin-pelvis/quiz', '#/goruntu/bt-karin-pelvis/voksel']) {
     assert.equal(adresKur(adresCoz(h)), h);
   }
 });
 
 test('görüntüleme metinlerinin iki dilde aynı anahtarları var ve kodda kullanılan her anahtar tanımlı', () => {
   assert.deepEqual(Object.keys(GORUNTU_METINLERI.tr).sort(), Object.keys(GORUNTU_METINLERI.en).sort());
-  const kod = readFileSync(new URL('site/js/goruntu-arayuz.js', kok), 'utf8');
+  const kod = ['goruntu-arayuz.js', 'goruntu-voksel.js'].map((d) => readFileSync(new URL(`site/js/${d}`, kok), 'utf8')).join('\n');
   const kullanilan = new Set([...kod.matchAll(/\bm\('([a-zA-Z]+)'/g)].map((x) => x[1]));
   for (const k of kullanilan) assert.ok(k in GORUNTU_METINLERI.tr, `tanımsız anahtar: ${k}`);
   for (const p of ['yumusak', 'akciger', 'kemik', 'karaciger', 'aksiyel', 'koronal', 'sagital', 'gezin', 'quiz', 'sag', 'sol']) assert.ok(p in GORUNTU_METINLERI.tr, p);

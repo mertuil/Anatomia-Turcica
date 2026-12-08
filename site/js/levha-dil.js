@@ -35,7 +35,8 @@ export const LEVHA_METINLERI = Object.freeze({
     enIyi: 'Bu levhada en iyi sonucunuz: {dogru} / {n}',
     yeniTur: 'Yeni tur',
     soruYok: 'Bu levhada sorulacak kadar yapı görünmüyor.',
-    kaynak: 'Levha, sayfadaki 3B modelden tarayıcıda çizilir; modelin kaynakları ve lisansları:',
+    kaynak: 'Levha, bu sayfadaki 3B modelden tarayıcıda çizilir. Görüntü, modelin lisansıyla ({lisans}) paylaşılır. Modelin kaynakları:',
+    kaynakAyrinti: 'Ayrıntılar ve yapılan değişiklikler:',
     kaynakBag: 'Kaynaklar ve lisans',
   }),
   en: Object.freeze({
@@ -68,7 +69,8 @@ export const LEVHA_METINLERI = Object.freeze({
     enIyi: 'Your best result on this plate: {dogru} / {n}',
     yeniTur: 'New round',
     soruYok: 'Not enough structures are visible on this plate to ask.',
-    kaynak: 'The plate is drawn in the browser from the 3D model on this page; sources and licences of the model:',
+    kaynak: 'The plate is drawn in the browser from the 3D model on this page. The image is shared under the model\'s licence ({lisans}). Sources of the model:',
+    kaynakAyrinti: 'Details and changes made:',
     kaynakBag: 'Sources and licences',
   }),
 });

@@ -6,6 +6,7 @@
 // Saf mantık levha.js'tedir.
 import * as THREE from 'three';
 import { doldur, el } from './dom.js';
+import { modelAtiflari } from './kaynaklar.js';
 import {
   agKimlikleri, bolgeler, cizgileriKoyulastir, doluKutu, etiketlenecekler, etiketYerlesimi, gorunurBolge,
   haritaKes, kimlikHaritasi, kimlikRengi, levhaSorulari, renkGoruntusu, sinirPikselleri, sinirUzakligi,
@@ -24,9 +25,9 @@ import {
  * @typedef {{ surum: number, haklar: string, bolumler: LevhaBolumu[] }} LevhaDosyasi
  * @typedef {'kesfet' | 'bul' | 'adlandir'} LevhaKipi
  * @typedef {{ levha?: string | null, kip?: LevhaKipi }} Hedef
- * @typedef {{ aglar: Map<string, any>, adaylar: LevhaAdayi[], kadrajDisi: Set<string> }} LevhaSahnesi
+ * @typedef {{ aglar: Map<string, any>, adaylar: LevhaAdayi[], kadrajDisi: Set<string>, modeller: string[] }} LevhaSahnesi
  *   aglar: çizilecek ağlar (ad -> THREE.Mesh); adaylar: sorulabilir yapılar ve çizilen ağları;
- *   kadrajDisi: çerçeveyi belirlemeyen ağların adları
+ *   kadrajDisi: çerçeveyi belirlemeyen ağların adları; modeller: çizime giren model dosyaları (atıf için)
  * @typedef {(anahtar: string, d?: Record<string, string | number>) => string} Ceviri
  * @typedef {{ kimlik: number, yapi: string, ad: string, dil: string, istenen: boolean, bolge: Bolge | null, gorunur: boolean }} LevhaYapisi
  *   kimlik: levha içi kimlik (sırası + 1); istenen: levhanın yapı listesinde (liste yoksa hepsi);
@@ -314,9 +315,21 @@ export function levhaEkraniKur(g) {
   const durum = el('div', { sinif: 'levhaDurum', role: 'status' });
   const govde = el('div', { sinif: 'levhaGovde', hidden: true }, el('div', { sinif: 'levhaSol' }, cerceve), yan);
   const ust = el('div', { sinif: 'levhaUst' });
-  const kaynak = el('footer', { sinif: 'levhaKaynak soluk kucuk' },
-    el('p', {}, `${m('kaynak')} `, el('a', { href: '#/kaynaklar' }, m('kaynakBag')), '.'));
+  const kaynak = el('footer', { sinif: 'levhaKaynak soluk kucuk' });
   const makale = el('article', { sinif: 'levhaIc' }, ust, durum, govde, kaynak);
+
+  /**
+   * Levhanın altındaki kaynak satırı: çizime giren modellerin atıfları ve lisansı (LISANSLAR.md, 3. bölüm).
+   * Ticari olmayan lisanslı model levhaya çizilmediği için lisans tektir.
+   * @param {string[]} modeller
+   */
+  function kaynakCiz(modeller) {
+    const atiflar = modelAtiflari(modeller);
+    doldur(kaynak,
+      el('p', {}, m('kaynak', { lisans: 'CC BY-SA 4.0' })),
+      el('ul', { sinif: 'levhaAtiflar' }, ...atiflar.map((a) => el('li', { lang: 'en' }, a))),
+      el('p', {}, `${m('kaynakAyrinti')} `, el('a', { href: '#/kaynaklar' }, m('kaynakBag')), '.'));
+  }
 
   /** @param {string | null} metin */
   function durumYaz(metin) {
@@ -340,6 +353,7 @@ export function levhaEkraniKur(g) {
     uzerinde = null;
     ortuVerisi = null;
     govde.hidden = true;
+    doldur(kaynak);
     durumYaz(m('modelIniyor'));
     try {
       const s = await g.sahneHazirla(l.sahne, { gizli: l.gizli ?? [], kadrajDisi: l.kadrajDisi ?? [] });
@@ -366,6 +380,7 @@ export function levhaEkraniKur(g) {
       const c = cizimKur(l, ham, yapilar);
       if (!c) throw new Error(`${l.id}: levhada çizilen yapı yok`);
       cizim = c;
+      kaynakCiz(s.modeller);
       durumYaz(null);
       govde.hidden = false;
       if (kip !== 'kesfet') turHazirla();
