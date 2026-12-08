@@ -163,7 +163,7 @@ Sindirim modeli 7 Aralık 2026'da, Sigmoid colon nesnesi Rectum kaydına bağlan
 | `ham/z-anatomy/disa-aktarim/endokrin.glb` | 263.728 | `8bff1e820f1bc7f9debc6e99189f42d2b33682d691f69d1ce94f11dd6252daa5` |
 | `ham/z-anatomy/disa-aktarim/duyu.glb` | 2.685.704 | `ea162c981c3fa9dc26482e2e2925c2db3d21be61b2c03bac091c95cd8373515f` |
 | `ham/z-anatomy/envanter/yapisma.json` | 156.344 | `b8e8a2ea84fb85c63ae7c27623071d8306eaee378afe1f45bdec91622f1e2f90` |
-| `ham/z-anatomy/disa-aktarim/yapisma.glb` | 1.194.712 | `032399533283497931e4c415127bd6b8c7b2f9729196c2023156f61244c44ec1` |
+| `ham/z-anatomy/disa-aktarim/yapisma.glb` | 1.183.216 | `43ec7d71d8ceb0e6756f98087fb1e2cc5bac454a7204de4a0fcc28ac4b9500f7` |
 | `ham/z-anatomy/envanter/isaretler.json` | 1.061.973 | `d71ee155021c9a679376b1dc8ef9bb9d605753c52d97584459b11f31a6084d07` |
 
 Dışa aktarım raporları:
@@ -192,7 +192,7 @@ Sinir modelinin kaynağı 246 eğri (sinirler) ve 119 ağ nesnesidir; eğriler b
 
 İç organ ve duyu organı modelleri (solunum, sindirim, urogenital, bobrek-nc, endokrin, duyu; o gün ayrıca ic-kulak-nc, sonradan kaldırıldı) 7 Aralık 2026'da aynı kaynak dosyadan dışa aktarıldı; hiçbiri uyarı vermedi. Bu modellerde eğri yalnız solunumdadır: bronşlar kaynakta eğri olarak çizilmiştir ve betiğin varsayılan çözünürlüğüyle ağa çevrildi; trakea ağdır. Doku sınıflarının geçtiği ağ sayısı: solunumda `bronz` 29, `kikirdak` 12, `bag` 8, `akciger` 5, `fasya` 1, `mukoza` 1; sindirimde `bez` 15, `organ` 9, `bagirsak` 8, `mukoza` 8, `bag` 5, `periton` 3, `safra` 2; ürogenitalde `kanal` 7, `bez` 5, `mukoza` 5, `organ` 1; `bobrek-nc` dosyasında `kanal` 2, `organ` 2; endokrinde `bez` 10; duyu organlarında `kornea` 8, `mukoza` 8, `bag` 6, `iris` 4, `bez` 2, `goz` 2, `kikirdak` 2. Malzemesi düzeltilen nesneler (`belgeler/KARARLAR.md`, 138. karar): endokrinde Adenohypophysis, Neurohypophysis ve Pineal gland kaynakta beyin çekirdeklerinin malzemesini taşır, `bez` sınıfına; duyu organlarında Zonular fibres'in iki yanı kaynakta kas malzemesi taşır, `bag` sınıfına yazıldı.
 
-Kas yapışma alanları (`yapisma`) 7 Aralık 2026'da aynı kaynak dosyadan, kendi betiğiyle (`veri-hatti/yapisma-aktar.py`) aktarıldı (`belgeler/VERI-HATTI.md`, "Yapışma alanları"; `belgeler/KARARLAR.md`, 154-157). Kaynaktaki "2: Muscular insertions" koleksiyonunda 705 alan nesnesi vardır. Eşleme tablosunda (`veri-hatti/esleme/yapisma-esleme.csv`) 728 satır durur: 677 alan alındı, kaynakta tek yanı olan 23 alanın öbür yanı aynalandı, 28 alan nesnesi gerekçesiyle dışarıda kaldı. Modelde 700 ağ vardır; bunların 349'u eşinin ağını aynalanarak paylaşır, paylaşılan ağlar bir kez sayılınca 37.923 üçgen eder. Alanlar kemik yüzeyinden 0,6 mm kaldırıldı. İki alanın yüzleri kemiğe doğru çevrildi (`gluteus_medius_muscle_e_sol`, `tibialis_posterior_muscle_o_sag`). Betik, kemiğinden 3 mm'den uzak duran altı alan için (iki yanda) uyarı verdi:
+Kas yapışma alanları (`yapisma`) 7 Aralık 2026'da aynı kaynak dosyadan, kendi betiğiyle (`veri-hatti/yapisma-aktar.py`) aktarıldı (`belgeler/VERI-HATTI.md`, "Yapışma alanları"; `belgeler/KARARLAR.md`, 154-157). 8 Aralık 2026'da M. flexor ulnaris carpi'nin ulnar başının alanı dışarıda bırakılarak yeniden aktarıldı (271); öbür alanların ağları ve rapordaki değerleri değişmedi. Kaynaktaki "2: Muscular insertions" koleksiyonunda 705 alan nesnesi vardır. Eşleme tablosunda (`veri-hatti/esleme/yapisma-esleme.csv`) 728 satır durur: 681 alan alındı, kaynakta tek yanı olan 23 alanın öbür yanı aynalandı, 24 alan nesnesi gerekçesiyle dışarıda kaldı. Modelde 704 ağ vardır; bunların 351'i eşinin ağını aynalanarak paylaşır, paylaşılan ağlar bir kez sayılınca 37.809 üçgen eder. Alanlar kemik yüzeyinden 0,6 mm kaldırıldı. İki alanın yüzleri kemiğe doğru çevrildi (`gluteus_medius_muscle_e_sol`, `tibialis_posterior_muscle_o_sag`). Betik, kemiğinden 3 mm'den uzak duran altı alan için (iki yanda) uyarı verdi:
 
 | Alan | Kemik (kaynaktaki üst nesne) | Uzaklık (ortanca, mm) | Durum |
 |---|---|---|---|
@@ -246,8 +246,8 @@ Kemik işaretleri 7 Aralık 2026'da aynı kaynak dosyadan, kendi betiğiyle (`ve
 | `site/modeller/endokrin-ayrintili.glb` | 63.728 | `c957068c2d8050ed33ccf3683c0cb878ad268052d78889c52873c53dc00f7a7c` |
 | `site/modeller/duyu-hafif.glb` | 159.728 | `eec60d1fe1537ef8295c381ab86163c7edc34823ee0e0fddab102851d3746c98` |
 | `site/modeller/duyu-ayrintili.glb` | 281.672 | `b141254503951ee65e0ae9e3ad9db329174eff0fe012bc94226bf6e1f99da56d` |
-| `site/modeller/yapisma-hafif.glb` | 522.280 | `9e1c17b623b60c3c7533f227d25c442c8cb7a708cba30663e097e1dea92e481b` |
-| `site/modeller/yapisma-ayrintili.glb` | 522.280 | `9e1c17b623b60c3c7533f227d25c442c8cb7a708cba30663e097e1dea92e481b` |
+| `site/modeller/yapisma-hafif.glb` | 519.124 | `bbc6ae078771973571c0763679f986d7d90c419fd197256e69945f3430a01f7a` |
+| `site/modeller/yapisma-ayrintili.glb` | 519.124 | `bbc6ae078771973571c0763679f986d7d90c419fd197256e69945f3430a01f7a` |
 | `site/modeller/sindirim-bp3d-hafif.glb` | 24.144 | `caef8a6c559e422cb0751ee7484500a6ad56c36df1182d844673c5b5274170bd` |
 | `site/modeller/sindirim-bp3d-ayrintili.glb` | 42.464 | `c40aa00b3a77db7c3a0f5da37d69dcd1907d9f91f9e204c964a31e4dd65a1703` |
 | `site/modeller/duyu-bp3d-hafif.glb` | 90.644 | `d516d07cf8d0f11ceef6db2ab2a7c7dd52598a3b87e68eb2c29513aecd0bcdf9` |

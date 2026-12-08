@@ -1,7 +1,13 @@
 {
   "esikMm": 5,
-  "disarida": {
-    "Lateral supracondylar line.t": "Kaynakta yeri karışık: çizginin ucu femurun iç yanındadır (linea supracondylaris medialis'in yeri); yanlış yer gösterilmesin diye alınmaz.",
-    "Medial supracondylar line.t": "Kaynakta yeri karışık: çizginin ucu femurun dış yanındadır (linea supracondylaris lateralis'in yeri); yanlış yer gösterilmesin diye alınmaz."
+  "adDuzeltme": {
+    "Lateral supracondylar line.t": {
+      "ad": "Medial supracondylar line",
+      "not": "Kaynakta iki suprakondiler çizginin adları yer değiştirmiştir: bu etiketin çizgisi femurun iç yanına iner; işaret linea supracondylaris medialis'e bağlandı (270)."
+    },
+    "Medial supracondylar line.t": {
+      "ad": "Lateral supracondylar line",
+      "not": "Kaynakta iki suprakondiler çizginin adları yer değiştirmiştir: bu etiketin çizgisi femurun dış yanına iner; işaret linea supracondylaris lateralis'e bağlandı (270)."
+    }
   }
 }

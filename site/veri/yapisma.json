@@ -697,8 +697,6 @@
     {"ag":"triceps_brachii_muscle_e_sol","yapilar":["triceps_brachii"],"tur":"insersiyo","taraf":"sol","kemik":"ulna"},
     {"ag":"triceps_surae_muscle_e_sag","yapilar":["triceps_surae"],"tur":"insersiyo","taraf":"sag","kemik":"calcaneus"},
     {"ag":"triceps_surae_muscle_e_sol","yapilar":["triceps_surae"],"tur":"insersiyo","taraf":"sol","kemik":"calcaneus"},
-    {"ag":"ulnar_head_of_flexor_carpi_ulnaris_o_sag","yapilar":["caput_ulnare_flexoris_ulnaris_carpi"],"tur":"origo","taraf":"sag","kemik":"ulna","taslak":true},
-    {"ag":"ulnar_head_of_flexor_carpi_ulnaris_o_sol","yapilar":["caput_ulnare_flexoris_ulnaris_carpi"],"tur":"origo","taraf":"sol","kemik":"ulna","taslak":true},
     {"ag":"vastus_intermedius_muscle_o_sag","yapilar":["vastus_intermedius"],"tur":"origo","taraf":"sag","kemik":"femur"},
     {"ag":"vastus_intermedius_muscle_o_sol","yapilar":["vastus_intermedius"],"tur":"origo","taraf":"sol","kemik":"femur"},
     {"ag":"vastus_lateralis_muscle_o_sag","yapilar":["vastus_lateralis"],"tur":"origo","taraf":"sag","kemik":"femur"},

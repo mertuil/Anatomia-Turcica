@@ -37,6 +37,8 @@
 // Kural dosyası:
 //   esikMm     Noktanın kemik yüzeyine en çok uzaklığı (milimetre)
 //   disarida   Etiket adı (".t" ile) -> gerekçe: etiket alınmaz
+//   adDuzeltme Etiket adı (".t" ile) -> { ad, not }: kaynakta adı yanlış konmuş etiket; TA2 kimliği
+//              "ad"daki İngilizce terimden aranır, gerekçe ("not") tablonun satırlarına yazılır
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -115,7 +117,7 @@ export function tabloUret(envanter) {
   const hatalar = [];
   /** @type {string[]} */
   const uyarilar = [];
-  /** @type {{ esikMm: number, disarida?: Record<string, string> }} */
+  /** @type {{ esikMm: number, disarida?: Record<string, string>, adDuzeltme?: Record<string, { ad: string, not: string }> }} */
   const kurallar = JSON.parse(readFileSync(path.join(kok, KURAL_DOSYASI), 'utf8'));
   const esik = kurallar.esikMm / 1000;
   const zYolu = zAnatomyYolu();
@@ -177,7 +179,12 @@ export function tabloUret(envanter) {
       satirlar.push(satir('disarida', { not: 'Sol etiket: kaynakta konumu başlangıç noktasındadır; sol nokta sağdaki etiketin aynasıdır' }));
       continue;
     }
-    const adaylar = ingilizceden.get(zAnatomyAdi(taban).toLocaleLowerCase('en')) ?? [];
+    const duzeltme = kurallar.adDuzeltme?.[e.ad];
+    if (duzeltme) {
+      kullanilanKural.add(`adDuzeltme:${e.ad}`);
+      if (kurallar.disarida?.[e.ad]) hatalar.push(`${e.ad}: hem disarida hem adDuzeltme kuralında`);
+    }
+    const adaylar = ingilizceden.get(zAnatomyAdi(duzeltme ? duzeltme.ad : taban).toLocaleLowerCase('en')) ?? [];
     if (adaylar.length !== 1) {
       const neden = adaylar.length ? `adı TA2 tablosunda birden çok terime uyuyor (${adaylar.join(', ')})` : 'adı TA2 tablosunda yok';
       satirlar.push(satir('disarida', { not: `Etiketin ${neden}` }));
@@ -247,7 +254,7 @@ export function tabloUret(envanter) {
 
     const y = /** @type {[number[], number[], number]} */ ((secim.cizgi.yuzey ?? [])[secim.indis]);
     const ortak = { isaret_id: isaretId, ta2: String(ta2), kemik: kemikId, yontem: secim.yontem };
-    satirlar.push(satir('al', { ...ortak, taraf: cift ? 'sag' : 'tek', uzaklik_mm: (y[2] * 1000).toFixed(1), konum: sayilar(y[0], 4), normal: sayilar(y[1], 3) }));
+    satirlar.push(satir('al', { ...ortak, taraf: cift ? 'sag' : 'tek', uzaklik_mm: (y[2] * 1000).toFixed(1), konum: sayilar(y[0], 4), normal: sayilar(y[1], 3), not: duzeltme?.not ?? '' }));
     if (cift) {
       const s = (secim.cizgi.solYuzey ?? [])[secim.indis];
       if (!s) {
@@ -255,10 +262,11 @@ export function tabloUret(envanter) {
         continue;
       }
       if (s[2] > esik) uyarilar.push(`${e.ad}: sağdaki noktanın aynası sol kemiğin yüzeyine ${(s[2] * 1000).toFixed(1)} mm uzak`);
-      satirlar.push(satir('aynala', { ...ortak, taraf: 'sol', uzaklik_mm: (s[2] * 1000).toFixed(1), konum: sayilar(s[0], 4), normal: sayilar(s[1], 3), not: 'Sağdaki noktanın orta düzleme göre aynası' }));
+      satirlar.push(satir('aynala', { ...ortak, taraf: 'sol', uzaklik_mm: (s[2] * 1000).toFixed(1), konum: sayilar(s[0], 4), normal: sayilar(s[1], 3), not: `Sağdaki noktanın orta düzleme göre aynası${duzeltme ? `. ${duzeltme.not}` : ''}` }));
     }
   }
   for (const ad of Object.keys(kurallar.disarida ?? {})) if (!kullanilanKural.has(ad)) uyarilar.push(`Kural kullanılmadı: disarida["${ad}"]`);
+  for (const ad of Object.keys(kurallar.adDuzeltme ?? {})) if (!kullanilanKural.has(`adDuzeltme:${ad}`)) uyarilar.push(`Kural kullanılmadı: adDuzeltme["${ad}"]`);
   return { satirlar, hatalar, uyarilar };
 }
 

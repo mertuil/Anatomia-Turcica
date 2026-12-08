@@ -16,6 +16,7 @@
 // Bu dosya ilk açılışta inmez: panel ilk açılınca ana.js yükler (tembel panel). Saf mantık
 // voksel.js'tedir.
 import * as THREE from 'three';
+import { adresKur } from './adres.js';
 import { doldur, el, simge } from './dom.js';
 import { disHucreler, hucreOrtasi, izgaraKur, yuzeyHucreleri } from './voksel.js';
 
@@ -276,6 +277,8 @@ export function vokselPaneliKur(g) {
           : el('button', { type: 'button', sinif: 'dugme', id: 'vokselGoster', onclick: baslat }, m('voksel.goster'))),
       ),
       el('p', { sinif: 'aracNot' }, m('voksel.aciklama')),
+      // Görüntüleme ekranının voksel sekmesi ("-" seti: ekranın o anki seti; 272)
+      el('p', { sinif: 'aracNot' }, el('a', { id: 'vokselGoruntuBag', href: adresKur({ kip: 'goruntu', set: '-', yapi: null, quiz: false, voksel: true }) }, m('voksel.goruntuBag'))),
     );
     if (odak) document.getElementById(odak)?.focus({ preventScroll: true });
   }

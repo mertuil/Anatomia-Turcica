@@ -61,6 +61,7 @@ export const ARAC_METINLERI = Object.freeze({
     'voksel.bos': 'Sahnede küplere çevrilecek yapı yok.',
     'voksel.aciklama': 'Görünen yapılar sahneye hizalı küplerle çizilir. Küp küçüldükçe ayrıntı artar; BT ve MR görüntüleri de böyle küplerden (voksel) oluşur. Yapılara yine dokunulabilir. Küpler, panel kapansa da kaldırılana kadar kalır.',
     'voksel.kapat': 'Küp panelini kapat',
+    'voksel.goruntuBag': 'BT ve MR görüntülerinin vokselleri: Görüntüleme, Voksel (3B) sekmesi',
   }),
   en: Object.freeze({
     'kesit.baslik': 'Section',
@@ -117,6 +118,7 @@ export const ARAC_METINLERI = Object.freeze({
     'voksel.bos': 'There is nothing in the scene to turn into cubes.',
     'voksel.aciklama': 'Visible structures are drawn with cubes aligned to the scene. Smaller cubes show more detail; CT and MR images are made of such cubes (voxels) too. Structures can still be tapped. The cubes stay until they are removed, even when the panel is closed.',
     'voksel.kapat': 'Close the voxel panel',
+    'voksel.goruntuBag': 'Voxels of CT and MR images: Imaging, Voxels (3D) tab',
   }),
 });
 

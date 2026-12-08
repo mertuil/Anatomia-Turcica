@@ -12,6 +12,8 @@ Hedef, `HEDEF-OZELLIKLER.md` içindeki listenin tamamıdır. Fazlar aşağıdaki
 | 5. Kesit ve hareket | Üç düzlemde kesit görünümü; eklem hareketleri ve katılan kaslar | Bitti (7 Aralık 2026); yayın ve açıklık değerlerinin onayı bekliyor |
 | 6. Görüntüleme | Etiketli BT ve MR; etiketsiz normal incelemeler; gerçek kesitler; görüntüleme quizleri | En az bir bölge için etiketli kesit seti var. Bitiş ölçütü sağlandı (7 Aralık 2026): karın ve pelvis için etiketli BT seti, bel omurgası ve karın için etiketli MR setleri, karttan kesite geçiş ve görüntüleme quizi var (`KARARLAR.md`, 227-236). Beyin ve diz MR'ı, etiketsiz incelemeler ve gerçek kesitler sırada |
 | 7. Levhalar ve voksel | 2B levhalar (keşfet, adlandır, bul); voksel görünümü | En az bir bölgenin levhaları oynanabiliyor. Bitti (8 Aralık 2026); yayın ve levha listelerinin gözden geçirilmesi bekliyor |
+| Yayın hazırlığı | Elle çalışan yayın iş akışı; taslakların çıkarıldığı yayın kopyası; Pages ve alan adı ayarlarının adımları (`YAYIN.md`) | Yayın kopyası yerelde denendi, iş akışı hazır (8 Aralık 2026); yayın sahibinin "yayınla" sözünü bekliyor |
+| 8. İnternetsiz çalışma | İlk açılıştan sonra sayfanın internetsiz de çalışması | Yayından sonra kurulur; içeriği ve bitiş ölçütü o zaman yazılır (`KARARLAR.md`, 269) |
 
 İçerik işi (Türkçe adların onayı, kart metinleri) bu sıraya koşut yürür.
 
@@ -111,6 +113,8 @@ Faz şu durumda bitmiş sayılır:
 ## 7. faz: levhalar ve voksel
 
 **Durum (8 Aralık 2026):** Bitti. Yayın ve levha listelerinin gözden geçirilmesi sahibini bekler (`KARARLAR.md`, 246-267; açık kararlar 63-65).
+
+**Sıradaki levhalar** (`KARARLAR.md`, 269): gövde kasları, sonra damarlar ve sinirler. İşaret ve yapışma levhalarına femur ve tibia için yandan bakış eklenir. Yayın hazırlığından sonra yapılır.
 
 - **Levhalar.** Üç bölümde 15 levha: üst ekstremite, alt ekstremite, baş ve gövde. Levhalar görüntü dosyası değildir; sayfa indirdiği 3B modelden dik izdüşümle çizer. Keşfet kipinde adlar levhanın iki yanına yazılır, dar ekranda numarayla gösterilir. Dokunulan yapının adı ve kartı açılır. Bul ve Adlandır kiplerinde on soruluk tur oynanır; her levha ve kip için en iyi sonuç saklanır.
 - **Kemik işareti ve yapışma levhaları.** İki bölümde 24 levha: humerus, radius ve ulna, scapula, femur, tibia ve fibula önden ve arkadan; os coxae yandan ve içten. Sorulan öğeler doğrulanmış işaret ve yapışma verisinden gelir. İşaretler noktayla, origo ve insersiyo alanları türün rengiyle çizilir; levhanın altında verinin kaynağı yazar.
