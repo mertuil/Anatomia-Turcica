@@ -260,6 +260,27 @@ test('ağları aynı iki adaydan ağların sahibi kalır', () => {
   assert.deepEqual(etiketlenecekler([{ ...aday('kas', 'kas', ['a']) }, { ...aday('bolum', 'kas-bolumu', ['a']), kendi: true }]).map((a) => a.kimlik), ['kas']);
 });
 
+test('levha bölümü soruyor, kapsayanı sormuyorsa kapsayan yerini bölümlerine bırakır', () => {
+  // Kalp levhası: odacıklar kalbin bölümüdür, papiller kas karıncığın bölümüdür.
+  const adaylar = [
+    aday('cor', 'organ', ['ad', 'vd', 'p', 'as']),
+    aday('atrium_dextrum', 'organ-bolumu', ['ad']),
+    aday('ventriculus_dexter', 'organ-bolumu', ['vd', 'p']),
+    aday('papillaris', 'organ-bolumu', ['p']),
+    aday('atrium_sinistrum', 'organ-bolumu', ['as']),
+  ];
+  // Liste verilmezse ya da kalbin kendisi de soruluyorsa bölüm kuralı istisnasız işler.
+  assert.deepEqual(etiketlenecekler(adaylar).map((a) => a.kimlik), ['cor']);
+  assert.deepEqual(etiketlenecekler(adaylar, new Set(['cor', 'atrium_dextrum'])).map((a) => a.kimlik), ['cor']);
+  // Odacıklar soruluyor: kalp etiketlenmez. Sorulmayan odacık da etiketlenir (dokununca tanınır);
+  // papiller kas karıncığın bölümü olarak elenir.
+  assert.deepEqual(etiketlenecekler(adaylar, new Set(['atrium_dextrum', 'ventriculus_dexter'])).map((a) => a.kimlik), [
+    'atrium_dextrum', 'ventriculus_dexter', 'atrium_sinistrum',
+  ]);
+  // Ağları aynı bölüm ve bütün: bölüm soruluyor, bütün sorulmuyorsa bölüm kalır.
+  assert.deepEqual(etiketlenecekler([aday('bolum', 'kas-bolumu', ['a']), aday('kas', 'kas', ['a'])], new Set(['bolum'])).map((a) => a.kimlik), ['bolum']);
+});
+
 test('ağ kimlikleri: etiketli yapının ağları onun kimliğini, öbürleri sonraki kimlikleri alır', () => {
   const k = agKimlikleri(['a', 'b', 'c', 'x', 'y'], [{ aglar: ['a', 'b'] }, { aglar: ['c'] }, { aglar: ['b'] }]);
   assert.deepEqual([...k], [['a', 1], ['b', 3], ['c', 2], ['x', 4], ['y', 5]]);

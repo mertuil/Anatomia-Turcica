@@ -699,7 +699,7 @@ export function tumDenetimler() {
         const adaylar = yayinda.filter((y) => y.tur !== 'grup' && !quizDisi.has(y.id))
           .map((y) => ({ kimlik: y.id, tur: y.tur, aglar: kapsanan(y).filter(cizilen), kendi: (y.model?.aglar ?? []).some(cizilen) }))
           .filter((a) => a.aglar.length > 0);
-        const etiketlenebilir = new Set(etiketlenecekler(adaylar).map((a) => a.kimlik));
+        const etiketlenebilir = new Set(etiketlenecekler(adaylar, l.yapilar ? new Set(l.yapilar) : null).map((a) => a.kimlik));
         for (const id of l.yapilar ?? []) {
           const y = kayit.get(id);
           if (!y) hatalar.push(`${ad}: "${id}" kaydı yok`);

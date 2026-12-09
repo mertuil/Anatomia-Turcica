@@ -400,17 +400,25 @@ const bolumTuru = (tur) => tur.endsWith('-bolumu');
  * aynı olan iki adaydan bölüm olmayan kalır. İkisi de aynı türdense ağların sahibi kalır (pars
  * infraclavicularis yerine tek modellenmiş parçası fasciculus posterior; 3B görünümde de o seçilir);
  * o da ayırmıyorsa önce gelen kalır.
+ * Levha kapsayan adayı sormuyor da onun bir bölümünü soruyorsa kapsayan aday yerini bölümlerine
+ * bırakır: kendisi etiketlenmez, bölümlerini de elemez (kalp levhalarında kalbin kendisi yerine
+ * odacıkları).
  * @param {LevhaAdayi[]} adaylar
+ * @param {Set<string> | null} [sorulanlar] levhanın sorduğu yapılar (levhanın listesi); verilmezse
+ *   bölüm kuralı istisnasız işler
  * @returns {LevhaAdayi[]} verilen sırayla
  */
-export function etiketlenecekler(adaylar) {
+export function etiketlenecekler(adaylar, sorulanlar = null) {
   const kume = adaylar.map((a) => new Set(a.aglar));
   /** i, j'nin bütün ağlarını taşıyor mu. @param {number} i @param {number} j */
   const tasir = (i, j) => kume[j].size > 0 && kume[j].size <= kume[i].size && [...kume[j]].every((g) => kume[i].has(g));
+  // Sorulmayan ama sorulan bir bölümü kapsayan aday yerini bölümlerine bırakır.
+  const yerBirakir = adaylar.map((a, i) => !!sorulanlar && !sorulanlar.has(a.kimlik)
+    && adaylar.some((b, j) => j !== i && bolumTuru(b.tur) && !!sorulanlar?.has(b.kimlik) && tasir(i, j)));
   return adaylar.filter((a, i) => {
-    if (!kume[i].size) return false;
+    if (!kume[i].size || yerBirakir[i]) return false;
     const elenir = adaylar.some((b, j) => {
-      if (j === i) return false;
+      if (j === i || yerBirakir[j]) return false;
       if (kume[i].size === kume[j].size) {
         // Ağları aynı iki aday: biri kalır.
         if (!tasir(i, j)) return false;

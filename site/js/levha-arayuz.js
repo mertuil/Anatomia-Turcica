@@ -642,8 +642,8 @@ export function levhaEkraniKur(g) {
         });
       } else {
         // Bütün adaylar dokununca tanınır; levhanın listesi yalnız etiketlenenleri ve sorulanları sınırlar.
-        const etiketli = etiketlenecekler(s.adaylar);
         const liste = l.yapilar ? new Set(l.yapilar) : null;
+        const etiketli = etiketlenecekler(s.adaylar, liste);
         const kimlikler = agKimlikleri([...s.aglar.keys()], etiketli);
         const inceAglar = new Set(s.adaylar.filter((a) => INCE_TURLER.has(a.tur)).flatMap((a) => a.aglar));
         aglar = [...kimlikler].map(([ad, kimlik]) => ({ ag: s.aglar.get(ad), kimlik, ince: inceAglar.has(ad) }));

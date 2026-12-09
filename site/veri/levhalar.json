@@ -476,7 +476,7 @@
           "sahne": "bolge/govde/damar-sinir",
           "yon": "on",
           "yalniz": ["atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_superior", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_coronaria_sinistra", "arteria_interventricularis_anterior", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
-          "yapilar": ["vena_cava_superior", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_inferior", "arteria_coronaria_dextra", "arteria_interventricularis_anterior", "vena_magna_cordis"],
+          "yapilar": ["vena_cava_superior", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_inferior", "arteria_coronaria_dextra", "arteria_interventricularis_anterior", "vena_magna_cordis", "atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister"],
           "gizli": ["columna_vertebralis", "skeleton_thoracis", "ossa_membri_superioris", "ossa_membri_inferioris", "cranium"],
           "kadrajDisi": ["vena_cava_inferior"]
         },
@@ -486,7 +486,7 @@
           "sahne": "bolge/govde/damar-sinir",
           "yon": "arka",
           "yalniz": ["atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_superior", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_coronaria_sinistra", "arteria_interventricularis_anterior", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
-          "yapilar": ["vena_cava_superior", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_coronaria_sinistra", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
+          "yapilar": ["vena_cava_superior", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_coronaria_sinistra", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis", "atrium_dextrum", "atrium_sinistrum", "ventriculus_sinister"],
           "gizli": ["columna_vertebralis", "skeleton_thoracis", "ossa_membri_superioris", "ossa_membri_inferioris", "cranium"],
           "kadrajDisi": ["vena_cava_inferior"]
         },
@@ -496,7 +496,7 @@
           "sahne": "bolge/govde/damar-sinir",
           "yon": "alt",
           "yalniz": ["atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_superior", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_coronaria_sinistra", "arteria_interventricularis_anterior", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
-          "yapilar": ["vena_cava_superior", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_interventricularis_anterior", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
+          "yapilar": ["vena_cava_superior", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_interventricularis_anterior", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis", "atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister"],
           "gizli": ["columna_vertebralis", "skeleton_thoracis", "ossa_membri_superioris", "ossa_membri_inferioris", "cranium"],
           "kadrajDisi": ["vena_cava_inferior"]
         },
@@ -506,7 +506,7 @@
           "sahne": "bolge/govde/damar-sinir",
           "yon": "arka",
           "yalniz": ["truncus_pulmonalis", "bifurcatio_trunci_pulmonalis", "arteria_pulmonalis_dextra", "arteria_pulmonalis_sinistra", "vena_pulmonalis_dextra_superior", "vena_pulmonalis_dextra_inferior", "vena_pulmonalis_sinistra_superior", "vena_pulmonalis_sinistra_inferior", "atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "arcus_aortae", "vena_cava_superior"],
-          "yapilar": ["truncus_pulmonalis", "bifurcatio_trunci_pulmonalis", "arteria_pulmonalis_dextra", "arteria_pulmonalis_sinistra", "vena_pulmonalis_dextra_superior", "vena_pulmonalis_dextra_inferior", "vena_pulmonalis_sinistra_superior", "vena_pulmonalis_sinistra_inferior", "aorta_ascendens", "arcus_aortae", "vena_cava_superior"],
+          "yapilar": ["truncus_pulmonalis", "bifurcatio_trunci_pulmonalis", "arteria_pulmonalis_dextra", "arteria_pulmonalis_sinistra", "vena_pulmonalis_dextra_superior", "vena_pulmonalis_dextra_inferior", "vena_pulmonalis_sinistra_superior", "vena_pulmonalis_sinistra_inferior", "aorta_ascendens", "arcus_aortae", "vena_cava_superior", "atrium_dextrum", "atrium_sinistrum", "ventriculus_sinister"],
           "gizli": ["columna_vertebralis", "skeleton_thoracis", "ossa_membri_superioris", "ossa_membri_inferioris", "cranium"]
         }
       ]
