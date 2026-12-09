@@ -454,8 +454,8 @@
           "sahne": "bolge/govde/damar-sinir",
           "yon": "on",
           "ekle": ["vena_jugularis_interna", "vena_subclavia"],
-          "yalniz": ["vena_cava_superior", "vena_brachiocephalica", "vena_azyga", "vena_hemiazyga", "vena_hemiazyga_accessoria", "vena_intercostalis_superior_dextra", "vena_intercostalis_superior_sinistra", "vena_cava_inferior", "venae_hepaticae", "vena_renalis_dextra", "vena_renalis_sinistra", "vena_testicularis_dextra", "vena_testicularis_sinistra", "venae_lumbales", "vena_lumbalis_ascendens_dextra", "vena_lumbalis_ascendens_sinistra", "vena_iliaca_communis", "vena_iliaca_interna", "vena_iliaca_externa", "vena_epigastrica_inferior", "venae_thoracicae_internae", "vena_portae_hepatis", "vena_mesenterica_superior", "vena_splenica", "vena_mesenterica_inferior", "vena_jugularis_interna", "vena_subclavia"],
-          "yapilar": ["vena_cava_superior", "vena_brachiocephalica", "vena_azyga", "vena_hemiazyga", "vena_hemiazyga_accessoria", "vena_intercostalis_superior_dextra", "vena_intercostalis_superior_sinistra", "vena_cava_inferior", "venae_hepaticae", "vena_renalis_sinistra", "vena_testicularis_dextra", "vena_testicularis_sinistra", "venae_lumbales", "vena_lumbalis_ascendens_dextra", "vena_lumbalis_ascendens_sinistra", "vena_iliaca_communis", "vena_iliaca_externa", "vena_epigastrica_inferior", "venae_thoracicae_internae", "vena_portae_hepatis", "vena_mesenterica_superior", "vena_splenica", "vena_mesenterica_inferior", "vena_jugularis_interna", "vena_subclavia"],
+          "yalniz": ["vena_cava_superior", "vena_brachiocephalica", "vena_azyga", "vena_hemiazyga", "vena_hemiazyga_accessoria", "vena_intercostalis_superior_dextra", "vena_intercostalis_superior_sinistra", "vena_cava_inferior", "venae_hepaticae", "vena_renalis_dextra", "vena_renalis_sinistra", "vena_testicularis_dextra", "vena_testicularis_sinistra", "venae_lumbales", "vena_lumbalis_ascendens_dextra", "vena_lumbalis_ascendens_sinistra", "vena_iliaca_communis", "vena_iliaca_interna", "vena_iliaca_externa", "vena_epigastrica_inferior", "venae_thoracicae_internae", "vena_jugularis_interna", "vena_subclavia"],
+          "yapilar": ["vena_cava_superior", "vena_brachiocephalica", "vena_azyga", "vena_hemiazyga", "vena_hemiazyga_accessoria", "vena_intercostalis_superior_dextra", "vena_intercostalis_superior_sinistra", "vena_cava_inferior", "venae_hepaticae", "vena_renalis_sinistra", "vena_testicularis_dextra", "vena_testicularis_sinistra", "venae_lumbales", "vena_lumbalis_ascendens_dextra", "vena_lumbalis_ascendens_sinistra", "vena_iliaca_communis", "vena_iliaca_externa", "vena_epigastrica_inferior", "venae_thoracicae_internae", "vena_jugularis_interna", "vena_subclavia"],
           "gizli": ["os_occipitale", "os_temporale", "scapula", "humerus"],
           "kadrajDisi": ["atlas", "axis", "vertebra_c3", "vertebra_c4", "vertebra_c5", "vertebra_c6", "vertebra_c7", "vena_testicularis_dextra", "vena_testicularis_sinistra", "vena_jugularis_interna"]
         },
@@ -508,6 +508,16 @@
           "yalniz": ["truncus_pulmonalis", "bifurcatio_trunci_pulmonalis", "arteria_pulmonalis_dextra", "arteria_pulmonalis_sinistra", "vena_pulmonalis_dextra_superior", "vena_pulmonalis_dextra_inferior", "vena_pulmonalis_sinistra_superior", "vena_pulmonalis_sinistra_inferior", "atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "arcus_aortae", "vena_cava_superior"],
           "yapilar": ["truncus_pulmonalis", "bifurcatio_trunci_pulmonalis", "arteria_pulmonalis_dextra", "arteria_pulmonalis_sinistra", "vena_pulmonalis_dextra_superior", "vena_pulmonalis_dextra_inferior", "vena_pulmonalis_sinistra_superior", "vena_pulmonalis_sinistra_inferior", "aorta_ascendens", "arcus_aortae", "vena_cava_superior", "atrium_dextrum", "atrium_sinistrum", "ventriculus_sinister"],
           "gizli": ["columna_vertebralis", "skeleton_thoracis", "ossa_membri_superioris", "ossa_membri_inferioris", "cranium"]
+        },
+        {
+          "id": "vena-portae-on",
+          "ad": { "tr": "Vena portae hepatis ve kolları, önden", "en": "Hepatic portal vein and its tributaries, anterior view" },
+          "sahne": "bolge/govde/damar-sinir",
+          "yon": "on",
+          "yalniz": ["vena_portae_hepatis", "vena_mesenterica_superior", "vena_gastroomentalis_dextra", "vena_colica_dextra", "vena_colica_media", "vena_splenica", "vena_gastroomentalis_sinistra", "vena_mesenterica_inferior", "venae_sigmoideae"],
+          "yapilar": ["vena_portae_hepatis", "vena_mesenterica_superior", "vena_gastroomentalis_dextra", "vena_colica_dextra", "vena_colica_media", "vena_splenica", "vena_gastroomentalis_sinistra", "vena_mesenterica_inferior", "venae_sigmoideae"],
+          "gizli": ["skeleton_thoracis", "ossa_membri_superioris", "cranium"],
+          "kadrajDisi": ["columna_vertebralis", "ossa_membri_inferioris"]
         }
       ]
     },
