@@ -120,6 +120,7 @@ Faz şu durumda bitmiş sayılır:
 - **Kemik işareti ve yapışma levhaları.** İki bölümde 28 levha: humerus, radius ve ulna, scapula, femur, tibia ve fibula önden ve arkadan; femur, tibia ve fibula ayrıca yandan; os coxae yandan ve içten. Sorulan öğeler doğrulanmış işaret ve yapışma verisinden gelir. İşaretler noktayla, origo ve insersiyo alanları türün rengiyle çizilir; levhanın altında verinin kaynağı yazar.
 - **Küp görünümü.** Araç çubuğundaki düğme, görünen yapıları sahneye hizalı küplerle çizer. Üç küp boyu var; bütün iskelette yaklaşık 26, 13 ve 6,6 mm. Seçim, gizleme, kesit ve saydamlık küplerde de çalışır, küplere tıklanarak yapı seçilir.
 - **Levhanın kaynağı.** Levhanın altında çizime giren modellerin atıfları ve görüntünün lisansı yazar; ticari olmayan lisanslı böbrek dosyası levhaya çizilmez (`LISANSLAR.md`, "Modelden çizilen görüntüler").
+- **Telefonda numaralar.** Dar ekranda adlar açılınca yapıların üstüne numara yazılır. Birbirine binecek numaralar itilir; yerinden kayan numara yapısına ince bir çizgiyle bağlanır (`KARARLAR.md`, 287).
 - **Görüntülemenin voksel sekmesi.** Etiketli BT ve MR setlerinin vokselleri küp olarak 3B çizilir: özgün ya da yaklaşık 3 mm'lik kaba ayrıntı, kesitten kesme ve kesitin gri görüntüsü, yapı gizleme, seçme ve kesite geçiş. Yeni veri getirmez; görüntü setlerin kendi hacimlerinden çizilir.
 - **İndirme.** Levha listesi ve üç aracın kodu ilk açılışta inmez. İşaret ve yapışma verisi de levha açılınca iner. İlk açılış 4,65 MB.
 

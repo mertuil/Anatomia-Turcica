@@ -7,7 +7,7 @@ import { adresCoz, adresKur } from '../site/js/adres.js';
 import { tohumlu } from '../site/js/goruntu.js';
 import {
   ARKA, INCE_TURLER, agKimlikleri, bolgeler, cizgileriKoyulastir, diskDamgala, doluHarita, doluKutu, etiketlenecekler, etiketYerlesimi,
-  gorunurBolge, haritaKes, kimlikHaritasi, kimlikRengi, levhaSorulari, renkGoruntusu, sinirPikselleri, sinirUzakligi, solukBirlestir,
+  gorunurBolge, haritaKes, kimlikHaritasi, kimlikRengi, levhaSorulari, numaraYerlesimi, renkGoruntusu, sinirPikselleri, sinirUzakligi, solukBirlestir,
   yakinYapi,
 } from '../site/js/levha.js';
 import { LEVHA_METINLERI } from '../site/js/levha-dil.js';
@@ -374,4 +374,19 @@ test('levhanın atıfları: çizime giren modellerin kaynakları, sabit sırayla
   assert.deepEqual(modelAtiflari([]), []);
   // Her model dosyasının en az bir atfı var.
   for (const ad of Object.keys(AYAR.modelBoyutu)) assert.ok(modelAtiflari([ad]).length > 0, ad);
+});
+
+test('numaralar: çakışan kutular ayrılır, levhada kalır; çakışmayan yerinden oynamaz', () => {
+  const capalar = /** @type {[number, number][]} */ ([[50, 50], [55, 52], [50, 50], [52, 58], [74, 62], [200, 200], [3, 3]]);
+  const o = { gen: 26, yuk: 20, en: 300, boy: 250 };
+  const yer = numaraYerlesimi(capalar, o);
+  for (let i = 0; i < yer.length; i++) {
+    assert.ok(yer[i][0] >= 13 && yer[i][0] <= 287 && yer[i][1] >= 10 && yer[i][1] <= 240, `levhada: ${yer[i]}`);
+    for (let j = i + 1; j < yer.length; j++) {
+      const ayrik = Math.abs(yer[i][0] - yer[j][0]) >= 25.9 || Math.abs(yer[i][1] - yer[j][1]) >= 19.9;
+      assert.ok(ayrik, `${i}-${j}: ${yer[i]} ${yer[j]}`);
+    }
+  }
+  assert.deepEqual(yer[5], [200, 200]);
+  assert.deepEqual(numaraYerlesimi(capalar, o), yer, 'her çizimde aynı');
 });

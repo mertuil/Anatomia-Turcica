@@ -837,13 +837,28 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
         - Sorulan 20 yapının hepsi etiketleniyor; hiçbir ad kesilmiyor, hiçbiri üst üste binmiyor.
         - Keşfet, Bul ve Adlandır kipleri Türkçe ve İngilizce arayüzde denendi. Konsolda hata çıkmadı.
         - Önceki beş damar ve sinir levhasında etiketlenen yapı sayıları değişmedi.
-        - Telefonda adlar açılınca yapıların üstüne numara yazılır. Bu levhada plexus'un bölümleri sık durduğu için 9 numara çifti üst üste biniyor. Bu öbür levhalarda da var ("Sinirler, önden" levhasında 7, omuz ve el levhalarında 3 çift). Numaraların yerleşimi ayrı bir iştir.
+        - Telefonda adlar açılınca yapıların üstüne numara yazılır. Bu levhada plexus'un bölümleri sık durduğu için 9 numara çifti üst üste biniyor. Bu öbür levhalarda da var ("Sinirler, önden" levhasında 7, omuz ve el levhalarında 3 çift). Numaraların yerleşimi ayrı bir iştir; 287'de yapıldı.
 286. **Levhanın yanı** (`taraf`, `site/veri/levhalar.json`). Levha tanımına isteğe bağlı bir `taraf` alanı eklendi: `sag` ya da `sol`.
     - **Ne yapar.** Verilirse levhada çift yapıların yalnız o yanı çizilir; tek yapılar (omurlar, manubrium sterni) çizilir. Etiketler ve sorular da yalnız çizilen yandan çıkar.
     - **Nerede kullanılır.** Taraf seçilemeyen bölgenin sahnesinde; bugün yalnız boyun kökü levhasında (285). Taraf seçilebilen bölgelerde taraf sahnenin adresinde yazılır (`bolge/ust-ekstremite/damar-sinir/sag`). Doğrulayıcı orada bu alanı kabul etmez.
     - **3B görünüm değişmedi.** Boyun sahnesi 3B görünümde iki yanı birlikte çizmeyi sürdürür. Taraf seçilemeyen bölgede sahnenin adresindeki taraf eskisi gibi yok sayılır.
     - **Kod.** Ağın verilen yanda olup olmadığını söyleyen yardımcı (`yandaMi`, `site/js/veri.js`) bölge sahnesinde, levhada ve doğrulayıcıda (`veri-hatti/dogrula.mjs`) ortaktır. Şema (`sema/levhalar.schema.json`) ve sınama (`sinama/veri.test.mjs`) güncellendi.
     - **Yükleme.** İlk açılışta inen koda 419 bayt eklendi, çoğu açıklama satırı; ilk açılış 3,16 MB'tır. Levha ekranının kodu 240 bayt büyüdü; o kod levha ekranı açılınca iner.
+
+### 9 Aralık 2026, levhalar: telefonda numaralar
+
+287. **Telefonda numaraların yerleşimi** (`numaraYerlesimi`, `site/js/levha.js`). Çerçeve 640 pikselden darsa adlar açılınca yapıların üstüne numaralı işaretler konur (250). Sık duran yapılarda bu numaralar üst üste biniyordu; kenardakilerin bir kısmı da çerçeveden taşıyordu. Artık ikisi de olmuyor.
+    - **Yerleşim.** Her numara yapısının çapasında başlar. İki numaranın kutusu kesişiyorsa ikisi daha az iç içe oldukları yönde (yatay ya da dikey) birbirinden itilir. Bu, çakışma kalmayana dek birkaç tur sürer.
+        - Kutu iki haneli bir numaranın boyudur; kenarlarında birer piksel pay vardır (26 × 20 piksel).
+        - Numaralar levhanın içinde kalır; kenardan taşan içeri alınır. Çakışmayan numara yerinden oynamaz.
+        - Yerleşimde rastgelelik yoktur; aynı levha her açılışta aynı çizilir.
+    - **Çizgi.** Yerinden 3 pikselden çok kayan numara, geniş ekrandaki adlar gibi, yapısına ince bir çizgiyle bağlanır. Çizginin yapıdaki ucunda küçük bir nokta durur.
+    - **Denetim.** 74 levhanın hepsi telefon boyunda, 390 ve 360 piksel genişlikte açıldı ve adlar açıldı.
+        - Önce: 47 levhada toplam 136 numara çifti üst üste biniyordu. En çok alt ekstremitenin "Sinirler, arkadan" levhasında (10 çift), boyun kökü levhasında ve iki "Arterler, önden" levhasında (9'ar çift). 9 levhada 13 numara çerçeveden taşıyordu.
+        - Şimdi: iki genişlikte de hiçbir levhada numara binmiyor ya da taşmıyor. Numaralanan yapıların sayısı değişmedi.
+        - Yerinden kayıp çizgiyle bağlanan numara 390 piksel genişlikte 223, 360 pikselde 286 tane. En çok üst ekstremitenin "Sinirler, önden" levhasında (25 numaranın 14'ü).
+        - Geniş ekranın düzeni değişmedi; bu yerleşim yalnız dar ekranda çalışır.
+    - **Kod.** Yerleşim saf bir işlevdir; sınaması `sinama/levha.test.mjs` içindedir. Levha ekranının kodu 2,7 kB büyüdü, çoğu açıklama satırı. O kod levha ekranı açılınca iner; ilk açılış değişmedi (3,16 MB).
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
@@ -1024,5 +1039,5 @@ Yeni levhalar kurulurken çıkan, sahibinin kararını bekleyen:
     - **Boyun.** Plexus brachialis'in kökleri ve gövdeleri ile a. subclavia'nın dalları için bir boyun levhası eklensin mi? *Sahibinin onayıyla kuruldu (285).*
 69. **Boyun kökü levhası** (285-286). Sahibi ekrana bakınca değişeni söyler (269).
     - **Tek yan.** Levhada yalnız sağ yan çiziliyor; iki yan birlikte çizilince yapılar yarı boyda kalıyordu. Böyle kalsın mı?
-    - **Bölümler.** Plexus brachialis'in gövdelerinin altı bölümü de soruluyor. Sık durdukları için telefonda numaraları üst üste biniyor. Sorulmaya devam etsinler mi?
+    - **Bölümler.** Plexus brachialis'in gövdelerinin altı bölümü de soruluyor. Sık durdukları için telefonda numaraları üst üste biniyordu; numaralar artık birbirinden itiliyor ve yapısına çizgiyle bağlanıyor (287). Sorulmaya devam etsinler mi?
     - **Eksik yapılar.** N. phrenicus, plexus cervicalis ve ansa cervicalis'in kaydı yok. Truncus brachiocephalicus, a. thoracica interna ve n. vagus başka bölgelerde kayıtlı olduğu için bu levhaya girmiyor. Bunlar boyun sahnesine de alınsın mı, eksik kayıtlar aransın mı?

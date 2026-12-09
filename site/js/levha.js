@@ -298,6 +298,50 @@ export function levhaSorulari(kimlikler, s = {}) {
  * İnce yapıların türleri: damarlar ve sinirler levhada çizgi gibi görünür. Levhada biraz
  * kalınlaştırılarak çizilirler, görünürlük eşikleri ayrıdır ve yanlarına dokunmak da onları seçer.
  */
+/**
+ * Dar ekranda adların yerine yazılan numaraların yerleri. Numara `gen` x `yuk` piksellik bir
+ * kutudur ve yapısının çapasında başlar. İki kutu kesişiyorsa daha az iç içe oldukları eksende
+ * (yatay ya da dikey) birbirinden itilir. Bu birkaç tur sürer. Numaralar levhanın içinde kalır;
+ * kenardan taşan içeri alınır, öbürleri çakışmıyorsa yerinden oynamaz.
+ * @param {[number, number][]} capalar numaraların ortaları (piksel)
+ * @param {{ gen: number, yuk: number, en: number, boy: number, tur?: number }} o gen, yuk: numaranın
+ *   en büyük boyu (piksel); en, boy: levhanın boyu
+ * @returns {[number, number][]}
+ */
+export function numaraYerlesimi(capalar, o) {
+  const p = capalar.map(([x, y]) => [x, y]);
+  const icinde = (/** @type {number[]} */ q) => {
+    q[0] = Math.min(Math.max(o.gen / 2, o.en - o.gen / 2), Math.max(o.gen / 2, q[0]));
+    q[1] = Math.min(Math.max(o.yuk / 2, o.boy - o.yuk / 2), Math.max(o.yuk / 2, q[1]));
+  };
+  p.forEach(icinde);
+  for (let t = 0; t < (o.tur ?? 400); t++) {
+    let oynadi = false;
+    for (let i = 0; i < p.length; i++) {
+      for (let j = i + 1; j < p.length; j++) {
+        const dx = p[j][0] - p[i][0];
+        const dy = p[j][1] - p[i][1];
+        const px = o.gen - Math.abs(dx);
+        const py = o.yuk - Math.abs(dy);
+        if (px <= 0.01 || py <= 0.01) continue;
+        // Daha az iç içe oldukları eksende ayrılırlar; tam üst üsteyse sıraya göre (her çizimde aynı).
+        const yatay = px / o.gen < py / o.yuk;
+        const eksen = yatay ? 0 : 1;
+        const fark = yatay ? dx : dy;
+        const yon = fark > 0 || (fark === 0 && (i + j) % 2 === 0) ? 1 : -1;
+        const it = ((yatay ? px : py) / 2 + 0.05) * yon;
+        p[i][eksen] -= it;
+        p[j][eksen] += it;
+        icinde(p[i]);
+        icinde(p[j]);
+        oynadi = true;
+      }
+    }
+    if (!oynadi) break;
+  }
+  return /** @type {[number, number][]} */ (p);
+}
+
 export const INCE_TURLER = Object.freeze(new Set(['arter', 'ven', 'sinir']));
 
 /**

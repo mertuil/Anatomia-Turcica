@@ -11,7 +11,7 @@ import { doldur, el } from './dom.js';
 import { modelAtiflari } from './kaynaklar.js';
 import {
   agKimlikleri, bolgeler, cizgileriKoyulastir, diskDamgala, doluHarita, doluKutu, etiketlenecekler, etiketYerlesimi, gorunurBolge,
-  haritaKes, INCE_TURLER, kimlikHaritasi, kimlikRengi, levhaSorulari, renkGoruntusu, sinirPikselleri, sinirUzakligi, solukBirlestir,
+  haritaKes, INCE_TURLER, kimlikHaritasi, kimlikRengi, levhaSorulari, numaraYerlesimi, renkGoruntusu, sinirPikselleri, sinirUzakligi, solukBirlestir,
   yakinYapi,
 } from './levha.js';
 
@@ -70,6 +70,8 @@ const SORU_SAYISI = 10;
 const SECENEK_SAYISI = 4;
 /** Adların levhanın iki yanına yazılabilmesi için en az çerçeve genişliği (CSS pikseli). */
 const GENIS_CERCEVE = 640;
+/** Dar ekranda bir numaranın kapladığı kutu, kenarında birer piksel payla (piksel; iki haneli numara 24 piksele dek genişler). */
+const NUMARA_BOYU = { gen: 26, yuk: 20 };
 /** Kadraj dışı yapılardan levhada kalan pay: çerçevenin uzun kenarına oranı. */
 const KADRAJ_PAYI = 0.12;
 /**
@@ -845,9 +847,16 @@ export function levhaEkraniKur(g) {
           : `left:${(uc + 4).toFixed(1)}px;top:${p.y.toFixed(1)}px;max-width:${sutun}px`;
       }
     } else if (acik) {
+      // Sık duran yapıların numaraları üst üste binmesin: çakışanlar itilir, yerinden kayan numaraya
+      // çapasından kısa bir çizgi çekilir. Yerleşim levhanın kendi koordinatlarında yapılır.
+      const capalar = cizim.gorunenler.map(capa);
+      const yerler = numaraYerlesimi(capalar.map(([x, y]) => [x - sol, y]), { ...NUMARA_BOYU, en: gEn, boy: gBoy })
+        .map(([x, y]) => [x + sol, y]);
       cizim.gorunenler.forEach((y, i) => {
-        const [ax, ay] = capa(y);
-        etiketler.append(dugme(y, 'levhaNumara', `left:${ax.toFixed(1)}px;top:${ay.toFixed(1)}px`, i + 1));
+        const [ax, ay] = capalar[i];
+        const [nx, ny] = yerler[i];
+        if (Math.hypot(nx - ax, ny - ay) > 3) cizgi(y, ax, ay, nx, ny);
+        etiketler.append(dugme(y, 'levhaNumara', `left:${nx.toFixed(1)}px;top:${ny.toFixed(1)}px`, i + 1));
       });
     }
     // İşaret noktaları her kipte görünür: Bul kipinde dokunulacak yerlerdir. Çizgilerin üstünde kalırlar.
