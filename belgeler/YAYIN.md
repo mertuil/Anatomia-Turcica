@@ -44,6 +44,14 @@ Betik dolu bir klasöre yazmaz; bu yüzden önceki kopya önce silinir. `yayin/`
 
 Sıra önemlidir: alan adı GitHub'a DNS kaydından önce yazılır. Tersi yapılırsa, kayıt GitHub'ı gösterirken alan adını başka biri kendi deposuna yazabilir.
 
+İlk yayın 9 Aralık 2026'da bu sırayla yapıldı (`KARARLAR.md`, 295). 2, 3 ve 7. adımlar GitHub'ın arayüzü yerine terminalden de yapılabilir:
+
+```bash
+gh api -X POST repos/mertuil/Anatomia-Turcica/pages -f build_type=workflow
+gh api -X PUT repos/mertuil/Anatomia-Turcica/pages -f cname=turcica.mertocak.com
+gh api -X PUT repos/mertuil/Anatomia-Turcica/pages -F https_enforced=true
+```
+
 1. **PR'ı birleştir.** GitHub, elle başlatılan bir iş akışını ancak varsayılan dalda (main) duruyorsa gösterir ve çalıştırır.
 2. **Pages kaynağı.** GitHub'da deponun sayfası: **Settings → Pages → Build and deployment → Source** → **GitHub Actions**. GitHub hazır iş akışları önerebilir; hiçbirini seçmeye gerek yok, iş akışı depoda.
 3. **Özel alan adı.** Aynı sayfada **Custom domain** kutusuna `turcica.mertocak.com` yazılır, **Save** düğmesine basılır. GitHub alan adını hemen denetler; DNS kaydı açılana kadar uyarı göstermesi olağandır. Yayın iş akışla yapıldığı için depoda `CNAME` dosyası gerekmez; GitHub ayarı kendisi saklar.
@@ -79,6 +87,7 @@ Sıra önemlidir: alan adı GitHub'a DNS kaydından önce yazılır. Tersi yapı
 - **"Branch "main" is not allowed to deploy to github-pages due to environment protection rules."** Deponun **Settings → Environments → github-pages** sayfasında, yükleme yapabilecek dallar listesine `main` eklenir.
 - **Sınama, doğrulama ya da tip denetimi adımı başarısız.** Yükleme yapılmamıştır; yayındaki sürüm değişmez. Hata giderilip main'e alınır, iş akışı yeniden başlatılır.
 - **Alan adı denetimi geçmiyor** (Pages sayfasında "DNS check unsuccessful"). DNS kaydının yayılması zaman alabilir; `dig` komutuyla kayıt denetlenir, sonra Pages sayfasında alan adı yeniden kaydedilir.
+- **Sertifika gelmiyor** (**Enforce HTTPS** kutusu işaretlenemiyor; `gh api repos/mertuil/Anatomia-Turcica/pages` yanıtında `https_certificate` boş). Alan adı DNS kaydından önce yazıldıysa GitHub sertifikayı kendiliğinden istemeyebilir; aynı adı yeniden kaydetmek de yetmeyebilir. DNS kaydı çözülüyorsa alan adı kaldırılır ve hemen yeniden eklenir; sertifika birkaç dakikada gelir. İlk yayında böyle oldu: 40 dakika gelmeyen sertifika, yeniden eklemeden bir dakika sonra geldi. GitHub'ın alan adı denetimi (DNS, CAA kaydı, HTTPS'e uygunluk) `gh api repos/mertuil/Anatomia-Turcica/pages/health` ile okunur. Sertifika yeni geldiyse bir sunucu birkaç dakika eski sertifikayı (`*.github.io`) gösterebilir ve tarayıcı gizlilik hatası verir; birkaç dakika sonra düzelir.
 - **Önceki sürüme dönmek.** main'deki değişiklik geri alınır (`git revert`) ve iş akışı yeniden başlatılır.
 
 ## Sınırlar

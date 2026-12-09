@@ -5,15 +5,15 @@ Hedef, `HEDEF-OZELLIKLER.md` içindeki listenin tamamıdır. Fazlar aşağıdaki
 | Faz | İçerik | Bitti sayılır |
 |---|---|---|
 | 0. Kurulum | `site/` iskeleti, depoda three.js, yerel sunucu, boş sahne, veri doğrulama | Bitti |
-| 1. İskelet (ilk dilim) | Kemikler ayrı ağlar olarak; seçme, vurgulama, izole etme; üç dilli ad kartı; arama; "Göster" quizi | Bitti (6 Aralık 2026); yayın bekliyor |
-| 2. Bütün sistemler ve keşif araçları | Kaslar, eklemler ve bağlar, arterler, venler, sinirler, lenfatikler, organ sistemleri; katman paneli ve saydamlık; sistem ve bölge sahneleri; aramadan yapı ekleme; iki yapıyı karşılaştırma; sahnedeki yapıların listesi; sahne quizi; açık ve koyu görünüm; hata bildirme | Bitti (7 Aralık 2026); yayın bekliyor |
-| 3. Kartlar ve kas ayrıntısı | Kemik, kas, damar, sinir, organ ve diş kartları; kas yapışma haritaları; kemik işaretleri | Bitti (7 Aralık 2026); yayın bekliyor. Öbür kartların metni sahibinin metinleriyle koşut yürür |
-| 4. Quiz | Ünitelere bölünmüş yol, serbest ve süreli mod, günlük quiz, puan, günlük hedef ve seri | Bitti (7 Aralık 2026); yayın bekliyor |
-| 5. Kesit ve hareket | Üç düzlemde kesit görünümü; eklem hareketleri ve katılan kaslar | Bitti (7 Aralık 2026); yayın ve açıklık değerlerinin onayı bekliyor |
+| 1. İskelet (ilk dilim) | Kemikler ayrı ağlar olarak; seçme, vurgulama, izole etme; üç dilli ad kartı; arama; "Göster" quizi | Bitti (6 Aralık 2026); yayında (9 Aralık 2026) |
+| 2. Bütün sistemler ve keşif araçları | Kaslar, eklemler ve bağlar, arterler, venler, sinirler, lenfatikler, organ sistemleri; katman paneli ve saydamlık; sistem ve bölge sahneleri; aramadan yapı ekleme; iki yapıyı karşılaştırma; sahnedeki yapıların listesi; sahne quizi; açık ve koyu görünüm; hata bildirme | Bitti (7 Aralık 2026); yayında (9 Aralık 2026) |
+| 3. Kartlar ve kas ayrıntısı | Kemik, kas, damar, sinir, organ ve diş kartları; kas yapışma haritaları; kemik işaretleri | Bitti (7 Aralık 2026); yayında (9 Aralık 2026). Öbür kartların metni sahibinin metinleriyle koşut yürür |
+| 4. Quiz | Ünitelere bölünmüş yol, serbest ve süreli mod, günlük quiz, puan, günlük hedef ve seri | Bitti (7 Aralık 2026); yayında (9 Aralık 2026) |
+| 5. Kesit ve hareket | Üç düzlemde kesit görünümü; eklem hareketleri ve katılan kaslar | Bitti (7 Aralık 2026); yayında (9 Aralık 2026). Açıklık değerleri sahibinin onayını bekliyor |
 | 6. Görüntüleme | Etiketli BT ve MR; etiketsiz normal incelemeler; gerçek kesitler; görüntüleme quizleri | En az bir bölge için etiketli kesit seti var. Bitiş ölçütü sağlandı (7 Aralık 2026): karın ve pelvis için etiketli BT seti, bel omurgası ve karın için etiketli MR setleri, karttan kesite geçiş ve görüntüleme quizi var (`KARARLAR.md`, 227-236). Beyin ve diz MR'ı, etiketsiz incelemeler ve gerçek kesitler sırada |
-| 7. Levhalar ve voksel | 2B levhalar (keşfet, adlandır, bul); voksel görünümü | En az bir bölgenin levhaları oynanabiliyor. Bitti (8 Aralık 2026); yayın ve levha listelerinin gözden geçirilmesi bekliyor |
-| Yayın hazırlığı | Elle çalışan yayın iş akışı; taslakların çıkarıldığı yayın kopyası; Pages ve alan adı ayarlarının adımları (`YAYIN.md`) | Yayın kopyası yerelde denendi, iş akışı hazır (8 Aralık 2026); yayın sahibinin "yayınla" sözünü bekliyor |
-| 8. İnternetsiz çalışma | İlk açılıştan sonra sayfanın internetsiz de çalışması | Yayından sonra kurulur; içeriği ve bitiş ölçütü o zaman yazılır (`KARARLAR.md`, 269) |
+| 7. Levhalar ve voksel | 2B levhalar (keşfet, adlandır, bul); voksel görünümü | En az bir bölgenin levhaları oynanabiliyor. Bitti (8 Aralık 2026); yayında (9 Aralık 2026). Levha listeleri sahibinin gözden geçirmesini bekliyor |
+| Yayın hazırlığı | Elle çalışan yayın iş akışı; taslakların çıkarıldığı yayın kopyası; Pages ve alan adı ayarlarının adımları (`YAYIN.md`) | Bitti. İlk yayın 9 Aralık 2026'da yapıldı (`KARARLAR.md`, 295). Site deposundaki yönlendirme ve araç kartı sahibinin onayını bekliyor |
+| 8. İnternetsiz çalışma | İlk açılıştan sonra sayfanın internetsiz de çalışması | Sıradaki faz; içeriği ve bitiş ölçütü başlarken yazılır (`KARARLAR.md`, 269) |
 
 İçerik işi (Türkçe adların onayı, kart metinleri) bu sıraya koşut yürür.
 

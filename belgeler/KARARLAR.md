@@ -975,6 +975,19 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
     - **Düzeltme.** Kutu ve satırı daralabilir (`min-width: 0`). 560 pikselden dar ekranda "Levha" yazısı kutunun önünde değil üstünde durur ve kutu satırın tamamını alır (`site/css/ana.css`). Geniş ekranda görünüm değişmedi.
     - **Sonuç.** 390 piksel genişlikte sayfa artık taşmıyor. Türkçe arayüzde 86 adın hepsi kutuya sığıyor. İngilizce arayüzde 29 ad kutudan uzun; kutu kapalıyken adın sonu kesilir, açılan listede ad tam görünür.
 
+### 9 Aralık 2026, ilk yayın
+
+295. **İlk yayın.** Sahibinin "yayınla" sözüyle platform 9 Aralık 2026'da `https://turcica.mertocak.com` adresinde yayına girdi (`YAYIN.md`).
+    - **Yayından önce.** Yayın kopyası yerelde çıkarıldı: 58 MB, 109 dosya, 102 onaylı kart; onaylanmamış Türkçe adlar ve kartlar kopyada yok. Kopya dört görünümde açıldı (ana görünüm, bir levha, `?taslak=1`, İngilizce bir levha); dışarıya istek gitmedi, hata çıkmadı.
+    - **Ayarlar.** Pages'in kaynağı GitHub Actions yapıldı ve alan adı DNS kaydından önce yazıldı (`YAYIN.md`, 2. ve 3. adımlar). Sahibi `mertocak.com` alan adının DNS paneline `turcica` için `mertuil.github.io` CNAME kaydını ekledi.
+    - **Yükleme.** "Yayın" iş akışı main'de (3e1dd41) çalıştı. Sınamalar, veri doğrulaması ve tip denetimi geçti; kopya Pages'e yüklendi.
+    - **HTTPS.** Alan adı DNS kaydından önce yazıldığı için GitHub sertifikayı kendiliğinden istemedi; aynı adı yeniden kaydetmek de yetmedi. Alan adı kaldırılıp yeniden eklenince sertifika bir dakikada geldi ve HTTPS zorunlu yapıldı. Çözüm `YAYIN.md` içinde "Sorun çıkarsa" bölümüne yazıldı.
+    - **Denetim.**
+        - Canlı ana sayfa ile beş veri ve kod dosyası, yerel kopyayla birebir aynı.
+        - Canlı adres telefon (390 piksel) ve masaüstü (1280 piksel) genişliğinde açıldı. İstekler yalnız `turcica.mertocak.com` adresine gidiyor; levha listesi 86 levhayla geliyor; sayfa telefonda yana taşmıyor; hata yok.
+        - `http://` adresi `https://` adresine, eski `mertuil.github.io/Anatomia-Turcica/` adresi yeni adrese yönleniyor.
+    - **Kalan.** Site deposunda yönlendirme sayfası, araç kartı ve sitemap satırı sahibinin onayını bekler (`YAYIN.md`, 8. adım). Alan adını GitHub hesabında doğrulamak isteğe bağlıdır (5. adım). Sıradaki faz internetsiz çalışmadır (269).
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
