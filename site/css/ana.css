@@ -789,9 +789,11 @@ ul { padding: 0; list-style: none; }
 .levhaIc h1 { font-family: var(--yazi-serif); font-weight: 500; font-size: 26px; line-height: 1.2; }
 .levhaIc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--metin-3); font-weight: 600; }
 .levhaUst { display: grid; gap: 8px; }
-.levhaUstSatir { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.levhaSec { display: flex; align-items: center; gap: 8px; color: var(--metin-2); max-width: 100%; }
-.levhaSec select { min-height: 34px; max-width: 100%; background: var(--zemin-3); color: var(--metin); border: 1px solid var(--cizgi); border-radius: 8px; padding: 0 8px; }
+.levhaUstSatir { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.levhaSec { display: flex; align-items: center; gap: 8px; color: var(--metin-2); max-width: 100%; min-width: 0; }
+.levhaSec select { min-height: 34px; max-width: 100%; min-width: 0; background: var(--zemin-3); color: var(--metin); border: 1px solid var(--cizgi); border-radius: 8px; padding: 0 8px; }
+/* Dar ekranda levha adı kutunun önünde değil üstünde durur; seçme kutusu satırın tamamını alır (294). */
+@media (max-width: 559px) { .levhaSec { display: grid; gap: 4px; width: 100%; } .levhaSec select { width: 100%; } }
 .levhaDurum { color: var(--metin-2); }
 .levhaDurum:empty { display: none; }
 .levhaGovde { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }

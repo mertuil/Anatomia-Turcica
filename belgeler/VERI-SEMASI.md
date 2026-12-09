@@ -302,7 +302,7 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Levhalar say
     {
       "id": "ust-ekstremite", "ad": { "tr": "Üst ekstremite", "en": "Upper limb" },
       "levhalar": [
-        { "id": "ust-ekstremite-kemikleri-on", "ad": { "tr": "Kemikler, önden", "en": "Bones, anterior view" }, "sahne": "bolge/ust-ekstremite/kemik/sag", "yon": "on" }
+        { "id": "ust-ekstremite-kemikleri-on", "ad": { "tr": "Üst ekstremite kemikleri, önden", "en": "Bones of the upper limb, anterior view" }, "sahne": "bolge/ust-ekstremite/kemik/sag", "yon": "on" }
       ]
     }
   ]

@@ -734,9 +734,9 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
     - **Yandan.** Bir levha gövdeyi sağdan çizer (`sag`); levhada ön sağdadır. M. serratus anterior'un dişleri ve m. obliquus externus abdominis görünür. Humerus bağlam kemiği olarak çizilir ve göğüs yan duvarının bir kısmını örter.
     - **Yapı listeleri.** Her levhanın listesinde o bakışta görünmesi beklenen kaslar var; ön ve yan levhalarda ayrıca linea alba ya da ligamentum inguinale. Kemikler listelenmedi. Etiketlenen yapı sayıları: önden 7, 10 ve 9; arkadan 6, 17 ve 14; yandan 10. Listede olup görünürlük eşiğinin altında kaldığı için etiketlenmeyenler: derin ön levhada m. pyramidalis, derin arka levhada levatores longi costarum ve m. spinalis colli.
     - **Pelvis tabanı.** Arkadan bakışta sacrum'un altında görünen pelvis tabanı kasları (m. coccygeus, levator ani'nin bölümleri) listelenmedi; dokununca adlarıyla tanınır.
-    - **Adlar.** "Gövde kasları, önden (yüzeyel)", "Gövde kasları, önden (orta katman)", "Gövde kasları, arkadan (derin katman)", "Gövde kasları, yandan" gibi. İngilizcesi "Muscles of the trunk, anterior view (superficial)" biçimindedir.
+    - **Adlar.** "Gövde kasları, önden (yüzeyel katman)", "Gövde kasları, önden (orta katman)", "Gövde kasları, arkadan (derin katman)", "Gövde kasları, yandan" gibi. İngilizcesi "Muscles of the trunk, anterior view (superficial layer)" biçimindedir (293).
     - **Kaynak.** Levhalar yalnız modelden ve kayıtlarımızdan çizilir; başka bir platformdan ya da atlastan görüntü ya da düzen alınmadı (261).
-279. **Femur ile tibia ve fibula yandan** (269). Kemik işaretleri ve kas yapışma yerleri bölümlerinin her birine iki levha eklendi: "Femur, yandan" ve "Tibia ve fibula, yandan" (İngilizcesi "Femur, lateral view", "Tibia and fibula, lateral view"). Os coxae'nin yandan levhaları gibi kamera hastanın sağındadır (`sag`); sağ kemik dış yanından görünür ve levhada ön sağdadır.
+279. **Femur ile tibia ve fibula yandan** (269). Kemik işaretleri ve kas yapışma yerleri bölümlerinin her birine iki levha eklendi: femur ile tibia ve fibula yandan. Adları "Femur işaretleri, yandan", "Femur kas yapışma yerleri, yandan" biçimindedir; İngilizcesi "Landmarks of the femur, lateral view", "Muscle attachments of the femur, lateral view" (293). Os coxae'nin yandan levhaları gibi kamera hastanın sağındadır (`sag`); sağ kemik dış yanından görünür ve levhada ön sağdadır.
     - **Sayılar.** Kemik işareti: femur 8, tibia ve fibula 19. Yapışma alanı: femur 8, tibia ve fibula 9.
     - **Görünürlük.** İşaret ve alanların görünürlük kuralı değişmedi (263-264). Kemiğin kenarına yakın öğeler yandan da görünür sayılır, örneğin facies posterior tibiae. Talus çizilmediği için iç malleolün dışa bakan eklem yüzü (facies articularis malleoli medialis) de yandan görünür. Yapışma levhasında m. tibialis posterior'un ve extensor longus hallucis'in origoları tibia ile fibula arasındaki aralıkta görünür.
     - **Levha sayısı.** 278 ve 279 ile levha sayısı 39'dan 50'ye çıktı.
@@ -785,7 +785,7 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
 
       Listedeki her yapı levhasında görünür.
     - **Listede olmayanlar.** Görünürlük eşiğinin altında kalan kısa gövde ve dallar listede yok: a. thoracoacromialis'in gövdesi, a. subscapularis, a. interossea communis, rete dorsale carpi, plexus brachialis'in pars infraclavicularis'i, n. axillaris'in ve n. ulnaris'in kas dalları. Bunlar dokununca adlarıyla tanınır.
-    - **Adlar.** Kol ve bacakta "Arterler, önden", "Venler, arkadan", "Sinirler, önden" biçimindedir. Ayakta "Ayak arterleri, üstten", "Ayak sinirleri, alttan" biçimindedir. İngilizcesi "Arteries, anterior view", "Veins of the foot, plantar view" biçimindedir.
+    - **Adlar.** Kol ve bacakta "Üst ekstremite arterleri, önden", "Alt ekstremite venleri, arkadan" biçimindedir. Ayakta "Ayak arterleri, dorsal yüzden", "Ayak sinirleri, plantar yüzden" biçimindedir. İngilizcesi "Arteries of the upper limb, anterior view", "Veins of the foot, plantar view" biçimindedir (293).
     - **El.** El için ayrı damar ve sinir levhası eklenmedi; avuç içinin ve el sırtının damarları ve sinirleri kol levhalarında sorulur.
     - **Kaynak.** Levhalar yalnız modelden ve kayıtlarımızdan çizilir; başka bir platformdan ya da atlastan görüntü ya da düzen alınmadı (261).
     - **Denetim.** 18 levha yerelde masaüstü ve telefon genişliğinde çizildi. Keşfet, Bul ve Adlandır kipleri denendi. İnce yapıya yanından dokunma ve İngilizce adlar da denendi. Konsolda hata çıkmadı.
@@ -808,7 +808,7 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
         - El sırtı (`el-damar-sinir-arka`, 13 yapı): rete venosum dorsale manus ve parmak venleri, v. cephalica ve v. basilica, a. radialis, rete dorsale carpi, el sırtının parmak ve metakarp arterleri, a. ulnaris'in dorsal karpal dalı, n. radialis'in yüzeyel dalı ve n. ulnaris'in dorsal dalı ile ikisinin parmak dalları.
         - 282'deki "El" maddesi böylece değişti. Kol levhalarının listeleri değişmedi; elin damarları ve sinirleri orada da sorulur.
     - **Diz arkası.** Arkadan bir levha (`diz-damar-sinir-arka`, 17 yapı): a. poplitea ve beş diz arteri, a. tibialis anterior ve a. tibialis posterior'un başı, v. poplitea, vv. geniculares, v. saphena parva, v. saphena magna, n. ischiadicus, n. tibialis, n. fibularis communis, n. cutaneus medialis surae ve r. communicans suralis. Rete patellare önde olduğu için çizilmedi. N. cutaneus posterior femoris modelde diz arkasına inmiyor, çerçevenin üstünde bitiyor; levhaya alınmadı.
-    - **Adlar.** "Omuz arterleri ve sinirleri, önden", "El arterleri ve sinirleri, önden", "El damarları ve sinirleri, arkadan", "Diz arkası damarları ve sinirleri, arkadan". İngilizcesi "Arteries and nerves of the shoulder, anterior view", "Vessels and nerves of the hand, dorsal view", "Vessels and nerves of the popliteal fossa, posterior view" biçimindedir. Omuz ve el levhaları kol bölümünde sinir levhalarından sonra, diz levhası bacak bölümünün sonunda durur.
+    - **Adlar.** "Omuz arterleri ve sinirleri, önden", "El arterleri ve sinirleri, palmar yüzden", "El damarları ve sinirleri, dorsal yüzden", "Diz çukuru damarları ve sinirleri, arkadan" (293). İngilizcesi "Arteries and nerves of the shoulder, anterior view", "Vessels and nerves of the hand, dorsal view", "Vessels and nerves of the popliteal fossa, posterior view" biçimindedir. Omuz ve el levhaları kol bölümünde sinir levhalarından sonra, diz levhası bacak bölümünün sonunda durur.
     - **Kaynak.** Levhalar yalnız modelden ve kayıtlarımızdan çizilir; başka bir platformdan ya da atlastan görüntü ya da düzen alınmadı (261).
     - **Denetim.** Beş levha yerelde 1000, 1200 ve 1700 piksel genişliğindeki pencerelerde ve telefon genişliğinde çizildi. Listedeki her yapı levhasında görünüyor ve etiketleniyor; hiçbir ad kesilmiyor, hiçbiri üst üste binmiyor. Keşfet, Bul ve Adlandır kipleri Türkçe ve İngilizce arayüzde denendi. Konsolda hata çıkmadı.
 284. **Etiket seçkisinde ağların sahibi** (`site/js/levha.js`, `etiketlenecekler`). Levhada ağları aynı olan iki yapıdan yalnız biri etiketlenir.
@@ -866,7 +866,7 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
     - **Levhalar.** Hepsi bölgenin damar ve sinir sahnesinden çizilir (`bolge/bas/damar-sinir`, `bolge/govde/damar-sinir`). Çizilen yapılar levhada tek tek yazılıdır (`yalniz`); kemikler soluk çizilir.
         - "Baş arterleri, yandan" (`bas-arterleri-yan`): a. carotis communis; a. carotis externa ve dalları (a. facialis, a. occipitalis, a. temporalis superficialis, a. maxillaris ve bunların dalları); a. carotis interna; a. ophthalmica'nın alına çıkan iki dalı (a. supraorbitalis, a. supratrochlearis). 23 yapı; hepsi sorulur.
         - "Beyin arterleri, alttan" (`beyin-arterleri-alt`): a. carotis interna, a. ophthalmica, beyin arterleri ve iki a. communicans, a. vertebralis, a. basilaris ve üç beyincik arteri. 15 yapı; hepsi sorulur. Kafatası, mandibula, dişler, kulak kemikçikleri ve os hyoideum çizilmez.
-        - "Baş venleri ve dura sinüsleri, yandan" (`bas-venleri-yan`): yüzün venleri, v. retromandibularis, vv. temporales superficiales, vv. maxillares, iki v. ophthalmica, dura sinüsleri, v. jugularis interna ve v. jugularis externa. 22 yapı; hepsi sorulur.
+        - "Baş venleri ve dural sinüsler, yandan" (`bas-venleri-yan`): yüzün venleri, v. retromandibularis, vv. temporales superficiales, vv. maxillares, iki v. ophthalmica, dura sinüsleri, v. jugularis interna ve v. jugularis externa. 22 yapı; hepsi sorulur.
         - "Baş sinirleri, yandan" (`bas-sinirleri-yan`): n. opticus, göz kaslarının üç siniri (III, IV, VI), n. trigeminus ve dalları, n. facialis ve chorda tympani, n. vestibulocochlearis, n. glossopharyngeus, n. vagus, n. accessorius ve n. hypoglossus. 20 yapı çizilir, 17'si sorulur. N. mentalis ve n. vestibulocochlearis yandan görünmediği için sorulmaz; n. mandibularis dallarıyla sorulur.
         - "Gövde arterleri, önden" (`govde-arterleri-on`): aortanın bölümleri ve dalları (arcus aortae'nin üç dalı: truncus brachiocephalicus, a. carotis communis, a. subclavia), iliak arterler, a. thoracica interna, a. musculophrenica ve iki a. epigastrica. 29 yapı; hepsi sorulur.
         - "Gövde venleri, önden" (`govde-venleri-on`): iki v. cava ve kolları (v. jugularis interna ve v. subclavia dahil), azygos sistemi, v. portae hepatis ve kolları. 27 yapı çizilir, 25'i sorulur. V. renalis dextra ve v. iliaca interna önden görünmediği için sorulmaz. V. portae hepatis ve kolları ayrıca kendi levhasında çizilir (292).
@@ -897,7 +897,7 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
     - **Eklenenler.**
         - Baş arterleri: a. carotis communis, a. carotis externa.
         - Beyin arterleri: a. vertebralis, a. inferior posterior cerebelli.
-        - Baş venleri ve dura sinüsleri: v. jugularis interna, v. jugularis externa.
+        - Baş venleri ve dural sinüsler: v. jugularis interna, v. jugularis externa.
         - Baş sinirleri: n. accessorius.
         - Gövde arterleri: a. carotis communis, a. subclavia.
         - Gövde venleri: v. jugularis interna, v. subclavia.
@@ -957,6 +957,23 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
         - Telefonda numaralar binmiyor ve çerçeveden taşmıyor.
         - Bul ve Adlandır kipleri iki levhada açıldı: sorular ve seçenekler geliyor; konsolda hata yok. Yanıtların doğruluğu ayrıca denenmedi.
     - **Yükleme.** Levha listesi (`site/veri/levhalar.json`) 61 kB'tan 62 kB'a çıktı. Liste levha ekranı açılınca iner; ilk açılış değişmedi.
+
+### 9 Aralık 2026, levhalar: adlar ve seçme kutusu
+
+293. **Levha adları** (açık karar 70). Sahibi 86 levhanın adlarını gözden geçirdi. 63 levhanın adı değişti; öbür adlar kaldı. Levhaların kimlikleri değişmedi; en iyi sonuçlar levha kimliğiyle saklandığı için yerinde kalır.
+    - **Ekstremite levhaları.** Adında bölge olmayan levhalara bölge eklendi: "Kemikler, önden" yerine "Üst ekstremite kemikleri, önden"; İngilizcesi "Bones of the upper limb, anterior view". Levha seçme kutusunda bölüm adı yalnız açılan listede görünür; seçili levhada yalnız levhanın adı kalır. El, ayak, omuz ve diz çukuru levhalarının adında bölge zaten vardı. 20 levha.
+    - **Kemik işaretleri ve kas yapışma yerleri.** İki bölümde aynı olan adlar ayrıldı: "Humerus işaretleri, önden" ve "Humerus kas yapışma yerleri, önden". İngilizcesi "Landmarks of the humerus, anterior view" ve "Muscle attachments of the humerus, anterior view". 28 levha.
+    - **El ve ayak bakışları.** Türkçede de "palmar", "dorsal" ve "plantar" yazılır: "El kemikleri, palmar yüzden", "Ayak arterleri, dorsal yüzden", "Ayak venleri, plantar yüzden". İngilizcesi zaten "palmar view", "dorsal view" ve "plantar view" idi. Sahibinin gerekçesi: öğrenci bu terimleri zaten öğrenir; iki dilde aynı terim daha tutarlıdır. 11 levha.
+    - **Katmanlar.** Gövde kası levhalarında katman adı tek kalıptadır: "(yüzeyel katman)", "(orta katman)", "(derin katman)"; İngilizcesi "(superficial layer)", "(middle layer)", "(deep layer)". İki levhanın adı değişti.
+    - **Tek tek.**
+        - "Diz arkası damarları ve sinirleri, arkadan" yerine "Diz çukuru damarları ve sinirleri, arkadan". Bakış yönü öbür adlardaki gibi korundu. İngilizcesi zaten "popliteal fossa" diyordu.
+        - "Baş venleri ve dura sinüsleri, yandan" yerine "Baş venleri ve dural sinüsler, yandan". İngilizcesi TA2'deki "dural venous sinuses" terimiyle kaldı.
+    - **Belgeler.** 278, 279, 281, 283, 288 ve 289'da geçen adlar yeni adlarla düzeltildi; 287'deki ölçüm notları o günün adlarıyla kalır. `VERI-SEMASI.md` içindeki örnek de düzeltildi.
+    - **Denetim.** Levha ekranının seçme kutusu Türkçe ve İngilizce arayüzde 86 levhanın yeni adlarını gösteriyor.
+
+294. **Levha seçme kutusu dar ekrana sığar.** Seçme kutusu en uzun levha adı kadar genişliyordu. İngilizce arayüzde 390 piksel genişlikte kutu 446 piksele çıkıyor, sayfa ekrandan taşıyordu (en uzun ad "Arteries and nerves of the root of the neck, anterior view"). Bu sorun ad değişikliğinden önce de vardı.
+    - **Düzeltme.** Kutu ve satırı daralabilir (`min-width: 0`). 560 pikselden dar ekranda "Levha" yazısı kutunun önünde değil üstünde durur ve kutu satırın tamamını alır (`site/css/ana.css`). Geniş ekranda görünüm değişmedi.
+    - **Sonuç.** 390 piksel genişlikte sayfa artık taşmıyor. Türkçe arayüzde 86 adın hepsi kutuya sığıyor. İngilizce arayüzde 29 ad kutudan uzun; kutu kapalıyken adın sonu kesilir, açılan listede ad tam görünür.
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
@@ -1139,9 +1156,9 @@ Yeni levhalar kurulurken çıkan, sahibinin kararını bekleyen:
     - **Tek yan.** Levhada yalnız sağ yan çiziliyor; iki yan birlikte çizilince yapılar yarı boyda kalıyordu. Böyle kalsın mı?
     - **Bölümler.** Plexus brachialis'in gövdelerinin altı bölümü de soruluyor. Sık durdukları için telefonda numaraları üst üste biniyordu; numaralar artık birbirinden itiliyor ve yapısına çizgiyle bağlanıyor (287). Sorulmaya devam etsinler mi?
     - **Eksik yapılar.** N. phrenicus, plexus cervicalis ve ansa cervicalis'in kaydı yok. Truncus brachiocephalicus, a. thoracica interna ve n. vagus başka bölgelerde kayıtlı olduğu için bu levhaya girmiyor. Bunlar boyun sahnesine de alınsın mı, eksik kayıtlar aransın mı?
-70. **Baş ve gövde levhaları** (288-292). Sahibi ekrana bakınca değişeni söyler (269).
+70. **Baş ve gövde levhaları** (288-294). Sahibi ekrana bakınca değişeni söyler (269).
     - **Boyun yapıları.** A. carotis externa, a. carotis communis, a. subclavia, a. vertebralis ve v. jugularis'ler boyun bölgesinde kayıtlı oldukları için baş ve gövde levhalarına girmiyor. Bu yüzden baş arterlerinde a. carotis externa'nın dalları ana gövdesiz kalıyor, arcus aortae'nin de iki dalı eksik görünüyor. Baş ve gövde levhaları bu boyun yapılarını da çizsin mi? Bunun için levha tanımına başka bölgeden yapı ekleyen bir alan gerekir. *Sahibi eklenmelerini istedi; `ekle` alanıyla eklendi (289).*
     - **Kalp ve akciğer damarları.** Koroner arterler, kalp venleri ve akciğer damarları için ayrı levhalar eklensin mi? *Sahibi istedi; dört levha kuruldu (290).*
     - **V. portae hepatis.** V. portae hepatis ve kolları, gövde venleri levhasında v. cava inferior'un önüne düşüyor. Ayrı bir levhada gösterilsin mi? *Sahibi istedi; ayrı levha kuruldu. Kapı sistemi gövde venleri levhasında da kalır (292).*
     - **Kalp levhaları** (290). Kalp damarları üç bakışla çizildi (önden, arkadan, alttan). Arkadan ve alttan bakan levhalar çoğu damarı ortak sorar; üçü de kalsın mı? *Sahibi üçünün de kalmasını istedi (290).* Kalbin odacıkları çiziliyor ama sorulmuyor; sorulsunlar mı? *Sahibi sorulmalarını istedi; soruluyorlar (291).*
-    - **Adlar.** Levha adları gözden geçirilmeli; örneğin "Baş venleri ve dura sinüsleri, yandan".
+    - **Adlar.** Levha adları gözden geçirilmeli; örneğin "Baş venleri ve dura sinüsleri, yandan". *Sahibi 86 levhanın adlarını gözden geçirdi; 63 ad değişti (293).*
