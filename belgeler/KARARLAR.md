@@ -908,6 +908,29 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
         - Eklenen yapılar dahil sorulan yapıların hepsi etiketleniyor. Hiçbir ad kesilmiyor ya da üst üste binmiyor.
         - Telefonda numaralar binmiyor ve çerçeveden taşmıyor.
 
+### 9 Aralık 2026, levhalar: kalp ve akciğer damarları
+
+290. **Kalp ve akciğer damarları levhaları** (açık karar 70). Sahibi kalp ve akciğer damarları için ayrı levha istedi. Baş ve gövde bölümüne dört levha eklendi; levha sayısı 81'den 85'e çıktı.
+    - **Levhalar.** Hepsi gövdenin damar ve sinir sahnesinden çizilir (`bolge/govde/damar-sinir`). Kemikler çizilmez; levhada yalnız kalp ve damarları kalır.
+        - "Kalp damarları, önden", "arkadan" ve "alttan" (`kalp-damarlari-on`, `kalp-damarlari-arka`, `kalp-damarlari-alt`). Üçü aynı yapıları çizer: kalbin dört odacığı, aorta ascendens, truncus pulmonalis, iki v. cava, koroner arterler ve kalp venleri.
+        - Her kalp levhasında yalnız o bakıştan görünen damarlar sorulur: önden 7, arkadan 12, alttan 10 yapı.
+        - "Akciğer damarları, arkadan" (`akciger-damarlari-arka`): truncus pulmonalis ve çatallanması, iki a. pulmonalis, dört v. pulmonalis, aorta ascendens, arcus aortae ve v. cava superior. 11 yapı; hepsi sorulur. Kalbin odacıkları bağlam olarak çizilir.
+    - **Bakışlar.**
+        - Önden bakışta a. coronaria sinistra, a. circumflexa cordis, a. coronaria dextra'nın ramus inferolateralis dexter'i ve sinus coronarius görünmez. V. media cordis ile v. inferior ventriculi sinistri yalnız kenarda görünür. Bunlar arkadan ve alttan bakan levhalarda sorulur.
+        - Arkadan bakışta a. interventricularis anterior görünmez. Alttan bakışta aorta ascendens, truncus pulmonalis ve a. coronaria sinistra görünmez.
+        - Akciğer venlerinin dördü de yalnız arkadan görünür; önden bakışta yalnız biri görünüyordu. Bu yüzden akciğer damarları için yalnız arkadan bakan levha kuruldu.
+        - Modelde akciğer damarlarının yalnız kalbe yakın kısımları vardır; akciğer içindeki dalları yoktur.
+    - **Sorulmayanlar.**
+        - Kalbin odacıkları çizilir ama sorulmaz. Kalbin (cor) bölümleri olarak kayıtlıdırlar; levhada bölümler yerine organın kendisi etiketlenir, deltoid kasının bölümleri yerine kasın kendisi gibi. Kalbin kendisi bu levhalarda sorulmaz.
+        - Rami septales arteriae interventricularis anterioris septumun içinde kalır; hiçbir bakışta görünmediği için çizilmez.
+    - **Çerçeve.** V. cava inferior çerçeveyi belirlemez ve levhanın kenarında kesilir; gövde boyunca uzandığı için kalbi küçültürdü.
+    - **Kaynak.** Levhalar yalnız modelden ve kayıtlarımızdan çizilir; başka bir platformdan ya da atlastan görüntü ya da düzen alınmadı (261).
+    - **Denetim.** Dört levha yerelde açıldı: Türkçe ve İngilizce arayüzde, 1280 piksel genişlikte ve telefon boyunda (390 piksel).
+        - Sorulan yapıların hepsi etiketleniyor. Hiçbir ad kesilmiyor ya da üst üste binmiyor.
+        - Telefonda numaralar binmiyor ve çerçeveden taşmıyor.
+        - Bul ve Adlandır kipleri bu levhalarda ayrıca denenmedi.
+    - **Yükleme.** Levha listesi (`site/veri/levhalar.json`) 56 kB'tan 61 kB'a çıktı. Liste levha ekranı açılınca iner; ilk açılış değişmedi.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
@@ -1089,8 +1112,9 @@ Yeni levhalar kurulurken çıkan, sahibinin kararını bekleyen:
     - **Tek yan.** Levhada yalnız sağ yan çiziliyor; iki yan birlikte çizilince yapılar yarı boyda kalıyordu. Böyle kalsın mı?
     - **Bölümler.** Plexus brachialis'in gövdelerinin altı bölümü de soruluyor. Sık durdukları için telefonda numaraları üst üste biniyordu; numaralar artık birbirinden itiliyor ve yapısına çizgiyle bağlanıyor (287). Sorulmaya devam etsinler mi?
     - **Eksik yapılar.** N. phrenicus, plexus cervicalis ve ansa cervicalis'in kaydı yok. Truncus brachiocephalicus, a. thoracica interna ve n. vagus başka bölgelerde kayıtlı olduğu için bu levhaya girmiyor. Bunlar boyun sahnesine de alınsın mı, eksik kayıtlar aransın mı?
-70. **Baş ve gövde levhaları** (288, 289). Sahibi ekrana bakınca değişeni söyler (269).
+70. **Baş ve gövde levhaları** (288-290). Sahibi ekrana bakınca değişeni söyler (269).
     - **Boyun yapıları.** A. carotis externa, a. carotis communis, a. subclavia, a. vertebralis ve v. jugularis'ler boyun bölgesinde kayıtlı oldukları için baş ve gövde levhalarına girmiyor. Bu yüzden baş arterlerinde a. carotis externa'nın dalları ana gövdesiz kalıyor, arcus aortae'nin de iki dalı eksik görünüyor. Baş ve gövde levhaları bu boyun yapılarını da çizsin mi? Bunun için levha tanımına başka bölgeden yapı ekleyen bir alan gerekir. *Sahibi eklenmelerini istedi; `ekle` alanıyla eklendi (289).*
-    - **Kalp ve akciğer damarları.** Koroner arterler, kalp venleri ve akciğer damarları için ayrı levhalar eklensin mi?
+    - **Kalp ve akciğer damarları.** Koroner arterler, kalp venleri ve akciğer damarları için ayrı levhalar eklensin mi? *Sahibi istedi; dört levha kuruldu (290).*
     - **V. portae hepatis.** V. portae hepatis ve kolları, gövde venleri levhasında v. cava inferior'un önüne düşüyor. Ayrı bir levhada gösterilsin mi?
+    - **Kalp levhaları** (290). Kalp damarları üç bakışla çizildi (önden, arkadan, alttan). Arkadan ve alttan bakan levhalar çoğu damarı ortak sorar; üçü de kalsın mı? Kalbin odacıkları çiziliyor ama sorulmuyor; sorulsunlar mı? Bunun için etiket kuralına küçük bir istisna gerekir.
     - **Adlar.** Levha adları gözden geçirilmeli; örneğin "Baş venleri ve dura sinüsleri, yandan".

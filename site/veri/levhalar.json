@@ -469,6 +469,45 @@
           "yapilar": ["truncus_sympathicus", "ganglia_trunci_sympathici", "nervi_sympathici", "nervi_intercostales", "nervus_iliohypogastricus", "nervus_ilioinguinalis", "nervus_genitofemoralis", "ramus_genitalis_nervi_genitofemoralis", "nervus_pudendalis", "cauda_equina", "nervus_pectoralis_lateralis", "nervus_pectoralis_medialis", "nervus_vagus"],
           "gizli": ["os_occipitale", "os_temporale", "scapula", "humerus"],
           "kadrajDisi": ["atlas", "axis", "vertebra_c3", "vertebra_c4", "vertebra_c5", "vertebra_c6", "vertebra_c7", "ramus_genitalis_nervi_genitofemoralis", "nervus_pudendalis", "nervus_vagus"]
+        },
+        {
+          "id": "kalp-damarlari-on",
+          "ad": { "tr": "Kalp damarları, önden", "en": "Vessels of the heart, anterior view" },
+          "sahne": "bolge/govde/damar-sinir",
+          "yon": "on",
+          "yalniz": ["atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_superior", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_coronaria_sinistra", "arteria_interventricularis_anterior", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
+          "yapilar": ["vena_cava_superior", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_inferior", "arteria_coronaria_dextra", "arteria_interventricularis_anterior", "vena_magna_cordis"],
+          "gizli": ["columna_vertebralis", "skeleton_thoracis", "ossa_membri_superioris", "ossa_membri_inferioris", "cranium"],
+          "kadrajDisi": ["vena_cava_inferior"]
+        },
+        {
+          "id": "kalp-damarlari-arka",
+          "ad": { "tr": "Kalp damarları, arkadan", "en": "Vessels of the heart, posterior view" },
+          "sahne": "bolge/govde/damar-sinir",
+          "yon": "arka",
+          "yalniz": ["atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_superior", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_coronaria_sinistra", "arteria_interventricularis_anterior", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
+          "yapilar": ["vena_cava_superior", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_coronaria_sinistra", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
+          "gizli": ["columna_vertebralis", "skeleton_thoracis", "ossa_membri_superioris", "ossa_membri_inferioris", "cranium"],
+          "kadrajDisi": ["vena_cava_inferior"]
+        },
+        {
+          "id": "kalp-damarlari-alt",
+          "ad": { "tr": "Kalp damarları, alttan", "en": "Vessels of the heart, inferior view" },
+          "sahne": "bolge/govde/damar-sinir",
+          "yon": "alt",
+          "yalniz": ["atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_superior", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_coronaria_sinistra", "arteria_interventricularis_anterior", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
+          "yapilar": ["vena_cava_superior", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_interventricularis_anterior", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
+          "gizli": ["columna_vertebralis", "skeleton_thoracis", "ossa_membri_superioris", "ossa_membri_inferioris", "cranium"],
+          "kadrajDisi": ["vena_cava_inferior"]
+        },
+        {
+          "id": "akciger-damarlari-arka",
+          "ad": { "tr": "Akciğer damarları, arkadan", "en": "Pulmonary vessels, posterior view" },
+          "sahne": "bolge/govde/damar-sinir",
+          "yon": "arka",
+          "yalniz": ["truncus_pulmonalis", "bifurcatio_trunci_pulmonalis", "arteria_pulmonalis_dextra", "arteria_pulmonalis_sinistra", "vena_pulmonalis_dextra_superior", "vena_pulmonalis_dextra_inferior", "vena_pulmonalis_sinistra_superior", "vena_pulmonalis_sinistra_inferior", "atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "arcus_aortae", "vena_cava_superior"],
+          "yapilar": ["truncus_pulmonalis", "bifurcatio_trunci_pulmonalis", "arteria_pulmonalis_dextra", "arteria_pulmonalis_sinistra", "vena_pulmonalis_dextra_superior", "vena_pulmonalis_dextra_inferior", "vena_pulmonalis_sinistra_superior", "vena_pulmonalis_sinistra_inferior", "aorta_ascendens", "arcus_aortae", "vena_cava_superior"],
+          "gizli": ["columna_vertebralis", "skeleton_thoracis", "ossa_membri_superioris", "ossa_membri_inferioris", "cranium"]
         }
       ]
     },
