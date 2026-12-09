@@ -862,31 +862,51 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
 
 ### 9 Aralık 2026, levhalar: baş ve gövdenin damarları ve sinirleri
 
-288. **Baş ve gövde için damar ve sinir levhaları** (açık karar 67). Sahibi bu levhalara başlanmasını istedi. Baş ve gövde bölümüne yedi levha eklendi; levha sayısı 74'ten 81'e çıktı.
+288. **Baş ve gövde için damar ve sinir levhaları** (açık karar 67). Sahibi bu levhalara başlanmasını istedi. Baş ve gövde bölümüne yedi levha eklendi; levha sayısı 74'ten 81'e çıktı. Boyun bölgesinde kayıtlı birkaç yapı da bu levhalara eklenir (289).
     - **Levhalar.** Hepsi bölgenin damar ve sinir sahnesinden çizilir (`bolge/bas/damar-sinir`, `bolge/govde/damar-sinir`). Çizilen yapılar levhada tek tek yazılıdır (`yalniz`); kemikler soluk çizilir.
-        - "Baş arterleri, yandan" (`bas-arterleri-yan`): a. facialis, a. occipitalis, a. temporalis superficialis, a. maxillaris ve bunların dalları; a. carotis interna; a. ophthalmica'nın alına çıkan iki dalı (a. supraorbitalis, a. supratrochlearis). 21 yapı; hepsi sorulur.
-        - "Beyin arterleri, alttan" (`beyin-arterleri-alt`): a. carotis interna, a. ophthalmica, beyin arterleri ve iki a. communicans, a. basilaris, a. superior cerebelli ve a. inferior anterior cerebelli. 13 yapı; hepsi sorulur. Kafatası, mandibula, dişler, kulak kemikçikleri ve os hyoideum çizilmez.
-        - "Baş venleri ve dura sinüsleri, yandan" (`bas-venleri-yan`): yüzün venleri, v. retromandibularis, vv. temporales superficiales, vv. maxillares, iki v. ophthalmica ve dura sinüsleri. 20 yapı; hepsi sorulur.
-        - "Baş sinirleri, yandan" (`bas-sinirleri-yan`): n. opticus, göz kaslarının üç siniri (III, IV, VI), n. trigeminus ve dalları, n. facialis ve chorda tympani, n. vestibulocochlearis, n. glossopharyngeus, n. vagus ve n. hypoglossus. 19 yapı çizilir, 16'sı sorulur. N. mentalis ve n. vestibulocochlearis yandan görünmediği için sorulmaz; n. mandibularis dallarıyla sorulur.
-        - "Gövde arterleri, önden" (`govde-arterleri-on`): aortanın bölümleri ve dalları, iliak arterler, a. thoracica interna, a. musculophrenica ve iki a. epigastrica. 27 yapı; hepsi sorulur.
-        - "Gövde venleri, önden" (`govde-venleri-on`): iki v. cava ve kolları, azygos sistemi, v. portae hepatis ve kolları. 25 yapı çizilir, 23'ü sorulur. V. renalis dextra ve v. iliaca interna önden görünmediği için sorulmaz.
-        - "Gövde sinirleri, önden" (`govde-sinirleri-on`): truncus sympathicus, gangliyonları ve dalları; nn. intercostales; plexus lumbalis'in ve plexus sacralis'in gövdedeki dalları; cauda equina; n. pectoralis lateralis ve medialis. 14 yapı çizilir, 12'si sorulur. Plexus lumbalis ve plexus sacralis kapsadıkları yapılarla sorulur.
+        - "Baş arterleri, yandan" (`bas-arterleri-yan`): a. carotis communis; a. carotis externa ve dalları (a. facialis, a. occipitalis, a. temporalis superficialis, a. maxillaris ve bunların dalları); a. carotis interna; a. ophthalmica'nın alına çıkan iki dalı (a. supraorbitalis, a. supratrochlearis). 23 yapı; hepsi sorulur.
+        - "Beyin arterleri, alttan" (`beyin-arterleri-alt`): a. carotis interna, a. ophthalmica, beyin arterleri ve iki a. communicans, a. vertebralis, a. basilaris ve üç beyincik arteri. 15 yapı; hepsi sorulur. Kafatası, mandibula, dişler, kulak kemikçikleri ve os hyoideum çizilmez.
+        - "Baş venleri ve dura sinüsleri, yandan" (`bas-venleri-yan`): yüzün venleri, v. retromandibularis, vv. temporales superficiales, vv. maxillares, iki v. ophthalmica, dura sinüsleri, v. jugularis interna ve v. jugularis externa. 22 yapı; hepsi sorulur.
+        - "Baş sinirleri, yandan" (`bas-sinirleri-yan`): n. opticus, göz kaslarının üç siniri (III, IV, VI), n. trigeminus ve dalları, n. facialis ve chorda tympani, n. vestibulocochlearis, n. glossopharyngeus, n. vagus, n. accessorius ve n. hypoglossus. 20 yapı çizilir, 17'si sorulur. N. mentalis ve n. vestibulocochlearis yandan görünmediği için sorulmaz; n. mandibularis dallarıyla sorulur.
+        - "Gövde arterleri, önden" (`govde-arterleri-on`): aortanın bölümleri ve dalları (arcus aortae'nin üç dalı: truncus brachiocephalicus, a. carotis communis, a. subclavia), iliak arterler, a. thoracica interna, a. musculophrenica ve iki a. epigastrica. 29 yapı; hepsi sorulur.
+        - "Gövde venleri, önden" (`govde-venleri-on`): iki v. cava ve kolları (v. jugularis interna ve v. subclavia dahil), azygos sistemi, v. portae hepatis ve kolları. 27 yapı çizilir, 25'i sorulur. V. renalis dextra ve v. iliaca interna önden görünmediği için sorulmaz.
+        - "Gövde sinirleri, önden" (`govde-sinirleri-on`): truncus sympathicus, gangliyonları ve dalları; nn. intercostales; plexus lumbalis'in ve plexus sacralis'in gövdedeki dalları; cauda equina; n. pectoralis lateralis ve medialis; n. vagus. 15 yapı çizilir, 13'ü sorulur. Plexus lumbalis ve plexus sacralis kapsadıkları yapılarla sorulur.
     - **Taraf.** Yandan bakan üç baş levhasında yalnız sağ yan çizilir (286). Öbür yanın damarları ve sinirleri soluk kafatasının ardından görünüyordu. Beyin arterleri ve gövde levhaları iki yanı birlikte çizer.
     - **Çerçeve.**
         - Baş sinirlerinde n. vagus çerçeveyi belirlemez. Karına dek uzandığı için başı küçültüyordu; levhanın kenarında kesilir.
         - Gövde levhalarında os occipitale, os temporale, scapula ve humerus çizilmez. Boyun omurları soluk çizilir ama çerçeveyi belirlemez.
         - Testis damarları, n. pudendalis ve n. genitofemoralis'in genital dalı da çerçeveyi belirlemez; levhanın kenarında kesilirler.
     - **Sahneye girmeyenler.**
-        - A. carotis externa, a. carotis communis, a. subclavia, a. vertebralis, a. inferior posterior cerebelli, v. jugularis interna ve v. jugularis externa boyun bölgesinde kayıtlıdır. Bu yüzden baş ve gövde sahnelerine girmezler.
-        - Sonuçları: Baş arterlerinde a. carotis externa'nın dalları ana gövdesiz görünür. Beyin arterlerinde a. basilaris'i kuran iki a. vertebralis yoktur. Arcus aortae'nin üç dalından yalnız truncus brachiocephalicus görünür.
-        - A. lingualis'in, a. thyreoidea superior'un ve n. phrenicus'un kaydı yoktur. N. vagus baş bölgesinde kayıtlı olduğu için gövde sinirleri levhasına girmez.
+        - Boyun bölgesinde kayıtlı yapılar (a. carotis externa, a. carotis communis, a. subclavia, a. vertebralis, a. inferior posterior cerebelli, v. jugularis interna, v. jugularis externa, v. subclavia, n. accessorius) baş ve gövde sahnelerine girmez. Baş bölgesinde kayıtlı n. vagus da gövde sahnesine girmez. Bunlar levhalara tek tek eklenir (289).
+        - A. lingualis'in, a. thyreoidea superior'un ve n. phrenicus'un kaydı yoktur.
         - Kalbin ve akciğerlerin damarları (aa. coronariae, a. pulmonalis ve dalları, vv. pulmonales) gövde sahnesindedir ama bu levhalarda çizilmez.
     - **Kaynak.** Levhalar yalnız modelden ve kayıtlarımızdan çizilir; başka bir platformdan ya da atlastan görüntü ya da düzen alınmadı (261).
     - **Denetim.** Yedi levha yerelde açıldı: Türkçe ve İngilizce arayüzde, 1280 piksel genişlikte ve telefon boyunda (390 piksel).
         - Sorulan yapıların hepsi etiketleniyor. Hiçbir ad kesilmiyor ya da üst üste binmiyor.
         - Telefonda numaralar binmiyor ve çerçeveden taşmıyor.
         - Bul ve Adlandır kipleri bu levhalarda ayrıca denenmedi; öbür levhalar gibi aynı listeden soru üretirler.
-    - **Yükleme.** Levha listesi (`site/veri/levhalar.json`) 45 kB'tan 55 kB'a çıktı. Liste levha ekranı açılınca iner; ilk açılış değişmedi (3,16 MB).
+    - **Yükleme.** Levha listesi (`site/veri/levhalar.json`) 45 kB'tan 56 kB'a çıktı. Liste levha ekranı açılınca iner; ilk açılış değişmedi (3,16 MB).
+
+### 9 Aralık 2026, levhalar: başka bölgeden yapı eklemek
+
+289. **Levhaya başka bölgeden yapı eklemek (`ekle`)** (açık karar 70). Sahibi baş ve gövde levhalarının boyun yapılarını da çizmesini istedi. Bu yapılar boyun bölgesinde kayıtlı olduğu için baş ve gövde sahnelerine girmiyordu (288).
+    - **Alan.** Levha tanımına `ekle` alanı eklendi: sahnenin bölgesi dışından levhaya eklenen yapıların kimlikleri.
+        - Eklenen yapılar sahnenin bölge süzgecini aşar. `yalniz` ve `taraf` onları da sınırlar; sistemleri sahnede açık olmalıdır.
+        - Eklenen yapı öbürleri gibi sorulabilir; `yapilar` listesine yazılır.
+        - `npm run dogrula` eklenen yapının kaydını, sahnede zaten bulunmadığını ve levhada çizildiğini denetler. Bozuk üç örnekle (kaydı olmayan, sahnede zaten bulunan, `yalniz` listesinde olmayan yapı) denendi; üçü de reddedildi.
+    - **Eklenenler.**
+        - Baş arterleri: a. carotis communis, a. carotis externa.
+        - Beyin arterleri: a. vertebralis, a. inferior posterior cerebelli.
+        - Baş venleri ve dura sinüsleri: v. jugularis interna, v. jugularis externa.
+        - Baş sinirleri: n. accessorius.
+        - Gövde arterleri: a. carotis communis, a. subclavia.
+        - Gövde venleri: v. jugularis interna, v. subclavia.
+        - Gövde sinirleri: n. vagus (baş bölgesinde kayıtlıdır).
+    - **Çerçeve.** Boyuna uzanan yapılar çerçeveyi belirlemez ve levhanın kenarında kesilir: a. carotis communis, a. vertebralis, iki v. jugularis, n. accessorius ve n. vagus. A. carotis externa, a. inferior posterior cerebelli, a. subclavia ve v. subclavia çerçeveye katılır.
+    - **Sonuç.** A. carotis externa'nın dalları ana gövdeye, dura sinüsleri v. jugularis interna'ya bağlanır. Arcus aortae'nin üç dalı ve a. basilaris'i kuran iki a. vertebralis de görünür.
+    - **Denetim.** Yedi levha yeniden açıldı: Türkçe arayüzde, 1280 piksel genişlikte ve telefon boyunda (390 piksel).
+        - Eklenen yapılar dahil sorulan yapıların hepsi etiketleniyor. Hiçbir ad kesilmiyor ya da üst üste binmiyor.
+        - Telefonda numaralar binmiyor ve çerçeveden taşmıyor.
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
@@ -1069,8 +1089,8 @@ Yeni levhalar kurulurken çıkan, sahibinin kararını bekleyen:
     - **Tek yan.** Levhada yalnız sağ yan çiziliyor; iki yan birlikte çizilince yapılar yarı boyda kalıyordu. Böyle kalsın mı?
     - **Bölümler.** Plexus brachialis'in gövdelerinin altı bölümü de soruluyor. Sık durdukları için telefonda numaraları üst üste biniyordu; numaralar artık birbirinden itiliyor ve yapısına çizgiyle bağlanıyor (287). Sorulmaya devam etsinler mi?
     - **Eksik yapılar.** N. phrenicus, plexus cervicalis ve ansa cervicalis'in kaydı yok. Truncus brachiocephalicus, a. thoracica interna ve n. vagus başka bölgelerde kayıtlı olduğu için bu levhaya girmiyor. Bunlar boyun sahnesine de alınsın mı, eksik kayıtlar aransın mı?
-70. **Baş ve gövde levhaları** (288). Sahibi ekrana bakınca değişeni söyler (269).
-    - **Boyun yapıları.** A. carotis externa, a. carotis communis, a. subclavia, a. vertebralis ve v. jugularis'ler boyun bölgesinde kayıtlı oldukları için baş ve gövde levhalarına girmiyor. Bu yüzden baş arterlerinde a. carotis externa'nın dalları ana gövdesiz kalıyor, arcus aortae'nin de iki dalı eksik görünüyor. Baş ve gövde levhaları bu boyun yapılarını da çizsin mi? Bunun için levha tanımına başka bölgeden yapı ekleyen bir alan gerekir.
+70. **Baş ve gövde levhaları** (288, 289). Sahibi ekrana bakınca değişeni söyler (269).
+    - **Boyun yapıları.** A. carotis externa, a. carotis communis, a. subclavia, a. vertebralis ve v. jugularis'ler boyun bölgesinde kayıtlı oldukları için baş ve gövde levhalarına girmiyor. Bu yüzden baş arterlerinde a. carotis externa'nın dalları ana gövdesiz kalıyor, arcus aortae'nin de iki dalı eksik görünüyor. Baş ve gövde levhaları bu boyun yapılarını da çizsin mi? Bunun için levha tanımına başka bölgeden yapı ekleyen bir alan gerekir. *Sahibi eklenmelerini istedi; `ekle` alanıyla eklendi (289).*
     - **Kalp ve akciğer damarları.** Koroner arterler, kalp venleri ve akciğer damarları için ayrı levhalar eklensin mi?
     - **V. portae hepatis.** V. portae hepatis ve kolları, gövde venleri levhasında v. cava inferior'un önüne düşüyor. Ayrı bir levhada gösterilsin mi?
     - **Adlar.** Levha adları gözden geçirilmeli; örneğin "Baş venleri ve dura sinüsleri, yandan".

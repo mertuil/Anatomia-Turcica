@@ -62,6 +62,13 @@
           "description": "Levhada çift yapıların yalnız bu yanı çizilir; tek yapılar (omurlar) çizilir. Taraf seçilemeyen bölgenin sahnesi içindir (boyun kökü); taraf seçilebilen bölgede taraf sahnenin adresinde yazılır (bolge/ust-ekstremite/damar-sinir/sag).",
           "enum": ["sag", "sol"]
         },
+        "ekle": {
+          "description": "Sahnenin bölgesi dışından levhaya eklenen yapıların kimlikleri (baş ve gövde levhalarında boyun yapıları). Sistemleri sahnede açık olmalıdır; yalniz verilmişse orada da yazılır. Sahnede zaten bulunan yapı yazılmaz.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        },
         "tur": {
           "description": "Levhanın türü. Verilmezse yapı levhasıdır: yapılar etiketlenir ve sorulur. isaret: çizilen kemiklerin kemik işaretleri (isaretler.json) nokta olarak; yapisma: kemiklerin üzerindeki origo ve insersiyo alanları (yapisma.json) renkli alan olarak etiketlenir ve sorulur. İkisinde de yalniz gerekir, yapilar verilmez.",
           "enum": ["isaret", "yapisma"]

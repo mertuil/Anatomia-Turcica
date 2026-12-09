@@ -44,6 +44,7 @@ Dosya elle düzenlenmez; `npm run uret` ile `veri-hatti/yapilar/*.csv` tablolar�
 | `bolge`, `altBolge` | hayır | Küçük harf, rakam ve kısa çizgiden oluşan bölge adları. Örnek: `alt-ekstremite`, `uyluk`, `dirsek`. Her bölge adının iki dildeki etiketi `site/js/dil.js` içindedir (`bolge.dirsek` gibi) |
 | `ust` | hayır | Üst yapının kimliği ya da `null` |
 | `taraf` | evet | `cift` (sağda ve solda ayrı yapı; modeli varsa sağ ve sol ayrı ağ) ya da `tek` |
+| `ekle` | İsteğe bağlı. Sahnenin bölgesi dışından levhaya eklenen yapıların kimlikleri. Sistemleri sahnede açık olmalıdır (damar ve sinir sahnesinde dolaşım ve sinir); `yalniz` verilmişse orada da yazılır, `taraf` onları da sınırlar. `npm run dogrula` sahnede zaten bulunan yapıyı kabul etmez. Örnek: baş arterleri levhasında `"ekle": ["carotis_communis", "carotis_externa"]` (289. karar) |
 | `ad` | hayır | TA2 terimi: `la` ve `en`. `ta2` boşsa bu alan yoktur (ad kalıpla kurulur ve `adlar.json` içinde durur). İngilizce ad TA2'nin Birleşik Krallık sütunudur |
 | `esanlam` | hayır | TA2 satırındaki eş anlamlılar: `la`, `en` listeleri. ABD yazımı farklıysa İngilizce listenin başındadır |
 | `degisken` | hayır | Yalnız `true` olarak yazılır: yapı her bireyde bulunmaz. TA2 böyle yapıların terimini parantez içinde verir (FIPAT'ta "(Musculus opponens digiti minimi pedis)"); üretim betiği parantezi atar ve bu alanı yazar. Kartta "Her bireyde bulunmaz" rozeti görünür |

@@ -399,17 +399,21 @@
           "sahne": "bolge/bas/damar-sinir",
           "yon": "sag",
           "taraf": "sag",
-          "yalniz": ["arteria_facialis", "arteria_submentalis", "arteria_labialis_inferior", "arteria_labialis_superior", "arteria_angularis", "arteria_occipitalis", "arteria_temporalis_superficialis", "arteria_transversa_faciei", "ramus_frontalis_arteriae_temporalis_superficialis", "arteria_maxillaris", "arteria_alveolaris_inferior", "ramus_mentalis_arteriae_alveolaris_inferioris", "arteria_meningea_media", "arteria_temporalis_profunda_anterior", "arteria_temporalis_profunda_posterior", "arteria_buccalis", "arteria_alveolaris_superior_posterior", "arteria_infraorbitalis", "arteria_supraorbitalis", "arteria_supratrochlearis", "carotis_interna"],
-          "yapilar": ["arteria_facialis", "arteria_submentalis", "arteria_labialis_inferior", "arteria_labialis_superior", "arteria_angularis", "arteria_occipitalis", "arteria_temporalis_superficialis", "arteria_transversa_faciei", "ramus_frontalis_arteriae_temporalis_superficialis", "arteria_maxillaris", "arteria_alveolaris_inferior", "ramus_mentalis_arteriae_alveolaris_inferioris", "arteria_meningea_media", "arteria_temporalis_profunda_anterior", "arteria_temporalis_profunda_posterior", "arteria_buccalis", "arteria_alveolaris_superior_posterior", "arteria_infraorbitalis", "arteria_supraorbitalis", "arteria_supratrochlearis", "carotis_interna"]
+          "ekle": ["carotis_communis", "carotis_externa"],
+          "yalniz": ["arteria_facialis", "arteria_submentalis", "arteria_labialis_inferior", "arteria_labialis_superior", "arteria_angularis", "arteria_occipitalis", "arteria_temporalis_superficialis", "arteria_transversa_faciei", "ramus_frontalis_arteriae_temporalis_superficialis", "arteria_maxillaris", "arteria_alveolaris_inferior", "ramus_mentalis_arteriae_alveolaris_inferioris", "arteria_meningea_media", "arteria_temporalis_profunda_anterior", "arteria_temporalis_profunda_posterior", "arteria_buccalis", "arteria_alveolaris_superior_posterior", "arteria_infraorbitalis", "arteria_supraorbitalis", "arteria_supratrochlearis", "carotis_interna", "carotis_communis", "carotis_externa"],
+          "yapilar": ["arteria_facialis", "arteria_submentalis", "arteria_labialis_inferior", "arteria_labialis_superior", "arteria_angularis", "arteria_occipitalis", "arteria_temporalis_superficialis", "arteria_transversa_faciei", "ramus_frontalis_arteriae_temporalis_superficialis", "arteria_maxillaris", "arteria_alveolaris_inferior", "ramus_mentalis_arteriae_alveolaris_inferioris", "arteria_meningea_media", "arteria_temporalis_profunda_anterior", "arteria_temporalis_profunda_posterior", "arteria_buccalis", "arteria_alveolaris_superior_posterior", "arteria_infraorbitalis", "arteria_supraorbitalis", "arteria_supratrochlearis", "carotis_interna", "carotis_communis", "carotis_externa"],
+          "kadrajDisi": ["carotis_communis"]
         },
         {
           "id": "beyin-arterleri-alt",
           "ad": { "tr": "Beyin arterleri, alttan", "en": "Arteries of the brain, inferior view" },
           "sahne": "bolge/bas/damar-sinir",
           "yon": "alt",
-          "yalniz": ["carotis_interna", "arteria_ophthalmica", "arteria_anterior_cerebri", "arteria_communicans_anterior", "arteria_media_cerebri", "arteria_communicans_posterior", "arteria_posterior_cerebri", "arteria_basilaris", "arteria_superior_cerebelli", "arteria_inferior_anterior_cerebelli", "rami_orbitofrontales_arteriae_mediae_cerebri", "rami_temporales_arteriae_mediae_cerebri", "arteria_occipitalis_lateralis"],
-          "yapilar": ["carotis_interna", "arteria_ophthalmica", "arteria_anterior_cerebri", "arteria_communicans_anterior", "arteria_media_cerebri", "arteria_communicans_posterior", "arteria_posterior_cerebri", "arteria_basilaris", "arteria_superior_cerebelli", "arteria_inferior_anterior_cerebelli", "rami_orbitofrontales_arteriae_mediae_cerebri", "rami_temporales_arteriae_mediae_cerebri", "arteria_occipitalis_lateralis"],
-          "gizli": ["cranium", "mandibula", "dentes", "os_hyoideum", "ossicula_auditus"]
+          "ekle": ["arteria_vertebralis", "arteria_inferior_posterior_cerebelli"],
+          "yalniz": ["carotis_interna", "arteria_ophthalmica", "arteria_anterior_cerebri", "arteria_communicans_anterior", "arteria_media_cerebri", "arteria_communicans_posterior", "arteria_posterior_cerebri", "arteria_basilaris", "arteria_superior_cerebelli", "arteria_inferior_anterior_cerebelli", "rami_orbitofrontales_arteriae_mediae_cerebri", "rami_temporales_arteriae_mediae_cerebri", "arteria_occipitalis_lateralis", "arteria_vertebralis", "arteria_inferior_posterior_cerebelli"],
+          "yapilar": ["carotis_interna", "arteria_ophthalmica", "arteria_anterior_cerebri", "arteria_communicans_anterior", "arteria_media_cerebri", "arteria_communicans_posterior", "arteria_posterior_cerebri", "arteria_basilaris", "arteria_superior_cerebelli", "arteria_inferior_anterior_cerebelli", "rami_orbitofrontales_arteriae_mediae_cerebri", "rami_temporales_arteriae_mediae_cerebri", "arteria_occipitalis_lateralis", "arteria_vertebralis", "arteria_inferior_posterior_cerebelli"],
+          "gizli": ["cranium", "mandibula", "dentes", "os_hyoideum", "ossicula_auditus"],
+          "kadrajDisi": ["arteria_vertebralis"]
         },
         {
           "id": "bas-venleri-yan",
@@ -417,8 +421,10 @@
           "sahne": "bolge/bas/damar-sinir",
           "yon": "sag",
           "taraf": "sag",
-          "yalniz": ["vena_facialis", "vena_angularis", "vena_labialis_superior", "venae_labiales_inferiores", "vena_submentalis", "vena_retromandibularis", "divisio_anterior_venae_retromandibularis", "venae_temporales_superficiales", "venae_maxillares", "sinus_sagittalis_superior", "sinus_sagittalis_inferior", "sinus_rectus", "sinus_transversus", "sinus_sigmoideus", "sinus_petrosus_superior", "sinus_petrosus_inferior", "sinus_cavernosus", "sinus_occipitalis", "vena_ophthalmica_superior", "vena_ophthalmica_inferior"],
-          "yapilar": ["vena_facialis", "vena_angularis", "vena_labialis_superior", "venae_labiales_inferiores", "vena_submentalis", "vena_retromandibularis", "divisio_anterior_venae_retromandibularis", "venae_temporales_superficiales", "venae_maxillares", "sinus_sagittalis_superior", "sinus_sagittalis_inferior", "sinus_rectus", "sinus_transversus", "sinus_sigmoideus", "sinus_petrosus_superior", "sinus_petrosus_inferior", "sinus_cavernosus", "sinus_occipitalis", "vena_ophthalmica_superior", "vena_ophthalmica_inferior"]
+          "ekle": ["vena_jugularis_interna", "vena_jugularis_externa"],
+          "yalniz": ["vena_facialis", "vena_angularis", "vena_labialis_superior", "venae_labiales_inferiores", "vena_submentalis", "vena_retromandibularis", "divisio_anterior_venae_retromandibularis", "venae_temporales_superficiales", "venae_maxillares", "sinus_sagittalis_superior", "sinus_sagittalis_inferior", "sinus_rectus", "sinus_transversus", "sinus_sigmoideus", "sinus_petrosus_superior", "sinus_petrosus_inferior", "sinus_cavernosus", "sinus_occipitalis", "vena_ophthalmica_superior", "vena_ophthalmica_inferior", "vena_jugularis_interna", "vena_jugularis_externa"],
+          "yapilar": ["vena_facialis", "vena_angularis", "vena_labialis_superior", "venae_labiales_inferiores", "vena_submentalis", "vena_retromandibularis", "divisio_anterior_venae_retromandibularis", "venae_temporales_superficiales", "venae_maxillares", "sinus_sagittalis_superior", "sinus_sagittalis_inferior", "sinus_rectus", "sinus_transversus", "sinus_sigmoideus", "sinus_petrosus_superior", "sinus_petrosus_inferior", "sinus_cavernosus", "sinus_occipitalis", "vena_ophthalmica_superior", "vena_ophthalmica_inferior", "vena_jugularis_interna", "vena_jugularis_externa"],
+          "kadrajDisi": ["vena_jugularis_interna", "vena_jugularis_externa"]
         },
         {
           "id": "bas-sinirleri-yan",
@@ -426,39 +432,43 @@
           "sahne": "bolge/bas/damar-sinir",
           "yon": "sag",
           "taraf": "sag",
-          "yalniz": ["nervus_trigeminus", "nervus_ophthalmicus", "nervus_maxillaris", "nervus_mandibularis", "nervus_buccalis", "nervus_lingualis", "nervus_alveolaris_inferior", "nervus_mylohyoideus", "nervus_mentalis", "nervus_facialis", "chorda_tympani", "nervus_opticus", "nervus_oculomotorius", "nervus_trochlearis", "nervus_abducens", "nervus_vestibulocochlearis", "nervus_glossopharyngeus", "nervus_vagus", "nervus_hypoglossus"],
-          "yapilar": ["nervus_trigeminus", "nervus_ophthalmicus", "nervus_maxillaris", "nervus_buccalis", "nervus_lingualis", "nervus_alveolaris_inferior", "nervus_mylohyoideus", "nervus_facialis", "chorda_tympani", "nervus_opticus", "nervus_oculomotorius", "nervus_trochlearis", "nervus_abducens", "nervus_glossopharyngeus", "nervus_vagus", "nervus_hypoglossus"],
-          "kadrajDisi": ["nervus_vagus"]
+          "ekle": ["nervus_accessorius"],
+          "yalniz": ["nervus_trigeminus", "nervus_ophthalmicus", "nervus_maxillaris", "nervus_mandibularis", "nervus_buccalis", "nervus_lingualis", "nervus_alveolaris_inferior", "nervus_mylohyoideus", "nervus_mentalis", "nervus_facialis", "chorda_tympani", "nervus_opticus", "nervus_oculomotorius", "nervus_trochlearis", "nervus_abducens", "nervus_vestibulocochlearis", "nervus_glossopharyngeus", "nervus_vagus", "nervus_hypoglossus", "nervus_accessorius"],
+          "yapilar": ["nervus_trigeminus", "nervus_ophthalmicus", "nervus_maxillaris", "nervus_buccalis", "nervus_lingualis", "nervus_alveolaris_inferior", "nervus_mylohyoideus", "nervus_facialis", "chorda_tympani", "nervus_opticus", "nervus_oculomotorius", "nervus_trochlearis", "nervus_abducens", "nervus_glossopharyngeus", "nervus_vagus", "nervus_hypoglossus", "nervus_accessorius"],
+          "kadrajDisi": ["nervus_vagus", "nervus_accessorius"]
         },
         {
           "id": "govde-arterleri-on",
           "ad": { "tr": "Gövde arterleri, önden", "en": "Arteries of the trunk, anterior view" },
           "sahne": "bolge/govde/damar-sinir",
           "yon": "on",
-          "yalniz": ["aorta_ascendens", "arcus_aortae", "truncus_brachiocephalicus", "aorta_thoracica", "aorta_abdominalis", "arteriae_intercostales_posteriores", "arteria_subcostalis", "arteria_phrenica_inferior", "arteriae_lumbales", "truncus_coeliacus", "arteria_gastrica_sinistra", "arteria_hepatica_communis", "arteria_splenica", "arteria_hepatica_propria", "arteria_gastroduodenalis", "arteria_mesenterica_superior", "arteria_mesenterica_inferior", "arteria_renalis", "arteria_testicularis", "arteria_sacralis_mediana", "arteria_iliaca_communis", "arteria_iliaca_interna", "arteria_iliaca_externa", "arteria_epigastrica_inferior", "arteria_thoracica_interna", "arteria_musculophrenica", "arteria_epigastrica_superior"],
-          "yapilar": ["aorta_ascendens", "arcus_aortae", "truncus_brachiocephalicus", "aorta_thoracica", "aorta_abdominalis", "arteriae_intercostales_posteriores", "arteria_subcostalis", "arteria_phrenica_inferior", "arteriae_lumbales", "truncus_coeliacus", "arteria_gastrica_sinistra", "arteria_hepatica_communis", "arteria_splenica", "arteria_hepatica_propria", "arteria_gastroduodenalis", "arteria_mesenterica_superior", "arteria_mesenterica_inferior", "arteria_renalis", "arteria_testicularis", "arteria_sacralis_mediana", "arteria_iliaca_communis", "arteria_iliaca_interna", "arteria_iliaca_externa", "arteria_epigastrica_inferior", "arteria_thoracica_interna", "arteria_musculophrenica", "arteria_epigastrica_superior"],
+          "ekle": ["carotis_communis", "arteria_subclavia"],
+          "yalniz": ["aorta_ascendens", "arcus_aortae", "truncus_brachiocephalicus", "aorta_thoracica", "aorta_abdominalis", "arteriae_intercostales_posteriores", "arteria_subcostalis", "arteria_phrenica_inferior", "arteriae_lumbales", "truncus_coeliacus", "arteria_gastrica_sinistra", "arteria_hepatica_communis", "arteria_splenica", "arteria_hepatica_propria", "arteria_gastroduodenalis", "arteria_mesenterica_superior", "arteria_mesenterica_inferior", "arteria_renalis", "arteria_testicularis", "arteria_sacralis_mediana", "arteria_iliaca_communis", "arteria_iliaca_interna", "arteria_iliaca_externa", "arteria_epigastrica_inferior", "arteria_thoracica_interna", "arteria_musculophrenica", "arteria_epigastrica_superior", "carotis_communis", "arteria_subclavia"],
+          "yapilar": ["aorta_ascendens", "arcus_aortae", "truncus_brachiocephalicus", "aorta_thoracica", "aorta_abdominalis", "arteriae_intercostales_posteriores", "arteria_subcostalis", "arteria_phrenica_inferior", "arteriae_lumbales", "truncus_coeliacus", "arteria_gastrica_sinistra", "arteria_hepatica_communis", "arteria_splenica", "arteria_hepatica_propria", "arteria_gastroduodenalis", "arteria_mesenterica_superior", "arteria_mesenterica_inferior", "arteria_renalis", "arteria_testicularis", "arteria_sacralis_mediana", "arteria_iliaca_communis", "arteria_iliaca_interna", "arteria_iliaca_externa", "arteria_epigastrica_inferior", "arteria_thoracica_interna", "arteria_musculophrenica", "arteria_epigastrica_superior", "carotis_communis", "arteria_subclavia"],
           "gizli": ["os_occipitale", "os_temporale", "scapula", "humerus"],
-          "kadrajDisi": ["atlas", "axis", "vertebra_c3", "vertebra_c4", "vertebra_c5", "vertebra_c6", "vertebra_c7", "arteria_testicularis"]
+          "kadrajDisi": ["atlas", "axis", "vertebra_c3", "vertebra_c4", "vertebra_c5", "vertebra_c6", "vertebra_c7", "arteria_testicularis", "carotis_communis"]
         },
         {
           "id": "govde-venleri-on",
           "ad": { "tr": "Gövde venleri, önden", "en": "Veins of the trunk, anterior view" },
           "sahne": "bolge/govde/damar-sinir",
           "yon": "on",
-          "yalniz": ["vena_cava_superior", "vena_brachiocephalica", "vena_azyga", "vena_hemiazyga", "vena_hemiazyga_accessoria", "vena_intercostalis_superior_dextra", "vena_intercostalis_superior_sinistra", "vena_cava_inferior", "venae_hepaticae", "vena_renalis_dextra", "vena_renalis_sinistra", "vena_testicularis_dextra", "vena_testicularis_sinistra", "venae_lumbales", "vena_lumbalis_ascendens_dextra", "vena_lumbalis_ascendens_sinistra", "vena_iliaca_communis", "vena_iliaca_interna", "vena_iliaca_externa", "vena_epigastrica_inferior", "venae_thoracicae_internae", "vena_portae_hepatis", "vena_mesenterica_superior", "vena_splenica", "vena_mesenterica_inferior"],
-          "yapilar": ["vena_cava_superior", "vena_brachiocephalica", "vena_azyga", "vena_hemiazyga", "vena_hemiazyga_accessoria", "vena_intercostalis_superior_dextra", "vena_intercostalis_superior_sinistra", "vena_cava_inferior", "venae_hepaticae", "vena_renalis_sinistra", "vena_testicularis_dextra", "vena_testicularis_sinistra", "venae_lumbales", "vena_lumbalis_ascendens_dextra", "vena_lumbalis_ascendens_sinistra", "vena_iliaca_communis", "vena_iliaca_externa", "vena_epigastrica_inferior", "venae_thoracicae_internae", "vena_portae_hepatis", "vena_mesenterica_superior", "vena_splenica", "vena_mesenterica_inferior"],
+          "ekle": ["vena_jugularis_interna", "vena_subclavia"],
+          "yalniz": ["vena_cava_superior", "vena_brachiocephalica", "vena_azyga", "vena_hemiazyga", "vena_hemiazyga_accessoria", "vena_intercostalis_superior_dextra", "vena_intercostalis_superior_sinistra", "vena_cava_inferior", "venae_hepaticae", "vena_renalis_dextra", "vena_renalis_sinistra", "vena_testicularis_dextra", "vena_testicularis_sinistra", "venae_lumbales", "vena_lumbalis_ascendens_dextra", "vena_lumbalis_ascendens_sinistra", "vena_iliaca_communis", "vena_iliaca_interna", "vena_iliaca_externa", "vena_epigastrica_inferior", "venae_thoracicae_internae", "vena_portae_hepatis", "vena_mesenterica_superior", "vena_splenica", "vena_mesenterica_inferior", "vena_jugularis_interna", "vena_subclavia"],
+          "yapilar": ["vena_cava_superior", "vena_brachiocephalica", "vena_azyga", "vena_hemiazyga", "vena_hemiazyga_accessoria", "vena_intercostalis_superior_dextra", "vena_intercostalis_superior_sinistra", "vena_cava_inferior", "venae_hepaticae", "vena_renalis_sinistra", "vena_testicularis_dextra", "vena_testicularis_sinistra", "venae_lumbales", "vena_lumbalis_ascendens_dextra", "vena_lumbalis_ascendens_sinistra", "vena_iliaca_communis", "vena_iliaca_externa", "vena_epigastrica_inferior", "venae_thoracicae_internae", "vena_portae_hepatis", "vena_mesenterica_superior", "vena_splenica", "vena_mesenterica_inferior", "vena_jugularis_interna", "vena_subclavia"],
           "gizli": ["os_occipitale", "os_temporale", "scapula", "humerus"],
-          "kadrajDisi": ["atlas", "axis", "vertebra_c3", "vertebra_c4", "vertebra_c5", "vertebra_c6", "vertebra_c7", "vena_testicularis_dextra", "vena_testicularis_sinistra"]
+          "kadrajDisi": ["atlas", "axis", "vertebra_c3", "vertebra_c4", "vertebra_c5", "vertebra_c6", "vertebra_c7", "vena_testicularis_dextra", "vena_testicularis_sinistra", "vena_jugularis_interna"]
         },
         {
           "id": "govde-sinirleri-on",
           "ad": { "tr": "Gövde sinirleri, önden", "en": "Nerves of the trunk, anterior view" },
           "sahne": "bolge/govde/damar-sinir",
           "yon": "on",
-          "yalniz": ["truncus_sympathicus", "ganglia_trunci_sympathici", "nervi_sympathici", "nervi_intercostales", "nervus_iliohypogastricus", "nervus_ilioinguinalis", "nervus_genitofemoralis", "ramus_genitalis_nervi_genitofemoralis", "plexus_lumbalis", "plexus_sacralis", "nervus_pudendalis", "cauda_equina", "nervus_pectoralis_lateralis", "nervus_pectoralis_medialis"],
-          "yapilar": ["truncus_sympathicus", "ganglia_trunci_sympathici", "nervi_sympathici", "nervi_intercostales", "nervus_iliohypogastricus", "nervus_ilioinguinalis", "nervus_genitofemoralis", "ramus_genitalis_nervi_genitofemoralis", "nervus_pudendalis", "cauda_equina", "nervus_pectoralis_lateralis", "nervus_pectoralis_medialis"],
+          "ekle": ["nervus_vagus"],
+          "yalniz": ["truncus_sympathicus", "ganglia_trunci_sympathici", "nervi_sympathici", "nervi_intercostales", "nervus_iliohypogastricus", "nervus_ilioinguinalis", "nervus_genitofemoralis", "ramus_genitalis_nervi_genitofemoralis", "plexus_lumbalis", "plexus_sacralis", "nervus_pudendalis", "cauda_equina", "nervus_pectoralis_lateralis", "nervus_pectoralis_medialis", "nervus_vagus"],
+          "yapilar": ["truncus_sympathicus", "ganglia_trunci_sympathici", "nervi_sympathici", "nervi_intercostales", "nervus_iliohypogastricus", "nervus_ilioinguinalis", "nervus_genitofemoralis", "ramus_genitalis_nervi_genitofemoralis", "nervus_pudendalis", "cauda_equina", "nervus_pectoralis_lateralis", "nervus_pectoralis_medialis", "nervus_vagus"],
           "gizli": ["os_occipitale", "os_temporale", "scapula", "humerus"],
-          "kadrajDisi": ["atlas", "axis", "vertebra_c3", "vertebra_c4", "vertebra_c5", "vertebra_c6", "vertebra_c7", "ramus_genitalis_nervi_genitofemoralis", "nervus_pudendalis"]
+          "kadrajDisi": ["atlas", "axis", "vertebra_c3", "vertebra_c4", "vertebra_c5", "vertebra_c6", "vertebra_c7", "ramus_genitalis_nervi_genitofemoralis", "nervus_pudendalis", "nervus_vagus"]
         }
       ]
     },

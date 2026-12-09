@@ -625,9 +625,18 @@ export function tumDenetimler() {
         }
         // Levhanın yanı (taraf) taraf seçilemeyen bölge içindir; öbürlerinde taraf sahnenin adresinde yazılır.
         if (l.taraf && kimlik?.tur === 'bolge' && bolgeTanimi(kimlik.bolge)?.tarafli) hatalar.push(`${ad}: taraf, taraf seçilebilen bölgede sahnenin adresinde yazılır`);
+        // Başka bölgeden eklenen yapılar (ekle) sahnenin bölge süzgecini aşar (ana.js, levhaSahnesi).
+        /** @type {Set<string>} */
+        const ekleAglar = new Set();
+        for (const id of l.ekle ?? []) {
+          const y = kayit.get(id);
+          if (!y) hatalar.push(`${ad}: eklenen "${id}" kaydı yok`);
+          else if (!kurulum.suzgec || kapsanan(y).some((a) => kurulum.suzgec?.has(a))) hatalar.push(`${ad}: eklenen "${id}" bu sahnede zaten var`);
+          else for (const a of kapsanan(y)) ekleAglar.add(a);
+        }
         const cizilir = (/** @type {string} */ ag) => {
           const k = sahneVerisi.agKatmani.get(ag);
-          return !!k && kurulum.durum.acik.has(k.sistem) && !kurulum.durum.altKapali.has(k.alt) && (!kurulum.suzgec || kurulum.suzgec.has(ag))
+          return !!k && kurulum.durum.acik.has(k.sistem) && !kurulum.durum.altKapali.has(k.alt) && (!kurulum.suzgec || kurulum.suzgec.has(ag) || ekleAglar.has(ag))
             && yandaMi(ag, l.taraf ?? null);
         };
         /** Saydam sistemin ağı: levhada soluk bağlamdır, dokunulmaz. @param {string} ag */
@@ -681,6 +690,12 @@ export function tumDenetimler() {
         }
         const cizilen = (/** @type {string} */ ag) => cizilir(ag) && !gizliAglar.has(ag) && !soluk(ag) && katmanda(ag)
           && (!yalnizAglar || yalnizAglar.has(ag));
+        for (const id of l.ekle ?? []) {
+          const y = kayit.get(id);
+          if (y && kapsanan(y).some((a) => ekleAglar.has(a)) && !kapsanan(y).some((a) => cizilen(a) || (cizilir(a) && !gizliAglar.has(a) && soluk(a)))) {
+            hatalar.push(`${ad}: eklenen "${id}" levhada çizilmiyor (sistemi kapalı, öbür yanda ya da yalnız listesinde yok)`);
+          }
+        }
         const adaylar = yayinda.filter((y) => y.tur !== 'grup' && !quizDisi.has(y.id))
           .map((y) => ({ kimlik: y.id, tur: y.tur, aglar: kapsanan(y).filter(cizilen), kendi: (y.model?.aglar ?? []).some(cizilen) }))
           .filter((a) => a.aglar.length > 0);
