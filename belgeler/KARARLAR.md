@@ -914,6 +914,7 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
     - **Levhalar.** Hepsi gövdenin damar ve sinir sahnesinden çizilir (`bolge/govde/damar-sinir`). Kemikler çizilmez; levhada yalnız kalp ve damarları kalır.
         - "Kalp damarları, önden", "arkadan" ve "alttan" (`kalp-damarlari-on`, `kalp-damarlari-arka`, `kalp-damarlari-alt`). Üçü aynı yapıları çizer: kalbin dört odacığı, aorta ascendens, truncus pulmonalis, iki v. cava, koroner arterler ve kalp venleri.
         - Her kalp levhasında yalnız o bakıştan görünen damarlar ve odacıklar sorulur: önden 11, arkadan 15, alttan 14 yapı.
+        - Arkadan ve alttan bakan levhalar çoğu yapıyı ortak sorar; alttan bakanın sorduğu her yapı öbür iki kalp levhasından en az birinde de sorulur. Sahibi üç levhanın da kalmasını istedi (açık karar 70).
         - "Akciğer damarları, arkadan" (`akciger-damarlari-arka`): truncus pulmonalis ve çatallanması, iki a. pulmonalis, dört v. pulmonalis, aorta ascendens, arcus aortae, v. cava superior ve kalbin odacıkları. 15 yapı çizilir, 14'ü sorulur.
     - **Bakışlar.**
         - Önden bakışta a. coronaria sinistra, a. circumflexa cordis, a. coronaria dextra'nın ramus inferolateralis dexter'i ve sinus coronarius görünmez. V. media cordis ile v. inferior ventriculi sinistri yalnız kenarda görünür. Bunlar arkadan ve alttan bakan levhalarda sorulur.
@@ -921,7 +922,7 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
         - Akciğer venlerinin dördü de yalnız arkadan görünür; önden bakışta yalnız biri görünüyordu. Bu yüzden akciğer damarları için yalnız arkadan bakan levha kuruldu.
         - Modelde akciğer damarlarının yalnız kalbe yakın kısımları vardır; akciğer içindeki dalları yoktur.
     - **Sorulmayanlar.**
-        - Kalbin odacıkları da sorulur (291). Ventriculus dexter arkadan yalnız alt kenarda ince bir şerit olarak görünür; arkadan bakan iki levhada sorulmaz.
+        - Ventriculus dexter arkadan yalnız alt kenarda ince bir şerit olarak görünür; arkadan bakan iki levhada sorulmaz. Öbür üç odacık dört levhada da sorulur (291).
         - Rami septales arteriae interventricularis anterioris septumun içinde kalır; hiçbir bakışta görünmediği için çizilmez.
     - **Çerçeve.** V. cava inferior çerçeveyi belirlemez ve levhanın kenarında kesilir; gövde boyunca uzandığı için kalbi küçültürdü.
     - **Kaynak.** Levhalar yalnız modelden ve kayıtlarımızdan çizilir; başka bir platformdan ya da atlastan görüntü ya da düzen alınmadı (261).
@@ -1128,5 +1129,5 @@ Yeni levhalar kurulurken çıkan, sahibinin kararını bekleyen:
     - **Boyun yapıları.** A. carotis externa, a. carotis communis, a. subclavia, a. vertebralis ve v. jugularis'ler boyun bölgesinde kayıtlı oldukları için baş ve gövde levhalarına girmiyor. Bu yüzden baş arterlerinde a. carotis externa'nın dalları ana gövdesiz kalıyor, arcus aortae'nin de iki dalı eksik görünüyor. Baş ve gövde levhaları bu boyun yapılarını da çizsin mi? Bunun için levha tanımına başka bölgeden yapı ekleyen bir alan gerekir. *Sahibi eklenmelerini istedi; `ekle` alanıyla eklendi (289).*
     - **Kalp ve akciğer damarları.** Koroner arterler, kalp venleri ve akciğer damarları için ayrı levhalar eklensin mi? *Sahibi istedi; dört levha kuruldu (290).*
     - **V. portae hepatis.** V. portae hepatis ve kolları, gövde venleri levhasında v. cava inferior'un önüne düşüyor. Ayrı bir levhada gösterilsin mi?
-    - **Kalp levhaları** (290). Kalp damarları üç bakışla çizildi (önden, arkadan, alttan). Arkadan ve alttan bakan levhalar çoğu damarı ortak sorar; üçü de kalsın mı? Kalbin odacıkları çiziliyor ama sorulmuyor; sorulsunlar mı? *Sahibi sorulmalarını istedi; soruluyorlar (291).*
+    - **Kalp levhaları** (290). Kalp damarları üç bakışla çizildi (önden, arkadan, alttan). Arkadan ve alttan bakan levhalar çoğu damarı ortak sorar; üçü de kalsın mı? *Sahibi üçünün de kalmasını istedi (290).* Kalbin odacıkları çiziliyor ama sorulmuyor; sorulsunlar mı? *Sahibi sorulmalarını istedi; soruluyorlar (291).*
     - **Adlar.** Levha adları gözden geçirilmeli; örneğin "Baş venleri ve dura sinüsleri, yandan".
