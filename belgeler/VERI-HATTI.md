@@ -388,6 +388,10 @@ Kaynak: OAIZIB-CM (Zenodo 14934086, sürüm 1.0, CC BY-NC 4.0; Hugging Face `Yon
 
 1. **İndir.** `sh veri-hatti/oaizib-indir.sh` bilgi (`info.zip`), etiketler ve test görüntülerini (`imagesTs.zip`, 2,5 GB) `ham/oaizib-cm/indirilen/` altına indirir ve md5 ile denetler. Eğitim görüntüleri (10 GB) yalnız test kümesinde uygun diz çıkmazsa: `IMAGESTR=1 sh veri-hatti/oaizib-indir.sh`.
 2. **Diz seç.** `info.zip` içindeki `subInfo_test.xlsx` ve `subInfo_train.xlsx` her diz için OAI kimliğini, Kellgren-Lawrence derecesini (`KLGrade`), cinsiyeti, yaşı ve BKİ'yi verir (birkaç satırda sütunlar kaymıştır). Radyografik osteoartriti olmayan (KL 0), görüntüsü temiz ve beş etiketi tam bir diz seçilir; test kümesinde 21 KL 0 diz vardır. Şablon görüntü (CLAIR-Knee-103R) inceleme olarak kullanılmaz.
+3. **Seçilen diz: `oaizib_416`** (test kümesi; OAI kimliği ve öbür bilgiler `subInfo_test.xlsx` içinde: erkek, 55 yaş, KL 0). Test kümesindeki 21 KL 0 dizin hepsinde beş etiket tamdır (femur kıkırdağı tek parça, tibia kıkırdağı medial ve lateral iki parça). Kıkırdağı en kalın altı aday (408, 413, 414, 416, 417, 418) sagital ve koronal kesitlerde karşılaştırıldı; 416 kıkırdak hacmi yüksek (femur kıkırdağı yaklaşık 19,5 ml) ve kesitleri en temiz olandır (408'in kıkırdağı daha kalın ama koronal kesiti gürültülü). Karşılaştırma betiği tek seferliktir, sonuçlar burada yazılıdır.
+4. **Doğrulanan bilgiler.** Hacim 160 × 384 × 384 voksel, voksel 0,70 × 0,365 × 0,365 mm (sagital kesit kalınlığı 0,70 mm; izotropik değil, görüntüleyici `aralik` ile doğru ölçekle çizer). Başlıkta TE 4,7 ms ve TR 16,32 ms (zaman alanı) yazar; OAI'nin sagital 3D DESS değerleriyle aynıdır. Dizi eksenleri hasta eksenlerinden yaklaşık 3° sapar.
+5. **Sağ-sol.** Bilgi dosyasına göre 507 dizin hepsi sağ dizdir; etiket 4 medial, 5 lateral tibia kıkırdağıdır. Anatomi bunu doğrular: 5 numaralı etiketin bulunduğu tarafta fibula başı ve proksimal tibiofibular eklem görünür. Ama başlıktaki yön (RAS) lateral tarafı hastanın soluna koyar; sağ diz için bu terstir. Hazırlarken bu set için sağ ve sol çevrilir (lateral, hastanın sağında).
+
 
 ## Terim ve yapı verisi hattı
 
