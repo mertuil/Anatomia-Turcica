@@ -1094,6 +1094,10 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - **EasyAnat'tan farklar.** Ekran klavyesi yoktur, telefonun kendi klavyesi açılır. Ustalaş'ta model yazma sırasında kendi kendine dönmez. Rütbe adları yoktur (187). Farklar `belgeler/ON-YUZ-FARKLAR.md` dosyasındadır.
    - Yeni metinler taslaktır; sahibinin gözden geçirmesini bekler.
 
+319. **Diz MR'ı OAIZIB-CM'den, açık lisansına dayanarak alınır (10 Aralık 2026).** Sahibinin ilkesi: 1.0 sürümünde görüntüleme verisi EasyAnat'ın kullandığı açık setlerdir, hedef EasyAnat kalitesidir. İlk MR incelemesi olarak (a, b ve c'den sonra) OAIZIB-CM'den (Zenodo 14934086, CC BY-NC 4.0) tek bir dizin DESS görüntüsü ve beş etiketi alınır; radyografik osteoartriti olmayan (KL 0), görüntüsü temiz, etiketi tam bir diz seçilir, şablon görüntü inceleme yerine kullanılmaz. Set ayrı ve işaretli klasörde (`site/goruntuleme/mr-diz-nc/`) durur.
+   - **Lisans kararı.** NDA'nın veri kullanım belgesi (DUC, Temmuz 2026) NDA'dan erişilen veriyi ve kişi düzeyindeki türetilmiş veriyi NIH ya da NDA onayı olmadan dağıtmayı kısıtlar. Veri NDA'dan değil, OAIZIB-CM (CC BY-NC 4.0) ve OAI-ZIB (CC BY 4.0) yayınlarından alınır; NDA'ya ayrıca sorulmaz. Sahibi bu yayınların açık lisansını yeterli saydı. Atıflar (CartiMorph, OAI-ZIB) ve NDA'nın OAI için istediği teşekkür cümlesi sitede gösterilir; teşekkür cümlesi yazılmadan set yayına girmez.
+   - Yüz iskeleti için açık set (STS-Tooth) kullanılır; sahibinin kendi KIBT arşivi şimdilik kullanılmaz. Open Knee(s) ve KIBT arşivinin dökümü bırakıldı.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.

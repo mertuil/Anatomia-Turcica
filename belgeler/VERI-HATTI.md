@@ -382,6 +382,13 @@ Etiketli kesit setleri herkese açık araştırma verisinden üretilir (`KARARLA
 
 4. **Denetle.** `npm run dogrula` (16. denetim) blok dosyalarının varlığına, sayısına, boyutuna ve açılınca beklenen uzunlukta olduğuna, sınırlara (tek dosya 25 MB, toplam 100 MB), etiket numaralarının tekilliğine, yapı kayıtlarının varlığına, merkezlerin hacmin içinde olduğuna, her etiketin voksel sayısının etiket hacmiyle uyuştuğuna ve kullanılmayan dosya kalmadığına bakar. `sinama/goruntu.test.mjs` organların yönünü (karaciğer hastanın sağında, aorta omurun önünde) ve quizin soru kurabildiğini sınar.
 
+### Diz MR (OAIZIB-CM; hazırlanıyor)
+
+Kaynak: OAIZIB-CM (Zenodo 14934086, sürüm 1.0, CC BY-NC 4.0; Hugging Face `YongchengYAO/OAIZIB-CM` aynı dosyalardır). Osteoarthritis Initiative'in 3T DESS diz MR'ları; 507 diz (eğitim 404, test 103), beş etiket (femur, femur kıkırdağı, tibia, medial ve lateral tibia kıkırdağı). Lisans ve OAI'nin koşulları doğrulanmadan depoya bir şey girmez. OAI'nin NDA sayfasına göre sekans: sagital 3D DESS, su uyarımlı (TE 4,7 ms, TR 16,3 ms, 25°); seçilen dosyanın başlığı ve voksel boyutu buna ve Ambellan ve ark. 2019'a karşı denetlenecek.
+
+1. **İndir.** `sh veri-hatti/oaizib-indir.sh` bilgi (`info.zip`), etiketler ve test görüntülerini (`imagesTs.zip`, 2,5 GB) `ham/oaizib-cm/indirilen/` altına indirir ve md5 ile denetler. Eğitim görüntüleri (10 GB) yalnız test kümesinde uygun diz çıkmazsa: `IMAGESTR=1 sh veri-hatti/oaizib-indir.sh`.
+2. **Diz seç.** `info.zip` içindeki `subInfo_test.xlsx` ve `subInfo_train.xlsx` her diz için OAI kimliğini, Kellgren-Lawrence derecesini (`KLGrade`), cinsiyeti, yaşı ve BKİ'yi verir (birkaç satırda sütunlar kaymıştır). Radyografik osteoartriti olmayan (KL 0), görüntüsü temiz ve beş etiketi tam bir diz seçilir; test kümesinde 21 KL 0 diz vardır. Şablon görüntü (CLAIR-Knee-103R) inceleme olarak kullanılmaz.
+
 ## Terim ve yapı verisi hattı
 
 Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan alınır. Bir sistemin adları yayına girmeden önce FIPAT'ın TA2 belgesiyle terim terim karşılaştırılır; iki kaynak ayrıştığında FIPAT'taki yazım geçerlidir (`KARARLAR.md`, 36 ve 46. kararlar). Yapı dosyası (`site/veri/yapilar.json`) tablolardan üretilir ve elle düzenlenmez.
