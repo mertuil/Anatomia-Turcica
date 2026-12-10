@@ -374,13 +374,14 @@ Etiketli kesit setleri herkese açık araştırma verisinden üretilir (`KARARLA
 
    ```bash
    python3 -I veri-hatti/goruntu-hazirla.py ham/goruntuleme/ts/s0108 bt-karin-pelvis veri-hatti/kurallar/goruntu-setleri/bt-karin-pelvis.json
+   python3 -I veri-hatti/goruntu-hazirla.py ham/goruntuleme/ts/s0918 bt-govde veri-hatti/kurallar/goruntu-setleri/bt-govde.json
    python3 -I veri-hatti/goruntu-hazirla.py ham/goruntuleme/tsmr/Totalsegmentator_dataset_v300/s0100 mr-bel-omurgasi veri-hatti/kurallar/goruntu-setleri/mr-bel-omurgasi.json
    python3 -I veri-hatti/goruntu-hazirla.py ham/goruntuleme/tsmr/Totalsegmentator_dataset_v300/s0167 mr-karin veri-hatti/kurallar/goruntu-setleri/mr-karin.json
    ```
 
    Set bilgisindeki `tur` MR ise görüntü `mri.nii.gz`'den okunur ve sinyal yüzdeliklere göre kodlanır. Boş maske dosyaları atlanır.
 
-4. **Denetle.** `npm run dogrula` (16. denetim) blok dosyalarının varlığına, sayısına, boyutuna ve açılınca beklenen uzunlukta olduğuna, sınırlara (tek dosya 25 MB, toplam 100 MB), etiket numaralarının tekilliğine, yapı kayıtlarının varlığına, merkezlerin hacmin içinde olduğuna, her etiketin voksel sayısının etiket hacmiyle uyuştuğuna ve kullanılmayan dosya kalmadığına bakar. `sinama/goruntu.test.mjs` organların yönünü (karaciğer hastanın sağında, aorta omurun önünde) ve quizin soru kurabildiğini sınar.
+4. **Denetle.** `npm run dogrula` (16. denetim) blok dosyalarının varlığına, sayısına, boyutuna ve açılınca beklenen uzunlukta olduğuna, sınırlara (tek dosya 25 MB, toplam 700 MB; 322. karar), etiket numaralarının tekilliğine, yapı kayıtlarının varlığına, merkezlerin hacmin içinde olduğuna, her etiketin voksel sayısının etiket hacmiyle uyuştuğuna ve kullanılmayan dosya kalmadığına bakar. `sinama/goruntu.test.mjs` organların yönünü (karaciğer hastanın sağında, aorta omurun önünde) ve quizin soru kurabildiğini sınar.
 
 ### Diz MR (OAIZIB-CM)
 

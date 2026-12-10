@@ -1108,6 +1108,9 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Yüzün önü her aksiyel kesitte, yüzün orta bandındaki en öndeki kemiğin 3 voksel önünden koronal bir çizgiyle kesilir (burun ve dudaklar gider). Sütun sütun kesmek yanaklarda şerit bıraktığı için bırakıldı.
    - Yeni kayıtlar: Canalis mandibulae (TA2 867; FIPAT TA2, 2. bölüm, s. 17), Sinus maxillaris (TA2 3177; 3. bölüm, s. 15), üst ve alt üçüncü büyük azı dişleri (kalıpla kurulmuş, TA2 911'e yakın; Türkçe adları taslak). Maksilla etiketi yaklaşıktır (yalnız dişlerin çevresi); farinks etiketi yalnız görüntü alanındaki hava yolu boşluğudur. Kafatasının geri kalanı Cranium etiketidir.
    - Etiket listesine iki grup eklendi: Dişler (`dis`) ve Hava boşlukları (`hava`).
+322. **Boyundan pelvise kontrastlı BT seti eklendi; görüntüleme toplam sınırı 700 MB (10 Aralık 2026).** Sahibinin listesindeki (d) maddesi.
+   - TotalSegmentator v2.0.1'den `ct neck-thorax-abdomen-pelvis` türünde, patolojisiz 31 incelemeden 17'sinin maskeleri tarandı; çoğu C7 ile kalça arasını kapsar. Kontrast aortanın ortanca HU'suyla ölçüldü (s0918 148, s0476 135, s0863 118, s0086 112). s0918 seçildi (67 yaş, erkek; C5'ten kalçaya, 459 kesit, 1,5 mm). Set `bt-govde` ("Boyun, göğüs, karın ve pelvis BT"), 108 etiket, 16,4 MB. Karın ve pelvis seti (s0108) kalır.
+   - 229. kararın toplam 100 MB sınırı aşıldı (115,7 MB). Sahibinin sonraki talimatı yayın kopyası 1 GB'a yaklaşınca durup sormaktır; görüntülemenin dışındaki yayın kopyası 120 MB civarında olduğu için görüntüleme toplam sınırı 700 MB'a çekildi. Tek blok sınırı 25 MB kalır.
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 

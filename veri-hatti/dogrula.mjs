@@ -90,7 +90,8 @@ export const SONRADAN_INEN_VERI = [`veri/${AYAR.kartlar}`, `veri/${AYAR.yapisma.
 
 /** Görüntüleme dosyalarının sınırları (bayt): tek blok dosyası ve bütün görüntüler (6. faz; belgeler/YAYIN.md). */
 export const GORUNTU_DOSYA_SINIRI = 25e6;
-export const GORUNTU_TOPLAM_SINIRI = 100e6;
+// Toplam sınır 322. kararla 700 MB: sahibi yayın kopyası 1 GB'a (GitHub Pages) yaklaşmadan sorulmasını istedi.
+export const GORUNTU_TOPLAM_SINIRI = 700e6;
 
 /**
  * İlk açılışta inmeyen kod dosyaları (site/ klasörüne göre): kesit ve hareket araçları, panelleri
