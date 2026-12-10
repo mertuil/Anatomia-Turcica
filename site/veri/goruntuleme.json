@@ -10798,6 +10798,1747 @@
    ]
   },
   {
+   "ad": "mr-omurga",
+   "tur": "MR",
+   "bolge": "omurga",
+   "baslik": {
+    "tr": "Bütün omurga MR (T1, 3B)",
+    "en": "Whole spine MRI (T1, 3D)"
+   },
+   "inceleme": "sub-amuAL",
+   "boyut": [
+    173,
+    270,
+    696
+   ],
+   "aralik": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kodlama": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ],
+   "egim": 1.1,
+   "dosyalar": {
+    "blok": 4,
+    "bloklar": [
+     {
+      "dosya": "mr-omurga/blok-000.u8.gz",
+      "bayt": 397
+     },
+     {
+      "dosya": "mr-omurga/blok-001.u8.gz",
+      "bayt": 2059
+     },
+     {
+      "dosya": "mr-omurga/blok-002.u8.gz",
+      "bayt": 5831
+     },
+     {
+      "dosya": "mr-omurga/blok-003.u8.gz",
+      "bayt": 11794
+     },
+     {
+      "dosya": "mr-omurga/blok-004.u8.gz",
+      "bayt": 18838
+     },
+     {
+      "dosya": "mr-omurga/blok-005.u8.gz",
+      "bayt": 23001
+     },
+     {
+      "dosya": "mr-omurga/blok-006.u8.gz",
+      "bayt": 25454
+     },
+     {
+      "dosya": "mr-omurga/blok-007.u8.gz",
+      "bayt": 28332
+     },
+     {
+      "dosya": "mr-omurga/blok-008.u8.gz",
+      "bayt": 30170
+     },
+     {
+      "dosya": "mr-omurga/blok-009.u8.gz",
+      "bayt": 31826
+     },
+     {
+      "dosya": "mr-omurga/blok-010.u8.gz",
+      "bayt": 33443
+     },
+     {
+      "dosya": "mr-omurga/blok-011.u8.gz",
+      "bayt": 34849
+     },
+     {
+      "dosya": "mr-omurga/blok-012.u8.gz",
+      "bayt": 36073
+     },
+     {
+      "dosya": "mr-omurga/blok-013.u8.gz",
+      "bayt": 37617
+     },
+     {
+      "dosya": "mr-omurga/blok-014.u8.gz",
+      "bayt": 39447
+     },
+     {
+      "dosya": "mr-omurga/blok-015.u8.gz",
+      "bayt": 41134
+     },
+     {
+      "dosya": "mr-omurga/blok-016.u8.gz",
+      "bayt": 42604
+     },
+     {
+      "dosya": "mr-omurga/blok-017.u8.gz",
+      "bayt": 44746
+     },
+     {
+      "dosya": "mr-omurga/blok-018.u8.gz",
+      "bayt": 47077
+     },
+     {
+      "dosya": "mr-omurga/blok-019.u8.gz",
+      "bayt": 48475
+     },
+     {
+      "dosya": "mr-omurga/blok-020.u8.gz",
+      "bayt": 50479
+     },
+     {
+      "dosya": "mr-omurga/blok-021.u8.gz",
+      "bayt": 51560
+     },
+     {
+      "dosya": "mr-omurga/blok-022.u8.gz",
+      "bayt": 52804
+     },
+     {
+      "dosya": "mr-omurga/blok-023.u8.gz",
+      "bayt": 54115
+     },
+     {
+      "dosya": "mr-omurga/blok-024.u8.gz",
+      "bayt": 55448
+     },
+     {
+      "dosya": "mr-omurga/blok-025.u8.gz",
+      "bayt": 56359
+     },
+     {
+      "dosya": "mr-omurga/blok-026.u8.gz",
+      "bayt": 55491
+     },
+     {
+      "dosya": "mr-omurga/blok-027.u8.gz",
+      "bayt": 54877
+     },
+     {
+      "dosya": "mr-omurga/blok-028.u8.gz",
+      "bayt": 55104
+     },
+     {
+      "dosya": "mr-omurga/blok-029.u8.gz",
+      "bayt": 54865
+     },
+     {
+      "dosya": "mr-omurga/blok-030.u8.gz",
+      "bayt": 53228
+     },
+     {
+      "dosya": "mr-omurga/blok-031.u8.gz",
+      "bayt": 50975
+     },
+     {
+      "dosya": "mr-omurga/blok-032.u8.gz",
+      "bayt": 51263
+     },
+     {
+      "dosya": "mr-omurga/blok-033.u8.gz",
+      "bayt": 52093
+     },
+     {
+      "dosya": "mr-omurga/blok-034.u8.gz",
+      "bayt": 52164
+     },
+     {
+      "dosya": "mr-omurga/blok-035.u8.gz",
+      "bayt": 51727
+     },
+     {
+      "dosya": "mr-omurga/blok-036.u8.gz",
+      "bayt": 51261
+     },
+     {
+      "dosya": "mr-omurga/blok-037.u8.gz",
+      "bayt": 51320
+     },
+     {
+      "dosya": "mr-omurga/blok-038.u8.gz",
+      "bayt": 51723
+     },
+     {
+      "dosya": "mr-omurga/blok-039.u8.gz",
+      "bayt": 53236
+     },
+     {
+      "dosya": "mr-omurga/blok-040.u8.gz",
+      "bayt": 55073
+     },
+     {
+      "dosya": "mr-omurga/blok-041.u8.gz",
+      "bayt": 55515
+     },
+     {
+      "dosya": "mr-omurga/blok-042.u8.gz",
+      "bayt": 55173
+     },
+     {
+      "dosya": "mr-omurga/blok-043.u8.gz",
+      "bayt": 53112
+     },
+     {
+      "dosya": "mr-omurga/blok-044.u8.gz",
+      "bayt": 50021
+     },
+     {
+      "dosya": "mr-omurga/blok-045.u8.gz",
+      "bayt": 48685
+     },
+     {
+      "dosya": "mr-omurga/blok-046.u8.gz",
+      "bayt": 47871
+     },
+     {
+      "dosya": "mr-omurga/blok-047.u8.gz",
+      "bayt": 46858
+     },
+     {
+      "dosya": "mr-omurga/blok-048.u8.gz",
+      "bayt": 45890
+     },
+     {
+      "dosya": "mr-omurga/blok-049.u8.gz",
+      "bayt": 44864
+     },
+     {
+      "dosya": "mr-omurga/blok-050.u8.gz",
+      "bayt": 36260
+     },
+     {
+      "dosya": "mr-omurga/blok-051.u8.gz",
+      "bayt": 33645
+     },
+     {
+      "dosya": "mr-omurga/blok-052.u8.gz",
+      "bayt": 32537
+     },
+     {
+      "dosya": "mr-omurga/blok-053.u8.gz",
+      "bayt": 31345
+     },
+     {
+      "dosya": "mr-omurga/blok-054.u8.gz",
+      "bayt": 30225
+     },
+     {
+      "dosya": "mr-omurga/blok-055.u8.gz",
+      "bayt": 44622
+     },
+     {
+      "dosya": "mr-omurga/blok-056.u8.gz",
+      "bayt": 42743
+     },
+     {
+      "dosya": "mr-omurga/blok-057.u8.gz",
+      "bayt": 40834
+     },
+     {
+      "dosya": "mr-omurga/blok-058.u8.gz",
+      "bayt": 39487
+     },
+     {
+      "dosya": "mr-omurga/blok-059.u8.gz",
+      "bayt": 37628
+     },
+     {
+      "dosya": "mr-omurga/blok-060.u8.gz",
+      "bayt": 35126
+     },
+     {
+      "dosya": "mr-omurga/blok-061.u8.gz",
+      "bayt": 34571
+     },
+     {
+      "dosya": "mr-omurga/blok-062.u8.gz",
+      "bayt": 34207
+     },
+     {
+      "dosya": "mr-omurga/blok-063.u8.gz",
+      "bayt": 33780
+     },
+     {
+      "dosya": "mr-omurga/blok-064.u8.gz",
+      "bayt": 33958
+     },
+     {
+      "dosya": "mr-omurga/blok-065.u8.gz",
+      "bayt": 34569
+     },
+     {
+      "dosya": "mr-omurga/blok-066.u8.gz",
+      "bayt": 35483
+     },
+     {
+      "dosya": "mr-omurga/blok-067.u8.gz",
+      "bayt": 36993
+     },
+     {
+      "dosya": "mr-omurga/blok-068.u8.gz",
+      "bayt": 38342
+     },
+     {
+      "dosya": "mr-omurga/blok-069.u8.gz",
+      "bayt": 39901
+     },
+     {
+      "dosya": "mr-omurga/blok-070.u8.gz",
+      "bayt": 41365
+     },
+     {
+      "dosya": "mr-omurga/blok-071.u8.gz",
+      "bayt": 43453
+     },
+     {
+      "dosya": "mr-omurga/blok-072.u8.gz",
+      "bayt": 44415
+     },
+     {
+      "dosya": "mr-omurga/blok-073.u8.gz",
+      "bayt": 46085
+     },
+     {
+      "dosya": "mr-omurga/blok-074.u8.gz",
+      "bayt": 47315
+     },
+     {
+      "dosya": "mr-omurga/blok-075.u8.gz",
+      "bayt": 47430
+     },
+     {
+      "dosya": "mr-omurga/blok-076.u8.gz",
+      "bayt": 47728
+     },
+     {
+      "dosya": "mr-omurga/blok-077.u8.gz",
+      "bayt": 47463
+     },
+     {
+      "dosya": "mr-omurga/blok-078.u8.gz",
+      "bayt": 46325
+     },
+     {
+      "dosya": "mr-omurga/blok-079.u8.gz",
+      "bayt": 44304
+     },
+     {
+      "dosya": "mr-omurga/blok-080.u8.gz",
+      "bayt": 42840
+     },
+     {
+      "dosya": "mr-omurga/blok-081.u8.gz",
+      "bayt": 41501
+     },
+     {
+      "dosya": "mr-omurga/blok-082.u8.gz",
+      "bayt": 39886
+     },
+     {
+      "dosya": "mr-omurga/blok-083.u8.gz",
+      "bayt": 38118
+     },
+     {
+      "dosya": "mr-omurga/blok-084.u8.gz",
+      "bayt": 35819
+     },
+     {
+      "dosya": "mr-omurga/blok-085.u8.gz",
+      "bayt": 33291
+     },
+     {
+      "dosya": "mr-omurga/blok-086.u8.gz",
+      "bayt": 31172
+     },
+     {
+      "dosya": "mr-omurga/blok-087.u8.gz",
+      "bayt": 29472
+     },
+     {
+      "dosya": "mr-omurga/blok-088.u8.gz",
+      "bayt": 29058
+     },
+     {
+      "dosya": "mr-omurga/blok-089.u8.gz",
+      "bayt": 29380
+     },
+     {
+      "dosya": "mr-omurga/blok-090.u8.gz",
+      "bayt": 29401
+     },
+     {
+      "dosya": "mr-omurga/blok-091.u8.gz",
+      "bayt": 29456
+     },
+     {
+      "dosya": "mr-omurga/blok-092.u8.gz",
+      "bayt": 29711
+     },
+     {
+      "dosya": "mr-omurga/blok-093.u8.gz",
+      "bayt": 29824
+     },
+     {
+      "dosya": "mr-omurga/blok-094.u8.gz",
+      "bayt": 29766
+     },
+     {
+      "dosya": "mr-omurga/blok-095.u8.gz",
+      "bayt": 30387
+     },
+     {
+      "dosya": "mr-omurga/blok-096.u8.gz",
+      "bayt": 30877
+     },
+     {
+      "dosya": "mr-omurga/blok-097.u8.gz",
+      "bayt": 30739
+     },
+     {
+      "dosya": "mr-omurga/blok-098.u8.gz",
+      "bayt": 30593
+     },
+     {
+      "dosya": "mr-omurga/blok-099.u8.gz",
+      "bayt": 30230
+     },
+     {
+      "dosya": "mr-omurga/blok-100.u8.gz",
+      "bayt": 30453
+     },
+     {
+      "dosya": "mr-omurga/blok-101.u8.gz",
+      "bayt": 31057
+     },
+     {
+      "dosya": "mr-omurga/blok-102.u8.gz",
+      "bayt": 31573
+     },
+     {
+      "dosya": "mr-omurga/blok-103.u8.gz",
+      "bayt": 31703
+     },
+     {
+      "dosya": "mr-omurga/blok-104.u8.gz",
+      "bayt": 31972
+     },
+     {
+      "dosya": "mr-omurga/blok-105.u8.gz",
+      "bayt": 31221
+     },
+     {
+      "dosya": "mr-omurga/blok-106.u8.gz",
+      "bayt": 31489
+     },
+     {
+      "dosya": "mr-omurga/blok-107.u8.gz",
+      "bayt": 32400
+     },
+     {
+      "dosya": "mr-omurga/blok-108.u8.gz",
+      "bayt": 32291
+     },
+     {
+      "dosya": "mr-omurga/blok-109.u8.gz",
+      "bayt": 32033
+     },
+     {
+      "dosya": "mr-omurga/blok-110.u8.gz",
+      "bayt": 31636
+     },
+     {
+      "dosya": "mr-omurga/blok-111.u8.gz",
+      "bayt": 30181
+     },
+     {
+      "dosya": "mr-omurga/blok-112.u8.gz",
+      "bayt": 30030
+     },
+     {
+      "dosya": "mr-omurga/blok-113.u8.gz",
+      "bayt": 30872
+     },
+     {
+      "dosya": "mr-omurga/blok-114.u8.gz",
+      "bayt": 31096
+     },
+     {
+      "dosya": "mr-omurga/blok-115.u8.gz",
+      "bayt": 30063
+     },
+     {
+      "dosya": "mr-omurga/blok-116.u8.gz",
+      "bayt": 29929
+     },
+     {
+      "dosya": "mr-omurga/blok-117.u8.gz",
+      "bayt": 28646
+     },
+     {
+      "dosya": "mr-omurga/blok-118.u8.gz",
+      "bayt": 27836
+     },
+     {
+      "dosya": "mr-omurga/blok-119.u8.gz",
+      "bayt": 27801
+     },
+     {
+      "dosya": "mr-omurga/blok-120.u8.gz",
+      "bayt": 27707
+     },
+     {
+      "dosya": "mr-omurga/blok-121.u8.gz",
+      "bayt": 27504
+     },
+     {
+      "dosya": "mr-omurga/blok-122.u8.gz",
+      "bayt": 27737
+     },
+     {
+      "dosya": "mr-omurga/blok-123.u8.gz",
+      "bayt": 27702
+     },
+     {
+      "dosya": "mr-omurga/blok-124.u8.gz",
+      "bayt": 27707
+     },
+     {
+      "dosya": "mr-omurga/blok-125.u8.gz",
+      "bayt": 29224
+     },
+     {
+      "dosya": "mr-omurga/blok-126.u8.gz",
+      "bayt": 30991
+     },
+     {
+      "dosya": "mr-omurga/blok-127.u8.gz",
+      "bayt": 31543
+     },
+     {
+      "dosya": "mr-omurga/blok-128.u8.gz",
+      "bayt": 32409
+     },
+     {
+      "dosya": "mr-omurga/blok-129.u8.gz",
+      "bayt": 34254
+     },
+     {
+      "dosya": "mr-omurga/blok-130.u8.gz",
+      "bayt": 36130
+     },
+     {
+      "dosya": "mr-omurga/blok-131.u8.gz",
+      "bayt": 38131
+     },
+     {
+      "dosya": "mr-omurga/blok-132.u8.gz",
+      "bayt": 39548
+     },
+     {
+      "dosya": "mr-omurga/blok-133.u8.gz",
+      "bayt": 41408
+     },
+     {
+      "dosya": "mr-omurga/blok-134.u8.gz",
+      "bayt": 43162
+     },
+     {
+      "dosya": "mr-omurga/blok-135.u8.gz",
+      "bayt": 44347
+     },
+     {
+      "dosya": "mr-omurga/blok-136.u8.gz",
+      "bayt": 43713
+     },
+     {
+      "dosya": "mr-omurga/blok-137.u8.gz",
+      "bayt": 43297
+     },
+     {
+      "dosya": "mr-omurga/blok-138.u8.gz",
+      "bayt": 43503
+     },
+     {
+      "dosya": "mr-omurga/blok-139.u8.gz",
+      "bayt": 43383
+     },
+     {
+      "dosya": "mr-omurga/blok-140.u8.gz",
+      "bayt": 42667
+     },
+     {
+      "dosya": "mr-omurga/blok-141.u8.gz",
+      "bayt": 42282
+     },
+     {
+      "dosya": "mr-omurga/blok-142.u8.gz",
+      "bayt": 42201
+     },
+     {
+      "dosya": "mr-omurga/blok-143.u8.gz",
+      "bayt": 43142
+     },
+     {
+      "dosya": "mr-omurga/blok-144.u8.gz",
+      "bayt": 43210
+     },
+     {
+      "dosya": "mr-omurga/blok-145.u8.gz",
+      "bayt": 42093
+     },
+     {
+      "dosya": "mr-omurga/blok-146.u8.gz",
+      "bayt": 41118
+     },
+     {
+      "dosya": "mr-omurga/blok-147.u8.gz",
+      "bayt": 40488
+     },
+     {
+      "dosya": "mr-omurga/blok-148.u8.gz",
+      "bayt": 39212
+     },
+     {
+      "dosya": "mr-omurga/blok-149.u8.gz",
+      "bayt": 38221
+     },
+     {
+      "dosya": "mr-omurga/blok-150.u8.gz",
+      "bayt": 37320
+     },
+     {
+      "dosya": "mr-omurga/blok-151.u8.gz",
+      "bayt": 36364
+     },
+     {
+      "dosya": "mr-omurga/blok-152.u8.gz",
+      "bayt": 35998
+     },
+     {
+      "dosya": "mr-omurga/blok-153.u8.gz",
+      "bayt": 34408
+     },
+     {
+      "dosya": "mr-omurga/blok-154.u8.gz",
+      "bayt": 33262
+     },
+     {
+      "dosya": "mr-omurga/blok-155.u8.gz",
+      "bayt": 32666
+     },
+     {
+      "dosya": "mr-omurga/blok-156.u8.gz",
+      "bayt": 31979
+     },
+     {
+      "dosya": "mr-omurga/blok-157.u8.gz",
+      "bayt": 31231
+     },
+     {
+      "dosya": "mr-omurga/blok-158.u8.gz",
+      "bayt": 31101
+     },
+     {
+      "dosya": "mr-omurga/blok-159.u8.gz",
+      "bayt": 31070
+     },
+     {
+      "dosya": "mr-omurga/blok-160.u8.gz",
+      "bayt": 32154
+     },
+     {
+      "dosya": "mr-omurga/blok-161.u8.gz",
+      "bayt": 32164
+     },
+     {
+      "dosya": "mr-omurga/blok-162.u8.gz",
+      "bayt": 31758
+     },
+     {
+      "dosya": "mr-omurga/blok-163.u8.gz",
+      "bayt": 31386
+     },
+     {
+      "dosya": "mr-omurga/blok-164.u8.gz",
+      "bayt": 30842
+     },
+     {
+      "dosya": "mr-omurga/blok-165.u8.gz",
+      "bayt": 30456
+     },
+     {
+      "dosya": "mr-omurga/blok-166.u8.gz",
+      "bayt": 29746
+     },
+     {
+      "dosya": "mr-omurga/blok-167.u8.gz",
+      "bayt": 29213
+     },
+     {
+      "dosya": "mr-omurga/blok-168.u8.gz",
+      "bayt": 29190
+     },
+     {
+      "dosya": "mr-omurga/blok-169.u8.gz",
+      "bayt": 29349
+     },
+     {
+      "dosya": "mr-omurga/blok-170.u8.gz",
+      "bayt": 29810
+     },
+     {
+      "dosya": "mr-omurga/blok-171.u8.gz",
+      "bayt": 32869
+     },
+     {
+      "dosya": "mr-omurga/blok-172.u8.gz",
+      "bayt": 35589
+     },
+     {
+      "dosya": "mr-omurga/blok-173.u8.gz",
+      "bayt": 36612
+     }
+    ]
+   },
+   "kaynak": {
+    "ad": {
+     "tr": "Whole-Spine Anatomical MRI dataset & B0 simulations (OpenNeuro ds005616, sürüm 1.1.6), katılımcı sub-amuAL",
+     "en": "Whole-Spine Anatomical MRI dataset & B0 simulations (OpenNeuro ds005616, version 1.1.6), participant sub-amuAL"
+    },
+    "yazar": {
+     "tr": "Nathan Molinier, Sandrine Bédard, Mathieu Boudreau, Virginie Callot, Charles Pageot, Nilser Laines-Medina, Eva Alonso-Ortiz, Jan Valošek, Julien Cohen-Adad",
+     "en": "Nathan Molinier, Sandrine Bédard, Mathieu Boudreau, Virginie Callot, Charles Pageot, Nilser Laines-Medina, Eva Alonso-Ortiz, Jan Valošek, Julien Cohen-Adad"
+    },
+    "adres": "https://doi.org/10.18112/openneuro.ds005616.v1.1.6",
+    "lisans": "CC0 1.0",
+    "degisiklik": {
+     "tr": "Yüzün derisi ve önündeki dokular (C3'ün üstünde, başın ön kısmında yüzeyden 15 mm) silindi; görüntü 8 bite kodlandı; omur ve disk numaraları düzeylere çevrildi ve sınıflar bu platformun yapı kayıtlarına eşlendi. Otomatik yapılmış akciğer ve trachea etiketleri alınmadı.",
+     "en": "The skin and the tissues in front of it (above C3, 15 mm from the surface at the front of the head) were erased; the image was encoded to 8 bits; the vertebra and disc numbers were converted to levels and the classes were mapped to this platform's structure records. The automatically made lung and trachea labels were not used."
+    },
+    "not": {
+     "tr": "Omur, disk ve omurilik etiketleri veri setinde elle yapılmış ya da düzeltilmiş olarak işaretlidir. Görüntü baştan L4'e kadar uzanır; gövdenin alt kısmında sinyal zayıftır.",
+     "en": "The vertebra, disc and spinal cord labels are marked in the dataset as made or corrected by hand. The image extends from the head down to L4; the signal is weak in the lower trunk."
+    }
+   },
+   "etiketler": [
+    {
+     "no": 1,
+     "sinif": "intervertebral_disc_C2_C3",
+     "yapi": "discus_intervertebralis_c2_c3",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      85,
+      136,
+      202
+     ],
+     "kutu": [
+      77,
+      129,
+      198,
+      93,
+      143,
+      207
+     ],
+     "sorulmaz": true,
+     "voksel": 1195
+    },
+    {
+     "no": 2,
+     "sinif": "intervertebral_disc_C3_C4",
+     "yapi": "discus_intervertebralis_c3_c4",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      86,
+      136,
+      221
+     ],
+     "kutu": [
+      78,
+      130,
+      218,
+      95,
+      142,
+      224
+     ],
+     "sorulmaz": true,
+     "voksel": 796
+    },
+    {
+     "no": 3,
+     "sinif": "intervertebral_disc_C4_C5",
+     "yapi": "discus_intervertebralis_c4_c5",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      88,
+      138,
+      239
+     ],
+     "kutu": [
+      78,
+      131,
+      236,
+      97,
+      145,
+      244
+     ],
+     "sorulmaz": true,
+     "voksel": 1328
+    },
+    {
+     "no": 4,
+     "sinif": "intervertebral_disc_C5_C6",
+     "yapi": "discus_intervertebralis_c5_c6",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      88,
+      138,
+      258
+     ],
+     "kutu": [
+      80,
+      132,
+      255,
+      97,
+      145,
+      261
+     ],
+     "sorulmaz": true,
+     "voksel": 880
+    },
+    {
+     "no": 5,
+     "sinif": "intervertebral_disc_C6_C7",
+     "yapi": "discus_intervertebralis_c6_c7",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      89,
+      141,
+      276
+     ],
+     "kutu": [
+      78,
+      134,
+      273,
+      100,
+      150,
+      281
+     ],
+     "sorulmaz": true,
+     "voksel": 1712
+    },
+    {
+     "no": 6,
+     "sinif": "intervertebral_disc_C7_T1",
+     "yapi": "discus_intervertebralis_c7_t1",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      89,
+      147,
+      296
+     ],
+     "kutu": [
+      77,
+      141,
+      292,
+      100,
+      153,
+      299
+     ],
+     "sorulmaz": true,
+     "voksel": 888
+    },
+    {
+     "no": 7,
+     "sinif": "intervertebral_disc_L1_L2",
+     "yapi": "discus_intervertebralis_l1_l2",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      83,
+      164,
+      608
+     ],
+     "kutu": [
+      62,
+      148,
+      603,
+      105,
+      179,
+      613
+     ],
+     "sorulmaz": true,
+     "voksel": 9514
+    },
+    {
+     "no": 8,
+     "sinif": "intervertebral_disc_L2_L3",
+     "yapi": "discus_intervertebralis_l2_l3",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      85,
+      161,
+      645
+     ],
+     "kutu": [
+      64,
+      147,
+      640,
+      104,
+      176,
+      650
+     ],
+     "sorulmaz": true,
+     "voksel": 9275
+    },
+    {
+     "no": 9,
+     "sinif": "intervertebral_disc_L3_L4",
+     "yapi": "discus_intervertebralis_l3_l4",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      85,
+      158,
+      684
+     ],
+     "kutu": [
+      67,
+      145,
+      677,
+      102,
+      171,
+      690
+     ],
+     "sorulmaz": true,
+     "voksel": 7483
+    },
+    {
+     "no": 10,
+     "sinif": "intervertebral_disc_T10_T11",
+     "yapi": "discus_intervertebralis_t10_t11",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      84,
+      172,
+      516
+     ],
+     "kutu": [
+      67,
+      158,
+      513,
+      100,
+      185,
+      519
+     ],
+     "sorulmaz": true,
+     "voksel": 3274
+    },
+    {
+     "no": 11,
+     "sinif": "intervertebral_disc_T11_T12",
+     "yapi": "discus_intervertebralis_t11_t12",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      84,
+      168,
+      543
+     ],
+     "kutu": [
+      64,
+      153,
+      540,
+      103,
+      182,
+      547
+     ],
+     "sorulmaz": true,
+     "voksel": 6152
+    },
+    {
+     "no": 12,
+     "sinif": "intervertebral_disc_T12_L1",
+     "yapi": "discus_intervertebralis_t12_l1",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      83,
+      165,
+      574
+     ],
+     "kutu": [
+      64,
+      151,
+      571,
+      102,
+      179,
+      577
+     ],
+     "sorulmaz": true,
+     "voksel": 5357
+    },
+    {
+     "no": 13,
+     "sinif": "intervertebral_disc_T1_T2",
+     "yapi": "discus_intervertebralis_t1_t2",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      89,
+      154,
+      315
+     ],
+     "kutu": [
+      76,
+      146,
+      311,
+      101,
+      162,
+      319
+     ],
+     "sorulmaz": true,
+     "voksel": 1663
+    },
+    {
+     "no": 14,
+     "sinif": "intervertebral_disc_T2_T3",
+     "yapi": "discus_intervertebralis_t2_t3",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      89,
+      164,
+      334
+     ],
+     "kutu": [
+      76,
+      156,
+      331,
+      100,
+      170,
+      337
+     ],
+     "sorulmaz": true,
+     "voksel": 923
+    },
+    {
+     "no": 15,
+     "sinif": "intervertebral_disc_T3_T4",
+     "yapi": "discus_intervertebralis_t3_t4",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      88,
+      170,
+      354
+     ],
+     "kutu": [
+      76,
+      160,
+      350,
+      99,
+      178,
+      358
+     ],
+     "sorulmaz": true,
+     "voksel": 1612
+    },
+    {
+     "no": 16,
+     "sinif": "intervertebral_disc_T4_T5",
+     "yapi": "discus_intervertebralis_t4_t5",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      88,
+      175,
+      373
+     ],
+     "kutu": [
+      76,
+      164,
+      371,
+      99,
+      183,
+      377
+     ],
+     "sorulmaz": true,
+     "voksel": 1003
+    },
+    {
+     "no": 17,
+     "sinif": "intervertebral_disc_T5_T6",
+     "yapi": "discus_intervertebralis_t5_t6",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      86,
+      179,
+      395
+     ],
+     "kutu": [
+      73,
+      166,
+      392,
+      99,
+      188,
+      398
+     ],
+     "sorulmaz": true,
+     "voksel": 2320
+    },
+    {
+     "no": 18,
+     "sinif": "intervertebral_disc_T6_T7",
+     "yapi": "discus_intervertebralis_t6_t7",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      86,
+      180,
+      419
+     ],
+     "kutu": [
+      73,
+      167,
+      417,
+      98,
+      190,
+      420
+     ],
+     "sorulmaz": true,
+     "voksel": 1690
+    },
+    {
+     "no": 19,
+     "sinif": "intervertebral_disc_T7_T8",
+     "yapi": "discus_intervertebralis_t7_t8",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      86,
+      180,
+      443
+     ],
+     "kutu": [
+      72,
+      165,
+      440,
+      100,
+      192,
+      446
+     ],
+     "sorulmaz": true,
+     "voksel": 3281
+    },
+    {
+     "no": 20,
+     "sinif": "intervertebral_disc_T8_T9",
+     "yapi": "discus_intervertebralis_t8_t9",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      85,
+      178,
+      467
+     ],
+     "kutu": [
+      72,
+      164,
+      464,
+      99,
+      190,
+      469
+     ],
+     "sorulmaz": true,
+     "voksel": 2194
+    },
+    {
+     "no": 21,
+     "sinif": "intervertebral_disc_T9_T10",
+     "yapi": "discus_intervertebralis_t9_t10",
+     "kategori": "kikirdak",
+     "renk": "#6fc3d8",
+     "merkez": [
+      85,
+      176,
+      491
+     ],
+     "kutu": [
+      69,
+      161,
+      487,
+      100,
+      189,
+      494
+     ],
+     "sorulmaz": true,
+     "voksel": 4160
+    },
+    {
+     "no": 22,
+     "sinif": "spinal_cord_proper",
+     "yapi": "medulla_spinalis",
+     "kategori": "sinir",
+     "renk": "#f2d23c",
+     "merkez": [
+      85,
+      178,
+      337
+     ],
+     "kutu": [
+      78,
+      149,
+      166,
+      94,
+      200,
+      616
+     ],
+     "voksel": 21513
+    },
+    {
+     "no": 23,
+     "sinif": "vertebrae_C1",
+     "yapi": "atlas",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      84,
+      142,
+      171
+     ],
+     "kutu": [
+      56,
+      127,
+      164,
+      112,
+      171,
+      177
+     ],
+     "voksel": 6299
+    },
+    {
+     "no": 24,
+     "sinif": "vertebrae_C2",
+     "yapi": "axis",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      85,
+      144,
+      190
+     ],
+     "kutu": [
+      60,
+      127,
+      167,
+      110,
+      178,
+      206
+     ],
+     "voksel": 19529
+    },
+    {
+     "no": 25,
+     "sinif": "vertebrae_C3",
+     "yapi": "vertebra_c3",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      86,
+      144,
+      212
+     ],
+     "kutu": [
+      61,
+      128,
+      201,
+      110,
+      171,
+      221
+     ],
+     "sorulmaz": true,
+     "voksel": 9570
+    },
+    {
+     "no": 26,
+     "sinif": "vertebrae_C4",
+     "yapi": "vertebra_c4",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      87,
+      144,
+      229
+     ],
+     "kutu": [
+      63,
+      129,
+      217,
+      112,
+      171,
+      238
+     ],
+     "sorulmaz": true,
+     "voksel": 9434
+    },
+    {
+     "no": 27,
+     "sinif": "vertebrae_C5",
+     "yapi": "vertebra_c5",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      88,
+      145,
+      247
+     ],
+     "kutu": [
+      63,
+      131,
+      235,
+      113,
+      173,
+      256
+     ],
+     "sorulmaz": true,
+     "voksel": 9675
+    },
+    {
+     "no": 28,
+     "sinif": "vertebrae_C6",
+     "yapi": "vertebra_c6",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      88,
+      147,
+      264
+     ],
+     "kutu": [
+      63,
+      132,
+      252,
+      114,
+      181,
+      275
+     ],
+     "sorulmaz": true,
+     "voksel": 11478
+    },
+    {
+     "no": 29,
+     "sinif": "vertebrae_C7",
+     "yapi": "vertebra_c7",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      87,
+      151,
+      283
+     ],
+     "kutu": [
+      58,
+      135,
+      268,
+      118,
+      194,
+      296
+     ],
+     "sorulmaz": true,
+     "voksel": 15589
+    },
+    {
+     "no": 30,
+     "sinif": "vertebrae_L1",
+     "yapi": "vertebra_l1",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      82,
+      172,
+      591
+     ],
+     "kutu": [
+      59,
+      149,
+      574,
+      104,
+      218,
+      617
+     ],
+     "sorulmaz": true,
+     "voksel": 40589
+    },
+    {
+     "no": 31,
+     "sinif": "vertebrae_L2",
+     "yapi": "vertebra_l2",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      83,
+      170,
+      627
+     ],
+     "kutu": [
+      60,
+      148,
+      607,
+      105,
+      215,
+      659
+     ],
+     "sorulmaz": true,
+     "voksel": 44528
+    },
+    {
+     "no": 32,
+     "sinif": "vertebrae_L3",
+     "yapi": "vertebra_l3",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      84,
+      164,
+      664
+     ],
+     "kutu": [
+      61,
+      143,
+      643,
+      104,
+      204,
+      687
+     ],
+     "sorulmaz": true,
+     "voksel": 37505
+    },
+    {
+     "no": 33,
+     "sinif": "vertebrae_L4",
+     "yapi": "vertebra_l4",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      83,
+      163,
+      692
+     ],
+     "kutu": [
+      68,
+      145,
+      682,
+      101,
+      186,
+      695
+     ],
+     "sorulmaz": true,
+     "voksel": 5898
+    },
+    {
+     "no": 34,
+     "sinif": "vertebrae_T1",
+     "yapi": "vertebra_t1",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      87,
+      160,
+      301
+     ],
+     "kutu": [
+      53,
+      141,
+      285,
+      123,
+      203,
+      315
+     ],
+     "sorulmaz": true,
+     "voksel": 18685
+    },
+    {
+     "no": 35,
+     "sinif": "vertebrae_T10",
+     "yapi": "vertebra_t10",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      84,
+      183,
+      505
+     ],
+     "kutu": [
+      54,
+      158,
+      490,
+      111,
+      218,
+      529
+     ],
+     "sorulmaz": true,
+     "voksel": 29275
+    },
+    {
+     "no": 36,
+     "sinif": "vertebrae_T11",
+     "yapi": "vertebra_t11",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      83,
+      178,
+      531
+     ],
+     "kutu": [
+      54,
+      154,
+      516,
+      108,
+      219,
+      552
+     ],
+     "sorulmaz": true,
+     "voksel": 32399
+    },
+    {
+     "no": 37,
+     "sinif": "vertebrae_T12",
+     "yapi": "vertebra_t12",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      83,
+      174,
+      560
+     ],
+     "kutu": [
+      57,
+      152,
+      543,
+      105,
+      217,
+      583
+     ],
+     "sorulmaz": true,
+     "voksel": 37271
+    },
+    {
+     "no": 38,
+     "sinif": "vertebrae_T2",
+     "yapi": "vertebra_t2",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      87,
+      168,
+      320
+     ],
+     "kutu": [
+      54,
+      147,
+      302,
+      120,
+      202,
+      338
+     ],
+     "sorulmaz": true,
+     "voksel": 18065
+    },
+    {
+     "no": 39,
+     "sinif": "vertebrae_T3",
+     "yapi": "vertebra_t3",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      87,
+      176,
+      340
+     ],
+     "kutu": [
+      57,
+      152,
+      324,
+      113,
+      210,
+      357
+     ],
+     "sorulmaz": true,
+     "voksel": 16403
+    },
+    {
+     "no": 40,
+     "sinif": "vertebrae_T4",
+     "yapi": "vertebra_t4",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      87,
+      181,
+      361
+     ],
+     "kutu": [
+      57,
+      157,
+      345,
+      112,
+      216,
+      376
+     ],
+     "sorulmaz": true,
+     "voksel": 16495
+    },
+    {
+     "no": 41,
+     "sinif": "vertebrae_T5",
+     "yapi": "vertebra_t5",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      87,
+      186,
+      381
+     ],
+     "kutu": [
+      58,
+      161,
+      366,
+      114,
+      221,
+      403
+     ],
+     "sorulmaz": true,
+     "voksel": 19633
+    },
+    {
+     "no": 42,
+     "sinif": "vertebrae_T6",
+     "yapi": "vertebra_t6",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      86,
+      189,
+      405
+     ],
+     "kutu": [
+      57,
+      163,
+      388,
+      116,
+      224,
+      432
+     ],
+     "sorulmaz": true,
+     "voksel": 23119
+    },
+    {
+     "no": 43,
+     "sinif": "vertebrae_T7",
+     "yapi": "vertebra_t7",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      86,
+      189,
+      430
+     ],
+     "kutu": [
+      57,
+      164,
+      415,
+      115,
+      224,
+      457
+     ],
+     "sorulmaz": true,
+     "voksel": 23832
+    },
+    {
+     "no": 44,
+     "sinif": "vertebrae_T8",
+     "yapi": "vertebra_t8",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      85,
+      189,
+      455
+     ],
+     "kutu": [
+      56,
+      163,
+      439,
+      115,
+      224,
+      485
+     ],
+     "sorulmaz": true,
+     "voksel": 26039
+    },
+    {
+     "no": 45,
+     "sinif": "vertebrae_T9",
+     "yapi": "vertebra_t9",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      85,
+      187,
+      480
+     ],
+     "kutu": [
+      55,
+      161,
+      466,
+      114,
+      220,
+      507
+     ],
+     "sorulmaz": true,
+     "voksel": 26200
+    }
+   ]
+  },
+  {
    "ad": "vh-kadin-kesit",
    "tur": "Kesit",
    "bolge": "tum-vucut",

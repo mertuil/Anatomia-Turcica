@@ -1,5 +1,5 @@
 {
-  "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin, OAIZIB-CM'nin ve STS-Tooth için TotalSegmentator'ın açık craniofacial_structures ve teeth görevlerinin (veri-hatti/sts-ayir.py adlarıyla) OpenEar segmentasyonunun (veri-hatti/openear-ayir.py adlarıyla) Lüsebrink 7T verisinin FreeSurfer etiketlerinin (veri-hatti/lusebrink-ayir.py adlarıyla) BoneHub'ın Visible Human kadın kemik segmentasyonunun (veri-hatti/vh-kesit-hazirla.py adlarıyla) ve TopBrain'in beyin arteri etiketlerinin (veri-hatti/topbrain-ayir.py adlarıyla) sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için).",
+  "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin, OAIZIB-CM'nin ve STS-Tooth için TotalSegmentator'ın açık craniofacial_structures ve teeth görevlerinin (veri-hatti/sts-ayir.py adlarıyla) OpenEar segmentasyonunun (veri-hatti/openear-ayir.py adlarıyla) Lüsebrink 7T verisinin FreeSurfer etiketlerinin (veri-hatti/lusebrink-ayir.py adlarıyla) BoneHub'ın Visible Human kadın kemik segmentasyonunun (veri-hatti/vh-kesit-hazirla.py adlarıyla) ve TopBrain'in beyin arteri etiketlerinin (veri-hatti/topbrain-ayir.py adlarıyla) sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için). OpenNeuro ds005616 (whole-spine) omur, disk ve omurilik etiketleri de buradan eşlenir.",
   "kategoriler": {
     "kemik": "#e8dcc0",
     "kikirdak": "#b9d7e8",
@@ -305,6 +305,18 @@
       "kategori": "kikirdak",
       "renk": "#6fc3d8",
       "not": "MR veri setinde bütün diskler tek sınıftır."
+    },
+    "intervertebral_disc_([CTL][0-9]+)_([CTL][0-9]+)": {
+      "yapiKalibi": "discus_intervertebralis_{1}_{2}",
+      "kategori": "kikirdak",
+      "renk": "#6fc3d8",
+      "sorulmaz": true,
+      "not": "Tek tek diskler quizde sorulmaz."
+    },
+    "spinal_cord_proper": {
+      "yapi": "medulla_spinalis",
+      "kategori": "sinir",
+      "not": "whole-spine setinde omuriliğin kendisi (beyin omurilik sıvısı ayrı sınıftır, alınmadı)."
     },
     "tibia": {
       "yapi": "tibia",

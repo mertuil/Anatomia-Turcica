@@ -471,6 +471,17 @@ python3 -I veri-hatti/goruntu-hazirla.py $D/hazir mr-beyin-7t veri-hatti/kuralla
 
 `lusebrink-ayir.py` ortalamayı run-01'in ızgarasına bağlar, FreeSurfer etiketlerini dünya koordinatıyla taşır, beynin 5 mm çevresi dışını siler, hacmi eksenlere hizalı ızgaraya yeniden örnekler ve atlas bölgelerini birleştirerek sınıf maskelerini yazar (324. karar). Sonuç: 210 × 265 × 206 voksel, 76 etiket, 52 blok, 4,6 MB.
 
+### Bütün omurga MR (whole-spine)
+
+Kaynak: OpenNeuro ds005616, sürüm 1.1.6 (CC0). Dosyaların sürüm kimlikli adresleri OpenNeuro'nun GraphQL arayüzünden (`https://openneuro.org/crn/graphql`, `snapshot(datasetId, tag) { files(tree) { filename size urls } }`) alınır; düz S3 adresi 404 verir. `ham/whole-spine/` altına inenler: `sub-amuAL/anat/sub-amuAL_T1w.nii.gz` (103 MB) ve `derivatives/labels/sub-amuAL/anat/` altından `sub-amuAL_T1w_label-spine_dseg.nii.gz`, `sub-amuAL_T1w_label-SC_seg.nii.gz` (açıklama dosyalarıyla).
+
+```bash
+python3 -I veri-hatti/omurga-ayir.py ham/whole-spine sub-amuAL ham/whole-spine/hazir
+python3 -I veri-hatti/goruntu-hazirla.py ham/whole-spine/hazir mr-omurga veri-hatti/kurallar/goruntu-setleri/mr-omurga.json
+```
+
+Sonuç: 173 × 270 × 696 voksel, 45 etiket, 174 blok, 6,5 MB (328. karar).
+
 ### Beyin arterleri MRA (TopBrain)
 
 Kaynak: Zenodo 16878417 (opendata.swiss "BY ASK"). Sürüm tek bir 1,96 GB'lık zip dosyasıdır; gerekli dosyalar zipin içindekiler dizininden yerleri bulunarak HTTP aralık istekleriyle tek tek çekilir (`License.txt`, `README.txt`, etiket haritaları, `topcow_mr_008_0000.nii.gz`, `labelsTr_topbrain_mr/topcow_mr_008.nii.gz`); çekilenler `ham/topbrain/` altına konur.

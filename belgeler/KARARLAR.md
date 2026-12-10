@@ -1141,6 +1141,14 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Eşleme: aynı arterin parçaları birleştirildi (P1-P2 ile P3-P4 a. cerebri posterior; M1 ile M3 a. cerebri media; A1-A2 ile A3 a. cerebri anterior). M2, TA2'deki adıyla Rami insulares arteriae mediae cerebri'dir. TopBrain'in "OA"sı a. ophthalmica'dır (etiket ICA'dan öne, orbitaya uzanır). Alınmayanlar: üçüncü A2 ve A3 (a. callosa mediana) ile a. choroidea anterior; bu platformda kayıtları yok. Arterlere ayrı renkler verildi.
    - Set `mr-beyin-arter-nc`: 268 × 293 × 184 voksel, 30 etiket, 7,7 MB. Etiketler elle yapıldığı için "otomatik etiket" notu yoktur.
 
+328. **Bütün omurga MR seti OpenNeuro ds005616'dan kurulur; listenin (i) maddesindeki öbür setler eklenmez (11 Aralık 2026).**
+   - Lisanslar kaynaklarında okundu (her setin `dataset_description.json` dosyası, TCIA'nın koleksiyon sayfası): ds005616 (whole-spine), ds003949 (Lausanne TOF-MRA anevrizma kohortu), ds002785 (AOMIC-PIOP1) ve ds000221 (MPI-Leipzig Mind-Brain-Body) CC0; TCIA Vestibular-Schwannoma-SEG CC BY 4.0 (atıf zorunlu).
+   - Eklenen: ds005616'dan katılımcı `sub-amuAL`, baştan L4'e 1 mm'lik T1 MR. Omur, disk ve omurilik etiketleri veri setinde "Manual" olarak işaretlidir (elle yapılmış ya da düzeltilmiş), bu yüzden "otomatik etiket" notu yoktur. Otomatik yapılmış akciğer, trachea ve beyin etiketleri alınmadı. Dosyalarda omur ve disk numaralarının karşılığı yazmıyor: değerler aşağıdan yukarı artar, en üstteki atlastır; `veri-hatti/omurga-ayir.py` numaraları düzeylere çevirir ve her diskin kendi iki omurunun arasında durduğunu denetler.
+   - Yüz: C3'ün üstünde, başın ön %40'ında deri yüzeyinden 15 mm içeriye kadar ve önündeki boşluk silinir (beyin kalır). Baş maskesinin eşiği baş kesitlerinden Otsu yöntemiyle alınır; gövde koyu ve gürültülü olduğu için bütün hacimden alınan eşik işe yaramadı.
+   - Tek tek diskler, tek tek omurlar gibi quizde sorulmaz (`intervertebral_disc_..` kalıbı). Bu yüzden bu setin quizinde soru çıkmaz (sorulabilir üç yapı var: atlas, axis, omurilik; dört seçenek için dört gerekir); test buna göre genişletildi. Bu sette omur ve disk düzeylerinin sorulup sorulmayacağı sahibine soruldu.
+   - Eklenmeyenler: ds002785 ve ds000221 sağlıklı beyin T1'leridir; 7 teslalık beyin seti (324) bunları zaten kapsar ve daha keskindir. ds003949'un etiketleri anevrizmalar için zayıf etiketlerdir; beyin arterleri TopBrain setinde (327) elle etiketlidir. Vestibular-Schwannoma-SEG tümör (patoloji) gösterir ve DICOM-RT biçimindedir; normal anatomi platformunun kapsamı dışında kaldı. Sahibi isterse sonra eklenebilir.
+   - Set `mr-omurga`: 173 × 270 × 696 voksel, 45 etiket, 6,5 MB. Görüntüleme toplamı 255 MB.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.

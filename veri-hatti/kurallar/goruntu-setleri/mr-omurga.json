@@ -1,0 +1,29 @@
+{
+ "tur": "MR",
+ "bolge": "omurga",
+ "baslik": {
+  "tr": "Bütün omurga MR (T1, 3B)",
+  "en": "Whole spine MRI (T1, 3D)"
+ },
+ "inceleme": "sub-amuAL",
+ "kaynak": {
+  "ad": {
+   "tr": "Whole-Spine Anatomical MRI dataset & B0 simulations (OpenNeuro ds005616, sürüm 1.1.6), katılımcı sub-amuAL",
+   "en": "Whole-Spine Anatomical MRI dataset & B0 simulations (OpenNeuro ds005616, version 1.1.6), participant sub-amuAL"
+  },
+  "yazar": {
+   "tr": "Nathan Molinier, Sandrine Bédard, Mathieu Boudreau, Virginie Callot, Charles Pageot, Nilser Laines-Medina, Eva Alonso-Ortiz, Jan Valošek, Julien Cohen-Adad",
+   "en": "Nathan Molinier, Sandrine Bédard, Mathieu Boudreau, Virginie Callot, Charles Pageot, Nilser Laines-Medina, Eva Alonso-Ortiz, Jan Valošek, Julien Cohen-Adad"
+  },
+  "adres": "https://doi.org/10.18112/openneuro.ds005616.v1.1.6",
+  "lisans": "CC0 1.0",
+  "degisiklik": {
+   "tr": "Yüzün derisi ve önündeki dokular (C3'ün üstünde, başın ön kısmında yüzeyden 15 mm) silindi; görüntü 8 bite kodlandı; omur ve disk numaraları düzeylere çevrildi ve sınıflar bu platformun yapı kayıtlarına eşlendi. Otomatik yapılmış akciğer ve trachea etiketleri alınmadı.",
+   "en": "The skin and the tissues in front of it (above C3, 15 mm from the surface at the front of the head) were erased; the image was encoded to 8 bits; the vertebra and disc numbers were converted to levels and the classes were mapped to this platform's structure records. The automatically made lung and trachea labels were not used."
+  },
+  "not": {
+   "tr": "Omur, disk ve omurilik etiketleri veri setinde elle yapılmış ya da düzeltilmiş olarak işaretlidir. Görüntü baştan L4'e kadar uzanır; gövdenin alt kısmında sinyal zayıftır.",
+   "en": "The vertebra, disc and spinal cord labels are marked in the dataset as made or corrected by hand. The image extends from the head down to L4; the signal is weak in the lower trunk."
+  }
+ }
+}
