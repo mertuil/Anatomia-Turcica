@@ -12,7 +12,7 @@
  *   sorulmaz?: boolean }} GoruntuEtiketi
  * @typedef {{ ad: string, tur: string, bolge: string, baslik: { tr: string, en: string }, inceleme?: string,
  *   boyut: [number, number, number], aralik: [number, number, number], kodlama: [number, number][],
- *   dosyalar: { hacim: { dosya: string, bayt: number }, etiket: { dosya: string, bayt: number } },
+ *   dosyalar: { blok: number, bloklar: { dosya: string, bayt: number }[] },
  *   kaynak: { ad: IkiDil, yazar: IkiDil, adres: string, lisans: string, degisiklik?: IkiDil },
  *   pencereler?: string[], etiketler: GoruntuEtiketi[] }} GoruntuSeti
  * @typedef {{ surum: number, setler: GoruntuSeti[] }} GoruntuDosyasi
@@ -22,12 +22,11 @@
 /** @type {readonly Duzlem[]} */
 export const DUZLEMLER = Object.freeze(['aksiyel', 'koronal', 'sagital']);
 
-/** BT pencereleri (HU): merkez ve genişlik. */
+/** BT pencereleri (HU): merkez ve genişlik; EasyAnat'taki sırayla önce yumuşak doku. */
 export const BT_PENCERELERI = Object.freeze(/** @type {Pencere[]} */ ([
   { ad: 'yumusak', merkez: 40, genislik: 400 },
-  { ad: 'akciger', merkez: -600, genislik: 1500 },
   { ad: 'kemik', merkez: 400, genislik: 1800 },
-  { ad: 'karaciger', merkez: 60, genislik: 160 },
+  { ad: 'akciger', merkez: -600, genislik: 1500 },
 ]));
 
 /** MR pencereleri: kod 0-255 birimsiz sinyaldir (kodlama tablosu kodu kendisine eşler). */
@@ -57,6 +56,48 @@ export function uygunDuzlemler(set) {
  */
 export function pencereleri(set) {
   return set.tur === 'MR' ? MR_PENCERELERI : BT_PENCERELERI;
+}
+
+/**
+ * Setin blokları: her blok dosyası z0..z1-1 aksiyel kesitlerini taşır (önce görüntü, sonra etiket).
+ * @param {{ boyut: [number, number, number], dosyalar: { blok: number, bloklar: { dosya: string, bayt: number }[] } }} set
+ * @returns {{ no: number, z0: number, z1: number, dosya: string, bayt: number }[]}
+ */
+export function bloklar(set) {
+  const nz = set.boyut[2];
+  const b = set.dosyalar.blok;
+  return set.dosyalar.bloklar.map((d, no) => ({ no, z0: no * b, z1: Math.min(nz, (no + 1) * b), dosya: d.dosya, bayt: d.bayt }));
+}
+
+/**
+ * İndirme sırası: önce ilk gösterilen kesitin bloğu, sonra ona yakın olanlar sırayla iki yana.
+ * @param {number} sayi blok sayısı
+ * @param {number} ilk önce inecek blok
+ * @returns {number[]}
+ */
+export function blokSirasi(sayi, ilk) {
+  const out = [ilk];
+  for (let k = 1; out.length < sayi; k++) {
+    if (ilk + k < sayi) out.push(ilk + k);
+    if (ilk - k >= 0) out.push(ilk - k);
+  }
+  return out;
+}
+
+/**
+ * Açılmış bir blok dosyasını hacimlere yerleştirir.
+ * @param {Uint8Array} veri blok dosyasının açılmış içeriği
+ * @param {{ boyut: [number, number, number] }} set
+ * @param {{ z0: number, z1: number }} blok
+ * @param {Uint8Array} kod bütün görüntü hacmi
+ * @param {Uint8Array} etiket bütün etiket hacmi
+ */
+export function blokYerlestir(veri, set, blok, kod, etiket) {
+  const [nx, ny] = set.boyut;
+  const n = (blok.z1 - blok.z0) * nx * ny;
+  if (veri.length !== 2 * n) throw new Error(`blok boyu ${veri.length}, beklenen ${2 * n}`);
+  kod.set(veri.subarray(0, n), blok.z0 * nx * ny);
+  etiket.set(veri.subarray(n), blok.z0 * nx * ny);
 }
 
 /**
@@ -173,25 +214,34 @@ export function rgb(renk) {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
+/** Seçili yapının rengi (renkler kapalıyken) ve üzerine gelinen yapının sınır rengi. */
+export const SECIM_RENGI = Object.freeze(/** @type {[number, number, number]} */ ([255, 210, 63]));
+export const UZERINDE_RENGI = Object.freeze(/** @type {[number, number, number]} */ ([255, 255, 255]));
+
 /**
- * Dilimin RGBA görüntüsünü kurar: gri düzey, üstüne yarı saydam etiket renkleri. Seçili etiket
- * varsa öbür etiketler soluk, seçilinin sınırı tam renkle çizilir.
+ * Dilimin RGBA görüntüsünü kurar: gri düzey, renkler açıksa üstüne yarı saydam etiket renkleri.
+ * Renkler açıkken seçili varsa öbür etiketler soluk, seçilinin sınırı kendi rengiyle çizilir.
+ * Renkler kapalıyken seçili yapı sarıya boyanır ve sınırı sarıyla çizilir (EasyAnat'taki gibi).
+ * Üzerine gelinen yapının (seçili değilse) sınırı beyazla çizilir. Quizde (yalnizSinir) yalnız
+ * seçilinin sınırı sarıyla çizilir.
  * @param {{ kod: Uint8Array, etiket: Uint8Array, en: number, boy: number, gri: Uint8Array,
  *   renkler: ([number, number, number] | null)[], saydamlik: number, secili: number | null,
- *   yalnizSinir?: boolean }} g
+ *   uzerinde?: number | null, yalnizSinir?: boolean }} g
  * @param {Uint8ClampedArray} cikti en*boy*4
  */
 export function dilimBoya(g, cikti) {
   const { kod, etiket, en, boy, gri, renkler, saydamlik, secili } = g;
+  const renkli = saydamlik > 0 && !g.yalnizSinir;
+  const sariDolgu = !renkli && !g.yalnizSinir && secili !== null;
   for (let i = 0; i < en * boy; i++) {
     const deger = gri[kod[i]];
     let r = deger;
     let gg = deger;
     let b = deger;
     const no = etiket[i];
-    const renk = no ? renkler[no] : null;
-    if (renk && !g.yalnizSinir) {
-      const a = secili === null ? saydamlik : no === secili ? Math.min(1, saydamlik + 0.2) : saydamlik * 0.25;
+    const renk = renkli && no ? renkler[no] : sariDolgu && no === secili ? SECIM_RENGI : null;
+    if (renk) {
+      const a = sariDolgu ? 0.32 : secili === null ? saydamlik : no === secili ? Math.min(1, saydamlik + 0.2) : saydamlik * 0.25;
       r = deger * (1 - a) + renk[0] * a;
       gg = deger * (1 - a) + renk[1] * a;
       b = deger * (1 - a) + renk[2] * a;
@@ -202,21 +252,51 @@ export function dilimBoya(g, cikti) {
     cikti[j + 2] = b;
     cikti[j + 3] = 255;
   }
-  if (secili !== null) {
-    const renk = renkler[secili] ?? [255, 210, 63];
+  /** @param {number} hedef @param {readonly number[]} renk */
+  const sinirCiz = (hedef, renk) => {
     for (let v = 0; v < boy; v++) {
       for (let u = 0; u < en; u++) {
         const i = v * en + u;
-        if (etiket[i] !== secili) continue;
-        const kenar = u === 0 || v === 0 || u === en - 1 || v === boy - 1 || etiket[i - 1] !== secili || etiket[i + 1] !== secili || etiket[i - en] !== secili || etiket[i + en] !== secili;
+        if (etiket[i] !== hedef) continue;
+        const kenar = u === 0 || v === 0 || u === en - 1 || v === boy - 1 || etiket[i - 1] !== hedef || etiket[i + 1] !== hedef || etiket[i - en] !== hedef || etiket[i + en] !== hedef;
         if (!kenar) continue;
         const j = i * 4;
-        cikti[j] = g.yalnizSinir ? 255 : renk[0];
-        cikti[j + 1] = g.yalnizSinir ? 210 : renk[1];
-        cikti[j + 2] = g.yalnizSinir ? 63 : renk[2];
+        cikti[j] = renk[0];
+        cikti[j + 1] = renk[1];
+        cikti[j + 2] = renk[2];
       }
     }
+  };
+  if (g.uzerinde && g.uzerinde !== secili && !g.yalnizSinir) sinirCiz(g.uzerinde, UZERINDE_RENGI);
+  if (secili !== null) sinirCiz(secili, renkli ? (renkler[secili] ?? SECIM_RENGI) : SECIM_RENGI);
+}
+
+/**
+ * Yapının bir düzlemde en geniş göründüğü dilim (etiketin kutusu içinde piksel sayarak).
+ * @param {Uint8Array} etiketHacmi
+ * @param {[number, number, number]} boyut
+ * @param {Duzlem} d
+ * @param {GoruntuEtiketi} e
+ */
+export function enGenisDilim(etiketHacmi, [nx, ny], d, e) {
+  const [x0, y0, z0, x1, y1, z1] = e.kutu;
+  let enIyi = merkezDilimi(e, d);
+  let enCok = -1;
+  const [a0, a1] = d === 'aksiyel' ? [z0, z1] : d === 'koronal' ? [y0, y1] : [x0, x1];
+  for (let n = a0; n <= a1; n++) {
+    let say = 0;
+    for (let z = d === 'aksiyel' ? n : z0; z <= (d === 'aksiyel' ? n : z1); z++) {
+      for (let y = d === 'koronal' ? n : y0; y <= (d === 'koronal' ? n : y1); y++) {
+        const satir = z * nx * ny + y * nx;
+        for (let x = d === 'sagital' ? n : x0; x <= (d === 'sagital' ? n : x1); x++) if (etiketHacmi[satir + x] === e.no) say++;
+      }
+    }
+    if (say > enCok) {
+      enCok = say;
+      enIyi = n;
+    }
   }
+  return enIyi;
 }
 
 /**

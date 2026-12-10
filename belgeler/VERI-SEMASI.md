@@ -355,7 +355,7 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Hareket sahn
 
 ## goruntuleme.json
 
-`veri-hatti/goruntu-hazirla.py` üretir; elle düzenlenmez. Görüntüleme setlerinin listesi ve etiketleri (`KARARLAR.md`, 227-234). Görüntü ve etiket hacimleri ayrı dosyalarda (`site/goruntuleme/<set>/`) durur; kaynaklarının lisansını taşır. Bu dosya CC BY-SA 4.0'dır. İlk açılışta inmez; sayfa onu ilk kart ya da görüntüleme ekranı açılınca indirir (274. karar). Şeması `sema/goruntuleme.schema.json`.
+`veri-hatti/goruntu-hazirla.py` üretir; elle düzenlenmez. Görüntüleme setlerinin listesi ve etiketleri (`KARARLAR.md`, 227-234). Görüntü ve etiket hacimleri kesit bloklarına bölünmüş dosyalarda (`site/goruntuleme/<set>/`) durur; kaynaklarının lisansını taşır. Bu dosya CC BY-SA 4.0'dır. İlk açılışta inmez; sayfa onu ilk kart ya da görüntüleme ekranı açılınca indirir (274. karar). Şeması `sema/goruntuleme.schema.json`.
 
 ```json
 {
@@ -367,7 +367,7 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Hareket sahn
       "baslik": { "tr": "Karın ve pelvis BT", "en": "Abdomen and pelvis CT" },
       "inceleme": "s0108", "boyut": [288, 255, 293], "aralik": [1.5, 1.5, 1.5],
       "kodlama": [[0, -1000], [80, -200], [230, 300], [255, 1800]],
-      "dosyalar": { "hacim": { "dosya": "bt-karin-pelvis/hacim.u8.gz", "bayt": 16012345 }, "etiket": { "dosya": "…", "bayt": 0 } },
+      "dosyalar": { "blok": 4, "bloklar": [{ "dosya": "bt-karin-pelvis/blok-000.u8.gz", "bayt": 412345 }, …] },
       "kaynak": { "ad": { "tr": "…", "en": "…" }, "yazar": { "tr": "…", "en": "…" }, "adres": "https://doi.org/…", "lisans": "CC BY 4.0", "degisiklik": { "tr": "…", "en": "…" } },
       "etiketler": [
         { "no": 1, "sinif": "kidney_left", "yapi": "ren", "taraf": "sol", "kategori": "organ", "renk": "#c46a4f",
@@ -383,7 +383,7 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Hareket sahn
 | `boyut` | Hacmin x, y, z boyutu (voksel). x hastanın sağından soluna, y önden arkaya, z yukarıdan aşağıya; dosyada z-y-x sırasıyla durur |
 | `aralik` | Voksel aralığı (mm) |
 | `kodlama` | 8 bitlik kodun HU karşılığı: (kod, HU) kırılma noktaları, aralarında doğrusal |
-| `dosyalar` | Gzip'li hacim ve etiket dosyası (taban adresine göre) ve bayt boyutu |
+| `dosyalar` | Hacmin aksiyel kesit blokları: bir bloktaki kesit sayısı (`blok`) ve gzip'li blok dosyaları (taban adresine göre) ile bayt boyutları. Her blok dosyasında önce görüntünün, sonra etiketin o kesitleri durur (316. karar) |
 | `kaynak` | Setin kaynağı: adı, yazarı ve değişiklik notu iki dilli (`tr`, `en`; ekrandaki kaynak satırı arayüz dilini izler), adres ve lisans |
 | `etiketler[].no` | Etiket hacmindeki değer (1-255) |
 | `etiketler[].sinif` | Veri setindeki sınıf adı |

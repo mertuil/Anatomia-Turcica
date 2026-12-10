@@ -88,7 +88,7 @@ export const VERI_DOSYALARI = /** @type {const} */ ([
 /** İlk açılışta inmeyen veri dosyaları (site/ klasörüne göre): ilk gerektiğinde indirilir; ilk açılış listesinde olmadıkları sınanır. */
 export const SONRADAN_INEN_VERI = [`veri/${AYAR.kartlar}`, `veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`, `veri/${AYAR.atlasKartlari}`, `veri/${AYAR.goruntu.veri}`, `veri/${AYAR.levhalar}`];
 
-/** Görüntüleme hacimlerinin sınırları (bayt): tek dosya ve bütün görüntüler (6. faz; belgeler/YAYIN.md). */
+/** Görüntüleme dosyalarının sınırları (bayt): tek blok dosyası ve bütün görüntüler (6. faz; belgeler/YAYIN.md). */
 export const GORUNTU_DOSYA_SINIRI = 25e6;
 export const GORUNTU_TOPLAM_SINIRI = 100e6;
 
@@ -748,24 +748,24 @@ export function tumDenetimler() {
     const kullanilan = new Set();
     for (const s of setler) {
       const [nx, ny, nz] = s.boyut ?? [];
-      for (const tur of ['hacim', 'etiket']) {
-        const d = s.dosyalar?.[tur];
-        if (!d) continue;
+      const blok = s.dosyalar?.blok ?? 0;
+      const bloklar = s.dosyalar?.bloklar ?? [];
+      if (blok && bloklar.length !== Math.ceil(nz / blok)) hatalar.push(`${ad}: ${s.ad} ${bloklar.length} blok, ${nz} kesitten beklenen ${Math.ceil(nz / blok)}`);
+      bloklar.forEach((/** @type {{ dosya: string, bayt: number }} */ d, /** @type {number} */ i) => {
         const yol = path.join(taban, d.dosya);
         kullanilan.add(d.dosya);
         if (!existsSync(yol)) {
-          hatalar.push(`${ad}: ${s.ad} ${tur} dosyası yok: ${d.dosya}`);
-          continue;
+          hatalar.push(`${ad}: ${s.ad} blok dosyası yok: ${d.dosya}`);
+          return;
         }
         const bayt = statSync(yol).size;
         toplam += bayt;
-        if (bayt !== d.bayt) hatalar.push(`${ad}: ${s.ad} ${tur} boyutu ${d.bayt}, dosya ${bayt} bayt; dosya veri-hatti/goruntu-hazirla.py ile üretilir`);
+        if (bayt !== d.bayt) hatalar.push(`${ad}: ${s.ad} ${d.dosya} boyutu ${d.bayt}, dosya ${bayt} bayt; dosya veri-hatti/goruntu-hazirla.py ile üretilir`);
         if (bayt > GORUNTU_DOSYA_SINIRI) hatalar.push(`${d.dosya}: ${bayt} bayt; tek dosya sınırı ${GORUNTU_DOSYA_SINIRI}`);
-        if (tur === 'etiket') {
-          const n = gunzipSync(readFileSync(yol)).length;
-          if (n !== nx * ny * nz) hatalar.push(`${d.dosya}: ${n} voksel, boyuttan beklenen ${nx * ny * nz}`);
-        }
-      }
+        const n = gunzipSync(readFileSync(yol)).length;
+        const kesit = Math.min(nz, (i + 1) * blok) - i * blok;
+        if (n !== 2 * kesit * nx * ny) hatalar.push(`${d.dosya}: ${n} bayt, ${kesit} kesitten beklenen ${2 * kesit * nx * ny}`);
+      });
       const nolar = new Set();
       for (const e of s.etiketler ?? []) {
         if (nolar.has(e.no)) hatalar.push(`${ad}: ${s.ad} etiket ${e.no} yineleniyor`);

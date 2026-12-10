@@ -370,7 +370,7 @@ Etiketli kesit setleri herkese açık araştırma verisinden üretilir (`KARARLA
    python3 -I veri-hatti/goruntu-indir.py al <adres> '^s0108/' ham/goruntuleme/ts
    ```
 
-3. **Seti hazırla.** Set bilgisi (`veri-hatti/kurallar/goruntu-setleri/<ad>.json`: tür, bölge, başlık, inceleme, kaynak ve atıf) ve eşleme kuralı (`veri-hatti/kurallar/goruntu-etiketleri.json`) okunur. Betik hacmi sayfanın eksenlerine çevirir (x hastanın sağından soluna, y önden arkaya, z yukarıdan aşağıya; yalnız köşegen yönelimli hacimler), vücut dışındaki havayı kırpar, BT değerlerini 8 bite kodlar, eşlenen maskeleri tek etiket hacminde birleştirir ve `site/goruntuleme/<ad>/hacim.u8.gz`, `etiket.u8.gz` dosyalarını yazar. `site/veri/goruntuleme.json` içinde o setin kaydını (boyut, voksel aralığı, kodlama tablosu, dosyalar, kaynak, etiketler: yapı, taraf, renk, merkez, kutu, voksel sayısı) yeniler; öbür setler korunur. Eşlemesi olmayan sınıfları sayar; bunlar kural dosyasına (`esleme` ya da gerekçesiyle `alinmayan`) yazılır.
+3. **Seti hazırla.** Set bilgisi (`veri-hatti/kurallar/goruntu-setleri/<ad>.json`: tür, bölge, başlık, inceleme, kaynak ve atıf) ve eşleme kuralı (`veri-hatti/kurallar/goruntu-etiketleri.json`) okunur. Betik hacmi sayfanın eksenlerine çevirir (x hastanın sağından soluna, y önden arkaya, z yukarıdan aşağıya; yalnız köşegen yönelimli hacimler), vücut dışındaki havayı kırpar, BT değerlerini 8 bite kodlar, eşlenen maskeleri tek etiket hacminde birleştirir ve hacmi 4'er aksiyel kesitlik bloklara bölerek `site/goruntuleme/<ad>/blok-NNN.u8.gz` dosyalarını yazar (her blokta önce görüntünün, sonra etiketin o kesitleri; eski blok dosyaları silinir; 316. karar). `site/veri/goruntuleme.json` içinde o setin kaydını (boyut, voksel aralığı, kodlama tablosu, dosyalar, kaynak, etiketler: yapı, taraf, renk, merkez, kutu, voksel sayısı) yeniler; öbür setler korunur. Eşlemesi olmayan sınıfları sayar; bunlar kural dosyasına (`esleme` ya da gerekçesiyle `alinmayan`) yazılır.
 
    ```bash
    python3 -I veri-hatti/goruntu-hazirla.py ham/goruntuleme/ts/s0108 bt-karin-pelvis veri-hatti/kurallar/goruntu-setleri/bt-karin-pelvis.json
@@ -380,7 +380,7 @@ Etiketli kesit setleri herkese açık araştırma verisinden üretilir (`KARARLA
 
    Set bilgisindeki `tur` MR ise görüntü `mri.nii.gz`'den okunur ve sinyal yüzdeliklere göre kodlanır. Boş maske dosyaları atlanır.
 
-4. **Denetle.** `npm run dogrula` (16. denetim) dosyaların varlığına ve boyutuna, sınırlara (tek dosya 25 MB, toplam 100 MB), etiket numaralarının tekilliğine, yapı kayıtlarının varlığına, merkezlerin hacmin içinde olduğuna, her etiketin voksel sayısının etiket hacmiyle uyuştuğuna ve kullanılmayan dosya kalmadığına bakar. `sinama/goruntu.test.mjs` organların yönünü (karaciğer hastanın sağında, aorta omurun önünde) ve quizin soru kurabildiğini sınar.
+4. **Denetle.** `npm run dogrula` (16. denetim) blok dosyalarının varlığına, sayısına, boyutuna ve açılınca beklenen uzunlukta olduğuna, sınırlara (tek dosya 25 MB, toplam 100 MB), etiket numaralarının tekilliğine, yapı kayıtlarının varlığına, merkezlerin hacmin içinde olduğuna, her etiketin voksel sayısının etiket hacmiyle uyuştuğuna ve kullanılmayan dosya kalmadığına bakar. `sinama/goruntu.test.mjs` organların yönünü (karaciğer hastanın sağında, aorta omurun önünde) ve quizin soru kurabildiğini sınar.
 
 ## Terim ve yapı verisi hattı
 

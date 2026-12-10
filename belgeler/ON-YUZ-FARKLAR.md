@@ -18,7 +18,9 @@
 ## Görüntüleme
 
 - Yalnız elimizdeki açık lisanslı BT ve MR setleri vardır; beyin ve diz MR'ı, etiketsiz normal incelemeler ve kadavra kesit fotoğrafları yoktur (`HEDEF-OZELLIKLER.md`).
-- Görüntü sayfa açılınca değil, "Görüntüyü yükle" düğmesiyle iner (6. faz; telefon ve veri kotası için).
+- EasyAnat'taki "Ayrıntılı" düğmesi (akciğer segmentleri gibi ince etiketler) yoktur; setlerimizde ayrıntılı etiket katmanı yoktur.
+- EasyAnat'ta seçili yapının kutusunda eş adlar ("Also: ...") yazar; bizde eş ad verisi olmadığı için yazmaz. Bizde kutuda "Kartı aç" düğmesi de vardır.
+- Bizde ayrıca Voksel (3B) ve görüntüleme quizi vardır; EasyAnat'ta "Normal exams" ve "Real sections" vardır, bizde yoktur (yukarıdaki madde).
 
 ## Quiz
 

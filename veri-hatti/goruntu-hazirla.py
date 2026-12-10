@@ -6,10 +6,13 @@ segmentations/<sınıf>.nii.gz),
 goruntu-indir.py ile ham/goruntuleme/ altına indirilir. Eşleme: veri-hatti/kurallar/goruntu-etiketleri.json.
 
 Çıktı (site/goruntuleme/<ad>/):
-  hacim.u8.gz   görüntü, 8 bit. BT: HU değerleri parçalı doğrusal bir tabloyla kodlanır (akciğer,
-                yumuşak doku ve kemik aralıkları ayrı çözünürlükte; tablo veri dosyasındadır).
-                MR: sinyal birimsizdir; vücuttaki değerlerin %0,5 ve %99,5 yüzdelikleri 0 ve 255 olur.
-  etiket.u8.gz  etiket hacmi, 8 bit (0 boş; 1.. etiket sırası)
+  blok-NNN.u8.gz  BLOK aksiyel kesitlik bir dilim yığını (sonuncusu daha kısa olabilir): önce
+                  görüntünün, sonra etiketin o kesitleri, z-y-x sırasıyla. Sayfa ilk gösterdiği kesitin
+                  bloğunu önce, öbürlerini arkadan indirir; ilk kesit birkaç yüz KB ile görünür.
+                  Görüntü 8 bittir. BT: HU değerleri parçalı doğrusal bir tabloyla kodlanır (akciğer,
+                  yumuşak doku ve kemik aralıkları ayrı çözünürlükte; tablo veri dosyasındadır).
+                  MR: sinyal birimsizdir; vücuttaki değerlerin %0,5 ve %99,5 yüzdelikleri 0 ve 255 olur.
+                  Etiket 8 bittir (0 boş; 1.. etiket sırası).
 Ayrıca site/veri/goruntuleme.json içindeki o setin kaydı yazılır (öbür setler korunur).
 
 Hacmin eksenleri sayfanın gösterimine göre çevrilir: x hastanın sağından soluna (ekranda hastanın
@@ -37,8 +40,13 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LISANS = ("Görüntüler ve etiketler kaynaklarının lisansıyla (her setin kaynak alanı; LISANSLAR.md). "
           "Etiketlerin yapı kayıtlarına eşlemesi ve dosyanın düzeni: CC BY-SA 4.0.")
 
-# HU -> kod (0-255) parçalı doğrusal tablo: (kod, HU)
-KIRILMA = [(0, -1000), (80, -200), (230, 300), (255, 1800)]
+# HU -> kod (0-255) parçalı doğrusal tablo: (kod, HU). Üç pencere için ayarlı (KARARLAR.md, 316):
+# akciğer (-1000..-200, kod başına 12,5 HU), yumuşak doku (-200..300, 4 HU), kemik (300..1300, 15 HU).
+# Kemik penceresi (merkez 400, genişlik 1800) 1300 HU'da beyaza ulaştığı için üstü kırpılır.
+KIRILMA = [(0, -1000), (64, -200), (189, 300), (255, 1300)]
+
+# Bir blokta kaç aksiyel kesit var
+BLOK = 4
 
 
 def nifti(yol, tip):
@@ -204,12 +212,18 @@ def main():
 
     hedef = os.path.join(KOK, "site/goruntuleme", ad)
     os.makedirs(hedef, exist_ok=True)
-    dosyalar = {}
-    for adi, dizi in (("hacim", mr_kodla(ct, beden) if mr else kodla(ct)), ("etiket", etiket)):
-        yol = os.path.join(hedef, f"{adi}.u8.gz")
+    kod = mr_kodla(ct, beden) if mr else kodla(ct)
+    for eski in os.listdir(hedef):
+        if eski.endswith(".u8.gz"):
+            os.remove(os.path.join(hedef, eski))
+    bloklar = []
+    for i, z0 in enumerate(range(0, nz, BLOK)):
+        z1 = min(nz, z0 + BLOK)
+        yol = os.path.join(hedef, f"blok-{i:03d}.u8.gz")
         with open(yol, "wb") as f:
-            f.write(gzip.compress(dizi.tobytes(), compresslevel=9, mtime=0))
-        dosyalar[adi] = {"dosya": f"{ad}/{adi}.u8.gz", "bayt": os.path.getsize(yol)}
+            f.write(gzip.compress(kod[z0:z1].tobytes() + etiket[z0:z1].tobytes(), compresslevel=9, mtime=0))
+        bloklar.append({"dosya": f"{ad}/blok-{i:03d}.u8.gz", "bayt": os.path.getsize(yol)})
+    dosyalar = {"blok": BLOK, "bloklar": bloklar}
 
     veri_yolu = os.path.join(KOK, "site/veri/goruntuleme.json")
     veri = json.load(open(veri_yolu, encoding="utf-8")) if os.path.exists(veri_yolu) else {"surum": 1, "setler": []}
@@ -231,7 +245,8 @@ def main():
     veri["setler"].sort(key=lambda s: s["ad"])
     with open(veri_yolu, "w", encoding="utf-8") as f:
         f.write(json.dumps(veri, ensure_ascii=False, indent=1) + "\n")
-    print(f"{ad}: {nx}x{ny}x{nz}, {len(kayitlar)} etiket; hacim {dosyalar['hacim']['bayt'] / 1e6:.2f} MB, etiket {dosyalar['etiket']['bayt'] / 1e6:.2f} MB")
+    toplam = sum(b["bayt"] for b in bloklar)
+    print(f"{ad}: {nx}x{ny}x{nz}, {len(kayitlar)} etiket; {len(bloklar)} blok, {toplam / 1e6:.2f} MB, en büyük blok {max(b['bayt'] for b in bloklar) / 1e3:.0f} KB")
     if alinmayan:
         print("Eşlemesi olmayan sınıflar:", ", ".join(alinmayan))
 

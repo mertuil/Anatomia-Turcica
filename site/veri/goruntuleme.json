@@ -27,27 +27,318 @@
      -1000
     ],
     [
-     80,
+     64,
      -200
     ],
     [
-     230,
+     189,
      300
     ],
     [
      255,
-     1800
+     1300
     ]
    ],
    "dosyalar": {
-    "hacim": {
-     "dosya": "bt-karin-pelvis/hacim.u8.gz",
-     "bayt": 16013395
-    },
-    "etiket": {
-     "dosya": "bt-karin-pelvis/etiket.u8.gz",
-     "bayt": 424134
-    }
+    "blok": 4,
+    "bloklar": [
+     {
+      "dosya": "bt-karin-pelvis/blok-000.u8.gz",
+      "bayt": 209987
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-001.u8.gz",
+      "bayt": 209170
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-002.u8.gz",
+      "bayt": 208563
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-003.u8.gz",
+      "bayt": 210510
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-004.u8.gz",
+      "bayt": 214524
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-005.u8.gz",
+      "bayt": 217631
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-006.u8.gz",
+      "bayt": 218642
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-007.u8.gz",
+      "bayt": 220152
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-008.u8.gz",
+      "bayt": 222728
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-009.u8.gz",
+      "bayt": 224422
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-010.u8.gz",
+      "bayt": 225197
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-011.u8.gz",
+      "bayt": 227444
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-012.u8.gz",
+      "bayt": 228283
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-013.u8.gz",
+      "bayt": 229800
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-014.u8.gz",
+      "bayt": 229771
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-015.u8.gz",
+      "bayt": 229497
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-016.u8.gz",
+      "bayt": 228072
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-017.u8.gz",
+      "bayt": 227817
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-018.u8.gz",
+      "bayt": 226939
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-019.u8.gz",
+      "bayt": 226148
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-020.u8.gz",
+      "bayt": 227169
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-021.u8.gz",
+      "bayt": 226682
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-022.u8.gz",
+      "bayt": 226605
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-023.u8.gz",
+      "bayt": 226442
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-024.u8.gz",
+      "bayt": 227020
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-025.u8.gz",
+      "bayt": 226258
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-026.u8.gz",
+      "bayt": 225673
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-027.u8.gz",
+      "bayt": 225611
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-028.u8.gz",
+      "bayt": 223840
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-029.u8.gz",
+      "bayt": 221946
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-030.u8.gz",
+      "bayt": 220653
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-031.u8.gz",
+      "bayt": 218719
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-032.u8.gz",
+      "bayt": 217851
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-033.u8.gz",
+      "bayt": 217197
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-034.u8.gz",
+      "bayt": 216966
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-035.u8.gz",
+      "bayt": 218312
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-036.u8.gz",
+      "bayt": 219560
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-037.u8.gz",
+      "bayt": 219956
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-038.u8.gz",
+      "bayt": 217996
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-039.u8.gz",
+      "bayt": 217396
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-040.u8.gz",
+      "bayt": 216881
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-041.u8.gz",
+      "bayt": 217124
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-042.u8.gz",
+      "bayt": 217674
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-043.u8.gz",
+      "bayt": 217390
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-044.u8.gz",
+      "bayt": 216047
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-045.u8.gz",
+      "bayt": 214342
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-046.u8.gz",
+      "bayt": 212922
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-047.u8.gz",
+      "bayt": 210965
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-048.u8.gz",
+      "bayt": 208728
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-049.u8.gz",
+      "bayt": 207919
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-050.u8.gz",
+      "bayt": 208128
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-051.u8.gz",
+      "bayt": 208226
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-052.u8.gz",
+      "bayt": 206804
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-053.u8.gz",
+      "bayt": 207143
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-054.u8.gz",
+      "bayt": 207426
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-055.u8.gz",
+      "bayt": 207294
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-056.u8.gz",
+      "bayt": 206614
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-057.u8.gz",
+      "bayt": 206271
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-058.u8.gz",
+      "bayt": 206682
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-059.u8.gz",
+      "bayt": 206929
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-060.u8.gz",
+      "bayt": 208426
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-061.u8.gz",
+      "bayt": 208138
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-062.u8.gz",
+      "bayt": 206796
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-063.u8.gz",
+      "bayt": 206298
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-064.u8.gz",
+      "bayt": 204854
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-065.u8.gz",
+      "bayt": 204822
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-066.u8.gz",
+      "bayt": 204400
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-067.u8.gz",
+      "bayt": 204768
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-068.u8.gz",
+      "bayt": 204434
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-069.u8.gz",
+      "bayt": 203599
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-070.u8.gz",
+      "bayt": 203191
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-071.u8.gz",
+      "bayt": 202992
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-072.u8.gz",
+      "bayt": 204393
+     },
+     {
+      "dosya": "bt-karin-pelvis/blok-073.u8.gz",
+      "bayt": 52892
+     }
+    ]
    },
    "kaynak": {
     "ad": {
@@ -1576,14 +1867,521 @@
    ],
    "egim": 2.8,
    "dosyalar": {
-    "hacim": {
-     "dosya": "mr-bel-omurgasi/hacim.u8.gz",
-     "bayt": 1373761
-    },
-    "etiket": {
-     "dosya": "mr-bel-omurgasi/etiket.u8.gz",
-     "bayt": 27756
-    }
+    "blok": 4,
+    "bloklar": [
+     {
+      "dosya": "mr-bel-omurgasi/blok-000.u8.gz",
+      "bayt": 4457
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-001.u8.gz",
+      "bayt": 6942
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-002.u8.gz",
+      "bayt": 7957
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-003.u8.gz",
+      "bayt": 8152
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-004.u8.gz",
+      "bayt": 8326
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-005.u8.gz",
+      "bayt": 8567
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-006.u8.gz",
+      "bayt": 8711
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-007.u8.gz",
+      "bayt": 8921
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-008.u8.gz",
+      "bayt": 8862
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-009.u8.gz",
+      "bayt": 8891
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-010.u8.gz",
+      "bayt": 8886
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-011.u8.gz",
+      "bayt": 9135
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-012.u8.gz",
+      "bayt": 9352
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-013.u8.gz",
+      "bayt": 9534
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-014.u8.gz",
+      "bayt": 9938
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-015.u8.gz",
+      "bayt": 9973
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-016.u8.gz",
+      "bayt": 10008
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-017.u8.gz",
+      "bayt": 10079
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-018.u8.gz",
+      "bayt": 10048
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-019.u8.gz",
+      "bayt": 10038
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-020.u8.gz",
+      "bayt": 10240
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-021.u8.gz",
+      "bayt": 10514
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-022.u8.gz",
+      "bayt": 10316
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-023.u8.gz",
+      "bayt": 10354
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-024.u8.gz",
+      "bayt": 10447
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-025.u8.gz",
+      "bayt": 10573
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-026.u8.gz",
+      "bayt": 10542
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-027.u8.gz",
+      "bayt": 10745
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-028.u8.gz",
+      "bayt": 10786
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-029.u8.gz",
+      "bayt": 10949
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-030.u8.gz",
+      "bayt": 10960
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-031.u8.gz",
+      "bayt": 10937
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-032.u8.gz",
+      "bayt": 10999
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-033.u8.gz",
+      "bayt": 10826
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-034.u8.gz",
+      "bayt": 10696
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-035.u8.gz",
+      "bayt": 10503
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-036.u8.gz",
+      "bayt": 10389
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-037.u8.gz",
+      "bayt": 10603
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-038.u8.gz",
+      "bayt": 10507
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-039.u8.gz",
+      "bayt": 10581
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-040.u8.gz",
+      "bayt": 10308
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-041.u8.gz",
+      "bayt": 10439
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-042.u8.gz",
+      "bayt": 10576
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-043.u8.gz",
+      "bayt": 10614
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-044.u8.gz",
+      "bayt": 10609
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-045.u8.gz",
+      "bayt": 10647
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-046.u8.gz",
+      "bayt": 10736
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-047.u8.gz",
+      "bayt": 10896
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-048.u8.gz",
+      "bayt": 11037
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-049.u8.gz",
+      "bayt": 11023
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-050.u8.gz",
+      "bayt": 10967
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-051.u8.gz",
+      "bayt": 10605
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-052.u8.gz",
+      "bayt": 10018
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-053.u8.gz",
+      "bayt": 9899
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-054.u8.gz",
+      "bayt": 9791
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-055.u8.gz",
+      "bayt": 9476
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-056.u8.gz",
+      "bayt": 9739
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-057.u8.gz",
+      "bayt": 10176
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-058.u8.gz",
+      "bayt": 10240
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-059.u8.gz",
+      "bayt": 10205
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-060.u8.gz",
+      "bayt": 10237
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-061.u8.gz",
+      "bayt": 10257
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-062.u8.gz",
+      "bayt": 10372
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-063.u8.gz",
+      "bayt": 10328
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-064.u8.gz",
+      "bayt": 10438
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-065.u8.gz",
+      "bayt": 10404
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-066.u8.gz",
+      "bayt": 10380
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-067.u8.gz",
+      "bayt": 10227
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-068.u8.gz",
+      "bayt": 9443
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-069.u8.gz",
+      "bayt": 9390
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-070.u8.gz",
+      "bayt": 9421
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-071.u8.gz",
+      "bayt": 9376
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-072.u8.gz",
+      "bayt": 9601
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-073.u8.gz",
+      "bayt": 10097
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-074.u8.gz",
+      "bayt": 10337
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-075.u8.gz",
+      "bayt": 10641
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-076.u8.gz",
+      "bayt": 10759
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-077.u8.gz",
+      "bayt": 10923
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-078.u8.gz",
+      "bayt": 11230
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-079.u8.gz",
+      "bayt": 11420
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-080.u8.gz",
+      "bayt": 11593
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-081.u8.gz",
+      "bayt": 11550
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-082.u8.gz",
+      "bayt": 11532
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-083.u8.gz",
+      "bayt": 11480
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-084.u8.gz",
+      "bayt": 11426
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-085.u8.gz",
+      "bayt": 11295
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-086.u8.gz",
+      "bayt": 11388
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-087.u8.gz",
+      "bayt": 11535
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-088.u8.gz",
+      "bayt": 11754
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-089.u8.gz",
+      "bayt": 12260
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-090.u8.gz",
+      "bayt": 12553
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-091.u8.gz",
+      "bayt": 12540
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-092.u8.gz",
+      "bayt": 12659
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-093.u8.gz",
+      "bayt": 12712
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-094.u8.gz",
+      "bayt": 12944
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-095.u8.gz",
+      "bayt": 12964
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-096.u8.gz",
+      "bayt": 13133
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-097.u8.gz",
+      "bayt": 13147
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-098.u8.gz",
+      "bayt": 13249
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-099.u8.gz",
+      "bayt": 13297
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-100.u8.gz",
+      "bayt": 13349
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-101.u8.gz",
+      "bayt": 13545
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-102.u8.gz",
+      "bayt": 13550
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-103.u8.gz",
+      "bayt": 13722
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-104.u8.gz",
+      "bayt": 13793
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-105.u8.gz",
+      "bayt": 13909
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-106.u8.gz",
+      "bayt": 14033
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-107.u8.gz",
+      "bayt": 13990
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-108.u8.gz",
+      "bayt": 13985
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-109.u8.gz",
+      "bayt": 13881
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-110.u8.gz",
+      "bayt": 14051
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-111.u8.gz",
+      "bayt": 14257
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-112.u8.gz",
+      "bayt": 14509
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-113.u8.gz",
+      "bayt": 14650
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-114.u8.gz",
+      "bayt": 14666
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-115.u8.gz",
+      "bayt": 14517
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-116.u8.gz",
+      "bayt": 14501
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-117.u8.gz",
+      "bayt": 14272
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-118.u8.gz",
+      "bayt": 14286
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-119.u8.gz",
+      "bayt": 14238
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-120.u8.gz",
+      "bayt": 14155
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-121.u8.gz",
+      "bayt": 14058
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-122.u8.gz",
+      "bayt": 13908
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-123.u8.gz",
+      "bayt": 13810
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-124.u8.gz",
+      "bayt": 13719
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-125.u8.gz",
+      "bayt": 13391
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-126.u8.gz",
+      "bayt": 11653
+     },
+     {
+      "dosya": "mr-bel-omurgasi/blok-127.u8.gz",
+      "bayt": 8021
+     }
+    ]
    },
    "kaynak": {
     "ad": {
@@ -1834,14 +2632,329 @@
     ]
    ],
    "dosyalar": {
-    "hacim": {
-     "dosya": "mr-karin/hacim.u8.gz",
-     "bayt": 8164670
-    },
-    "etiket": {
-     "dosya": "mr-karin/etiket.u8.gz",
-     "bayt": 287304
-    }
+    "blok": 4,
+    "bloklar": [
+     {
+      "dosya": "mr-karin/blok-000.u8.gz",
+      "bayt": 32536
+     },
+     {
+      "dosya": "mr-karin/blok-001.u8.gz",
+      "bayt": 48697
+     },
+     {
+      "dosya": "mr-karin/blok-002.u8.gz",
+      "bayt": 55019
+     },
+     {
+      "dosya": "mr-karin/blok-003.u8.gz",
+      "bayt": 60019
+     },
+     {
+      "dosya": "mr-karin/blok-004.u8.gz",
+      "bayt": 63783
+     },
+     {
+      "dosya": "mr-karin/blok-005.u8.gz",
+      "bayt": 66840
+     },
+     {
+      "dosya": "mr-karin/blok-006.u8.gz",
+      "bayt": 68888
+     },
+     {
+      "dosya": "mr-karin/blok-007.u8.gz",
+      "bayt": 70891
+     },
+     {
+      "dosya": "mr-karin/blok-008.u8.gz",
+      "bayt": 72851
+     },
+     {
+      "dosya": "mr-karin/blok-009.u8.gz",
+      "bayt": 75665
+     },
+     {
+      "dosya": "mr-karin/blok-010.u8.gz",
+      "bayt": 77937
+     },
+     {
+      "dosya": "mr-karin/blok-011.u8.gz",
+      "bayt": 79609
+     },
+     {
+      "dosya": "mr-karin/blok-012.u8.gz",
+      "bayt": 81909
+     },
+     {
+      "dosya": "mr-karin/blok-013.u8.gz",
+      "bayt": 83632
+     },
+     {
+      "dosya": "mr-karin/blok-014.u8.gz",
+      "bayt": 85713
+     },
+     {
+      "dosya": "mr-karin/blok-015.u8.gz",
+      "bayt": 86413
+     },
+     {
+      "dosya": "mr-karin/blok-016.u8.gz",
+      "bayt": 88396
+     },
+     {
+      "dosya": "mr-karin/blok-017.u8.gz",
+      "bayt": 89691
+     },
+     {
+      "dosya": "mr-karin/blok-018.u8.gz",
+      "bayt": 91823
+     },
+     {
+      "dosya": "mr-karin/blok-019.u8.gz",
+      "bayt": 92055
+     },
+     {
+      "dosya": "mr-karin/blok-020.u8.gz",
+      "bayt": 92011
+     },
+     {
+      "dosya": "mr-karin/blok-021.u8.gz",
+      "bayt": 90878
+     },
+     {
+      "dosya": "mr-karin/blok-022.u8.gz",
+      "bayt": 89981
+     },
+     {
+      "dosya": "mr-karin/blok-023.u8.gz",
+      "bayt": 91414
+     },
+     {
+      "dosya": "mr-karin/blok-024.u8.gz",
+      "bayt": 91679
+     },
+     {
+      "dosya": "mr-karin/blok-025.u8.gz",
+      "bayt": 91097
+     },
+     {
+      "dosya": "mr-karin/blok-026.u8.gz",
+      "bayt": 89575
+     },
+     {
+      "dosya": "mr-karin/blok-027.u8.gz",
+      "bayt": 93213
+     },
+     {
+      "dosya": "mr-karin/blok-028.u8.gz",
+      "bayt": 100871
+     },
+     {
+      "dosya": "mr-karin/blok-029.u8.gz",
+      "bayt": 107908
+     },
+     {
+      "dosya": "mr-karin/blok-030.u8.gz",
+      "bayt": 113082
+     },
+     {
+      "dosya": "mr-karin/blok-031.u8.gz",
+      "bayt": 117994
+     },
+     {
+      "dosya": "mr-karin/blok-032.u8.gz",
+      "bayt": 120612
+     },
+     {
+      "dosya": "mr-karin/blok-033.u8.gz",
+      "bayt": 119867
+     },
+     {
+      "dosya": "mr-karin/blok-034.u8.gz",
+      "bayt": 120554
+     },
+     {
+      "dosya": "mr-karin/blok-035.u8.gz",
+      "bayt": 122288
+     },
+     {
+      "dosya": "mr-karin/blok-036.u8.gz",
+      "bayt": 124487
+     },
+     {
+      "dosya": "mr-karin/blok-037.u8.gz",
+      "bayt": 125398
+     },
+     {
+      "dosya": "mr-karin/blok-038.u8.gz",
+      "bayt": 127989
+     },
+     {
+      "dosya": "mr-karin/blok-039.u8.gz",
+      "bayt": 129613
+     },
+     {
+      "dosya": "mr-karin/blok-040.u8.gz",
+      "bayt": 132003
+     },
+     {
+      "dosya": "mr-karin/blok-041.u8.gz",
+      "bayt": 133599
+     },
+     {
+      "dosya": "mr-karin/blok-042.u8.gz",
+      "bayt": 134844
+     },
+     {
+      "dosya": "mr-karin/blok-043.u8.gz",
+      "bayt": 134830
+     },
+     {
+      "dosya": "mr-karin/blok-044.u8.gz",
+      "bayt": 134958
+     },
+     {
+      "dosya": "mr-karin/blok-045.u8.gz",
+      "bayt": 134979
+     },
+     {
+      "dosya": "mr-karin/blok-046.u8.gz",
+      "bayt": 134332
+     },
+     {
+      "dosya": "mr-karin/blok-047.u8.gz",
+      "bayt": 133026
+     },
+     {
+      "dosya": "mr-karin/blok-048.u8.gz",
+      "bayt": 131633
+     },
+     {
+      "dosya": "mr-karin/blok-049.u8.gz",
+      "bayt": 131217
+     },
+     {
+      "dosya": "mr-karin/blok-050.u8.gz",
+      "bayt": 131724
+     },
+     {
+      "dosya": "mr-karin/blok-051.u8.gz",
+      "bayt": 131714
+     },
+     {
+      "dosya": "mr-karin/blok-052.u8.gz",
+      "bayt": 131560
+     },
+     {
+      "dosya": "mr-karin/blok-053.u8.gz",
+      "bayt": 131594
+     },
+     {
+      "dosya": "mr-karin/blok-054.u8.gz",
+      "bayt": 130784
+     },
+     {
+      "dosya": "mr-karin/blok-055.u8.gz",
+      "bayt": 129888
+     },
+     {
+      "dosya": "mr-karin/blok-056.u8.gz",
+      "bayt": 130096
+     },
+     {
+      "dosya": "mr-karin/blok-057.u8.gz",
+      "bayt": 129054
+     },
+     {
+      "dosya": "mr-karin/blok-058.u8.gz",
+      "bayt": 128714
+     },
+     {
+      "dosya": "mr-karin/blok-059.u8.gz",
+      "bayt": 128842
+     },
+     {
+      "dosya": "mr-karin/blok-060.u8.gz",
+      "bayt": 129330
+     },
+     {
+      "dosya": "mr-karin/blok-061.u8.gz",
+      "bayt": 129210
+     },
+     {
+      "dosya": "mr-karin/blok-062.u8.gz",
+      "bayt": 128589
+     },
+     {
+      "dosya": "mr-karin/blok-063.u8.gz",
+      "bayt": 128157
+     },
+     {
+      "dosya": "mr-karin/blok-064.u8.gz",
+      "bayt": 127297
+     },
+     {
+      "dosya": "mr-karin/blok-065.u8.gz",
+      "bayt": 126467
+     },
+     {
+      "dosya": "mr-karin/blok-066.u8.gz",
+      "bayt": 126353
+     },
+     {
+      "dosya": "mr-karin/blok-067.u8.gz",
+      "bayt": 124829
+     },
+     {
+      "dosya": "mr-karin/blok-068.u8.gz",
+      "bayt": 123484
+     },
+     {
+      "dosya": "mr-karin/blok-069.u8.gz",
+      "bayt": 120877
+     },
+     {
+      "dosya": "mr-karin/blok-070.u8.gz",
+      "bayt": 117196
+     },
+     {
+      "dosya": "mr-karin/blok-071.u8.gz",
+      "bayt": 114166
+     },
+     {
+      "dosya": "mr-karin/blok-072.u8.gz",
+      "bayt": 110778
+     },
+     {
+      "dosya": "mr-karin/blok-073.u8.gz",
+      "bayt": 108102
+     },
+     {
+      "dosya": "mr-karin/blok-074.u8.gz",
+      "bayt": 105398
+     },
+     {
+      "dosya": "mr-karin/blok-075.u8.gz",
+      "bayt": 101447
+     },
+     {
+      "dosya": "mr-karin/blok-076.u8.gz",
+      "bayt": 94926
+     },
+     {
+      "dosya": "mr-karin/blok-077.u8.gz",
+      "bayt": 85968
+     },
+     {
+      "dosya": "mr-karin/blok-078.u8.gz",
+      "bayt": 74607
+     },
+     {
+      "dosya": "mr-karin/blok-079.u8.gz",
+      "bayt": 50238
+     }
+    ]
    },
    "kaynak": {
     "ad": {

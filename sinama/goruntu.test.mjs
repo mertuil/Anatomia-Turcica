@@ -6,7 +6,7 @@ import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
 import { adresCoz, adresKur } from '../site/js/adres.js';
 import {
-  dilimAl, dilimBoya, dilimEtiketleri, duzlemOlcusu, griTablosu, huTablosu, merkezDilimi, quizSorulari, rgb, sorulabilir, tohumlu, uygunDuzlemler, voksel, yapiEtiketleri,
+  blokSirasi, blokYerlestir, bloklar, dilimAl, dilimBoya, dilimEtiketleri, enGenisDilim, duzlemOlcusu, griTablosu, huTablosu, merkezDilimi, quizSorulari, rgb, sorulabilir, tohumlu, uygunDuzlemler, voksel, yapiEtiketleri,
 } from '../site/js/goruntu.js';
 import { GORUNTU_METINLERI } from '../site/js/goruntu-dil.js';
 
@@ -92,13 +92,15 @@ test('görüntüleme metinlerinin iki dilde aynı anahtarları var ve kodda kull
   const kod = ['goruntu-arayuz.js', 'goruntu-voksel.js'].map((d) => readFileSync(new URL(`site/js/${d}`, kok), 'utf8')).join('\n');
   const kullanilan = new Set([...kod.matchAll(/\bm\('([a-zA-Z]+)'/g)].map((x) => x[1]));
   for (const k of kullanilan) assert.ok(k in GORUNTU_METINLERI.tr, `tanımsız anahtar: ${k}`);
-  for (const p of ['yumusak', 'akciger', 'kemik', 'karaciger', 'aksiyel', 'koronal', 'sagital', 'gezin', 'quiz', 'sag', 'sol']) assert.ok(p in GORUNTU_METINLERI.tr, p);
+  for (const p of ['yumusak', 'akciger', 'kemik', 'aksiyel', 'koronal', 'sagital', 'gezin', 'quiz', 'sag', 'sol']) assert.ok(p in GORUNTU_METINLERI.tr, p);
 });
 
 test('veri: her setin etiket hacmi ve etiketleri tutarlı; quiz on soru kurabilir', () => {
   for (const set of dosya.setler) {
-    const etiket = gunzipSync(readFileSync(new URL(`site/goruntuleme/${set.dosyalar.etiket.dosya}`, kok)));
     const [nx, ny, nz] = set.boyut;
+    const kod = new Uint8Array(nx * ny * nz);
+    const etiket = new Uint8Array(nx * ny * nz);
+    for (const b of bloklar(set)) blokYerlestir(gunzipSync(readFileSync(new URL(`site/goruntuleme/${b.dosya}`, kok))), set, b, kod, etiket);
     assert.equal(etiket.length, nx * ny * nz);
     const sayim = new Uint32Array(256);
     for (const x of etiket) sayim[x]++;
@@ -172,4 +174,52 @@ test('veri: omurilik etiketi yaklaşık ve Cauda equina\'yı da kapsar; tek tek 
       assert.doesNotMatch(set.kaynak[alan].en, /[ğışçöüĞİŞÇÖÜ]| ve ark\.|sürüm|inceleme/, `${set.ad}: kaynak.${alan}.en Türkçe kalmış`);
     }
   }
+});
+
+test('blok sırası ilk bloktan başlar, iki yana yayılır ve her bloğu bir kez verir', () => {
+  assert.deepEqual(blokSirasi(5, 2), [2, 3, 1, 4, 0]);
+  assert.deepEqual(blokSirasi(4, 0), [0, 1, 2, 3]);
+  assert.deepEqual(blokSirasi(4, 3), [3, 2, 1, 0]);
+  assert.deepEqual(blokSirasi(1, 0), [0]);
+});
+
+test('bloklar hacmi kesit sırasıyla örter; son blok kısa olabilir', () => {
+  const set = { boyut: /** @type {[number, number, number]} */ ([2, 2, 5]), dosyalar: { blok: 2, bloklar: [{ dosya: 'a', bayt: 1 }, { dosya: 'b', bayt: 1 }, { dosya: 'c', bayt: 1 }] } };
+  const b = bloklar(set);
+  assert.deepEqual(b.map((x) => [x.z0, x.z1]), [[0, 2], [2, 4], [4, 5]]);
+  const kod = new Uint8Array(20);
+  const etiket = new Uint8Array(20);
+  blokYerlestir(Uint8Array.from([1, 1, 1, 1, 9, 9, 9, 9]), set, b[2], kod, etiket);
+  assert.deepEqual([...kod.subarray(16)], [1, 1, 1, 1]);
+  assert.deepEqual([...etiket.subarray(16)], [9, 9, 9, 9]);
+  assert.equal(kod[15], 0);
+  assert.throws(() => blokYerlestir(new Uint8Array(3), set, b[0], kod, etiket));
+});
+
+test('renkler kapalıyken seçili yapı sarıya boyanır, üzerine gelinenin sınırı beyaz çizilir', () => {
+  const en = 5;
+  const boy = 5;
+  const kod = new Uint8Array(25).fill(100);
+  const etiket = new Uint8Array(25);
+  for (const i of [6, 7, 8, 11, 12, 13, 16, 17, 18]) etiket[i] = 1;
+  etiket[0] = 2;
+  const gri = new Uint8Array(256).map((_, i) => i);
+  const renkler = [null, /** @type {[number, number, number]} */ ([255, 0, 0]), /** @type {[number, number, number]} */ ([0, 255, 0])];
+  const cikti = new Uint8ClampedArray(100);
+  dilimBoya({ kod, etiket, en, boy, gri, renkler, saydamlik: 0, secili: 1, uzerinde: 2 }, cikti);
+  assert.deepEqual([...cikti.slice(6 * 4, 6 * 4 + 3)], [255, 210, 63]); // seçilinin sınırı sarı
+  assert.ok(cikti[12 * 4 + 2] < 100 && cikti[12 * 4] > 100); // iç piksel sarıya çalar
+  assert.deepEqual([...cikti.slice(0, 3)], [255, 255, 255]); // üzerine gelinenin sınırı beyaz
+  assert.deepEqual([...cikti.slice(24 * 4, 24 * 4 + 3)], [100, 100, 100]); // etiketsiz piksel gri
+});
+
+test('en geniş dilim yapının en çok piksel kapladığı kesittir', () => {
+  // 3x3x3 hacim: etiket 1 z=0'da 1, z=1'de 4, z=2'de 2 piksel
+  const h = new Uint8Array(27);
+  h[0] = 1;
+  for (const i of [9, 10, 12, 13]) h[i] = 1;
+  for (const i of [18, 19]) h[i] = 1;
+  const e = /** @type {any} */ ({ no: 1, merkez: [0, 0, 2], kutu: [0, 0, 0, 2, 2, 2] });
+  assert.equal(enGenisDilim(h, [3, 3, 3], 'aksiyel', e), 1);
+  assert.equal(enGenisDilim(h, [3, 3, 3], 'sagital', e), 0);
 });

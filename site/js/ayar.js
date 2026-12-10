@@ -74,8 +74,8 @@ export const AYAR = Object.freeze({
   /**
    * Görüntüleme (6. faz): setlerin listesi ve etiketleri (veri) ile hacim dosyalarının klasörü
    * (taban). Liste ilk kart açılınca (kartlardaki "Kesit görüntüsü" bağlantısı için) ya da ekran
-   * ilk açılınca iner; hacimler ekranda "Görüntüyü yükle" denince ya da karttan gelinince iner
-   * (belgeler/KARARLAR.md, 229 ve 274).
+   * ilk açılınca iner; hacim blokları ekran açılınca, gösterilen kesitinki önce olmak üzere iner
+   * (belgeler/KARARLAR.md, 229, 274 ve 316).
    */
   goruntu: Object.freeze({ veri: 'goruntuleme.json', taban: 'goruntuleme/' }),
   /** Quiz yolunun dosyası (site/veri/ altında; quize ilk girilince iner). */

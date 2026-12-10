@@ -94,7 +94,7 @@ gh api -X PUT repos/mertuil/Anatomia-Turcica/pages -F https_enforced=true
 
 - GitHub Pages: yayınlanan site en çok 1 GB olabilir; ayda 100 GB'lık esnek bir bant genişliği sınırı vardır. Yayın kopyası bugün 58 MB'tır (109 dosya); ilk açılışta 3,12 MB iner.
 - GitHub 100 MiB'den büyük dosyayı kabul etmez.
-- Bütçe önerisi: tek bir model dosyası 10 MB'ı, bir fazın yayına eklediği toplam 50 MB'ı geçmesin. Görüntüleme fazındaki veriler (BT, MR) bu bütçeye sığmayacağı için ayrı bir sunucuda tutulabilir; varlıkların taban adresi bu yüzden tek yerden ayarlanır. Görüntüleme setleri (üç set, 26,3 MB) şimdilik depoda durur; `npm run dogrula` görüntüleme dosyalarında tek dosyayı 25 MB, toplamı 100 MB ile sınırlar (`KARARLAR.md`, 229; açık karar 59).
+- Bütçe önerisi: tek bir model dosyası 10 MB'ı, bir fazın yayına eklediği toplam 50 MB'ı geçmesin. Görüntüleme fazındaki veriler (BT, MR) bu bütçeye sığmayacağı için ayrı bir sunucuda tutulabilir; varlıkların taban adresi bu yüzden tek yerden ayarlanır. Görüntüleme setleri (üç set, 25,7 MB; 282 blok dosyası, 316) şimdilik depoda durur; `npm run dogrula` görüntüleme dosyalarında tek dosyayı 25 MB, toplamı 100 MB ile sınırlar (`KARARLAR.md`, 229; açık karar 59).
 
 ## Sitedeki araç kartı
 

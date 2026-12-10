@@ -40,14 +40,13 @@
     ]
    ],
    "dosyalar": {
-    "hacim": {
-     "dosya": "bt-karin-pelvis/hacim.u8.gz",
-     "bayt": 16013395
-    },
-    "etiket": {
-     "dosya": "bt-karin-pelvis/etiket.u8.gz",
-     "bayt": 424134
-    }
+    "blok": 4,
+    "bloklar": [
+     {
+      "dosya": "bt-karin-pelvis/blok-000.u8.gz",
+      "bayt": 400000
+     }
+    ]
    },
    "kaynak": {
     "ad": { "tr": "TotalSegmentator veri seti, sürüm 2.0.1 (inceleme s0108)", "en": "TotalSegmentator dataset, version 2.0.1 (study s0108)" },
