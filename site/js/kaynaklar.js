@@ -28,11 +28,14 @@ const ADRES_CC_BY = 'https://creativecommons.org/licenses/by/4.0/';
 // Görüntüleme setlerinin kaynağı (LISANSLAR.md 6. bölüm; belgeler/KARARLAR.md 227).
 const ATIF_TOTALSEG = 'Wasserthal J, Breit HC, Meyer MT, Pradella M, Hinck D, Sauter AW, Heye T, Boll DT, Cyriac J, Yang S, Bach M, Segeroth M. TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images. Radiology: Artificial Intelligence 2023;5(5):e230024. doi:10.1148/ryai.230024. Dataset: TotalSegmentator v2.0.1, doi:10.5281/zenodo.10047292. CC BY 4.0';
 const ATIF_TOTALSEG_MR = "Akinci D'Antonoli T, Berger LK, Indrakanti AK, Vishwanathan N, Weiss J, Jung M, Berkarda Z, Rau A, Reisert M, Küstner T, Walter A, Merkle EM, Boll DT, Breit HC, Nicoli AP, Segeroth M, Cyriac J, Yang S, Wasserthal J. TotalSegmentator MRI: Robust Sequence-independent Segmentation of Multiple Anatomic Structures in MRI. Radiology 2025;314(2):e241613. doi:10.1148/radiol.241613. Dataset: TotalSegmentator MRI v3.0.0, doi:10.5281/zenodo.22688334. CC BY 4.0";
+const ATIF_OAIZIB_CM = 'Yao Y, Zhong J, Zhang L, Khan S, Chen W. CartiMorph: A framework for automated knee articular cartilage morphometrics. Medical Image Analysis 2024;91:103035. doi:10.1016/j.media.2023.103035. Dataset: OAIZIB-CM v1.0, doi:10.5281/zenodo.14934086. CC BY-NC 4.0';
+const ATIF_OAI_ZIB = 'Ambellan F, Tack A, Ehlke M, Zachow S. Automated segmentation of knee bone and cartilage combining statistical shape knowledge and convolutional neural networks: Data from the Osteoarthritis Initiative. Medical Image Analysis 2019;52:109-118. doi:10.1016/j.media.2018.11.009. Dataset: OAI-ZIB, doi:10.12752/4.ATEZ.1.0. CC BY 4.0';
 const ATIF_TA2 = 'FIPAT. Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca. Federative International Programme for Anatomical Terminology, 2019.';
 const ATIF_ATLAS = 'Baş-Boyun Anatomi Atlası, Mert Ocak, CC BY-SA 4.0, atlas.mertocak.com, doi:10.5281/zenodo.23773573';
 const ATIF_KOD = 'Anatomia Turcica, Mert Ocak, CC BY-SA 4.0';
 
 const ADRES_CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
+const ADRES_CC_BY_NC = 'https://creativecommons.org/licenses/by-nc/4.0/';
 const ADRES_Z_ANATOMY = 'https://github.com/Z-Anatomy/Models-of-human-anatomy';
 const ADRES_DEPO = 'https://github.com/mertuil/Anatomia-Turcica';
 
@@ -81,6 +84,7 @@ const METIN = {
     giris: 'Anatomia Turcica, lisansları farklı parçalardan oluşur. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; başka kaynaklardan türetilen dosyalar o kaynakların lisansını taşır.',
     modelBaslik: '3B modeller',
     goruntuBaslik: 'Görüntüleme',
+    goruntuDiz: ['Diz MR seti OAIZIB-CM veri setinden tek bir dizdir (oaizib_416). Lisansı ticari olmayan kullanımla sınırlıdır; bu yüzden dosyaları ayrı bir klasörde (', 'goruntuleme/mr-diz-nc/', ') ', ' lisansıyla durur. Görüntüler Osteoarthritis Initiative (OAI) verisinden türetilmiştir; OAI, NIMH Data Archive (NDA) bünyesinde bir veri deposudur (National Institute of Mental Health ve NIAMS). Burada gösterilenler NIH\'in ya da veriyi toplayanların görüşünü yansıtmaz ve onların onayı anlamına gelmez. İstenen atıflar:'],
     goruntu: ['Görüntüleme ekranındaki kesit görüntüleri ve etiketleri herkese açık araştırma verisinden alınmıştır. Karın ve pelvis BT seti TotalSegmentator veri setinden, bel omurgası ve karın MR setleri TotalSegmentator MRI veri setinden birer incelemedir. Görüntü dosyaları (', 'goruntuleme/', ') ', ' lisansıyla, aşağıdaki atıflarla paylaşılır. Değişiklikler: görüntü 8 bite kodlandı, vücut dışındaki hava kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi. Eşleme ve setlerin listesi (', 'veri/goruntuleme.json', ') CC BY-SA 4.0 ile paylaşılır. Voksel sekmesindeki 3B görünüm yeni bir veri değildir: sayfa onu bu setlerin etiketlerinden tarayıcıda çizer; görüntü setin lisansını ve atfını taşır.'],
     atlasBaslik: 'Baş-Boyun Anatomi Atlası',
     atlas: ['Baş ve boyun yapılarının bir kısmının kart metinleri Baş-Boyun Anatomi Atlası\'ndan alınmıştır. Bu kartlar ve onlara eklenen bilgiler ayrı bir veri dosyasında (', 'veri/atlas-kartlari.json', ') ', ' lisansıyla, şu atıfla paylaşılır:'],
@@ -143,6 +147,7 @@ const METIN = {
     giris: 'Anatomia Turcica is made of parts under different licences. The platform\'s own content is protected and its code is shared under CC BY-SA 4.0; files derived from other sources carry the licences of those sources.',
     modelBaslik: '3D models',
     goruntuBaslik: 'Imaging',
+    goruntuDiz: ['The knee MRI set is a single knee from the OAIZIB-CM dataset (oaizib_416). Its licence is limited to non-commercial use, so its files are kept in a separate folder (', 'goruntuleme/mr-diz-nc/', ') under ', '. The images are derived from data of the Osteoarthritis Initiative (OAI), a data repository housed within the NIMH Data Archive (NDA) (National Institute of Mental Health and NIAMS). What is shown here does not reflect the views of the NIH or of the data collectors and does not imply their endorsement. Required citations:'],
     goruntu: ['The cross-sectional images and labels on the imaging screen are taken from publicly available research data. The abdomen and pelvis CT set is one study from the TotalSegmentator dataset; the lumbar spine and abdomen MRI sets are one study each from the TotalSegmentator MRI dataset. The image files (', 'goruntuleme/', ') are shared under ', ' with the attributions below. Changes: the image was encoded to 8 bits, the air outside the body was cropped and the axes were reoriented; the classes were mapped to this platform\'s structure records and merged into one label volume. The mapping and the list of sets (', 'veri/goruntuleme.json', ') are shared under CC BY-SA 4.0. The 3D view on the voxel tab is not new data: the page draws it in the browser from the labels of these sets, and the image carries the licence and attribution of its set.'],
     atlasBaslik: 'Head and Neck Anatomy Atlas',
     atlas: ['Card texts for some head and neck structures are taken from the Head and Neck Anatomy Atlas (Baş-Boyun Anatomi Atlası). These cards and the information added to them are kept in a separate data file (', 'veri/atlas-kartlari.json', ') and shared under ', ' with this attribution:'],
@@ -248,6 +253,9 @@ export function kaynaklarSayfasi(dil, t) {
     el('p', {}, m.goruntu[0], kod(m.goruntu[1]), m.goruntu[2], bag(ADRES_CC_BY, 'CC BY 4.0'), m.goruntu[3], kod(m.goruntu[4]), m.goruntu[5]),
     atif(ATIF_TOTALSEG),
     atif(ATIF_TOTALSEG_MR),
+    el('p', {}, m.goruntuDiz[0], kod(m.goruntuDiz[1]), m.goruntuDiz[2], bag(ADRES_CC_BY_NC, 'CC BY-NC 4.0'), m.goruntuDiz[3]),
+    atif(ATIF_OAIZIB_CM),
+    atif(ATIF_OAI_ZIB),
 
     el('h2', {}, m.atlasBaslik),
     el('p', {}, m.atlas[0], kod(m.atlas[1]), m.atlas[2], bag(ADRES_CC_BY_SA, 'CC BY-SA 4.0'), m.atlas[3]),

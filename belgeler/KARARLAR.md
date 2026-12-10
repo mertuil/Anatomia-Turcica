@@ -1098,6 +1098,11 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - **Lisans kararı.** NDA'nın veri kullanım belgesi (DUC, Temmuz 2026) NDA'dan erişilen veriyi ve kişi düzeyindeki türetilmiş veriyi NIH ya da NDA onayı olmadan dağıtmayı kısıtlar. Veri NDA'dan değil, OAIZIB-CM (CC BY-NC 4.0) ve OAI-ZIB (CC BY 4.0) yayınlarından alınır; NDA'ya ayrıca sorulmaz. Sahibi bu yayınların açık lisansını yeterli saydı. Atıflar (CartiMorph, OAI-ZIB) ve NDA'nın OAI için istediği teşekkür cümlesi sitede gösterilir; teşekkür cümlesi yazılmadan set yayına girmez.
    - Yüz iskeleti için açık set (STS-Tooth) kullanılır; sahibinin kendi KIBT arşivi şimdilik kullanılmaz. Open Knee(s) ve KIBT arşivinin dökümü bırakıldı.
 
+320. **Ticari olmayan lisanslı görüntüleme seti kendi dosyasında durur; kıkırdak etiketleri genel terimle adlanır (10 Aralık 2026).**
+   - Diz MR seti (`mr-diz-nc`) hem hacim dosyalarını hem kaydını kendi klasöründe tutar (`site/goruntuleme/mr-diz-nc/set.json`). `site/veri/goruntuleme.json` (CC BY-SA 4.0) yalnız bu dosyanın yolunu `ekSetler` listesinde taşır; sayfa listeyi indirince ek setleri de indirir. Böylece lisans sınırı dosya sınırı olarak kalır (CLAUDE.md, 6).
+   - TA2'de femur ya da tibia kıkırdağı için ayrı terim yoktur. Kıkırdak etiketleri genel terime (Cartilago articularis, TA2 382; FIPAT TA2, 2. bölüm, s. 23) bağlanır. Etiketin `yer` alanı üzerinde durduğu kemiği, `kesim` alanı medial ya da lateral bölümünü söyler; ad bunlarla yazılır ("Cartilago articularis · Tibia, medial"). Yeni bir Türkçe ya da kalıpla kurulmuş ad gerekmez. Aynı yapıya bağlı üç etiket quizde sorulmaz.
+   - OAIZIB-CM'nin başlığındaki yön (RAS) doğrudur; sağ dizde lateral taraf hastanın sağındadır, set çevrilmez.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.

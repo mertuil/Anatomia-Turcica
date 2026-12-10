@@ -1,5 +1,5 @@
 {
- "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır.",
+ "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin ve OAIZIB-CM'nin sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için).",
  "kategoriler": {
   "kemik": "#e8dcc0",
   "kikirdak": "#b9d7e8",
@@ -303,6 +303,37 @@
    "kategori": "kikirdak",
    "renk": "#6fc3d8",
    "not": "MR veri setinde bütün diskler tek sınıftır."
+  },
+  "tibia": {
+   "yapi": "tibia",
+   "kategori": "kemik",
+   "renk": "#d8c8a0"
+  },
+  "femoral_cartilage": {
+   "yapi": "cartilago_articularis",
+   "kategori": "kikirdak",
+   "renk": "#5fb4e6",
+   "yer": "femur",
+   "sorulmaz": true,
+   "not": "OAIZIB-CM: femurun eklem kıkırdağı. TA2'de ayrı terimi yok; ad genel terimle ve üzerinde durduğu kemikle yazılır. Üç kıkırdak etiketi aynı yapı kaydına bağlı olduğu için quizde sorulmaz."
+  },
+  "medial_tibial_cartilage": {
+   "yapi": "cartilago_articularis",
+   "kategori": "kikirdak",
+   "renk": "#5fe69a",
+   "yer": "tibia",
+   "kesim": "medialis",
+   "sorulmaz": true,
+   "not": "OAIZIB-CM: tibianın medial eklem yüzünün kıkırdağı."
+  },
+  "lateral_tibial_cartilage": {
+   "yapi": "cartilago_articularis",
+   "kategori": "kikirdak",
+   "renk": "#e6a05f",
+   "yer": "tibia",
+   "kesim": "lateralis",
+   "sorulmaz": true,
+   "not": "OAIZIB-CM: tibianın lateral eklem yüzünün kıkırdağı."
   }
  },
  "alinmayan": {

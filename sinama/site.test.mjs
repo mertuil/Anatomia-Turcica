@@ -130,12 +130,14 @@ test('kendi dosyalarımızdaki tam adresler yalnız tıklanınca açılan bağla
     'http://www.w3.org/2000/svg',
     'https://creativecommons.org/licenses/by/4.0/',
     'https://creativecommons.org/licenses/by-sa/4.0/',
+    'https://creativecommons.org/licenses/by-nc/4.0/',
     'https://github.com/Z-Anatomy/Models-of-human-anatomy',
     'https://github.com/mertuil/Anatomia-Turcica',
     'https://github.com/mertuil/Anatomia-Turcica/issues/new',
   ]);
   for (const dosya of kendi) {
-    if (dosya.startsWith('veri/')) continue;
+    // Veri dosyaları (veri/ ve görüntüleme setlerinin kayıtları) kaynak adresini bağlantı olarak taşır
+    if (dosya.startsWith('veri/') || /^goruntuleme\/[a-z0-9-]+\/set\.json$/.test(dosya)) continue;
     for (const m of oku(dosya).matchAll(/\b(?:https?:)?\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}[^\s'"`)<>]*/gi)) {
       assert.ok(izinli.has(m[0]), `${dosya}: beklenmeyen adres ${m[0]}`);
     }

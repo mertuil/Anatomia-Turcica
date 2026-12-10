@@ -233,7 +233,9 @@ export function goruntuEkraniKur(g) {
   /** Etiketin görünen adı: yapının adı (taraf ve ek yapılarla). @param {GoruntuEtiketi} e */
   function etiketAdi(e) {
     const adlar = [e.yapi, ...(e.ekYapilar ?? [])].map((y) => g.ad(y)?.metin ?? y);
-    return `${adlar.join(' / ')}${e.taraf ? ` (${m(e.taraf)})` : ''}`;
+    // Üzerinde durduğu yapı (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayanlar için)
+    const yer = e.yer ? ` · ${g.ad(e.yer)?.metin ?? e.yer}${e.kesim ? `, ${m(e.kesim)}` : ''}` : '';
+    return `${adlar.join(' / ')}${yer}${e.taraf ? ` (${m(e.taraf)})` : ''}`;
   }
   /** @param {GoruntuEtiketi} e */
   const etiketDili = (e) => g.ad(e.yapi)?.dil ?? 'la';
@@ -564,7 +566,8 @@ export function goruntuEkraniKur(g) {
     doldur(kaynak, el('details', { open: acikti },
       el('summary', {}, m(`kaynaklar${set.tur}`)),
       el('p', {}, `${m('kaynak')}: `, m('kaynakMetin', { ad: dilde(k.ad), yazar: dilde(k.yazar), lisans: k.lisans }), ' ', el('a', { href: k.adres, rel: 'noopener noreferrer', target: '_blank' }, k.adres)),
-      k.degisiklik ? el('p', {}, m('degisiklik', { metin: dilde(k.degisiklik) })) : null));
+      k.degisiklik ? el('p', {}, m('degisiklik', { metin: dilde(k.degisiklik) })) : null,
+      k.not ? el('p', {}, dilde(k.not)) : null));
   }
 
   /** Hap biçimli düğme grubu. @param {string} ad @param {(HTMLElement | null)[]} dugmeler */

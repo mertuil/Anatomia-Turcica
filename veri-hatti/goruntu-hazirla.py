@@ -23,8 +23,11 @@ Kullanım (depo kökünde; Python 3 ve numpy):
   python3 -I veri-hatti/goruntu-hazirla.py <inceleme klasörü> <set adı> <set bilgisi JSON>
 
 Set bilgisi: {"tur": "BT" | "MR", "bolge": "karin-pelvis", "baslik": {"tr": "...", "en": "..."},
-              "kaynak": {...}, "inceleme": "s0108"}; kaynağın ad, yazar ve degisiklik alanları
+              "kaynak": {...}, "inceleme": "s0108"}; kaynağın ad, yazar, degisiklik ve not alanları
               iki dillidir ({"tr": "...", "en": "..."}).
+              İsteğe bağlı: "ayriKayit": true, setin kaydını site/veri/goruntuleme.json yerine
+              set klasöründeki set.json dosyasına yazar ve listeye yalnız o dosyanın yolunu ekler
+              (ticari olmayan lisanslı setler kendi dosyasında durur; LISANSLAR.md).
 """
 import gzip
 import json
@@ -202,6 +205,11 @@ def main():
             kayit["yaklasik"] = True
         if e.get("sorulmaz"):
             kayit["sorulmaz"] = True
+        for alan in ("yer", "kesim"):
+            if e.get(alan):
+                kayit[alan] = e[alan]
+        if e.get("yer") and e["yer"] not in yapilar:
+            raise SystemExit(f"{sinif}: yer kaydı yok: {e['yer']}")
         kayitlar.append(kayit)
 
     # Üst üste binen sınıflarda sonraki yazılanın kalan voksel sayısı (görünür hacim)
@@ -232,7 +240,7 @@ def main():
     kodlama = [[0, 0], [255, 255]] if mr else [[k, h] for k, h in KIRILMA]
     kayit = {
         "ad": ad,
-        **{k: v for k, v in bilgi.items() if k not in ("kaynak",)},
+        **{k: v for k, v in bilgi.items() if k not in ("kaynak", "ayriKayit")},
         "boyut": [nx, ny, nz],
         "aralik": [round(float(a), 4) for a in aralik],
         "kodlama": kodlama,
@@ -241,8 +249,17 @@ def main():
         "kaynak": bilgi["kaynak"],
         "etiketler": kayitlar,
     }
-    veri["setler"] = [s for s in veri["setler"] if s["ad"] != ad] + [kayit]
+    ek = sorted(set(veri.get("ekSetler", [])) - {f"{ad}/set.json"})
+    veri["setler"] = [s for s in veri["setler"] if s["ad"] != ad]
+    if bilgi.get("ayriKayit"):
+        with open(os.path.join(hedef, "set.json"), "w", encoding="utf-8") as f:
+            f.write(json.dumps({"surum": 1, "lisans": bilgi["kaynak"]["lisans"], "set": kayit}, ensure_ascii=False, indent=1) + "\n")
+        ek = sorted(ek + [f"{ad}/set.json"])
+    else:
+        veri["setler"].append(kayit)
     veri["setler"].sort(key=lambda s: s["ad"])
+    if ek:
+        veri["ekSetler"] = ek
     with open(veri_yolu, "w", encoding="utf-8") as f:
         f.write(json.dumps(veri, ensure_ascii=False, indent=1) + "\n")
     toplam = sum(b["bayt"] for b in bloklar)

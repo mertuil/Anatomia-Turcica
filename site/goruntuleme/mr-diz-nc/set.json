@@ -1,0 +1,564 @@
+{
+ "surum": 1,
+ "lisans": "CC BY-NC 4.0",
+ "set": {
+  "ad": "mr-diz-nc",
+  "tur": "MR",
+  "bolge": "diz",
+  "baslik": {
+   "tr": "Diz MR (sagital 3B DESS)",
+   "en": "Knee MRI (sagittal 3D DESS)"
+  },
+  "inceleme": "oaizib_416",
+  "boyut": [
+   160,
+   384,
+   384
+  ],
+  "aralik": [
+   0.7,
+   0.3646,
+   0.3646
+  ],
+  "kodlama": [
+   [
+    0,
+    0
+   ],
+   [
+    255,
+    255
+   ]
+  ],
+  "egim": 3.0,
+  "dosyalar": {
+   "blok": 4,
+   "bloklar": [
+    {
+     "dosya": "mr-diz-nc/blok-000.u8.gz",
+     "bayt": 27882
+    },
+    {
+     "dosya": "mr-diz-nc/blok-001.u8.gz",
+     "bayt": 182466
+    },
+    {
+     "dosya": "mr-diz-nc/blok-002.u8.gz",
+     "bayt": 216931
+    },
+    {
+     "dosya": "mr-diz-nc/blok-003.u8.gz",
+     "bayt": 216906
+    },
+    {
+     "dosya": "mr-diz-nc/blok-004.u8.gz",
+     "bayt": 216985
+    },
+    {
+     "dosya": "mr-diz-nc/blok-005.u8.gz",
+     "bayt": 216973
+    },
+    {
+     "dosya": "mr-diz-nc/blok-006.u8.gz",
+     "bayt": 216858
+    },
+    {
+     "dosya": "mr-diz-nc/blok-007.u8.gz",
+     "bayt": 216853
+    },
+    {
+     "dosya": "mr-diz-nc/blok-008.u8.gz",
+     "bayt": 216659
+    },
+    {
+     "dosya": "mr-diz-nc/blok-009.u8.gz",
+     "bayt": 216620
+    },
+    {
+     "dosya": "mr-diz-nc/blok-010.u8.gz",
+     "bayt": 216131
+    },
+    {
+     "dosya": "mr-diz-nc/blok-011.u8.gz",
+     "bayt": 215890
+    },
+    {
+     "dosya": "mr-diz-nc/blok-012.u8.gz",
+     "bayt": 215672
+    },
+    {
+     "dosya": "mr-diz-nc/blok-013.u8.gz",
+     "bayt": 216295
+    },
+    {
+     "dosya": "mr-diz-nc/blok-014.u8.gz",
+     "bayt": 216184
+    },
+    {
+     "dosya": "mr-diz-nc/blok-015.u8.gz",
+     "bayt": 216431
+    },
+    {
+     "dosya": "mr-diz-nc/blok-016.u8.gz",
+     "bayt": 215968
+    },
+    {
+     "dosya": "mr-diz-nc/blok-017.u8.gz",
+     "bayt": 215648
+    },
+    {
+     "dosya": "mr-diz-nc/blok-018.u8.gz",
+     "bayt": 214959
+    },
+    {
+     "dosya": "mr-diz-nc/blok-019.u8.gz",
+     "bayt": 214262
+    },
+    {
+     "dosya": "mr-diz-nc/blok-020.u8.gz",
+     "bayt": 213627
+    },
+    {
+     "dosya": "mr-diz-nc/blok-021.u8.gz",
+     "bayt": 213141
+    },
+    {
+     "dosya": "mr-diz-nc/blok-022.u8.gz",
+     "bayt": 212624
+    },
+    {
+     "dosya": "mr-diz-nc/blok-023.u8.gz",
+     "bayt": 211696
+    },
+    {
+     "dosya": "mr-diz-nc/blok-024.u8.gz",
+     "bayt": 210828
+    },
+    {
+     "dosya": "mr-diz-nc/blok-025.u8.gz",
+     "bayt": 210994
+    },
+    {
+     "dosya": "mr-diz-nc/blok-026.u8.gz",
+     "bayt": 211804
+    },
+    {
+     "dosya": "mr-diz-nc/blok-027.u8.gz",
+     "bayt": 212202
+    },
+    {
+     "dosya": "mr-diz-nc/blok-028.u8.gz",
+     "bayt": 211652
+    },
+    {
+     "dosya": "mr-diz-nc/blok-029.u8.gz",
+     "bayt": 211115
+    },
+    {
+     "dosya": "mr-diz-nc/blok-030.u8.gz",
+     "bayt": 211303
+    },
+    {
+     "dosya": "mr-diz-nc/blok-031.u8.gz",
+     "bayt": 210881
+    },
+    {
+     "dosya": "mr-diz-nc/blok-032.u8.gz",
+     "bayt": 210660
+    },
+    {
+     "dosya": "mr-diz-nc/blok-033.u8.gz",
+     "bayt": 210436
+    },
+    {
+     "dosya": "mr-diz-nc/blok-034.u8.gz",
+     "bayt": 210173
+    },
+    {
+     "dosya": "mr-diz-nc/blok-035.u8.gz",
+     "bayt": 210515
+    },
+    {
+     "dosya": "mr-diz-nc/blok-036.u8.gz",
+     "bayt": 210373
+    },
+    {
+     "dosya": "mr-diz-nc/blok-037.u8.gz",
+     "bayt": 210192
+    },
+    {
+     "dosya": "mr-diz-nc/blok-038.u8.gz",
+     "bayt": 209898
+    },
+    {
+     "dosya": "mr-diz-nc/blok-039.u8.gz",
+     "bayt": 209354
+    },
+    {
+     "dosya": "mr-diz-nc/blok-040.u8.gz",
+     "bayt": 209199
+    },
+    {
+     "dosya": "mr-diz-nc/blok-041.u8.gz",
+     "bayt": 209601
+    },
+    {
+     "dosya": "mr-diz-nc/blok-042.u8.gz",
+     "bayt": 210275
+    },
+    {
+     "dosya": "mr-diz-nc/blok-043.u8.gz",
+     "bayt": 210946
+    },
+    {
+     "dosya": "mr-diz-nc/blok-044.u8.gz",
+     "bayt": 211272
+    },
+    {
+     "dosya": "mr-diz-nc/blok-045.u8.gz",
+     "bayt": 211698
+    },
+    {
+     "dosya": "mr-diz-nc/blok-046.u8.gz",
+     "bayt": 211941
+    },
+    {
+     "dosya": "mr-diz-nc/blok-047.u8.gz",
+     "bayt": 212697
+    },
+    {
+     "dosya": "mr-diz-nc/blok-048.u8.gz",
+     "bayt": 212980
+    },
+    {
+     "dosya": "mr-diz-nc/blok-049.u8.gz",
+     "bayt": 213754
+    },
+    {
+     "dosya": "mr-diz-nc/blok-050.u8.gz",
+     "bayt": 214733
+    },
+    {
+     "dosya": "mr-diz-nc/blok-051.u8.gz",
+     "bayt": 215179
+    },
+    {
+     "dosya": "mr-diz-nc/blok-052.u8.gz",
+     "bayt": 216055
+    },
+    {
+     "dosya": "mr-diz-nc/blok-053.u8.gz",
+     "bayt": 217035
+    },
+    {
+     "dosya": "mr-diz-nc/blok-054.u8.gz",
+     "bayt": 219273
+    },
+    {
+     "dosya": "mr-diz-nc/blok-055.u8.gz",
+     "bayt": 219733
+    },
+    {
+     "dosya": "mr-diz-nc/blok-056.u8.gz",
+     "bayt": 218643
+    },
+    {
+     "dosya": "mr-diz-nc/blok-057.u8.gz",
+     "bayt": 218406
+    },
+    {
+     "dosya": "mr-diz-nc/blok-058.u8.gz",
+     "bayt": 217760
+    },
+    {
+     "dosya": "mr-diz-nc/blok-059.u8.gz",
+     "bayt": 216490
+    },
+    {
+     "dosya": "mr-diz-nc/blok-060.u8.gz",
+     "bayt": 211532
+    },
+    {
+     "dosya": "mr-diz-nc/blok-061.u8.gz",
+     "bayt": 208663
+    },
+    {
+     "dosya": "mr-diz-nc/blok-062.u8.gz",
+     "bayt": 208542
+    },
+    {
+     "dosya": "mr-diz-nc/blok-063.u8.gz",
+     "bayt": 208833
+    },
+    {
+     "dosya": "mr-diz-nc/blok-064.u8.gz",
+     "bayt": 208166
+    },
+    {
+     "dosya": "mr-diz-nc/blok-065.u8.gz",
+     "bayt": 208194
+    },
+    {
+     "dosya": "mr-diz-nc/blok-066.u8.gz",
+     "bayt": 207814
+    },
+    {
+     "dosya": "mr-diz-nc/blok-067.u8.gz",
+     "bayt": 207602
+    },
+    {
+     "dosya": "mr-diz-nc/blok-068.u8.gz",
+     "bayt": 207787
+    },
+    {
+     "dosya": "mr-diz-nc/blok-069.u8.gz",
+     "bayt": 207277
+    },
+    {
+     "dosya": "mr-diz-nc/blok-070.u8.gz",
+     "bayt": 207133
+    },
+    {
+     "dosya": "mr-diz-nc/blok-071.u8.gz",
+     "bayt": 207169
+    },
+    {
+     "dosya": "mr-diz-nc/blok-072.u8.gz",
+     "bayt": 207042
+    },
+    {
+     "dosya": "mr-diz-nc/blok-073.u8.gz",
+     "bayt": 206058
+    },
+    {
+     "dosya": "mr-diz-nc/blok-074.u8.gz",
+     "bayt": 205187
+    },
+    {
+     "dosya": "mr-diz-nc/blok-075.u8.gz",
+     "bayt": 204476
+    },
+    {
+     "dosya": "mr-diz-nc/blok-076.u8.gz",
+     "bayt": 203456
+    },
+    {
+     "dosya": "mr-diz-nc/blok-077.u8.gz",
+     "bayt": 202837
+    },
+    {
+     "dosya": "mr-diz-nc/blok-078.u8.gz",
+     "bayt": 202071
+    },
+    {
+     "dosya": "mr-diz-nc/blok-079.u8.gz",
+     "bayt": 201555
+    },
+    {
+     "dosya": "mr-diz-nc/blok-080.u8.gz",
+     "bayt": 201363
+    },
+    {
+     "dosya": "mr-diz-nc/blok-081.u8.gz",
+     "bayt": 201618
+    },
+    {
+     "dosya": "mr-diz-nc/blok-082.u8.gz",
+     "bayt": 201512
+    },
+    {
+     "dosya": "mr-diz-nc/blok-083.u8.gz",
+     "bayt": 201224
+    },
+    {
+     "dosya": "mr-diz-nc/blok-084.u8.gz",
+     "bayt": 201407
+    },
+    {
+     "dosya": "mr-diz-nc/blok-085.u8.gz",
+     "bayt": 201099
+    },
+    {
+     "dosya": "mr-diz-nc/blok-086.u8.gz",
+     "bayt": 201190
+    },
+    {
+     "dosya": "mr-diz-nc/blok-087.u8.gz",
+     "bayt": 201142
+    },
+    {
+     "dosya": "mr-diz-nc/blok-088.u8.gz",
+     "bayt": 201028
+    },
+    {
+     "dosya": "mr-diz-nc/blok-089.u8.gz",
+     "bayt": 201026
+    },
+    {
+     "dosya": "mr-diz-nc/blok-090.u8.gz",
+     "bayt": 200463
+    },
+    {
+     "dosya": "mr-diz-nc/blok-091.u8.gz",
+     "bayt": 200037
+    },
+    {
+     "dosya": "mr-diz-nc/blok-092.u8.gz",
+     "bayt": 199873
+    },
+    {
+     "dosya": "mr-diz-nc/blok-093.u8.gz",
+     "bayt": 198596
+    },
+    {
+     "dosya": "mr-diz-nc/blok-094.u8.gz",
+     "bayt": 167938
+    },
+    {
+     "dosya": "mr-diz-nc/blok-095.u8.gz",
+     "bayt": 102262
+    }
+   ]
+  },
+  "kaynak": {
+   "ad": {
+    "tr": "OAIZIB-CM veri seti, sürüm 1.0 (inceleme oaizib_416)",
+    "en": "OAIZIB-CM dataset, version 1.0 (study oaizib_416)"
+   },
+   "yazar": {
+    "tr": "Yongcheng Yao ve ark. (CartiMorph); görüntüler Osteoarthritis Initiative (OAI), etiketler OAI-ZIB",
+    "en": "Yongcheng Yao et al. (CartiMorph); images from the Osteoarthritis Initiative (OAI), labels from OAI-ZIB"
+   },
+   "adres": "https://doi.org/10.5281/zenodo.14934086",
+   "lisans": "CC BY-NC 4.0",
+   "degisiklik": {
+    "tr": "Görüntü 8 bite kodlandı (vücuttaki sinyalin %0,5 ve %99,5 yüzdelikleri arası) ve eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi.",
+    "en": "The image was encoded to 8 bits (between the 0.5th and 99.5th percentiles of the signal within the body) and the axes were reoriented; the classes were mapped to this platform's structure records."
+   },
+   "not": {
+    "tr": "Yalnız ticari olmayan kullanım. Atıflar: Yao Y ve ark. CartiMorph. Medical Image Analysis 2024;91:103035 (doi:10.1016/j.media.2023.103035); Ambellan F ve ark. Automated segmentation of knee bone and cartilage combining statistical shape knowledge and convolutional neural networks: Data from the Osteoarthritis Initiative. Medical Image Analysis 2019;52:109-118 (doi:10.1016/j.media.2018.11.009). Görüntüler Osteoarthritis Initiative (OAI) verisinden türetilmiştir; OAI, NIMH Data Archive (NDA) bünyesinde bir veri deposudur (National Institute of Mental Health ve NIAMS). Burada gösterilenler NIH'in ya da veriyi toplayanların görüşünü yansıtmaz ve onların onayı anlamına gelmez.",
+    "en": "Non-commercial use only. Citations: Yao Y et al. CartiMorph. Medical Image Analysis 2024;91:103035 (doi:10.1016/j.media.2023.103035); Ambellan F et al. Automated segmentation of knee bone and cartilage combining statistical shape knowledge and convolutional neural networks: Data from the Osteoarthritis Initiative. Medical Image Analysis 2019;52:109-118 (doi:10.1016/j.media.2018.11.009). The images are derived from data of the Osteoarthritis Initiative (OAI), a data repository housed within the NIMH Data Archive (NDA) (National Institute of Mental Health and NIAMS). What is shown here does not reflect the views of the NIH or of the data collectors and does not imply their endorsement."
+   }
+  },
+  "etiketler": [
+   {
+    "no": 1,
+    "sinif": "femoral_cartilage_right",
+    "yapi": "cartilago_articularis",
+    "kategori": "kikirdak",
+    "renk": "#5fb4e6",
+    "merkez": [
+     67,
+     213,
+     198
+    ],
+    "kutu": [
+     16,
+     85,
+     107,
+     138,
+     291,
+     236
+    ],
+    "taraf": "sag",
+    "sorulmaz": true,
+    "yer": "femur",
+    "voksel": 209939
+   },
+   {
+    "no": 2,
+    "sinif": "femur_right",
+    "yapi": "femur",
+    "kategori": "kemik",
+    "renk": "#e8dcc0",
+    "merkez": [
+     70,
+     180,
+     135
+    ],
+    "kutu": [
+     9,
+     88,
+     0,
+     143,
+     284,
+     229
+    ],
+    "taraf": "sag",
+    "voksel": 2524729
+   },
+   {
+    "no": 3,
+    "sinif": "lateral_tibial_cartilage_right",
+    "yapi": "cartilago_articularis",
+    "kategori": "kikirdak",
+    "renk": "#e6a05f",
+    "merkez": [
+     38,
+     227,
+     232
+    ],
+    "kutu": [
+     9,
+     164,
+     210,
+     63,
+     279,
+     252
+    ],
+    "taraf": "sag",
+    "sorulmaz": true,
+    "yer": "tibia",
+    "kesim": "lateralis",
+    "voksel": 33500
+   },
+   {
+    "no": 4,
+    "sinif": "medial_tibial_cartilage_right",
+    "yapi": "cartilago_articularis",
+    "kategori": "kikirdak",
+    "renk": "#5fe69a",
+    "merkez": [
+     102,
+     213,
+     235
+    ],
+    "kutu": [
+     84,
+     136,
+     210,
+     133,
+     288,
+     248
+    ],
+    "taraf": "sag",
+    "sorulmaz": true,
+    "yer": "tibia",
+    "kesim": "medialis",
+    "voksel": 33237
+   },
+   {
+    "no": 5,
+    "sinif": "tibia_right",
+    "yapi": "tibia",
+    "kategori": "kemik",
+    "renk": "#d8c8a0",
+    "merkez": [
+     73,
+     207,
+     290
+    ],
+    "kutu": [
+     9,
+     120,
+     207,
+     134,
+     295,
+     383
+    ],
+    "taraf": "sag",
+    "voksel": 1696126
+   }
+  ]
+ }
+}

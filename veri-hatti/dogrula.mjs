@@ -742,10 +742,27 @@ export function tumDenetimler() {
   let goruntuOzeti = { set: 0, etiket: 0, bayt: 0 };
   {
     const ad = `site/veri/${AYAR.goruntu.veri}`;
-    const setler = Array.isArray(dosya.goruntuleme?.setler) ? dosya.goruntuleme.setler : [];
+    const setler = Array.isArray(dosya.goruntuleme?.setler) ? [...dosya.goruntuleme.setler] : [];
     const taban = path.join(kok, 'site', AYAR.goruntu.taban);
     let toplam = 0;
     const kullanilan = new Set();
+    // Kaydı kendi klasöründe duran setler (ticari olmayan lisanslılar; LISANSLAR.md)
+    const goruntuSemasi = oku('sema/goruntuleme.schema.json');
+    const ekSemasi = { ...goruntuSemasi, ...goruntuSemasi.$defs.ekSet };
+    for (const ek of dosya.goruntuleme?.ekSetler ?? []) {
+      const yol = path.join(taban, ek);
+      kullanilan.add(ek);
+      if (!existsSync(yol)) {
+        hatalar.push(`${ad}: ek set dosyası yok: ${ek}`);
+        continue;
+      }
+      const ekDosya = JSON.parse(readFileSync(yol, 'utf8'));
+      for (const h of semaDogrula(ekSemasi, ekDosya)) hatalar.push(`site/${AYAR.goruntu.taban}${ek}: ${h}`);
+      if (ekDosya.set) {
+        if (`${ekDosya.set.ad}/set.json` !== ek) hatalar.push(`site/${AYAR.goruntu.taban}${ek}: set adı klasörle aynı değil`);
+        setler.push(ekDosya.set);
+      }
+    }
     for (const s of setler) {
       const [nx, ny, nz] = s.boyut ?? [];
       const blok = s.dosyalar?.blok ?? 0;
@@ -770,7 +787,7 @@ export function tumDenetimler() {
       for (const e of s.etiketler ?? []) {
         if (nolar.has(e.no)) hatalar.push(`${ad}: ${s.ad} etiket ${e.no} yineleniyor`);
         nolar.add(e.no);
-        for (const y of [e.yapi, ...(e.ekYapilar ?? [])]) if (!kayit.has(y)) hatalar.push(`${ad}: ${s.ad} "${e.sinif}" için yapı kaydı yok: ${y}`);
+        for (const y of [e.yapi, ...(e.ekYapilar ?? []), ...(e.yer ? [e.yer] : [])]) if (!kayit.has(y)) hatalar.push(`${ad}: ${s.ad} "${e.sinif}" için yapı kaydı yok: ${y}`);
         const [x, yy, z] = e.merkez ?? [];
         if (!(x < nx && yy < ny && z < nz)) hatalar.push(`${ad}: ${s.ad} "${e.sinif}" merkezi hacmin dışında`);
       }

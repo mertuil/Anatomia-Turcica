@@ -9,13 +9,13 @@
  * @typedef {{ no: number, sinif: string, yapi: string, ekYapilar?: string[], taraf?: 'sag' | 'sol',
  *   kategori: string, renk: string, merkez: [number, number, number],
  *   kutu: [number, number, number, number, number, number], voksel: number, yaklasik?: boolean,
- *   sorulmaz?: boolean }} GoruntuEtiketi
+ *   sorulmaz?: boolean, yer?: string, kesim?: 'medialis' | 'lateralis' }} GoruntuEtiketi
  * @typedef {{ ad: string, tur: string, bolge: string, baslik: { tr: string, en: string }, inceleme?: string,
  *   boyut: [number, number, number], aralik: [number, number, number], kodlama: [number, number][],
  *   dosyalar: { blok: number, bloklar: { dosya: string, bayt: number }[] },
- *   kaynak: { ad: IkiDil, yazar: IkiDil, adres: string, lisans: string, degisiklik?: IkiDil },
+ *   kaynak: { ad: IkiDil, yazar: IkiDil, adres: string, lisans: string, degisiklik?: IkiDil, not?: IkiDil },
  *   pencereler?: string[], etiketler: GoruntuEtiketi[] }} GoruntuSeti
- * @typedef {{ surum: number, setler: GoruntuSeti[] }} GoruntuDosyasi
+ * @typedef {{ surum: number, setler: GoruntuSeti[], ekSetler?: string[] }} GoruntuDosyasi
  * @typedef {{ ad: string, merkez: number, genislik: number }} Pencere
  */
 

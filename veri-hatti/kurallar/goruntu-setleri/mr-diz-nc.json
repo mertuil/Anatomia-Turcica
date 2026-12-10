@@ -1,0 +1,30 @@
+{
+ "tur": "MR",
+ "bolge": "diz",
+ "baslik": {
+  "tr": "Diz MR (sagital 3B DESS)",
+  "en": "Knee MRI (sagittal 3D DESS)"
+ },
+ "inceleme": "oaizib_416",
+ "ayriKayit": true,
+ "kaynak": {
+  "ad": {
+   "tr": "OAIZIB-CM veri seti, sürüm 1.0 (inceleme oaizib_416)",
+   "en": "OAIZIB-CM dataset, version 1.0 (study oaizib_416)"
+  },
+  "yazar": {
+   "tr": "Yongcheng Yao ve ark. (CartiMorph); görüntüler Osteoarthritis Initiative (OAI), etiketler OAI-ZIB",
+   "en": "Yongcheng Yao et al. (CartiMorph); images from the Osteoarthritis Initiative (OAI), labels from OAI-ZIB"
+  },
+  "adres": "https://doi.org/10.5281/zenodo.14934086",
+  "lisans": "CC BY-NC 4.0",
+  "degisiklik": {
+   "tr": "Görüntü 8 bite kodlandı (vücuttaki sinyalin %0,5 ve %99,5 yüzdelikleri arası) ve eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi.",
+   "en": "The image was encoded to 8 bits (between the 0.5th and 99.5th percentiles of the signal within the body) and the axes were reoriented; the classes were mapped to this platform's structure records."
+  },
+  "not": {
+   "tr": "Yalnız ticari olmayan kullanım. Atıflar: Yao Y ve ark. CartiMorph. Medical Image Analysis 2024;91:103035 (doi:10.1016/j.media.2023.103035); Ambellan F ve ark. Automated segmentation of knee bone and cartilage combining statistical shape knowledge and convolutional neural networks: Data from the Osteoarthritis Initiative. Medical Image Analysis 2019;52:109-118 (doi:10.1016/j.media.2018.11.009). Görüntüler Osteoarthritis Initiative (OAI) verisinden türetilmiştir; OAI, NIMH Data Archive (NDA) bünyesinde bir veri deposudur (National Institute of Mental Health ve NIAMS). Burada gösterilenler NIH'in ya da veriyi toplayanların görüşünü yansıtmaz ve onların onayı anlamına gelmez.",
+   "en": "Non-commercial use only. Citations: Yao Y et al. CartiMorph. Medical Image Analysis 2024;91:103035 (doi:10.1016/j.media.2023.103035); Ambellan F et al. Automated segmentation of knee bone and cartilage combining statistical shape knowledge and convolutional neural networks: Data from the Osteoarthritis Initiative. Medical Image Analysis 2019;52:109-118 (doi:10.1016/j.media.2018.11.009). The images are derived from data of the Osteoarthritis Initiative (OAI), a data repository housed within the NIMH Data Archive (NDA) (National Institute of Mental Health and NIAMS). What is shown here does not reflect the views of the NIH or of the data collectors and does not imply their endorsement."
+  }
+ }
+}

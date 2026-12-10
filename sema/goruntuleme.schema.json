@@ -9,9 +9,23 @@
   "properties": {
     "surum": { "type": "integer", "minimum": 1 },
     "lisans": { "type": "string", "minLength": 1 },
-    "setler": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/set" } }
+    "setler": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/set" } },
+    "ekSetler": {
+      "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+/set\\.json$" },
+      "description": "Kaydı kendi klasöründeki set.json dosyasında duran setler (site/goruntuleme/ altına göre); ticari olmayan lisanslı setler böyle ayrı durur. Dosyanın biçimi $defs/ekSet."
+    }
   },
   "$defs": {
+    "ekSet": {
+      "type": "object",
+      "required": ["surum", "lisans", "set"],
+      "additionalProperties": false,
+      "properties": {
+        "surum": { "type": "integer", "minimum": 1 },
+        "lisans": { "type": "string", "minLength": 1 },
+        "set": { "$ref": "#/$defs/set" }
+      }
+    },
     "kimlik": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "uclu": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
     "ikiDil": {
@@ -58,8 +72,9 @@
             "ad": { "$ref": "#/$defs/ikiDil" },
             "yazar": { "$ref": "#/$defs/ikiDil" },
             "adres": { "type": "string", "pattern": "^https://" },
-            "lisans": { "enum": ["CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0", "Kamu malı"] },
-            "degisiklik": { "$ref": "#/$defs/ikiDil" }
+            "lisans": { "enum": ["CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0", "CC BY-NC 4.0", "Kamu malı"] },
+            "degisiklik": { "$ref": "#/$defs/ikiDil" },
+            "not": { "$ref": "#/$defs/ikiDil", "description": "Ek atıflar ve kaynağın istediği teşekkür ya da uyarı" }
           }
         },
         "etiketler": {
@@ -80,7 +95,9 @@
               "kutu": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "type": "integer", "minimum": 0 } },
               "voksel": { "type": "integer", "minimum": 1 },
               "yaklasik": { "type": "boolean" },
-              "sorulmaz": { "type": "boolean" }
+              "sorulmaz": { "type": "boolean" },
+              "yer": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Etiketin üzerinde durduğu yapı (TA2'de bölgeye özgü terimi olmayan eklem kıkırdağı gibi); ad bununla birlikte yazılır" },
+              "kesim": { "enum": ["medialis", "lateralis"], "description": "Etiketin, yer yapısının hangi bölümünde durduğu" }
             }
           }
         }

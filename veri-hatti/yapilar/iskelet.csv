@@ -146,6 +146,7 @@ os_coxae,1307,kemik,iskelet,alt-ekstremite,kalca,ossa_cinguli_pelvici,cift,iskel
 femur,1360,kemik,iskelet,alt-ekstremite,uyluk,ossa_partis_liberae_membri_inferioris,cift,iskelet
 patella,1390,kemik,iskelet,alt-ekstremite,diz,ossa_partis_liberae_membri_inferioris,cift,iskelet
 tibia,1397,kemik,iskelet,alt-ekstremite,bacak,ossa_partis_liberae_membri_inferioris,cift,iskelet
+cartilago_articularis,382,kikirdak,iskelet,,,,cift,yok
 fibula,1427,kemik,iskelet,alt-ekstremite,bacak,ossa_partis_liberae_membri_inferioris,cift,iskelet
 talus,1448,kemik,iskelet,alt-ekstremite,ayak,ossa_tarsi,cift,iskelet
 calcaneus,1468,kemik,iskelet,alt-ekstremite,ayak,ossa_tarsi,cift,iskelet

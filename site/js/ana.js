@@ -330,7 +330,10 @@ async function basla() {
   /** @type {Promise<import('./goruntu.js').GoruntuDosyasi> | null} */
   let goruntuSozu = null;
   const goruntuDosyasi = () => {
-    goruntuSozu ??= /** @type {Promise<import('./goruntu.js').GoruntuDosyasi>} */ (jsonIndir(veriAdresi(AYAR.goruntu.veri))).then((dosya) => {
+    goruntuSozu ??= /** @type {Promise<import('./goruntu.js').GoruntuDosyasi>} */ (jsonIndir(veriAdresi(AYAR.goruntu.veri))).then(async (dosya) => {
+      // Kaydı kendi klasöründe duran setler (ticari olmayan lisanslılar; LISANSLAR.md)
+      const ekler = await Promise.all((dosya.ekSetler ?? []).map((d) => jsonIndir(surumlu(varlikAdresi(AYAR.goruntu.taban, d)))));
+      for (const ek of ekler) dosya.setler.push(ek.set);
       /** @type {Map<string, Set<string>>} */
       const harita = new Map();
       for (const s of dosya.setler) {

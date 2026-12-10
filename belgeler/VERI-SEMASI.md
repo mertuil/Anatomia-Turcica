@@ -390,6 +390,9 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Hareket sahn
 | `etiketler[].yapi`, `taraf`, `ekYapilar` | Bağlandığı yapı kaydı; ek yapılar aramada da bulunur, etiketin adı onlarla birlikte yazılır ("Medulla spinalis / Cauda equina") |
 | `etiketler[].yaklasik` | Sınıf yapıdan biraz farklı bir bölgeyi kapsar; ekranda not çıkar, quizde soru olmaz |
 | `etiketler[].sorulmaz` | Tek tek omur ya da kaburga: quizde ne soru ne seçenek olur (239. karar) |
+| `etiketler[].yer`, `etiketler[].kesim` | Etiketin üzerinde durduğu yapı ve onun medial ya da lateral bölümü (`medialis`, `lateralis`); TA2'de bölgeye özgü terimi olmayan eklem kıkırdağı gibi etiketlerin adı bunlarla yazılır (320. karar) |
+| `kaynak.not` | Ek atıflar ve kaynağın istediği teşekkür ya da uyarı; kaynak satırının altında yazar |
+| `ekSetler` | Kaydı kendi klasöründeki `set.json` dosyasında duran setlerin yolları (`site/goruntuleme/` altına göre). Ticari olmayan lisanslı setler böyle ayrı durur; dosya `{ "surum", "lisans", "set" }` biçimindedir ve `set` yukarıdaki set kaydıdır (320. karar). Sayfa listeyi indirince bunları da indirir |
 | `etiketler[].merkez`, `kutu`, `voksel` | Görünür vokselin ortancası, sınır kutusu ve sayısı |
 
 ## Kurallar

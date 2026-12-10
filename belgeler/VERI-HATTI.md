@@ -382,7 +382,7 @@ Etiketli kesit setleri herkese açık araştırma verisinden üretilir (`KARARLA
 
 4. **Denetle.** `npm run dogrula` (16. denetim) blok dosyalarının varlığına, sayısına, boyutuna ve açılınca beklenen uzunlukta olduğuna, sınırlara (tek dosya 25 MB, toplam 100 MB), etiket numaralarının tekilliğine, yapı kayıtlarının varlığına, merkezlerin hacmin içinde olduğuna, her etiketin voksel sayısının etiket hacmiyle uyuştuğuna ve kullanılmayan dosya kalmadığına bakar. `sinama/goruntu.test.mjs` organların yönünü (karaciğer hastanın sağında, aorta omurun önünde) ve quizin soru kurabildiğini sınar.
 
-### Diz MR (OAIZIB-CM; hazırlanıyor)
+### Diz MR (OAIZIB-CM)
 
 Kaynak: OAIZIB-CM (Zenodo 14934086, sürüm 1.0, CC BY-NC 4.0; Hugging Face `YongchengYAO/OAIZIB-CM` aynı dosyalardır). Osteoarthritis Initiative'in 3T DESS diz MR'ları; 507 diz (eğitim 404, test 103), beş etiket (femur, femur kıkırdağı, tibia, medial ve lateral tibia kıkırdağı). Lisans ve OAI'nin koşulları doğrulanmadan depoya bir şey girmez. OAI'nin NDA sayfasına göre sekans: sagital 3D DESS, su uyarımlı (TE 4,7 ms, TR 16,3 ms, 25°); seçilen dosyanın başlığı ve voksel boyutu buna ve Ambellan ve ark. 2019'a karşı denetlenecek.
 
@@ -390,8 +390,21 @@ Kaynak: OAIZIB-CM (Zenodo 14934086, sürüm 1.0, CC BY-NC 4.0; Hugging Face `Yon
 2. **Diz seç.** `info.zip` içindeki `subInfo_test.xlsx` ve `subInfo_train.xlsx` her diz için OAI kimliğini, Kellgren-Lawrence derecesini (`KLGrade`), cinsiyeti, yaşı ve BKİ'yi verir (birkaç satırda sütunlar kaymıştır). Radyografik osteoartriti olmayan (KL 0), görüntüsü temiz ve beş etiketi tam bir diz seçilir; test kümesinde 21 KL 0 diz vardır. Şablon görüntü (CLAIR-Knee-103R) inceleme olarak kullanılmaz.
 3. **Seçilen diz: `oaizib_416`** (test kümesi; OAI kimliği ve öbür bilgiler `subInfo_test.xlsx` içinde: erkek, 55 yaş, KL 0). Test kümesindeki 21 KL 0 dizin hepsinde beş etiket tamdır (femur kıkırdağı tek parça, tibia kıkırdağı medial ve lateral iki parça). Kıkırdağı en kalın altı aday (408, 413, 414, 416, 417, 418) sagital ve koronal kesitlerde karşılaştırıldı; 416 kıkırdak hacmi yüksek (femur kıkırdağı yaklaşık 19,5 ml) ve kesitleri en temiz olandır (408'in kıkırdağı daha kalın ama koronal kesiti gürültülü). Karşılaştırma betiği tek seferliktir, sonuçlar burada yazılıdır.
 4. **Doğrulanan bilgiler.** Hacim 160 × 384 × 384 voksel, voksel 0,70 × 0,365 × 0,365 mm (sagital kesit kalınlığı 0,70 mm; izotropik değil, görüntüleyici `aralik` ile doğru ölçekle çizer). Başlıkta TE 4,7 ms ve TR 16,32 ms (zaman alanı) yazar; OAI'nin sagital 3D DESS değerleriyle aynıdır. Dizi eksenleri hasta eksenlerinden yaklaşık 3° sapar.
-5. **Sağ-sol.** Bilgi dosyasına göre 507 dizin hepsi sağ dizdir; etiket 4 medial, 5 lateral tibia kıkırdağıdır. Anatomi bunu doğrular: 5 numaralı etiketin bulunduğu tarafta fibula başı ve proksimal tibiofibular eklem görünür. Ama başlıktaki yön (RAS) lateral tarafı hastanın soluna koyar; sağ diz için bu terstir. Hazırlarken bu set için sağ ve sol çevrilir (lateral, hastanın sağında).
+5. **Sağ-sol.** Bilgi dosyasına göre 507 dizin hepsi sağ dizdir; etiket 4 medial, 5 lateral tibia kıkırdağıdır. Anatomi bunu doğrular: 5 numaralı etiketin bulunduğu tarafta fibula başı ve proksimal tibiofibular eklem görünür. Başlıktaki yön (RAS, +x hastanın sağı) lateral tarafı hastanın sağına koyar; sağ diz için doğrudur, çevirme gerekmez.
 6. **Ek etiketler (TotalSegmentator 2.x, `ham/araclar/ts-venv`).** Yalnız açık görevler kullanılır (KARARLAR.md, 319). Açık MR görevi `total_mr` diz bölgesinde yalnız femuru tanır; femur zaten etiketli olduğu için çalıştırılmadı. Dizdeki öbür yapıları tanıyan görevler lisans ister: `appendicular_bones_mr` (patella, tibia, fibula) ve `thigh_shoulder_muscles_mr` (quadriceps femoris, sartorius, uyluğun medial ve arka bölmeleri). Bu yüzden menisküs, çapraz ve yan bağlar, kaslar, damarlar (a. ve v. poplitea) ve sinirler (n. tibialis, n. fibularis communis) açık görevle üretilemez; set beş etiketle hazırlanır. Kullanım istatistiği gönderilmesin diye araç ayrı bir ayar klasörüyle (`TOTALSEG_HOME_DIR=ham/araclar/ts-ev`, `send_usage_stats: false`) çalıştırılır.
+7. **Hattın girdisine çevir.** OAIZIB-CM etiketleri tek hacimde durur; betik görüntüyü `mri.nii.gz` olarak kopyalar ve her etiketi `segmentations/<sınıf>_right.nii.gz` dosyasına ayırır (TotalSegmentator'ın klasör düzeni):
+
+   ```bash
+   python3 -I veri-hatti/oaizib-ayir.py ham/oaizib-cm/acilan/ts/imagesTs/oaizib_416_0000.nii.gz ham/oaizib-cm/acilan/ts/labelsTs/oaizib_416.nii.gz ham/oaizib-cm/hazir/oaizib_416
+   ```
+
+8. **Hazırla.** Görüntüleme hattının öbür setlerle aynı betiği çalışır. Set bilgisinde `"ayriKayit": true` yazdığı için setin kaydı `site/veri/goruntuleme.json` yerine set klasöründeki `set.json` dosyasına yazılır; listeye yalnız o dosyanın yolu (`ekSetler`) girer. Böylece ticari olmayan lisanslı veriden türeyen her şey (görüntü, etiket, etiketlerin merkezi ve kutusu) ayrı klasörde kalır.
+
+   ```bash
+   python3 -I veri-hatti/goruntu-hazirla.py ham/oaizib-cm/hazir/oaizib_416 mr-diz-nc veri-hatti/kurallar/goruntu-setleri/mr-diz-nc.json
+   ```
+
+   Çıktı: `site/goruntuleme/mr-diz-nc/` (96 blok, 19,8 MB; kırpılacak hava yoktur, hacim olduğu gibi kalır) ve `set.json`. Kıkırdak etiketleri TA2'deki genel terime (Cartilago articularis, TA2 382) bağlanır; etiketin `yer` alanı üzerinde durduğu kemiği, `kesim` alanı medial ya da lateral bölümünü söyler ve ad bunlarla yazılır ("Cartilago articularis · Tibia, medial"). Üç kıkırdak etiketi aynı yapı kaydına bağlı olduğu için quizde sorulmaz.
 
 
 
