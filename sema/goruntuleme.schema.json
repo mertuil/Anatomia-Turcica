@@ -53,6 +53,8 @@
         "inceleme": { "type": "string" },
         "boyut": { "$ref": "#/$defs/uclu" },
         "aralik": { "$ref": "#/$defs/uclu" },
+        "pencere": { "enum": ["yumusak", "kemik", "akciger", "tamAralik", "parlak", "yuksekKontrast"], "description": "İlk açılan pencere (yoksa türün ilk penceresi)" },
+        "olcekBilinmiyor": { "const": true, "description": "Kaynak voksel boyunu vermiyor: aralik eş yönlü bir varsayımdır (oranlar doğru), sayfa mm yazmaz" },
         "egim": { "type": "number", "minimum": 0, "maximum": 5, "description": "Dizi eksenlerinin hasta eksenlerinden sapması (derece); küçük olduğu için düzeltilmedi" },
         "kodlama": {
           "type": "array", "minItems": 2,

@@ -235,6 +235,7 @@ def main():
 
     veri_yolu = os.path.join(KOK, "site/veri/goruntuleme.json")
     veri = json.load(open(veri_yolu, encoding="utf-8")) if os.path.exists(veri_yolu) else {"surum": 1, "setler": []}
+    onceki_ek = veri.get("ekSetler", [])
     veri = {"surum": 1, "lisans": LISANS, "setler": veri.get("setler", [])}
     # MR'da kod birimsiz sinyaldir; tablo kodu kendisine eşler (pencere 0-255 üzerinde çalışır)
     kodlama = [[0, 0], [255, 255]] if mr else [[k, h] for k, h in KIRILMA]
@@ -249,7 +250,7 @@ def main():
         "kaynak": bilgi["kaynak"],
         "etiketler": kayitlar,
     }
-    ek = sorted(set(veri.get("ekSetler", [])) - {f"{ad}/set.json"})
+    ek = sorted(set(onceki_ek) - {f"{ad}/set.json"})
     veri["setler"] = [s for s in veri["setler"] if s["ad"] != ad]
     if bilgi.get("ayriKayit"):
         with open(os.path.join(hedef, "set.json"), "w", encoding="utf-8") as f:

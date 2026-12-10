@@ -11,7 +11,7 @@
  *   kutu: [number, number, number, number, number, number], voksel: number, yaklasik?: boolean,
  *   sorulmaz?: boolean, yer?: string, kesim?: 'medialis' | 'lateralis' }} GoruntuEtiketi
  * @typedef {{ ad: string, tur: string, bolge: string, baslik: { tr: string, en: string }, inceleme?: string,
- *   boyut: [number, number, number], aralik: [number, number, number], kodlama: [number, number][],
+ *   boyut: [number, number, number], aralik: [number, number, number], olcekBilinmiyor?: true, pencere?: string, kodlama: [number, number][],
  *   dosyalar: { blok: number, bloklar: { dosya: string, bayt: number }[] },
  *   kaynak: { ad: IkiDil, yazar: IkiDil, adres: string, lisans: string, degisiklik?: IkiDil, not?: IkiDil },
  *   pencereler?: string[], etiketler: GoruntuEtiketi[] }} GoruntuSeti
@@ -56,6 +56,16 @@ export function uygunDuzlemler(set) {
  */
 export function pencereleri(set) {
   return set.tur === 'MR' ? MR_PENCERELERI : BT_PENCERELERI;
+}
+
+/**
+ * Setin ilk açılan penceresi: kayıtta `pencere` varsa o, yoksa türün ilk penceresi.
+ * @param {{ tur: string, pencere?: string }} set
+ * @returns {Pencere}
+ */
+export function varsayilanPencere(set) {
+  const liste = pencereleri(set);
+  return liste.find((p) => p.ad === set.pencere) ?? liste[0];
 }
 
 /**

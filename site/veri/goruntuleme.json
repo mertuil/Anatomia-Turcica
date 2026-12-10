@@ -1837,6 +1837,1353 @@
    ]
   },
   {
+   "ad": "bt-yuz-iskeleti",
+   "tur": "BT",
+   "bolge": "yuz-iskeleti",
+   "baslik": {
+    "tr": "Yüz iskeleti BT (konik ışınlı)",
+    "en": "Facial skeleton CT (cone-beam)"
+   },
+   "inceleme": "Integrity_L_001",
+   "olcekBilinmiyor": true,
+   "pencere": "kemik",
+   "boyut": [
+    509,
+    391,
+    400
+   ],
+   "aralik": [
+    0.3125,
+    0.3125,
+    0.3125
+   ],
+   "kodlama": [
+    [
+     0,
+     -1000
+    ],
+    [
+     64,
+     -200
+    ],
+    [
+     189,
+     300
+    ],
+    [
+     255,
+     1300
+    ]
+   ],
+   "dosyalar": {
+    "blok": 4,
+    "bloklar": [
+     {
+      "dosya": "bt-yuz-iskeleti/blok-000.u8.gz",
+      "bayt": 486531
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-001.u8.gz",
+      "bayt": 565994
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-002.u8.gz",
+      "bayt": 589211
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-003.u8.gz",
+      "bayt": 594434
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-004.u8.gz",
+      "bayt": 598318
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-005.u8.gz",
+      "bayt": 603896
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-006.u8.gz",
+      "bayt": 608789
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-007.u8.gz",
+      "bayt": 612174
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-008.u8.gz",
+      "bayt": 613994
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-009.u8.gz",
+      "bayt": 612342
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-010.u8.gz",
+      "bayt": 607974
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-011.u8.gz",
+      "bayt": 592478
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-012.u8.gz",
+      "bayt": 592014
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-013.u8.gz",
+      "bayt": 589947
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-014.u8.gz",
+      "bayt": 589416
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-015.u8.gz",
+      "bayt": 591799
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-016.u8.gz",
+      "bayt": 590437
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-017.u8.gz",
+      "bayt": 587403
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-018.u8.gz",
+      "bayt": 584866
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-019.u8.gz",
+      "bayt": 583961
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-020.u8.gz",
+      "bayt": 584161
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-021.u8.gz",
+      "bayt": 582829
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-022.u8.gz",
+      "bayt": 580092
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-023.u8.gz",
+      "bayt": 576980
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-024.u8.gz",
+      "bayt": 571036
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-025.u8.gz",
+      "bayt": 562466
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-026.u8.gz",
+      "bayt": 558180
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-027.u8.gz",
+      "bayt": 554511
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-028.u8.gz",
+      "bayt": 551463
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-029.u8.gz",
+      "bayt": 547197
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-030.u8.gz",
+      "bayt": 546293
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-031.u8.gz",
+      "bayt": 543705
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-032.u8.gz",
+      "bayt": 539940
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-033.u8.gz",
+      "bayt": 539538
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-034.u8.gz",
+      "bayt": 552092
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-035.u8.gz",
+      "bayt": 569714
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-036.u8.gz",
+      "bayt": 573667
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-037.u8.gz",
+      "bayt": 574522
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-038.u8.gz",
+      "bayt": 574155
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-039.u8.gz",
+      "bayt": 574280
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-040.u8.gz",
+      "bayt": 571896
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-041.u8.gz",
+      "bayt": 569579
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-042.u8.gz",
+      "bayt": 567723
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-043.u8.gz",
+      "bayt": 562007
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-044.u8.gz",
+      "bayt": 557565
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-045.u8.gz",
+      "bayt": 555509
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-046.u8.gz",
+      "bayt": 554106
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-047.u8.gz",
+      "bayt": 554260
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-048.u8.gz",
+      "bayt": 556739
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-049.u8.gz",
+      "bayt": 561598
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-050.u8.gz",
+      "bayt": 562319
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-051.u8.gz",
+      "bayt": 562625
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-052.u8.gz",
+      "bayt": 565540
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-053.u8.gz",
+      "bayt": 568269
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-054.u8.gz",
+      "bayt": 571335
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-055.u8.gz",
+      "bayt": 573704
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-056.u8.gz",
+      "bayt": 575648
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-057.u8.gz",
+      "bayt": 576168
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-058.u8.gz",
+      "bayt": 574773
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-059.u8.gz",
+      "bayt": 577099
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-060.u8.gz",
+      "bayt": 581186
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-061.u8.gz",
+      "bayt": 582658
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-062.u8.gz",
+      "bayt": 582849
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-063.u8.gz",
+      "bayt": 581953
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-064.u8.gz",
+      "bayt": 581795
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-065.u8.gz",
+      "bayt": 579779
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-066.u8.gz",
+      "bayt": 579032
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-067.u8.gz",
+      "bayt": 577537
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-068.u8.gz",
+      "bayt": 583122
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-069.u8.gz",
+      "bayt": 584857
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-070.u8.gz",
+      "bayt": 580599
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-071.u8.gz",
+      "bayt": 576507
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-072.u8.gz",
+      "bayt": 573749
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-073.u8.gz",
+      "bayt": 549432
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-074.u8.gz",
+      "bayt": 551041
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-075.u8.gz",
+      "bayt": 553871
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-076.u8.gz",
+      "bayt": 555389
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-077.u8.gz",
+      "bayt": 553638
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-078.u8.gz",
+      "bayt": 549826
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-079.u8.gz",
+      "bayt": 547985
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-080.u8.gz",
+      "bayt": 547361
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-081.u8.gz",
+      "bayt": 544985
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-082.u8.gz",
+      "bayt": 541015
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-083.u8.gz",
+      "bayt": 535681
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-084.u8.gz",
+      "bayt": 529612
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-085.u8.gz",
+      "bayt": 524791
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-086.u8.gz",
+      "bayt": 521481
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-087.u8.gz",
+      "bayt": 515835
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-088.u8.gz",
+      "bayt": 512228
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-089.u8.gz",
+      "bayt": 507158
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-090.u8.gz",
+      "bayt": 503959
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-091.u8.gz",
+      "bayt": 502793
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-092.u8.gz",
+      "bayt": 491172
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-093.u8.gz",
+      "bayt": 400639
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-094.u8.gz",
+      "bayt": 304034
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-095.u8.gz",
+      "bayt": 218950
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-096.u8.gz",
+      "bayt": 142739
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-097.u8.gz",
+      "bayt": 80021
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-098.u8.gz",
+      "bayt": 30113
+     },
+     {
+      "dosya": "bt-yuz-iskeleti/blok-099.u8.gz",
+      "bayt": 5223
+     }
+    ]
+   },
+   "kaynak": {
+    "ad": {
+     "tr": "STS-Tooth veri seti, STS-3D-Tooth (inceleme Integrity_L_001)",
+     "en": "STS-Tooth dataset, STS-3D-Tooth (study Integrity_L_001)"
+    },
+    "yazar": {
+     "tr": "Yaqi Wang ve ark. (Scientific Data, 2025)",
+     "en": "Yaqi Wang et al. (Scientific Data, 2025)"
+    },
+    "adres": "https://doi.org/10.5281/zenodo.10597292",
+    "lisans": "CC BY 4.0",
+    "degisiklik": {
+     "tr": "Görüntü değerleri HU benzeri sayılara çevrildi (gerçek HU değildir) ve 8 bite kodlandı; voksel eş yönlü sayıldı; yüzün önü (burun ve dudaklar) her kesitte en öndeki kemiğin hemen önünden kesilip kaldırıldı ve vücut dışındaki hava kırpıldı. Etiketler kaynağın diş maskesinden değil, TotalSegmentator'ın açık craniofacial_structures ve teeth görevleriyle üretildi ve bu platformun yapı kayıtlarına eşlendi.",
+     "en": "Image values were converted to HU-like numbers (not true HU) and encoded to 8 bits; voxels were taken as isotropic; the front of the face (nose and lips) was cut away in each slice just in front of the most anterior bone and the air outside the body was cropped. The labels were not taken from the source's tooth mask but produced with TotalSegmentator's open craniofacial_structures and teeth tasks and mapped to this platform's structure records."
+    },
+    "not": {
+     "tr": "Otomatik etiket, anatomik olarak doğrulanmadı. Atıflar: Wang Y ve ark. A multi-modal dental dataset for semi-supervised deep learning image segmentation. Scientific Data 2025;12:117 (doi:10.1038/s41597-024-04306-9). Diş modeli ToothFairy3 verisiyle eğitilmiştir: Bolelli F ve ark. Segmenting Maxillofacial Structures in CBCT Volumes. CVPR 2025.",
+     "en": "Automatic labels, not anatomically verified. Citations: Wang Y et al. A multi-modal dental dataset for semi-supervised deep learning image segmentation. Scientific Data 2025;12:117 (doi:10.1038/s41597-024-04306-9). The tooth model was trained on ToothFairy3 data: Bolelli F et al. Segmenting Maxillofacial Structures in CBCT Volumes. CVPR 2025."
+    }
+   },
+   "etiketler": [
+    {
+     "no": 1,
+     "sinif": "lower_canine_left",
+     "yapi": "dens_caninus_inferior",
+     "kategori": "dis",
+     "renk": "#9fd3f0",
+     "merkez": [
+      303,
+      68,
+      318
+     ],
+     "kutu": [
+      291,
+      53,
+      275,
+      319,
+      84,
+      382
+     ],
+     "taraf": "sol",
+     "voksel": 27631
+    },
+    {
+     "no": 2,
+     "sinif": "lower_canine_right",
+     "yapi": "dens_caninus_inferior",
+     "kategori": "dis",
+     "renk": "#9fd3f0",
+     "merkez": [
+      229,
+      67,
+      319
+     ],
+     "kutu": [
+      213,
+      52,
+      279,
+      242,
+      84,
+      380
+     ],
+     "taraf": "sag",
+     "voksel": 28221
+    },
+    {
+     "no": 3,
+     "sinif": "lower_central_incisor_left",
+     "yapi": "dens_incisivus_medialis_inferior",
+     "kategori": "dis",
+     "renk": "#f4e7a1",
+     "merkez": [
+      274,
+      49,
+      306
+     ],
+     "kutu": [
+      267,
+      34,
+      275,
+      282,
+      71,
+      348
+     ],
+     "taraf": "sol",
+     "voksel": 9495
+    },
+    {
+     "no": 4,
+     "sinif": "lower_central_incisor_right",
+     "yapi": "dens_incisivus_medialis_inferior",
+     "kategori": "dis",
+     "renk": "#f4e7a1",
+     "merkez": [
+      260,
+      49,
+      305
+     ],
+     "kutu": [
+      251,
+      32,
+      277,
+      266,
+      71,
+      348
+     ],
+     "taraf": "sag",
+     "voksel": 10163
+    },
+    {
+     "no": 5,
+     "sinif": "lower_first_molar_left",
+     "yapi": "dens_molaris_primus_inferior",
+     "kategori": "dis",
+     "renk": "#f0c08a",
+     "merkez": [
+      348,
+      137,
+      299
+     ],
+     "kutu": [
+      327,
+      114,
+      272,
+      369,
+      159,
+      350
+     ],
+     "taraf": "sol",
+     "voksel": 41135
+    },
+    {
+     "no": 6,
+     "sinif": "lower_first_molar_right",
+     "yapi": "dens_molaris_primus_inferior",
+     "kategori": "dis",
+     "renk": "#f0c08a",
+     "merkez": [
+      185,
+      135,
+      303
+     ],
+     "kutu": [
+      165,
+      114,
+      277,
+      205,
+      158,
+      354
+     ],
+     "taraf": "sag",
+     "voksel": 41931
+    },
+    {
+     "no": 7,
+     "sinif": "lower_first_premolar_left",
+     "yapi": "dens_premolaris_primus_inferior",
+     "kategori": "dis",
+     "renk": "#c4a8f0",
+     "merkez": [
+      321,
+      84,
+      312
+     ],
+     "kutu": [
+      309,
+      71,
+      285,
+      337,
+      99,
+      369
+     ],
+     "taraf": "sol",
+     "voksel": 21555
+    },
+    {
+     "no": 8,
+     "sinif": "lower_first_premolar_right",
+     "yapi": "dens_premolaris_primus_inferior",
+     "kategori": "dis",
+     "renk": "#c4a8f0",
+     "merkez": [
+      210,
+      83,
+      312
+     ],
+     "kutu": [
+      193,
+      69,
+      285,
+      221,
+      95,
+      374
+     ],
+     "taraf": "sag",
+     "voksel": 21722
+    },
+    {
+     "no": 9,
+     "sinif": "lower_lateral_incisor_left",
+     "yapi": "dens_incisivus_lateralis_inferior",
+     "kategori": "dis",
+     "renk": "#a8e6a1",
+     "merkez": [
+      288,
+      55,
+      309
+     ],
+     "kutu": [
+      278,
+      37,
+      275,
+      301,
+      78,
+      356
+     ],
+     "taraf": "sol",
+     "voksel": 13957
+    },
+    {
+     "no": 10,
+     "sinif": "lower_lateral_incisor_right",
+     "yapi": "dens_incisivus_lateralis_inferior",
+     "kategori": "dis",
+     "renk": "#a8e6a1",
+     "merkez": [
+      245,
+      54,
+      308
+     ],
+     "kutu": [
+      230,
+      37,
+      216,
+      257,
+      76,
+      358
+     ],
+     "taraf": "sag",
+     "voksel": 14767
+    },
+    {
+     "no": 11,
+     "sinif": "lower_second_molar_left",
+     "yapi": "dens_molaris_secundus_inferior",
+     "kategori": "dis",
+     "renk": "#8af0d8",
+     "merkez": [
+      360,
+      170,
+      283
+     ],
+     "kutu": [
+      336,
+      149,
+      256,
+      377,
+      188,
+      329
+     ],
+     "taraf": "sol",
+     "voksel": 36455
+    },
+    {
+     "no": 12,
+     "sinif": "lower_second_molar_right",
+     "yapi": "dens_molaris_secundus_inferior",
+     "kategori": "dis",
+     "renk": "#8af0d8",
+     "merkez": [
+      174,
+      171,
+      291
+     ],
+     "kutu": [
+      157,
+      149,
+      262,
+      197,
+      188,
+      338
+     ],
+     "taraf": "sag",
+     "voksel": 40338
+    },
+    {
+     "no": 13,
+     "sinif": "lower_second_premolar_left",
+     "yapi": "dens_premolaris_secundus_inferior",
+     "kategori": "dis",
+     "renk": "#f0a8c8",
+     "merkez": [
+      335,
+      110,
+      307
+     ],
+     "kutu": [
+      320,
+      93,
+      283,
+      346,
+      123,
+      372
+     ],
+     "taraf": "sol",
+     "voksel": 18927
+    },
+    {
+     "no": 14,
+     "sinif": "lower_second_premolar_right",
+     "yapi": "dens_premolaris_secundus_inferior",
+     "kategori": "dis",
+     "renk": "#f0a8c8",
+     "merkez": [
+      196,
+      109,
+      309
+     ],
+     "kutu": [
+      184,
+      93,
+      283,
+      212,
+      121,
+      372
+     ],
+     "taraf": "sag",
+     "voksel": 20239
+    },
+    {
+     "no": 15,
+     "sinif": "lower_third_molar_left",
+     "yapi": "dens_molaris_tertius_inferior",
+     "kategori": "dis",
+     "renk": "#e88a8a",
+     "merkez": [
+      382,
+      197,
+      283
+     ],
+     "kutu": [
+      362,
+      180,
+      261,
+      398,
+      225,
+      306
+     ],
+     "taraf": "sol",
+     "voksel": 30863
+    },
+    {
+     "no": 16,
+     "sinif": "lower_third_molar_right",
+     "yapi": "dens_molaris_tertius_inferior",
+     "kategori": "dis",
+     "renk": "#e88a8a",
+     "merkez": [
+      157,
+      202,
+      283
+     ],
+     "kutu": [
+      136,
+      181,
+      258,
+      178,
+      223,
+      302
+     ],
+     "taraf": "sag",
+     "voksel": 30863
+    },
+    {
+     "no": 17,
+     "sinif": "mandible",
+     "yapi": "mandibula",
+     "kategori": "kemik",
+     "renk": "#e8c070",
+     "merkez": [
+      245,
+      202,
+      315
+     ],
+     "kutu": [
+      62,
+      42,
+      80,
+      460,
+      328,
+      393
+     ],
+     "voksel": 2487050
+    },
+    {
+     "no": 18,
+     "sinif": "mandibular_canal_left",
+     "yapi": "canalis_mandibulae",
+     "kategori": "kemik",
+     "renk": "#e860c8",
+     "merkez": [
+      405,
+      221,
+      321
+     ],
+     "kutu": [
+      341,
+      103,
+      150,
+      423,
+      252,
+      385
+     ],
+     "taraf": "sol",
+     "voksel": 11620
+    },
+    {
+     "no": 19,
+     "sinif": "mandibular_canal_right",
+     "yapi": "canalis_mandibulae",
+     "kategori": "kemik",
+     "renk": "#e860c8",
+     "merkez": [
+      130,
+      223,
+      309
+     ],
+     "kutu": [
+      115,
+      103,
+      149,
+      402,
+      252,
+      388
+     ],
+     "taraf": "sag",
+     "voksel": 11379
+    },
+    {
+     "no": 20,
+     "sinif": "maxilla_left",
+     "yapi": "maxilla",
+     "kategori": "kemik",
+     "renk": "#d8d0a0",
+     "merkez": [
+      317,
+      105,
+      199
+     ],
+     "kutu": [
+      266,
+      31,
+      149,
+      380,
+      209,
+      253
+     ],
+     "taraf": "sol",
+     "yaklasik": true,
+     "voksel": 383135
+    },
+    {
+     "no": 21,
+     "sinif": "maxilla_right",
+     "yapi": "maxilla",
+     "kategori": "kemik",
+     "renk": "#d8d0a0",
+     "merkez": [
+      207,
+      111,
+      198
+     ],
+     "kutu": [
+      147,
+      31,
+      149,
+      265,
+      220,
+      253
+     ],
+     "taraf": "sag",
+     "yaklasik": true,
+     "voksel": 451474
+    },
+    {
+     "no": 22,
+     "sinif": "maxillary_sinus_left",
+     "yapi": "sinus_maxillaris",
+     "kategori": "hava",
+     "renk": "#a070f0",
+     "merkez": [
+      345,
+      140,
+      103
+     ],
+     "kutu": [
+      288,
+      66,
+      13,
+      417,
+      204,
+      204
+     ],
+     "taraf": "sol",
+     "voksel": 1200577
+    },
+    {
+     "no": 23,
+     "sinif": "maxillary_sinus_right",
+     "yapi": "sinus_maxillaris",
+     "kategori": "hava",
+     "renk": "#a070f0",
+     "merkez": [
+      178,
+      151,
+      108
+     ],
+     "kutu": [
+      110,
+      76,
+      21,
+      226,
+      214,
+      197
+     ],
+     "taraf": "sag",
+     "voksel": 931863
+    },
+    {
+     "no": 24,
+     "sinif": "pharynx",
+     "yapi": "pharynx",
+     "kategori": "hava",
+     "renk": "#60b8f0",
+     "merkez": [
+      270,
+      239,
+      163
+     ],
+     "kutu": [
+      209,
+      207,
+      149,
+      319,
+      252,
+      278
+     ],
+     "yaklasik": true,
+     "voksel": 101417
+    },
+    {
+     "no": 25,
+     "sinif": "skull",
+     "yapi": "cranium",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      262,
+      226,
+      80
+     ],
+     "kutu": [
+      35,
+      7,
+      0,
+      489,
+      390,
+      253
+     ],
+     "voksel": 5544533
+    },
+    {
+     "no": 26,
+     "sinif": "upper_canine_left",
+     "yapi": "dens_caninus_superior",
+     "kategori": "dis",
+     "renk": "#9fd3f0",
+     "merkez": [
+      315,
+      63,
+      243
+     ],
+     "kutu": [
+      302,
+      44,
+      178,
+      330,
+      84,
+      281
+     ],
+     "taraf": "sol",
+     "voksel": 29577
+    },
+    {
+     "no": 27,
+     "sinif": "upper_canine_right",
+     "yapi": "dens_caninus_superior",
+     "kategori": "dis",
+     "renk": "#9fd3f0",
+     "merkez": [
+      209,
+      64,
+      250
+     ],
+     "kutu": [
+      192,
+      47,
+      182,
+      221,
+      83,
+      282
+     ],
+     "taraf": "sag",
+     "voksel": 24471
+    },
+    {
+     "no": 28,
+     "sinif": "upper_central_incisor_left",
+     "yapi": "dens_incisivus_medialis_superior",
+     "kategori": "dis",
+     "renk": "#f4e7a1",
+     "merkez": [
+      274,
+      32,
+      257
+     ],
+     "kutu": [
+      264,
+      16,
+      205,
+      289,
+      63,
+      287
+     ],
+     "taraf": "sol",
+     "voksel": 19457
+    },
+    {
+     "no": 29,
+     "sinif": "upper_central_incisor_right",
+     "yapi": "dens_incisivus_medialis_superior",
+     "kategori": "dis",
+     "renk": "#f4e7a1",
+     "merkez": [
+      251,
+      30,
+      255
+     ],
+     "kutu": [
+      235,
+      16,
+      206,
+      263,
+      60,
+      289
+     ],
+     "taraf": "sag",
+     "voksel": 17479
+    },
+    {
+     "no": 30,
+     "sinif": "upper_first_molar_left",
+     "yapi": "dens_molaris_primus_superior",
+     "kategori": "dis",
+     "renk": "#f0c08a",
+     "merkez": [
+      345,
+      134,
+      241
+     ],
+     "kutu": [
+      323,
+      116,
+      189,
+      362,
+      153,
+      269
+     ],
+     "taraf": "sol",
+     "voksel": 41100
+    },
+    {
+     "no": 31,
+     "sinif": "upper_first_molar_right",
+     "yapi": "dens_molaris_primus_superior",
+     "kategori": "dis",
+     "renk": "#f0c08a",
+     "merkez": [
+      181,
+      139,
+      246
+     ],
+     "kutu": [
+      163,
+      120,
+      192,
+      202,
+      158,
+      273
+     ],
+     "taraf": "sag",
+     "voksel": 39448
+    },
+    {
+     "no": 32,
+     "sinif": "upper_first_premolar_left",
+     "yapi": "dens_premolaris_primus_superior",
+     "kategori": "dis",
+     "renk": "#c4a8f0",
+     "merkez": [
+      328,
+      85,
+      253
+     ],
+     "kutu": [
+      310,
+      69,
+      194,
+      343,
+      95,
+      281
+     ],
+     "taraf": "sol",
+     "voksel": 26537
+    },
+    {
+     "no": 33,
+     "sinif": "upper_first_premolar_right",
+     "yapi": "dens_premolaris_primus_superior",
+     "kategori": "dis",
+     "renk": "#c4a8f0",
+     "merkez": [
+      198,
+      88,
+      254
+     ],
+     "kutu": [
+      181,
+      72,
+      200,
+      213,
+      99,
+      281
+     ],
+     "taraf": "sag",
+     "voksel": 25065
+    },
+    {
+     "no": 34,
+     "sinif": "upper_lateral_incisor_left",
+     "yapi": "dens_incisivus_lateralis_superior",
+     "kategori": "dis",
+     "renk": "#a8e6a1",
+     "merkez": [
+      294,
+      45,
+      247
+     ],
+     "kutu": [
+      283,
+      24,
+      198,
+      311,
+      73,
+      282
+     ],
+     "taraf": "sol",
+     "voksel": 21425
+    },
+    {
+     "no": 35,
+     "sinif": "upper_lateral_incisor_right",
+     "yapi": "dens_incisivus_lateralis_superior",
+     "kategori": "dis",
+     "renk": "#a8e6a1",
+     "merkez": [
+      232,
+      50,
+      240
+     ],
+     "kutu": [
+      219,
+      34,
+      210,
+      242,
+      71,
+      255
+     ],
+     "taraf": "sag",
+     "voksel": 8102
+    },
+    {
+     "no": 36,
+     "sinif": "upper_second_molar_left",
+     "yapi": "dens_molaris_secundus_superior",
+     "kategori": "dis",
+     "renk": "#8af0d8",
+     "merkez": [
+      350,
+      165,
+      226
+     ],
+     "kutu": [
+      323,
+      148,
+      181,
+      367,
+      183,
+      255
+     ],
+     "taraf": "sol",
+     "voksel": 39210
+    },
+    {
+     "no": 37,
+     "sinif": "upper_second_molar_right",
+     "yapi": "dens_molaris_secundus_superior",
+     "kategori": "dis",
+     "renk": "#8af0d8",
+     "merkez": [
+      177,
+      170,
+      233
+     ],
+     "kutu": [
+      158,
+      154,
+      186,
+      200,
+      188,
+      261
+     ],
+     "taraf": "sag",
+     "voksel": 38091
+    },
+    {
+     "no": 38,
+     "sinif": "upper_second_premolar_left",
+     "yapi": "dens_premolaris_secundus_superior",
+     "kategori": "dis",
+     "renk": "#f0a8c8",
+     "merkez": [
+      334,
+      108,
+      249
+     ],
+     "kutu": [
+      322,
+      95,
+      187,
+      350,
+      119,
+      278
+     ],
+     "taraf": "sol",
+     "voksel": 23188
+    },
+    {
+     "no": 39,
+     "sinif": "upper_second_premolar_right",
+     "yapi": "dens_premolaris_secundus_superior",
+     "kategori": "dis",
+     "renk": "#f0a8c8",
+     "merkez": [
+      191,
+      112,
+      253
+     ],
+     "kutu": [
+      174,
+      98,
+      184,
+      205,
+      124,
+      278
+     ],
+     "taraf": "sag",
+     "voksel": 23391
+    },
+    {
+     "no": 40,
+     "sinif": "upper_third_molar_right",
+     "yapi": "dens_molaris_tertius_superior",
+     "kategori": "dis",
+     "renk": "#e88a8a",
+     "merkez": [
+      179,
+      199,
+      219
+     ],
+     "kutu": [
+      160,
+      184,
+      189,
+      199,
+      214,
+      244
+     ],
+     "taraf": "sag",
+     "voksel": 24633
+    }
+   ]
+  },
+  {
    "ad": "mr-bel-omurgasi",
    "tur": "MR",
    "bolge": "bel-omurgasi",

@@ -1,0 +1,31 @@
+{
+ "tur": "BT",
+ "bolge": "yuz-iskeleti",
+ "baslik": {
+  "tr": "Yüz iskeleti BT (konik ışınlı)",
+  "en": "Facial skeleton CT (cone-beam)"
+ },
+ "inceleme": "Integrity_L_001",
+ "olcekBilinmiyor": true,
+ "pencere": "kemik",
+ "kaynak": {
+  "ad": {
+   "tr": "STS-Tooth veri seti, STS-3D-Tooth (inceleme Integrity_L_001)",
+   "en": "STS-Tooth dataset, STS-3D-Tooth (study Integrity_L_001)"
+  },
+  "yazar": {
+   "tr": "Yaqi Wang ve ark. (Scientific Data, 2025)",
+   "en": "Yaqi Wang et al. (Scientific Data, 2025)"
+  },
+  "adres": "https://doi.org/10.5281/zenodo.10597292",
+  "lisans": "CC BY 4.0",
+  "degisiklik": {
+   "tr": "Görüntü değerleri HU benzeri sayılara çevrildi (gerçek HU değildir) ve 8 bite kodlandı; voksel eş yönlü sayıldı; yüzün önü (burun ve dudaklar) her kesitte en öndeki kemiğin hemen önünden kesilip kaldırıldı ve vücut dışındaki hava kırpıldı. Etiketler kaynağın diş maskesinden değil, TotalSegmentator'ın açık craniofacial_structures ve teeth görevleriyle üretildi ve bu platformun yapı kayıtlarına eşlendi.",
+   "en": "Image values were converted to HU-like numbers (not true HU) and encoded to 8 bits; voxels were taken as isotropic; the front of the face (nose and lips) was cut away in each slice just in front of the most anterior bone and the air outside the body was cropped. The labels were not taken from the source's tooth mask but produced with TotalSegmentator's open craniofacial_structures and teeth tasks and mapped to this platform's structure records."
+  },
+  "not": {
+   "tr": "Otomatik etiket, anatomik olarak doğrulanmadı. Atıflar: Wang Y ve ark. A multi-modal dental dataset for semi-supervised deep learning image segmentation. Scientific Data 2025;12:117 (doi:10.1038/s41597-024-04306-9). Diş modeli ToothFairy3 verisiyle eğitilmiştir: Bolelli F ve ark. Segmenting Maxillofacial Structures in CBCT Volumes. CVPR 2025.",
+   "en": "Automatic labels, not anatomically verified. Citations: Wang Y et al. A multi-modal dental dataset for semi-supervised deep learning image segmentation. Scientific Data 2025;12:117 (doi:10.1038/s41597-024-04306-9). The tooth model was trained on ToothFairy3 data: Bolelli F et al. Segmenting Maxillofacial Structures in CBCT Volumes. CVPR 2025."
+  }
+ }
+}

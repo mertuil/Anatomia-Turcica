@@ -161,10 +161,13 @@ test('quiz: yaklaşık ve sorulmaz etiketler soru olmaz; sorulmaz etiketler seç
 test('veri: omurilik etiketi yaklaşık ve Cauda equina\'yı da kapsar; tek tek omur ve kaburgalar sorulmaz; kaynak iki dilli', () => {
   for (const set of dosya.setler) {
     const omurilik = set.etiketler.find((/** @type {any} */ e) => e.sinif === 'spinal_cord');
-    assert.ok(omurilik, `${set.ad}: spinal_cord etiketi yok`);
-    assert.equal(omurilik.yapi, 'medulla_spinalis');
-    assert.deepEqual(omurilik.ekYapilar, ['cauda_equina']);
-    assert.equal(omurilik.yaklasik, true);
+    // TotalSegmentator veri setlerinden gelen her sette omurilik vardır (yüz iskeleti KIBT'sinde yoktur).
+    if (set.kaynak.ad.en.startsWith('TotalSegmentator')) assert.ok(omurilik, `${set.ad}: spinal_cord etiketi yok`);
+    if (omurilik) {
+      assert.equal(omurilik.yapi, 'medulla_spinalis');
+      assert.deepEqual(omurilik.ekYapilar, ['cauda_equina']);
+      assert.equal(omurilik.yaklasik, true);
+    }
     for (const e of set.etiketler) {
       const tek = /^(rib_(left|right)_\d+|vertebrae_(C[3-7]|T\d+|L[1-5]))$/.test(e.sinif);
       assert.equal(e.sorulmaz === true, tek, `${set.ad}: ${e.sinif}`);

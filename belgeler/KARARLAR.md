@@ -1102,6 +1102,12 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Diz MR seti (`mr-diz-nc`) hem hacim dosyalarını hem kaydını kendi klasöründe tutar (`site/goruntuleme/mr-diz-nc/set.json`). `site/veri/goruntuleme.json` (CC BY-SA 4.0) yalnız bu dosyanın yolunu `ekSetler` listesinde taşır; sayfa listeyi indirince ek setleri de indirir. Böylece lisans sınırı dosya sınırı olarak kalır (CLAUDE.md, 6).
    - TA2'de femur ya da tibia kıkırdağı için ayrı terim yoktur. Kıkırdak etiketleri genel terime (Cartilago articularis, TA2 382; FIPAT TA2, 2. bölüm, s. 23) bağlanır. Etiketin `yer` alanı üzerinde durduğu kemiği, `kesim` alanı medial ya da lateral bölümünü söyler; ad bunlarla yazılır ("Cartilago articularis · Tibia, medial"). Yeni bir Türkçe ya da kalıpla kurulmuş ad gerekmez. Aynı yapıya bağlı üç etiket quizde sorulmaz.
    - OAIZIB-CM'nin başlığındaki yön (RAS) doğrudur; sağ dizde lateral taraf hastanın sağındadır, set çevrilmez.
+321. **Yüz iskeleti seti STS-Tooth'un bir KIBT'sinden, otomatik etiketlerle kurulur (10 Aralık 2026).** Sahibi, ilk tam KIBT'yle (Integrity_L_001) seti kurmayı onayladı.
+   - Set `bt-yuz-iskeleti`, BT türünde ("Yüz iskeleti BT (konik ışınlı)"). Kaynak voksel boyunu ve HU'yu vermez: değerler HU ≈ 4000 × değer − 1000 ile çevrilir, voksel eş yönlü 0,3125 mm sayılır (yalnız modeller ve oranlar için). Kayıtta `olcekBilinmiyor: true` durur; sayfa bu sette mm yazmaz. Set kemik penceresiyle açılır (kayıtta `pencere`).
+   - Etiketler TotalSegmentator'ın açık (Apache-2.0) `craniofacial_structures` ve `teeth` görevlerinden gelir; kaynağın tek sınıflı diş maskesi kullanılmaz (otomatik dişlerin birleşimi onunla Dice 0,88). Not: "Otomatik etiket, anatomik olarak doğrulanmadı."
+   - Yüzün önü her aksiyel kesitte, yüzün orta bandındaki en öndeki kemiğin 3 voksel önünden koronal bir çizgiyle kesilir (burun ve dudaklar gider). Sütun sütun kesmek yanaklarda şerit bıraktığı için bırakıldı.
+   - Yeni kayıtlar: Canalis mandibulae (TA2 867; FIPAT TA2, 2. bölüm, s. 17), Sinus maxillaris (TA2 3177; 3. bölüm, s. 15), üst ve alt üçüncü büyük azı dişleri (kalıpla kurulmuş, TA2 911'e yakın; Türkçe adları taslak). Maksilla etiketi yaklaşıktır (yalnız dişlerin çevresi); farinks etiketi yalnız görüntü alanındaki hava yolu boşluğudur. Kafatasının geri kalanı Cranium etiketidir.
+   - Etiket listesine iki grup eklendi: Dişler (`dis`) ve Hava boşlukları (`hava`).
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 

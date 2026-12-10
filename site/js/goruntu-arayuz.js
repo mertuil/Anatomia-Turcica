@@ -8,7 +8,7 @@
 import { doldur, el, simge } from './dom.js';
 import {
   DUZLEMLER, blokSirasi, blokYerlestir, bloklar, dilimAl, dilimBoya, dilimEtiketleri, duzlemOlcusu,
-  enGenisDilim, griTablosu, huTablosu, merkezDilimi, pencereleri, quizSorulari, rgb, uygunDuzlemler, voksel,
+  enGenisDilim, griTablosu, huTablosu, varsayilanPencere, merkezDilimi, pencereleri, quizSorulari, rgb, uygunDuzlemler, voksel,
 } from './goruntu.js';
 import { gzIndir } from './veri.js';
 import { kucultmeKatsayisi, kutulariBirlestir } from './voksel.js';
@@ -27,7 +27,7 @@ const QUIZ_SORU = 10;
 /** Voksel sekmesinde kaba ayrıntının hedef voksel boyu (mm; goruntu-voksel.js ile aynı). */
 const KABA_MM = 3;
 /** Voksel sekmesindeki yapı gruplarının sırası (etiketin kategorisi). */
-const GRUP_SIRASI = ['kemik', 'kikirdak', 'kas', 'organ', 'akciger', 'arter', 'ven', 'sinir'];
+const GRUP_SIRASI = ['kemik', 'dis', 'kikirdak', 'kas', 'organ', 'akciger', 'hava', 'arter', 'ven', 'sinir'];
 
 /** Aynı anda inen blok sayısı (ilk blok tek başına iner ki ilk kesit çabuk görünsün). */
 const ESZAMANLI = 4;
@@ -149,7 +149,7 @@ export function goruntuEkraniKur(g) {
   /** @type {Duzlem} */
   let duzlem = 'aksiyel';
   const dilimler = { aksiyel: 0, koronal: 0, sagital: 0 };
-  let pencere = pencereleri(set)[0];
+  let pencere = varsayilanPencere(set);
   // Renkler EasyAnat'taki gibi kapalı başlar; seçili ve üzerine gelinen yapı yine çizilir.
   let etiketAcik = false;
   /** @type {number | null} */
@@ -242,7 +242,7 @@ export function goruntuEkraniKur(g) {
 
   function setHazirla() {
     hu = huTablosu(set.kodlama);
-    if (!pencereleri(set).includes(pencere)) pencere = pencereleri(set)[0];
+    if (set.pencere || !pencereleri(set).includes(pencere)) pencere = varsayilanPencere(set);
     if (!uygunDuzlemler(set).includes(duzlem)) duzlem = uygunDuzlemler(set)[0];
     gri = griTablosu(hu, pencere);
     renkler = Array(256).fill(null);
@@ -1101,7 +1101,7 @@ export function goruntuEkraniKur(g) {
     yan.prepend(el('section', { sinif: 'goruntuYardim' },
       el('h2', {}, m('voksel')),
       el('p', {}, m('vokselGiris')),
-      el('p', { sinif: 'soluk' }, m('vokselBoyu', { boyut: vokselBoyu() }), kalin ? ` ${m('kalinKesit')}` : '')));
+      el('p', { sinif: 'soluk' }, set.olcekBilinmiyor ? m('olcekBilinmiyor') : m('vokselBoyu', { boyut: vokselBoyu() }), kalin ? ` ${m('kalinKesit')}` : '')));
     vokselGuncelle();
   }
 
@@ -1120,7 +1120,7 @@ export function goruntuEkraniKur(g) {
       ...setDenetimleri(),
       hapGrubu(m('ayrinti'), [
         hapDugme(m('ince'), vokselAyrinti === 'ince', () => { vokselAyrinti = 'ince'; vokselCiz(); }),
-        hapDugme(m('kaba'), vokselAyrinti === 'kaba', () => { vokselAyrinti = 'kaba'; vokselCiz(); }),
+        hapDugme(m(set.olcekBilinmiyor ? 'kabaOlceksiz' : 'kaba'), vokselAyrinti === 'kaba', () => { vokselAyrinti = 'kaba'; vokselCiz(); }),
       ]),
       tek(m('kes'), vokselKes, () => { vokselKes = !vokselKes; vokselDenetimCiz(); vokselGuncelle(vokselKes ? 'kesit' : undefined); }),
       tek(m('kesitGoruntusu'), vokselGoruntu, () => { vokselGoruntu = !vokselGoruntu; vokselDenetimCiz(); vokselGuncelle(); }, !vokselKes),
@@ -1153,6 +1153,7 @@ export function goruntuEkraniKur(g) {
     const grupAdlari = {
       kemik: m('grupKemik'), kikirdak: m('grupKikirdak'), kas: m('grupKas'), organ: m('grupOrgan'),
       akciger: m('grupAkciger'), arter: m('grupArter'), ven: m('grupVen'), sinir: m('grupSinir'),
+      dis: m('grupDis'), hava: m('grupHava'),
     };
     const gruplar = [...new Set(set.etiketler.map((e) => e.kategori))]
       .sort((a, b) => (GRUP_SIRASI.indexOf(a) + 1 || 99) - (GRUP_SIRASI.indexOf(b) + 1 || 99));

@@ -23,6 +23,7 @@ pleura,3322,zar,solunum,govde,gogus,systema_respiratorium,tek,solunum
 systema_respiratorium,3133,grup,solunum,,,,tek,
 nasus,3134,organ,solunum,bas,,systema_respiratorium,tek,
 tunica_mucosa_nasi,3158,organ-bolumu,solunum,bas,,nasus,tek,solunum
+sinus_maxillaris,3177,organ-bolumu,solunum,bas,,nasus,cift,yok
 larynx,3184,organ,solunum,boyun,,systema_respiratorium,tek,
 epiglottis,3190,kikirdak,solunum,boyun,,larynx,tek,solunum
 arbor_tracheobronchialis,3212,grup,solunum,govde,gogus,systema_respiratorium,tek,

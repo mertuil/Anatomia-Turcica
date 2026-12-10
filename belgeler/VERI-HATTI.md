@@ -408,7 +408,7 @@ Kaynak: OAIZIB-CM (Zenodo 14934086, sürüm 1.0, CC BY-NC 4.0; Hugging Face `Yon
 
 
 
-### Yüz iskeleti KIBT (STS-Tooth; inceleniyor)
+### Yüz iskeleti KIBT (STS-Tooth)
 
 Kaynak: STS-Tooth (Zenodo 10597292, CC BY 4.0). Arşiv tek bir zip dosyasının 15 parçaya bölünmüş hâlidir (31,8 GB). `veri-hatti/sts-indir.py` dizini son parçanın sonundan okur ve yalnız istenen dosyaları aralıklı isteklerle indirir (CRC denetimli); arşivin tamamı inmez:
 
@@ -419,6 +419,22 @@ python3 -I veri-hatti/sts-indir.py ham/sts-tooth/indirilen SD-Tooth/STS-3D-Tooth
 1. **İçerik.** `STS-3D-Tooth/Integrity/Labeled` altında 10 tam KIBT ve maskesi; `Unlabeled` altında 231 KIBT; `ROI` altında dişe göre kırpılmış 22 etiketli, 108 etiketsiz hacim. Hacimler 512 × 512 × 400, float32, değerler 0-1 arasına ölçekli (HU yok). Başlıktaki voksel boyutu 1 mm'dir ama gerçek değer değildir; makale de çekim değerlerini vermez. Maske tek sınıftır (bütün dişler).
 2. **Otomatik etiketler (deneme, `Integrity_L_001`).** TotalSegmentator modelleri HU bekler; görüntü HU ≈ 4000 × değer − 1000 ile çevrildi (hava 0 → −1000, yumuşak doku ≈ 0,26 → 40) ve modellerin yeniden örneklemesi için voksel 0,3125 mm sayıldı (512 vokselde 16 cm'lik görüntü alanı varsayımı; yalnız modeli çalıştırmak içindir, sitede ölçek olarak yazılmaz). `craniofacial_structures` mandibula, kafatası, üst ve alt dişler ve maksiller sinüsü; `teeth` 31 dişi tek tek (FDI numaralarıyla), alt ve üst çeneyi, iki canalis mandibulae'yi, iki maksiller sinüsü ve farinksi verdi. Otomatik dişlerin birleşimi elle çizilmiş maskeyle Dice 0,88 tutar.
 3. **Araç notu.** TotalSegmentator 2.x'te `teeth` görevi kırpma modelini çağırırken aygıt adını kaybeder (`convert_device_to_string` dizgi aygıt adında `None` döner). `ham/araclar/ts-venv` içindeki kurulumda işlevin sonuna `return device` eklendi. Model ağırlıkları `ham/araclar/ts-ev` altındadır (`TOTALSEG_HOME_DIR`, istatistik gönderilmez).
+4. **HU benzeri görüntü ve görevler.**
+
+   ```bash
+   D=ham/sts-tooth
+   python3 -I veri-hatti/sts-ayir.py hu $D/indirilen/SD-Tooth/STS-3D-Tooth/Integrity/Labeled/Image/Integrity_L_001.nii.gz $D/deneme/L001-hu.nii.gz
+   export TOTALSEG_HOME_DIR=$PWD/ham/araclar/ts-ev
+   ham/araclar/ts-venv/bin/TotalSegmentator -i $D/deneme/L001-hu.nii.gz -o $D/deneme/kranyofasiyal --task craniofacial_structures --device mps
+   ham/araclar/ts-venv/bin/TotalSegmentator -i $D/deneme/L001-hu.nii.gz -o $D/deneme/disler --task teeth --device mps
+   ```
+5. **Etiketler ve yüz.** `sts-ayir.py ayir` her dişi pulpasıyla birleştirir (FDI çeyreğinden çene ve taraf), mandibulayı ve sinüsü `craniofacial_structures`'tan, üst çeneyi, kanalları ve farinksi `teeth`'ten alır; üst çeneyi ve sinüsü karşılıklı dişlerin ortalarından geçen orta düzlemden ikiye ayırır, etiketleri üst üste bindirmez ve yüzün önünü keser (321. karar). Bu incelemede orta düzlem 15 diş çiftinden bulundu; 18 ve 28 numaralı dişlerden yalnız 18 var.
+
+   ```bash
+   python3 -I veri-hatti/sts-ayir.py ayir $D/deneme/L001-hu.nii.gz $D/deneme/kranyofasiyal $D/deneme/disler $D/hazir-L001
+   python3 -I veri-hatti/goruntu-hazirla.py $D/hazir-L001 bt-yuz-iskeleti veri-hatti/kurallar/goruntu-setleri/bt-yuz-iskeleti.json
+   ```
+6. **Sonuç.** 509 × 391 × 400 voksel, 40 etiket, 100 blok, 53,7 MB. Sağ-sol başlıktaki yöne göredir (sütun 0 hastanın sağı); görüntüde bunu doğrulayan bir işaret yoktur.
 
 ## Terim ve yapı verisi hattı
 

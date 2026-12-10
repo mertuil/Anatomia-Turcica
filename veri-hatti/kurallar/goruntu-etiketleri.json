@@ -1,5 +1,5 @@
 {
- "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin ve OAIZIB-CM'nin sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için).",
+ "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin, OAIZIB-CM'nin ve STS-Tooth için TotalSegmentator'ın açık craniofacial_structures ve teeth görevlerinin (veri-hatti/sts-ayir.py adlarıyla) sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için).",
  "kategoriler": {
   "kemik": "#e8dcc0",
   "kikirdak": "#b9d7e8",
@@ -8,7 +8,9 @@
   "ven": "#3a63d1",
   "organ": "#d08a3c",
   "sinir": "#f2d23c",
-  "akciger": "#7fb7d9"
+  "akciger": "#7fb7d9",
+  "dis": "#efe9d8",
+  "hava": "#7fd0e8"
  },
  "esleme": {
   "liver": {
@@ -334,6 +336,115 @@
    "kesim": "lateralis",
    "sorulmaz": true,
    "not": "OAIZIB-CM: tibianın lateral eklem yüzünün kıkırdağı."
+  },
+  "upper_central_incisor": {
+   "yapi": "dens_incisivus_medialis_superior",
+   "kategori": "dis",
+   "renk": "#f4e7a1"
+  },
+  "upper_lateral_incisor": {
+   "yapi": "dens_incisivus_lateralis_superior",
+   "kategori": "dis",
+   "renk": "#a8e6a1"
+  },
+  "upper_canine": {
+   "yapi": "dens_caninus_superior",
+   "kategori": "dis",
+   "renk": "#9fd3f0"
+  },
+  "upper_first_premolar": {
+   "yapi": "dens_premolaris_primus_superior",
+   "kategori": "dis",
+   "renk": "#c4a8f0"
+  },
+  "upper_second_premolar": {
+   "yapi": "dens_premolaris_secundus_superior",
+   "kategori": "dis",
+   "renk": "#f0a8c8"
+  },
+  "upper_first_molar": {
+   "yapi": "dens_molaris_primus_superior",
+   "kategori": "dis",
+   "renk": "#f0c08a"
+  },
+  "upper_second_molar": {
+   "yapi": "dens_molaris_secundus_superior",
+   "kategori": "dis",
+   "renk": "#8af0d8"
+  },
+  "upper_third_molar": {
+   "yapi": "dens_molaris_tertius_superior",
+   "kategori": "dis",
+   "renk": "#e88a8a"
+  },
+  "lower_central_incisor": {
+   "yapi": "dens_incisivus_medialis_inferior",
+   "kategori": "dis",
+   "renk": "#f4e7a1"
+  },
+  "lower_lateral_incisor": {
+   "yapi": "dens_incisivus_lateralis_inferior",
+   "kategori": "dis",
+   "renk": "#a8e6a1"
+  },
+  "lower_canine": {
+   "yapi": "dens_caninus_inferior",
+   "kategori": "dis",
+   "renk": "#9fd3f0"
+  },
+  "lower_first_premolar": {
+   "yapi": "dens_premolaris_primus_inferior",
+   "kategori": "dis",
+   "renk": "#c4a8f0"
+  },
+  "lower_second_premolar": {
+   "yapi": "dens_premolaris_secundus_inferior",
+   "kategori": "dis",
+   "renk": "#f0a8c8"
+  },
+  "lower_first_molar": {
+   "yapi": "dens_molaris_primus_inferior",
+   "kategori": "dis",
+   "renk": "#f0c08a"
+  },
+  "lower_second_molar": {
+   "yapi": "dens_molaris_secundus_inferior",
+   "kategori": "dis",
+   "renk": "#8af0d8"
+  },
+  "lower_third_molar": {
+   "yapi": "dens_molaris_tertius_inferior",
+   "kategori": "dis",
+   "renk": "#e88a8a"
+  },
+  "mandible": {
+   "yapi": "mandibula",
+   "kategori": "kemik",
+   "renk": "#e8c070"
+  },
+  "maxilla": {
+   "yapi": "maxilla",
+   "kategori": "kemik",
+   "renk": "#d8d0a0",
+   "yaklasik": true,
+   "not": "Sınıf (ToothFairy3'ün üst çenesi) maksillanın yalnız dişlerin çevresindeki kısmını kapsar; iki yana orta düzlemden ayrıldı."
+  },
+  "mandibular_canal": {
+   "yapi": "canalis_mandibulae",
+   "kategori": "kemik",
+   "renk": "#e860c8"
+  },
+  "maxillary_sinus": {
+   "yapi": "sinus_maxillaris",
+   "kategori": "hava",
+   "renk": "#a070f0"
+  },
+  "pharynx": {
+   "yapi": "pharynx",
+   "kategori": "hava",
+   "renk": "#60b8f0",
+   "yaklasik": true,
+   "not": "Sınıf farinksin yalnız görüntü alanındaki hava yolu boşluğunu kapsar."
   }
  },
  "alinmayan": {

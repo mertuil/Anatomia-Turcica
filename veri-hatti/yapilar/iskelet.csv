@@ -14,6 +14,7 @@ maxilla,756,kemik,iskelet,bas,yuz-iskeleti,cranium,cift,iskelet
 os_palatinum,798,kemik,iskelet,bas,yuz-iskeleti,cranium,cift,iskelet
 os_zygomaticum,818,kemik,iskelet,bas,yuz-iskeleti,cranium,cift,iskelet
 mandibula,835,kemik,iskelet,bas,yuz-iskeleti,cranium,tek,iskelet
+canalis_mandibulae,867,kemik-bolumu,iskelet,bas,yuz-iskeleti,mandibula,cift,yok
 os_hyoideum,876,kemik,iskelet,boyun,,,tek,iskelet
 ossicula_auditus,880,grup,iskelet,bas,orta-kulak,,tek,
 malleus,881,kemik,iskelet,bas,orta-kulak,ossicula_auditus,cift,iskelet
@@ -27,6 +28,7 @@ dens_premolaris_primus_superior,,dis,iskelet,bas,disler,dentes,cift,iskelet
 dens_premolaris_secundus_superior,,dis,iskelet,bas,disler,dentes,cift,iskelet
 dens_molaris_primus_superior,,dis,iskelet,bas,disler,dentes,cift,iskelet
 dens_molaris_secundus_superior,,dis,iskelet,bas,disler,dentes,cift,iskelet
+dens_molaris_tertius_superior,,dis,iskelet,bas,disler,dentes,cift,yok
 dens_incisivus_medialis_inferior,,dis,iskelet,bas,disler,dentes,cift,iskelet
 dens_incisivus_lateralis_inferior,,dis,iskelet,bas,disler,dentes,cift,iskelet
 dens_caninus_inferior,,dis,iskelet,bas,disler,dentes,cift,iskelet
@@ -34,6 +36,7 @@ dens_premolaris_primus_inferior,,dis,iskelet,bas,disler,dentes,cift,iskelet
 dens_premolaris_secundus_inferior,,dis,iskelet,bas,disler,dentes,cift,iskelet
 dens_molaris_primus_inferior,,dis,iskelet,bas,disler,dentes,cift,iskelet
 dens_molaris_secundus_inferior,,dis,iskelet,bas,disler,dentes,cift,iskelet
+dens_molaris_tertius_inferior,,dis,iskelet,bas,disler,dentes,cift,yok
 columna_vertebralis,1001,grup,iskelet,govde,omurga,,tek,
 vertebrae_cervicales,1031,grup,iskelet,boyun,omurga,columna_vertebralis,tek,
 vertebrae_thoracicae,1058,grup,iskelet,govde,omurga,columna_vertebralis,tek,

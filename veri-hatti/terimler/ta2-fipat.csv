@@ -39,6 +39,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 835,Mandibula,,Mandible,,,Os mandibulare; Mandibular bone,2,36
 841,Tuberculum mentale,,Mental tubercle,,Genial tubercle,,2,16
 850,Fovea sublingualis,,Sublingual fossa,,,,2,16
+867,Canalis mandibulae,Canalis alveolaris inferior,Mandibular canal,,Inferior alveolar canal,,2,17
 876,Os hyoideum,,Hyoid bone,,,Os hyoides; Os linguae; Lingual bone,2,37
 878,Cornu minus ossis hyoidei,,Lesser horn of hyoid bone,,Lesser cornu of hyoid bone,,2,17
 880,Ossicula auditus,Ossicula auditoria; Ossicula auditiva,Auditory ossicles,,,,2,37
@@ -1164,6 +1165,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 3134,Nasus,,Nose,,,,3,14
 3136,Cartilagines nasi,,Nasal cartilages,,,See Systema skeletale (ch. 2 in Part 2 of TA2),3,14
 3158,Tunica mucosa nasi,,Mucosa of nasal cavity,,Mucous membrane of nasal cavity; Nasal mucosa,,3,14
+3177,Sinus maxillaris,Sinus paranasalis maxillaris,Maxillary sinus,,Maxillary paranasal sinus,Sinus Highmori; Antrum of Highmore,3,15
 3184,Larynx,,Larynx,,,,3,15
 3187,Cartilagines laryngis,,Laryngeal cartilages,,,See Systema skeletale (ch. 2 in Part 2 of TA2),3,15
 3188,Juncturae laryngis,,Laryngeal joints,,,See Juncturae (ch. 3 in Part 2 of TA2),3,15
