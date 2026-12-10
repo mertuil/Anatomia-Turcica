@@ -24,8 +24,11 @@
 
 ## Quiz
 
-- Dersler, üç aşama ve "Bunu biliyorum" kuruldu (317); aşamaların kendi soru biçimleri (Keşfet'te tanıtma turu ve tanıma sorusu, Alıştır ve Ustalaş'ta ad yazma, beklenmedik açı) henüz yoktur: üç aşama da "Göster" turudur.
-- EasyAnat'taki sol göstergeler (doğruluk, sayaç, art arda doğru), tam ekran tur, günlük hedef çubuklu sonuç paneli ve "Tekrar edilecekler" listesi henüz yoktur.
+- Dersler, üç aşama ve "Bunu biliyorum" kuruldu (317); aşamalar EasyAnat'taki gibi tam ekran oynanır, kendi soru biçimleri ve sonuç kartıyla (318).
+- Ad yazmada ekran klavyesi yoktur; telefonun kendi klavyesi açılır.
+- Ustalaş'ta ad yazılırken model kendi kendine dönmez.
+- Tanıtmadaki not ve "Klinikte" kutusu yalnız onaylı kart metninden gelir; bugün onaylı kısa not yoktur, "Klinikte" yalnız üç kasta vardır.
+- Ders turu yarıda bırakılınca saklanmaz (EasyAnat'taki gibi); bizde ünite, günlük ve serbest turlar sürdürülebilir.
 - Rütbe adları (EasyAnat'ta "Med student" gibi) yoktur; bizde düzey numarası vardır (187).
 - Türkiye'deki sınavlara dönük soru biçimleri henüz yoktur.
 
@@ -37,4 +40,4 @@
 ## Ölçümler
 
 - İlk açılış (Keşfet, hafif iskelet modeli): 46 dosya, sıkıştırılmadan 3,1 MB; en büyükleri hafif iskelet modeli (1,0 MB), yapı verisi (0,7 MB) ve three.js (0,75 MB). Dış sunucuya istek yok.
-- Sınamalar: 304 sınama geçiyor, tip denetimi temiz.
+- Sınamalar: 321 sınama geçiyor, tip denetimi temiz.

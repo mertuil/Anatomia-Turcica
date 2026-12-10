@@ -1665,3 +1665,138 @@ a.yuvarlak { display: inline-grid; place-items: center; color: inherit; text-dec
   a.hakkindaBag { display: none; }
   .hakkindaSatiri { display: list-item; list-style: none; }
 }
+
+/* -------------------------------------------------------------------------
+   Dersin tam ekran turu (318): panel kalkar, göstergeler sahnenin üstünde yüzer. Katman
+   tıklamaları geçirir; yalnız kutular ve düğmeler tıklanır (model sorusunda tuval tıklanır).
+   ------------------------------------------------------------------------- */
+.atlas.dersAcik .ipuclari, .atlas.dersAcik .sagAlt, .atlas.dersAcik .sistemDugmesi { display: none; }
+.dersKatmani { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+.dersKatmani > * { pointer-events: auto; }
+.dersUst {
+  position: absolute; top: calc(var(--ust-h) + 10px); left: 50%; transform: translateX(-50%);
+  width: min(560px, calc(100% - 180px)); text-align: center; pointer-events: none;
+}
+.dersUstYazi { margin: 0; font-weight: 700; font-size: 15px; }
+.dersUstAlt { margin: 2px 0 8px; color: var(--metin-2); font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; }
+.dersCubuk { display: block; height: 6px; border-radius: 3px; background: var(--zemin-4); overflow: hidden; }
+.dersCubuk > span { display: block; height: 100%; background: var(--vurgu); transition: width .3s; }
+.dersCik {
+  position: absolute; top: calc(var(--ust-h) + 10px); right: 12px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 999px; border: 1px solid var(--cizgi); background: var(--panel-saydam); color: var(--metin);
+  font: inherit; font-size: 13px; cursor: pointer;
+}
+.dersCik svg { width: 14px; height: 14px; }
+.dersSol { position: absolute; left: 16px; top: 38%; display: grid; gap: 6px; pointer-events: none; }
+.dersSayi { margin: 0; font-size: 30px; font-weight: 700; line-height: 1; }
+.dersSayi span { font-size: 14px; font-weight: 500; color: var(--metin-2); }
+.dersSayi.kucukSayi { font-size: 18px; }
+.dersSeri { margin: 4px 0 0; color: var(--kehribar); font-weight: 700; }
+.dersSeri span { color: var(--metin-2); font-weight: 500; font-size: 12.5px; }
+.dersAlt {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  width: min(620px, calc(100% - 24px)); max-height: 46%; overflow: auto; box-sizing: border-box;
+  padding: 16px 20px; border-radius: 16px; background: var(--panel-saydam); border: 1px solid var(--cizgi);
+  box-shadow: var(--golge); text-align: center; display: grid; gap: 8px; justify-items: center;
+}
+.dersAlt > * { margin: 0; }
+.dersEtiket { display: flex; align-items: center; gap: 10px; color: var(--metin-2); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.dersNoktalar { display: inline-flex; gap: 4px; }
+.dersNoktalar span { width: 14px; height: 4px; border-radius: 2px; background: var(--zemin-4); }
+.dersNoktalar .gecti { background: var(--metin-3); }
+.dersNoktalar .simdi { background: var(--vurgu); }
+.dersAd { font-size: 22px; font-weight: 700; font-family: var(--yazi-serif); }
+.dersAd.dogru { color: var(--dogru); }
+.dersAltAd { color: var(--metin-2); font-size: 13.5px; }
+.dersNot { font-size: 14px; max-width: 52ch; }
+.dersKlinik { font-size: 13.5px; text-align: left; padding: 8px 12px; border-radius: 10px; background: var(--zemin-3); border-left: 3px solid var(--kehribar); max-width: 56ch; }
+.dersKlinikBas { font-weight: 700; color: var(--kehribar); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
+.dersIpucu { color: var(--metin-2); font-size: 13px; }
+.dersSoru { font-size: 15px; font-weight: 600; }
+.dersSonuc { font-weight: 600; }
+.dersSonuc.dogru { color: var(--dogru); }
+.dersHap { padding: 4px 12px; border-radius: 999px; font-size: 13.5px; }
+.dersHap.yanlis { background: var(--zemin-3); border: 1px solid var(--yanlis); }
+.dersEylem { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.dersHafif {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--cizgi); background: transparent; color: var(--metin-2); font: inherit; font-size: 13px; cursor: pointer;
+}
+.dersHafif:hover { color: var(--metin); border-color: var(--metin-3); }
+.dersTus {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; box-sizing: border-box;
+  border-radius: 5px; border: 1px solid var(--cizgi); font-size: 11.5px; color: var(--metin-2);
+}
+.dersYon {
+  position: absolute; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 6px;
+  min-width: 44px; height: 44px; padding: 0 12px; justify-content: center; border-radius: 999px;
+  border: 1px solid var(--cizgi); background: var(--panel-saydam); color: var(--metin); font: inherit; cursor: pointer; box-shadow: var(--golge);
+}
+.dersYon.sol { left: 16px; }
+.dersYon.sag { right: 16px; }
+.dersYon.genis { background: var(--vurgu); border-color: var(--vurgu); color: var(--vurgu-ustu); font-weight: 600; }
+.dersYon:disabled { opacity: .35; cursor: default; }
+.dersYon svg { width: 16px; height: 16px; }
+.dersSecenekler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.dersSecenek {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; text-align: left;
+  border: 1px solid var(--cizgi); background: var(--zemin-2); color: var(--metin); font: inherit; font-size: 14px; cursor: pointer;
+}
+.dersSecenek:hover:not(:disabled) { border-color: var(--vurgu); }
+.dersSecenek.dogru { border-color: var(--dogru); background: var(--zemin-3); }
+.dersSecenek.yanlis { border-color: var(--yanlis); }
+.dersSecenek:disabled { cursor: default; }
+.dersYazim { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 34px; font-family: var(--yazi-serif); font-size: 21px; }
+.dersHucre { display: inline-grid; place-items: end center; min-width: 15px; height: 32px; border-bottom: 2px solid var(--metin-3); }
+.dersHucre.yazildi { border-color: var(--metin); }
+.dersHucre.ilk { color: var(--metin-3); }
+.dersHucre.ipucu { color: var(--kehribar); border-color: var(--kehribar); }
+.dersHucre.ayirici { border-color: transparent; min-width: 8px; }
+.dersYazim.dogru .dersHucre { color: var(--dogru); border-color: var(--dogru); }
+.dersImlec { width: 2px; height: 28px; align-self: end; background: var(--vurgu); animation: dersImlec 1s steps(1) infinite; }
+@keyframes dersImlec { 50% { opacity: 0; } }
+.dersYazim.titre { animation: dersTitre .3s; }
+@keyframes dersTitre { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.dersYazim .dersHucre:empty::after { content: '\00a0'; }
+.dersYazimAlani { position: relative; min-width: min(320px, 100%); padding: 6px 10px; border-radius: 10px; border: 1px solid transparent; }
+.dersYazimAlani:focus-within { border-color: var(--vurgu-cizgi); }
+.dersGiris { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; font-size: 16px; cursor: text; }
+.dersDevam { min-width: 140px; }
+
+/* Aşamanın sonuç kartı */
+.dersKartKabi { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: var(--perde); overflow: auto; }
+.dersKart {
+  width: min(440px, 100%); box-sizing: border-box; padding: 24px 22px 18px; border-radius: 18px;
+  background: var(--panel); border: 1px solid var(--cizgi); box-shadow: var(--golge); display: grid; gap: 12px; text-align: center;
+}
+.dersKart > * { margin: 0; }
+.dersKart h2 { font-size: 22px; }
+.dersKart h3 { font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--metin-2); text-align: left; }
+.dersRozet { justify-self: center; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--zemin-3); color: var(--metin-3); }
+.dersRozet.gecti { background: var(--kehribar); color: var(--kehribar-ustu); }
+.dersRozet svg { width: 32px; height: 32px; }
+.dersKartAlt { color: var(--metin-2); font-size: 13px; }
+.dersKutular { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.dersKutu { display: grid; gap: 4px; padding: 10px 6px; border-radius: 12px; background: var(--zemin-3); }
+.dersKutu span { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--metin-2); }
+.dersKutu strong { font-size: 20px; }
+.dersKutu.puan strong { color: var(--kehribar); }
+.dersKartNot { font-size: 13.5px; color: var(--metin-2); }
+.dersKartNot.dogru { color: var(--dogru); font-weight: 600; }
+.dersHedef { display: grid; gap: 6px; }
+.dersHedef p { margin: 0; display: flex; justify-content: space-between; font-size: 13px; color: var(--metin-2); }
+.dersTekrarListe { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; text-align: left; max-height: 30vh; overflow: auto; }
+.dersTekrarListe li { display: grid; gap: 4px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--cizgi); }
+.dersKartEylem { display: grid; gap: 8px; }
+
+@media (max-width: 767px) {
+  .dersUst { width: calc(100% - 120px); left: 12px; transform: none; text-align: left; }
+  .dersSol { top: calc(var(--ust-h) + 64px); left: 12px; grid-auto-flow: column; align-items: baseline; gap: 12px; }
+  .dersSayi { font-size: 20px; }
+  .dersSayi.kucukSayi { font-size: 15px; }
+  .dersYon { top: auto; bottom: calc(46% + 22px); transform: none; }
+  .dersAlt { bottom: 8px; padding: 12px 14px; }
+  .dersAd { font-size: 19px; }
+  .dersSecenek { padding: 8px 10px; font-size: 13px; gap: 8px; }
+}
+@media (hover: none) { .dersHafif .dersTus { display: none; } }

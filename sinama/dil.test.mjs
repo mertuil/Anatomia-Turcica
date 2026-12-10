@@ -42,7 +42,7 @@ test('kodda geçen her arayüz anahtarı tanımlı, tanımlı her anahtar kullan
   }
   const tanimli = new Set(Object.keys(METINLER.tr));
   // Adı çalışma anında kurulan anahtarlar: t(`tur.${yapi.tur}`) gibi
-  const kurulan = /^((tur|bolge|taraf|dil|bolum|sistem|altKatman|sahneCesidi|yapisma)|quiz\.(asama|asamaMetni))\./;
+  const kurulan = /^((tur|bolge|taraf|dil|bolum|sistem|altKatman|sahneCesidi|yapisma)|quiz\.(asama|asamaMetni)|ders\.(tip|yon))\./;
   // t(...) çağrısının içinde anahtar olmayan dizgiler de geçebilir; yalnız noktalı adlar anahtar sayılır.
   const eksik = [...kullanilan].filter((k) => k.includes('.') && !tanimli.has(k));
   assert.deepEqual(eksik, [], 'kodda kullanılan ama dil.js içinde olmayan anahtarlar');

@@ -214,9 +214,18 @@ async function basla() {
    * dar düzende alttan açılır, geniş düzende solda (Sistemler, hareket, küpler) ya da sağda (kart)
    * yüzer. Geniş düzende listenin açılır kutusu geçici olduğu için sayılmaz.
    */
+  /** Quizde ders turunun göstergelerinin kapattığı kenarlar (quiz kurulunca bağlanır). */
+  let dersKenari = /** @type {() => { ust: number, alt: number } | null} */ (() => null);
   const kenarPayi = () => {
     const k = sahneKabi.getBoundingClientRect();
     const pay = { ust: 0, sag: 0, alt: 0, sol: 0 };
+    const ders = dersKenari();
+    if (ders) {
+      // Ders turunda panel yoktur; üstte başlık ve ilerleme, altta adımın kutusu durur.
+      pay.ust = Math.max(pay.ust, ders.ust);
+      pay.alt = Math.max(pay.alt, ders.alt);
+      return pay;
+    }
     pay.ust = Math.max(0, ust.getBoundingClientRect().bottom - k.top);
     if (!cubukKabi.hidden) pay.ust = Math.max(pay.ust, cubukKabi.getBoundingClientRect().bottom - k.top);
     // Alttaki ipuçları ve "Önden bak" düğmesi
@@ -2063,6 +2072,7 @@ async function basla() {
   let yolSozu = null;
   const quiz = new QuizArayuz({
     kap: panel,
+    dersKatmani: /** @type {HTMLElement} */ (document.getElementById('dersKatmani')),
     t,
     arayuzDili,
     sahneKur: async (kimlik) => {
@@ -2092,8 +2102,9 @@ async function basla() {
     cik: () => {
       location.hash = '#/';
     },
-    degisti: () => {},
+    degisti: () => altPanelGuncelle(),
   });
+  dersKenari = () => (kip === 'quiz' ? quiz.ders.kenarPayi() : null);
 
   // -------------------------------------------------------------------------
   // Kipler ve adres

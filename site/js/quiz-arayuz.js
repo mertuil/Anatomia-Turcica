@@ -5,7 +5,8 @@
 //
 // Her soruda ad verilir, kullanıcı yapıyı model üzerinde tıklar ("Göster"). Ünite ve günlük
 // quiz kendi hazır sahnesini kurar; sorular ünitenin yapılarından, o sahnede tıklanabilenlerden
-// seçilir. Serbest quiz sahnede o an duran ve tıklanabilen yapılardan sorar.
+// seçilir. Serbest quiz sahnede o an duran ve tıklanabilen yapılardan sorar. Yolun dersleri
+// (317) panelsiz, tam ekran oynanır: tur ders-arayuz.js içindedir, sonuç kartı burada çizilir (318).
 //
 // Kurallar quiz.js (tur) ve yol.js (yol ve puan) içindedir; burada panel, renkli geri bildirim,
 // süre sayacı ve saklama var. İlerleme ve puan her cevaptan sonra tarayıcıya yazılır; yarım
@@ -13,6 +14,8 @@
 import { sahneMetniCoz } from './adres.js';
 import { AYAR } from './ayar.js';
 import { depoOku, depoSil, depoYaz } from './depo.js';
+import { DersOyunu } from './ders-arayuz.js';
+import { dersOzeti, sureYaz } from './ders.js';
 import { doldur, el, simge } from './dom.js';
 import { terimOgesi } from './kart.js';
 import {
@@ -37,7 +40,8 @@ import {
  * @typedef {import('./yol.js').Oyun} Oyun
  * @typedef {import('./yol.js').Ders} Ders
  * @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri
- * @typedef {'ana' | 'yol' | 'hazirlik' | 'tur' | 'ozet' | 'yok'} Ekran
+ * @typedef {'ana' | 'yol' | 'hazirlik' | 'tur' | 'ozet' | 'yok' | 'ders' | 'dersOzet'} Ekran
+ *   ders: dersin aşaması tam ekran oynanıyor (ders-arayuz.js); dersOzet: aşamanın sonuç kartı
  * @typedef {{ puan: number, bonus: number, gecti: boolean | null, ilkGecis: boolean, sonrakiAcildi: boolean, duzeyOnce: number }} TurSonucu
  *   gecti: ünite ya da ders turunda geçildi mi (öbür turlarda null)
  */
@@ -49,7 +53,7 @@ const DEPO_OYUN = 'oyun';
 export class QuizArayuz {
   /**
    * @param {{
-   *   kap: HTMLElement, t: Ceviri, arayuzDili: 'tr' | 'en',
+   *   kap: HTMLElement, dersKatmani: HTMLElement, t: Ceviri, arayuzDili: 'tr' | 'en',
    *   gorunum: import('./gorunum.js').Gorunum, sahne: import('./sahne.js').Sahne,
    *   agdan: Map<string, { yapi: Yapi, taraf: Taraf }>, kimlikten: Map<string, Yapi>,
    *   adaylar: () => Yapi[], kapsanan: (yapi: Yapi) => string[], gizliVar: () => boolean,
@@ -59,7 +63,8 @@ export class QuizArayuz {
    * }} g
    *   adaylar: o an sahnede sorulabilecek yapılar; kapsanan: yapının modeldeki ağları (bölümleri
    *   ayrı modellenmiş yapıda bölümlerinin ağları); gizliVar: kullanıcının gizlediği yapı var mı;
-   *   tumunuGoster: gizlenenleri gösterir; degisti: panelin boyu değişince çağrılır;
+   *   tumunuGoster: gizlenenleri gösterir; degisti: panelin boyu ya da görünürlüğü değişince çağrılır;
+   *   dersKatmani: dersin tam ekran turunun sahne üstündeki katmanı;
    *   sahneKur: hazır sahneyi kurar ve modelleri inene dek bekler; yolYukle: yol dosyasını indirir
    */
   constructor(g) {
@@ -104,6 +109,15 @@ export class QuizArayuz {
     this.ayarlarAcik = false;
     /** En son çizilen ekran: ekran değişince panel başa kaydırılır. @type {Ekran | null} */
     this.cizilenEkran = null;
+    /** Biten ders turu ve sonucu (sonuç kartında) @type {{ tur: import('./ders.js').DersTuru, sonuc: TurSonucu, sure: number } | null} */
+    this.dersSonu = null;
+    this.ders = new DersOyunu({
+      katman: g.dersKatmani, t: g.t, arayuzDili: g.arayuzDili, gorunum: g.gorunum, sahne: g.sahne,
+      kimlikten: g.kimlikten, kapsanan: g.kapsanan, agdan: g.agdan, terimDili: g.terimDili,
+      cevap: (yapiId, dogru, puan) => this.dersCevabi(yapiId, dogru, puan),
+      bitti: (tur) => this.dersBitti(tur),
+      cik: () => this.derstenCik(),
+    });
   }
 
   get kimlikler() {
@@ -153,6 +167,9 @@ export class QuizArayuz {
 
   /** Quizden çıkarken işaretleri ve sayacı temizler; kurulmakta olan sahne sonuçsuz kalır. */
   birak() {
+    this.ders.birak();
+    this.dersSonu = null;
+    this.panelGoster(true);
     this.g.kap.classList.remove('quizYolPaneli');
     this.cizilenEkran = null;
     this.sayaciDurdur();
@@ -172,6 +189,9 @@ export class QuizArayuz {
 
   /** Ana sayfaya döner; tur ve işaretler bırakılır (yarım tur depoda kalır). */
   anaSayfa() {
+    this.ders.birak();
+    this.dersSonu = null;
+    this.panelGoster(true);
     this.sayaciDurdur();
     this.belirtec = {};
     this.ekran = 'ana';
@@ -257,27 +277,95 @@ export class QuizArayuz {
   }
 
   /**
-   * Bir dersin bir aşamasını başlatır: ünitenin sahnesi kurulur, dersin o sahnede tıklanabilen
-   * yapıları birer kez sorulur.
+   * Bir dersin bir aşamasını başlatır: ünitenin sahnesi kurulur, panel kalkar ve aşama tam ekran
+   * oynanır (ders-arayuz.js; 318). Dersin o sahnede tıklanabilen yapıları sorulur; tanıma
+   * sorusunun seçenekleri ünitenin yapılarındandır.
    * @param {Unite} unite
    * @param {Ders} ders
    * @param {number} asama 0 Keşfet, 1 Alıştır, 2 Ustalaş
    */
   async dersBaslat(unite, ders, asama) {
+    this.ders.birak();
+    this.dersSonu = null;
+    this.panelGoster(true);
     const adaylar = await this.uniteSahnesi(unite);
     if (!adaylar) return;
     const istenen = new Set(ders.yapilar);
-    this.adaylar = adaylar.filter((y) => istenen.has(y.id));
-    if (!this.adaylar.length) {
+    // Dersteki sırayla
+    const sirali = ders.yapilar.map((id) => adaylar.find((y) => y.id === id)).filter((y) => !!y);
+    this.adaylar = /** @type {Yapi[]} */ (sirali);
+    if (!this.adaylar.length || !adaylar.some((y) => istenen.has(y.id))) {
       this.yokUnite = this.dersAdi(unite, ders);
       this.ekran = 'yok';
       this.ciz();
       return;
     }
-    this.turuKur(turBaslat(this.kimlikler, this.ilerleme, {
-      sayi: this.adaylar.length, dil: this.g.terimDili(),
-      kaynak: { tur: 'ders', unite: unite.id, ders: ders.id, asama, sureli: this.oyun.sureli },
-    }));
+    this.ekran = 'ders';
+    this.cizilenEkran = null;
+    this.panelGoster(false);
+    this.ders.baslat({
+      unite: unite.id, ders: ders.id, asama, baslik: this.dersAdi(unite, ders),
+      yapilar: this.adaylar, havuz: adaylar.map((y) => y.id),
+    });
+    this.g.degisti();
+  }
+
+  /**
+   * Panel ders turunda ve sonuç kartında kalkar.
+   * @param {boolean} goster
+   */
+  panelGoster(goster) {
+    if (this.g.kap.hidden === !goster) return;
+    this.g.kap.hidden = !goster;
+    this.g.dersKatmani.parentElement?.classList.toggle('dersAcik', !goster);
+    this.g.degisti();
+  }
+
+  /**
+   * Ders turunda bir sorunun ilk cevabı: ilerleme (tekrar aralığı) ve puan işlenir.
+   * @param {string} yapiId
+   * @param {boolean} dogru
+   * @param {number} puan
+   */
+  dersCevabi(yapiId, dogru, puan) {
+    this.ilerleme = cevabiIsle(this.ilerleme, yapiId, dogru, Date.now());
+    depoYaz(DEPO_ILERLEME, this.ilerleme);
+    if (puan) {
+      this.oyun = puanEkle(this.oyun, puan, this.bugun());
+      this.oyunuYaz();
+    }
+  }
+
+  /**
+   * Ders turu bitti: aşamanın sonucu kaydedilir, sonuç kartı açılır.
+   * @param {import('./ders.js').DersTuru} tur
+   */
+  dersBitti(tur) {
+    const ozet = dersOzeti(tur);
+    const duzeyOnce = duzeyHesapla(this.oyun.toplam - ozet.puan).duzey;
+    /** @type {TurSonucu} */
+    const sonuc = { puan: ozet.puan, bonus: 0, gecti: false, ilkGecis: false, sonrakiAcildi: false, duzeyOnce };
+    const bulunan = this.yol ? dersBul(this.yol, tur.ders) : null;
+    if (bulunan) {
+      const s = dersSonucu(this.oyun, bulunan.ders, tur.asama, ozet.dogru, ozet.soru);
+      this.oyun = s.oyun;
+      sonuc.gecti = s.gecti;
+      sonuc.ilkGecis = s.ilkGecis;
+      sonuc.sonrakiAcildi = s.ilkGecis;
+      if (s.bonus) {
+        sonuc.bonus = s.bonus;
+        this.oyun = puanEkle(this.oyun, s.bonus, this.bugun());
+      }
+    }
+    this.oyunuYaz();
+    this.dersSonu = { tur, sonuc, sure: Date.now() - tur.basla };
+    this.ekran = 'dersOzet';
+    this.ciz();
+  }
+
+  /** Ders turundan ya da sonuç kartından yola dönülür; yarım tur kaydedilmez. */
+  derstenCik() {
+    this.yolEkrani();
   }
 
   /**
@@ -398,6 +486,7 @@ export class QuizArayuz {
 
   /** Cevap beklenirken true: ana modül bu sırada tıklamayı ve üzerine gelmeyi quize yollar. */
   cevapBekliyor() {
+    if (this.ekran === 'ders') return this.ders.tiklamaBekliyor();
     return this.ekran === 'tur' && !!this.tur && !turBitti(this.tur) && !this.cevaplandi();
   }
 
@@ -406,6 +495,10 @@ export class QuizArayuz {
    * @param {string} ag
    */
   tikla(ag) {
+    if (this.ekran === 'ders') {
+      this.ders.tikla(ag);
+      return;
+    }
     if (!this.tur || !this.cevapBekliyor()) return;
     const kayit = this.g.agdan.get(ag);
     const soru = gecerliSoru(this.tur);
@@ -627,6 +720,8 @@ export class QuizArayuz {
     else if (this.ekran === 'hazirlik') this.bitir(el('div', { sinif: 'quiz' }, el('p', { sinif: 'quizEtiket' }, this.g.t('menu.quiz')), el('p', { role: 'status' }, this.g.t('quiz.hazirlaniyor'))));
     else if (this.ekran === 'yok') this.yokCiz();
     else if (this.ekran === 'ozet') this.ozetCiz();
+    else if (this.ekran === 'ders') this.ders.ciz();
+    else if (this.ekran === 'dersOzet') this.dersOzetCiz();
     else this.turCiz();
   }
 
@@ -982,6 +1077,84 @@ export class QuizArayuz {
     eylem.append(this.anaDugmesi(), this.cikDugmesi());
     govde.append(eylem);
     this.bitir(govde, odak);
+  }
+
+  /**
+   * Ders aşamasının sonuç kartı, sahnenin ortasında (EasyAnat'taki düzende): rozet ve başlık,
+   * puan, doğruluk ve süre; günlük hedef; tekrar edilecek yapılar (onaylı klinik notlarıyla);
+   * devam, yeniden ve yola dönüş düğmeleri.
+   */
+  dersOzetCiz() {
+    const { t } = this.g;
+    const d = this.dersSonu;
+    const bulunan = d && this.yol ? dersBul(this.yol, d.tur.ders) : null;
+    if (!d || !bulunan) return this.anaSayfa();
+    const { unite, ders } = bulunan;
+    const { tur, sonuc } = d;
+    const ozet = dersOzeti(tur);
+    const asama = tur.asama;
+    const sonAsama = asama + 1 === ASAMALAR.length;
+    const durum = dersDurumlari(unite, this.oyun)[ders.sira];
+
+    let baslik;
+    /** @type {'yildiz' | 'tac'} */
+    let rozet;
+    if (!sonuc.gecti) {
+      baslik = t('ders.sonuc.kaldi');
+      rozet = 'yildiz';
+    } else if (sonAsama) {
+      baslik = t('ders.sonuc.tac');
+      rozet = 'tac';
+    } else {
+      baslik = t('ders.sonuc.gecti', { asama: this.asamaAdi(asama) });
+      rozet = 'yildiz';
+    }
+    const kart = el('div', { sinif: 'dersKart', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'dersKartBaslik' });
+    kart.append(
+      el('span', { sinif: `dersRozet${sonuc.gecti ? ' gecti' : ''}${rozet === 'tac' ? ' tac' : ''}`, 'aria-hidden': 'true' }, simge(rozet)),
+      el('h2', { id: 'dersKartBaslik' }, baslik),
+      el('p', { sinif: 'dersKartAlt' }, `${this.dersAdi(unite, ders)} · ${this.asamaAdi(asama)}`),
+      el('div', { sinif: 'dersKutular' },
+        el('div', { sinif: 'dersKutu puan' }, el('span', {}, t('ders.sonuc.puan')), el('strong', {}, `+${sonuc.puan + sonuc.bonus}`)),
+        el('div', { sinif: 'dersKutu' }, el('span', {}, t('ders.sonuc.dogruluk')), el('strong', {}, `${Math.round(ozet.dogruluk * 100)} %`)),
+        el('div', { sinif: 'dersKutu' }, el('span', {}, t('ders.sonuc.sure')), el('strong', {}, sureYaz(d.sure)))),
+    );
+    if (!sonuc.gecti) kart.append(el('p', { sinif: 'dersKartNot' }, t('quiz.uniteKaldi', { oran: Math.round(GECME_ORANI * 100) })));
+    else if (sonuc.ilkGecis && !sonAsama) kart.append(el('p', { sinif: 'dersKartNot' }, t('quiz.sonrakiAsamaAcildi', { asama: this.asamaAdi(asama + 1) })));
+    const duzey = duzeyHesapla(this.oyun.toplam).duzey;
+    if (duzey > sonuc.duzeyOnce) kart.append(el('p', { sinif: 'dersKartNot dogru' }, t('quiz.yeniDuzey', { n: duzey })));
+
+    const b = bugunkuDurum(this.oyun, this.bugun());
+    kart.append(el('div', { sinif: 'dersHedef' },
+      el('p', {}, el('span', {}, t('ders.sonuc.hedef')), el('span', {}, `${Math.min(b.puan, b.hedef)} / ${b.hedef}`)),
+      this.cubuk(b.puan / b.hedef, b.tamam ? 'tamam' : '')));
+
+    if (ozet.yanlislar.length) {
+      const liste = el('ul', { sinif: 'dersTekrarListe' });
+      for (const id of ozet.yanlislar) {
+        const yapi = this.g.kimlikten.get(id);
+        if (!yapi) continue;
+        liste.append(el('li', {}, this.adOgesi(yapi, 'span', 'dersTekrarAd'), this.ders.klinikKutusu(yapi) ?? ''));
+      }
+      kart.append(el('h3', {}, t('ders.sonuc.tekrar', { n: ozet.yanlislar.length })), liste);
+    }
+
+    const eylem = el('div', { sinif: 'dersKartEylem' });
+    /** @type {HTMLElement | null} */
+    let odak = null;
+    const sonrakiDers = dersler(unite)[ders.sira + 1];
+    if (durum.asama > asama && !sonAsama) {
+      odak = el('button', { type: 'button', sinif: 'dugme birincil', onclick: () => this.dersBaslat(unite, ders, asama + 1) }, t('quiz.devamAsama', { ad: this.dersAdi(unite, ders), asama: this.asamaAdi(asama + 1) }));
+    } else if (durum.asama > asama && sonrakiDers) {
+      odak = el('button', { type: 'button', sinif: 'dugme birincil', onclick: () => this.dersBaslat(unite, sonrakiDers, 0) }, t('quiz.devamAsama', { ad: this.dersAdi(unite, sonrakiDers), asama: this.asamaAdi(0) }));
+    }
+    if (odak) eylem.append(odak);
+    const tekrar = el('button', { type: 'button', sinif: odak ? 'dugme' : 'dugme birincil', onclick: () => this.dersBaslat(unite, ders, asama) }, t('quiz.asamaTekrar', { asama: this.asamaAdi(asama) }));
+    odak ??= tekrar;
+    eylem.append(tekrar, el('button', { type: 'button', sinif: 'dugme', onclick: () => this.yolEkrani() }, t('quiz.yolaDon')));
+    kart.append(eylem);
+    this.ders.kartGoster(kart);
+    odak.focus({ preventScroll: true });
   }
 
   turCiz() {
