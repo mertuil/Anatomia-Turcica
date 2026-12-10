@@ -408,6 +408,18 @@ Kaynak: OAIZIB-CM (Zenodo 14934086, sürüm 1.0, CC BY-NC 4.0; Hugging Face `Yon
 
 
 
+### Yüz iskeleti KIBT (STS-Tooth; inceleniyor)
+
+Kaynak: STS-Tooth (Zenodo 10597292, CC BY 4.0). Arşiv tek bir zip dosyasının 15 parçaya bölünmüş hâlidir (31,8 GB). `veri-hatti/sts-indir.py` dizini son parçanın sonundan okur ve yalnız istenen dosyaları aralıklı isteklerle indirir (CRC denetimli); arşivin tamamı inmez:
+
+```bash
+python3 -I veri-hatti/sts-indir.py ham/sts-tooth/indirilen SD-Tooth/STS-3D-Tooth/Integrity/Labeled/Image/Integrity_L_001.nii.gz SD-Tooth/STS-3D-Tooth/Integrity/Labeled/Mask/Integrity_L_001.nii.gz
+```
+
+1. **İçerik.** `STS-3D-Tooth/Integrity/Labeled` altında 10 tam KIBT ve maskesi; `Unlabeled` altında 231 KIBT; `ROI` altında dişe göre kırpılmış 22 etiketli, 108 etiketsiz hacim. Hacimler 512 × 512 × 400, float32, değerler 0-1 arasına ölçekli (HU yok). Başlıktaki voksel boyutu 1 mm'dir ama gerçek değer değildir; makale de çekim değerlerini vermez. Maske tek sınıftır (bütün dişler).
+2. **Otomatik etiketler (deneme, `Integrity_L_001`).** TotalSegmentator modelleri HU bekler; görüntü HU ≈ 4000 × değer − 1000 ile çevrildi (hava 0 → −1000, yumuşak doku ≈ 0,26 → 40) ve modellerin yeniden örneklemesi için voksel 0,3125 mm sayıldı (512 vokselde 16 cm'lik görüntü alanı varsayımı; yalnız modeli çalıştırmak içindir, sitede ölçek olarak yazılmaz). `craniofacial_structures` mandibula, kafatası, üst ve alt dişler ve maksiller sinüsü; `teeth` 31 dişi tek tek (FDI numaralarıyla), alt ve üst çeneyi, iki canalis mandibulae'yi, iki maksiller sinüsü ve farinksi verdi. Otomatik dişlerin birleşimi elle çizilmiş maskeyle Dice 0,88 tutar.
+3. **Araç notu.** TotalSegmentator 2.x'te `teeth` görevi kırpma modelini çağırırken aygıt adını kaybeder (`convert_device_to_string` dizgi aygıt adında `None` döner). `ham/araclar/ts-venv` içindeki kurulumda işlevin sonuna `return device` eklendi. Model ağırlıkları `ham/araclar/ts-ev` altındadır (`TOTALSEG_HOME_DIR`, istatistik gönderilmez).
+
 ## Terim ve yapı verisi hattı
 
 Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan alınır. Bir sistemin adları yayına girmeden önce FIPAT'ın TA2 belgesiyle terim terim karşılaştırılır; iki kaynak ayrıştığında FIPAT'taki yazım geçerlidir (`KARARLAR.md`, 36 ve 46. kararlar). Yapı dosyası (`site/veri/yapilar.json`) tablolardan üretilir ve elle düzenlenmez.
