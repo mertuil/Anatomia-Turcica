@@ -44,7 +44,7 @@
       "additionalProperties": false,
       "properties": {
         "ad": { "$ref": "#/$defs/kimlik" },
-        "tur": { "enum": ["BT", "MR"] },
+        "tur": { "enum": ["BT", "MR", "Kesit"], "description": "Kesit: kadavra kesit fotoğrafları; hacim fotoğraflara hizalanmış BT'dir (füzyon ve etiketler için)" },
         "bolge": { "$ref": "#/$defs/kimlik" },
         "baslik": {
           "type": "object", "required": ["tr", "en"], "additionalProperties": false,
@@ -55,6 +55,15 @@
         "aralik": { "$ref": "#/$defs/uclu" },
         "pencere": { "enum": ["yumusak", "kemik", "akciger", "tamAralik", "parlak", "yuksekKontrast"], "description": "İlk açılan pencere (yoksa türün ilk penceresi)" },
         "olcekBilinmiyor": { "const": true, "description": "Kaynak voksel boyunu vermiyor: aralik eş yönlü bir varsayımdır (oranlar doğru), sayfa mm yazmaz" },
+        "foto": {
+          "type": "object", "required": ["klasor", "bicim", "bayt"], "additionalProperties": false,
+          "description": "Gerçek kesit setinin fotoğrafları: <klasor>/{a,k,s}/NNNN.<bicim>; her düzlemde hacmin dilim sayısı kadar resim (aksiyel, koronal, sagital), hacimle aynı alanı kaplar",
+          "properties": {
+            "klasor": { "$ref": "#/$defs/kimlik" },
+            "bicim": { "enum": ["webp", "jpg"] },
+            "bayt": { "type": "integer", "minimum": 1 }
+          }
+        },
         "egim": { "type": "number", "minimum": 0, "maximum": 5, "description": "Dizi eksenlerinin hasta eksenlerinden sapması (derece); küçük olduğu için düzeltilmedi" },
         "kodlama": {
           "type": "array", "minItems": 2,

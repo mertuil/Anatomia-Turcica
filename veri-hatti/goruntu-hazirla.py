@@ -25,6 +25,7 @@ Kullanım (depo kökünde; Python 3 ve numpy):
 Set bilgisi: {"tur": "BT" | "MR", "bolge": "karin-pelvis", "baslik": {"tr": "...", "en": "..."},
               "kaynak": {...}, "inceleme": "s0108"}; kaynağın ad, yazar, degisiklik ve not alanları
               iki dillidir ({"tr": "...", "en": "..."}).
+              İsteğe bağlı: "kirpmaYok": true, vücut dışındaki hava kırpılmaz (başka bir ızgarayla hizalı hacim).
               İsteğe bağlı: "ayriKayit": true, setin kaydını site/veri/goruntuleme.json yerine
               set klasöründeki set.json dosyasına yazar ve listeye yalnız o dosyanın yolunu ekler
               (ticari olmayan lisanslı setler kendi dosyasında durur; LISANSLAR.md).
@@ -154,6 +155,9 @@ def main():
         dolu = np.where(beden.any(axis=diger))[0]
         sinir.append((max(0, dolu.min() - 4), min(ct.shape[eksen], dolu.max() + 5)))
     kes = tuple(slice(a, b) for a, b in sinir)
+    if bilgi.get("kirpmaYok"):
+        # Başka bir ızgarayla (ör. kesit fotoğrafları) hizalı hacim: kırpılmaz
+        kes = (slice(None),) * 3
     ct = ct[kes]
     beden = beden[kes]
     nz, ny, nx = ct.shape
@@ -241,7 +245,7 @@ def main():
     kodlama = [[0, 0], [255, 255]] if mr else [[k, h] for k, h in KIRILMA]
     kayit = {
         "ad": ad,
-        **{k: v for k, v in bilgi.items() if k not in ("kaynak", "ayriKayit")},
+        **{k: v for k, v in bilgi.items() if k not in ("kaynak", "ayriKayit", "kirpmaYok")},
         "boyut": [nx, ny, nz],
         "aralik": [round(float(a), 4) for a in aralik],
         "kodlama": kodlama,

@@ -14,6 +14,7 @@
  *   boyut: [number, number, number], aralik: [number, number, number], olcekBilinmiyor?: true, pencere?: string, kodlama: [number, number][],
  *   dosyalar: { blok: number, bloklar: { dosya: string, bayt: number }[] },
  *   kaynak: { ad: IkiDil, yazar: IkiDil, adres: string, lisans: string, degisiklik?: IkiDil, not?: IkiDil },
+ *   foto?: { klasor: string, bicim: string, bayt: number },
  *   pencereler?: string[], etiketler: GoruntuEtiketi[] }} GoruntuSeti
  * @typedef {{ surum: number, setler: GoruntuSeti[], ekSetler?: string[] }} GoruntuDosyasi
  * @typedef {{ ad: string, merkez: number, genislik: number }} Pencere
@@ -279,6 +280,74 @@ export function dilimBoya(g, cikti) {
   };
   if (g.uzerinde && g.uzerinde !== secili && !g.yalnizSinir) sinirCiz(g.uzerinde, UZERINDE_RENGI);
   if (secili !== null) sinirCiz(secili, renkli ? (renkler[secili] ?? SECIM_RENGI) : SECIM_RENGI);
+}
+
+/**
+ * Gerçek kesit setlerinde fotoğrafın üstüne binen etiket katmanı: dilimBoya'nın renkleri ve
+ * sınırları, ama gri görüntü olmadan (etiketsiz pikseller saydam).
+ * @param {{ etiket: Uint8Array, en: number, boy: number, renkler: ([number, number, number] | null)[],
+ *   saydamlik: number, secili: number | null, uzerinde?: number | null, yalnizSinir?: boolean }} g
+ * @param {Uint8ClampedArray} cikti en*boy*4 RGBA
+ */
+export function etiketBoya(g, cikti) {
+  const { etiket, en, boy, renkler, saydamlik, secili } = g;
+  const renkli = saydamlik > 0 && !g.yalnizSinir;
+  const sariDolgu = !renkli && !g.yalnizSinir && secili !== null;
+  cikti.fill(0);
+  for (let i = 0; i < en * boy; i++) {
+    const no = etiket[i];
+    if (!no) continue;
+    const renk = renkli ? renkler[no] : sariDolgu && no === secili ? SECIM_RENGI : null;
+    if (!renk) continue;
+    const a = sariDolgu ? 0.32 : secili === null ? saydamlik : no === secili ? Math.min(1, saydamlik + 0.2) : saydamlik * 0.25;
+    const j = i * 4;
+    cikti[j] = renk[0];
+    cikti[j + 1] = renk[1];
+    cikti[j + 2] = renk[2];
+    cikti[j + 3] = Math.round(a * 255);
+  }
+  /** @param {number} hedef @param {readonly number[]} renk */
+  const sinirCiz = (hedef, renk) => {
+    for (let v = 0; v < boy; v++) {
+      for (let u = 0; u < en; u++) {
+        const i = v * en + u;
+        if (etiket[i] !== hedef) continue;
+        const kenar = u === 0 || v === 0 || u === en - 1 || v === boy - 1 || etiket[i - 1] !== hedef || etiket[i + 1] !== hedef || etiket[i - en] !== hedef || etiket[i + en] !== hedef;
+        if (!kenar) continue;
+        const j = i * 4;
+        cikti[j] = renk[0];
+        cikti[j + 1] = renk[1];
+        cikti[j + 2] = renk[2];
+        cikti[j + 3] = 255;
+      }
+    }
+  };
+  if (g.uzerinde && g.uzerinde !== secili && !g.yalnizSinir) sinirCiz(g.uzerinde, UZERINDE_RENGI);
+  if (secili !== null) sinirCiz(secili, renkli ? (renkler[secili] ?? SECIM_RENGI) : SECIM_RENGI);
+}
+
+/**
+ * Perde ya da üst üste kipinde kaydırıcının (0-100) görüntüye (BT, MR) verdiği ağırlık: perdede
+ * çizginin solu görüntüdür (kaydırıcı sağa gittikçe görüntü artar), üst üstede kaydırıcının solu
+ * "görüntü", sağı "kesit"tir.
+ * @param {'harman' | 'perde'} kip
+ * @param {number} oran
+ */
+export function goruntuAgirligi(kip, oran) {
+  const x = Math.max(0, Math.min(100, oran)) / 100;
+  return kip === 'perde' ? x : 1 - x;
+}
+
+/**
+ * "Değiştir" düğmesi (boşluk tuşu): görüntü ile fotoğraf arasında tümden geçiş. Görüntü ağırlıkça
+ * yarıdan azsa yalnız görüntü, değilse yalnız fotoğraf gösterilir; kaydırıcının yeni değeri döner.
+ * @param {'harman' | 'perde'} kip
+ * @param {number} oran
+ */
+export function tumdenGecis(kip, oran) {
+  const yalnizGoruntu = goruntuAgirligi(kip, oran) < 0.5;
+  if (kip === 'perde') return yalnizGoruntu ? 100 : 0;
+  return yalnizGoruntu ? 0 : 100;
 }
 
 /**

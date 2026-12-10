@@ -169,7 +169,8 @@ test('veri: omurilik etiketi yaklaşık ve Cauda equina\'yı da kapsar; tek tek 
       assert.equal(omurilik.yaklasik, true);
     }
     for (const e of set.etiketler) {
-      const tek = /^(rib_(left|right)_\d+|vertebrae_(C[3-7]|T\d+|L[1-5]))$/.test(e.sinif);
+      // BoneHub: parmak başına bir phalanx etiketi ve Visible Human kadının altıncı bel omuru da sorulmaz
+      const tek = /^(rib_(left|right)_\d+|vertebrae_(C[3-7]|T\d+|L[1-6])|phalanges_(hand|foot)_[1-5]_(left|right))$/.test(e.sinif);
       assert.equal(e.sorulmaz === true, tek, `${set.ad}: ${e.sinif}`);
     }
     for (const alan of ['ad', 'yazar', 'degisiklik']) {

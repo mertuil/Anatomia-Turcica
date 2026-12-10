@@ -471,6 +471,21 @@ python3 -I veri-hatti/goruntu-hazirla.py $D/hazir mr-beyin-7t veri-hatti/kuralla
 
 `lusebrink-ayir.py` ortalamayı run-01'in ızgarasına bağlar, FreeSurfer etiketlerini dünya koordinatıyla taşır, beynin 5 mm çevresi dışını siler, hacmi eksenlere hizalı ızgaraya yeniden örnekler ve atlas bölgelerini birleştirerek sınıf maskelerini yazar (324. karar). Sonuç: 210 × 265 × 206 voksel, 76 etiket, 52 blok, 4,6 MB.
 
+### Gerçek kesitler (Visible Human kadın)
+
+Kaynaklar `veri-hatti/vh-indir.sh` ile `ham/vh-kadin/` altına iner: BoneHub'dan (Hugging Face) kadın BT'si (`02_Female.nii.gz`, Denver Üniversitesi'nin hizalı BT'si) ve 11 kemik segmentasyonu (`*.seg.nrrd`); NLM'den kesit fotoğraflarının PNG kopyası (`nlm-png/`, her dördüncü kesit, bölge klasörleriyle `liste.tsv`).
+
+```bash
+python3 -I veri-hatti/vh-kesit-hazirla.py uyum     # kesit başına kayma (yaklaşık 4 dk) -> ham/vh-kadin/hizalama.json
+python3 -I veri-hatti/vh-kesit-hazirla.py duzlestir # blok başına yükseklik düzeltmesi, kaymaların ortancası
+python3 -I veri-hatti/vh-kesit-hazirla.py bt        # fotoğraf kesitlerinde BT -> ham/vh-kadin/hazir/ct.nii.gz
+python3 -I veri-hatti/vh-kesit-hazirla.py etiket    # kemik etiketleri -> ham/vh-kadin/hazir/segmentations/
+python3 -I veri-hatti/vh-kesit-hazirla.py foto      # site/goruntuleme/vh-kadin-kesit/{a,k,s}/NNNN.webp, set bilgisinde foto alanı
+python3 -I veri-hatti/goruntu-hazirla.py ham/vh-kadin/hazir vh-kadin-kesit veri-hatti/kurallar/goruntu-setleri/vh-kadin-kesit.json
+```
+
+Set bilgisinde `kirpmaYok` vardır: hacim fotoğrafların ızgarasında kalır, kırpılmaz. Yöntem ve sonuç 325. kararda. Sonuç: 336 × 260 × 1297 voksel, 143 etiket, 325 blok, 41,6 MB; fotoğraflar 59 MB.
+
 ## Terim ve yapı verisi hattı
 
 Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan alınır. Bir sistemin adları yayına girmeden önce FIPAT'ın TA2 belgesiyle terim terim karşılaştırılır; iki kaynak ayrıştığında FIPAT'taki yazım geçerlidir (`KARARLAR.md`, 36 ve 46. kararlar). Yapı dosyası (`site/veri/yapilar.json`) tablolardan üretilir ve elle düzenlenmez.

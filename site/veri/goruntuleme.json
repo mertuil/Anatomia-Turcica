@@ -10796,6 +10796,4565 @@
      "voksel": 64141
     }
    ]
+  },
+  {
+   "ad": "vh-kadin-kesit",
+   "tur": "Kesit",
+   "bolge": "tum-vucut",
+   "baslik": {
+    "tr": "Tüm vücut gerçek kesitler (Visible Human kadın)",
+    "en": "Whole-body cryosections (Visible Human female)"
+   },
+   "inceleme": "VHF",
+   "pencere": "yumusak",
+   "foto": {
+    "klasor": "vh-kadin-kesit",
+    "bicim": "webp",
+    "bayt": 59010810
+   },
+   "boyut": [
+    336,
+    260,
+    1297
+   ],
+   "aralik": [
+    1.4453,
+    1.4453,
+    1.3341
+   ],
+   "kodlama": [
+    [
+     0,
+     -1000
+    ],
+    [
+     64,
+     -200
+    ],
+    [
+     189,
+     300
+    ],
+    [
+     255,
+     1300
+    ]
+   ],
+   "dosyalar": {
+    "blok": 4,
+    "bloklar": [
+     {
+      "dosya": "vh-kadin-kesit/blok-000.u8.gz",
+      "bayt": 33134
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-001.u8.gz",
+      "bayt": 35130
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-002.u8.gz",
+      "bayt": 47888
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-003.u8.gz",
+      "bayt": 40918
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-004.u8.gz",
+      "bayt": 42655
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-005.u8.gz",
+      "bayt": 44329
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-006.u8.gz",
+      "bayt": 45494
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-007.u8.gz",
+      "bayt": 46449
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-008.u8.gz",
+      "bayt": 47465
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-009.u8.gz",
+      "bayt": 48199
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-010.u8.gz",
+      "bayt": 48947
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-011.u8.gz",
+      "bayt": 49710
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-012.u8.gz",
+      "bayt": 50273
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-013.u8.gz",
+      "bayt": 51122
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-014.u8.gz",
+      "bayt": 52167
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-015.u8.gz",
+      "bayt": 52891
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-016.u8.gz",
+      "bayt": 53367
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-017.u8.gz",
+      "bayt": 54105
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-018.u8.gz",
+      "bayt": 56121
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-019.u8.gz",
+      "bayt": 56782
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-020.u8.gz",
+      "bayt": 57822
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-021.u8.gz",
+      "bayt": 58463
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-022.u8.gz",
+      "bayt": 59727
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-023.u8.gz",
+      "bayt": 62934
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-024.u8.gz",
+      "bayt": 62958
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-025.u8.gz",
+      "bayt": 64003
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-026.u8.gz",
+      "bayt": 63399
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-027.u8.gz",
+      "bayt": 61788
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-028.u8.gz",
+      "bayt": 61450
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-029.u8.gz",
+      "bayt": 60773
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-030.u8.gz",
+      "bayt": 59244
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-031.u8.gz",
+      "bayt": 58733
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-032.u8.gz",
+      "bayt": 57966
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-033.u8.gz",
+      "bayt": 56326
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-034.u8.gz",
+      "bayt": 56119
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-035.u8.gz",
+      "bayt": 57501
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-036.u8.gz",
+      "bayt": 57668
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-037.u8.gz",
+      "bayt": 58163
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-038.u8.gz",
+      "bayt": 58794
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-039.u8.gz",
+      "bayt": 60336
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-040.u8.gz",
+      "bayt": 76731
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-041.u8.gz",
+      "bayt": 91872
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-042.u8.gz",
+      "bayt": 98616
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-043.u8.gz",
+      "bayt": 110567
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-044.u8.gz",
+      "bayt": 126871
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-045.u8.gz",
+      "bayt": 135185
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-046.u8.gz",
+      "bayt": 139169
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-047.u8.gz",
+      "bayt": 147007
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-048.u8.gz",
+      "bayt": 162144
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-049.u8.gz",
+      "bayt": 166026
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-050.u8.gz",
+      "bayt": 172418
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-051.u8.gz",
+      "bayt": 179589
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-052.u8.gz",
+      "bayt": 181758
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-053.u8.gz",
+      "bayt": 184905
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-054.u8.gz",
+      "bayt": 185812
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-055.u8.gz",
+      "bayt": 186307
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-056.u8.gz",
+      "bayt": 187808
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-057.u8.gz",
+      "bayt": 189737
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-058.u8.gz",
+      "bayt": 191358
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-059.u8.gz",
+      "bayt": 191645
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-060.u8.gz",
+      "bayt": 193885
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-061.u8.gz",
+      "bayt": 195131
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-062.u8.gz",
+      "bayt": 194477
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-063.u8.gz",
+      "bayt": 194884
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-064.u8.gz",
+      "bayt": 196989
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-065.u8.gz",
+      "bayt": 198651
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-066.u8.gz",
+      "bayt": 198668
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-067.u8.gz",
+      "bayt": 198999
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-068.u8.gz",
+      "bayt": 200581
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-069.u8.gz",
+      "bayt": 202208
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-070.u8.gz",
+      "bayt": 202940
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-071.u8.gz",
+      "bayt": 202161
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-072.u8.gz",
+      "bayt": 203893
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-073.u8.gz",
+      "bayt": 206054
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-074.u8.gz",
+      "bayt": 206992
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-075.u8.gz",
+      "bayt": 205457
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-076.u8.gz",
+      "bayt": 205645
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-077.u8.gz",
+      "bayt": 207498
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-078.u8.gz",
+      "bayt": 208924
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-079.u8.gz",
+      "bayt": 208634
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-080.u8.gz",
+      "bayt": 208020
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-081.u8.gz",
+      "bayt": 209009
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-082.u8.gz",
+      "bayt": 211339
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-083.u8.gz",
+      "bayt": 211545
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-084.u8.gz",
+      "bayt": 210091
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-085.u8.gz",
+      "bayt": 208514
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-086.u8.gz",
+      "bayt": 207420
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-087.u8.gz",
+      "bayt": 207651
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-088.u8.gz",
+      "bayt": 205390
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-089.u8.gz",
+      "bayt": 204513
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-090.u8.gz",
+      "bayt": 202353
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-091.u8.gz",
+      "bayt": 198675
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-092.u8.gz",
+      "bayt": 195759
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-093.u8.gz",
+      "bayt": 193943
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-094.u8.gz",
+      "bayt": 192868
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-095.u8.gz",
+      "bayt": 193408
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-096.u8.gz",
+      "bayt": 193736
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-097.u8.gz",
+      "bayt": 193687
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-098.u8.gz",
+      "bayt": 196342
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-099.u8.gz",
+      "bayt": 196605
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-100.u8.gz",
+      "bayt": 195989
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-101.u8.gz",
+      "bayt": 195086
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-102.u8.gz",
+      "bayt": 196490
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-103.u8.gz",
+      "bayt": 195006
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-104.u8.gz",
+      "bayt": 195391
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-105.u8.gz",
+      "bayt": 194947
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-106.u8.gz",
+      "bayt": 193672
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-107.u8.gz",
+      "bayt": 192637
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-108.u8.gz",
+      "bayt": 194241
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-109.u8.gz",
+      "bayt": 194235
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-110.u8.gz",
+      "bayt": 194886
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-111.u8.gz",
+      "bayt": 195207
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-112.u8.gz",
+      "bayt": 195800
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-113.u8.gz",
+      "bayt": 194459
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-114.u8.gz",
+      "bayt": 194973
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-115.u8.gz",
+      "bayt": 194798
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-116.u8.gz",
+      "bayt": 195013
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-117.u8.gz",
+      "bayt": 194518
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-118.u8.gz",
+      "bayt": 194087
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-119.u8.gz",
+      "bayt": 193343
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-120.u8.gz",
+      "bayt": 193116
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-121.u8.gz",
+      "bayt": 194771
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-122.u8.gz",
+      "bayt": 193875
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-123.u8.gz",
+      "bayt": 194076
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-124.u8.gz",
+      "bayt": 193813
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-125.u8.gz",
+      "bayt": 195769
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-126.u8.gz",
+      "bayt": 195166
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-127.u8.gz",
+      "bayt": 197331
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-128.u8.gz",
+      "bayt": 197898
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-129.u8.gz",
+      "bayt": 199059
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-130.u8.gz",
+      "bayt": 200021
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-131.u8.gz",
+      "bayt": 201022
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-132.u8.gz",
+      "bayt": 203324
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-133.u8.gz",
+      "bayt": 204803
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-134.u8.gz",
+      "bayt": 206025
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-135.u8.gz",
+      "bayt": 207629
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-136.u8.gz",
+      "bayt": 209738
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-137.u8.gz",
+      "bayt": 212720
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-138.u8.gz",
+      "bayt": 216085
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-139.u8.gz",
+      "bayt": 215937
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-140.u8.gz",
+      "bayt": 216318
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-141.u8.gz",
+      "bayt": 216779
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-142.u8.gz",
+      "bayt": 216877
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-143.u8.gz",
+      "bayt": 216933
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-144.u8.gz",
+      "bayt": 217122
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-145.u8.gz",
+      "bayt": 216929
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-146.u8.gz",
+      "bayt": 215606
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-147.u8.gz",
+      "bayt": 213694
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-148.u8.gz",
+      "bayt": 211734
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-149.u8.gz",
+      "bayt": 206701
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-150.u8.gz",
+      "bayt": 204789
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-151.u8.gz",
+      "bayt": 201516
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-152.u8.gz",
+      "bayt": 198575
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-153.u8.gz",
+      "bayt": 198467
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-154.u8.gz",
+      "bayt": 198609
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-155.u8.gz",
+      "bayt": 197580
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-156.u8.gz",
+      "bayt": 197405
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-157.u8.gz",
+      "bayt": 195773
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-158.u8.gz",
+      "bayt": 193219
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-159.u8.gz",
+      "bayt": 192724
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-160.u8.gz",
+      "bayt": 194610
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-161.u8.gz",
+      "bayt": 194435
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-162.u8.gz",
+      "bayt": 190822
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-163.u8.gz",
+      "bayt": 189514
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-164.u8.gz",
+      "bayt": 187420
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-165.u8.gz",
+      "bayt": 186218
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-166.u8.gz",
+      "bayt": 185710
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-167.u8.gz",
+      "bayt": 183422
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-168.u8.gz",
+      "bayt": 181623
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-169.u8.gz",
+      "bayt": 179482
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-170.u8.gz",
+      "bayt": 176060
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-171.u8.gz",
+      "bayt": 170470
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-172.u8.gz",
+      "bayt": 167162
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-173.u8.gz",
+      "bayt": 164992
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-174.u8.gz",
+      "bayt": 163346
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-175.u8.gz",
+      "bayt": 162118
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-176.u8.gz",
+      "bayt": 161854
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-177.u8.gz",
+      "bayt": 160413
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-178.u8.gz",
+      "bayt": 159565
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-179.u8.gz",
+      "bayt": 158647
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-180.u8.gz",
+      "bayt": 155949
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-181.u8.gz",
+      "bayt": 152172
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-182.u8.gz",
+      "bayt": 150364
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-183.u8.gz",
+      "bayt": 148650
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-184.u8.gz",
+      "bayt": 146841
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-185.u8.gz",
+      "bayt": 151829
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-186.u8.gz",
+      "bayt": 151950
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-187.u8.gz",
+      "bayt": 148947
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-188.u8.gz",
+      "bayt": 147302
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-189.u8.gz",
+      "bayt": 144621
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-190.u8.gz",
+      "bayt": 143115
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-191.u8.gz",
+      "bayt": 141325
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-192.u8.gz",
+      "bayt": 138926
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-193.u8.gz",
+      "bayt": 136759
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-194.u8.gz",
+      "bayt": 135816
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-195.u8.gz",
+      "bayt": 134428
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-196.u8.gz",
+      "bayt": 132099
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-197.u8.gz",
+      "bayt": 130904
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-198.u8.gz",
+      "bayt": 128820
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-199.u8.gz",
+      "bayt": 126779
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-200.u8.gz",
+      "bayt": 124949
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-201.u8.gz",
+      "bayt": 123591
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-202.u8.gz",
+      "bayt": 122216
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-203.u8.gz",
+      "bayt": 121716
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-204.u8.gz",
+      "bayt": 119545
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-205.u8.gz",
+      "bayt": 117661
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-206.u8.gz",
+      "bayt": 116712
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-207.u8.gz",
+      "bayt": 110420
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-208.u8.gz",
+      "bayt": 109196
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-209.u8.gz",
+      "bayt": 103731
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-210.u8.gz",
+      "bayt": 92024
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-211.u8.gz",
+      "bayt": 91634
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-212.u8.gz",
+      "bayt": 91641
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-213.u8.gz",
+      "bayt": 90970
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-214.u8.gz",
+      "bayt": 89748
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-215.u8.gz",
+      "bayt": 89839
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-216.u8.gz",
+      "bayt": 89696
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-217.u8.gz",
+      "bayt": 89393
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-218.u8.gz",
+      "bayt": 89244
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-219.u8.gz",
+      "bayt": 88964
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-220.u8.gz",
+      "bayt": 88323
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-221.u8.gz",
+      "bayt": 88611
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-222.u8.gz",
+      "bayt": 89176
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-223.u8.gz",
+      "bayt": 89816
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-224.u8.gz",
+      "bayt": 91204
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-225.u8.gz",
+      "bayt": 92984
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-226.u8.gz",
+      "bayt": 94790
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-227.u8.gz",
+      "bayt": 94892
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-228.u8.gz",
+      "bayt": 95536
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-229.u8.gz",
+      "bayt": 94351
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-230.u8.gz",
+      "bayt": 92335
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-231.u8.gz",
+      "bayt": 89708
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-232.u8.gz",
+      "bayt": 87556
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-233.u8.gz",
+      "bayt": 85757
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-234.u8.gz",
+      "bayt": 86917
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-235.u8.gz",
+      "bayt": 86205
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-236.u8.gz",
+      "bayt": 85659
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-237.u8.gz",
+      "bayt": 85652
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-238.u8.gz",
+      "bayt": 85081
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-239.u8.gz",
+      "bayt": 84431
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-240.u8.gz",
+      "bayt": 83560
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-241.u8.gz",
+      "bayt": 83017
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-242.u8.gz",
+      "bayt": 82732
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-243.u8.gz",
+      "bayt": 82622
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-244.u8.gz",
+      "bayt": 82623
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-245.u8.gz",
+      "bayt": 82614
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-246.u8.gz",
+      "bayt": 82752
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-247.u8.gz",
+      "bayt": 82693
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-248.u8.gz",
+      "bayt": 82438
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-249.u8.gz",
+      "bayt": 82525
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-250.u8.gz",
+      "bayt": 82527
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-251.u8.gz",
+      "bayt": 81898
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-252.u8.gz",
+      "bayt": 81596
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-253.u8.gz",
+      "bayt": 80914
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-254.u8.gz",
+      "bayt": 80046
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-255.u8.gz",
+      "bayt": 79322
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-256.u8.gz",
+      "bayt": 79060
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-257.u8.gz",
+      "bayt": 78163
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-258.u8.gz",
+      "bayt": 77697
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-259.u8.gz",
+      "bayt": 76635
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-260.u8.gz",
+      "bayt": 75440
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-261.u8.gz",
+      "bayt": 74704
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-262.u8.gz",
+      "bayt": 73460
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-263.u8.gz",
+      "bayt": 73448
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-264.u8.gz",
+      "bayt": 72726
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-265.u8.gz",
+      "bayt": 72094
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-266.u8.gz",
+      "bayt": 71116
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-267.u8.gz",
+      "bayt": 70902
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-268.u8.gz",
+      "bayt": 70130
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-269.u8.gz",
+      "bayt": 69343
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-270.u8.gz",
+      "bayt": 68514
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-271.u8.gz",
+      "bayt": 67955
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-272.u8.gz",
+      "bayt": 67228
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-273.u8.gz",
+      "bayt": 65984
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-274.u8.gz",
+      "bayt": 65353
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-275.u8.gz",
+      "bayt": 64553
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-276.u8.gz",
+      "bayt": 64085
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-277.u8.gz",
+      "bayt": 63762
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-278.u8.gz",
+      "bayt": 64170
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-279.u8.gz",
+      "bayt": 63983
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-280.u8.gz",
+      "bayt": 63679
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-281.u8.gz",
+      "bayt": 64346
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-282.u8.gz",
+      "bayt": 64269
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-283.u8.gz",
+      "bayt": 64447
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-284.u8.gz",
+      "bayt": 64848
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-285.u8.gz",
+      "bayt": 64650
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-286.u8.gz",
+      "bayt": 65614
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-287.u8.gz",
+      "bayt": 66677
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-288.u8.gz",
+      "bayt": 67346
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-289.u8.gz",
+      "bayt": 67066
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-290.u8.gz",
+      "bayt": 67256
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-291.u8.gz",
+      "bayt": 66944
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-292.u8.gz",
+      "bayt": 67539
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-293.u8.gz",
+      "bayt": 68508
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-294.u8.gz",
+      "bayt": 68702
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-295.u8.gz",
+      "bayt": 68952
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-296.u8.gz",
+      "bayt": 69962
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-297.u8.gz",
+      "bayt": 71448
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-298.u8.gz",
+      "bayt": 72305
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-299.u8.gz",
+      "bayt": 73510
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-300.u8.gz",
+      "bayt": 74438
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-301.u8.gz",
+      "bayt": 75442
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-302.u8.gz",
+      "bayt": 75486
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-303.u8.gz",
+      "bayt": 75865
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-304.u8.gz",
+      "bayt": 76065
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-305.u8.gz",
+      "bayt": 74755
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-306.u8.gz",
+      "bayt": 74196
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-307.u8.gz",
+      "bayt": 73478
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-308.u8.gz",
+      "bayt": 72333
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-309.u8.gz",
+      "bayt": 70851
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-310.u8.gz",
+      "bayt": 67994
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-311.u8.gz",
+      "bayt": 65694
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-312.u8.gz",
+      "bayt": 64480
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-313.u8.gz",
+      "bayt": 62462
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-314.u8.gz",
+      "bayt": 61306
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-315.u8.gz",
+      "bayt": 61153
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-316.u8.gz",
+      "bayt": 61507
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-317.u8.gz",
+      "bayt": 61958
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-318.u8.gz",
+      "bayt": 62400
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-319.u8.gz",
+      "bayt": 62908
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-320.u8.gz",
+      "bayt": 63533
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-321.u8.gz",
+      "bayt": 59684
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-322.u8.gz",
+      "bayt": 53390
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-323.u8.gz",
+      "bayt": 49517
+     },
+     {
+      "dosya": "vh-kadin-kesit/blok-324.u8.gz",
+      "bayt": 11715
+     }
+    ]
+   },
+   "kaynak": {
+    "ad": {
+     "tr": "Visible Human Project, kadın: kesit fotoğrafları, fotoğraflara hizalanmış BT ve kemik etiketleri",
+     "en": "Visible Human Project, female: cryosection photographs, CT aligned to the photographs and bone labels"
+    },
+    "yazar": {
+     "tr": "ABD Ulusal Tıp Kütüphanesi (fotoğraflar); BT'yi fotoğraflara Denver Üniversitesi hizaladı (Andreassen ve ark., Scientific Data, 2023); kemik etiketleri BoneHub (Alavi ve Asseln, 2026)",
+     "en": "U.S. National Library of Medicine (photographs); the CT was aligned to the photographs by the University of Denver (Andreassen et al., Scientific Data, 2023); bone labels by BoneHub (Alavi and Asseln, 2026)"
+    },
+    "adres": "https://doi.org/10.56902/COB.vh.2022.1",
+    "lisans": "CC BY 4.0",
+    "degisiklik": {
+     "tr": "NLM'nin kesit fotoğraflarının her dördüncüsü (1297 kesit) bu platformda hizalı BT'ye oturtuldu: dondurma bloğu başına bir yükseklik düzeltmesi ve kesit başına kayma, beden sınırı ve yağ dokusu eşleşmesiyle bulundu. Fotoğraflar 0,36 mm'lik piksellere yeniden örneklendi, arka planları silindi ve WebP olarak yazıldı; koronal ve sagital resimler aksiyel fotoğraflardan kuruldu. BT fotoğrafların kesit yerlerinde örneklendi, 1,45 mm'lik piksellere kabalaştırıldı ve 8 bite kodlandı. BoneHub'ın 143 kemik etiketi aynı ızgaraya indirildi ve bu platformun yapı kayıtlarına eşlendi.",
+     "en": "Every fourth NLM cryosection photograph (1297 sections) was fitted to the aligned CT on this platform: one height correction per freezing block and a shift per section were found by matching the body outline and fat tissue. The photographs were resampled to 0.36 mm pixels, their backgrounds removed and saved as WebP; coronal and sagittal images were built from the axial photographs. The CT was sampled at the photograph positions, coarsened to 1.45 mm pixels and encoded to 8 bits. BoneHub's 143 bone labels were brought onto the same grid and mapped to this platform's structure records."
+    },
+    "not": {
+     "tr": "Kesit fotoğrafları: Courtesy of the U.S. National Library of Medicine. NLM bu sayfayı onaylamış ya da desteklemiş değildir. CC BY 4.0 lisansı hizalı BT ve kemik etiketleri içindir. Kemik etiketleri iki işaretleyicinin model yardımıyla yaptığı segmentasyondandır; bu platformda anatomik olarak ayrıca doğrulanmadı. Fotoğraflarla BT'nin hizası yaklaşıktır (birkaç milimetre). Atıflar: Andreassen TE ve ark. Three dimensional lower extremity musculoskeletal geometry of the visible human female and male. Scientific Data 2023;10:34 (doi:10.1038/s41597-022-01905-2). Alavi SH, Asseln M. Visible-Human-3d-Models. Hugging Face, 2026 (doi:10.57967/hf/10464).",
+     "en": "Cryosection photographs: Courtesy of the U.S. National Library of Medicine. NLM has not approved or endorsed this page. The CC BY 4.0 licence applies to the aligned CT and the bone labels. The bone labels come from a model-assisted segmentation by two annotators; they were not separately verified anatomically on this platform. The fit between the photographs and the CT is approximate (a few millimetres). Citations: Andreassen TE et al. Three dimensional lower extremity musculoskeletal geometry of the visible human female and male. Scientific Data 2023;10:34 (doi:10.1038/s41597-022-01905-2). Alavi SH, Asseln M. Visible-Human-3d-Models. Hugging Face, 2026 (doi:10.57967/hf/10464)."
+    }
+   },
+   "etiketler": [
+    {
+     "no": 1,
+     "sinif": "calcaneus_left",
+     "yapi": "calcaneus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      188,
+      145,
+      1204
+     ],
+     "kutu": [
+      170,
+      115,
+      1185,
+      205,
+      172,
+      1223
+     ],
+     "taraf": "sol",
+     "voksel": 24796
+    },
+    {
+     "no": 2,
+     "sinif": "calcaneus_right",
+     "yapi": "calcaneus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      143,
+      154,
+      1211
+     ],
+     "kutu": [
+      123,
+      124,
+      1191,
+      163,
+      179,
+      1229
+     ],
+     "taraf": "sag",
+     "voksel": 25453
+    },
+    {
+     "no": 3,
+     "sinif": "capitate_left",
+     "yapi": "os_capitatum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      286,
+      51,
+      526
+     ],
+     "kutu": [
+      279,
+      43,
+      517,
+      292,
+      58,
+      534
+     ],
+     "taraf": "sol",
+     "voksel": 1201
+    },
+    {
+     "no": 4,
+     "sinif": "capitate_right",
+     "yapi": "os_capitatum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      37,
+      60,
+      548
+     ],
+     "kutu": [
+      32,
+      52,
+      540,
+      44,
+      66,
+      555
+     ],
+     "taraf": "sag",
+     "voksel": 1019
+    },
+    {
+     "no": 5,
+     "sinif": "clavicula_left",
+     "yapi": "clavicula",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      209,
+      93,
+      210
+     ],
+     "kutu": [
+      177,
+      78,
+      180,
+      260,
+      123,
+      238
+     ],
+     "taraf": "sol",
+     "voksel": 9708
+    },
+    {
+     "no": 6,
+     "sinif": "clavicula_right",
+     "yapi": "clavicula",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      129,
+      94,
+      219
+     ],
+     "kutu": [
+      71,
+      80,
+      186,
+      156,
+      126,
+      242
+     ],
+     "taraf": "sag",
+     "voksel": 11329
+    },
+    {
+     "no": 7,
+     "sinif": "cuboid_left",
+     "yapi": "os_cuboideum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      197,
+      117,
+      1225
+     ],
+     "kutu": [
+      184,
+      106,
+      1212,
+      206,
+      127,
+      1236
+     ],
+     "taraf": "sol",
+     "voksel": 4436
+    },
+    {
+     "no": 8,
+     "sinif": "cuboid_right",
+     "yapi": "os_cuboideum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      127,
+      127,
+      1230
+     ],
+     "kutu": [
+      118,
+      117,
+      1218,
+      141,
+      137,
+      1241
+     ],
+     "taraf": "sag",
+     "voksel": 4430
+    },
+    {
+     "no": 9,
+     "sinif": "cuneiform_intermediate_left",
+     "yapi": "os_cuneiforme_intermedium",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      188,
+      98,
+      1220
+     ],
+     "kutu": [
+      183,
+      90,
+      1212,
+      196,
+      107,
+      1229
+     ],
+     "taraf": "sol",
+     "voksel": 1356
+    },
+    {
+     "no": 10,
+     "sinif": "cuneiform_intermediate_right",
+     "yapi": "os_cuneiforme_intermedium",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      132,
+      107,
+      1226
+     ],
+     "kutu": [
+      125,
+      100,
+      1218,
+      139,
+      115,
+      1234
+     ],
+     "taraf": "sag",
+     "voksel": 1237
+    },
+    {
+     "no": 11,
+     "sinif": "cuneiform_lateral_left",
+     "yapi": "os_cuneiforme_laterale",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      195,
+      104,
+      1224
+     ],
+     "kutu": [
+      186,
+      96,
+      1215,
+      201,
+      111,
+      1232
+     ],
+     "taraf": "sol",
+     "voksel": 1763
+    },
+    {
+     "no": 12,
+     "sinif": "cuneiform_lateral_right",
+     "yapi": "os_cuneiforme_laterale",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      127,
+      114,
+      1230
+     ],
+     "kutu": [
+      120,
+      106,
+      1221,
+      136,
+      120,
+      1238
+     ],
+     "taraf": "sag",
+     "voksel": 1832
+    },
+    {
+     "no": 13,
+     "sinif": "cuneiform_medial_left",
+     "yapi": "os_cuneiforme_mediale",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      178,
+      98,
+      1223
+     ],
+     "kutu": [
+      170,
+      86,
+      1213,
+      187,
+      110,
+      1234
+     ],
+     "taraf": "sol",
+     "voksel": 3163
+    },
+    {
+     "no": 14,
+     "sinif": "cuneiform_medial_right",
+     "yapi": "os_cuneiforme_mediale",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      142,
+      106,
+      1230
+     ],
+     "kutu": [
+      132,
+      94,
+      1220,
+      151,
+      118,
+      1241
+     ],
+     "taraf": "sag",
+     "voksel": 3246
+    },
+    {
+     "no": 15,
+     "sinif": "femur_left",
+     "yapi": "femur",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      231,
+      104,
+      803
+     ],
+     "kutu": [
+      185,
+      84,
+      619,
+      277,
+      132,
+      930
+     ],
+     "taraf": "sol",
+     "voksel": 176555
+    },
+    {
+     "no": 16,
+     "sinif": "femur_right",
+     "yapi": "femur",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      95,
+      110,
+      808
+     ],
+     "kutu": [
+      52,
+      86,
+      620,
+      142,
+      142,
+      933
+     ],
+     "taraf": "sag",
+     "voksel": 179080
+    },
+    {
+     "no": 17,
+     "sinif": "fibula_left",
+     "yapi": "fibula",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      218,
+      139,
+      1076
+     ],
+     "kutu": [
+      199,
+      126,
+      942,
+      245,
+      145,
+      1194
+     ],
+     "taraf": "sol",
+     "voksel": 18102
+    },
+    {
+     "no": 18,
+     "sinif": "fibula_right",
+     "yapi": "fibula",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      113,
+      151,
+      1079
+     ],
+     "kutu": [
+      86,
+      138,
+      945,
+      132,
+      157,
+      1201
+     ],
+     "taraf": "sag",
+     "voksel": 18047
+    },
+    {
+     "no": 19,
+     "sinif": "hamate_left",
+     "yapi": "os_hamatum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      288,
+      56,
+      533
+     ],
+     "kutu": [
+      278,
+      51,
+      525,
+      293,
+      60,
+      539
+     ],
+     "taraf": "sol",
+     "voksel": 862
+    },
+    {
+     "no": 20,
+     "sinif": "hamate_right",
+     "yapi": "os_hamatum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      35,
+      65,
+      555
+     ],
+     "kutu": [
+      29,
+      60,
+      546,
+      44,
+      69,
+      561
+     ],
+     "taraf": "sag",
+     "voksel": 843
+    },
+    {
+     "no": 21,
+     "sinif": "hip_left",
+     "yapi": "os_coxae",
+     "kategori": "kemik",
+     "renk": "#d8c8a0",
+     "merkez": [
+      218,
+      115,
+      594
+     ],
+     "kutu": [
+      164,
+      62,
+      528,
+      267,
+      169,
+      684
+     ],
+     "taraf": "sol",
+     "voksel": 131429
+    },
+    {
+     "no": 22,
+     "sinif": "hip_right",
+     "yapi": "os_coxae",
+     "kategori": "kemik",
+     "renk": "#d8c8a0",
+     "merkez": [
+      111,
+      116,
+      594
+     ],
+     "kutu": [
+      62,
+      64,
+      527,
+      164,
+      169,
+      685
+     ],
+     "taraf": "sag",
+     "voksel": 130716
+    },
+    {
+     "no": 23,
+     "sinif": "humerus_left",
+     "yapi": "humerus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      293,
+      126,
+      251
+     ],
+     "kutu": [
+      263,
+      99,
+      189,
+      332,
+      171,
+      395
+     ],
+     "taraf": "sol",
+     "voksel": 54322
+    },
+    {
+     "no": 24,
+     "sinif": "humerus_right",
+     "yapi": "humerus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      41,
+      123,
+      248
+     ],
+     "kutu": [
+      7,
+      98,
+      198,
+      70,
+      167,
+      401
+     ],
+     "taraf": "sag",
+     "voksel": 49707
+    },
+    {
+     "no": 25,
+     "sinif": "lunate_left",
+     "yapi": "os_lunatum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      289,
+      60,
+      517
+     ],
+     "kutu": [
+      281,
+      53,
+      512,
+      294,
+      66,
+      521
+     ],
+     "taraf": "sol",
+     "voksel": 721
+    },
+    {
+     "no": 26,
+     "sinif": "lunate_right",
+     "yapi": "os_lunatum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      37,
+      68,
+      539
+     ],
+     "kutu": [
+      31,
+      61,
+      534,
+      43,
+      74,
+      543
+     ],
+     "taraf": "sag",
+     "voksel": 706
+    },
+    {
+     "no": 27,
+     "sinif": "mandible",
+     "yapi": "mandibula",
+     "kategori": "kemik",
+     "renk": "#e8c070",
+     "merkez": [
+      166,
+      69,
+      146
+     ],
+     "kutu": [
+      123,
+      38,
+      104,
+      206,
+      100,
+      164
+     ],
+     "voksel": 18210
+    },
+    {
+     "no": 28,
+     "sinif": "metacarpal_1_left",
+     "yapi": "os_metacarpi_1",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      260,
+      32,
+      529
+     ],
+     "kutu": [
+      247,
+      22,
+      519,
+      272,
+      43,
+      541
+     ],
+     "taraf": "sol",
+     "voksel": 2001
+    },
+    {
+     "no": 29,
+     "sinif": "metacarpal_1_right",
+     "yapi": "os_metacarpi_1",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      63,
+      40,
+      555
+     ],
+     "kutu": [
+      52,
+      31,
+      543,
+      74,
+      52,
+      569
+     ],
+     "taraf": "sag",
+     "voksel": 2012
+    },
+    {
+     "no": 30,
+     "sinif": "metacarpal_2_left",
+     "yapi": "os_metacarpi_2",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      275,
+      27,
+      543
+     ],
+     "kutu": [
+      264,
+      13,
+      523,
+      286,
+      43,
+      564
+     ],
+     "taraf": "sol",
+     "voksel": 2604
+    },
+    {
+     "no": 31,
+     "sinif": "metacarpal_2_right",
+     "yapi": "os_metacarpi_2",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      46,
+      36,
+      568
+     ],
+     "kutu": [
+      37,
+      24,
+      548,
+      56,
+      54,
+      590
+     ],
+     "taraf": "sag",
+     "voksel": 2616
+    },
+    {
+     "no": 32,
+     "sinif": "metacarpal_3_left",
+     "yapi": "os_metacarpi_3",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      281,
+      34,
+      553
+     ],
+     "kutu": [
+      270,
+      24,
+      528,
+      290,
+      48,
+      572
+     ],
+     "taraf": "sol",
+     "voksel": 2601
+    },
+    {
+     "no": 33,
+     "sinif": "metacarpal_3_right",
+     "yapi": "os_metacarpi_3",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      39,
+      44,
+      575
+     ],
+     "kutu": [
+      32,
+      34,
+      551,
+      48,
+      57,
+      596
+     ],
+     "taraf": "sag",
+     "voksel": 2630
+    },
+    {
+     "no": 34,
+     "sinif": "metacarpal_4_left",
+     "yapi": "os_metacarpi_4",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      283,
+      43,
+      560
+     ],
+     "kutu": [
+      272,
+      35,
+      537,
+      291,
+      53,
+      574
+     ],
+     "taraf": "sol",
+     "voksel": 1572
+    },
+    {
+     "no": 35,
+     "sinif": "metacarpal_4_right",
+     "yapi": "os_metacarpi_4",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      36,
+      53,
+      582
+     ],
+     "kutu": [
+      30,
+      46,
+      558,
+      45,
+      62,
+      598
+     ],
+     "taraf": "sag",
+     "voksel": 1507
+    },
+    {
+     "no": 36,
+     "sinif": "metacarpal_5_left",
+     "yapi": "os_metacarpi_5",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      284,
+      54,
+      560
+     ],
+     "kutu": [
+      274,
+      46,
+      539,
+      291,
+      62,
+      575
+     ],
+     "taraf": "sol",
+     "voksel": 1511
+    },
+    {
+     "no": 37,
+     "sinif": "metacarpal_5_right",
+     "yapi": "os_metacarpi_5",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      35,
+      63,
+      581
+     ],
+     "kutu": [
+      30,
+      56,
+      561,
+      42,
+      70,
+      598
+     ],
+     "taraf": "sag",
+     "voksel": 1543
+    },
+    {
+     "no": 38,
+     "sinif": "metatarsal_1_left",
+     "yapi": "os_metatarsi_1",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      173,
+      78,
+      1243
+     ],
+     "kutu": [
+      161,
+      62,
+      1225,
+      185,
+      100,
+      1262
+     ],
+     "taraf": "sol",
+     "voksel": 5468
+    },
+    {
+     "no": 39,
+     "sinif": "metatarsal_1_right",
+     "yapi": "os_metatarsi_1",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      144,
+      86,
+      1253
+     ],
+     "kutu": [
+      134,
+      69,
+      1233,
+      157,
+      110,
+      1273
+     ],
+     "taraf": "sag",
+     "voksel": 5928
+    },
+    {
+     "no": 40,
+     "sinif": "metatarsal_2_left",
+     "yapi": "os_metatarsi_2",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      186,
+      86,
+      1239
+     ],
+     "kutu": [
+      174,
+      66,
+      1223,
+      196,
+      101,
+      1271
+     ],
+     "taraf": "sol",
+     "voksel": 2756
+    },
+    {
+     "no": 41,
+     "sinif": "metatarsal_2_right",
+     "yapi": "os_metatarsi_2",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      133,
+      95,
+      1247
+     ],
+     "kutu": [
+      125,
+      77,
+      1229,
+      141,
+      110,
+      1278
+     ],
+     "taraf": "sag",
+     "voksel": 2559
+    },
+    {
+     "no": 42,
+     "sinif": "metatarsal_3_left",
+     "yapi": "os_metatarsi_3",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      191,
+      91,
+      1243
+     ],
+     "kutu": [
+      181,
+      71,
+      1230,
+      201,
+      105,
+      1272
+     ],
+     "taraf": "sol",
+     "voksel": 2319
+    },
+    {
+     "no": 43,
+     "sinif": "metatarsal_3_right",
+     "yapi": "os_metatarsi_3",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      128,
+      102,
+      1250
+     ],
+     "kutu": [
+      120,
+      83,
+      1236,
+      134,
+      114,
+      1280
+     ],
+     "taraf": "sag",
+     "voksel": 2468
+    },
+    {
+     "no": 44,
+     "sinif": "metatarsal_4_left",
+     "yapi": "os_metatarsi_4",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      195,
+      97,
+      1248
+     ],
+     "kutu": [
+      187,
+      79,
+      1233,
+      204,
+      110,
+      1274
+     ],
+     "taraf": "sol",
+     "voksel": 2312
+    },
+    {
+     "no": 45,
+     "sinif": "metatarsal_4_right",
+     "yapi": "os_metatarsi_4",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      125,
+      110,
+      1254
+     ],
+     "kutu": [
+      119,
+      92,
+      1239,
+      132,
+      122,
+      1282
+     ],
+     "taraf": "sag",
+     "voksel": 2386
+    },
+    {
+     "no": 46,
+     "sinif": "metatarsal_5_left",
+     "yapi": "os_metatarsi_5",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      202,
+      107,
+      1248
+     ],
+     "kutu": [
+      196,
+      84,
+      1236,
+      207,
+      124,
+      1274
+     ],
+     "taraf": "sol",
+     "voksel": 2651
+    },
+    {
+     "no": 47,
+     "sinif": "metatarsal_5_right",
+     "yapi": "os_metatarsi_5",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      121,
+      120,
+      1254
+     ],
+     "kutu": [
+      114,
+      89,
+      1241,
+      127,
+      136,
+      1283
+     ],
+     "taraf": "sag",
+     "voksel": 2619
+    },
+    {
+     "no": 48,
+     "sinif": "navicular_left",
+     "yapi": "os_naviculare",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      184,
+      107,
+      1211
+     ],
+     "kutu": [
+      171,
+      98,
+      1202,
+      198,
+      116,
+      1217
+     ],
+     "taraf": "sol",
+     "voksel": 3576
+    },
+    {
+     "no": 49,
+     "sinif": "navicular_right",
+     "yapi": "os_naviculare",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      138,
+      115,
+      1217
+     ],
+     "kutu": [
+      125,
+      106,
+      1206,
+      152,
+      124,
+      1223
+     ],
+     "taraf": "sag",
+     "voksel": 3268
+    },
+    {
+     "no": 50,
+     "sinif": "patella_left",
+     "yapi": "patella",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      221,
+      80,
+      909
+     ],
+     "kutu": [
+      207,
+      71,
+      894,
+      237,
+      88,
+      929
+     ],
+     "taraf": "sol",
+     "voksel": 8329
+    },
+    {
+     "no": 51,
+     "sinif": "patella_right",
+     "yapi": "patella",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      101,
+      88,
+      914
+     ],
+     "kutu": [
+      86,
+      78,
+      897,
+      115,
+      98,
+      932
+     ],
+     "taraf": "sag",
+     "voksel": 8516
+    },
+    {
+     "no": 52,
+     "sinif": "phalanges_foot_1_left",
+     "yapi": "phalanges_pedis",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      167,
+      56,
+      1271
+     ],
+     "kutu": [
+      158,
+      35,
+      1256,
+      175,
+      70,
+      1289
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 3287
+    },
+    {
+     "no": 53,
+     "sinif": "phalanges_foot_1_right",
+     "yapi": "phalanges_pedis",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      145,
+      63,
+      1280
+     ],
+     "kutu": [
+      131,
+      45,
+      1267,
+      156,
+      78,
+      1295
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 3034
+    },
+    {
+     "no": 54,
+     "sinif": "phalanges_foot_2_left",
+     "yapi": "phalanges_pedis",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      183,
+      50,
+      1272
+     ],
+     "kutu": [
+      175,
+      35,
+      1265,
+      187,
+      68,
+      1288
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 1125
+    },
+    {
+     "no": 55,
+     "sinif": "phalanges_foot_2_right",
+     "yapi": "phalanges_pedis",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      129,
+      65,
+      1279
+     ],
+     "kutu": [
+      120,
+      50,
+      1272,
+      138,
+      79,
+      1294
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 1043
+    },
+    {
+     "no": 56,
+     "sinif": "phalanges_foot_3_left",
+     "yapi": "phalanges_pedis",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      191,
+      57,
+      1273
+     ],
+     "kutu": [
+      184,
+      45,
+      1266,
+      196,
+      72,
+      1288
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 817
+    },
+    {
+     "no": 57,
+     "sinif": "phalanges_foot_3_right",
+     "yapi": "phalanges_pedis",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      120,
+      70,
+      1281
+     ],
+     "kutu": [
+      112,
+      57,
+      1275,
+      130,
+      85,
+      1295
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 920
+    },
+    {
+     "no": 58,
+     "sinif": "phalanges_foot_4_left",
+     "yapi": "phalanges_pedis",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      197,
+      67,
+      1273
+     ],
+     "kutu": [
+      190,
+      53,
+      1269,
+      202,
+      80,
+      1283
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 713
+    },
+    {
+     "no": 59,
+     "sinif": "phalanges_foot_4_right",
+     "yapi": "phalanges_pedis",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      117,
+      81,
+      1280
+     ],
+     "kutu": [
+      110,
+      67,
+      1276,
+      127,
+      94,
+      1291
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 750
+    },
+    {
+     "no": 60,
+     "sinif": "phalanges_foot_5_left",
+     "yapi": "phalanges_pedis",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      203,
+      74,
+      1276
+     ],
+     "kutu": [
+      197,
+      62,
+      1269,
+      207,
+      86,
+      1286
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 773
+    },
+    {
+     "no": 61,
+     "sinif": "phalanges_foot_5_right",
+     "yapi": "phalanges_pedis",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      115,
+      93,
+      1283
+     ],
+     "kutu": [
+      111,
+      79,
+      1277,
+      121,
+      102,
+      1293
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 678
+    },
+    {
+     "no": 62,
+     "sinif": "phalanges_hand_1_left",
+     "yapi": "phalanges_manus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      243,
+      25,
+      556
+     ],
+     "kutu": [
+      232,
+      21,
+      540,
+      253,
+      31,
+      575
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 1528
+    },
+    {
+     "no": 63,
+     "sinif": "phalanges_hand_1_right",
+     "yapi": "phalanges_manus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      76,
+      33,
+      583
+     ],
+     "kutu": [
+      66,
+      28,
+      567,
+      83,
+      38,
+      605
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 1483
+    },
+    {
+     "no": 64,
+     "sinif": "phalanges_hand_2_left",
+     "yapi": "phalanges_manus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      253,
+      14,
+      579
+     ],
+     "kutu": [
+      223,
+      8,
+      561,
+      268,
+      21,
+      602
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 2207
+    },
+    {
+     "no": 65,
+     "sinif": "phalanges_hand_2_right",
+     "yapi": "phalanges_manus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      63,
+      27,
+      609
+     ],
+     "kutu": [
+      50,
+      20,
+      588,
+      92,
+      40,
+      623
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 2311
+    },
+    {
+     "no": 66,
+     "sinif": "phalanges_hand_3_left",
+     "yapi": "phalanges_manus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      257,
+      23,
+      591
+     ],
+     "kutu": [
+      223,
+      17,
+      569,
+      274,
+      32,
+      614
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 2649
+    },
+    {
+     "no": 67,
+     "sinif": "phalanges_hand_3_right",
+     "yapi": "phalanges_manus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      55,
+      37,
+      617
+     ],
+     "kutu": [
+      43,
+      30,
+      594,
+      89,
+      50,
+      630
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 2503
+    },
+    {
+     "no": 68,
+     "sinif": "phalanges_hand_4_left",
+     "yapi": "phalanges_manus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      261,
+      35,
+      595
+     ],
+     "kutu": [
+      227,
+      30,
+      572,
+      277,
+      44,
+      611
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 2311
+    },
+    {
+     "no": 69,
+     "sinif": "phalanges_hand_4_right",
+     "yapi": "phalanges_manus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      47,
+      48,
+      622
+     ],
+     "kutu": [
+      38,
+      41,
+      597,
+      80,
+      56,
+      633
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 2122
+    },
+    {
+     "no": 70,
+     "sinif": "phalanges_hand_5_left",
+     "yapi": "phalanges_manus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      264,
+      47,
+      588
+     ],
+     "kutu": [
+      234,
+      37,
+      573,
+      277,
+      55,
+      595
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 1388
+    },
+    {
+     "no": 71,
+     "sinif": "phalanges_hand_5_right",
+     "yapi": "phalanges_manus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      42,
+      58,
+      617
+     ],
+     "kutu": [
+      36,
+      53,
+      598,
+      68,
+      66,
+      629
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 1443
+    },
+    {
+     "no": 72,
+     "sinif": "pisiform_left",
+     "yapi": "os_pisiforme",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      284,
+      66,
+      530
+     ],
+     "kutu": [
+      280,
+      62,
+      526,
+      288,
+      70,
+      533
+     ],
+     "taraf": "sol",
+     "voksel": 308
+    },
+    {
+     "no": 73,
+     "sinif": "pisiform_right",
+     "yapi": "os_pisiforme",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      38,
+      75,
+      552
+     ],
+     "kutu": [
+      34,
+      71,
+      548,
+      42,
+      79,
+      556
+     ],
+     "taraf": "sag",
+     "voksel": 308
+    },
+    {
+     "no": 74,
+     "sinif": "radius_left",
+     "yapi": "radius",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      305,
+      86,
+      457
+     ],
+     "kutu": [
+      281,
+      47,
+      389,
+      332,
+      147,
+      515
+     ],
+     "taraf": "sol",
+     "voksel": 14274
+    },
+    {
+     "no": 75,
+     "sinif": "radius_right",
+     "yapi": "radius",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      27,
+      81,
+      493
+     ],
+     "kutu": [
+      4,
+      55,
+      413,
+      46,
+      134,
+      536
+     ],
+     "taraf": "sag",
+     "voksel": 11926
+    },
+    {
+     "no": 76,
+     "sinif": "rib_left_1",
+     "yapi": "costa_1",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      202,
+      110,
+      222
+     ],
+     "kutu": [
+      182,
+      76,
+      199,
+      218,
+      129,
+      250
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 3595
+    },
+    {
+     "no": 77,
+     "sinif": "rib_left_10",
+     "yapi": "costa_10",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      236,
+      153,
+      371
+     ],
+     "kutu": [
+      182,
+      102,
+      341,
+      259,
+      168,
+      443
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 5685
+    },
+    {
+     "no": 78,
+     "sinif": "rib_left_11",
+     "yapi": "costa_11",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      232,
+      158,
+      403
+     ],
+     "kutu": [
+      189,
+      116,
+      366,
+      256,
+      168,
+      458
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 3677
+    },
+    {
+     "no": 79,
+     "sinif": "rib_left_12",
+     "yapi": "costa_12",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      215,
+      158,
+      422
+     ],
+     "kutu": [
+      189,
+      142,
+      392,
+      241,
+      162,
+      461
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 2017
+    },
+    {
+     "no": 80,
+     "sinif": "rib_left_2",
+     "yapi": "costa_2",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      222,
+      115,
+      228
+     ],
+     "kutu": [
+      182,
+      69,
+      210,
+      238,
+      143,
+      269
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 4448
+    },
+    {
+     "no": 81,
+     "sinif": "rib_left_3",
+     "yapi": "costa_3",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      228,
+      120,
+      243
+     ],
+     "kutu": [
+      184,
+      66,
+      222,
+      250,
+      155,
+      286
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 5138
+    },
+    {
+     "no": 82,
+     "sinif": "rib_left_4",
+     "yapi": "costa_4",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      235,
+      120,
+      258
+     ],
+     "kutu": [
+      186,
+      61,
+      235,
+      254,
+      161,
+      308
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 5932
+    },
+    {
+     "no": 83,
+     "sinif": "rib_left_5",
+     "yapi": "costa_5",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      239,
+      119,
+      275
+     ],
+     "kutu": [
+      183,
+      60,
+      251,
+      255,
+      166,
+      334
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 6941
+    },
+    {
+     "no": 84,
+     "sinif": "rib_left_6",
+     "yapi": "costa_6",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      240,
+      128,
+      287
+     ],
+     "kutu": [
+      182,
+      65,
+      267,
+      257,
+      168,
+      353
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 7143
+    },
+    {
+     "no": 85,
+     "sinif": "rib_left_7",
+     "yapi": "costa_7",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      243,
+      126,
+      309
+     ],
+     "kutu": [
+      181,
+      68,
+      285,
+      257,
+      168,
+      383
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 8373
+    },
+    {
+     "no": 86,
+     "sinif": "rib_left_8",
+     "yapi": "costa_8",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      248,
+      132,
+      331
+     ],
+     "kutu": [
+      183,
+      75,
+      306,
+      259,
+      169,
+      407
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 7925
+    },
+    {
+     "no": 87,
+     "sinif": "rib_left_9",
+     "yapi": "costa_9",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      245,
+      142,
+      353
+     ],
+     "kutu": [
+      187,
+      86,
+      324,
+      260,
+      168,
+      433
+     ],
+     "taraf": "sol",
+     "sorulmaz": true,
+     "voksel": 6858
+    },
+    {
+     "no": 88,
+     "sinif": "rib_right_1",
+     "yapi": "costa_1",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      129,
+      107,
+      231
+     ],
+     "kutu": [
+      113,
+      76,
+      203,
+      148,
+      128,
+      253
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 3889
+    },
+    {
+     "no": 89,
+     "sinif": "rib_right_10",
+     "yapi": "costa_10",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      90,
+      152,
+      382
+     ],
+     "kutu": [
+      72,
+      97,
+      345,
+      142,
+      167,
+      447
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 4645
+    },
+    {
+     "no": 90,
+     "sinif": "rib_right_11",
+     "yapi": "costa_11",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      100,
+      157,
+      411
+     ],
+     "kutu": [
+      78,
+      116,
+      366,
+      146,
+      167,
+      462
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 3917
+    },
+    {
+     "no": 91,
+     "sinif": "rib_right_12",
+     "yapi": "costa_12",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      122,
+      156,
+      426
+     ],
+     "kutu": [
+      91,
+      137,
+      389,
+      149,
+      162,
+      470
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 2755
+    },
+    {
+     "no": 92,
+     "sinif": "rib_right_2",
+     "yapi": "costa_2",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      110,
+      119,
+      238
+     ],
+     "kutu": [
+      93,
+      71,
+      213,
+      146,
+      141,
+      272
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 4555
+    },
+    {
+     "no": 93,
+     "sinif": "rib_right_3",
+     "yapi": "costa_3",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      105,
+      116,
+      257
+     ],
+     "kutu": [
+      84,
+      69,
+      227,
+      147,
+      151,
+      296
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 5132
+    },
+    {
+     "no": 94,
+     "sinif": "rib_right_4",
+     "yapi": "costa_4",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      99,
+      116,
+      270
+     ],
+     "kutu": [
+      80,
+      66,
+      241,
+      147,
+      158,
+      320
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 5839
+    },
+    {
+     "no": 95,
+     "sinif": "rib_right_5",
+     "yapi": "costa_5",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      95,
+      114,
+      287
+     ],
+     "kutu": [
+      78,
+      64,
+      255,
+      145,
+      162,
+      343
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 7007
+    },
+    {
+     "no": 96,
+     "sinif": "rib_right_6",
+     "yapi": "costa_6",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      95,
+      124,
+      296
+     ],
+     "kutu": [
+      77,
+      66,
+      273,
+      149,
+      165,
+      362
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 7600
+    },
+    {
+     "no": 97,
+     "sinif": "rib_right_7",
+     "yapi": "costa_7",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      92,
+      120,
+      320
+     ],
+     "kutu": [
+      77,
+      66,
+      291,
+      148,
+      166,
+      386
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 8419
+    },
+    {
+     "no": 98,
+     "sinif": "rib_right_8",
+     "yapi": "costa_8",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      88,
+      133,
+      336
+     ],
+     "kutu": [
+      77,
+      69,
+      308,
+      148,
+      167,
+      411
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 7232
+    },
+    {
+     "no": 99,
+     "sinif": "rib_right_9",
+     "yapi": "costa_9",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      87,
+      144,
+      355
+     ],
+     "kutu": [
+      72,
+      82,
+      325,
+      148,
+      168,
+      432
+     ],
+     "taraf": "sag",
+     "sorulmaz": true,
+     "voksel": 6809
+    },
+    {
+     "no": 100,
+     "sinif": "sacrum_coccyx",
+     "yapi": "os_sacrum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      164,
+      143,
+      572
+     ],
+     "kutu": [
+      123,
+      112,
+      543,
+      206,
+      181,
+      635
+     ],
+     "ekYapilar": [
+      "os_coccygis"
+     ],
+     "voksel": 85367
+    },
+    {
+     "no": 101,
+     "sinif": "scaphoid_left",
+     "yapi": "os_scaphoideum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      282,
+      50,
+      515
+     ],
+     "kutu": [
+      272,
+      46,
+      510,
+      291,
+      57,
+      523
+     ],
+     "taraf": "sol",
+     "voksel": 1054
+    },
+    {
+     "no": 102,
+     "sinif": "scaphoid_right",
+     "yapi": "os_scaphoideum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      43,
+      59,
+      539
+     ],
+     "kutu": [
+      35,
+      54,
+      533,
+      52,
+      65,
+      546
+     ],
+     "taraf": "sag",
+     "voksel": 1017
+    },
+    {
+     "no": 103,
+     "sinif": "scapula_left",
+     "yapi": "scapula",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      246,
+      143,
+      208
+     ],
+     "kutu": [
+      201,
+      101,
+      179,
+      280,
+      176,
+      287
+     ],
+     "taraf": "sol",
+     "voksel": 30062
+    },
+    {
+     "no": 104,
+     "sinif": "scapula_right",
+     "yapi": "scapula",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      84,
+      144,
+      218
+     ],
+     "kutu": [
+      51,
+      101,
+      187,
+      128,
+      176,
+      299
+     ],
+     "taraf": "sag",
+     "voksel": 28540
+    },
+    {
+     "no": 105,
+     "sinif": "skull",
+     "yapi": "cranium",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      165,
+      100,
+      77
+     ],
+     "kutu": [
+      115,
+      32,
+      9,
+      212,
+      163,
+      128
+     ],
+     "voksel": 228840
+    },
+    {
+     "no": 106,
+     "sinif": "sternum",
+     "yapi": "sternum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      169,
+      69,
+      271
+     ],
+     "kutu": [
+      144,
+      56,
+      234,
+      190,
+      92,
+      365
+     ],
+     "voksel": 19360
+    },
+    {
+     "no": 107,
+     "sinif": "talus_left",
+     "yapi": "talus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      190,
+      121,
+      1189
+     ],
+     "kutu": [
+      177,
+      103,
+      1174,
+      206,
+      144,
+      1208
+     ],
+     "taraf": "sol",
+     "voksel": 12806
+    },
+    {
+     "no": 108,
+     "sinif": "talus_right",
+     "yapi": "talus",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      136,
+      131,
+      1196
+     ],
+     "kutu": [
+      121,
+      113,
+      1181,
+      152,
+      152,
+      1215
+     ],
+     "taraf": "sag",
+     "voksel": 12689
+    },
+    {
+     "no": 109,
+     "sinif": "tibia_left",
+     "yapi": "tibia",
+     "kategori": "kemik",
+     "renk": "#d8c8a0",
+     "merkez": [
+      209,
+      118,
+      988
+     ],
+     "kutu": [
+      175,
+      95,
+      926,
+      240,
+      142,
+      1182
+     ],
+     "taraf": "sol",
+     "voksel": 103721
+    },
+    {
+     "no": 110,
+     "sinif": "tibia_right",
+     "yapi": "tibia",
+     "kategori": "kemik",
+     "renk": "#d8c8a0",
+     "merkez": [
+      119,
+      127,
+      991
+     ],
+     "kutu": [
+      88,
+      103,
+      929,
+      151,
+      151,
+      1189
+     ],
+     "taraf": "sag",
+     "voksel": 104670
+    },
+    {
+     "no": 111,
+     "sinif": "trapezium_left",
+     "yapi": "os_trapezium",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      272,
+      44,
+      521
+     ],
+     "kutu": [
+      266,
+      37,
+      515,
+      278,
+      52,
+      527
+     ],
+     "taraf": "sol",
+     "voksel": 868
+    },
+    {
+     "no": 112,
+     "sinif": "trapezium_right",
+     "yapi": "os_trapezium",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      52,
+      53,
+      545
+     ],
+     "kutu": [
+      47,
+      46,
+      540,
+      58,
+      59,
+      551
+     ],
+     "taraf": "sag",
+     "voksel": 707
+    },
+    {
+     "no": 113,
+     "sinif": "trapezoid_left",
+     "yapi": "os_trapezoideum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      281,
+      43,
+      523
+     ],
+     "kutu": [
+      277,
+      39,
+      519,
+      285,
+      46,
+      527
+     ],
+     "taraf": "sol",
+     "voksel": 270
+    },
+    {
+     "no": 114,
+     "sinif": "trapezoid_right",
+     "yapi": "os_trapezoideum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      43,
+      51,
+      547
+     ],
+     "kutu": [
+      37,
+      47,
+      542,
+      47,
+      55,
+      551
+     ],
+     "taraf": "sag",
+     "voksel": 439
+    },
+    {
+     "no": 115,
+     "sinif": "triquetrum_left",
+     "yapi": "os_triquetrum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      291,
+      62,
+      526
+     ],
+     "kutu": [
+      286,
+      58,
+      520,
+      295,
+      66,
+      533
+     ],
+     "taraf": "sol",
+     "voksel": 560
+    },
+    {
+     "no": 116,
+     "sinif": "triquetrum_right",
+     "yapi": "os_triquetrum",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      33,
+      71,
+      547
+     ],
+     "kutu": [
+      29,
+      67,
+      541,
+      38,
+      75,
+      554
+     ],
+     "taraf": "sag",
+     "voksel": 551
+    },
+    {
+     "no": 117,
+     "sinif": "ulna_left",
+     "yapi": "ulna",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      320,
+      132,
+      433
+     ],
+     "kutu": [
+      291,
+      66,
+      381,
+      331,
+      172,
+      521
+     ],
+     "taraf": "sol",
+     "voksel": 15616
+    },
+    {
+     "no": 118,
+     "sinif": "ulna_right",
+     "yapi": "ulna",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      16,
+      103,
+      498
+     ],
+     "kutu": [
+      4,
+      71,
+      450,
+      33,
+      134,
+      542
+     ],
+     "taraf": "sag",
+     "voksel": 6786
+    },
+    {
+     "no": 119,
+     "sinif": "vertebrae_C1",
+     "yapi": "atlas",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      163,
+      102,
+      128
+     ],
+     "kutu": [
+      135,
+      91,
+      115,
+      190,
+      123,
+      137
+     ],
+     "voksel": 6135
+    },
+    {
+     "no": 120,
+     "sinif": "vertebrae_C2",
+     "yapi": "axis",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      162,
+      102,
+      141
+     ],
+     "kutu": [
+      142,
+      93,
+      119,
+      179,
+      127,
+      152
+     ],
+     "voksel": 6169
+    },
+    {
+     "no": 121,
+     "sinif": "vertebrae_C3",
+     "yapi": "vertebra_c3",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      161,
+      104,
+      154
+     ],
+     "kutu": [
+      143,
+      95,
+      147,
+      180,
+      124,
+      162
+     ],
+     "sorulmaz": true,
+     "voksel": 3628
+    },
+    {
+     "no": 122,
+     "sinif": "vertebrae_C4",
+     "yapi": "vertebra_c4",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      161,
+      106,
+      164
+     ],
+     "kutu": [
+      143,
+      97,
+      157,
+      181,
+      124,
+      173
+     ],
+     "sorulmaz": true,
+     "voksel": 3477
+    },
+    {
+     "no": 123,
+     "sinif": "vertebrae_C5",
+     "yapi": "vertebra_c5",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      162,
+      109,
+      174
+     ],
+     "kutu": [
+      143,
+      99,
+      166,
+      182,
+      128,
+      184
+     ],
+     "sorulmaz": true,
+     "voksel": 3872
+    },
+    {
+     "no": 124,
+     "sinif": "vertebrae_C6",
+     "yapi": "vertebra_c6",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      163,
+      113,
+      185
+     ],
+     "kutu": [
+      143,
+      103,
+      176,
+      182,
+      135,
+      195
+     ],
+     "sorulmaz": true,
+     "voksel": 4427
+    },
+    {
+     "no": 125,
+     "sinif": "vertebrae_C7",
+     "yapi": "vertebra_c7",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      163,
+      119,
+      196
+     ],
+     "kutu": [
+      141,
+      107,
+      186,
+      187,
+      148,
+      209
+     ],
+     "sorulmaz": true,
+     "voksel": 6063
+    },
+    {
+     "no": 126,
+     "sinif": "vertebrae_L1",
+     "yapi": "vertebra_l1",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      167,
+      142,
+      418
+     ],
+     "kutu": [
+      138,
+      121,
+      402,
+      189,
+      174,
+      437
+     ],
+     "sorulmaz": true,
+     "voksel": 18130
+    },
+    {
+     "no": 127,
+     "sinif": "vertebrae_L2",
+     "yapi": "vertebra_l2",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      167,
+      138,
+      443
+     ],
+     "kutu": [
+      141,
+      113,
+      427,
+      193,
+      173,
+      465
+     ],
+     "sorulmaz": true,
+     "voksel": 20540
+    },
+    {
+     "no": 128,
+     "sinif": "vertebrae_L3",
+     "yapi": "vertebra_l3",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      167,
+      135,
+      469
+     ],
+     "kutu": [
+      136,
+      110,
+      453,
+      196,
+      172,
+      495
+     ],
+     "sorulmaz": true,
+     "voksel": 23416
+    },
+    {
+     "no": 129,
+     "sinif": "vertebrae_L4",
+     "yapi": "vertebra_l4",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      167,
+      131,
+      494
+     ],
+     "kutu": [
+      135,
+      107,
+      478,
+      198,
+      168,
+      517
+     ],
+     "sorulmaz": true,
+     "voksel": 25062
+    },
+    {
+     "no": 130,
+     "sinif": "vertebrae_L5",
+     "yapi": "vertebra_l5",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      166,
+      128,
+      519
+     ],
+     "kutu": [
+      135,
+      105,
+      501,
+      198,
+      165,
+      539
+     ],
+     "sorulmaz": true,
+     "voksel": 23451
+    },
+    {
+     "no": 131,
+     "sinif": "vertebrae_L6",
+     "yapi": "vertebrae_lumbales",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      164,
+      127,
+      542
+     ],
+     "kutu": [
+      130,
+      106,
+      524,
+      198,
+      162,
+      558
+     ],
+     "yaklasik": true,
+     "sorulmaz": true,
+     "voksel": 23575
+    },
+    {
+     "no": 132,
+     "sinif": "vertebrae_T1",
+     "yapi": "vertebra_t1",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      165,
+      126,
+      207
+     ],
+     "kutu": [
+      138,
+      112,
+      197,
+      189,
+      156,
+      220
+     ],
+     "sorulmaz": true,
+     "voksel": 7235
+    },
+    {
+     "no": 133,
+     "sinif": "vertebrae_T10",
+     "yapi": "vertebra_t10",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      167,
+      148,
+      355
+     ],
+     "kutu": [
+      144,
+      126,
+      342,
+      188,
+      176,
+      371
+     ],
+     "sorulmaz": true,
+     "voksel": 12363
+    },
+    {
+     "no": 134,
+     "sinif": "vertebrae_T11",
+     "yapi": "vertebra_t11",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      167,
+      146,
+      374
+     ],
+     "kutu": [
+      147,
+      126,
+      360,
+      186,
+      175,
+      389
+     ],
+     "sorulmaz": true,
+     "voksel": 13342
+    },
+    {
+     "no": 135,
+     "sinif": "vertebrae_T12",
+     "yapi": "vertebra_t12",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      167,
+      144,
+      395
+     ],
+     "kutu": [
+      149,
+      124,
+      378,
+      184,
+      173,
+      410
+     ],
+     "sorulmaz": true,
+     "voksel": 15341
+    },
+    {
+     "no": 136,
+     "sinif": "vertebrae_T2",
+     "yapi": "vertebra_t2",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      165,
+      133,
+      221
+     ],
+     "kutu": [
+      141,
+      117,
+      209,
+      188,
+      161,
+      236
+     ],
+     "sorulmaz": true,
+     "voksel": 7496
+    },
+    {
+     "no": 137,
+     "sinif": "vertebrae_T3",
+     "yapi": "vertebra_t3",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      165,
+      141,
+      236
+     ],
+     "kutu": [
+      143,
+      120,
+      223,
+      186,
+      167,
+      251
+     ],
+     "sorulmaz": true,
+     "voksel": 7978
+    },
+    {
+     "no": 138,
+     "sinif": "vertebrae_T4",
+     "yapi": "vertebra_t4",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      165,
+      145,
+      252
+     ],
+     "kutu": [
+      144,
+      122,
+      239,
+      186,
+      172,
+      271
+     ],
+     "sorulmaz": true,
+     "voksel": 7833
+    },
+    {
+     "no": 139,
+     "sinif": "vertebrae_T5",
+     "yapi": "vertebra_t5",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      166,
+      147,
+      268
+     ],
+     "kutu": [
+      144,
+      126,
+      255,
+      187,
+      174,
+      288
+     ],
+     "sorulmaz": true,
+     "voksel": 8154
+    },
+    {
+     "no": 140,
+     "sinif": "vertebrae_T6",
+     "yapi": "vertebra_t6",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      165,
+      148,
+      285
+     ],
+     "kutu": [
+      144,
+      126,
+      272,
+      185,
+      175,
+      305
+     ],
+     "sorulmaz": true,
+     "voksel": 8612
+    },
+    {
+     "no": 141,
+     "sinif": "vertebrae_T7",
+     "yapi": "vertebra_t7",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      166,
+      149,
+      302
+     ],
+     "kutu": [
+      143,
+      129,
+      289,
+      187,
+      176,
+      326
+     ],
+     "sorulmaz": true,
+     "voksel": 9270
+    },
+    {
+     "no": 142,
+     "sinif": "vertebrae_T8",
+     "yapi": "vertebra_t8",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      166,
+      148,
+      320
+     ],
+     "kutu": [
+      145,
+      129,
+      306,
+      187,
+      176,
+      342
+     ],
+     "sorulmaz": true,
+     "voksel": 10055
+    },
+    {
+     "no": 143,
+     "sinif": "vertebrae_T9",
+     "yapi": "vertebra_t9",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      166,
+      148,
+      337
+     ],
+     "kutu": [
+      145,
+      128,
+      324,
+      189,
+      176,
+      356
+     ],
+     "sorulmaz": true,
+     "voksel": 10464
+    }
+   ]
   }
  ],
  "ekSetler": [

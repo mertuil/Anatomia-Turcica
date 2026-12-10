@@ -1,5 +1,5 @@
 {
-  "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin, OAIZIB-CM'nin ve STS-Tooth için TotalSegmentator'ın açık craniofacial_structures ve teeth görevlerinin (veri-hatti/sts-ayir.py adlarıyla) OpenEar segmentasyonunun (veri-hatti/openear-ayir.py adlarıyla) ve Lüsebrink 7T verisinin FreeSurfer etiketlerinin (veri-hatti/lusebrink-ayir.py adlarıyla) sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için).",
+  "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin, OAIZIB-CM'nin ve STS-Tooth için TotalSegmentator'ın açık craniofacial_structures ve teeth görevlerinin (veri-hatti/sts-ayir.py adlarıyla) OpenEar segmentasyonunun (veri-hatti/openear-ayir.py adlarıyla) Lüsebrink 7T verisinin FreeSurfer etiketlerinin (veri-hatti/lusebrink-ayir.py adlarıyla) ve BoneHub'ın Visible Human kadın kemik segmentasyonunun (veri-hatti/vh-kesit-hazirla.py adlarıyla) sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için).",
   "kategoriler": {
     "kemik": "#e8dcc0",
     "kikirdak": "#b9d7e8",
@@ -726,6 +726,117 @@
       "yapi": "insula",
       "kategori": "sinir",
       "renk": "#ffc020"
+    },
+    "fibula": {
+      "yapi": "fibula",
+      "kategori": "kemik"
+    },
+    "patella": {
+      "yapi": "patella",
+      "kategori": "kemik"
+    },
+    "radius": {
+      "yapi": "radius",
+      "kategori": "kemik"
+    },
+    "ulna": {
+      "yapi": "ulna",
+      "kategori": "kemik"
+    },
+    "talus": {
+      "yapi": "talus",
+      "kategori": "kemik"
+    },
+    "calcaneus": {
+      "yapi": "calcaneus",
+      "kategori": "kemik"
+    },
+    "navicular": {
+      "yapi": "os_naviculare",
+      "kategori": "kemik"
+    },
+    "cuboid": {
+      "yapi": "os_cuboideum",
+      "kategori": "kemik"
+    },
+    "cuneiform_medial": {
+      "yapi": "os_cuneiforme_mediale",
+      "kategori": "kemik"
+    },
+    "cuneiform_intermediate": {
+      "yapi": "os_cuneiforme_intermedium",
+      "kategori": "kemik"
+    },
+    "cuneiform_lateral": {
+      "yapi": "os_cuneiforme_laterale",
+      "kategori": "kemik"
+    },
+    "scaphoid": {
+      "yapi": "os_scaphoideum",
+      "kategori": "kemik"
+    },
+    "lunate": {
+      "yapi": "os_lunatum",
+      "kategori": "kemik"
+    },
+    "triquetrum": {
+      "yapi": "os_triquetrum",
+      "kategori": "kemik"
+    },
+    "pisiform": {
+      "yapi": "os_pisiforme",
+      "kategori": "kemik"
+    },
+    "trapezium": {
+      "yapi": "os_trapezium",
+      "kategori": "kemik"
+    },
+    "trapezoid": {
+      "yapi": "os_trapezoideum",
+      "kategori": "kemik"
+    },
+    "capitate": {
+      "yapi": "os_capitatum",
+      "kategori": "kemik"
+    },
+    "hamate": {
+      "yapi": "os_hamatum",
+      "kategori": "kemik"
+    },
+    "metacarpal_([1-5])_(left|right)": {
+      "yapiKalibi": "os_metacarpi_{1}",
+      "kategori": "kemik"
+    },
+    "metatarsal_([1-5])_(left|right)": {
+      "yapiKalibi": "os_metatarsi_{1}",
+      "kategori": "kemik"
+    },
+    "phalanges_hand_([1-5])_(left|right)": {
+      "yapiKalibi": "phalanges_manus",
+      "kategori": "kemik",
+      "sorulmaz": true,
+      "not": "BoneHub: bir parmağın üç (başparmakta iki) phalanx'ı tek etikettir; beş etiket aynı yapı kaydına bağlı olduğu için quizde sorulmaz."
+    },
+    "phalanges_foot_([1-5])_(left|right)": {
+      "yapiKalibi": "phalanges_pedis",
+      "kategori": "kemik",
+      "sorulmaz": true,
+      "not": "BoneHub: bir parmağın phalanx'ları tek etikettir; beş etiket aynı yapı kaydına bağlı olduğu için quizde sorulmaz."
+    },
+    "vertebrae_L6": {
+      "yapi": "vertebrae_lumbales",
+      "kategori": "kemik",
+      "yaklasik": true,
+      "sorulmaz": true,
+      "not": "Visible Human kadında altıncı bel omuru var (BoneHub VERTEBRA_L6); TA2'de ayrı terimi olmadığından bel omurları genel terimiyle yazılır."
+    },
+    "sacrum_coccyx": {
+      "yapi": "os_sacrum",
+      "kategori": "kemik",
+      "ekYapilar": [
+        "os_coccygis"
+      ],
+      "not": "BoneHub'ın SACRUM etiketi os coccygis'i de içerir."
     }
   },
   "alinmayan": {
