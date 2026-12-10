@@ -4741,6 +4741,718 @@
    ]
   },
   {
+   "ad": "bt-temporal-kemik",
+   "tur": "BT",
+   "bolge": "temporal-kemik",
+   "baslik": {
+    "tr": "Temporal kemik ve kulak BT (konik ışınlı, kadavra)",
+    "en": "Temporal bone and ear CT (cone-beam, cadaver)"
+   },
+   "inceleme": "ZETA",
+   "pencere": "kemik",
+   "boyut": [
+    302,
+    447,
+    380
+   ],
+   "aralik": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "kodlama": [
+    [
+     0,
+     -1000
+    ],
+    [
+     64,
+     -200
+    ],
+    [
+     189,
+     300
+    ],
+    [
+     255,
+     1300
+    ]
+   ],
+   "dosyalar": {
+    "blok": 4,
+    "bloklar": [
+     {
+      "dosya": "bt-temporal-kemik/blok-000.u8.gz",
+      "bayt": 48565
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-001.u8.gz",
+      "bayt": 53975
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-002.u8.gz",
+      "bayt": 59817
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-003.u8.gz",
+      "bayt": 66950
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-004.u8.gz",
+      "bayt": 73565
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-005.u8.gz",
+      "bayt": 79620
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-006.u8.gz",
+      "bayt": 84970
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-007.u8.gz",
+      "bayt": 90583
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-008.u8.gz",
+      "bayt": 96137
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-009.u8.gz",
+      "bayt": 102720
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-010.u8.gz",
+      "bayt": 108592
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-011.u8.gz",
+      "bayt": 112303
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-012.u8.gz",
+      "bayt": 117273
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-013.u8.gz",
+      "bayt": 121988
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-014.u8.gz",
+      "bayt": 126827
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-015.u8.gz",
+      "bayt": 131556
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-016.u8.gz",
+      "bayt": 136471
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-017.u8.gz",
+      "bayt": 141808
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-018.u8.gz",
+      "bayt": 148919
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-019.u8.gz",
+      "bayt": 154951
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-020.u8.gz",
+      "bayt": 159858
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-021.u8.gz",
+      "bayt": 164862
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-022.u8.gz",
+      "bayt": 172111
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-023.u8.gz",
+      "bayt": 181149
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-024.u8.gz",
+      "bayt": 188152
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-025.u8.gz",
+      "bayt": 195168
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-026.u8.gz",
+      "bayt": 200443
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-027.u8.gz",
+      "bayt": 206268
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-028.u8.gz",
+      "bayt": 216481
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-029.u8.gz",
+      "bayt": 223292
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-030.u8.gz",
+      "bayt": 227097
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-031.u8.gz",
+      "bayt": 231763
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-032.u8.gz",
+      "bayt": 237850
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-033.u8.gz",
+      "bayt": 244179
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-034.u8.gz",
+      "bayt": 257527
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-035.u8.gz",
+      "bayt": 259509
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-036.u8.gz",
+      "bayt": 263144
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-037.u8.gz",
+      "bayt": 269107
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-038.u8.gz",
+      "bayt": 265916
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-039.u8.gz",
+      "bayt": 268478
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-040.u8.gz",
+      "bayt": 270246
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-041.u8.gz",
+      "bayt": 270906
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-042.u8.gz",
+      "bayt": 277857
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-043.u8.gz",
+      "bayt": 282604
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-044.u8.gz",
+      "bayt": 285175
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-045.u8.gz",
+      "bayt": 286560
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-046.u8.gz",
+      "bayt": 289635
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-047.u8.gz",
+      "bayt": 290560
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-048.u8.gz",
+      "bayt": 292296
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-049.u8.gz",
+      "bayt": 287683
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-050.u8.gz",
+      "bayt": 284330
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-051.u8.gz",
+      "bayt": 281635
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-052.u8.gz",
+      "bayt": 282480
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-053.u8.gz",
+      "bayt": 280821
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-054.u8.gz",
+      "bayt": 277730
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-055.u8.gz",
+      "bayt": 277027
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-056.u8.gz",
+      "bayt": 278015
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-057.u8.gz",
+      "bayt": 277569
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-058.u8.gz",
+      "bayt": 276592
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-059.u8.gz",
+      "bayt": 274913
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-060.u8.gz",
+      "bayt": 272132
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-061.u8.gz",
+      "bayt": 271956
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-062.u8.gz",
+      "bayt": 273217
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-063.u8.gz",
+      "bayt": 275212
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-064.u8.gz",
+      "bayt": 275750
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-065.u8.gz",
+      "bayt": 277146
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-066.u8.gz",
+      "bayt": 277071
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-067.u8.gz",
+      "bayt": 276679
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-068.u8.gz",
+      "bayt": 274304
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-069.u8.gz",
+      "bayt": 272877
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-070.u8.gz",
+      "bayt": 272354
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-071.u8.gz",
+      "bayt": 272663
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-072.u8.gz",
+      "bayt": 270475
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-073.u8.gz",
+      "bayt": 269493
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-074.u8.gz",
+      "bayt": 266940
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-075.u8.gz",
+      "bayt": 261626
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-076.u8.gz",
+      "bayt": 254605
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-077.u8.gz",
+      "bayt": 249471
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-078.u8.gz",
+      "bayt": 245154
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-079.u8.gz",
+      "bayt": 237446
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-080.u8.gz",
+      "bayt": 231532
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-081.u8.gz",
+      "bayt": 229393
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-082.u8.gz",
+      "bayt": 224189
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-083.u8.gz",
+      "bayt": 215486
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-084.u8.gz",
+      "bayt": 211327
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-085.u8.gz",
+      "bayt": 202120
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-086.u8.gz",
+      "bayt": 194495
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-087.u8.gz",
+      "bayt": 186060
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-088.u8.gz",
+      "bayt": 174530
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-089.u8.gz",
+      "bayt": 170663
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-090.u8.gz",
+      "bayt": 166531
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-091.u8.gz",
+      "bayt": 160881
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-092.u8.gz",
+      "bayt": 154726
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-093.u8.gz",
+      "bayt": 147970
+     },
+     {
+      "dosya": "bt-temporal-kemik/blok-094.u8.gz",
+      "bayt": 143576
+     }
+    ]
+   },
+   "kaynak": {
+    "ad": {
+     "tr": "OpenEar veri seti (örnek ZETA, sağ temporal kemik)",
+     "en": "OpenEar dataset (specimen ZETA, right temporal bone)"
+    },
+    "yazar": {
+     "tr": "Daniel Sieber ve ark. (Scientific Data, 2019)",
+     "en": "Daniel Sieber et al. (Scientific Data, 2019)"
+    },
+    "adres": "https://doi.org/10.5281/zenodo.1473724",
+    "lisans": "CC BY 4.0",
+    "degisiklik": {
+     "tr": "Kadavradan çıkarılmış örneğin KIBT hacmi, yer işaretlerine (dış kulak yolu, n. vestibulocochlearis, a. carotis interna) göre yaklaşık anatomik eksenlere döndürüldü, 0,2 mm'lik vokselle yeniden örneklendi, kemiğin çevresine kırpıldı ve 8 bite kodlandı; görüntü değerleri gerçek HU değildir. Kaynağın elle yapılmış segmentasyonundan 12 yapı alındı ve bu platformun yapı kayıtlarına eşlendi; benzetim için çizilmiş 'Sinus Dura' bölgesi alınmadı.",
+     "en": "The CBCT volume of the excised specimen was rotated to approximate anatomical axes using landmarks (external acoustic meatus, vestibulocochlear nerve, internal carotid artery), resampled to 0.2 mm voxels, cropped around the bone and encoded to 8 bits; image values are not true HU. Twelve structures were taken from the source's manual segmentation and mapped to this platform's structure records; the 'Sinus Dura' region drawn for simulation was not used."
+    },
+    "not": {
+     "tr": "Etiketler kaynağın elle yaptığı segmentasyondandır; bu platformda anatomik olarak ayrıca doğrulanmadı. Yönler yaklaşıktır. Atıf: Sieber D ve ark. The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing. Scientific Data 2019;6:180297 (doi:10.1038/sdata.2018.297).",
+     "en": "The labels come from the source's manual segmentation; they were not separately verified anatomically on this platform. Orientation is approximate. Citation: Sieber D et al. The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing. Scientific Data 2019;6:180297 (doi:10.1038/sdata.2018.297)."
+    }
+   },
+   "etiketler": [
+    {
+     "no": 1,
+     "sinif": "chorda_tympani_right",
+     "yapi": "chorda_tympani",
+     "kategori": "sinir",
+     "renk": "#c8e040",
+     "merkez": [
+      138,
+      198,
+      208
+     ],
+     "kutu": [
+      134,
+      184,
+      170,
+      165,
+      204,
+      244
+     ],
+     "taraf": "sag",
+     "voksel": 742
+    },
+    {
+     "no": 2,
+     "sinif": "external_acoustic_meatus_right",
+     "yapi": "meatus_acusticus_externus",
+     "kategori": "hava",
+     "renk": "#7fd0e8",
+     "merkez": [
+      109,
+      190,
+      189
+     ],
+     "kutu": [
+      64,
+      155,
+      158,
+      161,
+      222,
+      218
+     ],
+     "taraf": "sag",
+     "voksel": 91979
+    },
+    {
+     "no": 3,
+     "sinif": "facial_nerve_right",
+     "yapi": "nervus_facialis",
+     "kategori": "sinir",
+     "renk": "#f0a030",
+     "merkez": [
+      147,
+      196,
+      221
+     ],
+     "kutu": [
+      133,
+      176,
+      158,
+      196,
+      219,
+      263
+     ],
+     "taraf": "sag",
+     "voksel": 5906
+    },
+    {
+     "no": 4,
+     "sinif": "incus_right",
+     "yapi": "incus",
+     "kategori": "kemik",
+     "renk": "#68c8a0",
+     "merkez": [
+      148,
+      204,
+      171
+     ],
+     "kutu": [
+      141,
+      192,
+      160,
+      158,
+      216,
+      189
+     ],
+     "taraf": "sag",
+     "voksel": 2093
+    },
+    {
+     "no": 5,
+     "sinif": "internal_carotid_artery_right",
+     "yapi": "carotis_interna",
+     "kategori": "arter",
+     "renk": "#e0302e",
+     "merkez": [
+      206,
+      122,
+      205
+     ],
+     "kutu": [
+      181,
+      95,
+      177,
+      234,
+      145,
+      235
+     ],
+     "taraf": "sag",
+     "yaklasik": true,
+     "voksel": 45796
+    },
+    {
+     "no": 6,
+     "sinif": "malleus_right",
+     "yapi": "malleus",
+     "kategori": "kemik",
+     "renk": "#f4c860",
+     "merkez": [
+      149,
+      194,
+      167
+     ],
+     "kutu": [
+      141,
+      177,
+      156,
+      157,
+      203,
+      192
+     ],
+     "taraf": "sag",
+     "voksel": 1983
+    },
+    {
+     "no": 7,
+     "sinif": "scala_tympani_right",
+     "yapi": "scala_tympani",
+     "kategori": "organ",
+     "renk": "#5ab0f0",
+     "merkez": [
+      190,
+      178,
+      186
+     ],
+     "kutu": [
+      172,
+      165,
+      170,
+      206,
+      198,
+      202
+     ],
+     "taraf": "sag",
+     "voksel": 4341
+    },
+    {
+     "no": 8,
+     "sinif": "scala_vestibuli_right",
+     "yapi": "scala_vestibuli",
+     "kategori": "organ",
+     "renk": "#8a7ce8",
+     "merkez": [
+      182,
+      209,
+      188
+     ],
+     "kutu": [
+      154,
+      164,
+      156,
+      206,
+      248,
+      217
+     ],
+     "taraf": "sag",
+     "yaklasik": true,
+     "voksel": 19054
+    },
+    {
+     "no": 9,
+     "sinif": "stapes_right",
+     "yapi": "stapes",
+     "kategori": "kemik",
+     "renk": "#e06848",
+     "merkez": [
+      170,
+      197,
+      188
+     ],
+     "kutu": [
+      158,
+      191,
+      181,
+      178,
+      205,
+      193
+     ],
+     "taraf": "sag",
+     "voksel": 407
+    },
+    {
+     "no": 10,
+     "sinif": "temporal_bone_right",
+     "yapi": "os_temporale",
+     "kategori": "kemik",
+     "renk": "#e8dcc0",
+     "merkez": [
+      112,
+      219,
+      206
+     ],
+     "kutu": [
+      9,
+      9,
+      9,
+      291,
+      436,
+      369
+     ],
+     "taraf": "sag",
+     "voksel": 4437704
+    },
+    {
+     "no": 11,
+     "sinif": "tympanic_membrane_right",
+     "yapi": "membrana_tympanica",
+     "kategori": "organ",
+     "renk": "#e88aa8",
+     "merkez": [
+      149,
+      181,
+      192
+     ],
+     "kutu": [
+      133,
+      156,
+      167,
+      162,
+      200,
+      219
+     ],
+     "taraf": "sag",
+     "voksel": 5237
+    },
+    {
+     "no": 12,
+     "sinif": "vestibulocochlear_nerve_right",
+     "yapi": "nervus_vestibulocochlearis",
+     "kategori": "sinir",
+     "renk": "#f2d23c",
+     "merkez": [
+      222,
+      190,
+      189
+     ],
+     "kutu": [
+      183,
+      171,
+      162,
+      270,
+      207,
+      220
+     ],
+     "taraf": "sag",
+     "voksel": 28503
+    }
+   ]
+  },
+  {
    "ad": "bt-yuz-iskeleti",
    "tur": "BT",
    "bolge": "yuz-iskeleti",

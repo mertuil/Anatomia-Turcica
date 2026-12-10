@@ -17,6 +17,8 @@ auris_interna,6935,organ-bolumu,duyu,bas,,auris,cift,
 labyrinthus_osseus,6936,organ-bolumu,duyu,bas,,auris_interna,cift,
 vestibulum,6942,organ-bolumu,duyu,bas,,labyrinthus_osseus,cift,kulak-iemap
 cochlea,6964,organ-bolumu,duyu,bas,,labyrinthus_osseus,cift,kulak-iemap
+scala_vestibuli,6968,organ-bolumu,duyu,bas,,cochlea,cift,yok
+scala_tympani,6970,organ-bolumu,duyu,bas,,cochlea,cift,yok
 labyrinthus_membranaceus,6995,organ-bolumu,duyu,bas,,auris_interna,cift,
 labyrinthus_vestibularis,6998,organ-bolumu,duyu,bas,,labyrinthus_membranaceus,cift,
 utriculus,6999,organ-bolumu,duyu,bas,,labyrinthus_vestibularis,cift,kulak-iemap

@@ -21,6 +21,7 @@ saccus_lacrimalis,6857,organ-bolumu,duyu,bas,,apparatus_lacrimalis,cift,duyu
 ductus_nasolacrimalis,6859,organ-bolumu,duyu,bas,,apparatus_lacrimalis,cift,duyu
 auris,6861,organ,duyu,bas,,,cift,
 auris_externa,6862,organ-bolumu,duyu,bas,,auris,cift,
+meatus_acusticus_externus,6867,organ-bolumu,duyu,bas,,auris_externa,cift,yok
 membrana_tympanica,6870,zar,duyu,bas,,auris_externa,cift,duyu
 auris_media,6877,organ-bolumu,duyu,bas,,auris,cift,
 tuba_auditiva,6926,organ-bolumu,duyu,bas,,auris_media,cift,duyu

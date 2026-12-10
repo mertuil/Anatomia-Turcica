@@ -1111,6 +1111,11 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
 322. **Boyundan pelvise kontrastlı BT seti eklendi; görüntüleme toplam sınırı 700 MB (10 Aralık 2026).** Sahibinin listesindeki (d) maddesi.
    - TotalSegmentator v2.0.1'den `ct neck-thorax-abdomen-pelvis` türünde, patolojisiz 31 incelemeden 17'sinin maskeleri tarandı; çoğu C7 ile kalça arasını kapsar. Kontrast aortanın ortanca HU'suyla ölçüldü (s0918 148, s0476 135, s0863 118, s0086 112). s0918 seçildi (67 yaş, erkek; C5'ten kalçaya, 459 kesit, 1,5 mm). Set `bt-govde` ("Boyun, göğüs, karın ve pelvis BT"), 108 etiket, 16,4 MB. Karın ve pelvis seti (s0108) kalır.
    - 229. kararın toplam 100 MB sınırı aşıldı (115,7 MB). Sahibinin sonraki talimatı yayın kopyası 1 GB'a yaklaşınca durup sormaktır; görüntülemenin dışındaki yayın kopyası 120 MB civarında olduğu için görüntüleme toplam sınırı 700 MB'a çekildi. Tek blok sınırı 25 MB kalır.
+323. **Temporal kemik ve kulak seti OpenEar'ın ZETA örneğinden kurulur (10 Aralık 2026).** Sahibinin listesindeki (f) maddesi.
+   - OpenEar (Zenodo 1473724, CC BY 4.0) sekiz kadavra temporal kemiğinin KIBT, mikro-kesit, segmentasyon ve 3B modellerini verir. Sahibinin seçtiği ZETA arşivinin (3,9 GB) yalnız kayıtlı KIBT hacmi (0,125 mm), segmentasyonu ve ölçüm notu indirildi (yaklaşık 400 MB).
+   - Örnek tarayıcıda gelişigüzel bir açıyla durur. `veri-hatti/openear-ayir.py` hacmi yer işaretleriyle yaklaşık anatomik eksenlere döndürür: lateral n. vestibulocochlearis'ten dış kulak yoluna, ön kemiğin ortasından a. carotis interna'ya. Görüntü 0,2 mm'lik vokselle yeniden örneklenir; değerler gerçek HU değildir.
+   - Segmentasyonun 13 katmanından 12'si alındı. "Sinus Dura" benzetim için çizilmiş kaba bir bölge olduğu için alınmadı. "Scala Vestibuli" etiketi koklea dışında vestibulumu ve yarım daire kanallarını da kapsıyor görünür; eşleme yaklaşık işaretlidir. A. carotis interna etiketi yalnız pars petrosa'dır.
+   - Yeni yapı kayıtları: meatus_acusticus_externus (6867), scala_vestibuli (6968), scala_tympani (6970); terimler FIPAT 5. bölümle karşılaştırıldı. Set `bt-temporal-kemik`, 302 × 447 × 380 voksel, 12 etiket, 20,3 MB. Etiketler elle yapıldığı için "otomatik etiket" notu yazılmaz.
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 

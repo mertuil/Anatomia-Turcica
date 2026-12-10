@@ -1,0 +1,30 @@
+{
+ "tur": "BT",
+ "bolge": "temporal-kemik",
+ "baslik": {
+  "tr": "Temporal kemik ve kulak BT (konik ışınlı, kadavra)",
+  "en": "Temporal bone and ear CT (cone-beam, cadaver)"
+ },
+ "inceleme": "ZETA",
+ "pencere": "kemik",
+ "kaynak": {
+  "ad": {
+   "tr": "OpenEar veri seti (örnek ZETA, sağ temporal kemik)",
+   "en": "OpenEar dataset (specimen ZETA, right temporal bone)"
+  },
+  "yazar": {
+   "tr": "Daniel Sieber ve ark. (Scientific Data, 2019)",
+   "en": "Daniel Sieber et al. (Scientific Data, 2019)"
+  },
+  "adres": "https://doi.org/10.5281/zenodo.1473724",
+  "lisans": "CC BY 4.0",
+  "degisiklik": {
+   "tr": "Kadavradan çıkarılmış örneğin KIBT hacmi, yer işaretlerine (dış kulak yolu, n. vestibulocochlearis, a. carotis interna) göre yaklaşık anatomik eksenlere döndürüldü, 0,2 mm'lik vokselle yeniden örneklendi, kemiğin çevresine kırpıldı ve 8 bite kodlandı; görüntü değerleri gerçek HU değildir. Kaynağın elle yapılmış segmentasyonundan 12 yapı alındı ve bu platformun yapı kayıtlarına eşlendi; benzetim için çizilmiş 'Sinus Dura' bölgesi alınmadı.",
+   "en": "The CBCT volume of the excised specimen was rotated to approximate anatomical axes using landmarks (external acoustic meatus, vestibulocochlear nerve, internal carotid artery), resampled to 0.2 mm voxels, cropped around the bone and encoded to 8 bits; image values are not true HU. Twelve structures were taken from the source's manual segmentation and mapped to this platform's structure records; the 'Sinus Dura' region drawn for simulation was not used."
+  },
+  "not": {
+   "tr": "Etiketler kaynağın elle yaptığı segmentasyondandır; bu platformda anatomik olarak ayrıca doğrulanmadı. Yönler yaklaşıktır. Atıf: Sieber D ve ark. The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing. Scientific Data 2019;6:180297 (doi:10.1038/sdata.2018.297).",
+   "en": "The labels come from the source's manual segmentation; they were not separately verified anatomically on this platform. Orientation is approximate. Citation: Sieber D et al. The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing. Scientific Data 2019;6:180297 (doi:10.1038/sdata.2018.297)."
+  }
+ }
+}

@@ -36,6 +36,7 @@ const ATIF_KOD = 'Anatomia Turcica, Mert Ocak, CC BY-SA 4.0';
 
 const ADRES_CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const ATIF_STS_TOOTH = 'Wang Y, Ye F, Chen Y, Wang C, Wu C, Xu F, Ma Z, Liu Y, Zhang Y, Cao M, Chen X. A multi-modal dental dataset for semi-supervised deep learning image segmentation. Scientific Data 2025;12:117. doi:10.1038/s41597-024-04306-9. Dataset: STS-Tooth, doi:10.5281/zenodo.10597292. CC BY 4.0';
+const ATIF_OPENEAR = 'Sieber D, Erfurt P, John S, Ribeiro dos Santos G, Schurzig D, Sørensen MS, Lenarz T. The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing. Scientific Data 2019;6:180297. doi:10.1038/sdata.2018.297. Dataset: doi:10.5281/zenodo.1473724. CC BY 4.0';
 const ATIF_TOOTHFAIRY3 = 'Bolelli F et al. Segmenting Maxillofacial Structures in CBCT Volumes. CVPR 2025 (TotalSegmentator teeth model, trained on ToothFairy3)';
 const ADRES_CC_BY_NC = 'https://creativecommons.org/licenses/by-nc/4.0/';
 const ADRES_Z_ANATOMY = 'https://github.com/Z-Anatomy/Models-of-human-anatomy';
@@ -86,6 +87,7 @@ const METIN = {
     giris: 'Anatomia Turcica, lisansları farklı parçalardan oluşur. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; başka kaynaklardan türetilen dosyalar o kaynakların lisansını taşır.',
     modelBaslik: '3B modeller',
     goruntuBaslik: 'Görüntüleme',
+    goruntuKulak: 'Temporal kemik ve kulak BT seti OpenEar veri setinden kadavradan çıkarılmış bir sağ temporal kemiğin (örnek ZETA) konik ışınlı BT görüntüsüdür. Görüntü yer işaretlerine göre yaklaşık anatomik eksenlere döndürüldü; değerleri gerçek HU değildir. Etiketler kaynağın elle yaptığı segmentasyondandır. İstenen atıf:',
     goruntuYuz: 'Yüz iskeleti BT seti STS-Tooth veri setinden tek bir konik ışınlı BT incelemesidir (Integrity_L_001). Kaynak voksel boyunu ve HU değerlerini vermez; görüntü değerleri HU benzeri sayılara çevrildi, ölçü yazılmaz ve yüzün önü (burun ve dudaklar) kaldırıldı. Etiketler TotalSegmentator\'ın açık craniofacial_structures ve teeth görevleriyle otomatik üretilmiştir; anatomik olarak doğrulanmamıştır. İstenen atıflar:',
     goruntuDiz: ['Diz MR seti OAIZIB-CM veri setinden tek bir dizdir (oaizib_416). Lisansı ticari olmayan kullanımla sınırlıdır; bu yüzden dosyaları ayrı bir klasörde (', 'goruntuleme/mr-diz-nc/', ') ', ' lisansıyla durur. Görüntüler Osteoarthritis Initiative (OAI) verisinden türetilmiştir; OAI, NIMH Data Archive (NDA) bünyesinde bir veri deposudur (National Institute of Mental Health ve NIAMS). Burada gösterilenler NIH\'in ya da veriyi toplayanların görüşünü yansıtmaz ve onların onayı anlamına gelmez. İstenen atıflar:'],
     goruntu: ['Görüntüleme ekranındaki kesit görüntüleri ve etiketleri herkese açık araştırma verisinden alınmıştır. Karın ve pelvis BT seti ile boyun, göğüs, karın ve pelvis BT seti TotalSegmentator veri setinden, bel omurgası ve karın MR setleri TotalSegmentator MRI veri setinden birer incelemedir. Görüntü dosyaları (', 'goruntuleme/', ') ', ' lisansıyla, aşağıdaki atıflarla paylaşılır. Değişiklikler: görüntü 8 bite kodlandı, vücut dışındaki hava kırpıldı, eksenler çevrildi; sınıflar bu platformun yapı kayıtlarına eşlendi ve tek bir etiket hacminde birleştirildi. Eşleme ve setlerin listesi (', 'veri/goruntuleme.json', ') CC BY-SA 4.0 ile paylaşılır. Voksel sekmesindeki 3B görünüm yeni bir veri değildir: sayfa onu bu setlerin etiketlerinden tarayıcıda çizer; görüntü setin lisansını ve atfını taşır.'],
@@ -150,6 +152,7 @@ const METIN = {
     giris: 'Anatomia Turcica is made of parts under different licences. The platform\'s own content is protected and its code is shared under CC BY-SA 4.0; files derived from other sources carry the licences of those sources.',
     modelBaslik: '3D models',
     goruntuBaslik: 'Imaging',
+    goruntuKulak: 'The temporal bone and ear CT set is a cone-beam CT image of an excised right temporal bone (specimen ZETA) from the OpenEar dataset. The image was rotated to approximate anatomical axes using landmarks; its values are not true HU. The labels come from the source\'s manual segmentation. Required citation:',
     goruntuYuz: 'The facial skeleton CT set is a single cone-beam CT study from the STS-Tooth dataset (Integrity_L_001). The source gives neither the voxel size nor HU values; the image values were converted to HU-like numbers, no measurements are shown and the front of the face (nose and lips) was removed. The labels were produced automatically with TotalSegmentator\'s open craniofacial_structures and teeth tasks; they are not anatomically verified. Required citations:',
     goruntuDiz: ['The knee MRI set is a single knee from the OAIZIB-CM dataset (oaizib_416). Its licence is limited to non-commercial use, so its files are kept in a separate folder (', 'goruntuleme/mr-diz-nc/', ') under ', '. The images are derived from data of the Osteoarthritis Initiative (OAI), a data repository housed within the NIMH Data Archive (NDA) (National Institute of Mental Health and NIAMS). What is shown here does not reflect the views of the NIH or of the data collectors and does not imply their endorsement. Required citations:'],
     goruntu: ['The cross-sectional images and labels on the imaging screen are taken from publicly available research data. The abdomen and pelvis CT set and the neck, chest, abdomen and pelvis CT set are one study each from the TotalSegmentator dataset; the lumbar spine and abdomen MRI sets are one study each from the TotalSegmentator MRI dataset. The image files (', 'goruntuleme/', ') are shared under ', ' with the attributions below. Changes: the image was encoded to 8 bits, the air outside the body was cropped and the axes were reoriented; the classes were mapped to this platform\'s structure records and merged into one label volume. The mapping and the list of sets (', 'veri/goruntuleme.json', ') are shared under CC BY-SA 4.0. The 3D view on the voxel tab is not new data: the page draws it in the browser from the labels of these sets, and the image carries the licence and attribution of its set.'],
@@ -260,6 +263,8 @@ export function kaynaklarSayfasi(dil, t) {
     el('p', {}, m.goruntuYuz),
     atif(ATIF_STS_TOOTH),
     atif(ATIF_TOOTHFAIRY3),
+    el('p', {}, m.goruntuKulak),
+    atif(ATIF_OPENEAR),
     el('p', {}, m.goruntuDiz[0], kod(m.goruntuDiz[1]), m.goruntuDiz[2], bag(ADRES_CC_BY_NC, 'CC BY-NC 4.0'), m.goruntuDiz[3]),
     atif(ATIF_OAIZIB_CM),
     atif(ATIF_OAI_ZIB),

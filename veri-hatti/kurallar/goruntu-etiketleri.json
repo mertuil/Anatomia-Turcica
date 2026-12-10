@@ -1,454 +1,520 @@
 {
- "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin, OAIZIB-CM'nin ve STS-Tooth için TotalSegmentator'ın açık craniofacial_structures ve teeth görevlerinin (veri-hatti/sts-ayir.py adlarıyla) sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için).",
- "kategoriler": {
-  "kemik": "#e8dcc0",
-  "kikirdak": "#b9d7e8",
-  "kas": "#c8564f",
-  "arter": "#e0302e",
-  "ven": "#3a63d1",
-  "organ": "#d08a3c",
-  "sinir": "#f2d23c",
-  "akciger": "#7fb7d9",
-  "dis": "#efe9d8",
-  "hava": "#7fd0e8"
- },
- "esleme": {
-  "liver": {
-   "yapi": "hepar",
-   "kategori": "organ",
-   "renk": "#a0522d"
-  },
-  "spleen": {
-   "yapi": "splen",
-   "kategori": "organ",
-   "renk": "#8e3a8e"
-  },
-  "kidney": {
-   "yapi": "ren",
-   "kategori": "organ",
-   "renk": "#d9a441"
-  },
-  "adrenal_gland": {
-   "yapi": "glandula_suprarenalis",
-   "kategori": "organ",
-   "renk": "#f0e040"
-  },
-  "pancreas": {
-   "yapi": "pancreas",
-   "kategori": "organ",
-   "renk": "#e8b07a"
-  },
-  "stomach": {
-   "yapi": "gaster",
-   "kategori": "organ",
-   "renk": "#e07fa8"
-  },
-  "duodenum": {
-   "yapi": "duodenum",
-   "kategori": "organ",
-   "renk": "#d96c6c"
-  },
-  "small_bowel": {
-   "yapi": "intestinum_tenue",
-   "kategori": "organ",
-   "renk": "#f2a07b"
-  },
-  "colon": {
-   "yapi": "colon",
-   "kategori": "organ",
-   "renk": "#9c7b4f"
-  },
-  "gallbladder": {
-   "yapi": "vesica_biliaris",
-   "kategori": "organ",
-   "renk": "#4caf50"
-  },
-  "urinary_bladder": {
-   "yapi": "vesica_urinaria",
-   "kategori": "organ",
-   "renk": "#f5d76e"
-  },
-  "prostate": {
-   "yapi": "prostata",
-   "kategori": "organ",
-   "renk": "#c97fd0"
-  },
-  "esophagus": {
-   "yapi": "oesophagus",
-   "kategori": "organ",
-   "renk": "#e89a9a"
-  },
-  "trachea": {
-   "yapi": "trachea",
-   "kategori": "organ",
-   "renk": "#9fd0e0"
-  },
-  "thyroid_gland": {
-   "yapi": "glandula_thyreoidea",
-   "kategori": "organ",
-   "renk": "#e04f8a"
-  },
-  "heart": {
-   "yapi": "cor",
-   "kategori": "organ",
-   "renk": "#c0392b"
-  },
-  "brain": {
-   "yapi": "encephalon",
-   "kategori": "organ",
-   "renk": "#e6b8b8"
-  },
-  "lung_upper_lobe_left": {
-   "yapi": "lobus_superior_pulmonis_sinistri",
-   "kategori": "akciger",
-   "renk": "#7fb7d9",
-   "tarafsiz": true
-  },
-  "lung_lower_lobe_left": {
-   "yapi": "lobus_inferior_pulmonis_sinistri",
-   "kategori": "akciger",
-   "renk": "#5a8fc0",
-   "tarafsiz": true
-  },
-  "lung_upper_lobe_right": {
-   "yapi": "lobus_superior_pulmonis_dextri",
-   "kategori": "akciger",
-   "renk": "#7fd9c9",
-   "tarafsiz": true
-  },
-  "lung_middle_lobe_right": {
-   "yapi": "lobus_medius_pulmonis_dextri",
-   "kategori": "akciger",
-   "renk": "#a6d97f",
-   "tarafsiz": true
-  },
-  "lung_lower_lobe_right": {
-   "yapi": "lobus_inferior_pulmonis_dextri",
-   "kategori": "akciger",
-   "renk": "#5ac0a0",
-   "tarafsiz": true
-  },
-  "aorta": {
-   "yapi": "aorta",
-   "kategori": "arter"
-  },
-  "brachiocephalic_trunk": {
-   "yapi": "truncus_brachiocephalicus",
-   "kategori": "arter"
-  },
-  "subclavian_artery": {
-   "yapi": "arteria_subclavia",
-   "kategori": "arter"
-  },
-  "common_carotid_artery": {
-   "yapi": "carotis_communis",
-   "kategori": "arter"
-  },
-  "iliac_artery": {
-   "yapi": "arteria_iliaca_communis",
-   "kategori": "arter",
-   "yaklasik": true,
-   "not": "Sınıf A. iliaca communis'ten sonra A. iliaca externa'yı da kapsayabilir."
-  },
-  "inferior_vena_cava": {
-   "yapi": "vena_cava_inferior",
-   "kategori": "ven"
-  },
-  "superior_vena_cava": {
-   "yapi": "vena_cava_superior",
-   "kategori": "ven"
-  },
-  "brachiocephalic_vein": {
-   "yapi": "vena_brachiocephalica",
-   "kategori": "ven"
-  },
-  "iliac_vena": {
-   "yapi": "vena_iliaca_communis",
-   "kategori": "ven",
-   "yaklasik": true,
-   "not": "Sınıf V. iliaca communis'ten sonra V. iliaca externa'yı da kapsayabilir."
-  },
-  "portal_vein_and_splenic_vein": {
-   "yapi": "vena_portae_hepatis",
-   "ekYapilar": [
-    "vena_splenica"
-   ],
-   "kategori": "ven",
-   "renk": "#5b4fd1"
-  },
-  "pulmonary_vein": {
-   "yapi": "venae_pulmonales",
-   "kategori": "ven",
-   "renk": "#7a5bd1"
-  },
-  "spinal_cord": {
-   "yapi": "medulla_spinalis",
-   "ekYapilar": [
-    "cauda_equina"
-   ],
-   "kategori": "sinir",
-   "yaklasik": true,
-   "not": "Sınıf yalnız omuriliği değil, dura kesesinin içeriğini S1 düzeyine kadar kaplar; bel bölgesinde Cauda equina'yı da içine alır."
-  },
-  "femur": {
-   "yapi": "femur",
-   "kategori": "kemik"
-  },
-  "hip": {
-   "yapi": "os_coxae",
-   "kategori": "kemik",
-   "renk": "#d8c8a0"
-  },
-  "sacrum": {
-   "yapi": "os_sacrum",
-   "kategori": "kemik",
-   "renk": "#d8b890"
-  },
-  "vertebrae_S1": {
-   "yapi": "os_sacrum",
-   "kategori": "kemik",
-   "renk": "#c8a880",
-   "not": "S1 omuru os sacrum'un parçasıdır; ayrı sınıf olarak gelir."
-  },
-  "humerus": {
-   "yapi": "humerus",
-   "kategori": "kemik"
-  },
-  "scapula": {
-   "yapi": "scapula",
-   "kategori": "kemik"
-  },
-  "clavicula": {
-   "yapi": "clavicula",
-   "kategori": "kemik"
-  },
-  "sternum": {
-   "yapi": "sternum",
-   "kategori": "kemik"
-  },
-  "skull": {
-   "yapi": "cranium",
-   "kategori": "kemik"
-  },
-  "costal_cartilages": {
-   "yapi": "cartilagines_costales",
-   "kategori": "kikirdak"
-  },
-  "vertebrae_C1": {
-   "yapi": "atlas",
-   "kategori": "kemik"
-  },
-  "vertebrae_C2": {
-   "yapi": "axis",
-   "kategori": "kemik"
-  },
-  "vertebrae_(C[3-7]|T[0-9]+|L[1-5])": {
-   "yapiKalibi": "vertebra_{1}",
-   "kategori": "kemik",
-   "sorulmaz": true,
-   "not": "Tek tek omurlar quizde sorulmaz."
-  },
-  "rib_(left|right)_([0-9]+)": {
-   "yapiKalibi": "costa_{2}",
-   "kategori": "kemik",
-   "sorulmaz": true,
-   "not": "Tek tek kaburgalar quizde sorulmaz."
-  },
-  "gluteus_maximus": {
-   "yapi": "gluteus_maximus",
-   "kategori": "kas",
-   "renk": "#b5473f"
-  },
-  "gluteus_medius": {
-   "yapi": "gluteus_medius",
-   "kategori": "kas",
-   "renk": "#d0675c"
-  },
-  "gluteus_minimus": {
-   "yapi": "gluteus_minimus",
-   "kategori": "kas",
-   "renk": "#e08a7c"
-  },
-  "iliopsoas": {
-   "yapi": "iliopsoas",
-   "kategori": "kas",
-   "renk": "#c46a8a"
-  },
-  "autochthon": {
-   "yapi": "erector_spinae",
-   "kategori": "kas",
-   "renk": "#a85a40",
-   "yaklasik": true,
-   "not": "Sınıf bütün derin (otokton) sırt kaslarını birlikte kapsar; M. erector spinae bunların bir bölümüdür."
-  },
-  "lung_left": {
-   "yapi": "pulmo_sinister",
-   "kategori": "akciger",
-   "renk": "#7fb7d9",
-   "tarafsiz": true
-  },
-  "lung_right": {
-   "yapi": "pulmo_dexter",
-   "kategori": "akciger",
-   "renk": "#7fd9c9",
-   "tarafsiz": true
-  },
-  "vertebrae": {
-   "yapi": "columna_vertebralis",
-   "kategori": "kemik",
-   "renk": "#e8d8b0",
-   "yaklasik": true,
-   "not": "MR veri setinde bütün omurlar tek sınıftır; omurlar arasındaki diskler ayrı etikettir."
-  },
-  "intervertebral_discs": {
-   "yapi": "discus_intervertebralis",
-   "kategori": "kikirdak",
-   "renk": "#6fc3d8",
-   "not": "MR veri setinde bütün diskler tek sınıftır."
-  },
-  "tibia": {
-   "yapi": "tibia",
-   "kategori": "kemik",
-   "renk": "#d8c8a0"
-  },
-  "femoral_cartilage": {
-   "yapi": "cartilago_articularis",
-   "kategori": "kikirdak",
-   "renk": "#5fb4e6",
-   "yer": "femur",
-   "sorulmaz": true,
-   "not": "OAIZIB-CM: femurun eklem kıkırdağı. TA2'de ayrı terimi yok; ad genel terimle ve üzerinde durduğu kemikle yazılır. Üç kıkırdak etiketi aynı yapı kaydına bağlı olduğu için quizde sorulmaz."
-  },
-  "medial_tibial_cartilage": {
-   "yapi": "cartilago_articularis",
-   "kategori": "kikirdak",
-   "renk": "#5fe69a",
-   "yer": "tibia",
-   "kesim": "medialis",
-   "sorulmaz": true,
-   "not": "OAIZIB-CM: tibianın medial eklem yüzünün kıkırdağı."
-  },
-  "lateral_tibial_cartilage": {
-   "yapi": "cartilago_articularis",
-   "kategori": "kikirdak",
-   "renk": "#e6a05f",
-   "yer": "tibia",
-   "kesim": "lateralis",
-   "sorulmaz": true,
-   "not": "OAIZIB-CM: tibianın lateral eklem yüzünün kıkırdağı."
-  },
-  "upper_central_incisor": {
-   "yapi": "dens_incisivus_medialis_superior",
-   "kategori": "dis",
-   "renk": "#f4e7a1"
-  },
-  "upper_lateral_incisor": {
-   "yapi": "dens_incisivus_lateralis_superior",
-   "kategori": "dis",
-   "renk": "#a8e6a1"
-  },
-  "upper_canine": {
-   "yapi": "dens_caninus_superior",
-   "kategori": "dis",
-   "renk": "#9fd3f0"
-  },
-  "upper_first_premolar": {
-   "yapi": "dens_premolaris_primus_superior",
-   "kategori": "dis",
-   "renk": "#c4a8f0"
-  },
-  "upper_second_premolar": {
-   "yapi": "dens_premolaris_secundus_superior",
-   "kategori": "dis",
-   "renk": "#f0a8c8"
-  },
-  "upper_first_molar": {
-   "yapi": "dens_molaris_primus_superior",
-   "kategori": "dis",
-   "renk": "#f0c08a"
-  },
-  "upper_second_molar": {
-   "yapi": "dens_molaris_secundus_superior",
-   "kategori": "dis",
-   "renk": "#8af0d8"
-  },
-  "upper_third_molar": {
-   "yapi": "dens_molaris_tertius_superior",
-   "kategori": "dis",
-   "renk": "#e88a8a"
-  },
-  "lower_central_incisor": {
-   "yapi": "dens_incisivus_medialis_inferior",
-   "kategori": "dis",
-   "renk": "#f4e7a1"
-  },
-  "lower_lateral_incisor": {
-   "yapi": "dens_incisivus_lateralis_inferior",
-   "kategori": "dis",
-   "renk": "#a8e6a1"
-  },
-  "lower_canine": {
-   "yapi": "dens_caninus_inferior",
-   "kategori": "dis",
-   "renk": "#9fd3f0"
-  },
-  "lower_first_premolar": {
-   "yapi": "dens_premolaris_primus_inferior",
-   "kategori": "dis",
-   "renk": "#c4a8f0"
-  },
-  "lower_second_premolar": {
-   "yapi": "dens_premolaris_secundus_inferior",
-   "kategori": "dis",
-   "renk": "#f0a8c8"
-  },
-  "lower_first_molar": {
-   "yapi": "dens_molaris_primus_inferior",
-   "kategori": "dis",
-   "renk": "#f0c08a"
-  },
-  "lower_second_molar": {
-   "yapi": "dens_molaris_secundus_inferior",
-   "kategori": "dis",
-   "renk": "#8af0d8"
-  },
-  "lower_third_molar": {
-   "yapi": "dens_molaris_tertius_inferior",
-   "kategori": "dis",
-   "renk": "#e88a8a"
-  },
-  "mandible": {
-   "yapi": "mandibula",
-   "kategori": "kemik",
-   "renk": "#e8c070"
-  },
-  "maxilla": {
-   "yapi": "maxilla",
-   "kategori": "kemik",
-   "renk": "#d8d0a0",
-   "yaklasik": true,
-   "not": "Sınıf (ToothFairy3'ün üst çenesi) maksillanın yalnız dişlerin çevresindeki kısmını kapsar; iki yana orta düzlemden ayrıldı."
-  },
-  "mandibular_canal": {
-   "yapi": "canalis_mandibulae",
-   "kategori": "kemik",
-   "renk": "#e860c8"
-  },
-  "maxillary_sinus": {
-   "yapi": "sinus_maxillaris",
-   "kategori": "hava",
-   "renk": "#a070f0"
-  },
-  "pharynx": {
-   "yapi": "pharynx",
-   "kategori": "hava",
-   "renk": "#60b8f0",
-   "yaklasik": true,
-   "not": "Sınıf farinksin yalnız görüntü alanındaki hava yolu boşluğunu kapsar."
+  "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin, OAIZIB-CM'nin ve STS-Tooth için TotalSegmentator'ın açık craniofacial_structures ve teeth görevlerinin (veri-hatti/sts-ayir.py adlarıyla) ve OpenEar segmentasyonunun (veri-hatti/openear-ayir.py adlarıyla) sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için).",
+  "kategoriler": {
+    "kemik": "#e8dcc0",
+    "kikirdak": "#b9d7e8",
+    "kas": "#c8564f",
+    "arter": "#e0302e",
+    "ven": "#3a63d1",
+    "organ": "#d08a3c",
+    "sinir": "#f2d23c",
+    "akciger": "#7fb7d9",
+    "dis": "#efe9d8",
+    "hava": "#7fd0e8"
+  },
+  "esleme": {
+    "liver": {
+      "yapi": "hepar",
+      "kategori": "organ",
+      "renk": "#a0522d"
+    },
+    "spleen": {
+      "yapi": "splen",
+      "kategori": "organ",
+      "renk": "#8e3a8e"
+    },
+    "kidney": {
+      "yapi": "ren",
+      "kategori": "organ",
+      "renk": "#d9a441"
+    },
+    "adrenal_gland": {
+      "yapi": "glandula_suprarenalis",
+      "kategori": "organ",
+      "renk": "#f0e040"
+    },
+    "pancreas": {
+      "yapi": "pancreas",
+      "kategori": "organ",
+      "renk": "#e8b07a"
+    },
+    "stomach": {
+      "yapi": "gaster",
+      "kategori": "organ",
+      "renk": "#e07fa8"
+    },
+    "duodenum": {
+      "yapi": "duodenum",
+      "kategori": "organ",
+      "renk": "#d96c6c"
+    },
+    "small_bowel": {
+      "yapi": "intestinum_tenue",
+      "kategori": "organ",
+      "renk": "#f2a07b"
+    },
+    "colon": {
+      "yapi": "colon",
+      "kategori": "organ",
+      "renk": "#9c7b4f"
+    },
+    "gallbladder": {
+      "yapi": "vesica_biliaris",
+      "kategori": "organ",
+      "renk": "#4caf50"
+    },
+    "urinary_bladder": {
+      "yapi": "vesica_urinaria",
+      "kategori": "organ",
+      "renk": "#f5d76e"
+    },
+    "prostate": {
+      "yapi": "prostata",
+      "kategori": "organ",
+      "renk": "#c97fd0"
+    },
+    "esophagus": {
+      "yapi": "oesophagus",
+      "kategori": "organ",
+      "renk": "#e89a9a"
+    },
+    "trachea": {
+      "yapi": "trachea",
+      "kategori": "organ",
+      "renk": "#9fd0e0"
+    },
+    "thyroid_gland": {
+      "yapi": "glandula_thyreoidea",
+      "kategori": "organ",
+      "renk": "#e04f8a"
+    },
+    "heart": {
+      "yapi": "cor",
+      "kategori": "organ",
+      "renk": "#c0392b"
+    },
+    "brain": {
+      "yapi": "encephalon",
+      "kategori": "organ",
+      "renk": "#e6b8b8"
+    },
+    "lung_upper_lobe_left": {
+      "yapi": "lobus_superior_pulmonis_sinistri",
+      "kategori": "akciger",
+      "renk": "#7fb7d9",
+      "tarafsiz": true
+    },
+    "lung_lower_lobe_left": {
+      "yapi": "lobus_inferior_pulmonis_sinistri",
+      "kategori": "akciger",
+      "renk": "#5a8fc0",
+      "tarafsiz": true
+    },
+    "lung_upper_lobe_right": {
+      "yapi": "lobus_superior_pulmonis_dextri",
+      "kategori": "akciger",
+      "renk": "#7fd9c9",
+      "tarafsiz": true
+    },
+    "lung_middle_lobe_right": {
+      "yapi": "lobus_medius_pulmonis_dextri",
+      "kategori": "akciger",
+      "renk": "#a6d97f",
+      "tarafsiz": true
+    },
+    "lung_lower_lobe_right": {
+      "yapi": "lobus_inferior_pulmonis_dextri",
+      "kategori": "akciger",
+      "renk": "#5ac0a0",
+      "tarafsiz": true
+    },
+    "aorta": {
+      "yapi": "aorta",
+      "kategori": "arter"
+    },
+    "brachiocephalic_trunk": {
+      "yapi": "truncus_brachiocephalicus",
+      "kategori": "arter"
+    },
+    "subclavian_artery": {
+      "yapi": "arteria_subclavia",
+      "kategori": "arter"
+    },
+    "common_carotid_artery": {
+      "yapi": "carotis_communis",
+      "kategori": "arter"
+    },
+    "iliac_artery": {
+      "yapi": "arteria_iliaca_communis",
+      "kategori": "arter",
+      "yaklasik": true,
+      "not": "Sınıf A. iliaca communis'ten sonra A. iliaca externa'yı da kapsayabilir."
+    },
+    "inferior_vena_cava": {
+      "yapi": "vena_cava_inferior",
+      "kategori": "ven"
+    },
+    "superior_vena_cava": {
+      "yapi": "vena_cava_superior",
+      "kategori": "ven"
+    },
+    "brachiocephalic_vein": {
+      "yapi": "vena_brachiocephalica",
+      "kategori": "ven"
+    },
+    "iliac_vena": {
+      "yapi": "vena_iliaca_communis",
+      "kategori": "ven",
+      "yaklasik": true,
+      "not": "Sınıf V. iliaca communis'ten sonra V. iliaca externa'yı da kapsayabilir."
+    },
+    "portal_vein_and_splenic_vein": {
+      "yapi": "vena_portae_hepatis",
+      "ekYapilar": [
+        "vena_splenica"
+      ],
+      "kategori": "ven",
+      "renk": "#5b4fd1"
+    },
+    "pulmonary_vein": {
+      "yapi": "venae_pulmonales",
+      "kategori": "ven",
+      "renk": "#7a5bd1"
+    },
+    "spinal_cord": {
+      "yapi": "medulla_spinalis",
+      "ekYapilar": [
+        "cauda_equina"
+      ],
+      "kategori": "sinir",
+      "yaklasik": true,
+      "not": "Sınıf yalnız omuriliği değil, dura kesesinin içeriğini S1 düzeyine kadar kaplar; bel bölgesinde Cauda equina'yı da içine alır."
+    },
+    "femur": {
+      "yapi": "femur",
+      "kategori": "kemik"
+    },
+    "hip": {
+      "yapi": "os_coxae",
+      "kategori": "kemik",
+      "renk": "#d8c8a0"
+    },
+    "sacrum": {
+      "yapi": "os_sacrum",
+      "kategori": "kemik",
+      "renk": "#d8b890"
+    },
+    "vertebrae_S1": {
+      "yapi": "os_sacrum",
+      "kategori": "kemik",
+      "renk": "#c8a880",
+      "not": "S1 omuru os sacrum'un parçasıdır; ayrı sınıf olarak gelir."
+    },
+    "humerus": {
+      "yapi": "humerus",
+      "kategori": "kemik"
+    },
+    "scapula": {
+      "yapi": "scapula",
+      "kategori": "kemik"
+    },
+    "clavicula": {
+      "yapi": "clavicula",
+      "kategori": "kemik"
+    },
+    "sternum": {
+      "yapi": "sternum",
+      "kategori": "kemik"
+    },
+    "skull": {
+      "yapi": "cranium",
+      "kategori": "kemik"
+    },
+    "costal_cartilages": {
+      "yapi": "cartilagines_costales",
+      "kategori": "kikirdak"
+    },
+    "vertebrae_C1": {
+      "yapi": "atlas",
+      "kategori": "kemik"
+    },
+    "vertebrae_C2": {
+      "yapi": "axis",
+      "kategori": "kemik"
+    },
+    "vertebrae_(C[3-7]|T[0-9]+|L[1-5])": {
+      "yapiKalibi": "vertebra_{1}",
+      "kategori": "kemik",
+      "sorulmaz": true,
+      "not": "Tek tek omurlar quizde sorulmaz."
+    },
+    "rib_(left|right)_([0-9]+)": {
+      "yapiKalibi": "costa_{2}",
+      "kategori": "kemik",
+      "sorulmaz": true,
+      "not": "Tek tek kaburgalar quizde sorulmaz."
+    },
+    "gluteus_maximus": {
+      "yapi": "gluteus_maximus",
+      "kategori": "kas",
+      "renk": "#b5473f"
+    },
+    "gluteus_medius": {
+      "yapi": "gluteus_medius",
+      "kategori": "kas",
+      "renk": "#d0675c"
+    },
+    "gluteus_minimus": {
+      "yapi": "gluteus_minimus",
+      "kategori": "kas",
+      "renk": "#e08a7c"
+    },
+    "iliopsoas": {
+      "yapi": "iliopsoas",
+      "kategori": "kas",
+      "renk": "#c46a8a"
+    },
+    "autochthon": {
+      "yapi": "erector_spinae",
+      "kategori": "kas",
+      "renk": "#a85a40",
+      "yaklasik": true,
+      "not": "Sınıf bütün derin (otokton) sırt kaslarını birlikte kapsar; M. erector spinae bunların bir bölümüdür."
+    },
+    "lung_left": {
+      "yapi": "pulmo_sinister",
+      "kategori": "akciger",
+      "renk": "#7fb7d9",
+      "tarafsiz": true
+    },
+    "lung_right": {
+      "yapi": "pulmo_dexter",
+      "kategori": "akciger",
+      "renk": "#7fd9c9",
+      "tarafsiz": true
+    },
+    "vertebrae": {
+      "yapi": "columna_vertebralis",
+      "kategori": "kemik",
+      "renk": "#e8d8b0",
+      "yaklasik": true,
+      "not": "MR veri setinde bütün omurlar tek sınıftır; omurlar arasındaki diskler ayrı etikettir."
+    },
+    "intervertebral_discs": {
+      "yapi": "discus_intervertebralis",
+      "kategori": "kikirdak",
+      "renk": "#6fc3d8",
+      "not": "MR veri setinde bütün diskler tek sınıftır."
+    },
+    "tibia": {
+      "yapi": "tibia",
+      "kategori": "kemik",
+      "renk": "#d8c8a0"
+    },
+    "femoral_cartilage": {
+      "yapi": "cartilago_articularis",
+      "kategori": "kikirdak",
+      "renk": "#5fb4e6",
+      "yer": "femur",
+      "sorulmaz": true,
+      "not": "OAIZIB-CM: femurun eklem kıkırdağı. TA2'de ayrı terimi yok; ad genel terimle ve üzerinde durduğu kemikle yazılır. Üç kıkırdak etiketi aynı yapı kaydına bağlı olduğu için quizde sorulmaz."
+    },
+    "medial_tibial_cartilage": {
+      "yapi": "cartilago_articularis",
+      "kategori": "kikirdak",
+      "renk": "#5fe69a",
+      "yer": "tibia",
+      "kesim": "medialis",
+      "sorulmaz": true,
+      "not": "OAIZIB-CM: tibianın medial eklem yüzünün kıkırdağı."
+    },
+    "lateral_tibial_cartilage": {
+      "yapi": "cartilago_articularis",
+      "kategori": "kikirdak",
+      "renk": "#e6a05f",
+      "yer": "tibia",
+      "kesim": "lateralis",
+      "sorulmaz": true,
+      "not": "OAIZIB-CM: tibianın lateral eklem yüzünün kıkırdağı."
+    },
+    "upper_central_incisor": {
+      "yapi": "dens_incisivus_medialis_superior",
+      "kategori": "dis",
+      "renk": "#f4e7a1"
+    },
+    "upper_lateral_incisor": {
+      "yapi": "dens_incisivus_lateralis_superior",
+      "kategori": "dis",
+      "renk": "#a8e6a1"
+    },
+    "upper_canine": {
+      "yapi": "dens_caninus_superior",
+      "kategori": "dis",
+      "renk": "#9fd3f0"
+    },
+    "upper_first_premolar": {
+      "yapi": "dens_premolaris_primus_superior",
+      "kategori": "dis",
+      "renk": "#c4a8f0"
+    },
+    "upper_second_premolar": {
+      "yapi": "dens_premolaris_secundus_superior",
+      "kategori": "dis",
+      "renk": "#f0a8c8"
+    },
+    "upper_first_molar": {
+      "yapi": "dens_molaris_primus_superior",
+      "kategori": "dis",
+      "renk": "#f0c08a"
+    },
+    "upper_second_molar": {
+      "yapi": "dens_molaris_secundus_superior",
+      "kategori": "dis",
+      "renk": "#8af0d8"
+    },
+    "upper_third_molar": {
+      "yapi": "dens_molaris_tertius_superior",
+      "kategori": "dis",
+      "renk": "#e88a8a"
+    },
+    "lower_central_incisor": {
+      "yapi": "dens_incisivus_medialis_inferior",
+      "kategori": "dis",
+      "renk": "#f4e7a1"
+    },
+    "lower_lateral_incisor": {
+      "yapi": "dens_incisivus_lateralis_inferior",
+      "kategori": "dis",
+      "renk": "#a8e6a1"
+    },
+    "lower_canine": {
+      "yapi": "dens_caninus_inferior",
+      "kategori": "dis",
+      "renk": "#9fd3f0"
+    },
+    "lower_first_premolar": {
+      "yapi": "dens_premolaris_primus_inferior",
+      "kategori": "dis",
+      "renk": "#c4a8f0"
+    },
+    "lower_second_premolar": {
+      "yapi": "dens_premolaris_secundus_inferior",
+      "kategori": "dis",
+      "renk": "#f0a8c8"
+    },
+    "lower_first_molar": {
+      "yapi": "dens_molaris_primus_inferior",
+      "kategori": "dis",
+      "renk": "#f0c08a"
+    },
+    "lower_second_molar": {
+      "yapi": "dens_molaris_secundus_inferior",
+      "kategori": "dis",
+      "renk": "#8af0d8"
+    },
+    "lower_third_molar": {
+      "yapi": "dens_molaris_tertius_inferior",
+      "kategori": "dis",
+      "renk": "#e88a8a"
+    },
+    "mandible": {
+      "yapi": "mandibula",
+      "kategori": "kemik",
+      "renk": "#e8c070"
+    },
+    "maxilla": {
+      "yapi": "maxilla",
+      "kategori": "kemik",
+      "renk": "#d8d0a0",
+      "yaklasik": true,
+      "not": "Sınıf (ToothFairy3'ün üst çenesi) maksillanın yalnız dişlerin çevresindeki kısmını kapsar; iki yana orta düzlemden ayrıldı."
+    },
+    "mandibular_canal": {
+      "yapi": "canalis_mandibulae",
+      "kategori": "kemik",
+      "renk": "#e860c8"
+    },
+    "maxillary_sinus": {
+      "yapi": "sinus_maxillaris",
+      "kategori": "hava",
+      "renk": "#a070f0"
+    },
+    "pharynx": {
+      "yapi": "pharynx",
+      "kategori": "hava",
+      "renk": "#60b8f0",
+      "yaklasik": true,
+      "not": "Sınıf farinksin yalnız görüntü alanındaki hava yolu boşluğunu kapsar."
+    },
+    "temporal_bone": {
+      "yapi": "os_temporale",
+      "kategori": "kemik"
+    },
+    "external_acoustic_meatus": {
+      "yapi": "meatus_acusticus_externus",
+      "kategori": "hava"
+    },
+    "internal_carotid_artery": {
+      "yapi": "carotis_interna",
+      "kategori": "arter",
+      "yaklasik": true,
+      "not": {
+        "tr": "Etiket arterin yalnız temporal kemik içindeki bölümünü (pars petrosa) kapsar.",
+        "en": "The label covers only the part of the artery inside the temporal bone (petrous part)."
+      }
+    },
+    "vestibulocochlear_nerve": {
+      "yapi": "nervus_vestibulocochlearis",
+      "kategori": "sinir"
+    },
+    "facial_nerve": {
+      "yapi": "nervus_facialis",
+      "kategori": "sinir",
+      "renk": "#f0a030"
+    },
+    "chorda_tympani": {
+      "yapi": "chorda_tympani",
+      "kategori": "sinir",
+      "renk": "#c8e040"
+    },
+    "tympanic_membrane": {
+      "yapi": "membrana_tympanica",
+      "kategori": "organ",
+      "renk": "#e88aa8"
+    },
+    "malleus": {
+      "yapi": "malleus",
+      "kategori": "kemik",
+      "renk": "#f4c860"
+    },
+    "incus": {
+      "yapi": "incus",
+      "kategori": "kemik",
+      "renk": "#68c8a0"
+    },
+    "stapes": {
+      "yapi": "stapes",
+      "kategori": "kemik",
+      "renk": "#e06848"
+    },
+    "scala_vestibuli": {
+      "yapi": "scala_vestibuli",
+      "kategori": "organ",
+      "renk": "#8a7ce8",
+      "yaklasik": true,
+      "not": {
+        "tr": "Kaynaktaki etiket kokleanın yanı sıra vestibulumu ve yarım daire kanallarını da kapsıyor görünür.",
+        "en": "Besides the cochlea, the source label appears to include the vestibule and semicircular canals."
+      }
+    },
+    "scala_tympani": {
+      "yapi": "scala_tympani",
+      "kategori": "organ",
+      "renk": "#5ab0f0"
+    }
+  },
+  "alinmayan": {
+    "kidney_cyst": "Patoloji sınıfı; anatomi etiketi değil.",
+    "atrial_appendage_left": "Bu platformda kaydı yok."
   }
- },
- "alinmayan": {
-  "kidney_cyst": "Patoloji sınıfı; anatomi etiketi değil.",
-  "atrial_appendage_left": "Bu platformda kaydı yok."
- }
 }

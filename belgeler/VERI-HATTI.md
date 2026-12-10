@@ -436,6 +436,24 @@ python3 -I veri-hatti/sts-indir.py ham/sts-tooth/indirilen SD-Tooth/STS-3D-Tooth
    python3 -I veri-hatti/goruntu-hazirla.py $D/hazir-L001 bt-yuz-iskeleti veri-hatti/kurallar/goruntu-setleri/bt-yuz-iskeleti.json
    ```
 6. **Sonuç.** 509 × 391 × 400 voksel, 40 etiket, 100 blok, 53,7 MB. Sağ-sol başlıktaki yöne göredir (sütun 0 hastanın sağı); görüntüde bunu doğrulayan bir işaret yoktur.
+### Kulak KIBT (OpenEar)
+
+Kaynak: OpenEar (Zenodo 1473724, CC BY 4.0). Her örnek ayrı bir zip arşividir (3,9-14 GB). `goruntu-indir.py` arşivin dizinini uzaktan okur ve yalnız istenen üyeleri indirir:
+
+```bash
+A=https://zenodo.org/api/records/1473724/files/ZETA.zip/content
+python3 -I veri-hatti/goruntu-indir.py liste $A ham/openear/zeta-liste.tsv
+python3 -I veri-hatti/goruntu-indir.py al $A '^(05_Registred_Slicer_Volumes/CBCT_(Unembedded|Embedded)\.nrrd|06_Segmentation/Segmentation\.seg\.nrrd|07_3D_Models/Bone\.nrrd|05_Registred_Slicer_Volumes/Accuracy Analysis/Volumetric Error Zeta\.txt)$' ham/openear/zeta
+```
+
+1. **İçerik.** `05_Registred_Slicer_Volumes/CBCT_Unembedded.nrrd` kayıtlı KIBT hacmidir (668 × 587 × 625, 0,125 mm, LPS). `06_Segmentation/Segmentation.seg.nrrd` 13 katmanlı segmentasyondur (RAS, aynı adım, tam sayı vokselle kaymış ızgara). Ham mikro-kesit fotoğrafları (03) ve PLY modelleri (07) indirilmez.
+2. **Eksenler ve etiketler.** `openear-ayir.py` iki ızgarayı başlıklardan hizalar, katmanları tek etiket hacmine yazar, yer işaretlerinden yaklaşık anatomik eksenleri kurar (323. karar), görüntüyü doğrusal, etiketleri en yakın komşuyla 0,2 mm'ye yeniden örnekler ve kemiğin çevresine kırpar. "Sinus Dura" katmanı alınmaz.
+
+   ```bash
+   python3 -I veri-hatti/openear-ayir.py ham/openear/zeta ham/openear/hazir-zeta
+   python3 -I veri-hatti/goruntu-hazirla.py ham/openear/hazir-zeta bt-temporal-kemik veri-hatti/kurallar/goruntu-setleri/bt-temporal-kemik.json
+   ```
+3. **Sonuç.** 302 × 447 × 380 voksel, 12 etiket, 95 blok, 20,3 MB. Örnek sağ temporal kemiktir; bütün etiketler sağ taraf adıyla yazılır.
 
 ## Terim ve yapı verisi hattı
 
