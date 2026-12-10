@@ -1,0 +1,29 @@
+{
+ "tur": "MR",
+ "bolge": "beyin",
+ "baslik": {
+  "tr": "Beyin MR, 7 tesla (T1)",
+  "en": "Brain MRI, 7 tesla (T1)"
+ },
+ "inceleme": "sub-yv98 ses-4496",
+ "kaynak": {
+  "ad": {
+   "tr": "Lüsebrink ve ark. 7T beyin MR veri seti, OpenNeuro ds003563 (oturum 4496)",
+   "en": "Luesebrink et al. 7T brain MRI dataset, OpenNeuro ds003563 (session 4496)"
+  },
+  "yazar": {
+   "tr": "Falk Lüsebrink ve ark. (Scientific Data, 2021)",
+   "en": "Falk Luesebrink et al. (Scientific Data, 2021)"
+  },
+  "adres": "https://doi.org/10.18112/openneuro.ds003563.v1.1.0",
+  "lisans": "CC0 1.0",
+  "degisiklik": {
+   "tr": "Dört T1 çekiminin gürültüsü giderilmiş ortalaması (0,7 mm) kullanıldı; beynin 5 mm çevresinin dışı (yüz, kulaklar, saçlı deri) silindi, görüntü hasta eksenlerine hizalanarak (yaklaşık 6 derece) yeniden örneklendi ve 8 bite kodlandı. Etiketler kaynağın aynı oturum için yayımladığı FreeSurfer çıktısından (aparc+aseg, 1 mm) görüntünün ızgarasına taşındı; bazı atlas bölgeleri birleştirildi ve bu platformun yapı kayıtlarına eşlendi.",
+   "en": "The denoised average of four T1 scans (0.7 mm) was used; everything beyond 5 mm around the brain (face, ears, scalp) was erased, the image was resampled to align with the patient axes (about 6 degrees) and encoded to 8 bits. The labels were carried onto the image grid from the FreeSurfer output the source published for the same session (aparc+aseg, 1 mm); some atlas regions were merged and mapped to this platform's structure records."
+  },
+  "not": {
+   "tr": "Otomatik etiket, anatomik olarak doğrulanmadı (FreeSurfer). Etiketler 1 mm'lik ızgaradan geldiği için görüntüden daha kabadır. Atıf: Lüsebrink F ve ark. Comprehensive ultrahigh resolution whole brain in vivo MRI dataset as a human phantom. Scientific Data 2021;8:138 (doi:10.1038/s41597-021-00923-w).",
+   "en": "Automatic labels, not anatomically verified (FreeSurfer). The labels come from a 1 mm grid and are coarser than the image. Citation: Lüsebrink F et al. Comprehensive ultrahigh resolution whole brain in vivo MRI dataset as a human phantom. Scientific Data 2021;8:138 (doi:10.1038/s41597-021-00923-w)."
+  }
+ }
+}

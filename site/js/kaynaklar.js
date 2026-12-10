@@ -37,6 +37,7 @@ const ATIF_KOD = 'Anatomia Turcica, Mert Ocak, CC BY-SA 4.0';
 const ADRES_CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const ATIF_STS_TOOTH = 'Wang Y, Ye F, Chen Y, Wang C, Wu C, Xu F, Ma Z, Liu Y, Zhang Y, Cao M, Chen X. A multi-modal dental dataset for semi-supervised deep learning image segmentation. Scientific Data 2025;12:117. doi:10.1038/s41597-024-04306-9. Dataset: STS-Tooth, doi:10.5281/zenodo.10597292. CC BY 4.0';
 const ATIF_OPENEAR = 'Sieber D, Erfurt P, John S, Ribeiro dos Santos G, Schurzig D, Sørensen MS, Lenarz T. The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing. Scientific Data 2019;6:180297. doi:10.1038/sdata.2018.297. Dataset: doi:10.5281/zenodo.1473724. CC BY 4.0';
+const ATIF_LUSEBRINK = 'Lüsebrink F, Mattern H, Yakupov R, Acosta-Cabronero J, Ashtarayeh M, Oeltze-Jafra S, Speck O. Comprehensive ultrahigh resolution whole brain in vivo MRI dataset as a human phantom. Scientific Data 2021;8:138. doi:10.1038/s41597-021-00923-w. Dataset: OpenNeuro ds003563, doi:10.18112/openneuro.ds003563.v1.1.0. CC0 1.0';
 const ATIF_TOOTHFAIRY3 = 'Bolelli F et al. Segmenting Maxillofacial Structures in CBCT Volumes. CVPR 2025 (TotalSegmentator teeth model, trained on ToothFairy3)';
 const ADRES_CC_BY_NC = 'https://creativecommons.org/licenses/by-nc/4.0/';
 const ADRES_Z_ANATOMY = 'https://github.com/Z-Anatomy/Models-of-human-anatomy';
@@ -87,6 +88,7 @@ const METIN = {
     giris: 'Anatomia Turcica, lisansları farklı parçalardan oluşur. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; başka kaynaklardan türetilen dosyalar o kaynakların lisansını taşır.',
     modelBaslik: '3B modeller',
     goruntuBaslik: 'Görüntüleme',
+    goruntuBeyin: 'Beyin MR seti (7 tesla) Lüsebrink ve arkadaşlarının tek bir gönüllüden elde ettiği veri setinden dört T1 çekiminin ortalamasıdır; lisansı CC0\'dır. Beynin çevresi dışındaki her şey (yüz, kulaklar, saçlı deri) silindi. Etiketler kaynağın yayımladığı FreeSurfer çıktısındandır; otomatik üretilmiştir, anatomik olarak doğrulanmamıştır. Veri setinin istediği atıf:',
     goruntuKulak: 'Temporal kemik ve kulak BT seti OpenEar veri setinden kadavradan çıkarılmış bir sağ temporal kemiğin (örnek ZETA) konik ışınlı BT görüntüsüdür. Görüntü yer işaretlerine göre yaklaşık anatomik eksenlere döndürüldü; değerleri gerçek HU değildir. Etiketler kaynağın elle yaptığı segmentasyondandır. İstenen atıf:',
     goruntuYuz: 'Yüz iskeleti BT seti STS-Tooth veri setinden tek bir konik ışınlı BT incelemesidir (Integrity_L_001). Kaynak voksel boyunu ve HU değerlerini vermez; görüntü değerleri HU benzeri sayılara çevrildi, ölçü yazılmaz ve yüzün önü (burun ve dudaklar) kaldırıldı. Etiketler TotalSegmentator\'ın açık craniofacial_structures ve teeth görevleriyle otomatik üretilmiştir; anatomik olarak doğrulanmamıştır. İstenen atıflar:',
     goruntuDiz: ['Diz MR seti OAIZIB-CM veri setinden tek bir dizdir (oaizib_416). Lisansı ticari olmayan kullanımla sınırlıdır; bu yüzden dosyaları ayrı bir klasörde (', 'goruntuleme/mr-diz-nc/', ') ', ' lisansıyla durur. Görüntüler Osteoarthritis Initiative (OAI) verisinden türetilmiştir; OAI, NIMH Data Archive (NDA) bünyesinde bir veri deposudur (National Institute of Mental Health ve NIAMS). Burada gösterilenler NIH\'in ya da veriyi toplayanların görüşünü yansıtmaz ve onların onayı anlamına gelmez. İstenen atıflar:'],
@@ -152,6 +154,7 @@ const METIN = {
     giris: 'Anatomia Turcica is made of parts under different licences. The platform\'s own content is protected and its code is shared under CC BY-SA 4.0; files derived from other sources carry the licences of those sources.',
     modelBaslik: '3D models',
     goruntuBaslik: 'Imaging',
+    goruntuBeyin: 'The brain MRI set (7 tesla) is the average of four T1 scans from Lüsebrink and colleagues\' single-volunteer dataset; its licence is CC0. Everything outside the surroundings of the brain (face, ears, scalp) was erased. The labels come from the FreeSurfer output published by the source; they were produced automatically and are not anatomically verified. Citation requested by the dataset:',
     goruntuKulak: 'The temporal bone and ear CT set is a cone-beam CT image of an excised right temporal bone (specimen ZETA) from the OpenEar dataset. The image was rotated to approximate anatomical axes using landmarks; its values are not true HU. The labels come from the source\'s manual segmentation. Required citation:',
     goruntuYuz: 'The facial skeleton CT set is a single cone-beam CT study from the STS-Tooth dataset (Integrity_L_001). The source gives neither the voxel size nor HU values; the image values were converted to HU-like numbers, no measurements are shown and the front of the face (nose and lips) was removed. The labels were produced automatically with TotalSegmentator\'s open craniofacial_structures and teeth tasks; they are not anatomically verified. Required citations:',
     goruntuDiz: ['The knee MRI set is a single knee from the OAIZIB-CM dataset (oaizib_416). Its licence is limited to non-commercial use, so its files are kept in a separate folder (', 'goruntuleme/mr-diz-nc/', ') under ', '. The images are derived from data of the Osteoarthritis Initiative (OAI), a data repository housed within the NIMH Data Archive (NDA) (National Institute of Mental Health and NIAMS). What is shown here does not reflect the views of the NIH or of the data collectors and does not imply their endorsement. Required citations:'],
@@ -265,6 +268,8 @@ export function kaynaklarSayfasi(dil, t) {
     atif(ATIF_TOOTHFAIRY3),
     el('p', {}, m.goruntuKulak),
     atif(ATIF_OPENEAR),
+    el('p', {}, m.goruntuBeyin),
+    atif(ATIF_LUSEBRINK),
     el('p', {}, m.goruntuDiz[0], kod(m.goruntuDiz[1]), m.goruntuDiz[2], bag(ADRES_CC_BY_NC, 'CC BY-NC 4.0'), m.goruntuDiz[3]),
     atif(ATIF_OAIZIB_CM),
     atif(ATIF_OAI_ZIB),

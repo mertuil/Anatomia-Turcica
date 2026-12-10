@@ -7566,6 +7566,1947 @@
    ]
   },
   {
+   "ad": "mr-beyin-7t",
+   "tur": "MR",
+   "bolge": "beyin",
+   "baslik": {
+    "tr": "Beyin MR, 7 tesla (T1)",
+    "en": "Brain MRI, 7 tesla (T1)"
+   },
+   "inceleme": "sub-yv98 ses-4496",
+   "boyut": [
+    210,
+    265,
+    206
+   ],
+   "aralik": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "kodlama": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ],
+   "dosyalar": {
+    "blok": 4,
+    "bloklar": [
+     {
+      "dosya": "mr-beyin-7t/blok-000.u8.gz",
+      "bayt": 466
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-001.u8.gz",
+      "bayt": 4322
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-002.u8.gz",
+      "bayt": 16528
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-003.u8.gz",
+      "bayt": 30394
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-004.u8.gz",
+      "bayt": 43565
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-005.u8.gz",
+      "bayt": 57659
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-006.u8.gz",
+      "bayt": 72218
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-007.u8.gz",
+      "bayt": 84196
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-008.u8.gz",
+      "bayt": 95070
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-009.u8.gz",
+      "bayt": 102844
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-010.u8.gz",
+      "bayt": 111290
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-011.u8.gz",
+      "bayt": 117768
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-012.u8.gz",
+      "bayt": 123535
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-013.u8.gz",
+      "bayt": 129944
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-014.u8.gz",
+      "bayt": 134512
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-015.u8.gz",
+      "bayt": 137529
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-016.u8.gz",
+      "bayt": 138959
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-017.u8.gz",
+      "bayt": 141389
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-018.u8.gz",
+      "bayt": 143430
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-019.u8.gz",
+      "bayt": 143840
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-020.u8.gz",
+      "bayt": 150028
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-021.u8.gz",
+      "bayt": 153906
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-022.u8.gz",
+      "bayt": 155132
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-023.u8.gz",
+      "bayt": 156121
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-024.u8.gz",
+      "bayt": 155870
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-025.u8.gz",
+      "bayt": 154976
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-026.u8.gz",
+      "bayt": 150191
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-027.u8.gz",
+      "bayt": 147007
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-028.u8.gz",
+      "bayt": 144872
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-029.u8.gz",
+      "bayt": 141241
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-030.u8.gz",
+      "bayt": 136101
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-031.u8.gz",
+      "bayt": 128623
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-032.u8.gz",
+      "bayt": 121664
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-033.u8.gz",
+      "bayt": 116726
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-034.u8.gz",
+      "bayt": 108166
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-035.u8.gz",
+      "bayt": 98302
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-036.u8.gz",
+      "bayt": 85726
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-037.u8.gz",
+      "bayt": 72083
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-038.u8.gz",
+      "bayt": 62813
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-039.u8.gz",
+      "bayt": 55241
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-040.u8.gz",
+      "bayt": 49601
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-041.u8.gz",
+      "bayt": 44434
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-042.u8.gz",
+      "bayt": 38629
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-043.u8.gz",
+      "bayt": 35337
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-044.u8.gz",
+      "bayt": 30527
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-045.u8.gz",
+      "bayt": 25949
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-046.u8.gz",
+      "bayt": 21162
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-047.u8.gz",
+      "bayt": 13863
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-048.u8.gz",
+      "bayt": 7153
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-049.u8.gz",
+      "bayt": 2685
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-050.u8.gz",
+      "bayt": 510
+     },
+     {
+      "dosya": "mr-beyin-7t/blok-051.u8.gz",
+      "bayt": 250
+     }
+    ]
+   },
+   "kaynak": {
+    "ad": {
+     "tr": "Lüsebrink ve ark. 7T beyin MR veri seti, OpenNeuro ds003563 (oturum 4496)",
+     "en": "Luesebrink et al. 7T brain MRI dataset, OpenNeuro ds003563 (session 4496)"
+    },
+    "yazar": {
+     "tr": "Falk Lüsebrink ve ark. (Scientific Data, 2021)",
+     "en": "Falk Luesebrink et al. (Scientific Data, 2021)"
+    },
+    "adres": "https://doi.org/10.18112/openneuro.ds003563.v1.1.0",
+    "lisans": "CC0 1.0",
+    "degisiklik": {
+     "tr": "Dört T1 çekiminin gürültüsü giderilmiş ortalaması (0,7 mm) kullanıldı; beynin 5 mm çevresinin dışı (yüz, kulaklar, saçlı deri) silindi, görüntü hasta eksenlerine hizalanarak (yaklaşık 6 derece) yeniden örneklendi ve 8 bite kodlandı. Etiketler kaynağın aynı oturum için yayımladığı FreeSurfer çıktısından (aparc+aseg, 1 mm) görüntünün ızgarasına taşındı; bazı atlas bölgeleri birleştirildi ve bu platformun yapı kayıtlarına eşlendi.",
+     "en": "The denoised average of four T1 scans (0.7 mm) was used; everything beyond 5 mm around the brain (face, ears, scalp) was erased, the image was resampled to align with the patient axes (about 6 degrees) and encoded to 8 bits. The labels were carried onto the image grid from the FreeSurfer output the source published for the same session (aparc+aseg, 1 mm); some atlas regions were merged and mapped to this platform's structure records."
+    },
+    "not": {
+     "tr": "Otomatik etiket, anatomik olarak doğrulanmadı (FreeSurfer). Etiketler 1 mm'lik ızgaradan geldiği için görüntüden daha kabadır. Atıf: Lüsebrink F ve ark. Comprehensive ultrahigh resolution whole brain in vivo MRI dataset as a human phantom. Scientific Data 2021;8:138 (doi:10.1038/s41597-021-00923-w).",
+     "en": "Automatic labels, not anatomically verified (FreeSurfer). The labels come from a 1 mm grid and are coarser than the image. Citation: Lüsebrink F et al. Comprehensive ultrahigh resolution whole brain in vivo MRI dataset as a human phantom. Scientific Data 2021;8:138 (doi:10.1038/s41597-021-00923-w)."
+    }
+   },
+   "etiketler": [
+    {
+     "no": 1,
+     "sinif": "amygdala_left",
+     "yapi": "corpus_amygdaloideum",
+     "kategori": "sinir",
+     "renk": "#67ffff",
+     "merkez": [
+      138,
+      112,
+      127
+     ],
+     "kutu": [
+      125,
+      104,
+      114,
+      151,
+      125,
+      142
+     ],
+     "taraf": "sol",
+     "voksel": 3688
+    },
+    {
+     "no": 2,
+     "sinif": "amygdala_right",
+     "yapi": "corpus_amygdaloideum",
+     "kategori": "sinir",
+     "renk": "#67ffff",
+     "merkez": [
+      76,
+      110,
+      124
+     ],
+     "kutu": [
+      62,
+      101,
+      113,
+      90,
+      122,
+      141
+     ],
+     "taraf": "sag",
+     "voksel": 3968
+    },
+    {
+     "no": 3,
+     "sinif": "angular_gyrus_left",
+     "yapi": "gyrus_angularis",
+     "kategori": "sinir",
+     "renk": "#dc3cdc",
+     "merkez": [
+      158,
+      207,
+      76
+     ],
+     "kutu": [
+      137,
+      177,
+      40,
+      183,
+      236,
+      115
+     ],
+     "taraf": "sol",
+     "yaklasik": true,
+     "voksel": 37319
+    },
+    {
+     "no": 4,
+     "sinif": "angular_gyrus_right",
+     "yapi": "gyrus_angularis",
+     "kategori": "sinir",
+     "renk": "#dc3cdc",
+     "merkez": [
+      50,
+      196,
+      84
+     ],
+     "kutu": [
+      26,
+      164,
+      42,
+      76,
+      236,
+      117
+     ],
+     "taraf": "sag",
+     "yaklasik": true,
+     "voksel": 42153
+    },
+    {
+     "no": 5,
+     "sinif": "brainstem",
+     "yapi": "truncus_encephali",
+     "kategori": "sinir",
+     "renk": "#77b0a0",
+     "merkez": [
+      105,
+      145,
+      145
+     ],
+     "kutu": [
+      79,
+      121,
+      105,
+      131,
+      169,
+      192
+     ],
+     "voksel": 63373
+    },
+    {
+     "no": 6,
+     "sinif": "calcarine_cortex_left",
+     "yapi": "sulcus_calcarinus",
+     "kategori": "sinir",
+     "renk": "#78643c",
+     "merkez": [
+      120,
+      220,
+      111
+     ],
+     "kutu": [
+      107,
+      187,
+      98,
+      141,
+      241,
+      137
+     ],
+     "taraf": "sol",
+     "yaklasik": true,
+     "voksel": 7566
+    },
+    {
+     "no": 7,
+     "sinif": "calcarine_cortex_right",
+     "yapi": "sulcus_calcarinus",
+     "kategori": "sinir",
+     "renk": "#78643c",
+     "merkez": [
+      94,
+      217,
+      115
+     ],
+     "kutu": [
+      73,
+      192,
+      97,
+      109,
+      243,
+      145
+     ],
+     "taraf": "sag",
+     "yaklasik": true,
+     "voksel": 7861
+    },
+    {
+     "no": 8,
+     "sinif": "caudate_nucleus_left",
+     "yapi": "nucleus_caudatus",
+     "kategori": "sinir",
+     "renk": "#78c8e6",
+     "merkez": [
+      128,
+      99,
+      87
+     ],
+     "kutu": [
+      117,
+      77,
+      70,
+      137,
+      148,
+      106
+     ],
+     "taraf": "sol",
+     "voksel": 8429
+    },
+    {
+     "no": 9,
+     "sinif": "caudate_nucleus_right",
+     "yapi": "nucleus_caudatus",
+     "kategori": "sinir",
+     "renk": "#78c8e6",
+     "merkez": [
+      89,
+      98,
+      85
+     ],
+     "kutu": [
+      79,
+      74,
+      68,
+      100,
+      143,
+      105
+     ],
+     "taraf": "sag",
+     "voksel": 8905
+    },
+    {
+     "no": 10,
+     "sinif": "cerebellum",
+     "yapi": "cerebellum",
+     "kategori": "sinir",
+     "renk": "#e6944a",
+     "merkez": [
+      105,
+      182,
+      159
+     ],
+     "kutu": [
+      21,
+      136,
+      114,
+      187,
+      232,
+      193
+     ],
+     "voksel": 421928
+    },
+    {
+     "no": 11,
+     "sinif": "cerebral_white_matter_left",
+     "yapi": "substantia_alba_telencephali",
+     "kategori": "sinir",
+     "renk": "#f2efe4",
+     "merkez": [
+      144,
+      139,
+      84
+     ],
+     "kutu": [
+      32,
+      16,
+      15,
+      195,
+      249,
+      166
+     ],
+     "taraf": "sol",
+     "yaklasik": true,
+     "voksel": 631107
+    },
+    {
+     "no": 12,
+     "sinif": "cerebral_white_matter_right",
+     "yapi": "substantia_alba_telencephali",
+     "kategori": "sinir",
+     "renk": "#f2efe4",
+     "merkez": [
+      72,
+      136,
+      82
+     ],
+     "kutu": [
+      14,
+      15,
+      14,
+      108,
+      246,
+      159
+     ],
+     "taraf": "sag",
+     "yaklasik": true,
+     "voksel": 623758
+    },
+    {
+     "no": 13,
+     "sinif": "choroid_plexus_left",
+     "yapi": "plexus_chorioideus",
+     "kategori": "sinir",
+     "renk": "#00c8c8",
+     "merkez": [
+      134,
+      155,
+      95
+     ],
+     "kutu": [
+      108,
+      89,
+      75,
+      156,
+      173,
+      124
+     ],
+     "taraf": "sol",
+     "voksel": 2074
+    },
+    {
+     "no": 14,
+     "sinif": "choroid_plexus_right",
+     "yapi": "plexus_chorioideus",
+     "kategori": "sinir",
+     "renk": "#00c8c8",
+     "merkez": [
+      88,
+      147,
+      88
+     ],
+     "kutu": [
+      56,
+      92,
+      77,
+      109,
+      170,
+      121
+     ],
+     "taraf": "sag",
+     "voksel": 2560
+    },
+    {
+     "no": 15,
+     "sinif": "cingulate_gyrus_left",
+     "yapi": "gyrus_cinguli",
+     "kategori": "sinir",
+     "renk": "#7d64a0",
+     "merkez": [
+      115,
+      130,
+      72
+     ],
+     "kutu": [
+      106,
+      39,
+      48,
+      134,
+      188,
+      117
+     ],
+     "taraf": "sol",
+     "voksel": 27709
+    },
+    {
+     "no": 16,
+     "sinif": "cingulate_gyrus_right",
+     "yapi": "gyrus_cinguli",
+     "kategori": "sinir",
+     "renk": "#7d64a0",
+     "merkez": [
+      102,
+      146,
+      69
+     ],
+     "kutu": [
+      79,
+      44,
+      50,
+      111,
+      188,
+      118
+     ],
+     "taraf": "sag",
+     "voksel": 22747
+    },
+    {
+     "no": 17,
+     "sinif": "corpus_callosum",
+     "yapi": "corpus_callosum",
+     "kategori": "sinir",
+     "renk": "#f8f8ff",
+     "merkez": [
+      107,
+      116,
+      80
+     ],
+     "kutu": [
+      102,
+      64,
+      64,
+      111,
+      166,
+      103
+     ],
+     "voksel": 10324
+    },
+    {
+     "no": 18,
+     "sinif": "cuneus_left",
+     "yapi": "cuneus",
+     "kategori": "sinir",
+     "renk": "#dc1464",
+     "merkez": [
+      112,
+      230,
+      98
+     ],
+     "kutu": [
+      103,
+      188,
+      77,
+      134,
+      251,
+      132
+     ],
+     "taraf": "sol",
+     "voksel": 11115
+    },
+    {
+     "no": 19,
+     "sinif": "cuneus_right",
+     "yapi": "cuneus",
+     "kategori": "sinir",
+     "renk": "#dc1464",
+     "merkez": [
+      99,
+      225,
+      101
+     ],
+     "kutu": [
+      79,
+      184,
+      78,
+      110,
+      248,
+      145
+     ],
+     "taraf": "sag",
+     "voksel": 11763
+    },
+    {
+     "no": 20,
+     "sinif": "fourth_ventricle",
+     "yapi": "ventriculus_quartus",
+     "kategori": "sinir",
+     "renk": "#5a82dc",
+     "merkez": [
+      105,
+      165,
+      151
+     ],
+     "kutu": [
+      92,
+      142,
+      111,
+      123,
+      181,
+      178
+     ],
+     "voksel": 6710
+    },
+    {
+     "no": 21,
+     "sinif": "frontal_pole_left",
+     "yapi": "polus_frontalis",
+     "kategori": "sinir",
+     "renk": "#640064",
+     "merkez": [
+      121,
+      19,
+      86
+     ],
+     "kutu": [
+      112,
+      11,
+      72,
+      135,
+      29,
+      101
+     ],
+     "taraf": "sol",
+     "voksel": 2465
+    },
+    {
+     "no": 22,
+     "sinif": "frontal_pole_right",
+     "yapi": "polus_frontalis",
+     "kategori": "sinir",
+     "renk": "#640064",
+     "merkez": [
+      98,
+      17,
+      85
+     ],
+     "kutu": [
+      80,
+      9,
+      70,
+      111,
+      26,
+      101
+     ],
+     "taraf": "sag",
+     "voksel": 3539
+    },
+    {
+     "no": 23,
+     "sinif": "fusiform_gyrus_left",
+     "yapi": "gyrus_occipitotemporalis_lateralis",
+     "kategori": "sinir",
+     "renk": "#b4dc8c",
+     "merkez": [
+      154,
+      167,
+      137
+     ],
+     "kutu": [
+      133,
+      78,
+      117,
+      180,
+      215,
+      165
+     ],
+     "taraf": "sol",
+     "voksel": 28618
+    },
+    {
+     "no": 24,
+     "sinif": "fusiform_gyrus_right",
+     "yapi": "gyrus_occipitotemporalis_lateralis",
+     "kategori": "sinir",
+     "renk": "#b4dc8c",
+     "merkez": [
+      59,
+      158,
+      137
+     ],
+     "kutu": [
+      39,
+      74,
+      117,
+      77,
+      219,
+      165
+     ],
+     "taraf": "sag",
+     "voksel": 29553
+    },
+    {
+     "no": 25,
+     "sinif": "globus_pallidus_left",
+     "yapi": "globus_pallidus",
+     "kategori": "sinir",
+     "renk": "#0d6eb4",
+     "merkez": [
+      136,
+      116,
+      104
+     ],
+     "kutu": [
+      123,
+      101,
+      92,
+      146,
+      136,
+      112
+     ],
+     "taraf": "sol",
+     "voksel": 4839
+    },
+    {
+     "no": 26,
+     "sinif": "globus_pallidus_right",
+     "yapi": "globus_pallidus",
+     "kategori": "sinir",
+     "renk": "#0d6eb4",
+     "merkez": [
+      79,
+      116,
+      102
+     ],
+     "kutu": [
+      69,
+      101,
+      91,
+      91,
+      134,
+      111
+     ],
+     "taraf": "sag",
+     "voksel": 4648
+    },
+    {
+     "no": 27,
+     "sinif": "hippocampus_left",
+     "yapi": "hippocampus",
+     "kategori": "sinir",
+     "renk": "#dcd814",
+     "merkez": [
+      140,
+      134,
+      124
+     ],
+     "kutu": [
+      121,
+      110,
+      101,
+      157,
+      169,
+      141
+     ],
+     "taraf": "sol",
+     "voksel": 11399
+    },
+    {
+     "no": 28,
+     "sinif": "hippocampus_right",
+     "yapi": "hippocampus",
+     "kategori": "sinir",
+     "renk": "#dcd814",
+     "merkez": [
+      70,
+      132,
+      121
+     ],
+     "kutu": [
+      53,
+      108,
+      98,
+      91,
+      168,
+      140
+     ],
+     "taraf": "sag",
+     "voksel": 11922
+    },
+    {
+     "no": 29,
+     "sinif": "inferior_frontal_gyrus_left",
+     "yapi": "gyrus_frontalis_inferior",
+     "kategori": "sinir",
+     "renk": "#dcb48c",
+     "merkez": [
+      174,
+      75,
+      94
+     ],
+     "kutu": [
+      148,
+      26,
+      64,
+      193,
+      115,
+      122
+     ],
+     "taraf": "sol",
+     "voksel": 38186
+    },
+    {
+     "no": 30,
+     "sinif": "inferior_frontal_gyrus_right",
+     "yapi": "gyrus_frontalis_inferior",
+     "kategori": "sinir",
+     "renk": "#dcb48c",
+     "merkez": [
+      46,
+      70,
+      87
+     ],
+     "kutu": [
+      26,
+      24,
+      52,
+      70,
+      114,
+      118
+     ],
+     "taraf": "sag",
+     "voksel": 39481
+    },
+    {
+     "no": 31,
+     "sinif": "inferior_temporal_gyrus_left",
+     "yapi": "gyrus_temporalis_inferior",
+     "kategori": "sinir",
+     "renk": "#dcb4ff",
+     "merkez": [
+      172,
+      132,
+      141
+     ],
+     "kutu": [
+      139,
+      82,
+      111,
+      197,
+      211,
+      170
+     ],
+     "taraf": "sol",
+     "voksel": 35487
+    },
+    {
+     "no": 32,
+     "sinif": "inferior_temporal_gyrus_right",
+     "yapi": "gyrus_temporalis_inferior",
+     "kategori": "sinir",
+     "renk": "#dcb4ff",
+     "merkez": [
+      37,
+      136,
+      137
+     ],
+     "kutu": [
+      13,
+      76,
+      114,
+      68,
+      201,
+      164
+     ],
+     "taraf": "sag",
+     "voksel": 30391
+    },
+    {
+     "no": 33,
+     "sinif": "insula_left",
+     "yapi": "insula",
+     "kategori": "sinir",
+     "renk": "#ffc020",
+     "merkez": [
+      155,
+      107,
+      102
+     ],
+     "kutu": [
+      125,
+      76,
+      77,
+      167,
+      161,
+      135
+     ],
+     "taraf": "sol",
+     "voksel": 18922
+    },
+    {
+     "no": 34,
+     "sinif": "insula_right",
+     "yapi": "insula",
+     "kategori": "sinir",
+     "renk": "#ffc020",
+     "merkez": [
+      59,
+      103,
+      98
+     ],
+     "kutu": [
+      49,
+      75,
+      74,
+      81,
+      154,
+      136
+     ],
+     "taraf": "sag",
+     "voksel": 18017
+    },
+    {
+     "no": 35,
+     "sinif": "lateral_occipital_cortex_left",
+     "yapi": "lobus_occipitalis",
+     "kategori": "sinir",
+     "renk": "#141e8c",
+     "merkez": [
+      150,
+      227,
+      125
+     ],
+     "kutu": [
+      109,
+      189,
+      85,
+      183,
+      252,
+      155
+     ],
+     "taraf": "sol",
+     "yaklasik": true,
+     "voksel": 39548
+    },
+    {
+     "no": 36,
+     "sinif": "lateral_occipital_cortex_right",
+     "yapi": "lobus_occipitalis",
+     "kategori": "sinir",
+     "renk": "#141e8c",
+     "merkez": [
+      64,
+      226,
+      127
+     ],
+     "kutu": [
+      33,
+      192,
+      95,
+      102,
+      249,
+      156
+     ],
+     "taraf": "sag",
+     "yaklasik": true,
+     "voksel": 33543
+    },
+    {
+     "no": 37,
+     "sinif": "lateral_ventricle_left",
+     "yapi": "ventriculus_lateralis",
+     "kategori": "sinir",
+     "renk": "#5a82dc",
+     "merkez": [
+      126,
+      119,
+      85
+     ],
+     "kutu": [
+      108,
+      71,
+      68,
+      159,
+      216,
+      142
+     ],
+     "taraf": "sol",
+     "voksel": 28607
+    },
+    {
+     "no": 38,
+     "sinif": "lateral_ventricle_right",
+     "yapi": "ventriculus_lateralis",
+     "kategori": "sinir",
+     "renk": "#5a82dc",
+     "merkez": [
+      92,
+      111,
+      84
+     ],
+     "kutu": [
+      53,
+      69,
+      67,
+      109,
+      184,
+      138
+     ],
+     "taraf": "sag",
+     "voksel": 24556
+    },
+    {
+     "no": 39,
+     "sinif": "lingual_gyrus_left",
+     "yapi": "gyrus_lingualis",
+     "kategori": "sinir",
+     "renk": "#e18c8c",
+     "merkez": [
+      125,
+      200,
+      123
+     ],
+     "kutu": [
+      99,
+      162,
+      101,
+      149,
+      232,
+      149
+     ],
+     "taraf": "sol",
+     "voksel": 20476
+    },
+    {
+     "no": 40,
+     "sinif": "lingual_gyrus_right",
+     "yapi": "gyrus_lingualis",
+     "kategori": "sinir",
+     "renk": "#e18c8c",
+     "merkez": [
+      91,
+      201,
+      125
+     ],
+     "kutu": [
+      59,
+      160,
+      104,
+      111,
+      239,
+      159
+     ],
+     "taraf": "sag",
+     "voksel": 22506
+    },
+    {
+     "no": 41,
+     "sinif": "middle_frontal_gyrus_left",
+     "yapi": "gyrus_frontalis_medius",
+     "kategori": "sinir",
+     "renk": "#4b327d",
+     "merkez": [
+      158,
+      67,
+      60
+     ],
+     "kutu": [
+      124,
+      14,
+      21,
+      184,
+      137,
+      102
+     ],
+     "taraf": "sol",
+     "voksel": 58400
+    },
+    {
+     "no": 42,
+     "sinif": "middle_frontal_gyrus_right",
+     "yapi": "gyrus_frontalis_medius",
+     "kategori": "sinir",
+     "renk": "#4b327d",
+     "merkez": [
+      66,
+      67,
+      53
+     ],
+     "kutu": [
+      38,
+      12,
+      18,
+      97,
+      139,
+      96
+     ],
+     "taraf": "sag",
+     "voksel": 64038
+    },
+    {
+     "no": 43,
+     "sinif": "middle_temporal_gyrus_left",
+     "yapi": "gyrus_temporalis_medius",
+     "kategori": "sinir",
+     "renk": "#a06432",
+     "merkez": [
+      184,
+      131,
+      123
+     ],
+     "kutu": [
+      161,
+      75,
+      93,
+      198,
+      200,
+      163
+     ],
+     "taraf": "sol",
+     "voksel": 32194
+    },
+    {
+     "no": 44,
+     "sinif": "middle_temporal_gyrus_right",
+     "yapi": "gyrus_temporalis_medius",
+     "kategori": "sinir",
+     "renk": "#a06432",
+     "merkez": [
+      28,
+      123,
+      122
+     ],
+     "kutu": [
+      11,
+      67,
+      97,
+      59,
+      195,
+      149
+     ],
+     "taraf": "sag",
+     "voksel": 34307
+    },
+    {
+     "no": 45,
+     "sinif": "nucleus_accumbens_left",
+     "yapi": "nucleus_accumbens",
+     "kategori": "sinir",
+     "renk": "#ffa500",
+     "merkez": [
+      120,
+      95,
+      108
+     ],
+     "kutu": [
+      114,
+      84,
+      101,
+      128,
+      106,
+      115
+     ],
+     "taraf": "sol",
+     "voksel": 1393
+    },
+    {
+     "no": 46,
+     "sinif": "nucleus_accumbens_right",
+     "yapi": "nucleus_accumbens",
+     "kategori": "sinir",
+     "renk": "#ffa500",
+     "merkez": [
+      95,
+      94,
+      106
+     ],
+     "kutu": [
+      86,
+      82,
+      100,
+      103,
+      104,
+      115
+     ],
+     "taraf": "sag",
+     "voksel": 1271
+    },
+    {
+     "no": 47,
+     "sinif": "optic_chiasm",
+     "yapi": "chiasma_opticum",
+     "kategori": "sinir",
+     "renk": "#f2d23c",
+     "merkez": [
+      110,
+      105,
+      121
+     ],
+     "kutu": [
+      96,
+      97,
+      117,
+      120,
+      109,
+      125
+     ],
+     "voksel": 509
+    },
+    {
+     "no": 48,
+     "sinif": "orbital_gyri_left",
+     "yapi": "gyri_orbitales",
+     "kategori": "sinir",
+     "renk": "#234b32",
+     "merkez": [
+      129,
+      62,
+      112
+     ],
+     "kutu": [
+      106,
+      14,
+      76,
+      167,
+      109,
+      136
+     ],
+     "taraf": "sol",
+     "yaklasik": true,
+     "voksel": 42586
+    },
+    {
+     "no": 49,
+     "sinif": "orbital_gyri_right",
+     "yapi": "gyri_orbitales",
+     "kategori": "sinir",
+     "renk": "#234b32",
+     "merkez": [
+      88,
+      59,
+      108
+     ],
+     "kutu": [
+      44,
+      15,
+      72,
+      111,
+      111,
+      131
+     ],
+     "taraf": "sag",
+     "yaklasik": true,
+     "voksel": 37988
+    },
+    {
+     "no": 50,
+     "sinif": "paracentral_lobule_left",
+     "yapi": "lobulus_paracentralis",
+     "kategori": "sinir",
+     "renk": "#3cdc3c",
+     "merkez": [
+      117,
+      156,
+      40
+     ],
+     "kutu": [
+      107,
+      134,
+      18,
+      131,
+      184,
+      64
+     ],
+     "taraf": "sol",
+     "voksel": 8516
+    },
+    {
+     "no": 51,
+     "sinif": "paracentral_lobule_right",
+     "yapi": "lobulus_paracentralis",
+     "kategori": "sinir",
+     "renk": "#3cdc3c",
+     "merkez": [
+      100,
+      161,
+      43
+     ],
+     "kutu": [
+      82,
+      139,
+      17,
+      109,
+      186,
+      65
+     ],
+     "taraf": "sag",
+     "voksel": 9100
+    },
+    {
+     "no": 52,
+     "sinif": "parahippocampal_gyrus_left",
+     "yapi": "gyrus_parahippocampalis",
+     "kategori": "sinir",
+     "renk": "#14dc3c",
+     "merkez": [
+      137,
+      126,
+      138
+     ],
+     "kutu": [
+      121,
+      89,
+      106,
+      157,
+      168,
+      157
+     ],
+     "taraf": "sol",
+     "voksel": 10871
+    },
+    {
+     "no": 53,
+     "sinif": "parahippocampal_gyrus_right",
+     "yapi": "gyrus_parahippocampalis",
+     "kategori": "sinir",
+     "renk": "#14dc3c",
+     "merkez": [
+      74,
+      122,
+      137
+     ],
+     "kutu": [
+      54,
+      82,
+      113,
+      89,
+      164,
+      158
+     ],
+     "taraf": "sag",
+     "voksel": 11431
+    },
+    {
+     "no": 54,
+     "sinif": "postcentral_gyrus_left",
+     "yapi": "gyrus_postcentralis",
+     "kategori": "sinir",
+     "renk": "#dc1414",
+     "merkez": [
+      169,
+      148,
+      52
+     ],
+     "kutu": [
+      110,
+      121,
+      11,
+      197,
+      185,
+      94
+     ],
+     "taraf": "sol",
+     "voksel": 25104
+    },
+    {
+     "no": 55,
+     "sinif": "postcentral_gyrus_right",
+     "yapi": "gyrus_postcentralis",
+     "kategori": "sinir",
+     "renk": "#dc1414",
+     "merkez": [
+      48,
+      143,
+      48
+     ],
+     "kutu": [
+      19,
+      112,
+      11,
+      108,
+      186,
+      88
+     ],
+     "taraf": "sag",
+     "voksel": 24223
+    },
+    {
+     "no": 56,
+     "sinif": "precentral_gyrus_left",
+     "yapi": "gyrus_precentralis",
+     "kategori": "sinir",
+     "renk": "#3c14dc",
+     "merkez": [
+      164,
+      131,
+      49
+     ],
+     "kutu": [
+      108,
+      104,
+      12,
+      194,
+      171,
+      102
+     ],
+     "taraf": "sol",
+     "voksel": 34941
+    },
+    {
+     "no": 57,
+     "sinif": "precentral_gyrus_right",
+     "yapi": "gyrus_precentralis",
+     "kategori": "sinir",
+     "renk": "#3c14dc",
+     "merkez": [
+      56,
+      129,
+      46
+     ],
+     "kutu": [
+      21,
+      94,
+      16,
+      107,
+      175,
+      100
+     ],
+     "taraf": "sag",
+     "voksel": 31488
+    },
+    {
+     "no": 58,
+     "sinif": "precuneus_left",
+     "yapi": "precuneus",
+     "kategori": "sinir",
+     "renk": "#a08cb4",
+     "merkez": [
+      116,
+      191,
+      74
+     ],
+     "kutu": [
+      103,
+      165,
+      20,
+      141,
+      230,
+      112
+     ],
+     "taraf": "sol",
+     "voksel": 27251
+    },
+    {
+     "no": 59,
+     "sinif": "precuneus_right",
+     "yapi": "precuneus",
+     "kategori": "sinir",
+     "renk": "#a08cb4",
+     "merkez": [
+      95,
+      193,
+      82
+     ],
+     "kutu": [
+      67,
+      168,
+      22,
+      109,
+      228,
+      114
+     ],
+     "taraf": "sag",
+     "voksel": 29894
+    },
+    {
+     "no": 60,
+     "sinif": "putamen_left",
+     "yapi": "putamen",
+     "kategori": "sinir",
+     "renk": "#e6a0c8",
+     "merkez": [
+      142,
+      106,
+      103
+     ],
+     "kutu": [
+      124,
+      84,
+      84,
+      154,
+      142,
+      119
+     ],
+     "taraf": "sol",
+     "voksel": 12816
+    },
+    {
+     "no": 61,
+     "sinif": "putamen_right",
+     "yapi": "putamen",
+     "kategori": "sinir",
+     "renk": "#e6a0c8",
+     "merkez": [
+      73,
+      106,
+      100
+     ],
+     "kutu": [
+      60,
+      83,
+      82,
+      89,
+      138,
+      115
+     ],
+     "taraf": "sag",
+     "voksel": 13756
+    },
+    {
+     "no": 62,
+     "sinif": "superior_frontal_gyrus_left",
+     "yapi": "gyrus_frontalis_superior",
+     "kategori": "sinir",
+     "renk": "#14dca0",
+     "merkez": [
+      125,
+      83,
+      42
+     ],
+     "kutu": [
+      109,
+      14,
+      12,
+      155,
+      144,
+      86
+     ],
+     "taraf": "sol",
+     "voksel": 59080
+    },
+    {
+     "no": 63,
+     "sinif": "superior_frontal_gyrus_right",
+     "yapi": "gyrus_frontalis_superior",
+     "kategori": "sinir",
+     "renk": "#14dca0",
+     "merkez": [
+      100,
+      84,
+      42
+     ],
+     "kutu": [
+      77,
+      11,
+      11,
+      114,
+      146,
+      80
+     ],
+     "taraf": "sag",
+     "voksel": 56183
+    },
+    {
+     "no": 64,
+     "sinif": "superior_parietal_lobule_left",
+     "yapi": "lobulus_parietalis_superior",
+     "kategori": "sinir",
+     "renk": "#14b48c",
+     "merkez": [
+      132,
+      210,
+      54
+     ],
+     "kutu": [
+      105,
+      168,
+      14,
+      168,
+      249,
+      111
+     ],
+     "taraf": "sol",
+     "voksel": 39600
+    },
+    {
+     "no": 65,
+     "sinif": "superior_parietal_lobule_right",
+     "yapi": "lobulus_parietalis_superior",
+     "kategori": "sinir",
+     "renk": "#14b48c",
+     "merkez": [
+      80,
+      210,
+      59
+     ],
+     "kutu": [
+      54,
+      161,
+      16,
+      105,
+      248,
+      112
+     ],
+     "taraf": "sag",
+     "voksel": 36468
+    },
+    {
+     "no": 66,
+     "sinif": "superior_temporal_gyrus_left",
+     "yapi": "gyrus_temporalis_superior",
+     "kategori": "sinir",
+     "renk": "#8cdcdc",
+     "merkez": [
+      176,
+      135,
+      107
+     ],
+     "kutu": [
+      146,
+      68,
+      76,
+      197,
+      192,
+      150
+     ],
+     "taraf": "sol",
+     "voksel": 43760
+    },
+    {
+     "no": 67,
+     "sinif": "superior_temporal_gyrus_right",
+     "yapi": "gyrus_temporalis_superior",
+     "kategori": "sinir",
+     "renk": "#8cdcdc",
+     "merkez": [
+      34,
+      124,
+      104
+     ],
+     "kutu": [
+      11,
+      65,
+      75,
+      62,
+      172,
+      142
+     ],
+     "taraf": "sag",
+     "voksel": 42567
+    },
+    {
+     "no": 68,
+     "sinif": "supramarginal_gyrus_left",
+     "yapi": "gyrus_supramarginalis",
+     "kategori": "sinir",
+     "renk": "#50a014",
+     "merkez": [
+      176,
+      170,
+      68
+     ],
+     "kutu": [
+      147,
+      139,
+      39,
+      195,
+      199,
+      91
+     ],
+     "taraf": "sol",
+     "voksel": 29267
+    },
+    {
+     "no": 69,
+     "sinif": "supramarginal_gyrus_right",
+     "yapi": "gyrus_supramarginalis",
+     "kategori": "sinir",
+     "renk": "#50a014",
+     "merkez": [
+      37,
+      161,
+      66
+     ],
+     "kutu": [
+      19,
+      132,
+      38,
+      68,
+      191,
+      95
+     ],
+     "taraf": "sag",
+     "voksel": 30233
+    },
+    {
+     "no": 70,
+     "sinif": "temporal_pole_left",
+     "yapi": "polus_temporalis",
+     "kategori": "sinir",
+     "renk": "#464646",
+     "merkez": [
+      149,
+      82,
+      145
+     ],
+     "kutu": [
+      132,
+      67,
+      130,
+      168,
+      101,
+      158
+     ],
+     "taraf": "sol",
+     "voksel": 7096
+    },
+    {
+     "no": 71,
+     "sinif": "temporal_pole_right",
+     "yapi": "polus_temporalis",
+     "kategori": "sinir",
+     "renk": "#464646",
+     "merkez": [
+      69,
+      79,
+      139
+     ],
+     "kutu": [
+      53,
+      65,
+      126,
+      80,
+      99,
+      157
+     ],
+     "taraf": "sag",
+     "voksel": 6797
+    },
+    {
+     "no": 72,
+     "sinif": "thalamus_left",
+     "yapi": "thalamus",
+     "kategori": "sinir",
+     "renk": "#3cb4a0",
+     "merkez": [
+      123,
+      137,
+      97
+     ],
+     "kutu": [
+      107,
+      109,
+      80,
+      142,
+      159,
+      115
+     ],
+     "taraf": "sol",
+     "voksel": 22712
+    },
+    {
+     "no": 73,
+     "sinif": "thalamus_right",
+     "yapi": "thalamus",
+     "kategori": "sinir",
+     "renk": "#3cb4a0",
+     "merkez": [
+      92,
+      136,
+      97
+     ],
+     "kutu": [
+      71,
+      109,
+      80,
+      107,
+      159,
+      114
+     ],
+     "taraf": "sag",
+     "voksel": 21351
+    },
+    {
+     "no": 74,
+     "sinif": "third_ventricle",
+     "yapi": "ventriculus_tertius",
+     "kategori": "sinir",
+     "renk": "#5a82dc",
+     "merkez": [
+      107,
+      121,
+      108
+     ],
+     "kutu": [
+      102,
+      104,
+      97,
+      113,
+      147,
+      121
+     ],
+     "voksel": 3425
+    },
+    {
+     "no": 75,
+     "sinif": "transverse_temporal_gyri_left",
+     "yapi": "gyri_temporales_transversi",
+     "kategori": "sinir",
+     "renk": "#9696c8",
+     "merkez": [
+      162,
+      142,
+      96
+     ],
+     "kutu": [
+      146,
+      124,
+      86,
+      180,
+      160,
+      105
+     ],
+     "taraf": "sol",
+     "voksel": 3331
+    },
+    {
+     "no": 76,
+     "sinif": "transverse_temporal_gyri_right",
+     "yapi": "gyri_temporales_transversi",
+     "kategori": "sinir",
+     "renk": "#9696c8",
+     "merkez": [
+      49,
+      137,
+      91
+     ],
+     "kutu": [
+      36,
+      118,
+      84,
+      64,
+      155,
+      102
+     ],
+     "taraf": "sag",
+     "voksel": 2881
+    }
+   ]
+  },
+  {
    "ad": "mr-karin",
    "tur": "MR",
    "bolge": "karin",

@@ -454,6 +454,22 @@ python3 -I veri-hatti/goruntu-indir.py al $A '^(05_Registred_Slicer_Volumes/CBCT
    python3 -I veri-hatti/goruntu-hazirla.py ham/openear/hazir-zeta bt-temporal-kemik veri-hatti/kurallar/goruntu-setleri/bt-temporal-kemik.json
    ```
 3. **Sonuç.** 302 × 447 × 380 voksel, 12 etiket, 95 blok, 20,3 MB. Örnek sağ temporal kemiktir; bütün etiketler sağ taraf adıyla yazılır.
+### Beyin MR, 7T (Lüsebrink 2021)
+
+Kaynak: OpenNeuro ds003563 (CC0). Dosyalar OpenNeuro'nun S3 kovasından tek tek iner; dosya adındaki `+` `%2B` yazılır. `derivatives/sub-yv98/250um/averages` altındaki dosyalar aslında `back-to-back/averages` altındaki 0,7 mm'lik ortalamalardır (GraphQL `files { urls }` sorgusu gerçek adresi verir).
+
+```bash
+B=https://s3.amazonaws.com/openneuro.org/ds003563
+F=derivatives/sub-yv98/longitudinal_T1w/FreeSurfer/sub-yv98_ses-4496_run-01_T1w_biasCorrected/mri
+D=ham/lusebrink
+curl -o $D/t1-700-ort-denoised.nii.gz "$B/derivatives/sub-yv98/back-to-back/averages/sub-yv98_ses-4496_run-01%2B02%2B03%2B04_offline_reconstruction_denoised-BM4D-manual_T1w_biasCorrected.nii.gz"
+curl -o $D/sub-yv98_ses-4496_run-01_T1w_biasCorrected.nii.gz "$B/derivatives/sub-yv98/longitudinal_T1w/biasfield/ses-4496/anat/sub-yv98_ses-4496_run-01_T1w_biasCorrected.nii.gz"
+curl -o $D/fs-aparc+aseg.mgz "$B/$F/aparc%2Baseg.mgz"
+python3 -I veri-hatti/lusebrink-ayir.py $D $D/hazir
+python3 -I veri-hatti/goruntu-hazirla.py $D/hazir mr-beyin-7t veri-hatti/kurallar/goruntu-setleri/mr-beyin-7t.json
+```
+
+`lusebrink-ayir.py` ortalamayı run-01'in ızgarasına bağlar, FreeSurfer etiketlerini dünya koordinatıyla taşır, beynin 5 mm çevresi dışını siler, hacmi eksenlere hizalı ızgaraya yeniden örnekler ve atlas bölgelerini birleştirerek sınıf maskelerini yazar (324. karar). Sonuç: 210 × 265 × 206 voksel, 76 etiket, 52 blok, 4,6 MB.
 
 ## Terim ve yapı verisi hattı
 

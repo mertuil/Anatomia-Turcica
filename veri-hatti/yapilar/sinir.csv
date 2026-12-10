@@ -32,6 +32,7 @@ ramus_ascendens_sulci_lateralis,5451,organ-bolumu,sinir,bas,,lobus_frontalis,cif
 pars_opercularis_gyri_frontalis_inferioris,5452,organ-bolumu,sinir,bas,,lobus_frontalis,cift,beyin
 sulcus_frontalis_inferior,5453,organ-bolumu,sinir,bas,,lobus_frontalis,cift,beyin
 gyrus_frontalis_medius,5454,organ-bolumu,sinir,bas,,lobus_frontalis,cift,beyin
+gyrus_frontalis_inferior,5447,organ-bolumu,sinir,bas,,lobus_frontalis,cift,yok
 sulcus_frontalis_superior,5455,organ-bolumu,sinir,bas,,lobus_frontalis,cift,beyin
 gyrus_frontalis_superior,5456,organ-bolumu,sinir,bas,,lobus_frontalis,cift,beyin
 sulcus_precentralis,5457,organ-bolumu,sinir,bas,,lobus_frontalis,cift,beyin
@@ -71,10 +72,12 @@ gyrus_temporalis_inferior,5497,organ-bolumu,sinir,bas,,lobus_temporalis,cift,bey
 sulcus_occipitotemporalis,5498,organ-bolumu,sinir,bas,,lobus_temporalis,cift,beyin
 gyrus_occipitotemporalis_lateralis,5500,organ-bolumu,sinir,bas,,lobus_temporalis,cift,beyin
 gyrus_occipitotemporalis_medialis,5501,organ-bolumu,sinir,bas,,lobus_temporalis,cift,beyin
+insula,5502,organ-bolumu,sinir,bas,,telencephalon,cift,yok
 baglam_regio_subcentralis,,organ-bolumu,sinir,bas,,lobus_frontalis,cift,beyin
 lobus_limbicus,5507,organ-bolumu,sinir,bas,,telencephalon,cift,
 ramus_marginalis_sulci_cinguli,5478,organ-bolumu,sinir,bas,,lobus_limbicus,cift,beyin
 gyrus_cinguli,5513,organ-bolumu,sinir,bas,,lobus_limbicus,cift,beyin
+gyrus_parahippocampalis,5515,organ-bolumu,sinir,bas,,lobus_limbicus,cift,yok
 hippocampus,5518,organ-bolumu,sinir,bas,,lobus_limbicus,cift,sinir
 pars_basalis_telencephali,5536,grup,sinir,bas,,telencephalon,tek,
 nuclei_septales,5548,organ-bolumu,sinir,bas,,pars_basalis_telencephali,tek,sinir
@@ -82,6 +85,7 @@ corpus_amygdaloideum,5549,organ-bolumu,sinir,bas,,pars_basalis_telencephali,cift
 corpus_striatum,5559,grup,sinir,bas,,telencephalon,tek,
 striatum_dorsale,5560,grup,sinir,bas,,corpus_striatum,tek,
 nucleus_caudatus,5561,organ-bolumu,sinir,bas,,striatum_dorsale,cift,sinir
+nucleus_accumbens,5558,organ-bolumu,sinir,bas,,corpus_striatum,cift,yok
 putamen,5566,organ-bolumu,sinir,bas,,striatum_dorsale,cift,sinir
 nucleus_lentiformis,5567,organ-bolumu,sinir,bas,,corpus_striatum,cift,sinir
 globus_pallidus,5569,organ-bolumu,sinir,bas,,corpus_striatum,cift,sinir

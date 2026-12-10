@@ -1116,6 +1116,12 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Örnek tarayıcıda gelişigüzel bir açıyla durur. `veri-hatti/openear-ayir.py` hacmi yer işaretleriyle yaklaşık anatomik eksenlere döndürür: lateral n. vestibulocochlearis'ten dış kulak yoluna, ön kemiğin ortasından a. carotis interna'ya. Görüntü 0,2 mm'lik vokselle yeniden örneklenir; değerler gerçek HU değildir.
    - Segmentasyonun 13 katmanından 12'si alındı. "Sinus Dura" benzetim için çizilmiş kaba bir bölge olduğu için alınmadı. "Scala Vestibuli" etiketi koklea dışında vestibulumu ve yarım daire kanallarını da kapsıyor görünür; eşleme yaklaşık işaretlidir. A. carotis interna etiketi yalnız pars petrosa'dır.
    - Yeni yapı kayıtları: meatus_acusticus_externus (6867), scala_vestibuli (6968), scala_tympani (6970); terimler FIPAT 5. bölümle karşılaştırıldı. Set `bt-temporal-kemik`, 302 × 447 × 380 voksel, 12 etiket, 20,3 MB. Etiketler elle yapıldığı için "otomatik etiket" notu yazılmaz.
+324. **7T beyin MR seti Lüsebrink 2021 verisinden, FreeSurfer etiketleriyle kurulur (11 Aralık 2026).** Sahibinin listesindeki (g) maddesi.
+   - Veri OpenNeuro ds003563'tür (CC0, tek gönüllü, yüz silinmemiş). 250 µm çekimler 60 GB'ın üstündedir ve hazır etiketleri yoktur. Bu yüzden oturum 4496'nın dört T1 çekiminin gürültüsü giderilmiş ortalaması (0,7 mm, 17,8 MB) ve aynı oturumun run-01'i için yayımlanmış FreeSurfer çıktısı (aparc+aseg) alındı.
+   - Ortalamanın başlığında konum yoktur. Dizi düzeni run-01'e görüntü ilişkisiyle bağlandı (bir voksellik kayma dahil; ilişki 0,82). Görüntü hasta eksenlerinden 6 derece eğik olduğu için eksenlere hizalı ızgaraya yeniden örneklendi.
+   - Yüz: beynin 5 mm çevresinin dışı silindi; yüz, kulaklar ve saçlı deri kalmaz.
+   - Etiketler: 13 derin yapı ve boşluk (aseg) ile Desikan-Killiany atlasının 34 bölgesinden birleştirilerek 25 korteks bölgesi; 76 etiket. Yeni yapı kayıtları: gyrus_frontalis_inferior (5447), insula (5502), gyrus_parahippocampalis (5515), nucleus_accumbens (5558); terimler FIPAT 5. bölümle karşılaştırıldı. Yaklaşık eşlemeler: orbitofrontal bölgeler (gyri orbitales), "inferior parietal" (gyrus angularis), perikalkarin korteks (sulcus calcarinus), lateral oksipital korteks (lobus occipitalis), beyin akı maddesi. Hepsi "otomatik etiket, anatomik olarak doğrulanmadı" notuyla yayınlanır.
+   - Set `mr-beyin-7t`, 210 × 265 × 206 voksel, 4,6 MB.
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 

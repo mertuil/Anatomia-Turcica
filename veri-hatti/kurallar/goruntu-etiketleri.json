@@ -1,5 +1,5 @@
 {
-  "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin, OAIZIB-CM'nin ve STS-Tooth için TotalSegmentator'ın açık craniofacial_structures ve teeth görevlerinin (veri-hatti/sts-ayir.py adlarıyla) ve OpenEar segmentasyonunun (veri-hatti/openear-ayir.py adlarıyla) sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için).",
+  "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin, OAIZIB-CM'nin ve STS-Tooth için TotalSegmentator'ın açık craniofacial_structures ve teeth görevlerinin (veri-hatti/sts-ayir.py adlarıyla) OpenEar segmentasyonunun (veri-hatti/openear-ayir.py adlarıyla) ve Lüsebrink 7T verisinin FreeSurfer etiketlerinin (veri-hatti/lusebrink-ayir.py adlarıyla) sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için).",
   "kategoriler": {
     "kemik": "#e8dcc0",
     "kikirdak": "#b9d7e8",
@@ -458,10 +458,7 @@
       "yapi": "carotis_interna",
       "kategori": "arter",
       "yaklasik": true,
-      "not": {
-        "tr": "Etiket arterin yalnız temporal kemik içindeki bölümünü (pars petrosa) kapsar.",
-        "en": "The label covers only the part of the artery inside the temporal bone (petrous part)."
-      }
+      "not": "Etiket arterin yalnız temporal kemik içindeki bölümünü (pars petrosa) kapsar."
     },
     "vestibulocochlear_nerve": {
       "yapi": "nervus_vestibulocochlearis",
@@ -502,15 +499,233 @@
       "kategori": "organ",
       "renk": "#8a7ce8",
       "yaklasik": true,
-      "not": {
-        "tr": "Kaynaktaki etiket kokleanın yanı sıra vestibulumu ve yarım daire kanallarını da kapsıyor görünür.",
-        "en": "Besides the cochlea, the source label appears to include the vestibule and semicircular canals."
-      }
+      "not": "Kaynaktaki etiket kokleanın yanı sıra vestibulumu ve yarım daire kanallarını da kapsıyor görünür."
     },
     "scala_tympani": {
       "yapi": "scala_tympani",
       "kategori": "organ",
       "renk": "#5ab0f0"
+    },
+    "thalamus": {
+      "yapi": "thalamus",
+      "kategori": "sinir",
+      "renk": "#3cb4a0"
+    },
+    "caudate_nucleus": {
+      "yapi": "nucleus_caudatus",
+      "kategori": "sinir",
+      "renk": "#78c8e6"
+    },
+    "putamen": {
+      "yapi": "putamen",
+      "kategori": "sinir",
+      "renk": "#e6a0c8"
+    },
+    "globus_pallidus": {
+      "yapi": "globus_pallidus",
+      "kategori": "sinir",
+      "renk": "#0d6eb4"
+    },
+    "hippocampus": {
+      "yapi": "hippocampus",
+      "kategori": "sinir",
+      "renk": "#dcd814"
+    },
+    "amygdala": {
+      "yapi": "corpus_amygdaloideum",
+      "kategori": "sinir",
+      "renk": "#67ffff"
+    },
+    "nucleus_accumbens": {
+      "yapi": "nucleus_accumbens",
+      "kategori": "sinir",
+      "renk": "#ffa500"
+    },
+    "lateral_ventricle": {
+      "yapi": "ventriculus_lateralis",
+      "kategori": "sinir",
+      "renk": "#5a82dc",
+      "not": "Alt (temporal) boynuz da bu etikettedir."
+    },
+    "third_ventricle": {
+      "yapi": "ventriculus_tertius",
+      "kategori": "sinir",
+      "renk": "#5a82dc"
+    },
+    "fourth_ventricle": {
+      "yapi": "ventriculus_quartus",
+      "kategori": "sinir",
+      "renk": "#5a82dc"
+    },
+    "cerebellum": {
+      "yapi": "cerebellum",
+      "kategori": "sinir",
+      "renk": "#e6944a"
+    },
+    "brainstem": {
+      "yapi": "truncus_encephali",
+      "kategori": "sinir",
+      "renk": "#77b0a0"
+    },
+    "cerebral_white_matter": {
+      "yapi": "substantia_alba_telencephali",
+      "kategori": "sinir",
+      "renk": "#f2efe4",
+      "yaklasik": true,
+      "not": "FreeSurfer'ın beyin akı maddesi etiketi; diensefalonun ve iç kapsülün akı maddesini de kapsar."
+    },
+    "corpus_callosum": {
+      "yapi": "corpus_callosum",
+      "kategori": "sinir",
+      "renk": "#f8f8ff"
+    },
+    "choroid_plexus": {
+      "yapi": "plexus_chorioideus",
+      "kategori": "sinir",
+      "renk": "#00c8c8"
+    },
+    "optic_chiasm": {
+      "yapi": "chiasma_opticum",
+      "kategori": "sinir",
+      "renk": "#f2d23c"
+    },
+    "precentral_gyrus": {
+      "yapi": "gyrus_precentralis",
+      "kategori": "sinir",
+      "renk": "#3c14dc"
+    },
+    "postcentral_gyrus": {
+      "yapi": "gyrus_postcentralis",
+      "kategori": "sinir",
+      "renk": "#dc1414"
+    },
+    "superior_frontal_gyrus": {
+      "yapi": "gyrus_frontalis_superior",
+      "kategori": "sinir",
+      "renk": "#14dca0"
+    },
+    "middle_frontal_gyrus": {
+      "yapi": "gyrus_frontalis_medius",
+      "kategori": "sinir",
+      "renk": "#4b327d",
+      "not": "Desikan-Killiany atlasının kaudal ve rostral orta frontal bölgeleri birleştirildi."
+    },
+    "inferior_frontal_gyrus": {
+      "yapi": "gyrus_frontalis_inferior",
+      "kategori": "sinir",
+      "renk": "#dcb48c",
+      "not": "Pars opercularis, triangularis ve orbitalis birleştirildi."
+    },
+    "orbital_gyri": {
+      "yapi": "gyri_orbitales",
+      "kategori": "sinir",
+      "renk": "#234b32",
+      "yaklasik": true,
+      "not": "Atlasın lateral ve medial orbitofrontal bölgeleri; medial bölge gyrus rectus'u da içine alır."
+    },
+    "frontal_pole": {
+      "yapi": "polus_frontalis",
+      "kategori": "sinir",
+      "renk": "#640064"
+    },
+    "paracentral_lobule": {
+      "yapi": "lobulus_paracentralis",
+      "kategori": "sinir",
+      "renk": "#3cdc3c"
+    },
+    "precuneus": {
+      "yapi": "precuneus",
+      "kategori": "sinir",
+      "renk": "#a08cb4"
+    },
+    "superior_parietal_lobule": {
+      "yapi": "lobulus_parietalis_superior",
+      "kategori": "sinir",
+      "renk": "#14b48c"
+    },
+    "supramarginal_gyrus": {
+      "yapi": "gyrus_supramarginalis",
+      "kategori": "sinir",
+      "renk": "#50a014"
+    },
+    "angular_gyrus": {
+      "yapi": "gyrus_angularis",
+      "kategori": "sinir",
+      "renk": "#dc3cdc",
+      "yaklasik": true,
+      "not": "Atlasın \"inferior parietal\" bölgesi; gyrus angularis'i ve çevresini kapsar."
+    },
+    "cuneus": {
+      "yapi": "cuneus",
+      "kategori": "sinir",
+      "renk": "#dc1464"
+    },
+    "lingual_gyrus": {
+      "yapi": "gyrus_lingualis",
+      "kategori": "sinir",
+      "renk": "#e18c8c"
+    },
+    "calcarine_cortex": {
+      "yapi": "sulcus_calcarinus",
+      "kategori": "sinir",
+      "renk": "#78643c",
+      "yaklasik": true,
+      "not": "Etiket oluğun kendisi değil, onu çevreleyen kortekstir (perikalkarin)."
+    },
+    "lateral_occipital_cortex": {
+      "yapi": "lobus_occipitalis",
+      "kategori": "sinir",
+      "renk": "#141e8c",
+      "yaklasik": true,
+      "not": "Etiket yalnız oksipital lobun yan yüzünün korteksidir."
+    },
+    "superior_temporal_gyrus": {
+      "yapi": "gyrus_temporalis_superior",
+      "kategori": "sinir",
+      "renk": "#8cdcdc",
+      "not": "Atlasın üst temporal oluk kıyıları (bankssts) bölgesi de eklendi."
+    },
+    "transverse_temporal_gyri": {
+      "yapi": "gyri_temporales_transversi",
+      "kategori": "sinir",
+      "renk": "#9696c8"
+    },
+    "middle_temporal_gyrus": {
+      "yapi": "gyrus_temporalis_medius",
+      "kategori": "sinir",
+      "renk": "#a06432"
+    },
+    "inferior_temporal_gyrus": {
+      "yapi": "gyrus_temporalis_inferior",
+      "kategori": "sinir",
+      "renk": "#dcb4ff"
+    },
+    "fusiform_gyrus": {
+      "yapi": "gyrus_occipitotemporalis_lateralis",
+      "kategori": "sinir",
+      "renk": "#b4dc8c"
+    },
+    "parahippocampal_gyrus": {
+      "yapi": "gyrus_parahippocampalis",
+      "kategori": "sinir",
+      "renk": "#14dc3c",
+      "not": "Atlasın entorinal bölgesi de eklendi."
+    },
+    "temporal_pole": {
+      "yapi": "polus_temporalis",
+      "kategori": "sinir",
+      "renk": "#464646"
+    },
+    "cingulate_gyrus": {
+      "yapi": "gyrus_cinguli",
+      "kategori": "sinir",
+      "renk": "#7d64a0",
+      "not": "Atlasın dört singulat bölgesi (rostral ve kaudal ön, arka, isthmus) birleştirildi."
+    },
+    "insula": {
+      "yapi": "insula",
+      "kategori": "sinir",
+      "renk": "#ffc020"
     }
   },
   "alinmayan": {
