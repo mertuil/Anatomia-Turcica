@@ -7,8 +7,10 @@
 // Kurallar (KARARLAR.md, 187):
 //   - Doğru cevap 10 puandır. Süreli turda kalan her 2 saniye 1 puan ekler (en çok 10).
 //   - Günlük quizde puanlar iki katıdır; günlük quiz günde bir kez oynanır.
-//   - Bir ünite, bir turda soruların en az %80'i doğruysa geçilir; ilk geçişte 20 puan eklenir.
-//   - Her bölümün ilk ünitesi açıktır; sonraki ünite bir öncekini geçince açılır.
+//   - Üniteler 5-7 yapılık derslere bölünür; dersin üç aşaması vardır (Keşfet, Alıştır, Ustalaş).
+//     Bir aşama, turunda soruların en az %80'i doğruysa geçilir; ilk geçişte 10, 15, 20 puan eklenir.
+//   - Her ünitenin ilk dersi açıktır; sıradaki ders öncekinin Keşfet aşaması geçilince açılır
+//     (KARARLAR.md, 317; 187'deki ünite kilidinin yerine).
 //   - Düzey toplam puandan hesaplanır: n. düzeye 50·n·(n-1) puanda çıkılır (100, 300, 600...).
 //   - Günlük hedef 20, 50 ya da 100 puandır. Seri, hedefin tuttuğu ardışık günlerin sayısıdır;
 //     bugünün hedefi henüz tutmadıysa seri dünden sayılır.
@@ -23,8 +25,10 @@
  * @typedef {{ gun: string, dogru: number, toplam: number, puan: number }} GunlukKaydi
  * @typedef {{
  *   surum: 1, toplam: number, hedef: number, sureli: boolean,
- *   gunler: Record<string, GunKaydi>, uniteler: Record<string, UniteKaydi>, gunluk: GunlukKaydi | null
+ *   gunler: Record<string, GunKaydi>, uniteler: Record<string, UniteKaydi>, gunluk: GunlukKaydi | null,
+ *   dersler: Record<string, { asama: number, enIyi: number[] }>
  * }} Oyun
+ *   uniteler: dersler gelmeden önceki ünite kayıtları (geçilen ünitenin dersleri keşfedilmiş sayılır)
  * @typedef {{ acik: boolean, gecti: boolean, enIyi: number, yildiz: number }} UniteDurumu
  */
 
@@ -62,7 +66,7 @@ export function oncekiGun(gun) {
 
 /** @returns {Oyun} */
 export function bosOyun() {
-  return { surum: 1, toplam: 0, hedef: VARSAYILAN_HEDEF, sureli: false, gunler: {}, uniteler: {}, gunluk: null };
+  return { surum: 1, toplam: 0, hedef: VARSAYILAN_HEDEF, sureli: false, gunler: {}, uniteler: {}, gunluk: null, dersler: {} };
 }
 
 /** @param {unknown} x */
@@ -88,6 +92,13 @@ export function oyunOku(ham) {
   if (h.uniteler && typeof h.uniteler === 'object') {
     for (const [id, k] of Object.entries(h.uniteler)) {
       if (sayiMi(k?.enIyi) && k.enIyi <= 1) oyun.uniteler[id] = { enIyi: k.enIyi, gecti: k.gecti === true };
+    }
+  }
+  if (h.dersler && typeof h.dersler === 'object') {
+    for (const [id, k] of Object.entries(h.dersler)) {
+      const asama = k?.asama;
+      const enIyi = Array.isArray(k?.enIyi) && k.enIyi.length === 3 && k.enIyi.every((/** @type {unknown} */ v) => sayiMi(v) && Number(v) <= 1) ? k.enIyi : [0, 0, 0];
+      if (Number.isInteger(asama) && asama >= 0 && asama <= 3) oyun.dersler[id] = { asama, enIyi };
     }
   }
   const g = h.gunluk;
@@ -312,4 +323,160 @@ export function gunlukSonucu(oyun, gun) {
  */
 export function gunluguKaydet(oyun, kayit) {
   return { ...oyun, gunluk: { ...kayit } };
+}
+
+// ---------------------------------------------------------------------------
+// Dersler (KARARLAR.md, 317)
+// ---------------------------------------------------------------------------
+// Her ünite, yapı listesinin sırası bozulmadan 5-7 yapılık derslere bölünür. Bir dersin üç
+// aşaması vardır: Keşfet, Alıştır, Ustalaş. Bir aşama, turunda soruların en az %80'i doğru
+// cevaplanınca geçilir ve sıradaki aşama açılır. Her ünitenin ilk dersi açıktır; sıradaki
+// ders, öncekinin Keşfet aşaması geçilince açılır. "Bunu biliyorum" ünitenin bütün derslerinde
+// Keşfet'i geçilmiş sayar; puan vermez.
+
+/** Bir dersteki yapı sayısının sınırları. */
+export const DERS_BOYU = Object.freeze({ enAz: 5, enCok: 7 });
+/** Dersin aşamaları, sırayla. */
+export const ASAMALAR = /** @type {const} */ (['kesfet', 'alistir', 'ustalas']);
+/** Bir aşama ilk kez geçilince eklenen puan (Keşfet, Alıştır, Ustalaş). */
+export const ASAMA_PUANI = Object.freeze([10, 15, 20]);
+
+/**
+ * @typedef {{ id: string, unite: string, sira: number, toplam: number, yapilar: string[] }} Ders
+ *   id: "<ünite>/<sıra+1>"; sira: ünite içindeki sıra (0'dan); toplam: ünitenin ders sayısı
+ * @typedef {{ asama: number, enIyi: number[] }} DersKaydi
+ *   asama: geçilen aşama sayısı (0-3); enIyi: her aşamanın en iyi doğru oranı
+ * @typedef {{ acik: boolean, asama: number, enIyi: number[] }} DersDurumu
+ */
+
+/**
+ * n yapının derslere bölünüşü: en az sayıda ders, boyları birbirine olabildiğince yakın, öndeki
+ * dersler bir fazla. 12 → 6 + 6, 13 → 7 + 6, 16 → 6 + 5 + 5. 8 ve 9 yapılık ünitede bir ders
+ * 4 yapıya düşer (iki ders gerekir, 5'er yapıya yetmez).
+ * @param {number} n
+ * @returns {number[]}
+ */
+export function dersBoylari(n) {
+  if (n <= 0) return [];
+  const k = Math.ceil(n / DERS_BOYU.enCok);
+  const taban = Math.floor(n / k);
+  return Array.from({ length: k }, (_, i) => taban + (i < n % k ? 1 : 0));
+}
+
+/**
+ * Ünitenin dersleri.
+ * @param {Unite} unite
+ * @returns {Ders[]}
+ */
+export function dersler(unite) {
+  const boylar = dersBoylari(unite.yapilar.length);
+  let bas = 0;
+  return boylar.map((boy, sira) => {
+    const yapilar = unite.yapilar.slice(bas, bas + boy);
+    bas += boy;
+    return { id: `${unite.id}/${sira + 1}`, unite: unite.id, sira, toplam: boylar.length, yapilar };
+  });
+}
+
+/**
+ * Kimliğinden ders ("<ünite>/<n>").
+ * @param {YolDosyasi} yol
+ * @param {string} id
+ * @returns {{ unite: Unite, ders: Ders } | null}
+ */
+export function dersBul(yol, id) {
+  const [uniteId] = id.split('/');
+  const unite = tumUniteler(yol).find((u) => u.unite.id === uniteId)?.unite;
+  const ders = unite ? dersler(unite).find((d) => d.id === id) : undefined;
+  return unite && ders ? { unite, ders } : null;
+}
+
+/**
+ * Saklanan ders kaydı. Bu kurala geçmeden önce geçilmiş bir ünitenin dersleri Keşfet'i
+ * geçilmiş sayılır.
+ * @param {Oyun} oyun
+ * @param {Ders} ders
+ * @returns {DersKaydi}
+ */
+function dersKaydi(oyun, ders) {
+  const k = oyun.dersler?.[ders.id];
+  const eskiGecis = oyun.uniteler[ders.unite]?.gecti ? 1 : 0;
+  return { asama: Math.max(k?.asama ?? 0, eskiGecis), enIyi: k?.enIyi ? [...k.enIyi] : [0, 0, 0] };
+}
+
+/**
+ * Ünitenin derslerinin durumu, sırayla.
+ * @param {Unite} unite
+ * @param {Oyun} oyun
+ * @returns {DersDurumu[]}
+ */
+export function dersDurumlari(unite, oyun) {
+  let oncekiKesfedildi = true;
+  return dersler(unite).map((ders) => {
+    const k = dersKaydi(oyun, ders);
+    const durum = { acik: oncekiKesfedildi || k.asama > 0, asama: k.asama, enIyi: k.enIyi };
+    oncekiKesfedildi = k.asama > 0;
+    return durum;
+  });
+}
+
+/**
+ * Ünitenin ders özeti: kaç ders keşfedildi, kaçında ustalaşıldı.
+ * @param {Unite} unite
+ * @param {Oyun} oyun
+ */
+export function uniteDersOzeti(unite, oyun) {
+  const d = dersDurumlari(unite, oyun);
+  return { toplam: d.length, biten: d.filter((x) => x.asama > 0).length, tac: d.filter((x) => x.asama >= ASAMALAR.length).length };
+}
+
+/**
+ * Bitmiş bir aşama turunu kaydeder. Yalnız açık olan aşama ilerletir; geçilmiş bir aşamayı
+ * yeniden oynamak yalnız en iyi oranı günceller.
+ * @param {Oyun} oyun
+ * @param {Ders} ders
+ * @param {number} asama 0 Keşfet, 1 Alıştır, 2 Ustalaş
+ * @param {number} dogru
+ * @param {number} toplam
+ * @returns {{ oyun: Oyun, gecti: boolean, ilkGecis: boolean, bonus: number }}
+ */
+export function dersSonucu(oyun, ders, asama, dogru, toplam) {
+  const oran = toplam > 0 ? dogru / toplam : 0;
+  const k = dersKaydi(oyun, ders);
+  const gecti = oran >= GECME_ORANI;
+  const ilkGecis = gecti && k.asama === asama;
+  const enIyi = k.enIyi.map((v, i) => (i === asama ? Math.max(v, oran) : v));
+  const kayit = { asama: ilkGecis ? asama + 1 : k.asama, enIyi };
+  const bonus = ilkGecis ? ASAMA_PUANI[asama] : 0;
+  return { oyun: { ...oyun, dersler: { ...oyun.dersler, [ders.id]: kayit } }, gecti, ilkGecis, bonus };
+}
+
+/**
+ * "Bunu biliyorum": ünitenin bütün derslerinde Keşfet geçilmiş sayılır. Puan eklenmez.
+ * @param {Oyun} oyun
+ * @param {Unite} unite
+ * @returns {Oyun}
+ */
+export function bunuBiliyorum(oyun, unite) {
+  const yeni = { ...oyun.dersler };
+  for (const ders of dersler(unite)) {
+    const k = dersKaydi(oyun, ders);
+    yeni[ders.id] = { asama: Math.max(1, k.asama), enIyi: k.enIyi };
+  }
+  return { ...oyun, dersler: yeni };
+}
+
+/**
+ * Yolda sıradaki ders: açık ve Keşfet'i henüz geçilmemiş ilk ders. Hepsi keşfedildiyse null.
+ * @param {YolDosyasi} yol
+ * @param {Oyun} oyun
+ * @returns {Ders | null}
+ */
+export function siradakiDers(yol, oyun) {
+  for (const { unite } of tumUniteler(yol)) {
+    const durum = dersDurumlari(unite, oyun);
+    const i = durum.findIndex((d) => d.acik && d.asama === 0);
+    if (i >= 0) return dersler(unite)[i];
+  }
+  return null;
 }

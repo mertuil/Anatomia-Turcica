@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
+  ASAMA_PUANI, bunuBiliyorum, dersBoylari, dersBul, dersDurumlari, dersSonucu, dersler, siradakiDers, uniteDersOzeti,
   GECME_ORANI, HEDEFLER, PUAN, VARSAYILAN_HEDEF, bosOyun, bugunkuDurum, cevapPuani, duzeyEsigi, duzeyHesapla, gunAnahtari,
   gunlukSonucu, gunlukUnite, gunluguKaydet, hedefAyarla, oncekiGun, oyunOku, puanEkle, seriHesapla, siradakiUnite,
   tohumluRastgele, tumUniteler, uniteDurumlari, uniteSonucu, yildiz,
@@ -163,4 +164,80 @@ test('quiz-yolu.json: kimlikler tekil; her bölümde en az bir ünite', () => {
   assert.ok(uniteler.length >= 10);
   assert.equal(new Set(uniteler.map((u) => u.unite.id)).size, uniteler.length);
   assert.equal(new Set(yol.bolumler.map((/** @type {{ id: string }} */ b) => b.id)).size, yol.bolumler.length);
+});
+
+// Dersler (317)
+
+/** @type {import('../site/js/yol.js').Unite} */
+const UNITE12 = { id: 'u', ad: { tr: 'U', en: 'U' }, sahne: 'sistem/iskelet', yapilar: Array.from({ length: 12 }, (_, i) => `y${i}`) };
+const YOL2 = { surum: 1, bolumler: [{ id: 'b', ad: { tr: 'B', en: 'B' }, uniteler: [UNITE12, { ...UNITE12, id: 'v' }] }] };
+
+test('dersBoylari: en az ders, boylar yakın, öndekiler bir fazla', () => {
+  assert.deepEqual(dersBoylari(5), [5]);
+  assert.deepEqual(dersBoylari(7), [7]);
+  assert.deepEqual(dersBoylari(10), [5, 5]);
+  assert.deepEqual(dersBoylari(12), [6, 6]);
+  assert.deepEqual(dersBoylari(13), [7, 6]);
+  assert.deepEqual(dersBoylari(16), [6, 5, 5]);
+  assert.deepEqual(dersBoylari(9), [5, 4]);
+  assert.deepEqual(dersBoylari(0), []);
+});
+
+test('dersler: sıra bozulmaz, kimlikler ünite/n; dersBul kimlikten bulur', () => {
+  const d = dersler(UNITE12);
+  assert.deepEqual(d.map((x) => x.id), ['u/1', 'u/2']);
+  assert.deepEqual(d.flatMap((x) => x.yapilar), UNITE12.yapilar);
+  assert.equal(dersBul(YOL2, 'v/2')?.ders.yapilar[0], 'y6');
+  assert.equal(dersBul(YOL2, 'v/3'), null);
+});
+
+test('dersDurumlari ve dersSonucu: ilk ders açık; Keşfet geçilince sıradaki ders ve Alıştır açılır; puan ilk geçişte', () => {
+  let o = bosOyun();
+  let d = dersDurumlari(UNITE12, o);
+  assert.deepEqual(d.map((x) => x.acik), [true, false]);
+  assert.equal(siradakiDers(YOL2, o)?.id, 'u/1');
+  const [d1] = dersler(UNITE12);
+  let s = dersSonucu(o, d1, 0, 4, 6);
+  assert.equal(s.gecti, false);
+  assert.equal(s.bonus, 0);
+  s = dersSonucu(s.oyun, d1, 0, 5, 6);
+  assert.equal(s.gecti, true);
+  assert.equal(s.ilkGecis, true);
+  assert.equal(s.bonus, ASAMA_PUANI[0]);
+  o = s.oyun;
+  d = dersDurumlari(UNITE12, o);
+  assert.deepEqual(d.map((x) => [x.acik, x.asama]), [[true, 1], [true, 0]]);
+  assert.equal(siradakiDers(YOL2, o)?.id, 'u/2');
+  // Geçilmiş aşama yeniden oynanınca ilerlemez, puan vermez; açılmamış aşama ilerlemez.
+  assert.equal(dersSonucu(o, d1, 0, 6, 6).bonus, 0);
+  assert.equal(dersSonucu(o, d1, 2, 6, 6).oyun.dersler['u/1'].asama, 1);
+  s = dersSonucu(o, d1, 1, 6, 6);
+  assert.equal(s.bonus, ASAMA_PUANI[1]);
+  s = dersSonucu(s.oyun, d1, 2, 6, 6);
+  assert.deepEqual(uniteDersOzeti(UNITE12, s.oyun), { toplam: 2, biten: 1, tac: 1 });
+  assert.deepEqual(s.oyun.dersler['u/1'].enIyi, [5 / 6, 1, 1]);
+});
+
+test('bunuBiliyorum: bütün derslerde Keşfet geçilmiş sayılır, puan eklenmez; eski geçilmiş ünite de öyle sayılır', () => {
+  const o = bunuBiliyorum(bosOyun(), UNITE12);
+  assert.equal(o.toplam, 0);
+  assert.deepEqual(dersDurumlari(UNITE12, o).map((x) => [x.acik, x.asama]), [[true, 1], [true, 1]]);
+  const eski = { ...bosOyun(), uniteler: { u: { enIyi: 0.9, gecti: true } } };
+  assert.deepEqual(uniteDersOzeti(UNITE12, eski), { toplam: 2, biten: 2, tac: 0 });
+});
+
+test('oyunOku: ders kayıtlarını okur, bozuklarını atar', () => {
+  const o = oyunOku({ surum: 1, dersler: { 'u/1': { asama: 2, enIyi: [1, 0.9, 0] }, 'u/2': { asama: 5 }, 'u/3': { asama: 1, enIyi: [2] } } });
+  assert.deepEqual(o.dersler, { 'u/1': { asama: 2, enIyi: [1, 0.9, 0] }, 'u/3': { asama: 1, enIyi: [0, 0, 0] } });
+});
+
+test('yol dosyası: her dersin boyu 4-7; 4 yapılık ders yalnız 8-9 yapılık ünitede', () => {
+  /** @type {import('../site/js/yol.js').YolDosyasi} */
+  const yol = JSON.parse(readFileSync(new URL('../site/veri/quiz-yolu.json', import.meta.url), 'utf8'));
+  for (const { unite } of tumUniteler(yol)) {
+    for (const d of dersler(unite)) {
+      assert.ok(d.yapilar.length >= 4 && d.yapilar.length <= 7, `${d.id}: ${d.yapilar.length}`);
+      if (d.yapilar.length < 5) assert.ok(unite.yapilar.length <= 9, d.id);
+    }
+  }
 });

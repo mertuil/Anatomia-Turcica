@@ -24,7 +24,9 @@
 
 ## Quiz
 
-- EasyAnat'taki derslere bölme (keşfet, alıştır, ustalaş) ve "bunu biliyorum" ile ünite atlama alınmadı; ünitelerimiz tek turdur ve kilit kuralı (187) değişmedi. Değişmesi sahibinin kararıdır (312).
+- Dersler, üç aşama ve "Bunu biliyorum" kuruldu (317); aşamaların kendi soru biçimleri (Keşfet'te tanıtma turu ve tanıma sorusu, Alıştır ve Ustalaş'ta ad yazma, beklenmedik açı) henüz yoktur: üç aşama da "Göster" turudur.
+- EasyAnat'taki sol göstergeler (doğruluk, sayaç, art arda doğru), tam ekran tur, günlük hedef çubuklu sonuç paneli ve "Tekrar edilecekler" listesi henüz yoktur.
+- Rütbe adları (EasyAnat'ta "Med student" gibi) yoktur; bizde düzey numarası vardır (187).
 - Türkiye'deki sınavlara dönük soru biçimleri henüz yoktur.
 
 ## Diğer

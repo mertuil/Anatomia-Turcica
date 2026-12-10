@@ -6,8 +6,9 @@
 /**
  * @typedef {{ yapiId: string, cevap: string | null, dogru: boolean | null, puan?: number }} Soru
  *   cevap: tıklanan yapının kimliği; süresi dolan soruda boş dizgi. puan: cevabın kazandırdığı puan
- * @typedef {{ tur: 'serbest' | 'unite' | 'gunluk', unite?: string, gun?: string, sureli: boolean }} TurKaynagi
- *   serbest: sahnedeki yapılardan; unite: yolun bir ünitesi; gunluk: günün quizi (gun: tarihi)
+ * @typedef {{ tur: 'serbest' | 'unite' | 'gunluk' | 'ders', unite?: string, gun?: string, ders?: string, asama?: number, sureli: boolean }} TurKaynagi
+ *   serbest: sahnedeki yapılardan; unite: yolun bir ünitesi; gunluk: günün quizi (gun: tarihi);
+ *   ders: bir dersin bir aşaması (ders: "<ünite>/<n>", asama: 0 Keşfet, 1 Alıştır, 2 Ustalaş)
  * @typedef {{ surum: 1, dil: string, sorular: Soru[], sira: number, kaynak: TurKaynagi }} Tur
  * @typedef {{ dogru: number, yanlis: number, son: number }} YapiIlerlemesi
  * @typedef {{ zaman: number, dil: string, dogru: number, toplam: number }} TurKaydi
@@ -230,6 +231,9 @@ export function turOku(ham, adaylar) {
 function kaynakOku(k) {
   const sureli = k?.sureli === true;
   if (k?.tur === 'unite' && typeof k.unite === 'string') return { tur: 'unite', unite: k.unite, sureli };
+  if (k?.tur === 'ders' && typeof k.unite === 'string' && typeof k.ders === 'string' && [0, 1, 2].includes(k.asama)) {
+    return { tur: 'ders', unite: k.unite, ders: k.ders, asama: k.asama, sureli };
+  }
   if (k?.tur === 'gunluk' && typeof k.unite === 'string' && typeof k.gun === 'string') return { tur: 'gunluk', unite: k.unite, gun: k.gun, sureli: false };
   return { tur: 'serbest', sureli };
 }
