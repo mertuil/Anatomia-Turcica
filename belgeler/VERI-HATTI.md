@@ -471,6 +471,17 @@ python3 -I veri-hatti/goruntu-hazirla.py $D/hazir mr-beyin-7t veri-hatti/kuralla
 
 `lusebrink-ayir.py` ortalamayı run-01'in ızgarasına bağlar, FreeSurfer etiketlerini dünya koordinatıyla taşır, beynin 5 mm çevresi dışını siler, hacmi eksenlere hizalı ızgaraya yeniden örnekler ve atlas bölgelerini birleştirerek sınıf maskelerini yazar (324. karar). Sonuç: 210 × 265 × 206 voksel, 76 etiket, 52 blok, 4,6 MB.
 
+### Beyin arterleri MRA (TopBrain)
+
+Kaynak: Zenodo 16878417 (opendata.swiss "BY ASK"). Sürüm tek bir 1,96 GB'lık zip dosyasıdır; gerekli dosyalar zipin içindekiler dizininden yerleri bulunarak HTTP aralık istekleriyle tek tek çekilir (`License.txt`, `README.txt`, etiket haritaları, `topcow_mr_008_0000.nii.gz`, `labelsTr_topbrain_mr/topcow_mr_008.nii.gz`); çekilenler `ham/topbrain/` altına konur.
+
+```bash
+python3 -I veri-hatti/topbrain-ayir.py ham/topbrain/topcow_mr_008_0000.nii.gz ham/topbrain/etiket/topcow_mr_008.nii.gz ham/topbrain/hazir
+python3 -I veri-hatti/goruntu-hazirla.py ham/topbrain/hazir mr-beyin-arter-nc veri-hatti/kurallar/goruntu-setleri/mr-beyin-arter-nc.json
+```
+
+Sonuç: 268 × 293 × 184 voksel, 30 etiket, 46 blok, 7,7 MB (327. karar).
+
 ### Gerçek kesitler (Visible Human kadın)
 
 Kaynaklar `veri-hatti/vh-indir.sh` ile `ham/vh-kadin/` altına iner: BoneHub'dan (Hugging Face) kadın BT'si (`02_Female.nii.gz`, Denver Üniversitesi'nin hizalı BT'si) ve 11 kemik segmentasyonu (`*.seg.nrrd`); NLM'den kesit fotoğraflarının PNG kopyası (`nlm-png/`, her dördüncü kesit, bölge klasörleriyle `liste.tsv`).

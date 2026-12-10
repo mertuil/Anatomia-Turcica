@@ -83,7 +83,7 @@
             "ad": { "$ref": "#/$defs/ikiDil" },
             "yazar": { "$ref": "#/$defs/ikiDil" },
             "adres": { "type": "string", "pattern": "^https://" },
-            "lisans": { "enum": ["CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0", "CC BY-NC 4.0", "Kamu malı"] },
+            "lisans": { "enum": ["CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0", "CC BY-NC 4.0", "opendata.swiss BY ASK", "Kamu malı"] },
             "degisiklik": { "$ref": "#/$defs/ikiDil" },
             "not": { "$ref": "#/$defs/ikiDil", "description": "Ek atıflar ve kaynağın istediği teşekkür ya da uyarı" }
           }

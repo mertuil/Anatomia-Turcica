@@ -1,0 +1,908 @@
+{
+ "surum": 1,
+ "lisans": "opendata.swiss BY ASK",
+ "set": {
+  "ad": "mr-beyin-arter-nc",
+  "tur": "MR",
+  "bolge": "beyin",
+  "baslik": {
+   "tr": "Beyin arterleri, MR anjiyografi (TOF)",
+   "en": "Brain arteries, MR angiography (TOF)"
+  },
+  "inceleme": "topcow_mr_008",
+  "boyut": [
+   268,
+   293,
+   184
+  ],
+  "aralik": [
+   0.6,
+   0.6,
+   0.6
+  ],
+  "kodlama": [
+   [
+    0,
+    0
+   ],
+   [
+    255,
+    255
+   ]
+  ],
+  "dosyalar": {
+   "blok": 4,
+   "bloklar": [
+    {
+     "dosya": "mr-beyin-arter-nc/blok-000.u8.gz",
+     "bayt": 35772
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-001.u8.gz",
+     "bayt": 139243
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-002.u8.gz",
+     "bayt": 139442
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-003.u8.gz",
+     "bayt": 137571
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-004.u8.gz",
+     "bayt": 138137
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-005.u8.gz",
+     "bayt": 148151
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-006.u8.gz",
+     "bayt": 181570
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-007.u8.gz",
+     "bayt": 179936
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-008.u8.gz",
+     "bayt": 177263
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-009.u8.gz",
+     "bayt": 180667
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-010.u8.gz",
+     "bayt": 189973
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-011.u8.gz",
+     "bayt": 189718
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-012.u8.gz",
+     "bayt": 188924
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-013.u8.gz",
+     "bayt": 188978
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-014.u8.gz",
+     "bayt": 186082
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-015.u8.gz",
+     "bayt": 181058
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-016.u8.gz",
+     "bayt": 179720
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-017.u8.gz",
+     "bayt": 184953
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-018.u8.gz",
+     "bayt": 193036
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-019.u8.gz",
+     "bayt": 191082
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-020.u8.gz",
+     "bayt": 189513
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-021.u8.gz",
+     "bayt": 188176
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-022.u8.gz",
+     "bayt": 188128
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-023.u8.gz",
+     "bayt": 187154
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-024.u8.gz",
+     "bayt": 183902
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-025.u8.gz",
+     "bayt": 183902
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-026.u8.gz",
+     "bayt": 188611
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-027.u8.gz",
+     "bayt": 187230
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-028.u8.gz",
+     "bayt": 184465
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-029.u8.gz",
+     "bayt": 181297
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-030.u8.gz",
+     "bayt": 177921
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-031.u8.gz",
+     "bayt": 176143
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-032.u8.gz",
+     "bayt": 175286
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-033.u8.gz",
+     "bayt": 175603
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-034.u8.gz",
+     "bayt": 180842
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-035.u8.gz",
+     "bayt": 180605
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-036.u8.gz",
+     "bayt": 180281
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-037.u8.gz",
+     "bayt": 179737
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-038.u8.gz",
+     "bayt": 179349
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-039.u8.gz",
+     "bayt": 180959
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-040.u8.gz",
+     "bayt": 148632
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-041.u8.gz",
+     "bayt": 141880
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-042.u8.gz",
+     "bayt": 144368
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-043.u8.gz",
+     "bayt": 145165
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-044.u8.gz",
+     "bayt": 144048
+    },
+    {
+     "dosya": "mr-beyin-arter-nc/blok-045.u8.gz",
+     "bayt": 36583
+    }
+   ]
+  },
+  "kaynak": {
+   "ad": {
+    "tr": "TopBrain Challenge Data Release (TopBrain 2025), inceleme topcow_mr_008",
+    "en": "TopBrain Challenge Data Release (TopBrain 2025), study topcow_mr_008"
+   },
+   "yazar": {
+    "tr": "TopBrain Challenge Organizers; veri sahibi Zürih Üniversite Hastanesi Nöroloji Bölümü (USZ)",
+    "en": "TopBrain Challenge Organizers; data owner University Hospital of Zurich, Department of Neurology (USZ)"
+   },
+   "adres": "https://doi.org/10.5281/zenodo.16878417",
+   "lisans": "opendata.swiss BY ASK",
+   "degisiklik": {
+    "tr": "Görüntü ve etiketler hasta eksenlerine hizalanarak (yaklaşık 8 derece) 0,6 mm'lik ızgaraya yeniden örneklendi; yüzün derisi ve deri altı (başın ön kısmında yüzeyden 12 mm) silindi; görüntü 8 bite kodlandı; sınıflar bu platformun yapı kayıtlarına eşlendi.",
+    "en": "The image and labels were resampled to a 0.6 mm grid aligned with the patient axes (about 8 degrees); the skin and subcutaneous tissue of the face (12 mm from the surface at the front of the head) were erased; the image was encoded to 8 bits; the classes were mapped to this platform's structure records."
+   },
+   "not": {
+    "tr": "Yalnız ticari olmayan kullanım: veri açık kullanımdadır, kaynak gösterilmelidir, ticari kullanım veri sahibinin iznine bağlıdır. Etiketler yarışma için elle yapılmıştır; arterlerin parçaları (M1, M2, A1-A2 gibi) bu platformda arterin bütününe ya da TA2'deki dalına eşlendi. Atıflar: Yang K ve ark. TopBrain segmentation challenge for whole brain vessel anatomy. medRxiv 2026 (https://www.medrxiv.org/content/10.64898/2026.05.28.26354312v1); Yang K ve ark. The TopCoW Challenge: Topology-Aware Circle of Willis Segmentation for CT and MR Angiography. arXiv:2312.17670.",
+    "en": "Non-commercial use only: the data are open for use, the source must be given, and commercial use requires the data owner's permission. The labels were drawn by hand for the challenge; the artery segments (M1, M2, A1-A2 and so on) were mapped on this platform to the whole artery or to its TA2 branch. Citations: Yang K et al. TopBrain segmentation challenge for whole brain vessel anatomy. medRxiv 2026 (https://www.medrxiv.org/content/10.64898/2026.05.28.26354312v1); Yang K et al. The TopCoW Challenge: Topology-Aware Circle of Willis Segmentation for CT and MR Angiography. arXiv:2312.17670."
+   }
+  },
+  "etiketler": [
+   {
+    "no": 1,
+    "sinif": "anterior_cerebral_artery_left",
+    "yapi": "arteria_anterior_cerebri",
+    "kategori": "arter",
+    "renk": "#59a14f",
+    "merkez": [
+     149,
+     89,
+     82
+    ],
+    "kutu": [
+     142,
+     73,
+     58,
+     165,
+     107,
+     92
+    ],
+    "taraf": "sol",
+    "voksel": 823
+   },
+   {
+    "no": 2,
+    "sinif": "anterior_cerebral_artery_right",
+    "yapi": "arteria_anterior_cerebri",
+    "kategori": "arter",
+    "renk": "#59a14f",
+    "merkez": [
+     141,
+     85,
+     74
+    ],
+    "kutu": [
+     117,
+     57,
+     25,
+     151,
+     102,
+     89
+    ],
+    "taraf": "sag",
+    "voksel": 1451
+   },
+   {
+    "no": 3,
+    "sinif": "anterior_communicating_artery",
+    "yapi": "arteria_communicans_anterior",
+    "kategori": "arter",
+    "renk": "#8cd17d",
+    "merkez": [
+     144,
+     94,
+     89
+    ],
+    "kutu": [
+     142,
+     92,
+     86,
+     147,
+     96,
+     91
+    ],
+    "voksel": 61
+   },
+   {
+    "no": 4,
+    "sinif": "anterior_inferior_cerebellar_artery_right",
+    "yapi": "arteria_inferior_anterior_cerebelli",
+    "kategori": "arter",
+    "renk": "#c9a27e",
+    "merkez": [
+     128,
+     136,
+     130
+    ],
+    "kutu": [
+     109,
+     128,
+     120,
+     132,
+     149,
+     136
+    ],
+    "taraf": "sag",
+    "voksel": 96
+   },
+   {
+    "no": 5,
+    "sinif": "basilar_artery",
+    "yapi": "arteria_basilaris",
+    "kategori": "arter",
+    "renk": "#b07aa1",
+    "merkez": [
+     140,
+     126,
+     116
+    ],
+    "kutu": [
+     126,
+     121,
+     89,
+     147,
+     134,
+     133
+    ],
+    "voksel": 1744
+   },
+   {
+    "no": 6,
+    "sinif": "external_carotid_artery_right",
+    "yapi": "carotis_externa",
+    "kategori": "arter",
+    "renk": "#ff9da7",
+    "merkez": [
+     57,
+     114,
+     178
+    ],
+    "kutu": [
+     52,
+     110,
+     174,
+     61,
+     119,
+     180
+    ],
+    "taraf": "sag",
+    "yaklasik": true,
+    "voksel": 263
+   },
+   {
+    "no": 7,
+    "sinif": "internal_carotid_artery_cranial_left",
+    "yapi": "carotis_interna",
+    "kategori": "arter",
+    "renk": "#e0302e",
+    "merkez": [
+     169,
+     118,
+     132
+    ],
+    "kutu": [
+     153,
+     93,
+     83,
+     199,
+     145,
+     180
+    ],
+    "taraf": "sol",
+    "yaklasik": true,
+    "voksel": 11273
+   },
+   {
+    "no": 8,
+    "sinif": "internal_carotid_artery_cranial_right",
+    "yapi": "carotis_interna",
+    "kategori": "arter",
+    "renk": "#e0302e",
+    "merkez": [
+     114,
+     111,
+     130
+    ],
+    "kutu": [
+     79,
+     86,
+     82,
+     135,
+     131,
+     180
+    ],
+    "taraf": "sag",
+    "yaklasik": true,
+    "voksel": 11662
+   },
+   {
+    "no": 9,
+    "sinif": "maxillary_artery_left",
+    "yapi": "arteria_maxillaris",
+    "kategori": "arter",
+    "renk": "#bab0ac",
+    "merkez": [
+     212,
+     124,
+     175
+    ],
+    "kutu": [
+     205,
+     113,
+     169,
+     218,
+     135,
+     180
+    ],
+    "taraf": "sol",
+    "voksel": 561
+   },
+   {
+    "no": 10,
+    "sinif": "maxillary_artery_right",
+    "yapi": "arteria_maxillaris",
+    "kategori": "arter",
+    "renk": "#bab0ac",
+    "merkez": [
+     68,
+     102,
+     170
+    ],
+    "kutu": [
+     59,
+     98,
+     166,
+     83,
+     113,
+     177
+    ],
+    "taraf": "sag",
+    "voksel": 524
+   },
+   {
+    "no": 11,
+    "sinif": "mca_m2_left",
+    "yapi": "rami_insulares_arteriae_mediae_cerebri",
+    "kategori": "arter",
+    "renk": "#f5b971",
+    "merkez": [
+     207,
+     119,
+     64
+    ],
+    "kutu": [
+     185,
+     83,
+     41,
+     221,
+     169,
+     92
+    ],
+    "taraf": "sol",
+    "voksel": 3827
+   },
+   {
+    "no": 12,
+    "sinif": "mca_m2_right",
+    "yapi": "rami_insulares_arteriae_mediae_cerebri",
+    "kategori": "arter",
+    "renk": "#f5b971",
+    "merkez": [
+     75,
+     91,
+     66
+    ],
+    "kutu": [
+     60,
+     61,
+     36,
+     98,
+     140,
+     101
+    ],
+    "taraf": "sag",
+    "voksel": 3278
+   },
+   {
+    "no": 13,
+    "sinif": "middle_cerebral_artery_left",
+    "yapi": "arteria_media_cerebri",
+    "kategori": "arter",
+    "renk": "#f28e2b",
+    "merkez": [
+     203,
+     107,
+     69
+    ],
+    "kutu": [
+     169,
+     83,
+     41,
+     235,
+     174,
+     99
+    ],
+    "taraf": "sol",
+    "voksel": 2749
+   },
+   {
+    "no": 14,
+    "sinif": "middle_cerebral_artery_right",
+    "yapi": "arteria_media_cerebri",
+    "kategori": "arter",
+    "renk": "#f28e2b",
+    "merkez": [
+     80,
+     94,
+     68
+    ],
+    "kutu": [
+     35,
+     60,
+     37,
+     115,
+     143,
+     97
+    ],
+    "taraf": "sag",
+    "voksel": 2359
+   },
+   {
+    "no": 15,
+    "sinif": "middle_meningeal_artery_left",
+    "yapi": "arteria_meningea_media",
+    "kategori": "arter",
+    "renk": "#76b7b2",
+    "merkez": [
+     210,
+     117,
+     128
+    ],
+    "kutu": [
+     191,
+     71,
+     41,
+     245,
+     134,
+     177
+    ],
+    "taraf": "sol",
+    "voksel": 1278
+   },
+   {
+    "no": 16,
+    "sinif": "middle_meningeal_artery_right",
+    "yapi": "arteria_meningea_media",
+    "kategori": "arter",
+    "renk": "#76b7b2",
+    "merkez": [
+     72,
+     93,
+     118
+    ],
+    "kutu": [
+     25,
+     50,
+     45,
+     93,
+     119,
+     165
+    ],
+    "taraf": "sag",
+    "voksel": 982
+   },
+   {
+    "no": 17,
+    "sinif": "ophthalmic_artery_left",
+    "yapi": "arteria_ophthalmica",
+    "kategori": "arter",
+    "renk": "#edc948",
+    "merkez": [
+     159,
+     94,
+     99
+    ],
+    "kutu": [
+     156,
+     91,
+     97,
+     164,
+     97,
+     102
+    ],
+    "taraf": "sol",
+    "voksel": 87
+   },
+   {
+    "no": 18,
+    "sinif": "ophthalmic_artery_right",
+    "yapi": "arteria_ophthalmica",
+    "kategori": "arter",
+    "renk": "#edc948",
+    "merkez": [
+     125,
+     80,
+     101
+    ],
+    "kutu": [
+     117,
+     60,
+     97,
+     133,
+     91,
+     104
+    ],
+    "taraf": "sag",
+    "voksel": 161
+   },
+   {
+    "no": 19,
+    "sinif": "posterior_cerebral_artery_left",
+    "yapi": "arteria_posterior_cerebri",
+    "kategori": "arter",
+    "renk": "#4e79a7",
+    "merkez": [
+     157,
+     147,
+     86
+    ],
+    "kutu": [
+     141,
+     115,
+     70,
+     174,
+     199,
+     97
+    ],
+    "taraf": "sol",
+    "voksel": 1593
+   },
+   {
+    "no": 20,
+    "sinif": "posterior_cerebral_artery_right",
+    "yapi": "arteria_posterior_cerebri",
+    "kategori": "arter",
+    "renk": "#4e79a7",
+    "merkez": [
+     114,
+     129,
+     89
+    ],
+    "kutu": [
+     98,
+     117,
+     69,
+     142,
+     176,
+     97
+    ],
+    "taraf": "sag",
+    "voksel": 904
+   },
+   {
+    "no": 21,
+    "sinif": "posterior_communicating_artery_left",
+    "yapi": "arteria_communicans_posterior",
+    "kategori": "arter",
+    "renk": "#a0cbe8",
+    "merkez": [
+     149,
+     116,
+     96
+    ],
+    "kutu": [
+     146,
+     111,
+     90,
+     157,
+     121,
+     99
+    ],
+    "taraf": "sol",
+    "voksel": 149
+   },
+   {
+    "no": 22,
+    "sinif": "posterior_communicating_artery_right",
+    "yapi": "arteria_communicans_posterior",
+    "kategori": "arter",
+    "renk": "#a0cbe8",
+    "merkez": [
+     127,
+     113,
+     97
+    ],
+    "kutu": [
+     122,
+     105,
+     92,
+     134,
+     120,
+     100
+    ],
+    "taraf": "sag",
+    "voksel": 186
+   },
+   {
+    "no": 23,
+    "sinif": "posterior_inferior_cerebellar_artery_left",
+    "yapi": "arteria_inferior_posterior_cerebelli",
+    "kategori": "arter",
+    "renk": "#e6c79c",
+    "merkez": [
+     148,
+     168,
+     144
+    ],
+    "kutu": [
+     133,
+     152,
+     127,
+     158,
+     198,
+     157
+    ],
+    "taraf": "sol",
+    "voksel": 760
+   },
+   {
+    "no": 24,
+    "sinif": "posterior_inferior_cerebellar_artery_right",
+    "yapi": "arteria_inferior_posterior_cerebelli",
+    "kategori": "arter",
+    "renk": "#e6c79c",
+    "merkez": [
+     117,
+     170,
+     159
+    ],
+    "kutu": [
+     107,
+     151,
+     131,
+     132,
+     183,
+     179
+    ],
+    "taraf": "sag",
+    "voksel": 743
+   },
+   {
+    "no": 25,
+    "sinif": "superficial_temporal_artery_left",
+    "yapi": "arteria_temporalis_superficialis",
+    "kategori": "arter",
+    "renk": "#e15759",
+    "merkez": [
+     243,
+     131,
+     146
+    ],
+    "kutu": [
+     213,
+     89,
+     3,
+     259,
+     139,
+     180
+    ],
+    "taraf": "sol",
+    "voksel": 1400
+   },
+   {
+    "no": 26,
+    "sinif": "superficial_temporal_artery_right",
+    "yapi": "arteria_temporalis_superficialis",
+    "kategori": "arter",
+    "renk": "#e15759",
+    "merkez": [
+     40,
+     99,
+     148
+    ],
+    "kutu": [
+     20,
+     89,
+     129,
+     58,
+     118,
+     175
+    ],
+    "taraf": "sag",
+    "voksel": 910
+   },
+   {
+    "no": 27,
+    "sinif": "superior_cerebellar_artery_left",
+    "yapi": "arteria_superior_cerebelli",
+    "kategori": "arter",
+    "renk": "#9c755f",
+    "merkez": [
+     156,
+     125,
+     100
+    ],
+    "kutu": [
+     147,
+     122,
+     91,
+     165,
+     149,
+     116
+    ],
+    "taraf": "sol",
+    "voksel": 204
+   },
+   {
+    "no": 28,
+    "sinif": "superior_cerebellar_artery_right",
+    "yapi": "arteria_superior_cerebelli",
+    "kategori": "arter",
+    "renk": "#9c755f",
+    "merkez": [
+     131,
+     125,
+     101
+    ],
+    "kutu": [
+     113,
+     122,
+     94,
+     141,
+     130,
+     109
+    ],
+    "taraf": "sag",
+    "voksel": 262
+   },
+   {
+    "no": 29,
+    "sinif": "vertebral_artery_left",
+    "yapi": "arteria_vertebralis",
+    "kategori": "arter",
+    "renk": "#d4a6c8",
+    "merkez": [
+     145,
+     154,
+     156
+    ],
+    "kutu": [
+     128,
+     129,
+     133,
+     156,
+     173,
+     180
+    ],
+    "taraf": "sol",
+    "yaklasik": true,
+    "voksel": 2165
+   },
+   {
+    "no": 30,
+    "sinif": "vertebral_artery_right",
+    "yapi": "arteria_vertebralis",
+    "kategori": "arter",
+    "renk": "#d4a6c8",
+    "merkez": [
+     119,
+     151,
+     154
+    ],
+    "kutu": [
+     107,
+     129,
+     130,
+     127,
+     165,
+     180
+    ],
+    "taraf": "sag",
+    "yaklasik": true,
+    "voksel": 1111
+   }
+  ]
+ }
+}

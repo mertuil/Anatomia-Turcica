@@ -37,6 +37,8 @@ const ATIF_KOD = 'Anatomia Turcica, Mert Ocak, CC BY-SA 4.0';
 const ADRES_CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const ATIF_STS_TOOTH = 'Wang Y, Ye F, Chen Y, Wang C, Wu C, Xu F, Ma Z, Liu Y, Zhang Y, Cao M, Chen X. A multi-modal dental dataset for semi-supervised deep learning image segmentation. Scientific Data 2025;12:117. doi:10.1038/s41597-024-04306-9. Dataset: STS-Tooth, doi:10.5281/zenodo.10597292. CC BY 4.0';
 const ATIF_OPENEAR = 'Sieber D, Erfurt P, John S, Ribeiro dos Santos G, Schurzig D, Sørensen MS, Lenarz T. The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing. Scientific Data 2019;6:180297. doi:10.1038/sdata.2018.297. Dataset: doi:10.5281/zenodo.1473724. CC BY 4.0';
+const ATIF_TOPBRAIN = 'Yang K, Shi P, Huang H, Musio F, Baazaoui H, Aydin OU, Hilbert A et al. TopBrain segmentation challenge for whole brain vessel anatomy. medRxiv 2026. Dataset: TopBrain Challenge Data Release, TopBrain Challenge Organizers, doi:10.5281/zenodo.16878417';
+const ATIF_TOPCOW = 'Yang K, Musio F, Ma Y, Juchler N, Paetzold JC, Al-Maskari R et al. The TopCoW Challenge: Topology-Aware Circle of Willis Segmentation for CT and MR Angiography. arXiv:2312.17670';
 const ATIF_VH_NLM = 'The Visible Human Project, female cryosection images. Courtesy of the U.S. National Library of Medicine.';
 const ATIF_VH_DU = 'Andreassen TE, Hume DR, Hamilton LD et al. Three dimensional lower extremity musculoskeletal geometry of the Visible Human female and male. Scientific Data 2023;10:34. doi:10.1038/s41597-022-01905-2. Dataset: Digital Commons @ University of Denver, doi:10.56902/COB.vh.2022.1. CC BY 4.0';
 const ATIF_BONEHUB = 'Alavi SH, Asseln M. Visible-Human-3d-Models. Hugging Face, 2026. doi:10.57967/hf/10464. CC BY 4.0';
@@ -91,6 +93,7 @@ const METIN = {
     giris: 'Anatomia Turcica, lisansları farklı parçalardan oluşur. Platformun kendi içeriği korunur, kodu CC BY-SA 4.0 ile paylaşılır; başka kaynaklardan türetilen dosyalar o kaynakların lisansını taşır.',
     modelBaslik: '3B modeller',
     goruntuBaslik: 'Görüntüleme',
+    goruntuArter: 'Beyin arterleri MR anjiyografi seti TopBrain 2025 veri setinden tek bir incelemedir (topcow_mr_008); veri sahibi Zürih Üniversite Hastanesi Nöroloji Bölümü\'dür. Kullanım koşulları (opendata.swiss, "BY ASK") ticari olmayan kullanıma izin verir, ticari kullanımı veri sahibinin iznine bağlar; bu yüzden dosyaları ayrı bir klasörde (goruntuleme/mr-beyin-arter-nc/) durur ve yalnız ticari olmayan kullanım içindir. Yüzün derisi silindi. Etiketler yarışma için elle çizilmiştir; arter parçaları bu platformda arterin bütününe ya da TA2\'deki dalına eşlendi. İstenen atıflar:',
     goruntuKesit: 'Gerçek kesitler ABD Ulusal Tıp Kütüphanesi\'nin Visible Human Project verisindeki kadın kadavranın kesit fotoğraflarıdır. NLM bu sitenin içeriğini onaylamış ya da desteklemiş değildir. Fotoğrafların üstüne binen BT\'yi fotoğraflara Denver Üniversitesi hizaladı; kemik etiketleri BoneHub\'ın aynı BT üzerindeki segmentasyonundandır (ikisi de CC BY 4.0). Fotoğraflar bu platformda BT\'ye ayrıca oturtuldu; hiza yaklaşıktır ve etiketler anatomik olarak ayrıca doğrulanmadı.',
     goruntuBeyin: 'Beyin MR seti (7 tesla) Lüsebrink ve arkadaşlarının tek bir gönüllüden elde ettiği veri setinden dört T1 çekiminin ortalamasıdır; lisansı CC0\'dır. Beynin çevresi dışındaki her şey (yüz, kulaklar, saçlı deri) silindi. Etiketler kaynağın yayımladığı FreeSurfer çıktısındandır; otomatik üretilmiştir, anatomik olarak doğrulanmamıştır. Veri setinin istediği atıf:',
     goruntuKulak: 'Temporal kemik ve kulak BT seti OpenEar veri setinden kadavradan çıkarılmış bir sağ temporal kemiğin (örnek ZETA) konik ışınlı BT görüntüsüdür. Görüntü yer işaretlerine göre yaklaşık anatomik eksenlere döndürüldü; değerleri gerçek HU değildir. Etiketler kaynağın elle yaptığı segmentasyondandır. İstenen atıf:',
@@ -158,6 +161,7 @@ const METIN = {
     giris: 'Anatomia Turcica is made of parts under different licences. The platform\'s own content is protected and its code is shared under CC BY-SA 4.0; files derived from other sources carry the licences of those sources.',
     modelBaslik: '3D models',
     goruntuBaslik: 'Imaging',
+    goruntuArter: 'The brain arteries MR angiography set is a single study from the TopBrain 2025 dataset (topcow_mr_008); the data owner is the University Hospital of Zurich, Department of Neurology. Its terms of use (opendata.swiss, "BY ASK") allow non-commercial use and make commercial use subject to the data owner\'s permission; its files therefore sit in a separate folder (goruntuleme/mr-beyin-arter-nc/) and are for non-commercial use only. The skin of the face was erased. The labels were drawn by hand for the challenge; on this platform the artery segments were mapped to the whole artery or to its TA2 branch. Citations requested:',
     goruntuKesit: 'The cryosections are photographs of the female cadaver in the U.S. National Library of Medicine\'s Visible Human Project. NLM has not approved or endorsed the content of this site. The CT laid over the photographs was aligned to them by the University of Denver; the bone labels come from BoneHub\'s segmentation of the same CT (both CC BY 4.0). On this platform the photographs were additionally fitted to the CT; the fit is approximate and the labels were not separately verified anatomically.',
     goruntuBeyin: 'The brain MRI set (7 tesla) is the average of four T1 scans from Lüsebrink and colleagues\' single-volunteer dataset; its licence is CC0. Everything outside the surroundings of the brain (face, ears, scalp) was erased. The labels come from the FreeSurfer output published by the source; they were produced automatically and are not anatomically verified. Citation requested by the dataset:',
     goruntuKulak: 'The temporal bone and ear CT set is a cone-beam CT image of an excised right temporal bone (specimen ZETA) from the OpenEar dataset. The image was rotated to approximate anatomical axes using landmarks; its values are not true HU. The labels come from the source\'s manual segmentation. Required citation:',
@@ -282,6 +286,9 @@ export function kaynaklarSayfasi(dil, t) {
     el('p', {}, m.goruntuDiz[0], kod(m.goruntuDiz[1]), m.goruntuDiz[2], bag(ADRES_CC_BY_NC, 'CC BY-NC 4.0'), m.goruntuDiz[3]),
     atif(ATIF_OAIZIB_CM),
     atif(ATIF_OAI_ZIB),
+    el('p', {}, m.goruntuArter),
+    atif(ATIF_TOPBRAIN),
+    atif(ATIF_TOPCOW),
 
     el('h2', {}, m.atlasBaslik),
     el('p', {}, m.atlas[0], kod(m.atlas[1]), m.atlas[2], bag(ADRES_CC_BY_SA, 'CC BY-SA 4.0'), m.atlas[3]),

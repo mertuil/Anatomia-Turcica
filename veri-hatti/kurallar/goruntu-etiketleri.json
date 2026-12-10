@@ -1,5 +1,5 @@
 {
-  "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin, OAIZIB-CM'nin ve STS-Tooth için TotalSegmentator'ın açık craniofacial_structures ve teeth görevlerinin (veri-hatti/sts-ayir.py adlarıyla) OpenEar segmentasyonunun (veri-hatti/openear-ayir.py adlarıyla) Lüsebrink 7T verisinin FreeSurfer etiketlerinin (veri-hatti/lusebrink-ayir.py adlarıyla) ve BoneHub'ın Visible Human kadın kemik segmentasyonunun (veri-hatti/vh-kesit-hazirla.py adlarıyla) sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için).",
+  "aciklama": "TotalSegmentator BT (v2.0.1) ve MR (v3.0.0) veri setlerinin, OAIZIB-CM'nin ve STS-Tooth için TotalSegmentator'ın açık craniofacial_structures ve teeth görevlerinin (veri-hatti/sts-ayir.py adlarıyla) OpenEar segmentasyonunun (veri-hatti/openear-ayir.py adlarıyla) Lüsebrink 7T verisinin FreeSurfer etiketlerinin (veri-hatti/lusebrink-ayir.py adlarıyla) BoneHub'ın Visible Human kadın kemik segmentasyonunun (veri-hatti/vh-kesit-hazirla.py adlarıyla) ve TopBrain'in beyin arteri etiketlerinin (veri-hatti/topbrain-ayir.py adlarıyla) sınıflarının bu platformdaki yapı kayıtlarına (site/veri/yapilar.json) eşlemesi. Görüntüleme hattı (veri-hatti/goruntu-hazirla.py) kullanır. 'yaklasik' işaretli eşlemelerde sınıf, kayıttan biraz farklı bir bölgeyi kapsar; not alanı farkı söyler. 'ekYapilar' etiketin kapsadığı öbür yapılardır; etiketin adı bunlarla birlikte yazılır. 'sorulmaz' işaretli etiketler (tek tek omurlar ve kaburgalar) görüntüleme quizinde ne soru ne seçenek olur; yaklaşık etiketler soru olmaz. Sınıf adının sonundaki _left/_right taraf olarak alınır. 'yer' etiketin üzerinde durduğu yapıdır, 'kesim' medial ya da lateral bölümüdür; ad bunlarla birlikte yazılır (eklem kıkırdağı gibi TA2'de bölgeye özgü terimi olmayan yapılar için).",
   "kategoriler": {
     "kemik": "#e8dcc0",
     "kikirdak": "#b9d7e8",
@@ -837,10 +837,108 @@
         "os_coccygis"
       ],
       "not": "BoneHub'ın SACRUM etiketi os coccygis'i de içerir."
+    },
+    "basilar_artery": {
+      "yapi": "arteria_basilaris",
+      "kategori": "arter",
+      "renk": "#b07aa1"
+    },
+    "mca_m2": {
+      "yapi": "rami_insulares_arteriae_mediae_cerebri",
+      "kategori": "arter",
+      "not": "TopBrain sınıfı M2; TA2'de Rami insulares arteriae mediae cerebri (M2).",
+      "renk": "#f5b971"
+    },
+    "posterior_communicating_artery": {
+      "yapi": "arteria_communicans_posterior",
+      "kategori": "arter",
+      "renk": "#a0cbe8"
+    },
+    "anterior_communicating_artery": {
+      "yapi": "arteria_communicans_anterior",
+      "kategori": "arter",
+      "renk": "#8cd17d"
+    },
+    "vertebral_artery": {
+      "yapi": "arteria_vertebralis",
+      "kategori": "arter",
+      "yaklasik": true,
+      "not": "TopBrain sınıfı A. vertebralis'in yalnız çekim alanına giren kafa içi ve atlas düzeyindeki parçasıdır.",
+      "renk": "#d4a6c8"
+    },
+    "superior_cerebellar_artery": {
+      "yapi": "arteria_superior_cerebelli",
+      "kategori": "arter",
+      "renk": "#9c755f"
+    },
+    "anterior_inferior_cerebellar_artery": {
+      "yapi": "arteria_inferior_anterior_cerebelli",
+      "kategori": "arter",
+      "renk": "#c9a27e"
+    },
+    "posterior_inferior_cerebellar_artery": {
+      "yapi": "arteria_inferior_posterior_cerebelli",
+      "kategori": "arter",
+      "renk": "#e6c79c"
+    },
+    "ophthalmic_artery": {
+      "yapi": "arteria_ophthalmica",
+      "kategori": "arter",
+      "renk": "#edc948"
+    },
+    "external_carotid_artery": {
+      "yapi": "carotis_externa",
+      "kategori": "arter",
+      "yaklasik": true,
+      "not": "TopBrain sınıfı yalnız çekim alanına giren üst parçadır.",
+      "renk": "#ff9da7"
+    },
+    "superficial_temporal_artery": {
+      "yapi": "arteria_temporalis_superficialis",
+      "kategori": "arter",
+      "renk": "#e15759"
+    },
+    "maxillary_artery": {
+      "yapi": "arteria_maxillaris",
+      "kategori": "arter",
+      "renk": "#bab0ac"
+    },
+    "middle_meningeal_artery": {
+      "yapi": "arteria_meningea_media",
+      "kategori": "arter",
+      "renk": "#76b7b2"
+    },
+    "internal_carotid_artery_cranial": {
+      "yapi": "carotis_interna",
+      "kategori": "arter",
+      "yaklasik": true,
+      "not": "TopBrain sınıfı: A. carotis interna'nın çekim alanına giren petröz, kavernöz ve beyin içi parçaları.",
+      "renk": "#e0302e"
+    },
+    "posterior_cerebral_artery": {
+      "yapi": "arteria_posterior_cerebri",
+      "kategori": "arter",
+      "not": "TopBrain sınıfları P1-P2 ve P3-P4 birleştirildi.",
+      "renk": "#4e79a7"
+    },
+    "middle_cerebral_artery": {
+      "yapi": "arteria_media_cerebri",
+      "kategori": "arter",
+      "not": "TopBrain sınıfları M1 ve M3 birleştirildi; M2 (Rami insulares) ayrı etikettir.",
+      "renk": "#f28e2b"
+    },
+    "anterior_cerebral_artery": {
+      "yapi": "arteria_anterior_cerebri",
+      "kategori": "arter",
+      "not": "TopBrain sınıfları A1-A2 ve A3 birleştirildi.",
+      "renk": "#59a14f"
     }
   },
   "alinmayan": {
     "kidney_cyst": "Patoloji sınıfı; anatomi etiketi değil.",
-    "atrial_appendage_left": "Bu platformda kaydı yok."
+    "atrial_appendage_left": "Bu platformda kaydı yok.",
+    "third_a2": "TopBrain sınıfı (üçüncü A2, a. callosa mediana); bu platformda kaydı yok.",
+    "third_a3": "TopBrain sınıfı (üçüncü A3); bu platformda kaydı yok.",
+    "anterior_choroidal_artery": "A. choroidea anterior'un bu platformda kaydı yok."
   }
 }

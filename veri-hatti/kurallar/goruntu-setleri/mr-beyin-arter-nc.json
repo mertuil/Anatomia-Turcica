@@ -1,0 +1,30 @@
+{
+ "tur": "MR",
+ "bolge": "beyin",
+ "baslik": {
+  "tr": "Beyin arterleri, MR anjiyografi (TOF)",
+  "en": "Brain arteries, MR angiography (TOF)"
+ },
+ "inceleme": "topcow_mr_008",
+ "ayriKayit": true,
+ "kaynak": {
+  "ad": {
+   "tr": "TopBrain Challenge Data Release (TopBrain 2025), inceleme topcow_mr_008",
+   "en": "TopBrain Challenge Data Release (TopBrain 2025), study topcow_mr_008"
+  },
+  "yazar": {
+   "tr": "TopBrain Challenge Organizers; veri sahibi Zürih Üniversite Hastanesi Nöroloji Bölümü (USZ)",
+   "en": "TopBrain Challenge Organizers; data owner University Hospital of Zurich, Department of Neurology (USZ)"
+  },
+  "adres": "https://doi.org/10.5281/zenodo.16878417",
+  "lisans": "opendata.swiss BY ASK",
+  "degisiklik": {
+   "tr": "Görüntü ve etiketler hasta eksenlerine hizalanarak (yaklaşık 8 derece) 0,6 mm'lik ızgaraya yeniden örneklendi; yüzün derisi ve deri altı (başın ön kısmında yüzeyden 12 mm) silindi; görüntü 8 bite kodlandı; sınıflar bu platformun yapı kayıtlarına eşlendi.",
+   "en": "The image and labels were resampled to a 0.6 mm grid aligned with the patient axes (about 8 degrees); the skin and subcutaneous tissue of the face (12 mm from the surface at the front of the head) were erased; the image was encoded to 8 bits; the classes were mapped to this platform's structure records."
+  },
+  "not": {
+   "tr": "Yalnız ticari olmayan kullanım: veri açık kullanımdadır, kaynak gösterilmelidir, ticari kullanım veri sahibinin iznine bağlıdır. Etiketler yarışma için elle yapılmıştır; arterlerin parçaları (M1, M2, A1-A2 gibi) bu platformda arterin bütününe ya da TA2'deki dalına eşlendi. Atıflar: Yang K ve ark. TopBrain segmentation challenge for whole brain vessel anatomy. medRxiv 2026 (https://www.medrxiv.org/content/10.64898/2026.05.28.26354312v1); Yang K ve ark. The TopCoW Challenge: Topology-Aware Circle of Willis Segmentation for CT and MR Angiography. arXiv:2312.17670.",
+   "en": "Non-commercial use only: the data are open for use, the source must be given, and commercial use requires the data owner's permission. The labels were drawn by hand for the challenge; the artery segments (M1, M2, A1-A2 and so on) were mapped on this platform to the whole artery or to its TA2 branch. Citations: Yang K et al. TopBrain segmentation challenge for whole brain vessel anatomy. medRxiv 2026 (https://www.medrxiv.org/content/10.64898/2026.05.28.26354312v1); Yang K et al. The TopCoW Challenge: Topology-Aware Circle of Willis Segmentation for CT and MR Angiography. arXiv:2312.17670."
+  }
+ }
+}
