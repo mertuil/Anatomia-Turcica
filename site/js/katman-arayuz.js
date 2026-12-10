@@ -1,7 +1,9 @@
 // @ts-check
-// Katman paneli: sistemleri ve alt katmanlarını açıp kapatan, sistemin saydamlığını
-// ayarlayan panel. Kurallar katman.js içindedir; burada yalnız ekran vardır. Durumu
-// ana modül tutar; panel her değişiklikte olay bildirir ve yeniden çizilir.
+// Katman listesi: sistemleri ve alt katmanlarını açıp kapatan, sistemin saydamlığını ayarlayan
+// liste. Sistemler panelinin "Katmanlar" bölümünde durur (sahneler-arayuz.js; 8. faz). Her satırda
+// sistemin renk noktası, adı, açma anahtarı ve alt katmanlarla saydamlığı açan ok vardır. Listenin
+// sonunda ayrıntılı model anahtarı durur. Kurallar katman.js içindedir; burada yalnız ekran vardır.
+// Durumu ana modül tutar; liste her değişiklikte olay bildirir ve yeniden çizilir.
 import { boyutYaz } from './dil.js';
 import { doldur, el, simge } from './dom.js';
 import { OBUR_ALT, altGorunur } from './katman.js';
@@ -13,7 +15,7 @@ import { OBUR_ALT, altGorunur } from './katman.js';
  * @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri
  */
 
-/** Sistemin klavye kısayolu: paneldeki sırasına göre 1-9, onuncusu 0. @param {number} sira */
+/** Sistemin klavye kısayolu: listedeki sırasına göre 1-9, onuncusu 0. @param {number} sira */
 export function kisayolTusu(sira) {
   return sira < 9 ? String(sira + 1) : sira === 9 ? '0' : '';
 }
@@ -25,20 +27,22 @@ export function kisayolTusu(sira) {
  *   kapali: () => ReadonlySet<string>,
  *   indirilecek: (modeller: string[]) => number,
  *   ekliSayisi: () => number,
+ *   ayrinti: () => { ayrintili: boolean, boyut: number, mesgul: boolean },
  *   olay: {
  *     sistem: (sistem: string, acik: boolean) => void, alt: (alt: string, acik: boolean) => void,
- *     opaklik: (sistem: string, deger: number) => void, ekliKaldir: () => void, kapat: () => void
+ *     opaklik: (sistem: string, deger: number) => void, ekliKaldir: () => void, ayrinti: (ayrintili: boolean) => void,
  *   }
  * }} g
  *   kapali: katman durumuna ve tek tek eklenenlere göre çizilmeyen ağlar (katman.js, kapaliAglar);
  *   indirilecek: verilen model dosyalarından henüz yüklenmemiş olanların toplam boyutu (bayt);
- *   ekliSayisi: katmanı kapalıyken tek tek eklenmiş (aramadan seçilmiş) yapıların sayısı
+ *   ekliSayisi: katmanı kapalıyken tek tek eklenmiş (aramadan seçilmiş) yapıların sayısı;
+ *   ayrinti: ayrıntılı model açık mı, açılırsa inecek boyut, bir model iniyor mu
  */
 export function katmanPaneliKur(g) {
   const { kap, t } = g;
   /**
    * Ayarları (alt katmanlar, saydamlık) açık gösterilen sistemler. Liste on iki sisteme
-   * kadar uzadığı için ayarlar kapalı gelir; sistem panelden açıldığında ayarları da açılır.
+   * kadar uzadığı için ayarlar kapalı gelir.
    * @type {Set<string>}
    */
   const genis = new Set();
@@ -53,6 +57,16 @@ export function katmanPaneliKur(g) {
   /** @param {number} opaklik 0-1 */
   const saydamlikYuzdesi = (opaklik) => Math.round((1 - opaklik) * 20) * 5;
 
+  /**
+   * Anahtar görünümlü onay kutusu.
+   * @param {string} id @param {boolean} acik @param {(acik: boolean) => void} degisti
+   */
+  const anahtar = (id, acik, degisti) => {
+    const kutu = /** @type {HTMLInputElement} */ (el('input', { type: 'checkbox', role: 'switch', sinif: 'anahtar', id, onchange: (/** @type {Event} */ e) => degisti(/** @type {HTMLInputElement} */ (e.target).checked) }));
+    kutu.checked = acik;
+    return kutu;
+  };
+
   /** @param {Katman} katman @param {number} sira */
   function satir(katman, sira) {
     const durum = g.durum();
@@ -62,30 +76,28 @@ export function katmanPaneliKur(g) {
     // Sistem açıldığında gerekecek dosyalar: kapatılmamış alt katmanlarınkiler
     const gereken = [...new Set(katman.altlar.filter((a) => !durum.altKapali.has(a.id)).flatMap((a) => a.modeller))];
     const eksik = g.indirilecek(gereken);
-
-    const kutu = el('input', {
-      type: 'checkbox', id: `katman-${katman.sistem}`,
-      onchange: (/** @type {Event} */ e) => {
-        const isaretli = /** @type {HTMLInputElement} */ (e.target).checked;
-        if (isaretli) genis.add(katman.sistem);
-        else genis.delete(katman.sistem);
-        g.olay.sistem(katman.sistem, isaretli);
-      },
-    });
-    /** @type {HTMLInputElement} */ (kutu).checked = acik;
-    const ust = el('div', { sinif: 'katmanSatir' }, el('label', { sinif: 'katmanEtiket' }, kutu, el('span', {}, ad)));
-    if (eksik > 0) {
-      ust.append(el('span', { sinif: 'katmanEk', title: acik ? null : t('katman.indir', { boyut: boyutYaz(eksik, g.arayuzDili) }) }, acik ? t('katman.yukleniyor') : boyutYaz(eksik, g.arayuzDili)));
-    }
     const tus = kisayolTusu(sira);
-    if (tus) ust.append(el('kbd', { title: t('katman.kisayol', { tus }) }, tus));
+
+    const etiket = el(
+      'label',
+      { sinif: 'katmanEtiket', title: tus ? t('katman.kisayol', { tus }) : null },
+      el('span', { sinif: `nokta s-${katman.sistem}`, 'aria-hidden': 'true' }),
+      el('span', { sinif: 'katmanAd' }, ad),
+      eksik > 0
+        ? el('span', { sinif: 'katmanEk', title: acik ? null : t('katman.indir', { boyut: boyutYaz(eksik, g.arayuzDili) }) }, acik ? t('katman.yukleniyor') : boyutYaz(eksik, g.arayuzDili))
+        : null,
+      anahtar(`katman-${katman.sistem}`, acik, (isaretli) => g.olay.sistem(katman.sistem, isaretli)),
+    );
     const genisMi = genis.has(katman.sistem);
     const ayarKimligi = `katman-ayar-${katman.sistem}`;
-    ust.append(
+    const ust = el(
+      'div',
+      { sinif: 'katmanSatir' },
+      etiket,
       el(
         'button',
         {
-          type: 'button', sinif: 'simgeDugme katmanAc', id: `katman-ac-${katman.sistem}`,
+          type: 'button', sinif: 'katmanAc', id: `katman-ac-${katman.sistem}`,
           'aria-expanded': String(genisMi), 'aria-controls': ayarKimligi,
           'aria-label': t('katman.ayarlar', { ad }), title: t('katman.ayarlar', { ad }),
           onclick: () => {
@@ -94,7 +106,7 @@ export function katmanPaneliKur(g) {
             ciz();
           },
         },
-        simge('ok'),
+        simge('sag'),
       ),
     );
 
@@ -105,11 +117,9 @@ export function katmanPaneliKur(g) {
     if (katman.altlar.length > 1) {
       const liste = el('ul', { sinif: 'altKatmanlar' });
       for (const alt of katman.altlar) {
-        const altKutu = el('input', { type: 'checkbox', id: `alt-${alt.id}`, onchange: (/** @type {Event} */ e) => g.olay.alt(alt.id, /** @type {HTMLInputElement} */ (e.target).checked) });
-        // Kapalı sistemin alt katmanı işaretlenirse sistem yalnız o alt katmanla açılır (katman.js, altAyarla).
-        // Kutu gerçek durumu gösterir: yerini başka bir alt katman aldıysa boştur (altGorunur).
-        /** @type {HTMLInputElement} */ (altKutu).checked = altGorunur(alt, durum, kapali);
-        liste.append(el('li', {}, el('label', { sinif: 'katmanEtiket' }, altKutu, el('span', {}, altAdi(alt)))));
+        // Kapalı sistemin alt katmanı açılırsa sistem yalnız o alt katmanla açılır (katman.js, altAyarla).
+        // Anahtar gerçek durumu gösterir: yerini başka bir alt katman aldıysa kapalıdır (altGorunur).
+        liste.append(el('li', {}, el('label', { sinif: 'katmanEtiket' }, el('span', { sinif: 'katmanAd' }, altAdi(alt)), anahtar(`alt-${alt.id}`, altGorunur(alt, durum, kapali), (isaretli) => g.olay.alt(alt.id, isaretli)))));
       }
       ayar.append(liste);
     }
@@ -118,7 +128,7 @@ export function katmanPaneliKur(g) {
     const surgu = el('input', {
       type: 'range', id: `saydamlik-${katman.sistem}`, min: '0', max: '90', step: '5', value: String(yuzde),
       'aria-label': `${t('katman.saydamlik')}: ${ad}`,
-      // Sürgü sürüklenirken panel yeniden çizilmez; yalnız yanındaki sayı güncellenir.
+      // Sürgü sürüklenirken liste yeniden çizilmez; yalnız yanındaki sayı güncellenir.
       oninput: (/** @type {Event} */ e) => {
         const n = Number(/** @type {HTMLInputElement} */ (e.target).value);
         deger.textContent = t('katman.yuzde', { n });
@@ -130,26 +140,32 @@ export function katmanPaneliKur(g) {
     return oge;
   }
 
+  function ayrintiSatiri() {
+    const a = g.ayrinti();
+    const kutu = anahtar('katmanAyrintili', a.ayrintili, (isaretli) => g.olay.ayrinti(isaretli));
+    /** @type {HTMLInputElement} */ (kutu).disabled = a.mesgul;
+    return el(
+      'label',
+      { sinif: 'katmanEtiket ayrintiSatiri' },
+      el('span', { sinif: 'katmanAd' }, t('katman.ayrintili')),
+      !a.ayrintili && a.boyut > 0 ? el('span', { sinif: 'katmanEk' }, t('katman.ayrintiliEk', { boyut: boyutYaz(a.boyut, g.arayuzDili) })) : null,
+      kutu,
+    );
+  }
+
   function ciz() {
     if (kap.hidden) return;
-    // Yeniden çizimde klavye odağı ve kaydırma yeri korunur.
+    // Yeniden çizimde klavye odağı korunur.
     const odak = document.activeElement instanceof HTMLElement && kap.contains(document.activeElement) ? document.activeElement.id : '';
-    const kaydirma = kap.scrollTop;
     const ekli = g.ekliSayisi();
     doldur(
       kap,
-      el(
-        'div',
-        { sinif: 'yanBas' },
-        el('h2', {}, t('katman.baslik')),
-        el('button', { type: 'button', sinif: 'simgeDugme', id: 'katmanKapat', 'aria-label': t('kapat'), title: t('kapat'), onclick: () => g.olay.kapat() }, simge('kapat')),
-      ),
       el('ul', { sinif: 'katmanListe' }, ...g.katmanlar.map(satir)),
       ekli > 0
         ? el('p', { sinif: 'katmanEkli' }, el('span', {}, t('katman.ekli', { n: ekli })), el('button', { type: 'button', sinif: 'bag', id: 'katmanEkliKaldir', onclick: () => g.olay.ekliKaldir() }, t('katman.ekliKaldir')))
         : null,
+      ayrintiSatiri(),
     );
-    kap.scrollTop = kaydirma;
     if (odak) document.getElementById(odak)?.focus({ preventScroll: true });
   }
 

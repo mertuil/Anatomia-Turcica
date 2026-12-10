@@ -74,6 +74,27 @@ const SIMGELER = /** @type {const} */ ({
   /** 2B levha: kâğıt, üstünde bir yapı ve etiket çizgisi */
   levha: 'M4 3h16v18H4V3Zm2 2v14h12V5H6Zm3 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm3.5 1.75h4.5v1.5h-4.5v-1.5Z',
   kesit: 'M4 4h16v16H4V4Zm2 2v5.1L17.1 6H6Zm12 1.9L6 13.5V18h12V7.9ZM2 12.6l20-9.3.8 1.8-20 9.3-.8-1.8Z',
+  /** Keşfet: kolları yana açık duran insan (3B model) */
+  kesfet: 'M12 2a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 2ZM5 8h14v2h-5v4l1.7 7.5h-2.1L12 16l-1.6 5.5H8.3L10 14v-4H5V8Z',
+  /** Diğer: üç nokta */
+  diger: 'M5 10.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Zm7 0a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Zm7 0a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Z',
+  /** Paneli daralt: sola iki ok */
+  daralt: 'M11.6 6 13 7.4 8.4 12l4.6 4.6-1.4 1.4-6-6 6-6Zm6 0L19 7.4 14.4 12l4.6 4.6-1.4 1.4-6-6 6-6Z',
+  /** Sağa ok (açılan satır) */
+  sag: 'M9.4 6 15.4 12l-6 6L8 16.6 12.6 12 8 7.4 9.4 6Z',
+  /** Yukarı ok */
+  yukari: 'M12 8.3 18 14.3l-1.4 1.4-4.6-4.6-4.6 4.6L6 14.3l6-6Z',
+  /** Ekle: artı */
+  arti: 'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z',
+  /** Tam ekran: dört köşe */
+  tamEkran: 'M4 4h6v2H6v4H4V4Zm10 0h6v6h-2V6h-4V4ZM4 14h2v4h4v2H4v-6Zm14 0h2v6h-6v-2h4v-4Z',
+  /** Quiz yolu: yıldız (açık ünite), kilit, kupa (bölüm sonu), onay (geçilen ünite) */
+  yildiz: 'M12 2.8 14.8 8.7l6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8Z',
+  kilit: 'M7 10V7.5a5 5 0 0 1 10 0V10h1.5v11h-13V10H7Zm2 0h6V7.5a3 3 0 0 0-6 0V10Z',
+  kupa: 'M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v2H8v-2h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3V3Zm0 4H6v1a2 2 0 0 0 1 1.7V7Zm10 0v2.7A2 2 0 0 0 18 8V7h-1Z',
+  onay: 'M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7l-9.2 9.2Z',
+  /** Sola ok (önceki) */
+  sol: 'M14.6 6 16 7.4 11.4 12l4.6 4.6-1.4 1.4-6-6 6-6Z',
   /** Eklem hareketi: dönme oku */
   hareket: 'M12 4a8 8 0 0 1 7.7 5.8l1.8-1 1 1.7-4.5 2.6-2.6-4.5 1.7-1 .7 1.1A6 6 0 0 0 6 12H4a8 8 0 0 1 8-8Zm-1.5 9.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM4.6 15l1.8-.9A6 6 0 0 0 18 12h2a8 8 0 0 1-15.4 3Z',
 });

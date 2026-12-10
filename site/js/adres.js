@@ -6,7 +6,7 @@
 //   #/karsilastir/femur.sag/tibia.sag     iki yapının karşılaştırması (ikincisi seçilmemiş olabilir)
 //   #/sahne/sistem/kas                    sistem sahnesi
 //   #/sahne/bolge/kol/kemik-kas/sag       bölge sahnesi (taraf yazılmamışsa iki taraf)
-//   #/quiz, #/kaynaklar
+//   #/quiz, #/kaynaklar, #/hakkinda
 //   #/goruntu, #/goruntu/bt-karin-pelvis, #/goruntu/bt-karin-pelvis/ren/sol, #/goruntu/bt-karin-pelvis/quiz,
 //   #/goruntu/bt-karin-pelvis/voksel
 //                                         görüntüleme ekranı (set, yapı ve taraf ya da quiz isteğe bağlı)
@@ -21,7 +21,7 @@
  * @typedef {{ kip: 'gezinti', yapi: AdresYapisi | null }
  *   | { kip: 'karsilastir', a: AdresYapisi, b: AdresYapisi | null }
  *   | { kip: 'sahne', sahne: SahneKimligi }
- *   | { kip: 'quiz' } | { kip: 'kaynaklar' }
+ *   | { kip: 'quiz' } | { kip: 'kaynaklar' } | { kip: 'hakkinda' }
  *   | { kip: 'goruntu', set: string | null, yapi: AdresYapisi | null, quiz: boolean, voksel?: boolean }
  *   | { kip: 'levha', levha: string | null, levhaKipi: LevhaKipi }} AdresDurumu
  */
@@ -84,6 +84,7 @@ export function adresCoz(hash) {
   const [a, b] = parcalar;
   if (bolum === 'quiz') return { kip: 'quiz' };
   if (bolum === 'kaynaklar') return { kip: 'kaynaklar' };
+  if (bolum === 'hakkinda') return { kip: 'hakkinda' };
   if (bolum === 'goruntu') {
     const set = a && SAHNE_PARCASI.test(a) ? a : null;
     const [, c, d] = parcalar;
@@ -115,6 +116,7 @@ export function adresCoz(hash) {
 export function adresKur(d) {
   if (d.kip === 'quiz') return '#/quiz';
   if (d.kip === 'kaynaklar') return '#/kaynaklar';
+  if (d.kip === 'hakkinda') return '#/hakkinda';
   if (d.kip === 'goruntu') {
     if (!d.set) return '#/goruntu';
     if (d.quiz) return `#/goruntu/${encodeURIComponent(d.set)}/quiz`;

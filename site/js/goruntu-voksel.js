@@ -207,7 +207,8 @@ export function vokselGorunumuKur(g) {
   function boyutla() {
     if (!c) return;
     const en = Math.max(200, kap.clientWidth || 600);
-    const boy = Math.round(Math.max(240, Math.min(window.innerHeight * 0.68, 900)));
+    // Kap (görüntüleme ekranının siyah kutusu) yüksekliğini CSS'ten alır; yoksa pencereye göre.
+    const boy = Math.round(Math.max(240, kap.clientHeight || Math.min(window.innerHeight * 0.68, 900)));
     c.cizici.setSize(en, boy, false);
     c.tuval.style.height = `${boy}px`;
     c.kamera.aspect = en / boy;

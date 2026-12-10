@@ -3,6 +3,8 @@
 // turuncu, ikincisi mor; renkler css/ana.css ve js/gorunum.js içinde). İstenirse öbür
 // yapılar soluk çizilir; böylece ikisinin birbirine göre yeri görünür. Konumları
 // hakkında kendiliğinden metin yazılmaz: yalnız verideki tür, taraf ve bölge gösterilir.
+// Karşılaştırma seçili yapı olmadan da başlar (sahne çubuğundaki düğme; 8. faz): o zaman önce
+// birinci yapı beklenir.
 import { el, simge } from './dom.js';
 import { yapiAdi } from './veri.js';
 
@@ -15,10 +17,10 @@ import { yapiAdi } from './veri.js';
 
 /**
  * @param {{
- *   a: Secilen, b: Secilen | null, soluk: boolean, terimDili: TerimDili, t: Ceviri,
+ *   a: Secilen | null, b: Secilen | null, soluk: boolean, terimDili: TerimDili, t: Ceviri,
  *   olay: { ac: (hangi: 'a' | 'b') => void, soluk: (acik: boolean) => void, odakla: () => void, bitir: () => void }
  * }} g
- *   olay.ac: yapının kartını açar (karşılaştırma biter)
+ *   a: birinci yapı, null ise henüz seçilmedi; olay.ac: yapının kartını açar (karşılaştırma biter)
  * @returns {HTMLElement}
  */
 export function karsilastirmaPaneli(g) {
@@ -27,7 +29,7 @@ export function karsilastirmaPaneli(g) {
   /** @param {'a' | 'b'} hangi @param {Secilen | null} s */
   const satir = (hangi, s) => {
     if (!s) {
-      return el('li', { sinif: 'karsiSatir' }, el('span', { sinif: 'renk bos', 'aria-hidden': 'true' }), el('p', { sinif: 'karsiSecim' }, t('karsi.sec')));
+      return el('li', { sinif: 'karsiSatir' }, el('span', { sinif: 'renk bos', 'aria-hidden': 'true' }), el('p', { sinif: 'karsiSecim' }, t(hangi === 'a' ? 'karsi.ilk' : 'karsi.sec')));
     }
     const ek = [t(`tur.${s.yapi.tur}`)];
     if (s.taraf) ek.push(t(`taraf.${s.taraf}`));
@@ -54,7 +56,7 @@ export function karsilastirmaPaneli(g) {
       el('h2', { sinif: 'kartUst' }, t('karsi.baslik')),
       el('button', { type: 'button', sinif: 'simgeDugme', id: 'karsiKapat', 'aria-label': t('karsi.bitir'), title: t('karsi.bitir'), onclick: g.olay.bitir }, simge('kapat')),
     ),
-    el('ul', { sinif: 'karsiListe' }, satir('a', g.a), satir('b', g.b)),
+    el('ul', { sinif: 'karsiListe' }, satir('a', g.a), g.a ? satir('b', g.b) : null),
     el('label', { sinif: 'karsiSecenek' }, kutu, el('span', {}, t('karsi.soluk'))),
     el(
       'div',

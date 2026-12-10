@@ -61,14 +61,33 @@ function malzemeleriYamala(gorunum) {
 }
 
 /**
- * @param {{ kap: HTMLElement, m: Ceviri, sahne: Sahne, gorunum: Gorunum, kapat: () => void, degisti: () => void }} g
- *   m: araç metinleri (arac-dil.js); degisti: kesit konduğunda ya da kalktığında (araç düğmesinin durumu için)
+ * Kesit görünümü (8. faz, ön yüz; belgeler/KARARLAR.md, 303): sahnenin üstünde, üst çubuğun altında
+ * düzlem seçici; sağda dikey kaydırıcı (uçlarında yön adları, yanında düzlemin uzaklığı), 1 cm'lik
+ * adım düğmeleri, öbür yarıyı gösterme ve kesit yüzüne bakma düğmeleri. Kesit, üst çubuktaki
+ * "3B görünüm" seçilince kalkar.
+ * @param {{ kap: HTMLElement, m: Ceviri, dil: string, sahne: Sahne, gorunum: Gorunum, kapat: () => void, degisti: () => void }} g
+ *   m: araç metinleri (arac-dil.js); dil: sayıların biçimi için arayüz dili;
+ *   degisti: kesit konduğunda ya da kalktığında (üst çubuğun durumu için)
  */
 export function kesitPaneliKur(g) {
   const { kap, m, sahne, gorunum } = g;
   const duzlem = new THREE.Plane();
-  /** @type {{ tur: DuzlemTuru, seviye: number, ters: boolean, aralik: { en: number, enCok: number, adim: number } } | null} */
+  /**
+   * taban: kesit konduğunda görünen yapıların o eksendeki en küçük değeri (yaftadaki uzaklık ondan
+   * ölçülür: yerden, arkadan, sağdan).
+   * @type {{ tur: DuzlemTuru, seviye: number, ters: boolean, aralik: { en: number, enCok: number, adim: number }, taban: number } | null}
+   */
   let kesit = null;
+  /** Kesit görünümünün kısa yardımı açık mı ("?" düğmesi; 307). */
+  let yardimAcik = false;
+  /** Kaydırıcının uçlarındaki yön adları ve yaftadaki uzaklık metni, düzleme göre. */
+  const UCLAR = {
+    transvers: { ust: 'kesit.ustTransvers', alt: 'kesit.altTransvers', uzaklik: 'kesit.uzaklikTransvers' },
+    koronal: { ust: 'kesit.ustKoronal', alt: 'kesit.altKoronal', uzaklik: 'kesit.uzaklikKoronal' },
+    sagital: { ust: 'kesit.ustSagital', alt: 'kesit.altSagital', uzaklik: 'kesit.uzaklikSagital' },
+  };
+  /** Adım düğmelerinin ve ok tuşlarının bir adımı (metre). */
+  const ADIM = 0.01;
 
   /** Görünen yapıların sınır kutusu (kesit kapalıyken ölçülür). */
   function gorunenKutu() {
@@ -105,7 +124,7 @@ export function kesitPaneliKur(g) {
     const kutu = gorunenKutu();
     if (!kutu) return;
     const aralik = seviyeAraligi(tur, kutu);
-    kesit = { tur, seviye: ortaSeviye(aralik), ters: false, aralik };
+    kesit = { tur, seviye: ortaSeviye(aralik), ters: false, aralik, taban: kutu.min[DUZLEMLER[tur].eksen] };
     uygula();
     g.degisti();
     ciz();
@@ -119,10 +138,11 @@ export function kesitPaneliKur(g) {
     ciz();
   }
 
-  function bak() {
+  /** @param {boolean} [egik] Transvers kesitte yüze önden ve yukarıdan eğik bakılır (kesit görünümü ilk açıldığında). */
+  function bak(egik = false) {
     if (!kesit) return;
     const b = DUZLEMLER[kesit.tur].bakis;
-    const yon = new THREE.Vector3(...b);
+    const yon = egik && kesit.tur === 'transvers' ? new THREE.Vector3(0, 0.8, 1).normalize() : new THREE.Vector3(...b);
     if (kesit.ters) yon.multiplyScalar(-1);
     const kutu = gorunum.kutu(gorunum.gorunenler());
     // Kutunun kesitte kalan yarısı
@@ -134,54 +154,92 @@ export function kesitPaneliKur(g) {
     sahne.sigdir(kutu, { yon, donerek: true });
   }
 
+  /** @param {number} yon 1: kaydırıcının üst ucuna doğru, -1: alt ucuna doğru (1 cm) */
+  function adimAt(yon) {
+    if (!kesit) return;
+    const k = kesit;
+    k.seviye = Math.min(k.aralik.enCok, Math.max(k.aralik.en, k.seviye + yon * ADIM));
+    uygula();
+    seviyeGoster();
+  }
+
+  /** Kaydırıcıyı ve yaftayı düzlemin yerine göre günceller (sürüklerken paneli yeniden kurmadan). */
+  function seviyeGoster() {
+    if (!kesit) return;
+    const k = kesit;
+    const girdi = /** @type {HTMLInputElement | null} */ (kap.querySelector('#kesitSeviye'));
+    const yafta = /** @type {HTMLElement | null} */ (kap.querySelector('#kesitYafta'));
+    const cm = Math.max(0, (k.seviye - k.taban) * 100).toLocaleString(g.dil, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const metin = m(UCLAR[k.tur].uzaklik, { n: cm });
+    if (girdi) {
+      if (Number(girdi.value) !== k.seviye) girdi.value = String(k.seviye);
+      girdi.setAttribute('aria-valuetext', metin);
+    }
+    if (yafta) {
+      const oran = (k.seviye - k.aralik.en) / Math.max(1e-9, k.aralik.enCok - k.aralik.en);
+      yafta.textContent = metin;
+      yafta.style.top = `calc(8px + ${(1 - oran).toFixed(4)} * (100% - 16px))`;
+    }
+  }
+
   function ciz() {
     if (kap.hidden) return;
     const odak = document.activeElement instanceof HTMLElement && kap.contains(document.activeElement) ? document.activeElement.id : '';
-    const cipler = el('div', { sinif: 'cipler', role: 'group', 'aria-label': m('kesit.duzlem') });
-    for (const tur of DUZLEM_SIRASI) {
-      cipler.append(el('button', { type: 'button', sinif: 'cip', id: `kesit-${tur}`, 'aria-pressed': String(kesit?.tur === tur), onclick: () => duzlemSec(tur) }, m(`kesit.${tur}`)));
-    }
-    /** @type {(HTMLElement | null)[]} */
-    const ayarlar = [];
+    const duzlemler = el(
+      'div', { sinif: 'kesitDuzlemler', role: 'group', 'aria-label': m('kesit.duzlem') },
+      ...DUZLEM_SIRASI.map((tur) => el('button', { type: 'button', id: `kesit-${tur}`, 'aria-pressed': String(kesit?.tur === tur), onclick: () => duzlemSec(tur) }, m(`kesit.${tur}`))),
+    );
+    /** @type {HTMLElement | null} */
+    let surgu = null;
     if (kesit) {
       const k = kesit;
-      const surgu = el('input', {
+      const u = UCLAR[k.tur];
+      const girdi = el('input', {
         type: 'range', id: 'kesitSeviye', min: String(k.aralik.en), max: String(k.aralik.enCok), step: String(k.aralik.adim), value: String(k.seviye),
         'aria-label': m('kesit.seviye'),
         oninput: (/** @type {Event} */ e) => {
           k.seviye = Number(/** @type {HTMLInputElement} */ (e.target).value);
           uygula();
+          seviyeGoster();
         },
       });
-      const ters = el('input', {
-        type: 'checkbox', id: 'kesitTers',
-        onchange: (/** @type {Event} */ e) => {
-          k.ters = /** @type {HTMLInputElement} */ (e.target).checked;
+      const asagi = simge('yukari');
+      asagi.classList.add('asagi');
+      /** @param {string} id @param {string} ad @param {Element} ic @param {() => void} tikla @param {Record<string, string>} [ek] */
+      const dugme = (id, ad, ic, tikla, ek = {}) => el('button', { type: 'button', sinif: 'yuvarlak', id, title: ad, 'aria-label': ad, onclick: tikla, ...ek }, ic);
+      surgu = el(
+        'div', { sinif: 'kesitSurgu' },
+        dugme('kesitIleri', m('kesit.kaydir', { yon: m(u.ust) }), simge('yukari'), () => adimAt(1)),
+        el('span', { sinif: 'kesitUc', 'aria-hidden': 'true' }, m(u.ust)),
+        el('div', { sinif: 'kesitIz' }, girdi, el('span', { sinif: 'kesitYafta', id: 'kesitYafta', 'aria-hidden': 'true' })),
+        el('span', { sinif: 'kesitUc', 'aria-hidden': 'true' }, m(u.alt)),
+        dugme('kesitGeri', m('kesit.kaydir', { yon: m(u.alt) }), asagi, () => adimAt(-1)),
+        el('span', { sinif: 'kesitAyrac', 'aria-hidden': 'true' }),
+        dugme('kesitTers', m('kesit.ters'), simge('karsilastir'), () => {
+          k.ters = !k.ters;
           uygula();
-        },
-      });
-      /** @type {HTMLInputElement} */ (ters).checked = k.ters;
-      ayarlar.push(
-        el('label', { sinif: 'saydamlik kesitSeviye' }, el('span', {}, m('kesit.seviye')), surgu),
-        el('label', { sinif: 'katmanEtiket' }, ters, el('span', {}, m('kesit.ters'))),
-        el(
-          'div', { sinif: 'aracDugmeleri' },
-          el('button', { type: 'button', sinif: 'dugme', id: 'kesitBak', onclick: bak }, m('kesit.bak')),
-          el('button', { type: 'button', sinif: 'dugme', id: 'kesitKaldir', onclick: kaldir }, m('kesit.kaldir')),
-        ),
+          ciz();
+        }, { 'aria-pressed': String(k.ters) }),
+        dugme('kesitBak', m('kesit.bak'), simge('goster'), () => bak()),
+        dugme('kesitYardimDugme', m('kesit.yardim'), el('span', { sinif: 'kesitSoru', 'aria-hidden': 'true' }, '?'), () => {
+          yardimAcik = !yardimAcik;
+          ciz();
+        }, { 'aria-pressed': String(yardimAcik), 'aria-expanded': String(yardimAcik), 'aria-controls': 'kesitYardim' }),
       );
     }
-    doldur(
-      kap,
-      el(
-        'div', { sinif: 'yanBas' },
-        el('h2', {}, m('kesit.baslik')),
-        el('button', { type: 'button', sinif: 'simgeDugme', id: 'kesitKapat', 'aria-label': m('kesit.kapat'), title: m('kesit.kapat'), onclick: () => g.kapat() }, simge('kapat')),
-      ),
-      el('div', { sinif: 'sahneBolum' }, el('h3', {}, m('kesit.duzlem')), cipler, ...ayarlar),
-      gorunenKutu() || kesit ? null : el('p', { sinif: 'listeBos' }, m('kesit.bos')),
-      el('p', { sinif: 'aracNot' }, m('kesit.aciklama')),
-    );
+    const dokunmatik = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    const yardim = kesit && yardimAcik
+      ? el('div', { sinif: 'kesitYardim', id: 'kesitYardim', role: 'note' },
+        el('strong', {}, m('kesit.yardimBaslik')),
+        el('ul', {},
+          el('li', {}, m('kesit.yardimDuzlem')),
+          el('li', {}, m('kesit.yardimSurgu')),
+          el('li', {}, dokunmatik ? m('kesit.yardimDokunma') : m('kesit.yardimKlavye')),
+          el('li', {}, m('kesit.yardimYapi'))),
+        el('button', { type: 'button', sinif: 'dugme', onclick: () => { yardimAcik = false; ciz(); } }, m('kesit.yardimKapat')))
+      : null;
+    doldur(kap, duzlemler, surgu, yardim, gorunenKutu() || kesit ? null : el('p', { sinif: 'kesitBos' }, m('kesit.bos')));
+    seviyeGoster();
     if (odak) document.getElementById(odak)?.focus({ preventScroll: true });
   }
 
@@ -190,11 +248,17 @@ export function kesitPaneliKur(g) {
     /** @param {boolean} acik */
     ac(acik) {
       kap.hidden = !acik;
-      // Panel ilk açıldığında kesit kendiliğinden transvers düzlemle başlar.
-      if (acik && !kesit) duzlemSec('transvers');
+      // Kesit görünümü açılınca kesit kendiliğinden transvers düzlemle başlar; kamera kesit yüzüne
+      // önden ve yukarıdan eğik bakar.
+      if (acik && !kesit) {
+        duzlemSec('transvers');
+        bak(true);
+      }
       if (acik) ciz();
       else doldur(kap);
     },
+    /** Düzlemi 1 cm kaydırır (ok tuşları). @param {number} yon 1 ya da -1 */
+    adim: adimAt,
     acik: () => !kap.hidden,
     /** Kesit konmuş mu. */
     etkin: () => kesit !== null,

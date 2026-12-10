@@ -11,6 +11,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const ONDEN = new THREE.Vector3(0, 0, 1); // glTF ekseninde +Z hastanın önüdür
 const ARKADAN = new THREE.Vector3(0, 0, -1);
+/** Boşta dönüş (8. faz): kullanıcı bu kadar süre (ms) kameraya dokunmazsa model yavaşça döner. */
+const BOSTA_BEKLEME = 6000;
+/** Boşta dönüşün hızı (OrbitControls autoRotateSpeed): 1, 60 saniyede bir tur. */
+const BOSTA_HIZI = 1;
+/** Zemin gölgesinin çizim katmanı: öbür geçişlerden önce, derinlik yazmadan çizilir. */
+const GOLGE_KATMANI = 27;
 
 /**
  * Üst geçişte derinlik yazan ağların (kemikler) çizim katmanı. Görünüm bu ağları kendi
@@ -40,18 +46,28 @@ export class Sahne {
     this.kamera.position.set(0, 0.9, 5);
     this.sahne.add(this.kamera);
 
-    // Işık: yumuşak bir gök ışığı ve kamerayla birlikte dönen bir ön ışık.
-    // Ön ışık bakılan yüzü her açıdan aydınlatır; kabartılar gölgeyle okunur.
-    const gokIsigi = new THREE.HemisphereLight(0xffffff, 0x8f8a80, 1.25);
+    // Işık (306): zayıf bir gök ışığı, kamerayla birlikte dönen sol üstten bir ana ışık, sağdan
+    // hafif bir dolgu ve arkadan bir kenar ışığı. Gök ışığı düşük tutulur ki yüzeyler düz ve
+    // soluk görünmesin; kabartılar ana ışığın gölgesiyle okunur, kenar ışığı şekli zeminden ayırır.
+    const gokIsigi = new THREE.HemisphereLight(0xfff6e8, 0x2e2820, 0.5);
     this.sahne.add(gokIsigi);
-    const onIsik = new THREE.DirectionalLight(0xffffff, 2.1);
-    onIsik.position.set(0.5, 0.7, 1);
-    this.kamera.add(onIsik);
-    this.kamera.add(onIsik.target);
-    onIsik.target.position.set(0, 0, -1);
+    /** @type {[number, number, number, number, number][]} renk, güç, konum (kameraya göre) */
+    const isiklar = [
+      [0xfff1dc, 3.4, -0.9, 0.8, 0.7],
+      [0xdfe8ff, 0.7, 0.9, -0.1, 0.6],
+      [0xffffff, 1.4, 0.3, 0.8, -3],
+    ];
+    const yonlu = isiklar.map(([renk, guc, x, y, z]) => {
+      const isik = new THREE.DirectionalLight(renk, guc);
+      isik.position.set(x, y, z);
+      this.kamera.add(isik);
+      this.kamera.add(isik.target);
+      isik.target.position.set(0, 0, -1);
+      return isik;
+    });
     // Saydam sistemler ayrı çizim katmanlarında çizilir (aşağıda cizHepsi); ışıklar hepsinde yanar.
     gokIsigi.layers.enableAll();
-    onIsik.layers.enableAll();
+    for (const isik of yonlu) isik.layers.enableAll();
 
     /**
      * Saydam çizilen sistemlerin çizim katmanları, derinden yüzeye doğru (gorunum.js doldurur).
@@ -98,7 +114,37 @@ export class Sahne {
     this.kontrol.addEventListener('start', () => {
       this.gecis = null; // kullanıcı tuttuğunda kamera geçişi bırakılır
       this.elleHareket++;
+      this.sonHareket = performance.now();
+      this.kontrol.autoRotate = false;
     });
+    this.kontrol.addEventListener('end', () => {
+      this.sonHareket = performance.now();
+    });
+    this.kontrol.autoRotateSpeed = BOSTA_HIZI;
+    /** Boşta dönüşe izin var mı (bostaDonus) ve kullanıcının kamerayı son oynattığı an */
+    this.bostaIzin = false;
+    this.sonHareket = performance.now();
+    /** Bir önceki karenin zamanı (boşta dönüşün açısı geçen süreye göre hesaplanır) */
+    this.sonKare = 0;
+
+    // Zemin gölgesi: ayakların altında yumuşak bir leke. Işıkla hesaplanmaz; ortası koyu,
+    // kenarı saydam bir doku yere serilir (8. faz).
+    const golgeTuvali = document.createElement('canvas');
+    golgeTuvali.width = golgeTuvali.height = 128;
+    const gc = /** @type {CanvasRenderingContext2D} */ (golgeTuvali.getContext('2d'));
+    const egim = gc.createRadialGradient(64, 64, 0, 64, 64, 64);
+    egim.addColorStop(0, 'rgba(0,0,0,1)');
+    egim.addColorStop(0.45, 'rgba(0,0,0,0.55)');
+    egim.addColorStop(1, 'rgba(0,0,0,0)');
+    gc.fillStyle = egim;
+    gc.fillRect(0, 0, 128, 128);
+    this.golge = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(golgeTuvali), transparent: true, depthWrite: false, opacity: 0.26 }),
+    );
+    this.golge.layers.set(GOLGE_KATMANI);
+    this.golge.visible = false;
+    this.sahne.add(this.golge);
     // Denetim kamerayı kendi olaylarında da (tekerlek, sürükleme, dokunma, klavye) hemen
     // günceller. Tekerlekle yakınlaştırmanın sönümü olmadığı için bu değişiklik karedeki
     // update() çağrısına kalmaz; o çağrı false döner. Her değişiklik 'change' olayıyla
@@ -158,7 +204,12 @@ export class Sahne {
       if (k >= 1) this.gecis = null;
       this.kirli = true;
     }
-    this.kontrol.update(); // sönüm sürerken kamerayı ilerletir; kamera değişirse 'change' çizim ister
+    // Boşta dönüş: izin varsa, kamera geçişi yoksa ve kullanıcı bir süredir dokunmadıysa
+    const dt = this.sonKare ? Math.min(0.1, (zaman - this.sonKare) / 1000) : 0;
+    this.sonKare = zaman;
+    this.kontrol.autoRotate = this.bostaIzin && !this.gecis && zaman - this.sonHareket > BOSTA_BEKLEME;
+    // Sönüm sürerken kamerayı ilerletir; kamera değişirse 'change' çizim ister
+    this.kontrol.update(this.kontrol.autoRotate ? dt : null);
     if (this.kirli) {
       this.cizHepsi();
       this.kirli = false;
@@ -190,13 +241,19 @@ export class Sahne {
   cizHepsi() {
     const c = this.cizici;
     this.kamera.layers.set(0);
-    if (!this.saydamKatmanlar.length && !this.ustGecis) {
+    if (!this.saydamKatmanlar.length && !this.ustGecis && !this.golge.visible) {
       c.autoClear = true;
       c.render(this.sahne, this.kamera);
       return;
     }
     c.autoClear = false;
     c.clear();
+    if (this.golge.visible) {
+      // Gölge derinlik yazmaz: ardından çizilen model onu her yerde örter.
+      this.kamera.layers.set(GOLGE_KATMANI);
+      c.render(this.sahne, this.kamera);
+      this.kamera.layers.set(0);
+    }
     c.render(this.sahne, this.kamera);
     for (const katman of this.saydamKatmanlar) {
       this.kamera.layers.set(katman);
@@ -226,9 +283,11 @@ export class Sahne {
    * @param {THREE.Box3} kutu Çizilecek ağların sınır kutusu
    * @param {THREE.Vector3[]} yonler Hedeften kameraya doğru yönler
    * @param {number} [enBuyukKenar] Tamponun uzun kenarı (piksel)
+   * @param {number} [uzaklik] Kameranın kutunun ortasına uzaklığı; verilmezse kutunun çapı. Kutunun
+   *   dışında kalıp kameranın önüne düşen ağlar da (yapıyı örten kaslar, deri) böylece sayılır.
    * @returns {{ sayim: Map<number, number>, pikselAlani: number }[]} Her yön için: renk -> piksel sayısı; bir pikselin alanı (m²)
    */
-  kimlikSay(kutu, yonler, enBuyukKenar = 1024) {
+  kimlikSay(kutu, yonler, enBuyukKenar = 1024, uzaklik = 0) {
     /** @type {{ sayim: Map<number, number>, pikselAlani: number }[]} */
     const sonuc = [];
     if (kutu.isEmpty()) return sonuc;
@@ -246,7 +305,8 @@ export class Sahne {
         const bakis = yon.clone().normalize();
         kamera.up.set(0, 1, 0);
         if (Math.abs(bakis.y) > 0.99) kamera.up.set(0, 0, -1);
-        kamera.position.copy(merkez).addScaledVector(bakis, yaricap * 2);
+        const mesafe = Math.max(yaricap * 2, uzaklik);
+        kamera.position.copy(merkez).addScaledVector(bakis, mesafe);
         kamera.lookAt(merkez);
         kamera.updateMatrixWorld(true);
         const sag = new THREE.Vector3().setFromMatrixColumn(kamera.matrixWorld, 0);
@@ -268,7 +328,7 @@ export class Sahne {
         kamera.top = ey;
         kamera.bottom = -ey;
         kamera.near = 0.001;
-        kamera.far = yaricap * 4 + 0.01;
+        kamera.far = mesafe + yaricap * 2 + 0.01;
         kamera.updateProjectionMatrix();
         hedef.setSize(w, h);
         c.setRenderTarget(hedef);
@@ -298,10 +358,10 @@ export class Sahne {
    * sigdir'in kamerayı götüreceği yer; kamerayı oynatmaz. Seçenekleri sigdir'deki gibidir.
    * Kutu boşsa null.
    * @param {THREE.Box3} kutu
-   * @param {{ yon?: THREE.Vector3 | null, pay?: number, enKucuk?: number }} [secenek]
+   * @param {{ yon?: THREE.Vector3 | null, pay?: number, enKucuk?: number, ortaya?: boolean }} [secenek]
    * @returns {{ hedef: THREE.Vector3, konum: THREE.Vector3, bakis: THREE.Vector3, uzaklik: number } | null}
    */
-  sigdirmeYeri(kutu, { yon = null, pay = 1.12, enKucuk = 0.012 } = {}) {
+  sigdirmeYeri(kutu, { yon = null, pay = 1.12, enKucuk = 0.012, ortaya = false } = {}) {
     if (kutu.isEmpty()) return null;
     const bakis = (yon ?? this.kamera.position.clone().sub(this.kontrol.target)).clone().normalize();
     if (bakis.lengthSq() === 0) bakis.copy(ONDEN);
@@ -317,12 +377,16 @@ export class Sahne {
     let ex = 0;
     let ey = 0;
     let ez = 0;
+    /** Köşelerin eksenlerdeki konumları: [sağa, yukarı, kameraya doğru] */
+    const koseler = [];
     const kose = new THREE.Vector3();
     for (let i = 0; i < 8; i++) {
       kose.set(i & 1 ? kutu.max.x : kutu.min.x, i & 2 ? kutu.max.y : kutu.min.y, i & 4 ? kutu.max.z : kutu.min.z).sub(merkez);
-      ex = Math.max(ex, Math.abs(kose.dot(sagEksen)));
-      ey = Math.max(ey, Math.abs(kose.dot(ustEksen)));
-      ez = Math.max(ez, Math.abs(kose.dot(bakis)));
+      const k = [kose.dot(sagEksen), kose.dot(ustEksen), kose.dot(bakis)];
+      koseler.push(k);
+      ex = Math.max(ex, Math.abs(k[0]));
+      ey = Math.max(ey, Math.abs(k[1]));
+      ez = Math.max(ez, Math.abs(k[2]));
     }
 
     // Görünür alan: tuvalden arayüzün kapattığı kenarlar düşülür.
@@ -332,14 +396,26 @@ export class Sahne {
     const gw = Math.max(120, w - kp.sol - kp.sag);
     const gh = Math.max(120, h - kp.ust - kp.alt);
     const tanV = Math.tan(THREE.MathUtils.degToRad(this.kamera.fov) / 2);
-    const uzaklik = Math.min(
-      this.kontrol.maxDistance,
-      Math.max(this.kontrol.minDistance * 1.5, (Math.max(ey, enKucuk) * h * pay) / (tanV * gh) + ez, (Math.max(ex, enKucuk) * h * pay) / (tanV * gw) + ez),
-    );
+    // Her köşe görünür alana sığmalı: köşe kameraya z kadar yakınsa (z > 0) uzaklık - z'de
+    // durur. En büyük yükseklik ile en büyük derinliği ayrı ayrı toplamak bedeni gereğinden
+    // küçük gösteriyordu (306).
+    const ky = (h * pay) / (tanV * gh);
+    const kx = (h * pay) / (tanV * gw);
+    // Çok küçük yapılar (enKucuk) gereğinden fazla yakınlaşmasın.
+    let gereken = enKucuk * Math.max(ky, kx) + ez;
+    for (const [x, y, z] of koseler) gereken = Math.max(gereken, Math.abs(y) * ky + z, Math.abs(x) * kx + z);
+    const uzaklik = Math.min(this.kontrol.maxDistance, Math.max(this.kontrol.minDistance * 1.5, gereken));
 
-    // Nesne, görünür alanın ortasında dursun diye hedef noktası kaydırılır.
+    // Nesne, görünür alanın ortasında dursun diye hedef noktası kaydırılır. ortaya: nesne yan
+    // paylara (panellere) değmeden sayfanın ortasına sığıyorsa yatayda sayfanın ortasında kalır
+    // (geniş düzende Sistemler paneli açıkken beden ekranın ortasında durur; 8. faz).
     const pikselBasina = (2 * uzaklik * tanV) / h;
-    const kaymaX = ((kp.sol - kp.sag) / 2) * pikselBasina;
+    let kaymaX = ((kp.sol - kp.sag) / 2) * pikselBasina;
+    if (ortaya && uzaklik > ez) {
+      const yariGenislik = (ex * h) / (2 * tanV * (uzaklik - ez));
+      const bosluk = 16;
+      if (w / 2 - yariGenislik >= kp.sol + bosluk && w / 2 + yariGenislik <= w - kp.sag - bosluk) kaymaX = 0;
+    }
     const kaymaY = ((kp.ust - kp.alt) / 2) * pikselBasina;
     const hedef = merkez.clone().addScaledVector(sagEksen, -kaymaX).addScaledVector(ustEksen, kaymaY);
     const konum = hedef.clone().addScaledVector(bakis, uzaklik);
@@ -349,15 +425,16 @@ export class Sahne {
   /**
    * Kamerayı, verilen kutu görünür alana sığacak biçimde yerleştirir.
    * @param {THREE.Box3} kutu
-   * @param {{ yon?: THREE.Vector3 | null, pay?: number, sure?: number, enKucuk?: number, donerek?: boolean }} [secenek]
+   * @param {{ yon?: THREE.Vector3 | null, pay?: number, sure?: number, enKucuk?: number, donerek?: boolean, ortaya?: boolean }} [secenek]
    *   yon: hedeften kameraya doğru birim vektör; verilmezse o anki bakış yönü korunur.
    *   enKucuk: kutunun her yöndeki en küçük yarı genişliği (metre); çok küçük yapılarda
    *   (kulak kemikçikleri) kamera burnunun dibine girmesin.
    *   donerek: geçişte kamera hedefin çevresinde döner (bakış yönü çok değişince, örneğin kemik
    *   işaretini öne alırken); doğrusal geçişte olduğu gibi yapının içinden geçmez.
+   *   ortaya: sığıyorsa yatayda sayfanın ortasında durur (sigdirmeYeri).
    */
-  sigdir(kutu, { yon = null, pay = 1.12, sure = 420, enKucuk = 0.012, donerek = false } = {}) {
-    const yer = this.sigdirmeYeri(kutu, { yon, pay, enKucuk });
+  sigdir(kutu, { yon = null, pay = 1.12, sure = 420, enKucuk = 0.012, donerek = false, ortaya = false } = {}) {
+    const yer = this.sigdirmeYeri(kutu, { yon, pay, enKucuk, ortaya });
     if (!yer) return;
     const { hedef, konum, bakis, uzaklik } = yer;
 
@@ -380,6 +457,33 @@ export class Sahne {
       }
     }
     this.kirli = true;
+  }
+
+  /**
+   * Boşta dönüşü açar ya da kapatır: açıkken kullanıcı bir süre kameraya dokunmazsa model kendi
+   * çevresinde yavaşça döner, ilk dokunuşta durur. Hareketi azaltma tercihinde hiç dönmez.
+   * @param {boolean} acik
+   */
+  bostaDonus(acik) {
+    const izin = acik && !this.azHareket;
+    if (izin && !this.bostaIzin) this.sonHareket = performance.now();
+    this.bostaIzin = izin;
+    if (!izin) this.kontrol.autoRotate = false;
+  }
+
+  /**
+   * Zemin gölgesini kutunun altına serer; kutu verilmezse gölge kalkar.
+   * @param {THREE.Box3 | null} kutu
+   */
+  zeminGolgesi(kutu) {
+    const goster = kutu !== null && !kutu.isEmpty();
+    if (goster) {
+      const orta = kutu.getCenter(new THREE.Vector3());
+      this.golge.position.set(orta.x, kutu.min.y - 0.003, orta.z);
+      this.golge.scale.set(Math.max(0.3, (kutu.max.x - kutu.min.x) * 0.7), 1, Math.max(0.2, (kutu.max.z - kutu.min.z) * 1.15));
+    }
+    if (goster || this.golge.visible) this.kirli = true;
+    this.golge.visible = goster;
   }
 
   /**
@@ -412,43 +516,12 @@ export class Sahne {
   }
 
   /**
-   * Kutu arayüzün (açılan kartın) altında kalıyorsa kamerayı kaydırıp görünür
-   * alanın ortasına getirir. Uzaklık ve bakış yönü değişmez.
-   * @param {THREE.Box3} kutu
-   * @param {number} [sure]
-   */
-  gorunurKil(kutu, sure = 320) {
-    if (kutu.isEmpty()) return;
-    this.kamera.updateMatrixWorld();
-    const merkez = kutu.getCenter(new THREE.Vector3());
-    const ndc = merkez.clone().project(this.kamera);
-    const w = this.tuval.clientWidth || 1;
-    const h = this.tuval.clientHeight || 1;
-    const kp = this.kenarPayi();
-    const px = ((ndc.x + 1) / 2) * w;
-    const py = ((1 - ndc.y) / 2) * h;
-    const bosluk = 28;
-    if (px >= kp.sol + bosluk && px <= w - kp.sag - bosluk && py >= kp.ust + bosluk && py <= h - kp.alt - bosluk) return;
-    const bakis = this.kamera.getWorldDirection(new THREE.Vector3());
-    const derinlik = merkez.clone().sub(this.kamera.position).dot(bakis);
-    if (derinlik <= 0) return;
-    const pikselBasina = (2 * derinlik * Math.tan(THREE.MathUtils.degToRad(this.kamera.fov) / 2)) / h;
-    const hx = (kp.sol + (w - kp.sag)) / 2;
-    const hy = (kp.ust + (h - kp.alt)) / 2;
-    const kayma = new THREE.Vector3()
-      .setFromMatrixColumn(this.kamera.matrixWorld, 0)
-      .multiplyScalar((px - hx) * pikselBasina)
-      .addScaledVector(new THREE.Vector3().setFromMatrixColumn(this.kamera.matrixWorld, 1), -(py - hy) * pikselBasina);
-    this.pozaGit({ konum: this.kamera.position.clone().add(kayma), hedef: this.kontrol.target.clone().add(kayma) }, sure);
-  }
-
-  /**
    * Önden görünüm: hasta karşıdan görülür (hastanın sağı ekranın solunda).
    * @param {THREE.Box3} kutu
    * @param {number} [sure]
    */
   ondenBak(kutu, sure = 420) {
-    this.sigdir(kutu, { yon: ONDEN, pay: 1.06, sure });
+    this.sigdir(kutu, { yon: ONDEN, pay: 1.03, sure, ortaya: true });
   }
 
   /**
@@ -459,7 +532,7 @@ export class Sahne {
    * @param {'on' | 'arka'} yon
    */
   sahneyeBak(kutu, yon) {
-    this.sigdir(kutu, { yon: yon === 'arka' ? ARKADAN : ONDEN, pay: 1.12, enKucuk: 0.04 });
+    this.sigdir(kutu, { yon: yon === 'arka' ? ARKADAN : ONDEN, pay: 1.12, enKucuk: 0.04, ortaya: true });
   }
 
   /**

@@ -9,7 +9,9 @@
 // imler olarak çizilir ve kemiklerin derinliğine göre sınanır: üstündeki kasın içinden görünür,
 // kemiğin arkasında kalınca görünmez. Nokta yüzeyin hemen üstünde dursun diye normali boyunca
 // biraz dışarı alınır. Değişken işaretler (TA2'de parantezli) içi boş halkayla çizilir. Seçilen
-// işaretin imi büyür ve yanında adı yazar; ad, nokta kemiğin arkasında kalınca gizlenir.
+// işaretin imi büyür. Her görünen noktanın adı yapının iki yanında sütunlara dizilir ve noktaya
+// çizgiyle bağlanır (310); seçilen işaretin adı vurgulanır. Ad, nokta kemiğin arkasında kalınca
+// ya da sütuna sığmayınca gizlenir.
 import * as THREE from 'three';
 import { el } from './dom.js';
 import { isaretAdi } from './isaret.js';
@@ -38,6 +40,12 @@ const CAP = { nokta: 11, aktif: 20 };
 /** Işın, noktadan bu kadar önde bir kemiğe çarparsa nokta örtülü sayılır (metre). */
 const ORTU_PAYI = 0.004;
 const YUKARI = new THREE.Vector3(0, 1, 0);
+/** Ad sütununun en yakın noktaya uzaklığı ve adlar arası boşluk (CSS pikseli). */
+const SUTUN_ARALIGI = 34;
+const AD_BOSLUGU = 3;
+/** Örtülme denetiminin en sık yinelenme aralığı (ms); kamera dönerken her karede ışın atılmaz. */
+const ORTU_ARALIGI = 120;
+const SVG = 'http://www.w3.org/2000/svg';
 /**
  * İşaret öne alınırken nokta başka bir kemiğin arkasında kalırsa (uyluğun yanında sarkan önkol
  * ve el trochanter major'u örter) denenecek yönler: [yatay sapma, eğim] derece, yakından uzağa.
@@ -133,8 +141,19 @@ export class IsaretGorunumu {
     this.aktif = null;
     /** @type {TerimDili} */
     this.terimDili = 'la';
-    /** Seçilen işaretin noktalarının adları (çift kemikte iki yan) @type {HTMLElement[]} */
+    /** Noktaların adları, cizilen ile aynı sırada @type {HTMLElement[]} */
     this.etiketler = [];
+    /** Adların genişlikleri (yazıldıklarında ölçülür) @type {number[]} */
+    this.genislikler = [];
+    /** Adlar gösterilsin mi (goster) */
+    this.adlar = true;
+    /** Adları noktalara bağlayan çizgiler */
+    this.cizgiler = /** @type {SVGSVGElement} */ (document.createElementNS(SVG, 'svg'));
+    this.cizgiler.classList.add('isaretCizgileri');
+    this.cizgiler.setAttribute('aria-hidden', 'true');
+    kap.append(this.cizgiler);
+    /** Son örtülme denetimi: kamera yeri ve sonuçlar */
+    this.ortu = { anahtar: '', zaman: 0, acik: /** @type {boolean[]} */ ([]), sayac: 0 };
     // Örtülme denetimi yalnız kemiklere (üst geçişte derinlik yazan ağlara) bakar.
     this.isin = new THREE.Raycaster();
     this.isin.layers.set(ORTUCU_KATMANI);
@@ -158,13 +177,14 @@ export class IsaretGorunumu {
   }
 
   /**
-   * Verilen noktaları çizer; aktif kimlikli işaretin noktaları büyük çizilir ve adı yazılır.
-   * Boş liste hepsini gizler.
+   * Verilen noktaları çizer; aktif kimlikli işaretin noktaları büyük çizilir. adlar açıkken her
+   * noktanın adı yazılır, kapalıyken yalnız aktif işaretinki. Boş liste hepsini gizler.
    * @param {{ isaret: Isaret, nokta: IsaretNoktasi }[]} noktalar
    * @param {string | null} aktif
    * @param {TerimDili} terimDili
+   * @param {boolean} [adlar]
    */
-  goster(noktalar, aktif, terimDili) {
+  goster(noktalar, aktif, terimDili, adlar = true) {
     this.cizilen = noktalar.map(({ isaret, nokta }) => {
       const normal = new THREE.Vector3().fromArray(nokta.normal).normalize();
       const konum = new THREE.Vector3().fromArray(nokta.konum).addScaledVector(normal, DISARI);
@@ -172,26 +192,38 @@ export class IsaretGorunumu {
     });
     this.aktif = aktif && this.cizilen.some((c) => c.isaret.id === aktif) ? aktif : null;
     this.terimDili = terimDili;
+    this.adlar = adlar;
     const aktifler = this.cizilen.filter((c) => c.isaret.id === this.aktif);
     const obur = this.cizilen.filter((c) => c.isaret.id !== this.aktif);
     bulutaYaz(this.bulutlar.nokta, obur.filter((c) => !c.isaret.degisken));
     bulutaYaz(this.bulutlar.halka, obur.filter((c) => c.isaret.degisken));
     bulutaYaz(this.bulutlar.aktif, aktifler);
-    while (this.etiketler.length < aktifler.length) {
+    while (this.etiketler.length < this.cizilen.length) {
       const e = el('div', { sinif: 'isaretEtiketi terim', 'aria-hidden': 'true' });
       e.hidden = true;
       this.kap.append(e);
       this.etiketler.push(e);
     }
-    this.etiketler.forEach((e, i) => {
-      const c = aktifler[i];
+    this.genislikler = this.etiketler.map((e, i) => {
+      const c = this.cizilen[i];
       e.hidden = true;
-      if (!c) return;
+      if (!c) return 0;
       const { ad, dil } = isaretAdi(c.isaret, terimDili);
       e.textContent = ad;
       e.lang = dil;
+      e.classList.toggle('aktif', c.isaret.id === this.aktif);
+      e.classList.toggle('degisken', Boolean(c.isaret.degisken));
+      e.style.visibility = 'hidden';
+      e.hidden = false;
+      const w = e.offsetWidth;
+      e.hidden = true;
+      e.style.visibility = '';
+      return w;
     });
+    this.ortu.anahtar = '';
+    this.cizgiler.replaceChildren(); // bir sonraki çizimde yeniden kurulur
     this.sahne.ustGecisIste('isaret', this.cizilen.length > 0);
+    this.sahne.ciz();
   }
 
   gizle() {
@@ -284,30 +316,104 @@ export class IsaretGorunumu {
     return { yon, acik: false };
   }
 
-  /** Seçilen işaretin adlarını noktalarının yanına taşır (her çizimden sonra). */
-  etiketleriYerlestir() {
-    const aktifler = this.cizilen.filter((c) => c.isaret.id === this.aktif);
-    if (!aktifler.length) {
-      for (const e of this.etiketler) e.hidden = true;
-      return;
+  /**
+   * Noktalar kameradan görünüyor mu. Işın atmak pahalıdır: kamera kıpırdamadıkça önceki sonuç
+   * kullanılır, kıpırdarken en çok ORTU_ARALIGI'nda bir yinelenir ve kamera durunca bir çizim
+   * daha istenir ki son durum doğru kalsın.
+   * @returns {boolean[]}
+   */
+  #acikliklar() {
+    const k = this.sahne.kamera;
+    const anahtar = `${k.position.toArray().map((/** @type {number} */ x) => x.toFixed(4))}|${this.sahne.kontrol.target.toArray().map((/** @type {number} */ x) => x.toFixed(4))}|${this.cizilen.length}`;
+    const simdi = performance.now();
+    const o = this.ortu;
+    if (anahtar === o.anahtar && o.acik.length === this.cizilen.length) return o.acik;
+    if (o.acik.length === this.cizilen.length && simdi - o.zaman < ORTU_ARALIGI) {
+      clearTimeout(o.sayac);
+      o.sayac = window.setTimeout(() => this.sahne.ciz(), ORTU_ARALIGI);
+      return o.acik;
     }
+    o.anahtar = anahtar;
+    o.zaman = simdi;
+    o.acik = this.cizilen.map((c) => this.#acikta(c.konum));
+    return o.acik;
+  }
+
+  /**
+   * Adları yerleştirir (her çizimden sonra). Görünen noktalar yapının ekrandaki ortasına göre
+   * sola ve sağa ayrılır; her yanın adları noktaların dışındaki bir sütuna, noktalarının
+   * yüksekliğine en yakın yere, birbirine binmeden dizilir ve noktalarına çizgiyle bağlanır.
+   * Görünür alana sığmayan adlar yazılmaz.
+   */
+  etiketleriYerlestir() {
+    const gizle = () => {
+      for (const e of this.etiketler) e.hidden = true;
+      this.cizgiler.replaceChildren();
+    };
+    const yazilacak = this.cizilen.map((c) => this.adlar || c.isaret.id === this.aktif);
+    if (!yazilacak.some(Boolean)) return gizle();
     const t = this.sahne.tuval.getBoundingClientRect();
     const k = this.kap.getBoundingClientRect();
+    const dx = t.left - k.left;
+    const dy = t.top - k.top;
     const kp = this.sahne.kenarPayi();
     this.sahne.kamera.updateMatrixWorld();
+    const acik = this.#acikliklar();
+    const sol = kp.sol + 6;
+    const sag = t.width - kp.sag - 6;
+    const ust = kp.ust + 6;
+    const alt = t.height - kp.alt - 6;
+    /** @type {{ i: number, x: number, y: number }[]} */
+    const gorunen = [];
+    this.cizilen.forEach((c, i) => {
+      if (!yazilacak[i] || !acik[i]) return;
+      const p = this.#ekranda(c.konum);
+      if (p && p.x >= sol && p.x <= sag && p.y >= ust && p.y <= alt) gorunen.push({ i, ...p });
+    });
+    if (!gorunen.length) return gizle();
+    const yukseklik = this.etiketler[gorunen[0].i].offsetHeight || 26;
+    const orta = gorunen.reduce((n, g) => n + g.x, 0) / gorunen.length;
+    /** @type {Map<number, { x: number, y: number, uc: number }>} etiketin sol üst köşesi ve çizginin değdiği x */
+    const yerler = new Map();
+    for (const yan of [-1, 1]) {
+      const grup = gorunen.filter((g) => (yan < 0 ? g.x < orta : g.x >= orta)).sort((a, b) => a.y - b.y);
+      if (!grup.length) continue;
+      const kenar = yan < 0 ? Math.min(...grup.map((g) => g.x)) - SUTUN_ARALIGI : Math.max(...grup.map((g) => g.x)) + SUTUN_ARALIGI;
+      // Önce noktaların yüksekliğinde, binmeden aşağı doğru; taşanlar yukarı itilir.
+      /** @type {number[]} */
+      const ylar = [];
+      for (const g of grup) ylar.push(Math.max(g.y - yukseklik / 2, ylar.length ? ylar[ylar.length - 1] + yukseklik + AD_BOSLUGU : ust));
+      for (let j = ylar.length - 1, sinir = alt - yukseklik; j >= 0; j--) {
+        ylar[j] = Math.min(ylar[j], sinir);
+        sinir = ylar[j] - yukseklik - AD_BOSLUGU;
+      }
+      grup.forEach((g, j) => {
+        const y = ylar[j];
+        if (y < ust) return; // sütuna sığmadı
+        const w = this.genislikler[g.i];
+        const x = yan < 0 ? Math.max(sol, kenar - w) : Math.min(kenar, sag - w);
+        yerler.set(g.i, { x, y, uc: yan < 0 ? x + w : x });
+      });
+    }
+    /** @type {SVGLineElement[]} */
+    const cizgiler = [];
     this.etiketler.forEach((e, i) => {
-      const c = aktifler[i];
-      const p = c ? this.#ekranda(c.konum) : null;
-      // Arayüzün kapattığı kenarlarda ya da kemiğin arkasında kalan noktanın adı yazılmaz.
-      const gorunur = p && p.x >= kp.sol && p.x <= t.width - kp.sag && p.y >= kp.ust && p.y <= t.height - kp.alt && this.#acikta(c.konum);
-      if (!p || !gorunur) {
+      const yer = yerler.get(i);
+      if (!yer) {
         e.hidden = true;
         return;
       }
       e.hidden = false;
-      const x = Math.min(t.left - k.left + p.x + 12, k.width - e.offsetWidth - 6);
-      const y = Math.max(6, t.top - k.top + p.y - e.offsetHeight - 10);
-      e.style.transform = `translate(${Math.max(6, x)}px, ${y}px)`;
+      e.style.transform = `translate(${Math.round(dx + yer.x)}px, ${Math.round(dy + yer.y)}px)`;
+      const g = /** @type {{ x: number, y: number }} */ (gorunen.find((n) => n.i === i));
+      const cizgi = /** @type {SVGLineElement} */ (document.createElementNS(SVG, 'line'));
+      cizgi.setAttribute('x1', String(dx + g.x));
+      cizgi.setAttribute('y1', String(dy + g.y));
+      cizgi.setAttribute('x2', String(dx + yer.uc));
+      cizgi.setAttribute('y2', String(dy + yer.y + yukseklik / 2));
+      if (this.cizilen[i].isaret.id === this.aktif) cizgi.classList.add('aktif');
+      cizgiler.push(cizgi);
     });
+    this.cizgiler.replaceChildren(...cizgiler);
   }
 }

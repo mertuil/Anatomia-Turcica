@@ -13,20 +13,17 @@ import { TEMA_ANAHTARI, TEMA_RENGI, saklanacakTema, temaCoz } from '../site/js/t
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const oku = (/** @type {string} */ goreli) => readFileSync(path.join(site, goreli), 'utf8');
 
-test('kayıtlı seçim cihazın tercihinden önce gelir; kayıt yoksa ya da bozuksa cihaz izlenir', () => {
-  assert.equal(temaCoz('acik', false), 'acik');
-  assert.equal(temaCoz('koyu', true), 'koyu');
-  assert.equal(temaCoz(null, true), 'acik');
-  assert.equal(temaCoz(null, false), 'koyu');
-  assert.equal(temaCoz('mor', true), 'acik');
-  assert.equal(temaCoz(42, false), 'koyu');
+test('kayıtlı açık seçim geçerlidir; kayıt yoksa ya da bozuksa görünüm koyudur', () => {
+  assert.equal(temaCoz('acik'), 'acik');
+  assert.equal(temaCoz('koyu'), 'koyu');
+  assert.equal(temaCoz(null), 'koyu', 'varsayılan koyu (306)');
+  assert.equal(temaCoz('mor'), 'koyu');
+  assert.equal(temaCoz(42), 'koyu');
 });
 
-test('cihazın tercihiyle aynı seçim saklanmaz: görünüm yeniden cihazı izler', () => {
-  assert.equal(saklanacakTema('acik', true), null);
-  assert.equal(saklanacakTema('koyu', false), null);
-  assert.equal(saklanacakTema('acik', false), 'acik');
-  assert.equal(saklanacakTema('koyu', true), 'koyu');
+test('varsayılan görünüm saklanmaz', () => {
+  assert.equal(saklanacakTema('koyu'), null);
+  assert.equal(saklanacakTema('acik'), 'acik');
 });
 
 test('açılış betiği tema.js ile aynı saklama anahtarını ve renkleri kullanır', () => {

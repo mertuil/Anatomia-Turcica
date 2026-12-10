@@ -40,5 +40,5 @@ test('panellerde kullanılan her anahtar tanımlı, tanımlı her anahtar kullan
 test('aracCevirisi yer tutucuları doldurur, bilinmeyen dilde Türkçeye düşer', () => {
   const m = aracCevirisi('en');
   assert.equal(m('hareket.kaynak', { eser: 'X', sayfa: '5' }), 'Source: X, p. 5');
-  assert.equal(aracCevirisi(/** @type {any} */ ('de'))('kesit.baslik'), 'Kesit');
+  assert.equal(aracCevirisi(/** @type {any} */ ('de'))('kesit.duzlem'), 'Düzlem');
 });

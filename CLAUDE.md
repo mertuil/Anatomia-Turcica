@@ -12,7 +12,7 @@ Bu dosya her oturumun başında okunur. Ayrıntılar `belgeler/` altındadır. B
 
 ## Değişmez kurallar
 
-1. **İçerik özgündür.** Başka bir platformdan (EasyAnat, Complete Anatomy, Kenhub ve benzerleri), atlastan ya da ders kitabından metin, soru, görsel ya da veri dosyası alınmaz, çevrilmez, cümle cümle yeniden yazılarak aktarılmaz. Bilgi standart kaynaklardan öğrenilir, cümleler bizimdir. Başka platformların özellik fikirleri örnek alınabilir; arayüz tasarımları kopyalanmaz.
+1. **İçerik özgündür.** Başka bir platformdan (EasyAnat, Complete Anatomy, Kenhub ve benzerleri), atlastan ya da ders kitabından metin, soru, görsel ya da veri dosyası alınmaz, çevrilmez, cümle cümle yeniden yazılarak aktarılmaz. Bilgi standart kaynaklardan öğrenilir, cümleler bizimdir. Başka platformların özellik fikirleri örnek alınabilir. Arayüzün düzeni, menüleri ve davranışı sahibinin kararıyla EasyAnat'takine olabildiğince yakındır (`belgeler/KARARLAR.md`, 296). Bu düzen kendi kodumuzla ve kendi içeriğimizle kurulur: EasyAnat'ın kodu, simgeleri, görselleri, model ve veri dosyaları, metinleri ve soruları alınmaz, çevrilmez; ad ve logo bizimdir.
 2. **Uydurma yok.** Emin olmadığın anatomik bilgiyi yazma. Latince ve İngilizce adlar kaynak tablodan alınır, FIPAT'ın TA2 belgesiyle karşılaştırılarak doğrulanır ve sahibinin onayını beklemeden yayınlanır. Türkçe adlar, kalıpla kurulmuş adlar ve kart metinleri taslak başlar; yalnız sahibinin onayladıkları yayına girer. Sahibinin onay bayraklarını sen çevirmezsin; onay listesi verirse bayrak onun adına çevrilir.
 3. **Kaynak göster.** Kart metni yazarken dayandığın kaynağı ve sayfayı kayda ekle.
 4. **Terimler TA2'ye göredir.** Latince ad ve TA2 kimliği kayıtta tutulur. Türkçe adlar ancak sahibinin onayıyla kesinleşir.

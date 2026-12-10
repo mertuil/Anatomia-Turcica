@@ -36,7 +36,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  *   goruntuAdresi?: string | null,
  *   olay: { kapat: () => void, odakla: () => void, izole: () => void, gizle: () => void,
  *           karsilastir: () => void, yapiSec: (yapi: Yapi) => void, daralt: () => void,
- *           isaretSec?: (id: string) => void }
+ *           isaretSec?: (id: string) => void, isaretAc?: (acik: boolean) => void, isaretGoster?: (goster: boolean) => void, yapismaAc?: (acik: boolean) => void }
  * }} KartGirdisi
  *   terimDili: adların dili; Türkçe arayüzde 'la', İngilizcede 'en' (dil.js, adDili)
  *   altYapilar: yapının doğrudan alt kayıtları, verideki (anatomik) sırayla
@@ -57,7 +57,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  * türüne göre, sahnedeki rengin örneğiyle (renkler css/ana.css, js/yapisma-arayuz.js).
  * Veri ilk gerektiğinde indirildiği için önce "yükleniyor" durumu gelir.
  * @typedef {{ durum: 'yukleniyor' | 'hata', kemik: boolean }
- *   | { durum: 'hazir', kemik: boolean, gruplar: { tur: string, yapilar: Yapi[] }[] }} YapismaBolumu
+ *   | { durum: 'hazir', kemik: boolean, acik?: boolean, gruplar: { tur: string, yapilar: Yapi[] }[] }} YapismaBolumu
  */
 
 /**
@@ -66,7 +66,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  * ayrı. Ada basınca işaret modelde gösterilir, seçili ada yeniden basınca bırakılır.
  * Veri ilk gerektiğinde indirildiği için önce "yükleniyor" durumu gelir.
  * @typedef {{ durum: 'yukleniyor' | 'hata' }
- *   | { durum: 'hazir', gruplar: IsaretGrubu[], aktif: string | null }} IsaretBolumu
+ *   | { durum: 'hazir', gruplar: IsaretGrubu[], aktif: string | null, acik: boolean, goster: boolean }} IsaretBolumu
  */
 
 /**
@@ -149,9 +149,25 @@ function yapismaBolumu(g) {
     for (const hedef of grup.yapilar) dd.append(yapiBagi(hedef, g));
     liste.append(el('div', {}, el('dt', {}, el('span', { sinif: `renk ${grup.tur}`, 'aria-hidden': 'true' }), t(`yapisma.${grup.tur}`)), dd));
   }
-  bolum.append(liste);
-  if (y.gruplar.some((grup) => grup.tur === 'belirsiz')) bolum.append(el('p', { sinif: 'soluk kucuk' }, t('yapisma.belirsizNot')));
-  return bolum;
+  const belirsiz = y.gruplar.some((grup) => grup.tur === 'belirsiz') ? el('p', { sinif: 'soluk kucuk' }, t('yapisma.belirsizNot')) : null;
+  if (!y.kemik) {
+    bolum.append(liste);
+    if (belirsiz) bolum.append(belirsiz);
+    return bolum;
+  }
+  // Kemikte bölüm kapalı gelir; açılınca alanlar modelde boyanır (306).
+  const sayi = y.gruplar.reduce((n, grup) => n + grup.yapilar.length, 0);
+  const ayrinti = /** @type {HTMLDetailsElement} */ (el(
+    'details',
+    { sinif: 'isaretAyrinti' },
+    el('summary', {}, el('h3', {}, t('yapisma.kemikBaslik'), el('span', { sinif: 'isaretSayi' }, String(sayi)))),
+    liste,
+    belirsiz,
+    el('p', { sinif: 'soluk kucuk' }, t('yapisma.kemikIpucu')),
+  ));
+  ayrinti.open = Boolean(y.acik);
+  ayrinti.addEventListener('toggle', () => g.olay.yapismaAc?.(ayrinti.open));
+  return el('section', { sinif: 'kartBolum kartYapisma' }, ayrinti);
 }
 
 /**
@@ -183,6 +199,22 @@ function isaretBolumu(g) {
     }
     return ul;
   };
+  const sayi = b.gruplar.reduce((n, grup) => n + grup.isaretler.length + grup.degiskenler.length, 0);
+  const ayrinti = /** @type {HTMLDetailsElement} */ (el(
+    'details',
+    { sinif: 'isaretAyrinti' },
+    el('summary', {}, el('h3', {}, el('span', { sinif: 'renk isaret', 'aria-hidden': 'true' }), t('isaret.baslik'), el('span', { sinif: 'isaretSayi' }, String(sayi)))),
+  ));
+  // Liste kapalı gelir; bir işaret seçiliyken açıktır. İşaretler ve adları modelde
+  // varsayılan olarak görünür; düğme gizler ve yeniden gösterir (310).
+  ayrinti.open = b.acik || Boolean(b.aktif);
+  ayrinti.addEventListener('toggle', () => g.olay.isaretAc?.(ayrinti.open));
+  const goster = el(
+    'button',
+    { type: 'button', sinif: 'kucukDugme isaretGoster', 'aria-pressed': String(!b.goster), onclick: () => g.olay.isaretGoster?.(!b.goster) },
+    t(b.goster ? 'isaret.gizle' : 'isaret.goster'),
+  );
+  const hazirBolum = el('section', { sinif: 'kartBolum kartIsaret' }, goster, ayrinti);
   for (const grup of b.gruplar) {
     const kap = el('div', { sinif: 'isaretGrubu' });
     if (b.gruplar.length > 1) kap.append(el('h4', {}, yapiBagi(grup.kemik, g)));
@@ -190,10 +222,10 @@ function isaretBolumu(g) {
     if (grup.degiskenler.length) {
       kap.append(el('p', { sinif: 'isaretAlt' }, el('span', { sinif: 'renk isaret halka', 'aria-hidden': 'true' }), t('kart.degisken')), liste(grup.degiskenler));
     }
-    bolum.append(kap);
+    ayrinti.append(kap);
   }
-  bolum.append(el('p', { sinif: 'soluk kucuk' }, t('isaret.ipucu')));
-  return bolum;
+  ayrinti.append(el('p', { sinif: 'soluk kucuk' }, t('isaret.ipucu')));
+  return hazirBolum;
 }
 
 /**

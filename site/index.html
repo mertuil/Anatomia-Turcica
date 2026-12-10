@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#111f2c">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <!-- Ana ekrana eklenince kullanılan ad ve simgeler (307); simgeler gorsel/simge.svg'den çizildi. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="gorsel/simge-apple.png">
+  <meta name="apple-mobile-web-app-title" content="Anatomia Turcica">
   <link rel="stylesheet" href="css/ana.css">
   <!-- Açık ya da koyu görünüm sayfa çizilmeden seçilir (açılışta renk değişip göz kırpmasın). -->
   <script src="js/tema-ilk.js"></script>
@@ -22,23 +26,25 @@
   </script>
 </head>
 <body>
-  <div class="uygulama">
-    <header class="ust" id="ust"></header>
+  <div class="uygulama" id="uygulama">
     <div class="bant" id="bant" role="status" hidden></div>
+    <!-- Üst çubuk sahnenin üstünde saydam durur (8. faz): tuval onun arkasında da çizilir. -->
+    <header class="ust" id="ust"></header>
     <main class="govde">
       <div class="atlas" id="atlas">
         <div class="sahneKabi" id="sahneKabi"><canvas id="tuval" role="img"></canvas></div>
-        <div class="araclar" id="araclar"></div>
-        <aside class="yanPanel" id="sahnePaneli" hidden></aside>
-        <aside class="yanPanel" id="katmanPaneli" hidden></aside>
-        <aside class="yanPanel" id="listePaneli" hidden></aside>
-        <aside class="yanPanel" id="kesitPaneli" hidden></aside>
-        <aside class="yanPanel" id="hareketPaneli" hidden></aside>
-        <aside class="yanPanel" id="vokselPaneli" hidden></aside>
+        <aside class="sistemPaneli" id="sistemPaneli" hidden></aside>
+        <button class="sistemDugmesi" id="sistemDugmesi" type="button" hidden></button>
+        <div class="sahneCubugu" id="sahneCubugu" hidden></div>
+        <aside class="yanPanel listePaneli" id="listePaneli" hidden></aside>
+        <div class="kesitKatmani" id="kesitPaneli" hidden></div>
+        <aside class="yanPanel solPanel" id="hareketPaneli" hidden></aside>
+        <aside class="yanPanel solPanel" id="vokselPaneli" hidden></aside>
         <div class="balon terim" id="balon" hidden></div>
-        <div class="bolgeCipi" id="bolgeCipi" hidden></div>
-        <p class="ilkIpucu" id="ilkIpucu" hidden></p>
+        <section class="rehber" id="rehber" hidden></section>
         <div class="bildirim" id="bildirim" role="status" hidden></div>
+        <div class="ipuclari" id="ipuclari"></div>
+        <div class="sagAlt" id="sagAlt"></div>
         <aside class="panel" id="panel" hidden></aside>
         <div class="yukleme" id="yukleme" role="status">
           <div class="yuklemeIc">
@@ -48,7 +54,9 @@
         </div>
       </div>
       <section class="sayfa" id="sayfa" hidden></section>
+      <div class="digerMenu" id="digerMenu" hidden></div>
     </main>
+    <nav class="altGezinme" id="altGezinme"></nav>
   </div>
   <noscript><p class="jsYok">Bu sayfa JavaScript ile çalışır. / This page needs JavaScript.</p></noscript>
   <script type="module" src="js/ana.js"></script>

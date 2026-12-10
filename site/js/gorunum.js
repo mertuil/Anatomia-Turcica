@@ -32,12 +32,29 @@ const OLCUM_EN_AZ_ORAN = 0.1;
 /** Yüzey alanı hesabında ağ başına bakılan en çok üçgen. */
 const ALAN_ORNEGI = 600;
 
+/** Kemik malzemesinde köşe renginin doygunluk çarpanı ve renk çarpanı (doğrusal RGB). */
+const KEMIK_DOYGUNLUK = 1.35;
+const KEMIK_CARPAN = [0.9, 0.84, 0.74];
+
 function malzemeleriKur() {
   // Doku ayrımı (kemik, kıkırdak, kas, tendon...) modeldeki köşe renginden gelir;
   // buradaki renk onunla çarpılır.
   const ortak = { vertexColors: true, roughness: 0.62, metalness: 0, side: THREE.DoubleSide };
+  // Kemik (306): köşe rengi daha doygun ve biraz koyu çizilir; kemik sarımsı, kıkırdak mavimsi
+  // kalır. Yalnız iskelet ağlarında kullanılır (uygula, ortucu kümesi).
+  const kemik = new THREE.MeshStandardMaterial({ ...ortak, roughness: 0.55 });
+  kemik.onBeforeCompile = (/** @type {{ fragmentShader: string }} */ gol) => {
+    gol.fragmentShader = gol.fragmentShader.replace(
+      '#include <color_fragment>',
+      `#include <color_fragment>
+      float parlaklik = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+      diffuseColor.rgb = max(mix(vec3(parlaklik), diffuseColor.rgb, ${KEMIK_DOYGUNLUK.toFixed(2)}), 0.0) * vec3(${KEMIK_CARPAN.map((x) => x.toFixed(3)).join(', ')});`,
+    );
+  };
+  kemik.customProgramCacheKey = () => 'kemik';
   return {
     normal: new THREE.MeshStandardMaterial({ ...ortak }),
+    kemik,
     /** Adı henüz yayınlanmayan, seçilemeyen ağlar */
     baglam: new THREE.MeshStandardMaterial({ ...ortak, color: 0xb4b8bd }),
     uzerinde: new THREE.MeshStandardMaterial({ ...ortak, color: 0xc4f1f2, emissive: 0x1f7f8a, emissiveIntensity: 0.85 }),
@@ -104,7 +121,7 @@ export class Gorunum {
     this.secili = new Set();
     /** @type {Set<string>} */
     this.uzerinde = new Set();
-    /** @type {Map<string, 'dogru' | 'yanlis'>} */
+    /** @type {Map<string, 'dogru' | 'yanlis' | 'secili'>} */
     this.isaret = new Map();
     /** İşaretli olmayan ağlar soluk gösterilsin mi (quizde cevap anı) */
     this.hayalet = false;
@@ -223,7 +240,7 @@ export class Gorunum {
           katman = cizimKatmani(sistem);
           if (ciziliyor) saydamKatmanlar.add(katman);
         } else {
-          malzeme = this.malzeme[tur];
+          malzeme = tur === 'normal' && this.ortucu.has(ad) ? this.malzeme.kemik : this.malzeme[tur];
         }
       }
       ag.material = malzeme;
@@ -296,7 +313,8 @@ export class Gorunum {
   /**
    * Quiz işaretleri. hayalet açıksa işaretli olmayan ağlar soluk gösterilir;
    * böylece doğru yapı, başka yapıların içinde ya da arkasında olsa da görünür.
-   * @param {Map<string, 'dogru' | 'yanlis'>} isaret
+   * 'secili': quiz yolunda ayrıntısı açık ünitenin yapıları (312).
+   * @param {Map<string, 'dogru' | 'yanlis' | 'secili'>} isaret
    * @param {boolean} [hayalet]
    */
   isaretle(isaret, hayalet = false) {
@@ -481,6 +499,55 @@ export class Gorunum {
     const erisilebilir = new Set();
     for (const [ad, o] of olcum) if (o.piksel >= OLCUM_EN_AZ_PIKSEL && o.oran >= OLCUM_EN_AZ_ORAN) erisilebilir.add(ad);
     return erisilebilir;
+  }
+
+  /**
+   * Seçili ağların verilen yönlerin her birinden görünen alanı (m²; öbür çizilen ağlar
+   * önünü örter; saydam çizilen sistemler örtmez). Kamera, seçimi ekrana getirirken yapının
+   * göründüğü yönü bununla seçer (310). Ölçüm yapılamazsa null. (Tampon her yönde kutunun
+   * izdüşümüne göre ölçeklenir; bu yüzden piksel sayısı değil alan karşılaştırılır.)
+   * @param {Iterable<string>} secili
+   * @param {THREE.Vector3[]} yonler Hedeften kameraya doğru
+   * @param {number} uzaklik Kameranın seçimin ortasına uzaklığı
+   * @returns {number[] | null}
+   */
+  gorunenAlan(secili, yonler, uzaklik) {
+    const secilen = new Set([...secili].filter((ad) => this.aglar.has(ad) && this.#ciziliyor(ad)));
+    if (!secilen.size) return null;
+    const kimlik = (/** @type {number} */ n) => {
+      const m = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false });
+      m.color.setRGB(n / 255, 0, 0, THREE.LinearSRGBColorSpace);
+      return m;
+    };
+    const [bir, iki] = [kimlik(1), kimlik(2)];
+    try {
+      for (const [ad, ag] of this.aglar) {
+        if (!this.#ciziliyor(ad)) continue;
+        if (!secilen.has(ad) && this.#saydamMi(ad)) {
+          ag.visible = false;
+          continue;
+        }
+        ag.material = secilen.has(ad) ? bir : iki;
+        ag.layers.set(0);
+      }
+      for (const o of this.ortuler) o.visible = false;
+      return this.sahne.kimlikSay(this.kutu(secilen), yonler, 128, uzaklik).map((o) => (o.sayim.get(1) ?? 0) * o.pikselAlani);
+    } catch (hata) {
+      console.error(hata);
+      return null;
+    } finally {
+      bir.dispose();
+      iki.dispose();
+      for (const o of this.ortuler) o.visible = true;
+      this.uygula();
+    }
+  }
+
+  /** Ağ saydam çizilen bir sistemde mi (opaklığı 1'den küçük). @param {string} ad */
+  #saydamMi(ad) {
+    const sistem = this.agSistemi.get(ad);
+    const deger = sistem === undefined ? undefined : this.opaklik.get(sistem);
+    return deger !== undefined && deger < 1;
   }
 
   /**

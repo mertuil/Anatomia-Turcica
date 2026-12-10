@@ -547,10 +547,24 @@ export function levhaEkraniKur(g) {
   const yan = el('div', { sinif: 'levhaYan' });
   const durum = el('div', { sinif: 'levhaDurum', role: 'status' });
   const lejant = el('ul', { sinif: 'levhaLejant', hidden: true });
-  const govde = el('div', { sinif: 'levhaGovde', hidden: true }, el('div', { sinif: 'levhaSol' }, cerceve, lejant), yan);
-  const ust = el('div', { sinif: 'levhaUst' });
+  const govde = el('div', { sinif: 'levhaGovde', hidden: true }, cerceve, lejant);
+  // EasyAnat'taki üç sütun (313): solda katalog (bölümler ve levhalar), ortada başlık ve
+  // çerçeveli levha, sağda kipler ve yapılar. Dar düzende alt alta gelir.
+  const katalog = el('aside', { sinif: 'levhaKatalog' });
+  const bas = el('header', { sinif: 'levhaBas' });
   const kaynak = el('footer', { sinif: 'levhaKaynak soluk kucuk' });
-  const makale = el('article', { sinif: 'levhaIc' }, ust, durum, govde, kaynak);
+  const orta = el('div', { sinif: 'levhaOrta' }, bas, el('div', { sinif: 'levhaSahne' }, durum, govde), kaynak);
+  const kipKabi = el('div', { sinif: 'levhaKipler', role: 'group', 'aria-label': m('kip') });
+  const sag = el('aside', { sinif: 'levhaSag' }, kipKabi, yan);
+  const makale = el('article', { sinif: 'levhaIc' }, katalog, orta, sag);
+  /** Katalogda açık bölüm (levhanın bölümü; düğmeyle başkası seçilebilir). @type {LevhaBolumu | null} */
+  let katalogBolumu = null;
+  /** Levhanın adı iki parça: konu ve bakış ("Üst ekstremite kemikleri" / "önden"). @param {LevhaTanimi} l */
+  const adParcalari = (l) => {
+    const ad = dilde(l.ad);
+    const i = ad.indexOf(', ');
+    return i < 0 ? [ad, ''] : [ad.slice(0, i), ad.slice(i + 2)];
+  };
 
   /**
    * Levhanın altındaki kaynak satırı: çizime giren modellerin atıfları ve lisansı (LISANSLAR.md, 3. bölüm).
@@ -748,7 +762,7 @@ export function levhaEkraniKur(g) {
     const acik = adlarAcik();
     const yanda = acik && alanEn >= GENIS_CERCEVE;
     const yanPay = yanda ? Math.min(250, Math.max(150, Math.round(alanEn * 0.24))) : 0;
-    const enYuksek = Math.max(340, window.innerHeight - 190);
+    const enYuksek = Math.max(340, window.innerHeight - 260);
     const olcek = Math.min((alanEn - 2 * yanPay) / cizim.en, enYuksek / cizim.boy);
     const gEn = Math.max(1, Math.round(cizim.en * olcek));
     const gBoy = Math.max(1, Math.round(cizim.boy * olcek));
@@ -944,21 +958,49 @@ export function levhaEkraniKur(g) {
   // ---------------------------------------------------------------------------------------
 
   function ustCiz() {
-    const sekme = (/** @type {LevhaKipi} */ k) => el('button', {
-      type: 'button', sinif: kip === k ? 'sekme secili' : 'sekme', 'aria-pressed': String(kip === k),
-      onclick: () => kipSec(k),
-    }, m(k));
-    const secici = /** @type {HTMLSelectElement} */ (el('select', { onchange: (/** @type {Event} */ e) => levhaSec(/** @type {HTMLSelectElement} */ (e.target).value) },
-      ...dosya.bolumler.map((b) => el('optgroup', { label: dilde(b.ad) },
-        ...b.levhalar.map((l) => el('option', { value: l.id, selected: l === levha }, dilde(l.ad)))))));
-    doldur(ust,
-      el('p', {}, el('a', { href: '#/', sinif: 'geriBag' }, `← ${m('geri')}`)),
+    const bolumu = dosya.bolumler.find((b) => b.levhalar.includes(levha)) ?? dosya.bolumler[0];
+    const acik = katalogBolumu ?? bolumu;
+    doldur(katalog,
       el('h1', {}, m('baslik')),
       el('p', { sinif: 'soluk' }, m('giris')),
-      el('div', { sinif: 'levhaUstSatir' },
-        el('label', { sinif: 'levhaSec' }, el('span', {}, m('levha')), secici),
-        el('div', { sinif: 'sekmeler', role: 'group', 'aria-label': m('kip') }, sekme('kesfet'), sekme('bul'), sekme('adlandir'))),
-    );
+      el('p', { sinif: 'levhaUstYazi' }, m('bolum')),
+      el('div', { sinif: 'levhaBolumler', role: 'group', 'aria-label': m('bolum') },
+        ...dosya.bolumler.map((b) => el('button', {
+          type: 'button', 'aria-pressed': String(b === acik),
+          onclick: () => { katalogBolumu = b; ustCiz(); },
+        }, dilde(b.ad)))),
+      el('ul', { sinif: 'levhaListesi', 'aria-label': m('levha') },
+        ...acik.levhalar.map((l) => {
+          const [konu, bakis] = adParcalari(l);
+          return el('li', {}, el('button', {
+            type: 'button', sinif: l === levha ? 'levhaKalem secili' : 'levhaKalem', 'aria-current': l === levha ? 'true' : null,
+            onclick: () => levhaSec(l.id),
+          }, el('span', { sinif: 'levhaKalemAd' }, konu), bakis ? el('span', { sinif: 'levhaKalemAlt' }, bakis) : null));
+        })));
+    // Seçili levha listede görünür kalsın; yalnız liste kaydırılır, sayfa yerinde kalır.
+    const liste = katalog.querySelector('.levhaListesi');
+    const secik = katalog.querySelector('.levhaKalem.secili')?.parentElement;
+    if (liste instanceof HTMLElement && secik instanceof HTMLElement) {
+      requestAnimationFrame(() => {
+        const l = liste.getBoundingClientRect();
+        const k = secik.getBoundingClientRect();
+        if (k.top < l.top || k.bottom > l.bottom) liste.scrollTop += k.top - l.top - 8;
+        if (k.left < l.left || k.right > l.right) liste.scrollLeft += k.left - l.left - 8;
+      });
+    }
+
+    const [konu, bakis] = adParcalari(levha);
+    const adlarDugmesi = kip === 'kesfet' && cizim
+      ? el('button', {
+        type: 'button', sinif: 'levhaAdlar', 'aria-pressed': String(adlarAcik()),
+        onclick: () => { etiketlerAcik = !adlarAcik(); yerlestir(); ustCiz(); yanCiz(); },
+      }, m('adlar'))
+      : null;
+    doldur(bas, el('div', {}, el('h2', {}, konu), bakis ? el('p', { sinif: 'soluk' }, bakis) : null), adlarDugmesi);
+
+    doldur(kipKabi, ...(/** @type {LevhaKipi[]} */ (['kesfet', 'adlandir', 'bul'])).map((k) => el('button', {
+      type: 'button', 'aria-pressed': String(kip === k), onclick: () => kipSec(k),
+    }, m(k))));
   }
 
   function yanCiz() {
@@ -977,12 +1019,6 @@ export function levhaEkraniKur(g) {
     if (!cizim) return;
     const y = secili !== null ? yapi(secili) : null;
     const numarali = adlarAcik() && cerceve.clientWidth < GENIS_CERCEVE;
-    const onay = /** @type {HTMLInputElement} */ (el('input', { type: 'checkbox', checked: adlarAcik() }));
-    onay.addEventListener('change', () => {
-      etiketlerAcik = onay.checked;
-      yerlestir();
-      yanCiz();
-    });
     doldur(yan,
       el('section', { sinif: 'levhaSecili' },
         y
@@ -992,8 +1028,7 @@ export function levhaEkraniKur(g) {
             el('div', { sinif: 'levhaEylem' },
               y.kart ? el('a', { sinif: 'dugme', href: y.kart }, mt('kartAc')) : null,
               el('button', { type: 'button', sinif: 'dugme', onclick: () => sec(null) }, m('secimiKaldir'))))
-          : el('p', { sinif: 'soluk' }, mt('secimYok'))),
-      el('label', { sinif: 'onay' }, onay, el('span', {}, m('etiketler'))),
+          : el('div', { sinif: 'levhaYardim' }, el('h2', {}, mt('yardimBaslik')), el('p', {}, mt('secimYok')))),
       el('section', { sinif: 'levhaListe' },
         el('h2', {}, mt('yapiSayisi', { n: cizim.gorunenler.length })),
         el('ul', {}, ...cizim.gorunenler.map((x, i) => el('li', {}, el('button', {
@@ -1104,6 +1139,7 @@ export function levhaEkraniKur(g) {
     const yeni = levhalar.find((l) => l.id === id);
     if (!yeni || yeni === levha) return;
     levha = yeni;
+    katalogBolumu = null;
     ustCiz();
     hazirla();
     bildir();

@@ -126,3 +126,10 @@ test('katılan kaslar: gerçek kartlarda her sunulan hareketin en az bir kası v
     }
   }
 });
+
+test('hareket düğmesi yalnız içerik yayındaysa görünür: AYAR.hareket.yayinda verideki onaylarla aynıdır', async () => {
+  const { AYAR } = await import('../site/js/ayar.js');
+  const dosya = oku('hareketler.json');
+  const onayli = dosya.eklemler.some((/** @type {{ dogrulandi: boolean }} */ e) => e.dogrulandi === true);
+  assert.equal(AYAR.hareket.yayinda, onayli, 'bir eklemin hareketleri onaylanınca site/js/ayar.js içinde hareket.yayinda true yapılmalı (KARARLAR 304)');
+});
