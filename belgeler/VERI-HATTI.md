@@ -486,6 +486,20 @@ python3 -I veri-hatti/goruntu-hazirla.py ham/vh-kadin/hazir vh-kadin-kesit veri-
 
 Set bilgisinde `kirpmaYok` vardır: hacim fotoğrafların ızgarasında kalır, kırpılmaz. Yöntem ve sonuç 325. kararda. Sonuç: 336 × 260 × 1297 voksel, 143 etiket, 325 blok, 41,6 MB; fotoğraflar 59 MB.
 
+#### MR füzyonu denemesi (NLM 1993)
+
+MR dosyaları NLM'nin `Female-Images/radiological/mri` klasöründen (`m_vfNNNN.t1.Z`, `.t2.Z`; `gzip -dc` ile açılır) ve başlıkları `radiological/mriHeaders` klasöründen (`.txt`) `ham/vh-kadin/mr/z/` ve `ham/vh-kadin/mr/bas/` altına iner. Betik SimpleITK istemez; numpy ve scipy yeter.
+
+```bash
+python3 -I veri-hatti/vh-mr-hizala.py oku     # seriler.json, seri-*.npy
+python3 -I veri-hatti/vh-mr-hizala.py hizala  # mr-hiza.json (yaklaşık 2 dk)
+python3 -I veri-hatti/vh-mr-hizala.py kollar  # kol maskesi ve kol dönüşümleri
+python3 -I veri-hatti/vh-mr-hizala.py yaz     # ham/vh-kadin/hazir-mr/{t1,t2}.npy (BT setinin ızgarasında)
+python3 -I veri-hatti/vh-mr-hizala.py bak     # denetim görüntüleri
+```
+
+Sonuç ve karar bekleyen soru 326. kararda ve 71. açık kararda; veri henüz siteye girmedi.
+
 ## Terim ve yapı verisi hattı
 
 Latince ve İngilizce adlar ile TA2 kimlikleri Z-Anatomy'nin TA2 tablosundan alınır. Bir sistemin adları yayına girmeden önce FIPAT'ın TA2 belgesiyle terim terim karşılaştırılır; iki kaynak ayrıştığında FIPAT'taki yazım geçerlidir (`KARARLAR.md`, 36 ve 46. kararlar). Yapı dosyası (`site/veri/yapilar.json`) tablolardan üretilir ve elle düzenlenmez.
