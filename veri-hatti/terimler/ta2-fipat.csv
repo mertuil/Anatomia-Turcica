@@ -421,15 +421,48 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1446,Ossa pedis,,Bones of foot,,,,2,53
 1447,Ossa tarsi,Ossa tarsea,Tarsal bones,,,Ossa tarsalia,2,53
 1448,Os tali,,Talus,,Astragalus,Astragalos; Ankle bone; Talar bone; Talus bone,2,53
+1449,Caput ossis tali,Caput tali,Head of talus,,,,2,33
+1450,Facies articularis navicularis,,Navicular articular surface,,,,2,33
+1451,Facies articularis ligamenti calcaneonavicularis plantaris,,Facet for plantar calcaneonavicular ligament,,,,2,33
+1452,Facies articularis partis calcaneonavicularis ligamenti bifurcati,,Facet for calcaneonavicular part of bifurcate ligament,,,,2,33
+1453,Facies articularis calcanea anterior,,Anterior facet for calcaneus,,,Facies articularis calcanearis distalis,2,33
+1454,Collum ossis tali,Collum tali,Neck of talus,,,,2,33
+1455,Facies articularis calcanea media,,Middle facet for calcaneus,,,,2,34
+1456,Sulcus ossis tali,Sulcus tali,Talar sulcus,,,,2,34
+1457,Corpus ossis tali,Corpus tali,Body of talus,,,,2,34
 1458,Trochlea ossis tali,Trochlea tali,Trochlea of talus,,,,2,34
 1459,Facies superior ossis tali,Facies superior tali,Superior facet of talus,,,Facies proximalis ossis tali,2,34
+1460,Facies malleolaris lateralis,,Lateral malleolar facet,,,Facies malleolaris fibularis,2,34
+1461,Processus lateralis ossis tali,Processus lateralis tali,Lateral process of talus,,,,2,34
+1462,Facies malleolaris medialis,,Medial malleolar facet,,,Facies malleolaris tibialis,2,34
+1463,Processus posterior ossis tali,Processus posterior tali,Posterior process of talus,,,,2,34
+1464,Sulcus tendinis flexoris longi hallucis ossis tali,Sulcus tendinis flexoris hallucis longi ossis tali,Groove for tendon of flexor hallucis longus of talus,,Groove for tendon of flexor hallucis longus muscle of talus,Sulcus tendinis musculi flexoris hallucis longi; Sulcus flexoris hallucis longi,2,34
+1465,Tuberculum laterale,,Lateral tubercle,,,Tuberculum fibulare,2,34
+1466,Tuberculum mediale,,Medial tubercle,,,Tuberculum tibiale,2,34
+1467,Facies articularis calcanea posterior,,Posterior calcaneal articular facet,,,Facies articularis calcanearis proximalis,2,34
 1468,Calcaneus,Os calcaneum; Os calcis,Calcaneus,,Calcaneal bone,,2,54
+1469,Tuber calcanei,,Calcaneal tuberosity,,,,2,34
+1470,Processus medialis tuberis calcanei,,Medial process of calcaneal tuberosity,,,Tuberculum tibiale tuberis calcanei,2,34
 1471,Processus lateralis tuberis calcanei,,Lateral process of calcaneal tuberosity,,,Tuberculum fibulare tuberis calcanei,2,34
+1472,Tuberculum calcanei,,Calcaneal tubercle,,,,2,34
+1473,Sustentaculum tali,,Sustentaculum tali,,,Sustentaculum talare; Talar shelf,2,34
+1474,Sulcus tendinis flexoris longi hallucis calcanei,Sulcus tendinis flexoris hallucis longi calcanei,Groove for tendon of flexor hallucis longus of calcaneus,,Groove for tendon of flexor hallucis longus muscle of calcaneus,Sulcus tendinis musculi flexoris hallucis longi,2,34
+1475,Sulcus calcanei,,Calcaneal sulcus,,,,2,34
+1476,Sinus tarsi,,Tarsal sinus,,,,2,34
+1477,Facies articularis talaris anterior,,Anterior talar articular surface,,,Facies articularis talaris distalis,2,34
+1478,Facies articularis talaris media,,Middle talar articular surface,,,,2,34
+1479,Facies articularis talaris posterior,,Posterior talar articular surface,,,Facies articularis talaris proximalis,2,34
+1480,Sulcus tendinis musculi fibularis longi calcanei,Sulcus tendinis musculi peronei longi calcanei,Groove for tendon of fibularis longus muscle of calcaneus,,Groove for tendon of peroneus longus muscle of calcaneus,Sulcus tendinis musculi peronaei longi,2,34
+1481,Trochlea fibularis,,Fibular trochlea,,,Trochlea peronea; Processus trochlearis; Peroneal trochlea; Peroneal tubercle; Trochlea peronealis,2,34
+1482,Facies articularis cuboidea,,Articular surface for cuboid,,,,2,34
+1483,Processus anterior calcanei,,Anterior process of calcaneus,,,,2,34
 1484,Os naviculare,,Navicular bone,,,Os naviculare pedis,2,54
+1485,Tuberositas ossis navicularis,,Tuberosity of navicular bone,,,,2,34
 1486,Os cuneiforme mediale,,Medial cuneiform bone,,First cuneiform; Cuneiform 1,Os cuneiforme primum,2,54
 1487,Os cuneiforme intermedium,,Intermediate cuneiform bone,,Second cuneiform; Cuneiform 2; Middle cuneiform bone,Os cuneiforme secundum,2,55
 1488,Os cuneiforme laterale,,Lateral cuneiform bone,,Third cuneiform; Cuneiform 3,Os cuneiforme tertium,2,55
 1489,Os cuboideum,,Cuboid bone,,,Os cuboides,2,55
+1490,Sulcus tendinis musculi fibularis longi ossis cuboidei,Sulcus tendinis musculi peronei longi ossis cuboidei,Groove for tendon of fibularis longus muscle of cuboid bone,,Groove for tendon of peroneus longus muscle,Sulcus tendinis musculi peronaei longi,2,35
 1491,Tuberositas ossis cuboidei,,Tuberosity of cuboid bone,,,,2,35
 1495,Ossa metatarsi,Ossa metatarsea I - V,Metatarsal bones,,Metatarsals 1-5,Ossa metatarsalia,2,55
 1496,Os metatarsi,,Metatarsal bone,,,,2,55
@@ -1884,6 +1917,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 5442,Sulcus collateralis,,Collateral sulcus,,,,5,4
 5444,Sulcus circularis insulae,,Circular sulcus of insula,,,Sulcus Reili,5,4
 5445,Lobus frontalis,,Frontal lobe,,,,5,4
+5447,Gyrus frontalis inferior,,Inferior frontal gyrus,,,,5,4
 5448,Pars orbitalis gyri frontalis inferioris,,Orbital part of inferior frontal gyrus,,,,5,4
 5449,Ramus anterior sulci lateralis,,Anterior ramus of lateral sulcus,,,,5,4
 5450,Pars triangularis gyri frontalis inferioris,,Triangular part of inferior frontal gyrus,,,,5,4
@@ -1931,12 +1965,15 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 5498,Sulcus occipitotemporalis,,Occipitotemporal sulcus,,,,5,5
 5500,Gyrus occipitotemporalis lateralis,,Lateral occipitotemporal gyrus,,,,5,5
 5501,Gyrus occipitotemporalis medialis,,Medial occipitotemporal gyrus,,,,5,5
+5502,Insula,Lobus insularis,Insula,,Insular lobe,Insula of Reil,5,5
 5507,Lobus limbicus,,Limbic lobe,,,,5,5
 5513,Gyrus cinguli,,Cingulate gyrus,,,,5,6
+5515,Gyrus parahippocampalis,,Parahippocampal gyrus,,,Gyrus hippocampi,5,6
 5518,Hippocampus,,Hippocampus,,Hippocampal formation,,5,6
 5536,Pars basalis telencephali,,Basal forebrain,,,,5,6
 5548,Nuclei septales,,Septal nuclei,,,Septal area; Septal region; Septum verum; Precommissural septum; Cholinergic cell group Ch1,5,7
 5549,Corpus amygdaloideum,Amygdala,Amygdaloid body,,Amygdaloid complex; Amygdala,Nucleus amygdalae,5,7
+5558,Nucleus accumbens,,Nucleus accumbens,,,,5,7
 5559,Corpus striatum,Nuclei basales telencephali,Corpus striatum,,Basal nuclei of telencephalon,Basal ganglia,5,7
 5560,Striatum dorsale,,Dorsal striatum,,,Neostriatum,5,7
 5561,Nucleus caudatus,,Caudate nucleus,,,,5,7
@@ -2235,6 +2272,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 6859,Ductus nasolacrimalis,,Nasolacrimal duct,,,,5,51
 6861,Auris,Organum auditus,Ear,,,Organum statoacusticum; Organon auditus; Organon status et auditus; Organum vestibulocochleare,5,51
 6862,Auris externa,,External ear,,,,5,51
+6867,Meatus acusticus externus,,External acoustic meatus,,,,5,52
 6870,Membrana tympanica,,Tympanic membrane,,,Rivinus’ membrane,5,52
 6877,Auris media,,Middle ear,,,Cavum tympani; Tympanum,5,52
 6926,Tuba auditiva,Tuba auditoria,Auditory tube,,Pharyngotympanic tube,Tuba pharyngotympanica; Tuba Eustachii; Eustachian tube,5,54
@@ -2247,6 +2285,8 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 6941,Canaliculus cochleae,Aquaeductus cochleae; Aqueductus cochleae,Cochlear canaliculus,,Cochlear aqueduct,,5,54
 6942,Vestibulum,,Vestibule,,,,5,54
 6964,Cochlea,,Cochlea,,,,5,55
+6968,Scala vestibuli,,Scala vestibuli,,,,5,55
+6970,Scala tympani,,Scala tympani,,,,5,55
 6995,Labyrinthus membranaceus,,Membranous labyrinth,,,,5,55
 6998,Labyrinthus vestibularis,,Vestibular labyrinth,,,Pars statica labyrinthi membranaei,5,55
 6999,Utriculus,,Utricle,,,,5,55
@@ -2265,10 +2305,3 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 7020,Crista ampullaris lateralis,,Lateral ampullary crest,,,,5,56
 7021,Crus membranaceum simplex,,Simple membranous limb,,,,5,56
 7022,Ductus cochlearis,Labyrinthus cochlearis,Cochlear duct,,Cochlear labyrinth,Pars auditiva labyrinthi membranacei; Reissner’s canal,5,56
-6867,Meatus acusticus externus,,External acoustic meatus,,,,5,52
-6968,Scala vestibuli,,Scala vestibuli,,,,5,55
-6970,Scala tympani,,Scala tympani,,,,5,55
-5447,Gyrus frontalis inferior,,Inferior frontal gyrus,,,,5,4
-5502,Insula,Lobus insularis,Insula,,Insular lobe,Insula of Reil,5,5
-5515,Gyrus parahippocampalis,,Parahippocampal gyrus,,,Gyrus hippocampi,5,6
-5558,Nucleus accumbens,,Nucleus accumbens,,,,5,7
