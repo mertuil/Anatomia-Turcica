@@ -94,7 +94,7 @@ export const KART_BOLUMLERI = /** @type {const} */ ([
   'kisaca', 'konum', 'onemliYapilar', 'yapisi', 'bolumleri', 'bolumleriYapisi', 'sinirlari', 'icerigi',
   'kron', 'kokKanal', 'gelisimSurme', 'origo', 'insersiyo', 'innervasyon', 'kokenLif', 'dallari',
   'besledigiAlan', 'seyirAcildigi', 'kanalAcildigi', 'salgiTipi', 'akisYonu', 'drenaj', 'drenajAlani',
-  'baglantilar', 'komsuluk', 'sinirDamar', 'beslenme', 'beslenmeLenf', 'gorev', 'varyasyonlar',
+  'baglantilar', 'komsuluk', 'sinirDamar', 'beslenme', 'beslenmeLenf', 'gorev', 'kemiklesme', 'varyasyonlar',
   'kesitte', 'kibt', 'klinik', 'kanca', 'farklar',
 ]);
 

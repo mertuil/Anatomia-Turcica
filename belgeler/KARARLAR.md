@@ -1221,6 +1221,12 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - **Küçük resimler yapılmadı.** Öneri, küçük resimleri veri hattında bir kez çizip depoda tutmaktı. Bu, `LISANSLAR.md`'deki "Levhalar (2B) ve küp görünümü depoda görüntü dosyası olarak durmaz" cümlesini değiştirir; lisans metni sahibinin onayı olmadan değişmez (CLAUDE.md, 7. kural). Sahibine soruldu.
    - Yeni arayüz metinleri (kip adı, Gizli adlar yazıları, yön adları, sistem ve tür başlıkları, klavye ipuçları) taslaktır; sahibine okutulur.
 
+338. **On taslak kemik kartının ilk okuması (11 Aralık 2026).** Kartların sayı, ölçü, düzey ve sıklık sözleri Gray 43 ve Moore 10 sayfalarıyla karşılaştırıldı; sahibi kartları PDF olarak okudu.
+   - Onaylanan kartlar (sahibinin listesi): os_coxae, femur, radius, os_sacrum. Os sacrum'un Türkçe adı sahibinin kararıyla "Sağrı kemiği" (önceki taslak "Kuyruk sokumu kemiği" os coccygis'e ait bir addı).
+   - Düzeltmeler: humerus klinikteki M. triceps brachii gerekçesi (iki kitap ayrışıyor) çıktı; os coxae "en çok" → "çoğunlukla"; fibula ve tibia'da ağırlık aktarımı "doğrudan katılmaz" diye yazıldı; tibia'da "dizin başlıca bağları" → "çapraz bağlar"; scapula'da acromion kırığı cümlesi "Moore'a göre" diye kaynağa atfedildi; patella'nın kemikleşme cümlesi Klinik'ten Kemikleşme bölümüne alındı.
+   - TA2 denetimi (FIPAT tablosu): Fossa glenoidea (1162; Cavitas glenoidalis eski ad), Crista supinatoria (1238; Crista musculi supinatoris eski ad), Planum tibiae (1398) ve Os tali (1448) TA2'nin ana terimleri, değişmedi. Articulatio radiocarpea ana terim (1786), radiocarpalis eş anlamlı; kartlarda zaten yalnız "radiocarpea" geçiyor.
+   - **Kemikleşme bölümü** (sahibinin kararı): kemik kartlarına `kemiklesme` bölümü eklendi; sırası Görev'den sonra, Klinik'ten öncedir (`KART_BOLUMLERI`, şema, `bolum.kemiklesme`). Taslak altı kemik kartına (scapula, humerus, ulna, patella, tibia, fibula) yazıldı; iki kitabın ayrıştığı zamanlar alınmadı. Onaylı dört karta yazılacak metin onaylanmamış içerik yayına girmesin diye karta konmadı; taslağı sahibine ayrıca gönderildi.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.

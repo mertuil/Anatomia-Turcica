@@ -158,6 +158,7 @@ Metin bölümleri Baş-Boyun Anatomi Atlası'ndaki kartlarla aynıdır. Her böl
 | `komsuluk` | Komşuluklar |
 | `sinirDamar` | İnnervasyon ve beslenme |
 | `gorev` | Görev |
+| `kemiklesme` | Kemikleşme: kemikleşme merkezleri ve zamanı (yalnız kemik kartı) |
 | `kesitte` | Kesitte tanıma |
 | `klinik` | Klinik |
 | öbür bölüm kodları | Atlas kartlarındaki bölümler (`onemliYapilar`, `dallari`, `kron` gibi; tam liste ve sıra `site/js/veri.js`, `KART_BOLUMLERI`; 222. karar) |

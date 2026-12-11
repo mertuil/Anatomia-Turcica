@@ -5,7 +5,7 @@ Bu dosya `npm run ad-tablosu` ile `site/veri/yapilar.json` ve `site/veri/adlar.j
 **Durum:** 2010 kayıt (1759 yapı, 251 grup başlığı).
 
 - Latince ve İngilizce ad: 1897 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 113 kayıt kalıpla kuruldu.
-- Türkçe ad: 2 onaylı, 354 taslak, 1654 kayıtta henüz yok.
+- Türkçe ad: 3 onaylı, 353 taslak, 1654 kayıtta henüz yok.
 - Adı olmayan kayıt: 2 (`baglam_sulcus_occipitalis_anterior`, `baglam_regio_subcentralis`).
 
 ## Neye bakılacak
@@ -127,7 +127,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 64 | `vertebra_l3` | Kemik |  | Vertebra lumbalis III | Third lumbar vertebra | 3. bel omuru | L3 · LA: Vertebra L3 · EN: Vertebra L3 | kalıp: vertebra-lumbalis (en yakın terim: TA2 1068 Vertebra lumbalis) |
 | 65 | `vertebra_l4` | Kemik |  | Vertebra lumbalis IV | Fourth lumbar vertebra | 4. bel omuru | L4 · LA: Vertebra L4 · EN: Vertebra L4 | kalıp: vertebra-lumbalis (en yakın terim: TA2 1068 Vertebra lumbalis) |
 | 66 | `vertebra_l5` | Kemik |  | Vertebra lumbalis V | Fifth lumbar vertebra | 5. bel omuru | L5 · LA: Vertebra L5 · EN: Vertebra L5 | kalıp: vertebra-lumbalis (en yakın terim: TA2 1068 Vertebra lumbalis) |
-| 67 | `os_sacrum` | Kemik | 1071 | Os sacrum | Sacrum | Kuyruk sokumu kemiği | LA: Os sacrale · EN: Sacral bone · TR: Sakrum |  |
+| 67 | `os_sacrum` | Kemik | 1071 | Os sacrum | Sacrum | Sağrı kemiği | LA: Os sacrale · EN: Sacral bone · TR: Sakrum | Türkçe onaylı |
 | 68 | `os_coccygis` | Kemik | 1092 | Os coccygis | Coccyx | Kuyruk kemiği | LA: Coccyx · EN: Coccygeal bone; Tailbone · TR: Koksiks | TA2 satırında olmayan eş anlamlı: Tailbone |
 
 ## Göğüs kafesi iskeleti (Skeleton thoracis)

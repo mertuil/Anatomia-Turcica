@@ -134,6 +134,7 @@
         "komsuluk": { "$ref": "#/$defs/ikiDil" },
         "sinirDamar": { "$ref": "#/$defs/ikiDil" },
         "gorev": { "$ref": "#/$defs/ikiDil" },
+        "kemiklesme": { "description": "Kemikleşme merkezleri ve zamanı (yalnız kemik kartı)", "$ref": "#/$defs/ikiDil" },
         "kesitte": { "$ref": "#/$defs/ikiDil" },
         "klinik": { "$ref": "#/$defs/ikiDil" },
         "kanca": { "description": "Hafıza kancası (kas simülatöründen; yalnız Türkçe)", "$ref": "#/$defs/ikiDil" },

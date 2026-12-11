@@ -81,7 +81,7 @@
     {"id":"vertebra_l3","kalip":"vertebra-lumbalis","la":"Vertebra lumbalis III","en":"Third lumbar vertebra","kisa":"L3","yakinTa2":1068,"tr":"3. bel omuru","dogrulandi":false,"esanlam":{"la":["Vertebra L3"],"en":["Vertebra L3"]}},
     {"id":"vertebra_l4","kalip":"vertebra-lumbalis","la":"Vertebra lumbalis IV","en":"Fourth lumbar vertebra","kisa":"L4","yakinTa2":1068,"tr":"4. bel omuru","dogrulandi":false,"esanlam":{"la":["Vertebra L4"],"en":["Vertebra L4"]}},
     {"id":"vertebra_l5","kalip":"vertebra-lumbalis","la":"Vertebra lumbalis V","en":"Fifth lumbar vertebra","kisa":"L5","yakinTa2":1068,"tr":"5. bel omuru","dogrulandi":false,"esanlam":{"la":["Vertebra L5"],"en":["Vertebra L5"]}},
-    {"id":"os_sacrum","tr":"Kuyruk sokumu kemiği","dogrulandi":false,"esanlam":{"tr":["Sakrum"]}},
+    {"id":"os_sacrum","tr":"Sağrı kemiği","dogrulandi":true,"esanlam":{"tr":["Sakrum"]}},
     {"id":"os_coccygis","tr":"Kuyruk kemiği","dogrulandi":false,"esanlam":{"tr":["Koksiks"],"en":["Tailbone"]}},
     {"id":"skeleton_thoracis","tr":"Göğüs kafesi iskeleti","dogrulandi":false},
     {"id":"costae","tr":"Kaburgalar","dogrulandi":false},
