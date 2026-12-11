@@ -113,15 +113,39 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1030,Facies articularis inferior vertebrae,,Inferior articular facet of vertebra,,,Facies articularis caudalis,2,21
 1031,Vertebrae cervicales,Vertebrae cervicales I-VII; Vertebrae C1-C7,Cervical vertebrae,,Vertebrae C1-C7,Ossa vertebralia cervicalia,2,41
 1032,Vertebra cervicalis,,Cervical vertebra,,,,2,41
+1033,Processus uncinatus vertebrae,Uncus corporis vertebrae,Uncinate process of vertebra,,Uncus of vertebral body,,2,21
+1034,Foramen transversarium,,Foramen transversarium,,Transverse foramen,Foramen processus transversi; Foramen vertebrarteriale; Foramen costotransversarium,2,22
+1035,Tuberculum anterius processus transversi,,Anterior tubercle of transverse process,,,Tuberculum ventrale,2,22
+1036,Tuberculum posterius processus transversi,,Posterior tubercle of transverse process,,,Tuberculum dorsale,2,22
+1037,Sulcus nervi spinalis,,Groove for spinal nerve,,,,2,22
 1038,Atlas,Vertebra cervicalis I; Vertebra C1,Atlas,,Vertebra C1,Os atlanticum; Atlas bone,2,42
+1039,Massa lateralis atlantis,,Lateral mass,,,,2,22
+1040,Facies articularis superior atlantis,,Superior articular surface of atlas,,,Facies articularis cranialis,2,22
+1041,Facies articularis inferior atlantis,,Inferior articular surface of atlas,,,Facies articularis caudalis,2,22
+1042,Tuberculum ligamenti transversi,,Transverse ligament tubercle,,,,2,22
+1043,Arcus anterior atlantis,,Anterior arch of atlas,,,Arcus ventralis,2,22
+1044,Fovea dentis,,Facet for dens,,,Facies articularis dentalis,2,22
+1045,Tuberculum anterius atlantis,,Anterior tubercle of atlas,,,Tuberculum ventrale,2,22
+1046,Arcus posterior atlantis,,Posterior arch of atlas,,,Arcus dorsalis,2,22
+1047,Sulcus arteriae vertebralis,,Groove for vertebral artery,,,,2,22
+1049,Tuberculum posterius atlantis,,Posterior tubercle of atlas,,,Tuberculum dorsale,2,22
 1050,Axis,Vertebra cervicalis II; Vertebra C2,Axis,,Vertebra C2,Os axiale; Axis bone; Epistropheus,2,42
+1051,Dens axis,,Dens axis,,Odontoid process,,2,22
+1052,Apex dentis axis,,Apex of dens axis,,,,2,22
+1053,Facies articularis anterior dentis axis,,Anterior articular facet of dens axis,,,Facies articularis ventralis,2,22
+1054,Facies articularis posterior dentis axis,,Posterior articular facet of dens axis,,,Facies articularis dorsalis,2,22
 1055,Vertebra cervicalis VI,Vertebra C6,Vertebra C6,,,,2,42
+1056,Tuberculum caroticum,,Carotid tubercle,,,Chassaignac's tubercle,2,22
 1057,Vertebra prominens,Vertebra cervicalis VII; Vertebra C7,Vertebra prominens,,Vertebra C7,Os vertebrale prominens,2,42
 1058,Vertebrae thoracicae,Vertebrae thoracicae I-XII; Vertebrae T1-T12,Thoracic vertebrae,,Vertebrae T1-T12,Ossa vertebralia thoracica; Vertebrae thoracales,2,42
 1059,Vertebra thoracica,,Thoracic vertebra,,,,2,42
+1060,Fovea costalis superior,,Superior costal facet,,,Fovea costalis cranialis,2,22
+1061,Fovea costalis inferior,,Inferior costal facet,,,Fovea costalis caudalis,2,22
+1062,Fovea costalis processus transversi,,Transverse costal facet,,,Facies costalis processus transversi; Fovea costalis transversalis,2,22
 1063,Vertebra thoracica prima,Vertebra thoracica I,First thoracic vertebra,,Vertebra T1,,2,42
 1064,(Processus uncinatus vertebrae thoracicae primae),Uncus corporis vertebrae thoracicae primae,(Uncinate process of first thoracic vertebra),,Uncus of body of first thoracic vertebra,,2,22
 1065,Vertebra thoracica inferior,,Lower thoracic vertebra,,,,2,42
+1066,Fovea costalis,,Costal facet,,,,2,23
 1067,Vertebrae lumbales,Vertebrae lumbales I-V; Vertebrae L1-L5,Lumbar vertebrae,,Vertebrae L1-L5,Ossa vertebralia lumbalia,2,43
 1068,Vertebra lumbalis,,Lumbar vertebra,,,,2,43
 1071,Os sacrum,Os sacrale,Sacrum,,Sacral bone,Vertebrae sacrales; Vertebrae sacrales I-V; Vertebrae S1-S5,2,43
@@ -146,17 +170,36 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1090,Hiatus sacralis,,Sacral hiatus,,,Hiatus canalis sacralis,2,23
 1091,Apex ossis sacri,Apex ossis sacralis,Apex of sacrum,,,Facies terminalis caudalis,2,23
 1092,Os coccygis,Coccyx,Coccyx,,Coccygeal bone,Vertebrae coccygeae; Vertebrae coccygeae I-IV; Vertebrae Co1-Co4; Vertebrae coccygicae; Vertebrae caudales,2,43
+1093,Basis ossis coccygis,,Base of coccyx,,,,2,23
+1094,Cornu coccygeum,Cornu ossis coccygis,Coccygeal horn,,Coccygeal cornu,Cornu coccygis; Cornu coccygeale,2,23
+1095,Apex ossis coccygis,,Apex of coccyx,,,,2,23
 1096,Skeleton thoracis,Cavea thoracis,Thoracic skeleton,,Thoracic cage; Rib cage,Compages thoracis; Bony thorax,2,43
 1104,Ossa thoracis,,Bones of thorax,,,,2,44
 1105,Costae,Costae I-XII,Ribs,,Ribs 1-12,Ossa costalia,2,44
 1106,Costae verae,Costae I-VII,True ribs,,Ribs 1-7,Ossa costalia vera; Costae sternales,2,44
 1107,Costa prima,Costa I,First rib,,Rib 1,Os costale primum; First rib bone,2,44
+1108,Tuberculum musculi scaleni anterioris,Tuberculum scalenum,Scalene tubercle,,,Lisfranc's tubercle; Tuberculum scaleni Lisfranci,2,24
+1109,Sulcus arteriae subclaviae,,Groove for subclavian artery,,,Sulcus subclaviae,2,24
+1110,Sulcus venae subclaviae,,Groove for subclavian vein,,,,2,24
 1111,Costa secunda,Costa II,Second rib,,Rib 2,Os costale secundum; Second rib bone,2,44
+1112,Tuberositas musculi serrati anterioris,,Tuberosity for serratus anterior muscle,,,Tuberositas costae secundae,2,24
 1113,Costae spuriae,Costae VIII-XII,False ribs,,Ribs 8-12,Ossa costalia spuria; Costae arcuariae,2,44
 1114,Costae fluctuantes,Costae XI-XII,Floating ribs,,Ribs 11-12,Ossa costalia fluctuantia; Costae arcuariae fluctuantes; Costae fluitantes,2,44
 1118,Costa,Os costale,Rib,,,Rib bone,2,44
+1119,Caput costae,,Head of rib,,,Capitulum costae,2,24
+1120,Facies articulares capitis costae,,Articular facets of head of rib,,,Facies articulares capituli costae,2,24
+1121,Crista capitis costae,,Crest of head of rib,,,Crista capituli,2,24
+1122,Collum costae,,Neck of rib,,,,2,24
+1123,Crista colli costae,,Crest of neck of rib,,,,2,24
+1124,Corpus costae,,Body of rib,,Shaft of rib,,2,24
+1125,Tuberculum costae,,Tubercle of rib,,,,2,24
+1126,Facies articularis tuberculi costae,,Articular facet of tubercle of rib,,,,2,24
+1127,Angulus costae,,Angle of rib,,,,2,24
+1128,Sulcus costae,,Costal groove,,,,2,24
 1129,Sternum,,Sternum,,,Os sternale; Sternal bone,2,44
 1130,Manubrium sterni,,Manubrium of sternum,,,,2,44
+1131,Incisura clavicularis,,Clavicular notch,,,,2,24
+1132,Incisura jugularis sterni,,Jugular notch of sternum,,Suprasternal notch,,2,24
 1133,Angulus sterni,,Sternal angle,,,Angle of Louis; Angle of Ludwig; Angle of Ludovicus; Angulus sternalis,2,25
 1134,Corpus sterni,,Body of sternum,,,,2,45
 1135,Processus xiphoideus,,Xiphoid process,,,Processus ensiformis,2,45
