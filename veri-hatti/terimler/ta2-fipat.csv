@@ -4,6 +4,21 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 406,Cranium,,Cranium,,Skull,,2,23
 503,Ossa cranii,,Bones of cranium,,Bones of skull,Ossa cranialia,2,26
 504,Os parietale,,Parietal bone,,,,2,26
+505,Facies interna ossis parietalis,,Internal surface of parietal bone,,Inner surface of parietal bone,Facies cerebralis ossis parietalis,2,6
+506,Sulcus arteriae meningeae mediae,,Groove for middle meningeal artery,,,,2,6
+507,Facies externa ossis parietalis,,External surface of parietal bone,,Outer surface of parietal bone,Facies parietalis ossis parietalis,2,6
+508,Linea temporalis superior,,Superior temporal line,,,Linea temporalis fascialis,2,6
+509,Linea temporalis inferior,,Inferior temporal line,,,Linea temporalis,2,6
+510,Eminentia parietalis,Tuber parietale,Parietal eminence,,Parietal tuber,,2,6
+511,Margo occipitalis ossis parietalis,,Occipital border of parietal bone,,,,2,6
+512,Margo squamosus ossis parietalis,,Squamosal border of parietal bone,,,Margo squamalis ossis parietalis,2,6
+513,Margo sagittalis ossis parietalis,,Sagittal border of parietal bone,,,,2,6
+514,Margo frontalis ossis parietalis,,Frontal border of parietal bone,,,,2,6
+515,Angulus frontalis ossis parietalis,,Frontal angle of parietal bone,,,,2,6
+516,Angulus occipitalis ossis parietalis,,Occipital angle of parietal bone,,,,2,6
+517,Angulus sphenoideus ossis parietalis,Angulus sphenoidalis,Sphenoidal angle of parietal bone,,,,2,6
+518,Angulus mastoideus ossis parietalis,,Mastoid angle of parietal bone,,,,2,6
+519,Foramen parietale,,Parietal foramen,,Foramen for parietal emissary vein; Parietal emissary foramen,,2,6
 520,Os frontale,,Frontal bone,,,,2,26
 536,Crista frontalis,,Frontal crest,,,,2,7
 544,(Spina trochlearis),,(Trochlear spine),,,,2,7
@@ -37,9 +52,38 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 798,Os palatinum,,Palatine bone,,,,2,35
 818,Os zygomaticum,,Zygomatic bone,,Zygoma; Malar bone,,2,35
 835,Mandibula,,Mandible,,,Os mandibulare; Mandibular bone,2,36
+836,Corpus mandibulae,,Body of mandible,,,,2,16
+837,Basis mandibulae,,Base of mandible,,,,2,16
+839,Gnathion,,Gnathion,,,,2,16
+840,Protuberantia mentalis,,Mental protuberance,,,,2,16
 841,Tuberculum mentale,,Mental tubercle,,Genial tubercle,,2,16
+842,Spina mentalis superior,,Superior mental spine,,Superior genial spine,Spina superior genii,2,16
+843,Spina mentalis inferior,,Inferior mental spine,,Inferior genial spine,Spina inferior genii,2,16
+844,Genion,,Genion,,,,2,16
+845,Foramen mentale,,Mental foramen,,,,2,16
+846,Linea obliqua mandibulae,,Oblique line of mandible,,,,2,16
+847,Fossa digastrica,,Digastric fossa,,,Fossa musculi biventeris,2,16
+848,Linea mylohyoidea,,Mylohyoid line,,,,2,16
 850,Fovea sublingualis,,Sublingual fossa,,,,2,16
+851,Fovea submandibularis,,Submandibular fossa,,,Fovea submaxillaris,2,16
+852,Pars alveolaris mandibulae,,Alveolar part of mandible,,,,2,16
+853,Arcus alveolaris mandibulae,,Alveolar arch of mandible,,,Limbus alveolaris; Margo alveolaris,2,16
+858,Trigonum retromolare,,Retromolar triangle,,,,2,17
+859,Fossa retromolaris,,Retromolar fossa,,,,2,17
+860,Ramus mandibulae,,Ramus of mandible,,Mandibular ramus,,2,17
+861,Angulus mandibulae,,Angle of mandible,,Mandibular angle,,2,17
+862,Gonion,,Gonion,,,,2,17
+865,Foramen alveolare inferius,Foramen mandibulae,Inferior alveolar foramen,,Mandibular foramen,,2,17
+866,Lingula mandibulae,,Lingula of mandible,,,,2,17
 867,Canalis mandibulae,Canalis alveolaris inferior,Mandibular canal,,Inferior alveolar canal,,2,17
+868,Sulcus mylohyoideus,,Mylohyoid groove,,,,2,17
+869,Processus coronoideus mandibulae,,Coronoid process of mandible,,,Processus muscularis,2,17
+870,Crista temporalis,,Temporal crest,,,,2,17
+871,Incisura mandibulae,,Mandibular notch,,,,2,17
+872,Processus condylaris,,Condylar process,,,Processus condyloideus; Processus articularis,2,17
+873,Condylus mandibulae,Caput mandibulae,Mandibular condyle,,Head of mandible,Capitulum mandibulare,2,17
+874,Collum mandibulae,,Neck of mandible,,,,2,17
+875,Fovea pterygoidea,,Pterygoid fovea,,,,2,17
 876,Os hyoideum,,Hyoid bone,,,Os hyoides; Os linguae; Lingual bone,2,37
 878,Cornu minus ossis hyoidei,,Lesser horn of hyoid bone,,Lesser cornu of hyoid bone,,2,17
 880,Ossicula auditus,Ossicula auditoria; Ossicula auditiva,Auditory ossicles,,,,2,37
