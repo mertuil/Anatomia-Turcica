@@ -93,8 +93,24 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 995,Apex cartilaginis arytenoideae,,Apex of arytenoid cartilage,,,Apex cartilaginis arytaenoidis,2,20
 997,Cartilago corniculata,,Corniculate cartilage,,,Santorini's cartilage; Cartilago Santorini,2,20
 1001,Columna vertebralis,,Vertebral column,,,,2,41
+1012,Corpus vertebrae,,Vertebral body,,,Corpus vertebralis,2,21
+1013,Facies intervertebralis,,Intervertebral surface,,,,2,21
+1014,Epiphysis anularis,,Annular epiphysis,,Anular epiphysis,,2,21
+1015,Arcus vertebrae,,Vertebral arch,,,Arcus vertebralis,2,21
+1016,Pediculus arcus vertebrae,,Pedicle of vertebral arch,,,Radix arcus vertebrae; Pediculus arcus vertebralis,2,21
+1017,Lamina arcus vertebrae,,Lamina of vertebral arch,,,Lamina arcus vertebralis,2,21
+1018,Pars interarticularis arcus vertebrae,,Pars interarticularis of vertebral arch,,,,2,21
 1019,Foramen intervertebrale,,Intervertebral foramen,,,,2,21
+1020,Incisura superior vertebrae,Incisura vertebralis superior,Superior vertebral notch,,,Incisura cranialis vertebrae,2,21
+1021,Incisura inferior vertebrae,Incisura vertebralis inferior,Inferior vertebral notch,,,Incisura caudalis vertebrae,2,21
+1022,Foramen vertebrale,,Vertebral foramen,,,Foramen vertebrae,2,21
+1023,Processus spinosus,,Spinous process,,,Processus spinalis,2,21
+1024,Processus transversus,,Transverse process,,,,2,21
+1025,Pars lateralis processus transversi,Processus lateralis vertebrae,Lateral part of transverse process,,Lateral process of vertebra,,2,21
+1026,Pars costalis processus transversi,Processus costalis,Costal part of transverse process,,Costal process,Processus costiformis; Processus costarius,2,21
 1027,Processus articularis superior vertebrae,Zygapophysis superior,Superior articular process of vertebra,,,Processus articularis cranialis,2,21
+1028,Facies articularis superior vertebrae,,Superior articular facet of vertebra,,,Facies articularis cranialis,2,21
+1030,Facies articularis inferior vertebrae,,Inferior articular facet of vertebra,,,Facies articularis caudalis,2,21
 1031,Vertebrae cervicales,Vertebrae cervicales I-VII; Vertebrae C1-C7,Cervical vertebrae,,Vertebrae C1-C7,Ossa vertebralia cervicalia,2,41
 1032,Vertebra cervicalis,,Cervical vertebra,,,,2,41
 1038,Atlas,Vertebra cervicalis I; Vertebra C1,Atlas,,Vertebra C1,Os atlanticum; Atlas bone,2,42
@@ -119,12 +135,15 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1079,Facies pelvica ossis sacri,,Pelvic surface of sacrum,,,Facies pelvina ossis sacri; Facies anterior ossis sacri,2,23
 1080,Lineae transversae,,Transverse ridges,,,,2,23
 1081,Foramina intervertebralia,,Intervertebral foramina,,,,2,23
+1082,Foramina sacralia anteriora,Foramina pelvica ossis sacri,Anterior sacral foramina,,,Foramina sacralia pelvina; Foramina sacralia ventralia,2,23
 1083,Facies dorsalis ossis sacri,,Dorsal surface of sacrum,,,Facies posterior ossis sacri,2,23
 1084,Crista sacralis mediana,,Median sacral crest,,,Crista sacralis media,2,23
+1085,Foramina sacralia posteriora,Foramina dorsalia ossis sacri,Posterior sacral foramina,,,Foramina sacralia dorsalia,2,23
 1086,Crista sacralis medialis,,Intermediate sacral crest,,,Crista sacralis articularis; Crista sacralis intermedia,2,23
 1087,Crista sacralis lateralis,,Lateral sacral crest,,,,2,23
 1088,Cornu sacrale,Cornu ossis sacri,Sacral horn,,Sacral cornu,,2,23
 1089,Canalis sacralis,,Sacral canal,,,,2,23
+1090,Hiatus sacralis,,Sacral hiatus,,,Hiatus canalis sacralis,2,23
 1091,Apex ossis sacri,Apex ossis sacralis,Apex of sacrum,,,Facies terminalis caudalis,2,23
 1092,Os coccygis,Coccyx,Coccyx,,Coccygeal bone,Vertebrae coccygeae; Vertebrae coccygeae I-IV; Vertebrae Co1-Co4; Vertebrae coccygicae; Vertebrae caudales,2,43
 1096,Skeleton thoracis,Cavea thoracis,Thoracic skeleton,,Thoracic cage; Rib cage,Compages thoracis; Bony thorax,2,43
