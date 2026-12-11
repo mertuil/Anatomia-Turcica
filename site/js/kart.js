@@ -14,7 +14,7 @@
 import { el, simge } from './dom.js';
 import { hataBagHedefi } from './hata-bildir.js';
 import { isaretAdi } from './isaret.js';
-import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur, ustZinciri, yapiAdi } from './veri.js';
+import { KART_BOLUMLERI, TERIM_DILLERI, bolumAnahtari, adinDili, altAd, esanlamlar, kartGorunur, ustZinciri, yapiAdi } from './veri.js';
 
 
 /**
@@ -530,7 +530,7 @@ export function kartOlustur(g) {
       const metin = kendi || (g.arayuzDili === 'en' ? '' : (iki?.tr ?? iki?.en ?? '').trim());
       if (!metin) continue;
       const dil = kendi ? null : (iki?.tr ?? '').trim() ? 'tr' : 'en';
-      govde.append(el('section', { sinif: 'kartBolum' }, el('h3', {}, t(`bolum.${bolum}`)), ...metin.split(/\n{2,}/).map((/** @type {string} */ p) => el('p', dil ? { lang: dil } : {}, p))));
+      govde.append(el('section', { sinif: 'kartBolum' }, el('h3', {}, t(bolumAnahtari(bolum, yapi.tur))), ...metin.split(/\n{2,}/).map((/** @type {string} */ p) => el('p', dil ? { lang: dil } : {}, p))));
     }
   }
   const atlas = g.atlasKart ?? null;

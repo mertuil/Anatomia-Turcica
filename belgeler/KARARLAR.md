@@ -1239,6 +1239,14 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Düzeltmeler kart notlarındadır (conus düzeyi "genellikle L1–L2", spondylolisthesis cümlesi, os scaphoideum'da tek merkez bilgisinin Kemikleşme'ye taşınması, Lig. talotibiale anterius'un eklenmesi, menisküs iyileşmesi, Arcus costalis'in 7. kıkırdaktan başlaması, Lig. plantare longum'un tutunma alanı, glenohumeral eklemin arter sırası).
    - Değişmeyenler: "Retinaculum flexorium carpi" TA2'nin ana terimidir (2550); "Retinaculum flexorum" TA2'de yalnız ayak bileğindeki retinaculum'un (2714) eşanlamlısıdır. "Os tali" de TA2'nin ana terimidir (1448), "Talus" İngilizce ad ve Latince eşanlamlıdır. Kas adlarındaki çift yazım ("M. flexor longus hallucis (M. flexor hallucis longus)") TA2 ana terimini ve yaygın eski biçimi birlikte verir; yazılı bir kural değildir, sahibinin kararını bekler.
 
+341. **Taslak kartların 2. grubu: organlar ve büyük damarlar (11 Aralık 2026).** On üç kart Gray 43 ve Moore 10 sayfalarıyla karşılaştırıldı, sahibi kart kart karar verdi.
+   - Onaylanan yedi kart: gaster, pancreas, pulmo_dexter, pulmo_sinister, aorta_thoracica, truncus_coeliacus, vena_portae_hepatis. Düzeltilip taslak kalanlar: cor, hepar, ren, vesica_urinaria, aorta_abdominalis, vena_cava_inferior.
+   - Truncus coeliacus'un Türkçe adı sahibinin verdiği biçimle "Çölyak gövde" olarak onaylı girdi.
+   - Düzeltmeler: perikard üçgeninin sol sınırı sol plevra yansımasıdır (Gray 1092, Moore 362); A. hepatica propria "A. hepatica communis'in devamı" diye anılır; dalak ön bağırsak organlarının listesinden ayrıldı; A. ovarica eklendi; V. cava inferior'un arkasındaki bez "sağ" glandula suprarenalis'tir; vesica kartında dil düzeltmeleri. Duodenum ülseri kanaması için Moore 488, venin omentum minus içindeki yeri için Gray 1193 kaynak listesine eklendi; omental delik cümlesi korundu.
+   - Ren: sahibi böbreğin enine ekseninin arka-dışa yöneldiğini yazdı; Gray 1344 enine eksenin arka-içe ("posteromedially") yöneldiğini, ön ve arka yüzlerin aslında ön-dış ve arka-iç yüzler olduğunu yazar. Kart değiştirilmedi, sahibine soruldu.
+   - Kart metinlerinde azygos venleri sahibinin kararıyla "V. azygos", "V. hemiazygos", "V. hemiazygos accessoria" yazılır. TA2'nin ana terimi "Vena azyga"dır (4747), "Vena azygos" Latince eşanlamlıdır; yapının sitedeki Latince adı TA2 ana terimi olarak kalır.
+   - Arter ve sinir kartlarında "Seyri ve açıldığı yer" bölümü "Seyri ve sonlanması" başlığıyla gösterilir; ven kartlarında eski başlık kalır. Veri alanı (`seyirAcildigi`) değişmedi; başlık yapının türüne göre seçilir (`bolumAnahtari`, site/js/veri.js).
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.

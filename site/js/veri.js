@@ -99,6 +99,18 @@ export const KART_BOLUMLERI = /** @type {const} */ ([
 ]);
 
 /**
+ * Kart bölümünün başlık anahtarı. "Seyri ve açıldığı yer" venlere uyar; arter ve sinirde
+ * bölüm "Seyri ve sonlanması" başlığını alır (341. karar).
+ * @param {string} bolum
+ * @param {string} tur yapının türü
+ * @returns {string}
+ */
+export function bolumAnahtari(bolum, tur) {
+  if (bolum === 'seyirAcildigi' && (tur === 'arter' || tur === 'sinir')) return 'bolum.seyirSonlanma';
+  return `bolum.${bolum}`;
+}
+
+/**
  * Baş-Boyun Anatomi Atlası'ndan gelen kart (atlas-kartlari.json; CC BY-SA 4.0, ayrı dosyada durur).
  * bolumler atlastaki sırayla gelir; tur, KART_BOLUMLERI'ndeki koddur. ekler: bu platformda karta
  * eklenen bölümler (aynı lisansla). atlasAdi gösterilmez (Türkçe adlar sahibinin onayıyla kesinleşir).

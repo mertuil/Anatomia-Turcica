@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  adinDili, agTarafi, altAd, cocukDizini, dizinKur, esanlamlar, gorunurYapilar, kapsananAglar, kapsananYapilar, kartGorunur, kartlariBagla,
+  adinDili, agTarafi, bolumAnahtari, altAd, cocukDizini, dizinKur, esanlamlar, gorunurYapilar, kapsananAglar, kapsananYapilar, kartGorunur, kartlariBagla,
   quizAdaylari, ustZinciri, yandaMi, yapiAdi, yapiAglari, yapilariBirlestir, yayinAdlari, yayinGorunumu, yayinKartlari, yayinYapilari,
 } from '../site/js/veri.js';
 import { ornekYapilar, yapi } from './ornekler.mjs';
@@ -453,4 +453,11 @@ test('cinsiyet işareti başlıktan altındaki kayıtlara geçer (209. karar)', 
   assert.equal(bul(yapilar, 'vesica_urinaria').cinsiyet, undefined);
   // Girdi değişmez
   assert.equal(temel[2].cinsiyet, undefined);
+});
+
+test('bolumAnahtari: seyir bölümü arter ve sinirde "sonlanması" başlığını alır', () => {
+  assert.equal(bolumAnahtari('seyirAcildigi', 'arter'), 'bolum.seyirSonlanma');
+  assert.equal(bolumAnahtari('seyirAcildigi', 'sinir'), 'bolum.seyirSonlanma');
+  assert.equal(bolumAnahtari('seyirAcildigi', 'ven'), 'bolum.seyirAcildigi');
+  assert.equal(bolumAnahtari('klinik', 'arter'), 'bolum.klinik');
 });

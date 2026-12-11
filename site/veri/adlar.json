@@ -260,6 +260,7 @@
     {"id":"arcus_aortae","tr":"Aort kavsi","dogrulandi":false,"esanlam":{"tr":["Aort yayı"]}},
     {"id":"aorta_thoracica","tr":"Torasik aort","dogrulandi":false},
     {"id":"aorta_abdominalis","tr":"Abdominal aort","dogrulandi":false},
+    {"id":"truncus_coeliacus","tr":"Çölyak gövde","dogrulandi":true},
     {"id":"vena_cava_superior","tr":"Üst ana toplardamar","dogrulandi":false,"esanlam":{"tr":["Superior vena kava"]}},
     {"id":"vena_cava_inferior","tr":"Alt ana toplardamar","dogrulandi":false,"esanlam":{"tr":["İnferior vena kava"]}},
     {"id":"vena_portae_hepatis","tr":"Kapı toplardamarı","dogrulandi":false,"esanlam":{"tr":["Portal ven"]}},

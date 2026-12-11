@@ -5,7 +5,7 @@ Bu dosya `npm run ad-tablosu` ile `site/veri/yapilar.json` ve `site/veri/adlar.j
 **Durum:** 2010 kayıt (1759 yapı, 251 grup başlığı).
 
 - Latince ve İngilizce ad: 1897 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 113 kayıt kalıpla kuruldu.
-- Türkçe ad: 4 onaylı, 353 taslak, 1653 kayıtta henüz yok.
+- Türkçe ad: 5 onaylı, 353 taslak, 1652 kayıtta henüz yok.
 - Adı olmayan kayıt: 2 (`baglam_sulcus_occipitalis_anterior`, `baglam_regio_subcentralis`).
 
 ## Neye bakılacak
@@ -1080,7 +1080,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 947 | `aorta_abdominalis` | Arter | 4205 | Aorta abdominalis | Abdominal aorta | Abdominal aort | LA: Pars abdominalis aortae |  |
 | 948 | `arteria_phrenica_inferior` | Arter | 4206 | Arteria phrenica inferior | Inferior phrenic artery |  |  |  |
 | 949 | `arteriae_lumbales` | Arter, çift | 4208 | Arteriae lumbales | Lumbar arteries |  |  |  |
-| 950 | `truncus_coeliacus` | Arter | 4211 | Truncus coeliacus | Celiac trunk |  | EN: Coeliac trunk |  |
+| 950 | `truncus_coeliacus` | Arter | 4211 | Truncus coeliacus | Celiac trunk | Çölyak gövde | EN: Coeliac trunk | Türkçe onaylı |
 | 951 | `arteria_gastrica_sinistra` | Arter | 4212 | Arteria gastrica sinistra | Left gastric artery |  |  |  |
 | 952 | `arteria_hepatica_communis` | Arter | 4214 | Arteria hepatica communis | Common hepatic artery |  |  |  |
 | 953 | `arteria_gastroduodenalis` | Arter | 4215 | Arteria gastroduodenalis | Gastroduodenal artery |  |  |  |
