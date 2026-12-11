@@ -16,8 +16,9 @@ import { kapsananYapilar } from './veri.js';
  *   esanlam?: { la?: string[], en?: string[] }, degisken?: true, cinsiyet?: 'erkek' | 'kadin',
  *   denetlendi: boolean, noktalar: IsaretNoktasi[]
  * }} Isaret
- * @typedef {{ surum: number, lisans: string, atif: string, isaretler: Isaret[] }} IsaretDosyasi
- * @typedef {{ kemikten: Map<string, Isaret[]>, kimlikten: Map<string, Isaret> }} IsaretDizini
+ * @typedef {import('./bolge.js').Bolge} Bolge
+ * @typedef {{ surum: number, lisans: string, atif: string, isaretler: Isaret[], bolgeler?: Bolge[] }} IsaretDosyasi
+ * @typedef {{ kemikten: Map<string, Isaret[]>, kimlikten: Map<string, Isaret>, bolgeler: Map<string, Bolge[]> }} IsaretDizini
  * @typedef {{ isaret: Isaret, nokta: IsaretNoktasi }} GosterilenNokta
  * @typedef {{ kemik: Yapi, isaretler: Isaret[], degiskenler: Isaret[] }} IsaretGrubu
  */
@@ -41,7 +42,33 @@ export function isaretDizini(dosya, taslak) {
     if (liste) liste.push(i);
     else kemikten.set(i.kemik, [i]);
   }
-  return { kemikten, kimlikten };
+  /** @type {Map<string, Bolge[]>} */
+  const bolgeler = new Map();
+  for (const b of dosya.bolgeler ?? []) {
+    if (!taslak && b.denetlendi !== true) continue;
+    const liste = bolgeler.get(b.kemik);
+    if (liste) liste.push(b);
+    else bolgeler.set(b.kemik, [b]);
+  }
+  return { kemikten, kimlikten, bolgeler };
+}
+
+/**
+ * Seçili kaydın renklendirilebilen bölgeleri: kaydın kapsadığı kemiklerin bölgeleri, kemiğe
+ * göre. Verideki sırayla (gruplar ve bölgeler anatomik sırada yazılır).
+ * @param {IsaretDizini} dizin
+ * @param {Yapi} yapi
+ * @param {Map<string, Yapi[]>} cocuklar
+ * @returns {{ kemik: string, bolgeler: Bolge[] }[]}
+ */
+export function kemikBolgeleri(dizin, yapi, cocuklar) {
+  /** @type {{ kemik: string, bolgeler: Bolge[] }[]} */
+  const sonuc = [];
+  for (const k of kapsananYapilar(yapi, cocuklar)) {
+    const b = dizin.bolgeler.get(k.id);
+    if (b?.length) sonuc.push({ kemik: k.id, bolgeler: b });
+  }
+  return sonuc;
 }
 
 /**
@@ -51,7 +78,7 @@ export function isaretDizini(dosya, taslak) {
  * @returns {IsaretDosyasi}
  */
 export function yayinIsaretleri(dosya) {
-  return { ...dosya, isaretler: dosya.isaretler.filter((i) => i.denetlendi === true) };
+  return { ...dosya, isaretler: dosya.isaretler.filter((i) => i.denetlendi === true), bolgeler: (dosya.bolgeler ?? []).filter((b) => b.denetlendi === true) };
 }
 
 /**

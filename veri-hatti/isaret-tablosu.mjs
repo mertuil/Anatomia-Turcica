@@ -50,15 +50,21 @@ const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ISARET_TABLOSU = 'veri-hatti/esleme/isaret-esleme.csv';
 export const ISARET_DOSYASI = 'site/veri/isaretler.json';
 const KURAL_DOSYASI = 'veri-hatti/kurallar/isaret.json';
+/**
+ * Elle konan işaretler ve bölgeler (KARARLAR.md, 332). Z-Anatomy'de etiketi olmayan ya da yeri
+ * yanlış olan işaretlerin noktaları burada, modelimizin yüzeyinde elle seçilmiş olarak durur;
+ * kemiklerin renklendirilen bölgeleri de buradadır.
+ */
+export const ISARET_ELLE = 'veri-hatti/kurallar/isaret-elle.json';
 const ESLEME_KLASORU = 'veri-hatti/esleme';
 const BASLIKLAR = ['z_anatomy_adi', 'islem', 'isaret_id', 'ta2', 'kemik', 'taraf', 'yontem', 'uzaklik_mm', 'konum', 'normal', 'not'];
 /** Noktaların taraf sırası */
 const TARAF_SIRASI = ['sag', 'sol', 'tek'];
 
-const ATIF = 'Kemik işaretleri Z-Anatomy\'nin iskelet etiketlerinden türetilmiştir: '
+const ATIF = 'Kemik işaretleri Z-Anatomy\'nin iskelet etiketlerinden türetilmiştir; bir bölümü modelin yüzeyine elle konmuştur: '
   + '"Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0" ve '
   + '"BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". '
-  + 'Etiketlerin TA2 kimlikleri, seçilen noktalar ve gerekçeler: veri-hatti/esleme/isaret-esleme.csv.';
+  + 'Etiketlerin TA2 kimlikleri, seçilen noktalar ve gerekçeler: veri-hatti/esleme/isaret-esleme.csv; elle konanlar ve bölgeler: veri-hatti/kurallar/isaret-elle.json.';
 
 /**
  * @typedef {[number[], number[], number] | null} YuzeyNoktasi Yüzey noktası, normal, uzaklık (metre)
@@ -70,6 +76,16 @@ const ATIF = 'Kemik işaretleri Z-Anatomy\'nin iskelet etiketlerinden türetilmi
 /** @param {number[]} v @param {number} basamak */
 function sayilar(v, basamak) {
   return v.map((x) => (Object.is(Number(x.toFixed(basamak)), -0) ? 0 : Number(x.toFixed(basamak)))).join(' ');
+}
+
+/**
+ * Elle konan işaretler ve bölgeler (ISARET_ELLE). Dosya yoksa boştur.
+ * @returns {{ noktalar?: { id: string, ta2: number, kemik: string, taraf: string, konum: number[], normal: number[], tasi?: boolean, not: string }[],
+ *   bolgeler?: { kemik: string, grup?: string, ta2: number, renk: string, komsu?: { yapilar: string[], mm: number }, tohumlar?: { konum: number[], yaricap: number }[], not?: string }[] }}
+ */
+export function elleOku() {
+  const yol = path.join(kok, ISARET_ELLE);
+  return existsSync(yol) ? JSON.parse(readFileSync(yol, 'utf8')) : {};
 }
 
 /**
@@ -100,10 +116,51 @@ export function isaretVerisi(tabloMetni) {
     }
     i.noktalar.push({ taraf: s.taraf, konum: s.konum.split(' ').map(Number), normal: s.normal.split(' ').map(Number) });
   }
+  const elle = elleOku();
+  for (const n of elle.noktalar ?? []) {
+    let i = isaretler.get(n.id);
+    if (n.tasi) {
+      if (!i) {
+        hatalar.push(`${ISARET_ELLE}: ${n.id}: taşınacak işaret tabloda yok`);
+        continue;
+      }
+      const eski = i.noktalar.findIndex((/** @type {any} */ x) => x.taraf === n.taraf);
+      if (eski < 0) hatalar.push(`${ISARET_ELLE}: ${n.id}: ${n.taraf} noktası yok`);
+      else i.noktalar[eski] = { taraf: n.taraf, konum: n.konum, normal: n.normal };
+      continue;
+    }
+    if (!i) {
+      const adlar = ta2Adlari(n.ta2, fipat, zanatomy);
+      if (!adlar) {
+        hatalar.push(`${ISARET_ELLE}: ${n.id}: TA2 ${n.ta2} ne FIPAT tablosunda ne Z-Anatomy tablosunda var`);
+        continue;
+      }
+      const { denetlendi, ...kalan } = adlar;
+      i = { id: n.id, ta2: n.ta2, kemik: n.kemik, ...kalan, denetlendi, noktalar: [] };
+      isaretler.set(n.id, i);
+    } else if (i.ta2 !== n.ta2 || i.kemik !== n.kemik) {
+      hatalar.push(`${ISARET_ELLE}: ${n.id}: tablodaki işaretle TA2 ya da kemik uyuşmuyor`);
+      continue;
+    }
+    if (i.noktalar.some((/** @type {any} */ x) => x.taraf === n.taraf)) hatalar.push(`${ISARET_ELLE}: ${n.id}: ${n.taraf} noktası iki kez var`);
+    i.noktalar.push({ taraf: n.taraf, konum: n.konum, normal: n.normal });
+  }
   const liste = [...isaretler.values()].sort((a, b) => a.ta2 - b.ta2);
   for (const i of liste) i.noktalar.sort((/** @type {any} */ a, /** @type {any} */ b) => TARAF_SIRASI.indexOf(a.taraf) - TARAF_SIRASI.indexOf(b.taraf));
   const satirlar = liste.map((i) => `    ${JSON.stringify(i)}`).join(',\n');
-  const metin = `{\n  "surum": 1,\n  "lisans": "CC BY-SA 4.0",\n  "atif": ${JSON.stringify(ATIF)},\n  "isaretler": [\n${satirlar}\n  ]\n}\n`;
+  /** @type {any[]} */
+  const bolgeler = [];
+  for (const b of elle.bolgeler ?? []) {
+    const adlar = ta2Adlari(b.ta2, fipat, zanatomy);
+    if (!adlar) {
+      hatalar.push(`${ISARET_ELLE}: bölge ${b.kemik}/${b.ta2}: TA2 terimi yok`);
+      continue;
+    }
+    const { denetlendi, ad } = adlar;
+    bolgeler.push({ kemik: b.kemik, ...(b.grup ? { grup: b.grup } : {}), ta2: b.ta2, ad, denetlendi, renk: b.renk, ...(b.komsu ? { komsu: b.komsu } : {}), ...(b.tohumlar ? { tohumlar: b.tohumlar } : {}) });
+  }
+  const bolgeSatirlari = bolgeler.map((b) => `    ${JSON.stringify(b)}`).join(',\n');
+  const metin = `{\n  "surum": 1,\n  "lisans": "CC BY-SA 4.0",\n  "atif": ${JSON.stringify(ATIF)},\n  "isaretler": [\n${satirlar}\n  ],\n  "bolgeler": [${bolgeler.length ? `\n${bolgeSatirlari}\n  ` : ''}]\n}\n`;
   return { metin, isaretler: liste, hatalar };
 }
 

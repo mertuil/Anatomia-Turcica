@@ -1,7 +1,7 @@
 {
   "surum": 1,
   "lisans": "CC BY-SA 4.0",
-  "atif": "Kemik işaretleri Z-Anatomy'nin iskelet etiketlerinden türetilmiştir: \"Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0\" ve \"BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International\". Etiketlerin TA2 kimlikleri, seçilen noktalar ve gerekçeler: veri-hatti/esleme/isaret-esleme.csv.",
+  "atif": "Kemik işaretleri Z-Anatomy'nin iskelet etiketlerinden türetilmiştir; bir bölümü modelin yüzeyine elle konmuştur: \"Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0\" ve \"BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International\". Etiketlerin TA2 kimlikleri, seçilen noktalar ve gerekçeler: veri-hatti/esleme/isaret-esleme.csv; elle konanlar ve bölgeler: veri-hatti/kurallar/isaret-elle.json.",
   "isaretler": [
     {"id":"crista_frontalis","ta2":536,"kemik":"os_frontale","ad":{"la":"Crista frontalis","en":"Frontal crest"},"denetlendi":true,"noktalar":[{"taraf":"tek","konum":[0.0024,1.6054,0.0693],"normal":[-0.604,0.086,-0.792]}]},
     {"id":"spina_trochlearis","ta2":544,"kemik":"os_frontale","ad":{"la":"Spina trochlearis","en":"Trochlear spine"},"degisken":true,"denetlendi":true,"noktalar":[{"taraf":"tek","konum":[0.0204,1.612,0.0776],"normal":[0.272,-0.931,-0.242]}]},
@@ -73,7 +73,8 @@
     {"id":"cornu_sacrale","ta2":1088,"kemik":"os_sacrum","ad":{"la":"Cornu sacrale","en":"Sacral horn"},"esanlam":{"la":["Cornu ossis sacri"],"en":["Sacral cornu"]},"denetlendi":true,"noktalar":[{"taraf":"tek","konum":[0.0108,0.875,-0.0906],"normal":[0.263,-0.825,-0.5]}]},
     {"id":"canalis_sacralis","ta2":1089,"kemik":"os_sacrum","ad":{"la":"Canalis sacralis","en":"Sacral canal"},"denetlendi":true,"noktalar":[{"taraf":"tek","konum":[-0.0012,0.9207,-0.07],"normal":[0.057,0.649,-0.759]}]},
     {"id":"apex_ossis_sacri","ta2":1091,"kemik":"os_sacrum","ad":{"la":"Apex ossis sacri","en":"Apex of sacrum"},"esanlam":{"la":["Apex ossis sacralis"]},"denetlendi":true,"noktalar":[{"taraf":"tek","konum":[-0.0122,0.8758,-0.0898],"normal":[-0.82,-0.384,-0.424]}]},
-    {"id":"angulus_sterni","ta2":1133,"kemik":"corpus_sterni","ad":{"la":"Angulus sterni","en":"Sternal angle"},"denetlendi":true,"noktalar":[{"taraf":"tek","konum":[0,1.3142,0.0966],"normal":[0.013,0.308,0.951]}]},
+    {"id":"angulus_sterni","ta2":1133,"kemik":"corpus_sterni","ad":{"la":"Angulus sterni","en":"Sternal angle"},"denetlendi":true,"noktalar":[{"taraf":"tek","konum":[0,1.3568,0.0845],"normal":[0.005,0.263,0.965]}]},
+    {"id":"incisurae_costales","ta2":1136,"kemik":"corpus_sterni","ad":{"la":"Incisurae costales","en":"Costal notches"},"denetlendi":true,"noktalar":[{"taraf":"tek","konum":[-0.0159,1.3213,0.0859],"normal":[-0.996,0.072,-0.05]}]},
     {"id":"facies_costalis_scapulae","ta2":1144,"kemik":"scapula","ad":{"la":"Facies costalis scapulae","en":"Costal surface of scapula"},"esanlam":{"la":["Facies anterior scapulae"],"en":["Anterior surface of scapula"]},"denetlendi":true,"noktalar":[{"taraf":"sag","konum":[-0.0902,1.3473,-0.0872],"normal":[0.455,-0.269,0.849]},{"taraf":"sol","konum":[0.0902,1.3473,-0.0872],"normal":[-0.455,-0.269,0.849]}]},
     {"id":"fossa_subscapularis","ta2":1145,"kemik":"scapula","ad":{"la":"Fossa subscapularis","en":"Subscapular fossa"},"denetlendi":true,"noktalar":[{"taraf":"sag","konum":[-0.0952,1.3371,-0.0877],"normal":[0.489,-0.267,0.831]},{"taraf":"sol","konum":[0.0952,1.3371,-0.0877],"normal":[-0.489,-0.267,0.831]}]},
     {"id":"facies_posterior_scapulae","ta2":1146,"kemik":"scapula","ad":{"la":"Facies posterior scapulae","en":"Posterior surface of scapula"},"denetlendi":true,"noktalar":[{"taraf":"sag","konum":[-0.1015,1.3485,-0.0838],"normal":[-0.52,0.22,-0.825]},{"taraf":"sol","konum":[0.1015,1.3485,-0.0838],"normal":[0.52,0.22,-0.825]}]},
@@ -286,5 +287,10 @@
     {"id":"tuberositas_ossis_cuboidei","ta2":1491,"kemik":"os_cuboideum","ad":{"la":"Tuberositas ossis cuboidei","en":"Tuberosity of cuboid bone"},"denetlendi":true,"noktalar":[{"taraf":"sag","konum":[-0.0947,0.0289,-0.0162],"normal":[0.086,-0.957,-0.277]},{"taraf":"sol","konum":[0.0947,0.0289,-0.0162],"normal":[-0.086,-0.957,-0.277]}]},
     {"id":"trochlea_phalangis_pedis","ta2":1509,"kemik":"phalanx_proximalis_pedis_3","ad":{"la":"Trochlea phalangis pedis","en":"Trochlea of phalanx of foot"},"denetlendi":true,"noktalar":[{"taraf":"sag","konum":[-0.1125,0.0132,0.104],"normal":[-0.5,-0.818,0.286]},{"taraf":"sol","konum":[0.1125,0.0132,0.104],"normal":[0.5,-0.818,0.286]}]},
     {"id":"tuberositas_phalangis_distalis_pedis","ta2":1513,"kemik":"phalanx_distalis_pedis_3","ad":{"la":"Tuberositas phalangis distalis pedis","en":"Tuberosity of distal phalanx of foot"},"denetlendi":true,"noktalar":[{"taraf":"sag","konum":[-0.1203,0.0133,0.1292],"normal":[-0.03,0.984,0.176]},{"taraf":"sol","konum":[0.1203,0.0133,0.1292],"normal":[0.03,0.984,0.176]}]}
+  ],
+  "bolgeler": [
+    {"kemik":"corpus_sterni","ta2":1136,"ad":{"la":"Incisurae costales","en":"Costal notches"},"denetlendi":true,"renk":"#4fb3d9","komsu":{"yapilar":["cartilago_costalis_2","cartilago_costalis_3","cartilago_costalis_4","cartilago_costalis_5","cartilago_costalis_6","cartilago_costalis_7"],"mm":2}},
+    {"kemik":"corpus_sterni","ta2":1717,"ad":{"la":"Symphysis manubriosternalis","en":"Manubriosternal joint"},"denetlendi":true,"renk":"#e0a23c","komsu":{"yapilar":["manubrium_sterni"],"mm":2}},
+    {"kemik":"corpus_sterni","ta2":1716,"ad":{"la":"Synchondrosis xiphosternalis","en":"Xiphisternal joint"},"denetlendi":true,"renk":"#a77bd6","komsu":{"yapilar":["processus_xiphoideus"],"mm":2}}
   ]
 }

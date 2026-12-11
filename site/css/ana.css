@@ -46,6 +46,9 @@
   --renk-belirsiz: #7c8591;
   /* Kemik işaretlerinin imi; modeldeki imle aynıdır (js/isaret-arayuz.js). */
   --renk-isaret: #ffd23f;
+  --renk-bolge-1: #4fb3d9;
+  --renk-bolge-2: #e0a23c;
+  --renk-bolge-3: #a77bd6;
   --renk-isaret-kenar: #1d2430;
   /* Hareket sahnesinde kas çizgilerinin rol renkleri; modeldeki çizgilerle aynıdır (js/hareket-arayuz.js). */
   --renk-rol-ana: #e8a33a;
@@ -964,6 +967,24 @@ ul { padding: 0; list-style: none; }
 /* İşaretleri modelde gizleyen ya da gösteren düğme (310) */
 .isaretGoster { display: block; margin-bottom: 8px; padding: 6px 12px; border: 1px solid var(--cizgi); border-radius: 999px; background: none; color: var(--metin-2); font: inherit; font-size: 13px; cursor: pointer; }
 .isaretGoster:hover { border-color: var(--metin-3); color: var(--metin); }
+
+/* Kemiğin bölgelerini renklendiren düğme ve renkli liste (332) */
+.kartBolge { margin-top: 4px; }
+.bolgeDugme { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--cizgi); border-radius: 999px; background: none; color: var(--metin); font: inherit; font-size: 14px; cursor: pointer; }
+.bolgeDugme:hover { border-color: var(--metin-3); }
+.bolgeDugme.basili { border-color: var(--metin-3); background: color-mix(in srgb, var(--metin) 6%, transparent); }
+.bolgeNoktalar { display: inline-flex; gap: 3px; }
+.bolgeNoktalar i { width: 8px; height: 8px; border-radius: 50%; }
+.bolgeNoktalar i:nth-child(1) { background: var(--renk-bolge-1); }
+.bolgeNoktalar i:nth-child(2) { background: var(--renk-bolge-2); }
+.bolgeNoktalar i:nth-child(3) { background: var(--renk-bolge-3); }
+.bolgeListe { margin-top: 10px; }
+.bolgeListe h4 { margin: 8px 0 3px; font-size: 14px; font-weight: 600; }
+.bolgeListe h5 { margin: 8px 0 3px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--metin-3); }
+.bolgeListe ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.bolgeListe li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.bolgeListe li.taslakAd span:last-child { text-decoration: underline dashed; }
+.bolgeRenk { flex: none; width: 12px; height: 12px; border-radius: 3px; border: 1px solid color-mix(in srgb, var(--metin) 25%, transparent); }
 
 /* Kemik işaretlerinin adları: yapının iki yanında sütunlar, noktalarına çizgiyle bağlı (310) */
 .isaretEtiketi {

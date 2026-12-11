@@ -62,7 +62,7 @@ test('her renk değişkeni açık görünümde de tanımlıdır; renkler yalnız
   const acik = degiskenler(css, ':root[data-tema="acik"]');
   // Karşılaştırma, kas yapışma alanı, kemik işareti ve kas çizgisi renkleri modeldeki renklerle aynıdır; iki görünümde de değişmez.
   const ortak = new Set([
-    '--renk-a', '--renk-b', '--renk-origo', '--renk-insersiyo', '--renk-tutunma', '--renk-belirsiz', '--renk-isaret', '--renk-isaret-kenar',
+    '--renk-a', '--renk-b', '--renk-origo', '--renk-insersiyo', '--renk-tutunma', '--renk-belirsiz', '--renk-isaret', '--renk-isaret-kenar', '--renk-bolge-1', '--renk-bolge-2', '--renk-bolge-3',
     '--renk-rol-ana', '--renk-rol-baslatici', '--renk-rol-yardimci', '--renk-rol-stabilizator',
   ]);
   const renkMi = (/** @type {string} */ d) => /#[0-9a-f]{3,8}\b|rgba?\(/i.test(d);

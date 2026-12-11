@@ -292,6 +292,8 @@ Kemik işaretleri Z-Anatomy'nin iskelet etiketlerinden ayrı bir veri dosyasına
 
    Adı FIPAT belgesiyle denetlenmemiş işaret yalnız taslak görünümünde çıkar.
 
+   Elle konan noktalar ve kemiklerin renkli bölgeleri `veri-hatti/kurallar/isaret-elle.json` dosyasındadır (332). Noktalar `veri-hatti/isaret-araci/` aracında (yerel sunucuda `http://localhost:8000/veri-hatti/isaret-araci/`; tarayıcı konsolunda `A` nesnesiyle) modelin yüzeyine tıklanarak seçilir; araç konumu ve normali glTF düzeninde verir. Dosya değişince aynı komutla veri yeniden yazılır.
+
 4. **Denetle.** `npm run dogrula` (12. denetim) şunlara bakar:
    - veri dosyası tablodan yeniden üretilen hâliyle aynı mı;
    - kimlikler ve TA2 kimlikleri tek mi, yapı kayıtlarıyla çakışıyor mu;

@@ -55,6 +55,8 @@ function malzemeleriKur() {
   return {
     normal: new THREE.MeshStandardMaterial({ ...ortak }),
     kemik,
+    /** Bölgeleri renklendirilmiş kemik: köşe renkleri doğrudan, doygunlaştırılmadan (332) */
+    bolge: new THREE.MeshStandardMaterial({ ...ortak, roughness: 0.55 }),
     /** Adı henüz yayınlanmayan, seçilemeyen ağlar */
     baglam: new THREE.MeshStandardMaterial({ ...ortak, color: 0xb4b8bd }),
     uzerinde: new THREE.MeshStandardMaterial({ ...ortak, color: 0xc4f1f2, emissive: 0x1f7f8a, emissiveIntensity: 0.85 }),
@@ -140,6 +142,32 @@ export class Gorunum {
      * küplere ağın malzemesi ve katmanı geçer) @type {Set<() => void>}
      */
     this.uygulamaSonrasi = new Set();
+    /** Bölgeleri renklendirilmiş ağlar: ad -> ağın asıl köşe rengi (geri koymak için) @type {Map<string, THREE.BufferAttribute | undefined>} */
+    this.bolgeli = new Map();
+  }
+
+  /**
+   * Kemiğin bölgelerini renklendirir (bolge.js; 332. karar): ağın köşe renkleri verilenlerle
+   * değiştirilir, ağ kemik malzemesiyle (seçim rengi olmadan) çizilir. null ya da boş harita
+   * renkleri kaldırır.
+   * @param {Map<string, Float32Array> | null} renkler ağ adı -> köşe renkleri (RGB)
+   */
+  bolgeleriBoya(renkler) {
+    for (const [ad, asil] of this.bolgeli) {
+      const ag = this.aglar.get(ad);
+      if (!ag) continue;
+      if (asil) ag.geometry.setAttribute('color', asil);
+      else ag.geometry.deleteAttribute('color');
+    }
+    this.bolgeli = new Map();
+    for (const [ad, renk] of renkler ?? []) {
+      const ag = this.aglar.get(ad);
+      if (!ag) continue;
+      this.bolgeli.set(ad, /** @type {THREE.BufferAttribute | undefined} */ (ag.geometry.attributes.color));
+      ag.geometry.setAttribute('color', new THREE.BufferAttribute(renk, 3));
+    }
+    this.#ortuleriKur();
+    this.uygula();
   }
 
   /**
@@ -153,7 +181,10 @@ export class Gorunum {
     const eski = this.modeller.get(ad);
     if (eski) {
       this.sahne.sahne.remove(eski.kok);
-      for (const a of eski.aglar.keys()) this.aglar.delete(a);
+      for (const a of eski.aglar.keys()) {
+        this.aglar.delete(a);
+        this.bolgeli.delete(a); // eski ağın rengi kendisiyle gider; renkler yeni ağlara yeniden boyanır
+      }
       modelBirak(eski.kok);
     }
     this.modeller.set(ad, { kok, aglar });
@@ -175,7 +206,8 @@ export class Gorunum {
     const hedefler = [...[...this.secili].map((ad) => /** @type {const} */ ([ad, this.malzeme.ortu])), ...[...this.ikinci].map((ad) => /** @type {const} */ ([ad, this.malzeme.ortuIkinci]))];
     for (const [ad, malzeme] of hedefler) {
       const ag = this.aglar.get(ad);
-      if (!ag) continue;
+      // Bölgeleri renklendirilen ağın üstüne seçim örtüsü çizilmez: renkler olduğu gibi görünsün.
+      if (!ag || this.bolgeli.has(ad)) continue;
       const ortu = new THREE.Mesh(ag.geometry, malzeme);
       ortu.renderOrder = 10;
       ortu.raycast = () => {}; // örtü tıklanmaz
@@ -227,6 +259,7 @@ export class Gorunum {
       let malzeme;
       if (isaret) malzeme = this.malzeme[isaret];
       else if (this.hayalet) malzeme = this.malzeme.hayalet;
+      else if (this.bolgeli.has(ad)) malzeme = this.malzeme.bolge;
       else if (this.secili.has(ad)) malzeme = this.malzeme.secili;
       else if (this.ikinci.has(ad)) malzeme = this.malzeme.ikinci;
       else if (this.uzerinde.has(ad)) malzeme = this.malzeme.uzerinde;

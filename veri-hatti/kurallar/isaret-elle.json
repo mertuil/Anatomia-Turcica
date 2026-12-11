@@ -1,0 +1,12 @@
+{
+  "aciklama": "Kemik işaretlerinin elle konan noktaları ve kemiklerin renkli bölgeleri (332). Noktalar iskelet-ayrintili modelinin yüzeyinde, ham/araclar/isaret aracıyla seçilmiştir; konum ve normal glTF düzenindedir (metre). Bölgeler sayfada, yüklü modelin köşelerinden hesaplanır: komsu, verilen yapılara mm uzaklıktaki köşeleri; tohumlar, en yakın tohumun yarıçapı içindeki köşeleri boyar. Tohumlar sağ taraf içindir, sol tarafta x işareti çevrilir.",
+  "noktalar": [
+    {"id": "angulus_sterni", "ta2": 1133, "kemik": "corpus_sterni", "taraf": "tek", "konum": [0, 1.3568, 0.0845], "normal": [0.005, 0.263, 0.965], "tasi": true, "not": "Z-Anatomy noktası gövdenin ortasında, açının yaklaşık 4 cm altındaydı; manubrium ile gövdenin birleştiği ön kenara taşındı."},
+    {"id": "incisurae_costales", "ta2": 1136, "kemik": "corpus_sterni", "taraf": "tek", "konum": [-0.0159, 1.3213, 0.0859], "normal": [-0.996, 0.072, -0.05], "not": "Sağ yan kenarda, 3. kostal kıkırdağın çentiği."}
+  ],
+  "bolgeler": [
+    {"kemik": "corpus_sterni", "ta2": 1136, "renk": "#4fb3d9", "komsu": {"yapilar": ["cartilago_costalis_2", "cartilago_costalis_3", "cartilago_costalis_4", "cartilago_costalis_5", "cartilago_costalis_6", "cartilago_costalis_7"], "mm": 2}},
+    {"kemik": "corpus_sterni", "ta2": 1717, "renk": "#e0a23c", "komsu": {"yapilar": ["manubrium_sterni"], "mm": 2}},
+    {"kemik": "corpus_sterni", "ta2": 1716, "renk": "#a77bd6", "komsu": {"yapilar": ["processus_xiphoideus"], "mm": 2}}
+  ]
+}

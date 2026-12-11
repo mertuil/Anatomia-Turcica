@@ -141,6 +141,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1133,Angulus sterni,,Sternal angle,,,Angle of Louis; Angle of Ludwig; Angle of Ludovicus; Angulus sternalis,2,25
 1134,Corpus sterni,,Body of sternum,,,,2,45
 1135,Processus xiphoideus,,Xiphoid process,,,Processus ensiformis,2,45
+1136,Incisurae costales,,Costal notches,,,,2,25
 1139,Cartilagines costales,,Costal cartilages,,,,2,45
 1140,Cartilago costalis,,Costal cartilage,,,,2,45
 1141,Ossa membri superioris,,Bones of upper limb,,,Ossa extremitatis superioris; Ossa extremitatis thoracicae,2,45
@@ -448,6 +449,8 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1709,Juncturae fibrosae thoracis,,Fibrous joints of thorax,,,Syndesmoses of thorax,2,42
 1710,Membrana intercostalis externa,,External intercostal membrane,,,Ligamenta intercostalia externa,2,42
 1711,Membrana intercostalis interna,,Internal intercostal membrane,,,Ligamenta intercostalia interna,2,42
+1716,Synchondrosis xiphosternalis,,Xiphisternal joint,,,Symphysis xiphosternalis,2,42
+1717,Symphysis manubriosternalis,,Manubriosternal joint,,,Synchondrosis sterni,2,42
 1719,Articulationes thoracis,Juncturae synoviales thoracis,Synovial joints of thorax,,,,2,42
 1720,Articulationes costovertebrales,,Costovertebral joints,,,,2,42
 1721,Articulatio capitis costae,,Joint of head of rib,,,Articulatio capituli costae; Articulus capituli costae,2,42

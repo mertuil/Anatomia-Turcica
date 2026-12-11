@@ -31,12 +31,12 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  * @typedef {{
  *   yapi: Yapi, taraf: 'sag' | 'sol' | null, terimDili: TerimDili, arayuzDili: 'tr' | 'en', t: Ceviri,
  *   taslak: boolean, kimlikten: Map<string, Yapi>, altYapilar?: Yapi[], uyeSayisi: number, gizli: boolean, izoleli?: boolean, daraltilmis: boolean,
- *   hataAdresi: string | null, yapisma?: YapismaBolumu | null, isaret?: IsaretBolumu | null,
+ *   hataAdresi: string | null, yapisma?: YapismaBolumu | null, isaret?: IsaretBolumu | null, bolge?: BolgeBolumu | null,
  *   tablolar?: KartTablolari, kartDurumu?: 'hazir' | 'iniyor' | 'hata', atlasKart?: AtlasKarti | null,
  *   goruntuSetleri?: { ad: string, baslik: string, adres: string }[],
  *   olay: { kapat: () => void, odakla: () => void, izole: () => void, gizle: () => void,
  *           karsilastir: () => void, yapiSec: (yapi: Yapi) => void, daralt: () => void,
- *           isaretSec?: (id: string) => void, isaretAc?: (acik: boolean) => void, isaretGoster?: (goster: boolean) => void, yapismaAc?: (acik: boolean) => void }
+ *           isaretSec?: (id: string) => void, bolge?: () => void, isaretAc?: (acik: boolean) => void, isaretGoster?: (goster: boolean) => void, yapismaAc?: (acik: boolean) => void }
  * }} KartGirdisi
  *   terimDili: adların dili; Türkçe arayüzde 'la', İngilizcede 'en' (dil.js, adDili)
  *   altYapilar: yapının doğrudan alt kayıtları, verideki (anatomik) sırayla
@@ -58,6 +58,12 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  * Veri ilk gerektiğinde indirildiği için önce "yükleniyor" durumu gelir.
  * @typedef {{ durum: 'yukleniyor' | 'hata', kemik: boolean }
  *   | { durum: 'hazir', kemik: boolean, acik?: boolean, gruplar: { tur: string, yapilar: Yapi[] }[] }} YapismaBolumu
+ */
+
+/**
+ * Kartın bölge bölümü (332; EasyAnat'taki "Landmarks in colour"): kemiğin renklendirilebilen
+ * bölgeleri. renkli: bölgeler şu an boyalı; o zaman renk listesi görünür.
+ * @typedef {{ renkli: boolean, kemikler: { kemik: string, bolgeler: import('./bolge.js').Bolge[] }[] }} BolgeBolumu
  */
 
 /**
@@ -229,6 +235,45 @@ function isaretBolumu(g) {
   }
   ayrinti.append(el('p', { sinif: 'soluk kucuk' }, t('isaret.ipucu')));
   return hazirBolum;
+}
+
+/**
+ * Bölgeleri renklendir düğmesi ve renkliyken renk listesi (332).
+ * @param {KartGirdisi} g
+ */
+function bolgeBolumu(g) {
+  const b = g.bolge;
+  if (!b) return null;
+  const { t } = g;
+  const noktalar = el('span', { sinif: 'bolgeNoktalar', 'aria-hidden': 'true' }, el('i', {}), el('i', {}), el('i', {}));
+  const dugme = el('button', { type: 'button', sinif: b.renkli ? 'bolgeDugme basili' : 'bolgeDugme', 'aria-pressed': String(b.renkli), onclick: () => g.olay.bolge?.() }, noktalar, el('span', {}, t(b.renkli ? 'bolgeRenk.kaldir' : 'bolgeRenk.ac')));
+  const bolum = el('section', { sinif: 'kartBolum kartBolge' }, dugme);
+  if (!b.renkli) return bolum;
+  const kutu = el('div', { sinif: 'bolgeListe' });
+  for (const k of b.kemikler) {
+    if (b.kemikler.length > 1) {
+      const kemik = g.kimlikten.get(k.kemik);
+      if (kemik) kutu.append(el('h4', {}, yapiBagi(kemik, g)));
+    }
+    /** @type {string | undefined} */
+    let grup;
+    let ul = el('ul', {});
+    for (const bolge of k.bolgeler) {
+      if ((bolge.grup ?? '') !== (grup ?? '')) {
+        if (ul.childNodes.length) kutu.append(ul);
+        ul = el('ul', {});
+        grup = bolge.grup;
+        if (grup) kutu.append(el('h5', {}, t(`bolgeGrup.${grup}`)));
+      }
+      const ad = g.terimDili === 'en' ? bolge.ad.en || bolge.ad.la : bolge.ad.la;
+      const li = el('li', {}, el('span', { sinif: 'bolgeRenk', style: `background:${bolge.renk}`, 'aria-hidden': 'true' }), terimOgesi('span', ad, g.terimDili === 'en' && bolge.ad.en ? 'en' : 'la'));
+      if (!bolge.denetlendi) li.classList.add('taslakAd');
+      ul.append(li);
+    }
+    if (ul.childNodes.length) kutu.append(ul);
+  }
+  bolum.append(kutu);
+  return bolum;
 }
 
 /**
@@ -455,6 +500,8 @@ export function kartOlustur(g) {
     taslakRozeti();
     govde.append(...kasBolumleri(g, kart.kas));
   }
+  const bolgeB = bolgeBolumu(g);
+  if (bolgeB) govde.append(bolgeB);
   const isaret = isaretBolumu(g);
   if (isaret) govde.append(isaret);
   // Görüntülemede: yapının geçtiği bütün setler, her biri yapıyı o sette açar (330).

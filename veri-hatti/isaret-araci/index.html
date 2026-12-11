@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İşaret yerleştirme aracı (yerel, yayına girmez)</title>
+<script type="importmap">
+{ "imports": { "three": "../../site/kitaplik/three/build/three.module.js", "three/addons/": "../../site/kitaplik/three/examples/jsm/" } }
+</script>
+<style>
+  html, body { margin: 0; background: #1b1f27; color: #eee; font: 13px system-ui; overflow: hidden; }
+  canvas { display: block; }
+  #ust { position: absolute; inset: 0; pointer-events: none; }
+  #bilgi { position: absolute; left: 8px; top: 6px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<canvas id="ust"></canvas>
+<div id="bilgi"></div>
+<script type="module" src="arac.js"></script>
+</body>
+</html>

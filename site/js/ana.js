@@ -12,7 +12,8 @@ import { ARAYUZ_DILLERI, METINLER, adDili, aramaDilleri, arayuzDiliOku, boyutYaz
 import { bul, doldur, el, simge } from './dom.js';
 import { Gorunum } from './gorunum.js';
 import { hataAdresi, hataBagHedefi } from './hata-bildir.js';
-import { gosterilecekIsaretler, isaretAdayi, isaretAdi, isaretDizini, isaretGruplari } from './isaret.js';
+import { gosterilecekIsaretler, isaretAdayi, isaretAdi, isaretDizini, isaretGruplari, kemikBolgeleri } from './isaret.js';
+import { bolgeRenkleri, bolgeleriHesapla } from './bolge.js';
 import { IsaretGorunumu } from './isaret-arayuz.js';
 import { kabukKur } from './kabuk-arayuz.js';
 import { kartOlustur } from './kart.js';
@@ -211,6 +212,12 @@ async function basla() {
   let kemikIsaretGorunur = false;
   /** Karttaki işaret listesi açık mı */
   let kemikIsaretAcik = false;
+  /**
+   * Bölgeleri renklendirilen seçim (332; EasyAnat'taki "Landmarks in colour"). Seçim değişince
+   * renkler kalkar. önbellek: boyanan ağlar, model değişince yeniden boyamak için.
+   * @type {{ secim: object, aglar: THREE.Mesh[] } | null}
+   */
+  let bolgeRenkli = null;
   /** Seçili kemiğin yapışma alanları modelde çiziliyor mu (karttaki liste açık; 306) */
   let kemikYapismaAcik = false;
   /** Süren model yüklemelerinin sayısı (ayrıntı düzeyi düğmesi bu sırada kapalıdır). */
@@ -1045,6 +1052,7 @@ async function basla() {
         ilerlemeBildir(0, beklenen);
         const m = await modelYukle(modelAdresi(ad, hedef), (alinan) => ilerlemeBildir(alinan, beklenen));
         gorunum.modelEkle(ad, m.kok, m.aglar);
+        bolgeGuncelle();
         modelDuzeyi.set(ad, hedef);
         listePaneli.ciz();
       }).finally(() => {
@@ -1088,6 +1096,7 @@ async function basla() {
         for (const ad of degisecek) {
           const m = await modelYukle(modelAdresi(ad, yeni), (alinan) => ilerlemeBildir(onceki + alinan, toplam));
           gorunum.modelEkle(ad, m.kok, m.aglar);
+          bolgeGuncelle();
           modelDuzeyi.set(ad, yeni);
           onceki += modelBoyutu([ad], AYAR.modelBoyutu, yeni);
         }
@@ -1759,6 +1768,66 @@ async function basla() {
   }
 
   /**
+   * Seçili kaydın renklendirilebilen bölgeleri; yoksa boş dizi.
+   * @param {{ yapi: Yapi, taraf: 'sag' | 'sol' | null }} s
+   */
+  function secimBolgeleri(s) {
+    return isaret.durum === 'hazir' ? kemikBolgeleri(isaret.dizin, s.yapi, dizin.cocuklar) : [];
+  }
+
+  /**
+   * Bölge renklerini sahneye yansıtır: renkli seçim sürüyorsa kemiğin ağları boyanır (ağlar
+   * değişmişse, örneğin ayrıntılı model gelince, yeniden); sürmüyorsa renkler kalkar.
+   */
+  function bolgeGuncelle() {
+    const s = secim;
+    if (!bolgeRenkli || !s || bolgeRenkli.secim !== s || kip !== 'gezinti' || karsi || isaret.durum !== 'hazir') {
+      if (bolgeRenkli && bolgeRenkli.secim !== s) bolgeRenkli = null;
+      if (gorunum.bolgeli.size) gorunum.bolgeleriBoya(null);
+      return;
+    }
+    const taraf = s.yapi.taraf === 'cift' ? s.taraf : null;
+    /** @type {Map<string, Float32Array>} */
+    const renkler = new Map();
+    /** @type {THREE.Mesh[]} */
+    const boyanan = [];
+    for (const { kemik, bolgeler } of secimBolgeleri(s)) {
+      const kayit = dizin.kimlikten.get(kemik);
+      if (!kayit) continue;
+      const adlar = yapiAglari(kayit, taraf).filter((a) => gorunum.aglar.has(a));
+      const aglar = adlar.map((a) => /** @type {THREE.Mesh} */ (gorunum.aglar.get(a)));
+      boyanan.push(...aglar);
+      const yan = /** @type {'sag' | 'sol' | 'tek'} */ (kayit.taraf === 'cift' ? (taraf ?? 'sag') : 'tek');
+      const komsuAglari = (/** @type {string} */ id) => {
+        const k = dizin.kimlikten.get(id);
+        if (!k) return [];
+        return yapiAglari(k, k.taraf === 'cift' ? (yan === 'tek' ? null : yan) : null)
+          .map((a) => gorunum.aglar.get(a))
+          .filter((a) => a !== undefined);
+      };
+      const siralar = bolgeleriHesapla(aglar, bolgeler, yan, komsuAglari);
+      adlar.forEach((ad, i) => {
+        const sira = siralar.get(aglar[i]);
+        if (sira) renkler.set(ad, bolgeRenkleri(aglar[i], sira, bolgeler));
+      });
+    }
+    const ayni = bolgeRenkli.aglar.length === boyanan.length && boyanan.every((a, i) => a === bolgeRenkli?.aglar[i]) && gorunum.bolgeli.size === renkler.size;
+    if (ayni) return;
+    bolgeRenkli = { secim: s, aglar: boyanan };
+    gorunum.bolgeleriBoya(renkler);
+  }
+
+  /**
+   * Kartın bölge bölümü: renklendirilebilen bölgeler varsa düğme ve (renkliyken) renk listesi.
+   * @param {{ yapi: Yapi, taraf: 'sag' | 'sol' | null }} s
+   */
+  function bolgeKarti(s) {
+    const kemikler = secimBolgeleri(s);
+    if (!kemikler.length) return null;
+    return { renkli: Boolean(bolgeRenkli && bolgeRenkli.secim === s), kemikler };
+  }
+
+  /**
    * Kemik işaretini seçer; seçiliyse bırakır. Karttan seçilince kamera işareti öne alacak yöne
    * döner; modelde dokunulunca kamera yerinde kalır. Kart yeniden kurulmaz (listedeki yer ve
    * odak korunur), yalnız düğmelerin durumu değişir.
@@ -1787,6 +1856,7 @@ async function basla() {
     sahneyiCanlandir(); // seçim değişince boşta dönüş açılır ya da kapanır
     yapismaGuncelle();
     isaretGuncelle();
+    bolgeGuncelle();
     if (kip === 'quiz') return; // paneli quiz çizer
     if (!secim && !karsi) {
       kartHatasi = null; // kart kapanınca kart dosyaları bir sonraki açılışta yeniden denenir
@@ -1856,6 +1926,7 @@ async function basla() {
         hataAdresi: hataBagi(s),
         yapisma: yapismaKarti(s),
         isaret: isaretKarti(s),
+        bolge: bolgeKarti(s),
         atlasKart: atlasKartlari?.get(s.yapi.id) ?? null,
         goruntuSetleri: goruntuSetleri(s.yapi, s.taraf),
         tablolar: tablolar ?? undefined,
@@ -1893,6 +1964,22 @@ async function basla() {
           karsilastir: () => karsilastirmayaBasla(),
           yapiSec: (yapi) => sec(yapi, null, { odakla: true }),
           isaretSec: (id) => isaretSec(id),
+          bolge: () => {
+            // EasyAnat gibi: renklendirince kemik izole edilir; "Renkleri kaldır" yalnız renkleri kaldırır.
+            if (bolgeRenkli && bolgeRenkli.secim === s) {
+              bolgeRenkli = null;
+              panelCiz();
+              return;
+            }
+            bolgeRenkli = { secim: s, aglar: [] };
+            if (!izoleOncesi) {
+              izoleOncesi = { gizli: new Set(gorunum.gizli), poz: sahne.pozAl() };
+              gorunum.izoleEt(aglar);
+              sahne.sigdir(gorunum.kutu(aglar), { pay: 1.5 });
+            }
+            gorunurlukDegisti();
+            panelCiz();
+          },
           isaretAc: (acik) => {
             kemikIsaretAcik = acik;
           },
@@ -2467,6 +2554,7 @@ async function basla() {
     for (const ad of ilkler) {
       const m = await modelYukle(modelAdresi(ad, duzey), (alinan) => yuklemeOran(toplam > 0 ? (onceki + alinan) / toplam : null));
       gorunum.modelEkle(ad, m.kok, m.aglar);
+      bolgeGuncelle();
       modelDuzeyi.set(ad, duzey);
       onceki += modelBoyutu([ad], AYAR.modelBoyutu, duzey);
     }

@@ -161,3 +161,20 @@ test('eşleme tablosu: alınan noktalar eşik içinde, sol nokta yalnız çift k
     }
   }
 });
+
+test('kemik bölgeleri (332): kemiğe göre dizilir, yayında yalnız denetlenmiş adlar kalır, kurallar modelde var olan yapılara bakar', () => {
+  /** @type {import('../site/js/isaret.js').IsaretDosyasi} */
+  const dosya = JSON.parse(readFileSync(path.join(kok, ISARET_DOSYASI), 'utf8'));
+  const kimlik = new Set(veriOku().yapilar.map((y) => y.id));
+  for (const b of dosya.bolgeler ?? []) {
+    assert.ok(kimlik.has(b.kemik), `${b.kemik} yapı değil`);
+    for (const y of b.komsu?.yapilar ?? []) assert.ok(kimlik.has(y), `${b.kemik}: komşu ${y} yapı değil`);
+    assert.ok(b.komsu || b.tohumlar, `${b.kemik}/${b.ta2}: ne komşu ne tohum var`);
+  }
+  const sternum = isaretDizini(dosya, false).bolgeler.get('corpus_sterni') ?? [];
+  assert.deepEqual(sternum.map((b) => b.ta2), [1136, 1717, 1716]);
+  const sahte = { ...dosya, bolgeler: [...(dosya.bolgeler ?? []), { ...sternum[0], ta2: 9, denetlendi: false }] };
+  assert.equal(yayinIsaretleri(sahte).bolgeler?.some((b) => b.ta2 === 9), false);
+  assert.equal(isaretDizini(sahte, false).bolgeler.get('corpus_sterni')?.some((b) => b.ta2 === 9), false);
+  assert.equal(isaretDizini(sahte, true).bolgeler.get('corpus_sterni')?.some((b) => b.ta2 === 9), true);
+});
