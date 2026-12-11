@@ -20,16 +20,58 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 518,Angulus mastoideus ossis parietalis,,Mastoid angle of parietal bone,,,,2,6
 519,Foramen parietale,,Parietal foramen,,Foramen for parietal emissary vein; Parietal emissary foramen,,2,6
 520,Os frontale,,Frontal bone,,,,2,26
+521,Squama frontalis,,Squamous part of frontal bone,,,,2,6
+522,Facies externa squamae frontalis,,External surface of squamous part of frontal bone,,Outer surface of squamous part of frontal bone,Facies frontalis ossis frontalis,2,6
+523,Eminentia frontalis,Tuber frontale,Frontal eminence,,Frontal tuber,,2,6
+524,Arcus superciliaris,,Superciliary arch,,,,2,6
+525,Glabella,,Glabella,,,Pars glabella,2,7
+526,Pars frontalis marginis orbitalis,,Frontal part of orbital margin,,,Pars frontalis marginis aditus; Margo supraorbitalis; Supraorbital margin; Supra-orbital margin,2,7
+527,Foramen supraorbitale,,Supra-orbital foramen,Supraorbital foramen,,,2,7
+531,Facies temporalis ossis frontalis,,Temporal surface of frontal bone,,,,2,7
+532,Margo parietalis ossis frontalis,,Parietal margin of frontal bone,,,,2,7
+533,Linea temporalis,,Temporal line,,,,2,7
+534,Processus zygomaticus ossis frontalis,,Zygomatic process of frontal bone,,,,2,7
+535,Facies interna squamae frontalis,,Internal surface of squamous part of frontal bone,,Inner surface of squamous part of frontal bone,Facies cerebralis squamae frontalis,2,7
 536,Crista frontalis,,Frontal crest,,,,2,7
+537,Foramen caecum ossis frontalis,,Foramen caecum of frontal bone,Foramen cecum of frontal bone,,Foramen cecum ossis frontalis,2,7
+538,Pars nasalis ossis frontalis,,Nasal part of frontal bone,,,,2,7
+539,Spina nasalis ossis frontalis,,Nasal spine of frontal bone,,,Spina frontalis partis nasalis,2,7
+540,Margo nasalis ossis frontalis,,Nasal margin of frontal bone,,,,2,7
+541,Pars orbitalis ossis frontalis,,Orbital part of frontal bone,,,,2,7
+542,Lamina orbitalis ossis frontalis,,Orbital plate of frontal bone,,,,2,7
+543,Facies orbitalis ossis frontalis,,Orbital surface of frontal bone,,,,2,7
 544,(Spina trochlearis),,(Trochlear spine),,,,2,7
+545,Fovea trochlearis,,Trochlear fovea,,,Foveola trochlearis,2,7
 546,Fossa glandulae lacrimalis,,Fossa for lacrimal gland,,Lacrimal fossa,,2,7
+547,Margo sphenoideus ossis frontalis,Margo sphenoidalis ossis frontalis,Sphenoidal margin of frontal bone,,,Margo sphenoides ossis frontalis,2,7
+548,Incisura ethmoidea,Incisura ethmoidalis,Ethmoidal notch,,,,2,7
 551,Septum sinuum frontalium,,Septum of frontal sinuses,,,,2,7
 552,Os occipitale,,Occipital bone,,,,2,27
+553,Foramen magnum,,Foramen magnum,,,Foramen occipitale magnum,2,7
+554,Pars basilaris ossis occipitalis,,Basilar part of occipital bone,,,Pars basialis ossis occipitalis,2,7
 555,Tuberculum pharyngeum,,Pharyngeal tubercle,,,Tuberculum pharyngicum,2,7
+556,Pars lateralis ossis occipitalis,,Lateral part of occipital bone,,,,2,7
 557,Condylus occipitalis,,Occipital condyle,,,,2,7
 558,Canalis condylaris,,Condylar canal,,Posterior condylar canal,Canalis condyloideus; Canalis condylicus; Posterior condylar foramen,2,7
+559,Canalis hypoglossus,Canalis nervi hypoglossi,Hypoglossal canal,,,Anterior condylar foramen; Anterior condylar canal; Canalis hypoglossi,2,7
 560,Fossa condylaris,,Condylar fossa,,,Fossa condyloidea; Fossa condylica,2,8
+561,Tuberculum jugulare,,Jugular tubercle,,,,2,8
+562,Incisura jugularis ossis occipitalis,,Jugular notch of occipital bone,,,,2,8
+563,Processus jugularis,,Jugular process,,,,2,8
+564,Processus intrajugularis ossis occipitalis,,Intrajugular process of occipital bone,,,,2,8
+565,Squama occipitalis,,Squamous part of occipital bone,,,,2,8
+566,Margo mastoideus ossis occipitalis,,Mastoid border of occipital bone,,,,2,8
+567,Margo lambdoideus ossis occipitalis,,Lambdoidal border of occipital bone,,Lambdoid border of occipital bone,,2,8
+568,Protuberantia occipitalis externa,,External occipital protuberance,,,Inion,2,8
+570,Linea nuchalis suprema,,Supreme nuchal line,,Highest nuchal line,Linea suprema nuchae; Linea nuchalis supraterminalis,2,8
+571,Linea nuchalis superior,,Superior nuchal line,,,Linea superior nuchae; Linea nuchalis terminalis,2,8
+572,Linea nuchalis inferior,,Inferior nuchal line,,,Linea inferior nuchae; Linea plani nuchalis,2,8
+573,Planum occipitale,,Occipital plane,,,,2,8
+574,Eminentia cruciformis,,Cruciform eminence,,,Eminentia cruciata,2,8
 575,Protuberantia occipitalis interna,,Internal occipital protuberance,,,,2,8
+577,Sulcus sinus transversi,,Groove for transverse sinus,,,Sulcus transversus,2,8
+578,Sulcus sinus occipitalis,,Groove for occipital sinus,,,,2,8
+579,Sulcus sinus marginalis,,Groove for marginal sinus,,,,2,8
 581,Fossa cerebralis,,Cerebral fossa,,,Fossa occipitalis cerebralis,2,8
 582,Fossa cerebellaris,,Cerebellar fossa,,,Fossa occipitalis cerebellaris,2,8
 584,Os sphenoideum,Os sphenoidale,Sphenoid bone,,Sphenoid; Sphenoidal bone,,2,28
