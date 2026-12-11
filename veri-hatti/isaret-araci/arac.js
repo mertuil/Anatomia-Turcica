@@ -208,9 +208,32 @@ function goster2(noktalar) {
   return out;
 }
 
+/**
+ * Bir noktanın çevresindeki köşelere küre oturtur (eklem başları: caput femoris, capitulum humeri).
+ * @param {string} yapi @param {string} taraf @param {number[]} nokta @param {number} mm Köşe seçme yarıçapı
+ */
+function kure(yapi, taraf, nokta, mm) {
+  const sec = koseler(yapi, taraf).filter((k) => Math.hypot(k[2] - nokta[0], k[3] - nokta[1], k[4] - nokta[2]) < mm / 1000);
+  const M = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], v = [0, 0, 0, 0];
+  for (const [, , x, y, z] of sec) {
+    const r = [2 * x, 2 * y, 2 * z, 1], t = x * x + y * y + z * z;
+    for (let i = 0; i < 4; i++) { v[i] += r[i] * t; for (let j = 0; j < 4; j++) M[i][j] += r[i] * r[j]; }
+  }
+  const n = 4;
+  for (let i = 0; i < n; i++) {
+    let m = i; for (let j = i + 1; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[m][i])) m = j;
+    [M[i], M[m]] = [M[m], M[i]]; [v[i], v[m]] = [v[m], v[i]];
+    for (let j = i + 1; j < n; j++) { const f = M[j][i] / M[i][i]; for (let k = i; k < n; k++) M[j][k] -= f * M[i][k]; v[j] -= f * v[i]; }
+  }
+  const x = [0, 0, 0, 0];
+  for (let i = n - 1; i >= 0; i--) { let t = v[i]; for (let k = i + 1; k < n; k++) t -= M[i][k] * x[k]; x[i] = t / M[i][i]; }
+  const R = Math.sqrt(x[3] + x[0] ** 2 + x[1] ** 2 + x[2] ** 2);
+  return { merkez: x.slice(0, 3).map((s) => +s.toFixed(4)), yaricap: +R.toFixed(4), kose: sec.length };
+}
+
 function yapilar() { return [...new Set([...aglar.values()].map((a) => a.userData.yapi))].sort(); }
 
 // @ts-ignore
-window.A = { yukle, ekYukle, goster, bolgeGoster, isin, enYakin, komsuKoseler, koseler, yapilar, boya, aglar: () => [...aglar.keys()] };
+window.A = { yukle, ekYukle, goster, bolgeGoster, kure, isin, enYakin, komsuKoseler, koseler, yapilar, boya, aglar: () => [...aglar.keys()] };
 // @ts-ignore
 window.HAZIR = true;

@@ -1173,6 +1173,8 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - İlk kemik corpus sterni: Angulus sterni'nin Z-Anatomy noktası gövdenin ortasındaydı (açının yaklaşık 4 cm altında); manubrium ile birleşme yerine taşındı. Incisurae costales (TA2 1136) işaret olarak eklendi. Bölgeler: Incisurae costales, Symphysis manubriosternalis (1717), Synchondrosis xiphosternalis (1716). Üç terim FIPAT'tan okunup tabloya eklendi (okuma `ham/ta2/okuma/isaret-elle/`). EasyAnat'taki "Sternum" adlı işaret kemiğin kendisi olduğu için eklenmedi.
    - Femur: EasyAnat'taki 28 işaretin hepsi bizde zaten vardı. Bölgeler tohumlarla: proksimal uçta caput (merkezi köşelere küre oturtularak bulundu), fovea capitis, collum, trochanter major ve minor; distal uçta iki condylus, facies patellaris, fossa intercondylaris ve iki epicondylus.
    - Sağ ve sol kemik çoğu zaman aynı geometriyi paylaşır (biri öbürünün aynası). Renk bu yüzden geometrinin kopyasına yazılır; renkler kalkınca asıl geometri geri takılır. Her yan kendi tohumlarıyla ayrı hesaplanır.
+   - Humerus, tibia ve os coxae: EasyAnat'taki listelerle karşılaştırıldı. Tibianın 29 işareti bizde vardı. Humerusta dört işaret eksikti (Collum chirurgicum humeri 1183, Tuberositas deltoidea 1193, Sulcus nervi radialis 1197, Trochlea humeri 1203), os coxae'da biri (Linea terminalis 1288); terimleri FIPAT'tan okundu, noktaları elle kondu (sol yan sağın aynası). Humerusta 13, tibiada 13, os coxae'da 16 bölge.
+   - İnce kemik plağının iki yüzü (fossa iliaca ile facies glutea) için tohuma `dis` seçeneği eklendi: yüzeyin dışındaki tohum yalnız kendisine bakan köşeleri alır (köşe normaline bakılır).
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 

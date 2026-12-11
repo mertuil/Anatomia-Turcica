@@ -176,6 +176,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1180,Humerus,Os humeri,Humerus,,,Os brachii; Humeral bone,2,46
 1181,Caput humeri,,Head of humerus,,,,2,26
 1182,Collum anatomicum humeri,,Anatomical neck of humerus,,,,2,26
+1183,Collum chirurgicum humeri,,Surgical neck of humerus,,,,2,26
 1184,Tuberculum majus,,Greater tubercle,,Greater tuberosity,,2,26
 1185,Tuberculum minus,,Lesser tubercle,,Lesser tuberosity,Tubercle of Weber,2,26
 1186,Sulcus intertubercularis,,Intertubercular sulcus,,Bicipital groove,,2,26
@@ -185,13 +186,16 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1190,Facies anteromedialis humeri,Facies anterior medialis humeri,Anteromedial surface of humerus,,,,2,26
 1191,Margo anterior humeri,,Anterior border of humerus,,Anterior margin of humerus,,2,26
 1192,Facies anterolateralis humeri,Facies anterior lateralis humeri,Anterolateral surface of humerus,,,,2,26
+1193,Tuberositas deltoidea,,Deltoid tuberosity,,,,2,26
 1194,Margo lateralis humeri,,Lateral border of humerus,,Lateral margin of humerus,Margo radialis humeri,2,26
 1195,Crista supracondylaris lateralis,Crista supraepicondylaris lateralis,Lateral supracondylar ridge,,Lateral supraepicondylar ridge,,2,26
 1196,Facies posterior humeri,,Posterior surface of humerus,,,,2,26
+1197,Sulcus nervi radialis,Sulcus radialis,Radial groove,,Spiral groove; Groove for radial nerve,Sulcus spiralis,2,26
 1198,Margo medialis humeri,,Medial border of humerus,,Medial margin of humerus,Margo ulnaris humeri,2,26
 1199,Crista supracondylaris medialis,Crista supraepicondylaris medialis,Medial supracondylar ridge,,Medial supraepicondylar ridge,,2,26
 1201,Condylus humeri,,Condyle of humerus,,,Epiphysis distalis humeri,2,26
 1202,Capitulum humeri,,Capitulum of humerus,,,Capitellum humeri,2,26
+1203,Trochlea humeri,,Trochlea of humerus,,,,2,27
 1204,Fossa olecrani,,Olecranon fossa,,,,2,27
 1205,Fossa coronoidea,,Coronoid fossa,,,,2,27
 1206,Fossa radialis,,Radial fossa,,,,2,27
@@ -253,6 +257,7 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1277,Phalanx proximalis manus,Os phalangeum proximale manus,Proximal phalanx of hand,,Proximal phalangeal bone of hand,Phalanx prima manus,2,49
 1278,Phalanx media manus,Os phalangeum medium manus,Middle phalanx of hand,,Middle phalangeal bone of hand,Phalanx secunda manus,2,49
 1279,Phalanx distalis manus,Os phalangeum distale manus,Distal phalanx of hand,,Distal phalangeal bone of hand,Phalanx tertia manus,2,49
+1288,Linea terminalis,Linea iliopectinea,Linea terminalis,,Terminal line; Iliopectineal line,,2,29
 1305,Ossa membri inferioris,,Bones of lower limb,,,Ossa extremitatis inferioris; Ossa extremitatis pelvicae,2,49
 1306,Ossa cinguli pelvici,Ossa cinguli membrorum inferiorum,Bones of pelvic girdle,,Bones of lower limb girdle,Ossa cinguli membri inferioris,2,49
 1307,Os coxae,,Hip bone,,Coxal bone,Pelvic bone; Innominate bone; Os pelvicum,2,49

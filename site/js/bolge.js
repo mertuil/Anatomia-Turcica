@@ -5,7 +5,8 @@
 //            symphysis manubriosternalis).
 //   tohumlar Yüzeyde elle seçilmiş noktalar ve yarıçapları. Köşe, yarıçapı içinde kalan en yakın
 //            tohumun bölgesine düşer; böylece komşu bölgeler birbirine taşmaz (caput femoris,
-//            collum femoris, trochanter major).
+//            collum femoris, trochanter major). "dis" işaretli tohum yüzeyin dışındadır ve yalnız
+//            kendisine bakan köşeleri alır (ince kemik plağının iki yüzü: fossa iliaca, facies glutea).
 // Komşuluk bölgeleri önce boyanır, tohumlar geri kalan köşeleri bölüşür. Tohumlar sağ yanda
 // verilir; sol kemikte orta düzleme göre aynalanır (modelin iki yanı ayna simetriğidir).
 // Hesap modelin o anki ağları üzerinde yapılır; hafif ve ayrıntılı modelde aynı tanım çalışır.
@@ -14,7 +15,7 @@ import * as THREE from 'three';
 /**
  * @typedef {{
  *   kemik: string, grup?: string, ta2: number, ad: { la: string, en: string }, denetlendi: boolean, renk: string,
- *   komsu?: { yapilar: string[], mm: number }, tohumlar?: { konum: number[], yaricap: number }[]
+ *   komsu?: { yapilar: string[], mm: number }, tohumlar?: { konum: number[], yaricap: number, dis?: boolean }[]
  * }} Bolge
  */
 
@@ -38,6 +39,26 @@ function dunyaKoseleri(ag) {
 }
 
 /**
+ * Ağın köşe normallerini dünya düzeninde verir (aynalı ağda da dışa bakar).
+ * @param {THREE.Mesh} ag
+ * @returns {Float32Array | null}
+ */
+function dunyaNormalleri(ag) {
+  const nor = ag.geometry.attributes.normal;
+  if (!nor) return null;
+  const out = new Float32Array(nor.count * 3);
+  const m = new THREE.Matrix3().getNormalMatrix(ag.matrixWorld);
+  const v = new THREE.Vector3();
+  for (let i = 0; i < nor.count; i++) {
+    v.fromBufferAttribute(nor, i).applyMatrix3(m).normalize();
+    out[i * 3] = v.x;
+    out[i * 3 + 1] = v.y;
+    out[i * 3 + 2] = v.z;
+  }
+  return out;
+}
+
+/**
  * Kemiğin ağlarındaki köşelerin bölgelerini hesaplar.
  * @param {THREE.Mesh[]} kemikAglari Seçili kemiğin (o yanın) ağları
  * @param {Bolge[]} bolgeler O kemiğin bölgeleri
@@ -48,11 +69,13 @@ function dunyaKoseleri(ag) {
 export function bolgeleriHesapla(kemikAglari, bolgeler, taraf, komsuAglari) {
   /** @type {Map<THREE.Mesh, Int16Array>} */
   const sonuc = new Map();
+  const disVar = bolgeler.some((b) => b.tohumlar?.some((t) => t.dis));
   const koseler = kemikAglari.map((ag) => {
     const k = dunyaKoseleri(ag);
+    const n = disVar ? dunyaNormalleri(ag) : null;
     const b = new Int16Array(k.length / 3).fill(-1);
     sonuc.set(ag, b);
-    return { k, b };
+    return { k, n, b };
   });
   // 1. Komşuluk: kaba ızgarayla.
   bolgeler.forEach((bolge, sira) => {
@@ -100,18 +123,21 @@ export function bolgeleriHesapla(kemikAglari, bolgeler, taraf, komsuAglari) {
   });
   // 2. Tohumlar: yarıçapı içindeki en yakın tohum (uzaklığın yarıçapa oranı en küçük olan).
   const ayna = taraf === 'sol' ? -1 : 1;
-  /** @type {{ sira: number, x: number, y: number, z: number, r: number }[]} */
+  /** @type {{ sira: number, x: number, y: number, z: number, r: number, dis: boolean }[]} */
   const tohumlar = [];
   bolgeler.forEach((bolge, sira) => {
-    for (const t of bolge.tohumlar ?? []) tohumlar.push({ sira, x: t.konum[0] * ayna, y: t.konum[1], z: t.konum[2], r: t.yaricap });
+    for (const t of bolge.tohumlar ?? []) tohumlar.push({ sira, x: t.konum[0] * ayna, y: t.konum[1], z: t.konum[2], r: t.yaricap, dis: !!t.dis });
   });
   if (tohumlar.length) {
-    for (const { k, b } of koseler) {
+    for (const { k, n, b } of koseler) {
       for (let i = 0; i < b.length; i++) {
         if (b[i] >= 0) continue;
         let en = 1;
         for (const t of tohumlar) {
-          const oran = Math.sqrt((k[i * 3] - t.x) ** 2 + (k[i * 3 + 1] - t.y) ** 2 + (k[i * 3 + 2] - t.z) ** 2) / t.r;
+          const dx = t.x - k[i * 3], dy = t.y - k[i * 3 + 1], dz = t.z - k[i * 3 + 2];
+          // Dıştaki tohum, sırtını dönen köşeyi (plağın öbür yüzünü) almaz.
+          if (t.dis && n && dx * n[i * 3] + dy * n[i * 3 + 1] + dz * n[i * 3 + 2] <= 0) continue;
+          const oran = Math.sqrt(dx * dx + dy * dy + dz * dz) / t.r;
           if (oran < en) {
             en = oran;
             b[i] = t.sira;

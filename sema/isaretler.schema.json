@@ -95,7 +95,8 @@
             "additionalProperties": false,
             "properties": {
               "konum": { "$ref": "#/$defs/vektor" },
-              "yaricap": { "type": "number", "minimum": 0.001 }
+              "yaricap": { "type": "number", "minimum": 0.001 },
+              "dis": { "description": "Tohum yüzeyin dışındadır; yalnız kendisine bakan köşeleri alır (ince plağın iki yüzü).", "type": "boolean" }
             }
           }
         }

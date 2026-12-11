@@ -81,7 +81,7 @@ function sayilar(v, basamak) {
 /**
  * Elle konan işaretler ve bölgeler (ISARET_ELLE). Dosya yoksa boştur.
  * @returns {{ noktalar?: { id: string, ta2: number, kemik: string, taraf: string, konum: number[], normal: number[], tasi?: boolean, not: string }[],
- *   bolgeler?: { kemik: string, grup?: string, ta2: number, renk: string, komsu?: { yapilar: string[], mm: number }, tohumlar?: { konum: number[], yaricap: number }[], not?: string }[] }}
+ *   bolgeler?: { kemik: string, grup?: string, ta2: number, renk: string, komsu?: { yapilar: string[], mm: number }, tohumlar?: { konum: number[], yaricap: number, dis?: boolean }[], not?: string }[] }}
  */
 export function elleOku() {
   const yol = path.join(kok, ISARET_ELLE);
