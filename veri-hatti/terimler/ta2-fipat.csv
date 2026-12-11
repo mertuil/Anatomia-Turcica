@@ -314,21 +314,33 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1248,Ossa manus,,Bones of hand,,,,2,48
 1249,Ossa carpi,Ossa carpea,Carpal bones,,,Ossa carpalia,2,48
 1250,Os scaphoideum,,Scaphoid bone,,,Os naviculare manus; Navicular bone of hand,2,48
+1251,Tuberculum ossis scaphoidei,,Tubercle of scaphoid bone,,,Tuberculum ossis navicularis manus,2,28
 1252,Os lunatum,,Lunate bone,,,Semilunar bone,2,48
 1253,Os triquetrum,,Triquetrum bone,,,,2,48
 1254,Os pisiforme,,Pisiform bone,,,,2,48
 1255,Os trapezium,,Trapezium bone,,,Os multangulum majus; Greater multangular bone,2,48
+1256,Tuberculum ossis trapezii,,Tubercle of trapezium bone,,,Tuberculum ossis multanguli majoris,2,28
 1257,Os trapezoideum,,Trapezoid bone,,,Os multangulum minus; Lesser multangular bone,2,48
 1258,Os capitatum,,Capitate bone,,,,2,48
 1259,Os hamatum,,Hamate bone,,,,2,48
+1260,Hamulus ossis hamati,,Hook of hamate bone,,,,2,28
 1264,Ossa metacarpi,Ossa metacarpea I - V,Metacarpal bones,,Metacarpals 1-5,Ossa metacarpalia; Metacarpi,2,48
 1265,Os metacarpi,,Metacarpal bone,,,,2,48
+1266,Basis ossis metacarpi,Basis ossis metacarpei,Metacarpal base,,Base,Basis ossis metacarpalis; Basis metacarpalis,2,28
+1267,Corpus ossis metacarpi,Corpus ossis metacarpei,Body of metacarpal bone,,Shaft; Metacarpal shaft,Corpus ossis metacarpalis; Corpus metacarpalis,2,28
+1268,Caput ossis metacarpi,Caput ossis metacarpei,Head of metacarpal bone,,Metacarpal head,Caput ossis metacarpalis; Caput metacarpalis; Capitulum ossis metacarpalis,2,28
 1269,Os tertium metacarpi,Os III metacarpi,Third metacarpal bone,,Metacarpal 3,,2,48
+1270,Processus styloideus ossis tertii metacarpi,Processus styloideus ossis III metacarpi,Styloid process of third metacarpal bone,,Styloid process of metacarpal 3,Processus styloides; Processsus styloideus ossis metacarpi III,2,28
 1271,Phalanges manus,Ossa digitorum manus,Phalanges of hand,,Phalangeal bones of hand,Phalanges digitorum manus,2,48
 1272,Phalanx manus,,Phalanx of hand,,,,2,48
+1273,Basis phalangis manus,,Base of phalanx of hand,,Phalangeal base,,2,28
+1274,Corpus phalangis manus,,Body of phalanx of hand,,Shaft of phalanx of hand; Phalangeal shaft,,2,28
+1275,Caput phalangis manus,,Head of phalanx of hand,,Phalangeal head,,2,29
+1276,Trochlea phalangis manus,,Trochlea of phalanx of hand,,Phalangeal trochlea,,2,29
 1277,Phalanx proximalis manus,Os phalangeum proximale manus,Proximal phalanx of hand,,Proximal phalangeal bone of hand,Phalanx prima manus,2,49
 1278,Phalanx media manus,Os phalangeum medium manus,Middle phalanx of hand,,Middle phalangeal bone of hand,Phalanx secunda manus,2,49
 1279,Phalanx distalis manus,Os phalangeum distale manus,Distal phalanx of hand,,Distal phalangeal bone of hand,Phalanx tertia manus,2,49
+1280,Tuberositas phalangis distalis manus,,Tuberosity of distal phalanx of hand,,,Tuberositas unguicularis,2,29
 1288,Linea terminalis,Linea iliopectinea,Linea terminalis,,Terminal line; Iliopectineal line,,2,29
 1305,Ossa membri inferioris,,Bones of lower limb,,,Ossa extremitatis inferioris; Ossa extremitatis pelvicae,2,49
 1306,Ossa cinguli pelvici,Ossa cinguli membrorum inferiorum,Bones of pelvic girdle,,Bones of lower limb girdle,Ossa cinguli membri inferioris,2,49
@@ -412,6 +424,10 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1387,Fossa intercondylaris,,Intercondylar fossa,,,Fossa intercondyloidea; Fossa intercondylica,2,32
 1388,Linea intercondylaris,,Intercondylar line,,,Linea intercondyloidea; Linea intercondylica,2,32
 1390,Patella,,Patella,,Knee bone,Os patellare; Patellar bone,2,52
+1391,Basis patellae,,Base of patella,,,,2,32
+1392,Apex patellae,,Apex of patella,,,,2,32
+1393,Facies articularis patellae,,Articular surface of patella,,,,2,32
+1394,Facies anterior patellae,,Anterior surface of patella,,,,2,32
 1397,Tibia,,Tibia,,,Shin bone; Os tibiale; Tibial bone,2,52
 1398,Planum tibiae,,Tibial plateau,,,,2,32
 1399,Facies articulares superiores tibiae,,Superior articular surfaces of tibia,,,Facies articulares proximales,2,32
@@ -507,12 +523,21 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1489,Os cuboideum,,Cuboid bone,,,Os cuboides,2,55
 1490,Sulcus tendinis musculi fibularis longi ossis cuboidei,Sulcus tendinis musculi peronei longi ossis cuboidei,Groove for tendon of fibularis longus muscle of cuboid bone,,Groove for tendon of peroneus longus muscle,Sulcus tendinis musculi peronaei longi,2,35
 1491,Tuberositas ossis cuboidei,,Tuberosity of cuboid bone,,,,2,35
+1492,Processus calcaneus,,Calcaneal process,,,,2,35
 1495,Ossa metatarsi,Ossa metatarsea I - V,Metatarsal bones,,Metatarsals 1-5,Ossa metatarsalia,2,55
 1496,Os metatarsi,,Metatarsal bone,,,,2,55
+1497,Basis ossis metatarsi,Basis ossis metatarsei,Base of metatarsal bone,,,Basis ossis metatarsalis; Basis metatarsalis,2,35
+1498,Corpus ossis metatarsi,Corpus ossis metatarsei,Body of metatarsal bone,,Shaft of metatarsal bone,Corpus ossis metatarsalis; Corpus metatarsalis,2,35
+1499,Caput ossis metatarsi,Caput ossis metatarsei,Head of metatarsal bone,,,Caput ossis metatarsalis; Caput metatarsalis; Capitulum ossis metatarsalis,2,35
 1500,Os primum metatarsi,Os I metatarsi,First metatarsal bone,,,,2,55
+1501,Tuberositas ossis primi metatarsi,Tuberositas ossis I metatarsi,Tuberosity of first metatarsal bone,,Tuberosity of metatarsal bone 1,Tuberositas ossis metatarsei I,2,35
 1502,Os quintum metatarsi,Os V metatarsi,Fifth metatarsal bone,,,,2,55
+1503,Tuberositas ossis quinti metatarsi,Tuberositas ossis V metatarsi,Tuberosity of fifth metatarsal bone,,Tuberosity of metatarsal bone 5,Tuberositas ossis metatarsei V,2,35
 1504,Phalanges pedis,Ossa digitorum pedis,Phalanges of foot,,Phalangeal bones of foot,Ossa phalangea pedis,2,55
 1505,Phalanx pedis,,Phalanx of foot,,,,2,55
+1506,Basis phalangis pedis,,Base of phalanx of foot,,,,2,35
+1507,Corpus phalangis pedis,,Body of phalanx of foot,,Shaft of phalanx of foot,,2,35
+1508,Caput phalangis pedis,,Head of phalanx of foot,,,,2,35
 1509,Trochlea phalangis pedis,,Trochlea of phalanx of foot,,,,2,35
 1510,Phalanx proximalis pedis,Os phalangeum proximale pedis,Proximal phalanx of foot,,Proximal phalangeal bone of foot,Phalanx prima pedis,2,55
 1511,Phalanx media pedis,Os phalangeum medium pedis,Middle phalanx of foot,,Middle phalangeal bone of foot,Phalanx secunda pedis,2,55
