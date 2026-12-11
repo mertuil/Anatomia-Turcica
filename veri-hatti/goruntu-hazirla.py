@@ -29,6 +29,8 @@ Set bilgisi: {"tur": "BT" | "MR", "bolge": "karin-pelvis", "baslik": {"tr": "...
               İsteğe bağlı: "ayriKayit": true, setin kaydını site/veri/goruntuleme.json yerine
               set klasöründeki set.json dosyasına yazar ve listeye yalnız o dosyanın yolunu ekler
               (ticari olmayan lisanslı setler kendi dosyasında durur; LISANSLAR.md).
+              İsteğe bağlı: "duzeySorulur": true, tek tek omur ve disk etiketleri bu sette quizde sorulur
+              (eşlemedeki "sorulmaz" bu sınıflar için yok sayılır; bütün omurga MR'ı, 329. karar).
 """
 import gzip
 import json
@@ -96,6 +98,9 @@ def yonlendir(v, srow):
     if kosegen[2] > 0:
         v = v[::-1, :, :]  # dilim 0 en üst
     return np.ascontiguousarray(v)
+
+
+DUZEY_SINIFI = r"vertebrae_(C[3-7]|T\d+|L[1-6])|intervertebral_disc_[CTL]\d+_[CTL]\d+"
 
 
 def mr_kodla(v, beden):
@@ -207,7 +212,7 @@ def main():
             kayit["ekYapilar"] = e["ekYapilar"]
         if e.get("yaklasik"):
             kayit["yaklasik"] = True
-        if e.get("sorulmaz"):
+        if e.get("sorulmaz") and not (bilgi.get("duzeySorulur") and re.fullmatch(DUZEY_SINIFI, sinif)):
             kayit["sorulmaz"] = True
         for alan in ("yer", "kesim"):
             if e.get(alan):
@@ -245,7 +250,7 @@ def main():
     kodlama = [[0, 0], [255, 255]] if mr else [[k, h] for k, h in KIRILMA]
     kayit = {
         "ad": ad,
-        **{k: v for k, v in bilgi.items() if k not in ("kaynak", "ayriKayit", "kirpmaYok")},
+        **{k: v for k, v in bilgi.items() if k not in ("kaynak", "ayriKayit", "kirpmaYok", "duzeySorulur")},
         "boyut": [nx, ny, nz],
         "aralik": [round(float(a), 4) for a in aralik],
         "kodlama": kodlama,

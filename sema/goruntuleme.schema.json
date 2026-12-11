@@ -54,6 +54,10 @@
         "boyut": { "$ref": "#/$defs/uclu" },
         "aralik": { "$ref": "#/$defs/uclu" },
         "pencere": { "enum": ["yumusak", "kemik", "akciger", "tamAralik", "parlak", "yuksekKontrast"], "description": "İlk açılan pencere (yoksa türün ilk penceresi)" },
+        "quizDuzlemleri": {
+          "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["aksiyel", "koronal", "sagital"] },
+          "description": "Quiz sorularının sorulacağı düzlemler (yoksa uygun düzlemlerin hepsi)"
+        },
         "olcekBilinmiyor": { "const": true, "description": "Kaynak voksel boyunu vermiyor: aralik eş yönlü bir varsayımdır (oranlar doğru), sayfa mm yazmaz" },
         "foto": {
           "type": "object", "required": ["klasor", "bicim", "bayt"], "additionalProperties": false,

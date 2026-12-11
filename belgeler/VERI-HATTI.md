@@ -480,7 +480,7 @@ python3 -I veri-hatti/omurga-ayir.py ham/whole-spine sub-amuAL ham/whole-spine/h
 python3 -I veri-hatti/goruntu-hazirla.py ham/whole-spine/hazir mr-omurga veri-hatti/kurallar/goruntu-setleri/mr-omurga.json
 ```
 
-Sonuç: 173 × 270 × 696 voksel, 45 etiket, 174 blok, 6,5 MB (328. karar).
+Betik yüzü siler, parlaklığı kesit kesit eşitler ve omur ve disk numaralarını düzeylere çevirir. Sonuç: 173 × 270 × 700 voksel, 45 etiket, 175 blok, 13 MB (328 ve 329. kararlar).
 
 ### Beyin arterleri MRA (TopBrain)
 

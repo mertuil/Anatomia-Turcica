@@ -1149,6 +1149,10 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Eklenmeyenler: ds002785 ve ds000221 sağlıklı beyin T1'leridir; 7 teslalık beyin seti (324) bunları zaten kapsar ve daha keskindir. ds003949'un etiketleri anevrizmalar için zayıf etiketlerdir; beyin arterleri TopBrain setinde (327) elle etiketlidir. Vestibular-Schwannoma-SEG tümör (patoloji) gösterir ve DICOM-RT biçimindedir; normal anatomi platformunun kapsamı dışında kaldı. Sahibi isterse sonra eklenebilir.
    - Set `mr-omurga`: 173 × 270 × 696 voksel, 45 etiket, 6,5 MB. Görüntüleme toplamı 255 MB.
 
+329. **Bütün omurga MR setinde omur ve disk düzeyleri quizde sorulur, yalnız sagital düzlemde (11 Aralık 2026).** Sahibinin kararı ("Evet, sorulsun"); 328'deki "sorulmaz" yalnız bu set için kalktı, öbür setlerde tek tek omurlar, kaburgalar ve diskler sorulmamaya devam eder.
+   - Set bilgisine iki isteğe bağlı alan eklendi: `duzeySorulur` (hazırlama betiği tek tek omur ve disk sınıflarının "sorulmaz"ını yok sayar; alan set kaydına yazılmaz) ve `quizDuzlemleri` (şemada; quiz soruları yalnız bu düzlemlerde sorulur). Düzey ancak sagitalde sayılarak bulunur; koronal kesitte küçük bir disk tahmine kalıyordu.
+   - Görüntü gövdenin alt kısmında çok koyuydu: `omurga-ayir.py` parlaklığı yatay kesit kesit eşitler (dokunun %95 yüzdeliği 15 mm'lik pencereyle yumuşatılır, çarpan 0,5-8) ve üst sınırı omurganın 30 mm çevresindeki dokunun %99,5 yüzdeliğinden alır. Set "parlak" pencereyle açılır. Gürültü de yükseldiği için set 6,5 MB'tan 13 MB'a çıktı.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.

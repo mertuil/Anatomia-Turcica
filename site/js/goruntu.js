@@ -11,7 +11,7 @@
  *   kutu: [number, number, number, number, number, number], voksel: number, yaklasik?: boolean,
  *   sorulmaz?: boolean, yer?: string, kesim?: 'medialis' | 'lateralis' }} GoruntuEtiketi
  * @typedef {{ ad: string, tur: string, bolge: string, baslik: { tr: string, en: string }, inceleme?: string,
- *   boyut: [number, number, number], aralik: [number, number, number], olcekBilinmiyor?: true, pencere?: string, kodlama: [number, number][],
+ *   boyut: [number, number, number], aralik: [number, number, number], olcekBilinmiyor?: true, quizDuzlemleri?: Duzlem[], pencere?: string, kodlama: [number, number][],
  *   dosyalar: { blok: number, bloklar: { dosya: string, bayt: number }[] },
  *   kaynak: { ad: IkiDil, yazar: IkiDil, adres: string, lisans: string, degisiklik?: IkiDil, not?: IkiDil },
  *   foto?: { klasor: string, bicim: string, bayt: number },
@@ -425,7 +425,8 @@ export function quizSorulari(set, s) {
   for (const e of adaylar) {
     if (sorular.length >= s.sayi) break;
     if (sorulan.has(anahtar(e))) continue;
-    const duzlemler = karistir(uygunDuzlemler(set), s.rastgele);
+    // bir set quiz düzlemlerini daraltabilir (bütün omurga MR'ında düzeyler yalnız sagitalde sayılır)
+    const duzlemler = karistir(set.quizDuzlemleri ?? uygunDuzlemler(set), s.rastgele);
     let bulunan = null;
     for (const d of duzlemler) {
       const dilim = merkezDilimi(e, d);

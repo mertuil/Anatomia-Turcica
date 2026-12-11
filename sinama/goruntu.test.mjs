@@ -112,9 +112,8 @@ test('veri: her setin etiket hacmi ve etiketleri tutarlı; quiz on soru kurabili
     }
     const sorular = quizSorulari(set, { sayi: 10, rastgele: tohumlu(7), etiketDilimi: (d, n) => dilimAl(etiket, set.boyut, d, n) });
     const yapiSayisi = new Set(set.etiketler.filter((/** @type {any} */ e) => sorulabilir(e)).map((/** @type {any} */ e) => e.yapi)).size;
-    // dört seçenek için en az dört ayrı sorulabilir yapı gerekir (bütün omurga MR'ında yalnız üç tane var)
-    assert.equal(sorular.length, yapiSayisi < 4 ? 0 : Math.min(10, yapiSayisi), set.ad);
-    for (const s of sorular) assert.ok(uygunDuzlemler(set).includes(s.duzlem));
+    assert.equal(sorular.length, Math.min(10, yapiSayisi), set.ad);
+    for (const s of sorular) assert.ok((set.quizDuzlemleri ?? uygunDuzlemler(set)).includes(s.duzlem), `${set.ad}: ${s.duzlem}`);
     for (const s of sorular) {
       assert.ok(sorulabilir(s.etiket), `${set.ad}: ${s.etiket.sinif} sorulmamalı`);
       assert.ok(s.secenekler.every((/** @type {any} */ e) => !e.sorulmaz), `${set.ad}: tek tek omur ya da kaburga seçenek olmamalı`);
@@ -172,7 +171,8 @@ test('veri: omurilik etiketi yaklaşık ve Cauda equina\'yı da kapsar; tek tek 
     for (const e of set.etiketler) {
       // BoneHub: parmak başına bir phalanx etiketi ve Visible Human kadının altıncı bel omuru da sorulmaz; tek tek diskler de
       const tek = /^(rib_(left|right)_\d+|vertebrae_(C[3-7]|T\d+|L[1-6])|phalanges_(hand|foot)_[1-5]_(left|right)|intervertebral_disc_[CTL]\d+_[CTL]\d+)$/.test(e.sinif);
-      assert.equal(e.sorulmaz === true, tek, `${set.ad}: ${e.sinif}`);
+      // bütün omurga MR'ında omur ve disk düzeyleri sorulur (329. karar)
+      assert.equal(e.sorulmaz === true, tek && set.ad !== 'mr-omurga', `${set.ad}: ${e.sinif}`);
     }
     for (const alan of ['ad', 'yazar', 'degisiklik']) {
       assert.ok(set.kaynak[alan].tr && set.kaynak[alan].en, `${set.ad}: kaynak.${alan}`);

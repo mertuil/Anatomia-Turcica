@@ -144,6 +144,28 @@ def main():
     print(f"yüz: eşik {esik:.0f}; {int((yuz & beden).sum())} beden vokseli silindi (C3'ün üstü, A > {on_sinir:.0f} mm)")
     img = np.where(sil, 0, img)
 
+    # parlaklık: sargılardan uzaklaştıkça (gövdenin alt kısmı) sinyal düşer; her yatay kesit, dokunun
+    # parlak yüzdeliği komşu kesitlerle yumuşatılarak aynı düzeye çekilir
+    img = img.astype(np.float32)
+    duzey = np.zeros(img.shape[s_ekseni])
+    for z in range(len(duzey)):
+        d = np.take(img, z, axis=s_ekseni)
+        d = d[d > 0]
+        duzey[z] = np.percentile(d, 95) if d.size > 100 else 0
+    dolu = duzey > 0
+    duzey = np.interp(np.arange(len(duzey)), np.nonzero(dolu)[0], duzey[dolu])
+    duzey = ndimage.gaussian_filter1d(duzey, 15 / adim[k_s], mode="nearest")
+    carpan = np.clip(np.median(duzey) / duzey, 0.5, 8)
+    sekil = [1, 1, 1]
+    sekil[s_ekseni] = -1
+    img = img * carpan.reshape(sekil)
+    # üst sınır: omurganın 30 mm çevresindeki dokunun %99,5 yüzdeliği (parlak yağ ve damarlar
+    # 8 bitlik aralığı yutmasın; goruntu-hazirla.py aralığı bedenin yüzdeliklerinden alır)
+    cevre = ndimage.distance_transform_edt(omurga == 0, sampling=adim[::-1]) < 30
+    ust = np.percentile(img[cevre & (img > 0)], 99.5)
+    img = np.minimum(img, ust)
+    print(f"parlaklık çarpanı {carpan.min():.2f}-{carpan.max():.2f}, üst sınır {ust:.0f}")
+
     os.makedirs(os.path.join(cikti, "segmentations"), exist_ok=True)
     yaz(np.clip(np.round(img), 0, 32767).astype(np.int16), os.path.join(cikti, "mri.nii.gz"), bas)
     siniflar = {f"vertebrae_{d}": omurga == v for d, v in omurlar.items()}
