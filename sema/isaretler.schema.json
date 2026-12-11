@@ -43,7 +43,7 @@
       "additionalProperties": false,
       "properties": {
         "taraf": {
-          "description": "sag ya da sol (çift kemik), tek (orta hattaki kemik).",
+          "description": "sag ya da sol (çift kemik), tek (orta hattaki kemik). Orta hattaki kemikte iki yanlı işaretin noktaları sag ve sol olur (334).",
           "enum": ["sag", "sol", "tek"]
         },
         "konum": {
@@ -112,6 +112,11 @@
           "$ref": "#/$defs/kimlik"
         },
         "ta2": { "type": "integer", "minimum": 1 },
+        "kalip": {
+          "description": "TA2 teriminin bir parçası olan işaret (334; tek tek kostal çentikler gibi): ad alanında TA2 terimi durur, sayfada gösterilen ad adlar.json içinde bu kimlikle ve bu kalıpla kurulur. Kalıp sahibince onaylanmadıkça işaret yalnız taslak görünümünde çıkar.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
         "kemik": {
           "description": "İşaretin üzerinde durduğu kemiğin (kıkırdağın, dişin) kaydı.",
           "$ref": "#/$defs/kimlik"

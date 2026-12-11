@@ -561,15 +561,15 @@ export async function jsonIndir(adres) {
  * dosyası (kartlar.json) burada inmez: ilk gerektiğinde indirilir ve kartlariBagla ile kayıtlara
  * eklenir (belgeler/KARARLAR.md, 245).
  * @param {{ yapilar: string, adlar: string }} adresler
- * @returns {Promise<{ temel: TemelYapi[], yapilar: Yapi[] }>} temel: yapı dosyasındaki kayıtlar
- *   (adı yayınlanmayanlar dahil; katmanlar bunlardan kurulur); yapilar: birleştirilmiş kayıtlar
- *   (kartsız)
+ * @returns {Promise<{ temel: TemelYapi[], yapilar: Yapi[], adDosyasi: AdDosyasi }>} temel: yapı
+ *   dosyasındaki kayıtlar (adı yayınlanmayanlar dahil; katmanlar bunlardan kurulur); yapilar:
+ *   birleştirilmiş kayıtlar (kartsız); adDosyasi: ad dosyası (kalıplı işaret adları için, 334)
  */
 export async function veriYukle(adresler) {
   const [yapiDosyasi, adDosyasi] = await Promise.all([jsonIndir(adresler.yapilar), jsonIndir(adresler.adlar)]);
   if (!yapiDosyasi || !Array.isArray(yapiDosyasi.yapilar)) throw new Error('Yapı dosyası beklenen biçimde değil');
   if (!adDosyasi || !Array.isArray(adDosyasi.adlar) || !Array.isArray(adDosyasi.kaliplar)) throw new Error('Ad dosyası beklenen biçimde değil');
-  return { temel: yapiDosyasi.yapilar, yapilar: yapilariBirlestir(yapiDosyasi.yapilar, adDosyasi) };
+  return { temel: yapiDosyasi.yapilar, yapilar: yapilariBirlestir(yapiDosyasi.yapilar, adDosyasi), adDosyasi };
 }
 
 /**

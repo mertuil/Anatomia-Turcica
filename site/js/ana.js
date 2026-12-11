@@ -273,7 +273,7 @@ async function basla() {
   gorunum.temaYap(gecerliTema());
 
   const veriAdresi = (/** @type {string} */ dosya) => surumlu(varlikAdresi(AYAR.veriTabani, dosya));
-  const { temel, yapilar } = await veriYukle({ yapilar: veriAdresi(AYAR.acilisVerisi.yapilar), adlar: veriAdresi(AYAR.acilisVerisi.adlar) });
+  const { temel, yapilar, adDosyasi } = await veriYukle({ yapilar: veriAdresi(AYAR.acilisVerisi.yapilar), adlar: veriAdresi(AYAR.acilisVerisi.adlar) });
   const dizin = dizinKur(yapilar, taslak);
   /**
    * Kart dosyası (kart metinleri, kas kartları ve tabloları; 245. karar): açılışta inmez, ilk
@@ -505,7 +505,7 @@ async function basla() {
   async function levhaIsaretleri(kemikler, cizilen) {
     if (isaret.durum === 'bekliyor' || isaret.durum === 'hata') isaretIndir();
     const dosya = await isaretCizimi.yukle(veriAdresi(AYAR.isaret.veri));
-    const idz = isaret.durum === 'hazir' ? isaret.dizin : isaretDizini(dosya, taslak);
+    const idz = isaret.durum === 'hazir' ? isaret.dizin : isaretDizini(dosya, taslak, adDosyasi);
     /** @type {import('./levha-arayuz.js').LevhaOgesi[]} */
     const ogeler = [];
     for (const id of kemikler) {
@@ -1707,7 +1707,7 @@ async function basla() {
     isaret = { durum: 'yukleniyor' };
     isaretCizimi.yukle(veriAdresi(AYAR.isaret.veri)).then(
       (dosya) => {
-        isaret = { durum: 'hazir', dizin: isaretDizini(dosya, taslak) };
+        isaret = { durum: 'hazir', dizin: isaretDizini(dosya, taslak, adDosyasi) };
         const ortucu = new Set(gorunum.ortucu);
         for (const i of dosya.isaretler) for (const ag of dizin.kimlikten.get(i.kemik)?.model?.aglar ?? []) ortucu.add(ag);
         gorunum.ortucu = ortucu;
@@ -1729,7 +1729,8 @@ async function basla() {
    */
   function kemikCiziliyor(id, taraf) {
     const kemik = dizin.kimlikten.get(id);
-    return Boolean(kemik) && yapiAglari(/** @type {Yapi} */ (kemik), taraf).some((ag) => gorunum.ciziliyor(ag));
+    // Orta hattaki kemikte iki yanlı işaretin noktaları sag ve sol olur (334); kemiğin yanı yoktur.
+    return Boolean(kemik) && yapiAglari(/** @type {Yapi} */ (kemik), kemik?.taraf === 'cift' ? taraf : null).some((ag) => gorunum.ciziliyor(ag));
   }
 
   /**

@@ -314,10 +314,22 @@ export function tumDenetimler() {
   }
   const adSahibi = new Map();
   const kullanilanKalip = new Set();
+  /** @type {Map<string, any>} kalıplı kemik işaretleri (334) */
+  const isaretKalibi = new Map((Array.isArray(dosya.isaretler?.isaretler) ? dosya.isaretler.isaretler : []).filter((/** @type {any} */ i) => i.kalip).map((/** @type {any} */ i) => [i.id, i]));
   for (const a of adlar) {
     if (adSahibi.has(a.id)) hatalar.push(`adlar.json: "${a.id}" kaydı yineleniyor`);
     adSahibi.set(a.id, a);
     const y = kayit.get(a.id);
+    const kalipliIsaret = isaretKalibi.get(a.id);
+    if (!y && kalipliIsaret) {
+      // Kalıplı kemik işaretinin adı (334): kalıbı işaretinkiyle aynı, Türkçe adı yok.
+      kullanilanKalip.add(a.kalip);
+      if (a.kalip !== kalipliIsaret.kalip) hatalar.push(`adlar.json: ${a.id}: kalıbı işaretin kalıbıyla ("${kalipliIsaret.kalip}") aynı olmalı`);
+      else if (!kalipKimlikleri.has(a.kalip)) hatalar.push(`adlar.json: ${a.id}: "${a.kalip}" kalıbı tanımlı değil`);
+      if (a.tr || a.esanlam || a.kisa) hatalar.push(`adlar.json: ${a.id}: işaret adında Türkçe ad, kısa ad ya da eş anlamlı durmaz`);
+      if (a.yakinTa2 !== kalipliIsaret.ta2) hatalar.push(`adlar.json: ${a.id}: yakinTa2 işaretin TA2 kimliği (${kalipliIsaret.ta2}) olmalı`);
+      continue;
+    }
     if (!y) {
       hatalar.push(`adlar.json: "${a.id}" için yapı kaydı yok`);
       continue;
@@ -482,17 +494,25 @@ export function tumDenetimler() {
     if (isaretKimlikleri.has(i.id)) hatalar.push(`${ad} kimliği yineleniyor`);
     isaretKimlikleri.add(i.id);
     if (kayit.has(i.id)) hatalar.push(`${ad} kimliği bir yapının kimliğiyle aynı`);
-    if (isaretTa2.has(i.ta2)) hatalar.push(`${ad}: TA2 ${i.ta2} başka bir işarette de var (${isaretTa2.get(i.ta2)})`);
-    isaretTa2.set(i.ta2, i.id);
+    if (i.kalip) {
+      // Kalıplı işaret TA2 teriminin parçasıdır; terim başka işarette de bulunur (334).
+      const a = adSahibi.get(i.id);
+      if (!a || a.kalip !== i.kalip || !a.la || !a.en) hatalar.push(`${ad}: kalıplı işaretin adı adlar.json içinde yok (kimlik ${i.id}, kalıp ${i.kalip})`);
+    } else {
+      if (isaretTa2.has(i.ta2)) hatalar.push(`${ad}: TA2 ${i.ta2} başka bir işarette de var (${isaretTa2.get(i.ta2)})`);
+      isaretTa2.set(i.ta2, i.id);
+    }
     if (ta2Sahibi.has(i.ta2)) hatalar.push(`${ad}: TA2 ${i.ta2} bir yapının kaydında (${ta2Sahibi.get(i.ta2)}); yapı zaten seçilebilir, işaret olmaz`);
     const k = kayit.get(i.kemik);
     if (!k) hatalar.push(`${ad}: kemiği "${i.kemik}" kaydı yok`);
     else if (!k.model) hatalar.push(`${ad}: kemiği "${i.kemik}" modelsiz kayıt`);
     else {
-      const yanlar = k.taraf === 'cift' ? ['sag', 'sol'] : ['tek'];
+      // Orta hattaki kemikte iki yanlı işaret sag ve sol noktalarla durur (334).
+      const yanlar = k.taraf === 'cift' ? ['sag', 'sol'] : ['tek', 'sag', 'sol'];
       const noktaYanlari = (i.noktalar ?? []).map((/** @type {any} */ n) => n.taraf);
       if (noktaYanlari.some((/** @type {string} */ y) => !yanlar.includes(y))) hatalar.push(`${ad}: noktaların yanı (${noktaYanlari.join(', ')}) kemiğe uymuyor (${k.taraf})`);
       if (new Set(noktaYanlari).size !== noktaYanlari.length) hatalar.push(`${ad}: aynı yanda birden çok nokta`);
+      if (k.taraf !== 'cift' && noktaYanlari.includes('tek') && noktaYanlari.length > 1) hatalar.push(`${ad}: orta hattaki kemikte tek nokta ile yanlı noktalar karışmaz`);
     }
     for (const n of i.noktalar ?? []) {
       const boy = Math.hypot(...(n.normal ?? []));

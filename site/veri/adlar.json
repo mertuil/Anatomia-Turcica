@@ -12,7 +12,8 @@
     {"id":"phalanx-manus","ad":"El parmak kemikleri","ornek":"Phalanx proximalis pollicis; Phalanx media digiti III manus","aciklama":"Ad, TA2'nin 1277 Phalanx proximalis manus, 1278 Phalanx media manus ve 1279 Phalanx distalis manus terimlerine parmağın adı ya da sırası eklenerek kuruldu.","dogrulandi":true},
     {"id":"os-metatarsi","ad":"Ayak tarak kemikleri","ornek":"Os secundum metatarsi","aciklama":"Ad, TA2'deki 1500 Os primum metatarsi (eş anlamlısı Os I metatarsi; İngilizce First metatarsal bone) örneğine göre kuruldu.","dogrulandi":true},
     {"id":"phalanx-pedis","ad":"Ayak parmak kemikleri","ornek":"Phalanx proximalis hallucis; Phalanx distalis digiti V pedis","aciklama":"Ad, TA2'nin 1510 Phalanx proximalis pedis, 1511 Phalanx media pedis ve 1512 Phalanx distalis pedis terimlerine parmağın adı ya da sırası eklenerek kuruldu.","dogrulandi":true},
-    {"id":"discus-intervertebralis","ad":"Omurlar arası diskler","ornek":"Discus intervertebralis C2-C3; Discus intervertebralis L5-S1","aciklama":"Ad, TA2'nin 1684 Discus intervertebralis terimine diskin üstündeki ve altındaki omurun kısa adı eklenerek kuruldu. Kısa adlar TA2'deki Vertebra C6 (1055) ve Vertebrae L1-L5 (1067) eş anlamlılarının yazımına göre; sakrumun ilk omuru S1 olarak yazıldı.","dogrulandi":true}
+    {"id":"discus-intervertebralis","ad":"Omurlar arası diskler","ornek":"Discus intervertebralis C2-C3; Discus intervertebralis L5-S1","aciklama":"Ad, TA2'nin 1684 Discus intervertebralis terimine diskin üstündeki ve altındaki omurun kısa adı eklenerek kuruldu. Kısa adlar TA2'deki Vertebra C6 (1055) ve Vertebrae L1-L5 (1067) eş anlamlılarının yazımına göre; sakrumun ilk omuru S1 olarak yazıldı.","dogrulandi":true},
+    {"id":"incisura-costalis","ad":"Göğüs kemiğinin kostal çentikleri (tek tek)","ornek":"Incisura costalis III (Third costal notch)","aciklama":"Ad, TA2'nin 1136 Incisurae costales teriminin tekiline (Incisura costalis) çentiğe oturan kaburga kıkırdağının sırası eklenerek kuruldu; sıra yazımı Cartilago costalis kalıbındaki gibidir (1107 Costa prima satırındaki Costa I örneği). İngilizce ad Second costal cartilage örneğine göre. Gövdedeki II-VII. çentikler; I. çentik manubriumdadır.","dogrulandi":false}
   ],
   "adlar": [
     {"id":"cranium","tr":"Kafatası","dogrulandi":false},
@@ -111,6 +112,12 @@
     {"id":"cartilago_costalis_5","kalip":"cartilago-costalis","la":"Cartilago costalis V","en":"Fifth costal cartilage","yakinTa2":1140,"tr":"5. kaburga kıkırdağı","dogrulandi":false},
     {"id":"cartilago_costalis_6","kalip":"cartilago-costalis","la":"Cartilago costalis VI","en":"Sixth costal cartilage","yakinTa2":1140,"tr":"6. kaburga kıkırdağı","dogrulandi":false},
     {"id":"cartilago_costalis_7","kalip":"cartilago-costalis","la":"Cartilago costalis VII","en":"Seventh costal cartilage","yakinTa2":1140,"tr":"7. kaburga kıkırdağı","dogrulandi":false},
+    {"id":"incisura_costalis_2","kalip":"incisura-costalis","la":"Incisura costalis II","en":"Second costal notch","yakinTa2":1136,"dogrulandi":false},
+    {"id":"incisura_costalis_3","kalip":"incisura-costalis","la":"Incisura costalis III","en":"Third costal notch","yakinTa2":1136,"dogrulandi":false},
+    {"id":"incisura_costalis_4","kalip":"incisura-costalis","la":"Incisura costalis IV","en":"Fourth costal notch","yakinTa2":1136,"dogrulandi":false},
+    {"id":"incisura_costalis_5","kalip":"incisura-costalis","la":"Incisura costalis V","en":"Fifth costal notch","yakinTa2":1136,"dogrulandi":false},
+    {"id":"incisura_costalis_6","kalip":"incisura-costalis","la":"Incisura costalis VI","en":"Sixth costal notch","yakinTa2":1136,"dogrulandi":false},
+    {"id":"incisura_costalis_7","kalip":"incisura-costalis","la":"Incisura costalis VII","en":"Seventh costal notch","yakinTa2":1136,"dogrulandi":false},
     {"id":"cartilago_costalis_8","kalip":"cartilago-costalis","la":"Cartilago costalis VIII","en":"Eighth costal cartilage","yakinTa2":1140,"tr":"8. kaburga kıkırdağı","dogrulandi":false},
     {"id":"cartilago_costalis_9","kalip":"cartilago-costalis","la":"Cartilago costalis IX","en":"Ninth costal cartilage","yakinTa2":1140,"tr":"9. kaburga kıkırdağı","dogrulandi":false},
     {"id":"cartilago_costalis_10","kalip":"cartilago-costalis","la":"Cartilago costalis X","en":"Tenth costal cartilage","yakinTa2":1140,"tr":"10. kaburga kıkırdağı","dogrulandi":false},

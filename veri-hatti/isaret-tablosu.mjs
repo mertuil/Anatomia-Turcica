@@ -80,7 +80,7 @@ function sayilar(v, basamak) {
 
 /**
  * Elle konan işaretler ve bölgeler (ISARET_ELLE). Dosya yoksa boştur.
- * @returns {{ noktalar?: { id: string, ta2: number, kemik: string, taraf: string, konum: number[], normal: number[], tasi?: boolean, not: string }[],
+ * @returns {{ noktalar?: { id: string, ta2: number, kemik: string, taraf: string, konum: number[], normal: number[], tasi?: boolean, kalip?: string, not: string }[],
  *   bolgeler?: { kemik: string, grup?: string, ta2: number, renk: string, komsu?: { yapilar: string[], mm: number }, tohumlar?: { konum: number[], yaricap: number, dis?: boolean }[], not?: string }[] }}
  */
 export function elleOku() {
@@ -136,10 +136,12 @@ export function isaretVerisi(tabloMetni) {
         continue;
       }
       const { denetlendi, ...kalan } = adlar;
-      i = { id: n.id, ta2: n.ta2, kemik: n.kemik, ...kalan, denetlendi, noktalar: [] };
+      // Kalıplı işaret (334): TA2 teriminin bir parçasıdır (tek tek kostal çentikler gibi). Burada
+      // yalnız kalıbın kimliği yazılır; kalıpla kurulan ad korumalı ad dosyasındadır (adlar.json).
+      i = { id: n.id, ta2: n.ta2, kemik: n.kemik, ...(n.kalip ? { kalip: n.kalip } : {}), ...kalan, denetlendi, noktalar: [] };
       isaretler.set(n.id, i);
-    } else if (i.ta2 !== n.ta2 || i.kemik !== n.kemik) {
-      hatalar.push(`${ISARET_ELLE}: ${n.id}: tablodaki işaretle TA2 ya da kemik uyuşmuyor`);
+    } else if (i.ta2 !== n.ta2 || i.kemik !== n.kemik || (i.kalip ?? null) !== (n.kalip ?? null)) {
+      hatalar.push(`${ISARET_ELLE}: ${n.id}: tablodaki işaretle TA2, kemik ya da kalıp uyuşmuyor`);
       continue;
     }
     if (i.noktalar.some((/** @type {any} */ x) => x.taraf === n.taraf)) hatalar.push(`${ISARET_ELLE}: ${n.id}: ${n.taraf} noktası iki kez var`);

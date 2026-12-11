@@ -67,6 +67,27 @@ const cocuklar = cocukDizini(ornekKayitlar);
 const yapi = (/** @type {string} */ id) => /** @type {Yapi} */ (kimlikten.get(id));
 const kimlikler = (/** @type {{ isaret: Isaret }[]} */ liste) => liste.map((g) => g.isaret.id);
 
+test('kalıplı işaret: adı ad dosyasından gelir, kalıp onaylanmadıkça yalnız taslakta görünür, terimin tek noktasının yerini alır (334)', () => {
+  const genel = isaret('incisurae_costales', 1136, 'corpus_sterni', { tek: true });
+  const parca = (/** @type {number} */ no) => ({ ...isaret(`incisura_costalis_${no}`, 1136, 'corpus_sterni'), kalip: 'incisura-costalis' });
+  const kdosya = { surum: 1, lisans: 'CC BY-SA 4.0', atif: '', isaretler: [genel, parca(2), parca(3)] };
+  const ad = (/** @type {number} */ no) => ({ id: `incisura_costalis_${no}`, kalip: 'incisura-costalis', la: `Incisura costalis ${no}`, en: `Costal notch ${no}`, yakinTa2: 1136, dogrulandi: false });
+  const adDosyasi = (/** @type {boolean} */ onay) => ({ kaliplar: [{ id: 'incisura-costalis', dogrulandi: onay }], adlar: [ad(2), ad(3)] });
+  const sternum = (/** @type {any} */ d) => d.kemikten.get('corpus_sterni')?.map((/** @type {Isaret} */ i) => i.id);
+
+  // Onaysız kalıp: yayında genel işaret kalır, kalıplılar girmez.
+  assert.deepEqual(sternum(isaretDizini(kdosya, false, adDosyasi(false))), ['incisurae_costales']);
+  // Ad dosyası yoksa (ya da ad yayın kopyasından çıkmışsa) kalıplı işaret taslakta da girmez.
+  assert.deepEqual(sternum(isaretDizini(kdosya, true, null)), ['incisurae_costales']);
+  // Taslakta ya da onaylı kalıpta: kalıplılar adlarıyla gelir, genel işaret çıkar.
+  for (const d of [isaretDizini(kdosya, true, adDosyasi(false)), isaretDizini(kdosya, false, adDosyasi(true))]) {
+    assert.deepEqual(sternum(d), ['incisura_costalis_2', 'incisura_costalis_3']);
+    assert.equal(d.kimlikten.has('incisurae_costales'), false);
+    assert.deepEqual(d.kimlikten.get('incisura_costalis_3')?.ad, { la: 'Incisura costalis 3', en: 'Costal notch 3' });
+  }
+  assert.equal(kdosya.isaretler[1].ad.la, 'La incisura_costalis_2', 'girdi değişmez');
+});
+
 test('adı denetlenmemiş işaret yalnız taslak görünümünde dizine girer', () => {
   assert.equal(isaretDizini(dosya, false).kimlikten.has('linea_aspera'), false);
   assert.equal(isaretDizini(dosya, true).kimlikten.has('linea_aspera'), true);

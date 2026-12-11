@@ -1186,6 +1186,11 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Notlarla çelişen ya da eskiyen yerler: humerus klinikteki M. triceps brachii cümlesi Gray 992'ye göre daraltıldı; notlardaki "depoda yok" listelerinden 332'de eklenen işaretler çıkarıldı; Türkçe yazılmış arter adları Latince yazıldı (A. interossea anterior, A. recurrens radialis).
    - Kartlar taslak kaldı. Düzeltmeler satır satır `ham/kart-duzeltme/duzeltmeler/*.json` dosyalarında, eski metin `ham/kart-duzeltme/eski.json` içindedir; `ham/kart-duzeltme/karsilastirma.py` yan yana sayfayı üretir. Onaylı 102 kas kartının dil sorunları yalnız listelendi (`ham/kart-duzeltme/onayli-dil-listesi.md`).
 
+334. **Kostal çentikler tek tek; kalıplı kemik işareti (11 Aralık 2026).** Sahibinin seçimi: Corpus sterni'de kostal çentikler tek tek gösterilsin. TA2'de gövdenin kendi işareti olarak yalnız Angulus sterni (1133) ve Incisurae costales (1136) var; ikisi zaten bizdeydi. Bu karar 332'deki "TA2 karşılığı olmayan işaret eklenmez" kuralına tek istisnadır.
+   - Adlar kalıpla kurulur ve onay bekler: `incisura-costalis` kalıbı, Incisura costalis II–VII (Second–Seventh costal notch), TA2 1136'nın tekiline kıkırdağın sırası eklenerek (Cartilago costalis kalıbındaki yazımla). I. çentik manubriumdadır, eklenmedi.
+   - Kalıplı işaret yeni bir alandır (`kalip`): işaret dosyasında (CC BY-SA) TA2 terimi ve noktaları durur; kurulmuş ad, yapı adlarındaki gibi korumalı ad dosyasında (`adlar.json`) aynı kimlikle durur. Kalıp onaylanmadıkça işaretler yalnız `?taslak=1` görünümünde çıkar; yayın kopyasında adlar çıktığı için yayında görünmezler. Bir kemikte kalıplı işaretler gösterilince aynı terimin tek noktası (Incisurae costales) listeden ve modelden çıkar.
+   - Orta hattaki kemikte iki yanlı işaret artık `sag` ve `sol` noktalarla durabilir (denetim ve sayfanın çizimi buna göre düzeltildi).
+   - Noktalar modelin köşelerinden hesaplandı: her kıkırdağın gövdeye değdiği yerin hizasında, gövdenin ön yüzünün yan kenarı. Temas yerinin kendisi kıkırdağın arkasında kalıyor, etiket önden görünmüyordu. Aynı sebeple yayındaki Incisurae costales noktası da ön kenara alındı; önceden modelde etiketi hiç görünmüyordu.
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 

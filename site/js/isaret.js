@@ -14,7 +14,7 @@ import { kapsananYapilar } from './veri.js';
  * @typedef {{
  *   id: string, ta2: number, kemik: string, ad: { la: string, en: string },
  *   esanlam?: { la?: string[], en?: string[] }, degisken?: true, cinsiyet?: 'erkek' | 'kadin',
- *   denetlendi: boolean, noktalar: IsaretNoktasi[]
+ *   denetlendi: boolean, noktalar: IsaretNoktasi[], kalip?: string
  * }} Isaret
  * @typedef {import('./bolge.js').Bolge} Bolge
  * @typedef {{ surum: number, lisans: string, atif: string, isaretler: Isaret[], bolgeler?: Bolge[] }} IsaretDosyasi
@@ -26,21 +26,44 @@ import { kapsananYapilar } from './veri.js';
 /**
  * İşaret dosyasından dizin kurar. Adı FIPAT belgesiyle denetlenmemiş işaret yalnız taslak
  * görünümünde (?taslak=1) dizine girer; yapı adlarındaki kuralın aynısıdır (46. karar).
+ *
+ * Kalıplı işaret (334) bir TA2 teriminin parçasıdır (tek tek kostal çentikler gibi). Adı ad
+ * dosyasında (adlar.json) aynı kimlikle ve aynı kalıpla kurulur; kalıp onaylı değilse ya da ad
+ * yoksa işaret yalnız taslak görünümünde girer. Bir kemikte kalıplı işaret gösterildiğinde aynı
+ * TA2 terimli kalıpsız işaret (terimin tek noktası) dizinden çıkar; ikisi birlikte gösterilmez.
  * @param {IsaretDosyasi} dosya
  * @param {boolean} taslak
+ * @param {Pick<import('./veri.js').AdDosyasi, 'adlar' | 'kaliplar'> | null} [adDosyasi]
  * @returns {IsaretDizini}
  */
-export function isaretDizini(dosya, taslak) {
+export function isaretDizini(dosya, taslak, adDosyasi = null) {
+  const adlar = new Map((adDosyasi?.adlar ?? []).map((a) => [a.id, a]));
+  const onayliKalip = new Set((adDosyasi?.kaliplar ?? []).filter((k) => k.dogrulandi === true).map((k) => k.id));
   /** @type {Map<string, Isaret[]>} */
   const kemikten = new Map();
   /** @type {Map<string, Isaret>} */
   const kimlikten = new Map();
-  for (const i of dosya.isaretler) {
-    if (!taslak && i.denetlendi !== true) continue;
+  /** kalıplı işaretin yerini aldığı terimler: "kemik|ta2" */
+  const yerineGecen = new Set();
+  for (const ham of dosya.isaretler) {
+    if (!taslak && ham.denetlendi !== true) continue;
+    let i = ham;
+    if (ham.kalip) {
+      const a = adlar.get(ham.id);
+      if (!a || a.kalip !== ham.kalip || !a.la || !a.en) continue;
+      if (!taslak && !onayliKalip.has(ham.kalip)) continue;
+      i = { ...ham, ad: { la: a.la, en: a.en } };
+      yerineGecen.add(`${i.kemik}|${i.ta2}`);
+    }
     kimlikten.set(i.id, i);
     const liste = kemikten.get(i.kemik);
     if (liste) liste.push(i);
     else kemikten.set(i.kemik, [i]);
+  }
+  for (const [kemik, liste] of kemikten) {
+    const kalan = liste.filter((i) => i.kalip || !yerineGecen.has(`${kemik}|${i.ta2}`));
+    for (const i of liste) if (!kalan.includes(i)) kimlikten.delete(i.id);
+    kemikten.set(kemik, kalan);
   }
   /** @type {Map<string, Bolge[]>} */
   const bolgeler = new Map();
