@@ -172,6 +172,16 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 1166,Margo lateralis scapulae,,Lateral border of scapula,,,Margo axillaris scapulae,2,25
 1167,Angulus inferior scapulae,,Inferior angle of scapula,,,Angulus caudalis scapulae,2,26
 1168,Clavicula,,Clavicle,,,Os claviculare; Clavicular bone,2,46
+1169,Extremitas sternalis,,Sternal end,,,,2,26
+1170,Facies articularis sternalis,,Sternal articular surface,,Sternal facet,,2,26
+1171,Impressio ligamenti costoclavicularis,,Impression for costoclavicular ligament,,,Tuberositas costalis,2,26
+1172,Corpus claviculae,,Body of clavicle,,Shaft of clavicle,,2,26
+1173,Sulcus musculi subclavii,,Groove for subclavius muscle,,Subclavian groove,,2,26
+1174,Extremitas acromialis,,Acromial end,,,,2,26
+1175,Facies articularis acromialis,,Acromial facet,,,,2,26
+1176,Tuberositas ligamenti coracoclavicularis,,Tuberosity for coracoclavicular ligament,,,Tuberositas coracoidea,2,26
+1177,Tuberculum conoideum,,Conoid tubercle,,,,2,26
+1178,Linea trapezoidea,,Trapezoid line,,,,2,26
 1179,Ossa partis liberae membri superioris,Ossa membri superioris liberi,Bones of free part of upper limb,,,,2,46
 1180,Humerus,Os humeri,Humerus,,,Os brachii; Humeral bone,2,46
 1181,Caput humeri,,Head of humerus,,,,2,26

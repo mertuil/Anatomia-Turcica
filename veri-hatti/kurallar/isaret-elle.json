@@ -12,7 +12,27 @@
     {"id": "trochlea_humeri", "ta2": 1203, "kemik": "humerus", "taraf": "sag", "konum": [-0.2097, 1.1003, -0.0214], "normal": [-0.409, -0.066, 0.91], "not": "Alt uçta, capitulum ile epicondylus medialis arasındaki makaranın ön yüzü."},
     {"id": "trochlea_humeri", "ta2": 1203, "kemik": "humerus", "taraf": "sol", "konum": [0.2097, 1.1003, -0.0214], "normal": [0.409, -0.066, 0.91], "not": "Sağdakinin aynası."},
     {"id": "linea_terminalis", "ta2": 1288, "kemik": "os_coxae", "taraf": "sag", "konum": [-0.0617, 0.8862, 0.0159], "normal": [0.332, 0.679, 0.654], "not": "Pelvis girişinin kenarında, linea arcuata ile eminentia iliopubica arasında."},
-    {"id": "linea_terminalis", "ta2": 1288, "kemik": "os_coxae", "taraf": "sol", "konum": [0.0617, 0.8862, 0.0159], "normal": [-0.332, 0.679, 0.654], "not": "Sağdakinin aynası."}
+    {"id": "linea_terminalis", "ta2": 1288, "kemik": "os_coxae", "taraf": "sol", "konum": [0.0617, 0.8862, 0.0159], "normal": [-0.332, 0.679, 0.654], "not": "Sağdakinin aynası."},
+    {"id": "extremitas_sternalis", "ta2": 1169, "kemik": "clavicula", "taraf": "sag", "konum": [-0.0241, 1.4007, 0.0505], "normal": [0.036, 0.114, 0.993], "not": "İç ucun ön yüzü."},
+    {"id": "extremitas_sternalis", "ta2": 1169, "kemik": "clavicula", "taraf": "sol", "konum": [0.0241, 1.4007, 0.0505], "normal": [-0.036, 0.114, 0.993], "not": "Sağdakinin aynası."},
+    {"id": "facies_articularis_sternalis", "ta2": 1170, "kemik": "clavicula", "taraf": "sag", "konum": [-0.0112, 1.3961, 0.0311], "normal": [0.999, -0.02, -0.05], "not": "İç uçtaki eklem yüzü, sternum ve 1. kostal kıkırdağa bakar."},
+    {"id": "facies_articularis_sternalis", "ta2": 1170, "kemik": "clavicula", "taraf": "sol", "konum": [0.0112, 1.3961, 0.0311], "normal": [-0.999, -0.02, -0.05], "not": "Sağdakinin aynası."},
+    {"id": "impressio_ligamenti_costoclavicularis", "ta2": 1171, "kemik": "clavicula", "taraf": "sag", "konum": [-0.0315, 1.3975, 0.0421], "normal": [-0.413, -0.91, -0.035], "not": "İç ucun alt yüzü."},
+    {"id": "impressio_ligamenti_costoclavicularis", "ta2": 1171, "kemik": "clavicula", "taraf": "sol", "konum": [0.0315, 1.3975, 0.0421], "normal": [0.413, -0.91, -0.035], "not": "Sağdakinin aynası."},
+    {"id": "corpus_claviculae", "ta2": 1172, "kemik": "clavicula", "taraf": "sag", "konum": [-0.078, 1.4082, 0.0265], "normal": [-0.629, 0.236, 0.741], "not": "Gövdenin ortası, ön yüz."},
+    {"id": "corpus_claviculae", "ta2": 1172, "kemik": "clavicula", "taraf": "sol", "konum": [0.078, 1.4082, 0.0265], "normal": [0.629, 0.236, 0.741], "not": "Sağdakinin aynası."},
+    {"id": "sulcus_musculi_subclavii", "ta2": 1173, "kemik": "clavicula", "taraf": "sag", "konum": [-0.0761, 1.4012, 0.0249], "normal": [-0.119, -0.991, -0.068], "not": "Gövdenin alt yüzünün ortası."},
+    {"id": "sulcus_musculi_subclavii", "ta2": 1173, "kemik": "clavicula", "taraf": "sol", "konum": [0.0761, 1.4012, 0.0249], "normal": [0.119, -0.991, -0.068], "not": "Sağdakinin aynası."},
+    {"id": "extremitas_acromialis", "ta2": 1174, "kemik": "clavicula", "taraf": "sag", "konum": [-0.1377, 1.4252, -0.0326], "normal": [-0.157, 0.988, 0.015], "not": "Dış ucun üst yüzü."},
+    {"id": "extremitas_acromialis", "ta2": 1174, "kemik": "clavicula", "taraf": "sol", "konum": [0.1377, 1.4252, -0.0326], "normal": [0.157, 0.988, 0.015], "not": "Sağdakinin aynası."},
+    {"id": "facies_articularis_acromialis", "ta2": 1175, "kemik": "clavicula", "taraf": "sag", "konum": [-0.1543, 1.4202, -0.0346], "normal": [-0.962, -0.029, -0.273], "not": "Dış uçtaki eklem yüzü, acromion'a bakar."},
+    {"id": "facies_articularis_acromialis", "ta2": 1175, "kemik": "clavicula", "taraf": "sol", "konum": [0.1543, 1.4202, -0.0346], "normal": [0.962, -0.029, -0.273], "not": "Sağdakinin aynası."},
+    {"id": "tuberositas_ligamenti_coracoclavicularis", "ta2": 1176, "kemik": "clavicula", "taraf": "sag", "konum": [-0.128, 1.412, -0.0423], "normal": [-0.042, -0.999, 0], "not": "Dış üçte birin alt yüzü."},
+    {"id": "tuberositas_ligamenti_coracoclavicularis", "ta2": 1176, "kemik": "clavicula", "taraf": "sol", "konum": [0.128, 1.412, -0.0423], "normal": [0.042, -0.999, 0], "not": "Sağdakinin aynası."},
+    {"id": "tuberculum_conoideum", "ta2": 1177, "kemik": "clavicula", "taraf": "sag", "konum": [-0.1151, 1.4106, -0.0435], "normal": [-0.318, -0.83, -0.459], "not": "Alt yüzde, arka kenarda; dış üçte birin başı."},
+    {"id": "tuberculum_conoideum", "ta2": 1177, "kemik": "clavicula", "taraf": "sol", "konum": [0.1151, 1.4106, -0.0435], "normal": [0.318, -0.83, -0.459], "not": "Sağdakinin aynası."},
+    {"id": "linea_trapezoidea", "ta2": 1178, "kemik": "clavicula", "taraf": "sag", "konum": [-0.1305, 1.4175, -0.0256], "normal": [0.011, -0.894, 0.448], "not": "Tuberculum conoideum'dan öne-dışa uzanan çizginin ortası."},
+    {"id": "linea_trapezoidea", "ta2": 1178, "kemik": "clavicula", "taraf": "sol", "konum": [0.1305, 1.4175, -0.0256], "normal": [-0.011, -0.894, 0.448], "not": "Sağdakinin aynası."}
   ],
   "bolgeler": [
     {"kemik": "corpus_sterni", "ta2": 1136, "renk": "#4fb3d9", "komsu": {"yapilar": ["cartilago_costalis_2", "cartilago_costalis_3", "cartilago_costalis_4", "cartilago_costalis_5", "cartilago_costalis_6", "cartilago_costalis_7"], "mm": 2}},
@@ -70,6 +90,11 @@
     {"kemik": "os_coxae", "ta2": 1351, "renk": "#6cc070", "tohumlar": [{"konum": [-0.0394, 0.8619, 0.0333], "yaricap": 0.013}, {"konum": [-0.0488, 0.8708, 0.0262], "yaricap": 0.01}]},
     {"kemik": "os_coxae", "ta2": 1313, "renk": "#e0a23c", "tohumlar": [{"konum": [-0.0283, 0.8077, 0.0012], "yaricap": 0.013}, {"konum": [-0.0439, 0.8102, -0.0225], "yaricap": 0.012}, {"konum": [-0.019, 0.8242, 0.0222], "yaricap": 0.012}]},
     {"kemik": "os_coxae", "ta2": 1343, "renk": "#4fb3d9", "tohumlar": [{"konum": [-0.0427, 0.8671, -0.052], "yaricap": 0.008}]},
-    {"kemik": "os_coxae", "ta2": 1342, "renk": "#a77bd6", "tohumlar": [{"konum": [-0.0639, 0.8173, -0.0452], "yaricap": 0.018}]}
+    {"kemik": "os_coxae", "ta2": 1342, "renk": "#a77bd6", "tohumlar": [{"konum": [-0.0639, 0.8173, -0.0452], "yaricap": 0.018}]},
+    {"kemik": "clavicula", "ta2": 1170, "renk": "#4fb3d9", "tohumlar": [{"konum": [-0.0072, 1.396, 0.0309], "yaricap": 0.013}]},
+    {"kemik": "clavicula", "ta2": 1175, "renk": "#6cc070", "tohumlar": [{"konum": [-0.1572, 1.4201, -0.0354], "yaricap": 0.009}]},
+    {"kemik": "clavicula", "ta2": 1177, "renk": "#e05a5a", "tohumlar": [{"konum": [-0.1151, 1.4106, -0.0435], "yaricap": 0.009}]},
+    {"kemik": "clavicula", "ta2": 1171, "renk": "#e0a23c", "tohumlar": [{"konum": [-0.0315, 1.3975, 0.0421], "yaricap": 0.009}]},
+    {"kemik": "clavicula", "ta2": 1173, "renk": "#a77bd6", "tohumlar": [{"konum": [-0.0624, 1.3989, 0.0315], "yaricap": 0.008}, {"konum": [-0.0746, 1.4008, 0.0257], "yaricap": 0.008}, {"konum": [-0.0889, 1.4052, 0.012], "yaricap": 0.008}]}
   ]
 }
