@@ -33,7 +33,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  *   taslak: boolean, kimlikten: Map<string, Yapi>, altYapilar?: Yapi[], uyeSayisi: number, gizli: boolean, izoleli?: boolean, daraltilmis: boolean,
  *   hataAdresi: string | null, yapisma?: YapismaBolumu | null, isaret?: IsaretBolumu | null,
  *   tablolar?: KartTablolari, kartDurumu?: 'hazir' | 'iniyor' | 'hata', atlasKart?: AtlasKarti | null,
- *   goruntuAdresi?: string | null,
+ *   goruntuSetleri?: { ad: string, baslik: string, adres: string }[],
  *   olay: { kapat: () => void, odakla: () => void, izole: () => void, gizle: () => void,
  *           karsilastir: () => void, yapiSec: (yapi: Yapi) => void, daralt: () => void,
  *           isaretSec?: (id: string) => void, isaretAc?: (acik: boolean) => void, isaretGoster?: (goster: boolean) => void, yapismaAc?: (acik: boolean) => void }
@@ -48,7 +48,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  *     de inene kadar 'iniyor', biri inemezse 'hata'. İkisinde de kartın içeriği yerine kısa bir not
  *     çıkar. Verilmezse 'hazir'.
  *   atlasKart: Baş-Boyun Anatomi Atlası'ndan gelen kart (gösterilebilecekse; ana.js süzer)
- *   goruntuAdresi: yapının etiketli kesit görüntüsü varsa görüntüleme ekranının adresi (6. faz)
+ *   goruntuSetleri: yapının etiketli olduğu görüntüleme setleri ve her birinde yapıyı açan adres (6. faz)
  */
 
 /**
@@ -80,6 +80,9 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
 export function terimOgesi(etiket, metin, dil, sinif = '') {
   return el(etiket, { sinif: `terim ${sinif}`.trim(), lang: dil }, metin);
 }
+
+/** Karttaki "Görüntülemede" bölümü açık mı (kart yeniden çizilirken korunur). */
+let goruntuAcik = false;
 
 /**
  * @param {string} simgeAdi
@@ -401,12 +404,13 @@ export function kartOlustur(g) {
     eylemDugmesi('karsilastir', t('arac.karsilastir'), g.olay.karsilastir),
   );
   // Karttan kesit görüntüsüne geçiş (6. faz): yapı bir görüntüleme setinde etiketliyse.
-  if (g.goruntuAdresi) {
+  const setler = g.goruntuSetleri ?? [];
+  if (setler.length) {
     if (yapi.agsiz) {
       eylemler.hidden = false;
       eylemler.className = 'kartEylem';
     }
-    eylemler.append(el('a', { href: g.goruntuAdresi, sinif: 'dugme', title: t('kart.goruntu'), 'aria-label': t('kart.goruntu') }, simge('goruntu'), el('span', {}, t('kart.goruntu'))));
+    eylemler.append(el('a', { href: setler[0].adres, sinif: 'dugme', title: t('kart.goruntu'), 'aria-label': t('kart.goruntu') }, simge('goruntu'), el('span', {}, t('kart.goruntu'))));
   }
 
   // Künye
@@ -453,6 +457,19 @@ export function kartOlustur(g) {
   }
   const isaret = isaretBolumu(g);
   if (isaret) govde.append(isaret);
+  // Görüntülemede: yapının geçtiği bütün setler, her biri yapıyı o sette açar (330).
+  if (setler.length > 1) {
+    const ayrinti = /** @type {HTMLDetailsElement} */ (el(
+      'details',
+      { sinif: 'isaretAyrinti' },
+      el('summary', {}, el('h3', {}, t('kart.goruntulemede'), el('span', { sinif: 'isaretSayi' }, String(setler.length)))),
+      el('ul', { sinif: 'isaretListe' }, ...setler.map((s) => el('li', {}, el('a', { href: s.adres, sinif: 'bag' }, s.baslik)))),
+    ));
+    // Kapalı gelir; kart yeniden çizilince açıklığı korunur.
+    ayrinti.open = goruntuAcik;
+    ayrinti.addEventListener('toggle', () => { goruntuAcik = ayrinti.open; });
+    govde.append(el('section', { sinif: 'kartBolum kartGoruntu' }, ayrinti));
+  }
   const yapisma = yapismaBolumu(g);
   if (yapisma) govde.append(yapisma);
 

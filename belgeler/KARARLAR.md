@@ -1158,6 +1158,7 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Kart kapanınca (çarpı, Esc, boşa tıklama, adresin seçimsiz hâle dönmesi) izole biter ve aynı geri dönüş olur. Sahne değişirken ya da yapının katmanı kapanınca geri dönülmez, yalnız kayıt silinir. EasyAnat burada izoleyi sürdürüp altta "Show everything again" şeridi gösteriyor; sahibinin açık talimatı izlendi.
    - "Önden görünüm" düğmesi görünen yapıları 1,15 payla kadraja alır (önceden 1,03; izole edilmiş femurun başı üst çubuğun altına giriyordu). Açılıştaki bütün beden görünümü 1,03'te kaldı. EasyAnat'ta izoleyken "Front view" bütün beden kadrajına gidiyor, kemik küçücük kalıyor; sahibinin talimatı izlendi.
    - Üst çubuktaki "Tümünü göster" gizlenenleri gösterir ve kamerayı önden bütün sahneye götürür; izole kaydını siler ("Geri al" da siler).
+   - Kartta "Görüntülemede" bölümü (EasyAnat'taki "In imaging" listesinin karşılığı): yapı birden çok görüntüleme setinde etiketliyse açılır bölüm setleri listeler; her bağ yapıyı o sette açar (`#/goruntu/<set>/<yapı>`). "Kesit görüntüsü" düğmesi ilk sete gitmeyi sürdürür. Bölüm kapalı gelir, kart yeniden çizilince açıklığı korunur.
    - Sahibinin kararı: bundan sonra her ekranda EasyAnat ile yan yana görüntüyle birlikte düğme düğme davranış listesi verilir.
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)

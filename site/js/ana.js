@@ -331,7 +331,11 @@ async function basla() {
   // için) ya da ekran ilk açılınca iner (274); ekranın kodu ve hacim dosyaları ekran ilk açılınca iner.
   // -------------------------------------------------------------------------
 
-  /** Görüntüleme setlerinde etiketi olan yapılar ve tarafları; liste inince kurulur. @type {Map<string, Set<string>> | null} */
+  /**
+   * Görüntüleme setlerinde etiketi olan yapılar: tarafları ve hangi setlerde, hangi taraflarla
+   * geçtikleri (setler listedeki sırayla); liste inince kurulur.
+   * @type {Map<string, { taraflar: Set<string>, setler: Map<string, { baslik: { tr: string, en: string }, taraflar: Set<string> }> }> | null}
+   */
   let goruntuYapilari = null;
   /** Liste inemediğinde açık olan kartın kimliği (aynı kartta yeniden denenmez). */
   let goruntuHatasi = /** @type {string | null} */ (null);
@@ -342,13 +346,17 @@ async function basla() {
       // Kaydı kendi klasöründe duran setler (ticari olmayan lisanslılar; LISANSLAR.md)
       const ekler = await Promise.all((dosya.ekSetler ?? []).map((d) => jsonIndir(surumlu(varlikAdresi(AYAR.goruntu.taban, d)))));
       for (const ek of ekler) dosya.setler.push(ek.set);
-      /** @type {Map<string, Set<string>>} */
+      /** @type {NonNullable<typeof goruntuYapilari>} */
       const harita = new Map();
       for (const s of dosya.setler) {
         for (const e of s.etiketler) {
           for (const y of [e.yapi, ...(e.ekYapilar ?? [])]) {
-            if (!harita.has(y)) harita.set(y, new Set());
-            /** @type {Set<string>} */ (harita.get(y)).add(e.taraf ?? 'tek');
+            let k = harita.get(y);
+            if (!k) harita.set(y, (k = { taraflar: new Set(), setler: new Map() }));
+            let ks = k.setler.get(s.ad);
+            if (!ks) k.setler.set(s.ad, (ks = { baslik: s.baslik, taraflar: new Set() }));
+            k.taraflar.add(e.taraf ?? 'tek');
+            ks.taraflar.add(e.taraf ?? 'tek');
           }
         }
       }
@@ -590,11 +598,14 @@ async function basla() {
   }
 
   /** Kartın "Kesit görüntüsü" bağlantısı: yapının (ve tarafının) etiketi varsa. @param {Yapi} yapi @param {'sag' | 'sol' | null} taraf */
-  function goruntuAdresi(yapi, taraf) {
-    const taraflar = goruntuYapilari?.get(yapi.id);
-    if (!taraflar) return null;
-    const t2 = taraf && (taraflar.has(taraf) || taraflar.has('tek')) ? taraf : null;
-    return adresKur({ kip: 'goruntu', set: '-', yapi: { id: yapi.id, taraf: t2 }, quiz: false });
+  function goruntuSetleri(yapi, taraf) {
+    const k = goruntuYapilari?.get(yapi.id);
+    if (!k) return [];
+    return [...k.setler].map(([ad, s]) => ({
+      ad,
+      baslik: s.baslik[arayuzDili] || s.baslik.tr,
+      adres: adresKur({ kip: 'goruntu', set: ad, yapi: { id: yapi.id, taraf: taraf && (s.taraflar.has(taraf) || s.taraflar.has('tek')) ? taraf : null }, quiz: false }),
+    }));
   }
 
   // Katmanlar: sistemler ve alt katmanları. Adı yayınlanmayan yapıların ağları da
@@ -1846,7 +1857,7 @@ async function basla() {
         yapisma: yapismaKarti(s),
         isaret: isaretKarti(s),
         atlasKart: atlasKartlari?.get(s.yapi.id) ?? null,
-        goruntuAdresi: goruntuAdresi(s.yapi, s.taraf),
+        goruntuSetleri: goruntuSetleri(s.yapi, s.taraf),
         tablolar: tablolar ?? undefined,
         kartDurumu: tablolar && atlasKartlari ? 'hazir' : (!tablolar && kartSozu) || (!atlasKartlari && atlasSozu) ? 'iniyor' : 'hata',
         olay: {

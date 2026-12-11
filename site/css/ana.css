@@ -939,7 +939,7 @@ ul { padding: 0; list-style: none; }
 .kartYapisma > p, .kartYapisma .isaretAyrinti > p { margin-top: 8px; }
 
 /* Kartın kemik işaretleri bölümü: kemiğe göre adlar; seçilen ad modeldeki imle işaretlenir */
-.kartIsaret h3, .kartYapisma .isaretAyrinti h3 { display: flex; align-items: center; gap: 7px; }
+.kartIsaret h3, .kartYapisma .isaretAyrinti h3, .kartGoruntu .isaretAyrinti h3 { display: flex; align-items: center; gap: 7px; }
 .isaretGrubu + .isaretGrubu { margin-top: 10px; }
 .isaretGrubu h4 { margin-bottom: 3px; font-size: 14px; font-weight: 600; }
 .isaretGrubu h4 .bag { font-weight: 600; }
