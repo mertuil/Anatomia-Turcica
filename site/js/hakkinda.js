@@ -15,7 +15,7 @@ const METIN = {
       ['Keşfet', 'Sistemleri açıp kapatın, yapıları seçip kartlarını okuyun, kesit alın.'],
       ['Görüntüleme', 'BT ve MR kesitlerinde yapıları tanıyın.'],
       ['Quiz', 'Bölüm bölüm ilerleyen sorularla kendinizi sınayın.'],
-      ['Levhalar', 'Modelden çizilen 2B levhalarda adları öğrenin, sonra kendinizi deneyin.'],
+      ['Çizimler', 'Modelden hazırlanan 2B çizimlerde adları öğrenin, sonra kendinizi deneyin.'],
     ],
     terimBaslik: 'Terimler ve içerik',
     terim: 'Latince ve İngilizce adlar Terminologia Anatomica\'nın ikinci baskısına (TA2) göre denetlenir. Türkçe adlar ve kart metinleri yazarın onayından geçtikçe yayına girer.',

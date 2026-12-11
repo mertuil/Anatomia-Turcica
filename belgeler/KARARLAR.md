@@ -1198,6 +1198,14 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Noktalar modelin köşelerinden hesaplandı: her kıkırdağın gövdeye değdiği yerin hizasında, gövdenin ön yüzünün yan kenarı. Temas yerinin kendisi kıkırdağın arkasında kalıyor, etiket önden görünmüyordu. Aynı sebeple yayındaki Incisurae costales noktası da ön kenara alındı; önceden modelde etiketi hiç görünmüyordu.
    - Sahibi 11 Aralık'ta `incisura-costalis` kalıbını onayladı (bayrak onun adına çevrildi); altı ad yayına girer, tek Incisurae costales noktası sayfada gösterilmez.
 
+### 11 Aralık 2026, arayüz adları
+
+336. **Türkçe arayüzde "Levhalar" adı "Çizimler" oldu (11 Aralık 2026).** Sahibi "Levhalar" adını beğenmedi ve şu kuralı verdi: "Atlas" adı boştaysa bölümün adı "Atlas", tek tek öğeler "çizim" olur; "Atlas" başka yerde kullanılıyorsa ad doğrudan "Çizimler" olur ("Şemalar" da düşünülebilir). "Atlas" sayfada başka yerde geçiyor: kartların kaynak satırında ve Kaynaklar sayfasında Baş-Boyun Anatomi Atlası, Kaynaklar sayfasının "Atlasa dön" bağlantısında platformun kendisi; ayrıca C1 omurunun adı. Bu yüzden ad "Çizimler" oldu. "Şemalar" seçilmedi: bunlar sadeleştirilmiş şemalar değil, 3B modelden sabit bir bakışla hazırlanan görüntülerdir.
+   - Değişen metinler: Diğer menüsündeki satır ve açıklaması, ilk açılış rehberinin dördüncü adımı, ekranın başlığı ve giriş yazısı, ekrandaki bütün "levha" geçen metinler ("Çizimde bulun", "Bu çizimde en iyi sonucunuz" gibi), Hakkında sayfası ve Kaynaklar sayfasındaki model çizimi paragrafı (yalnız ad değişti). "Çizim çiziliyor" gibi tekrarlar olmasın diye ekranın durum yazıları "Çizim hazırlanıyor…" ve "Çizim hazırlanamadı" oldu.
+   - İngilizce arayüzde "Plates" kaldı: sahibinin itirazı Türkçe ada yönelikti ve "plate" İngilizce atlaslardaki yerleşik terimdir.
+   - Değişmeyenler: adres (`#/levha/...`; paylaşılmış bağlantılar bozulmasın), kod ve dosya adları (`levha.js`, `levhalar.json`), belgelerde teknik ad olarak "levha", `LISANSLAR.md`.
+   - Yeni metinler taslaktır; sahibine okutulur.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
