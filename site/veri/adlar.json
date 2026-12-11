@@ -234,6 +234,7 @@
     {"id":"juncturae_membri_inferioris","tr":"Alt ekstremite eklemleri","dogrulandi":false},
     {"id":"articulatio_coxae","tr":"Kalça eklemi","dogrulandi":false},
     {"id":"articulatio_genus","tr":"Diz eklemi","dogrulandi":false},
+    {"id":"articulatio_sacroiliaca","tr":"Sakroiliak eklem","dogrulandi":true},
     {"id":"meniscus_lateralis","tr":"Lateral menisküs","dogrulandi":false,"esanlam":{"tr":["Dış menisküs"]}},
     {"id":"meniscus_medialis","tr":"Medial menisküs","dogrulandi":false,"esanlam":{"tr":["İç menisküs"]}},
     {"id":"ligamentum_cruciatum_anterius","tr":"Ön çapraz bağ","dogrulandi":false},

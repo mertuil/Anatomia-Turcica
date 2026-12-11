@@ -5,7 +5,7 @@ Bu dosya `npm run ad-tablosu` ile `site/veri/yapilar.json` ve `site/veri/adlar.j
 **Durum:** 2010 kayıt (1759 yapı, 251 grup başlığı).
 
 - Latince ve İngilizce ad: 1897 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 113 kayıt kalıpla kuruldu.
-- Türkçe ad: 3 onaylı, 353 taslak, 1654 kayıtta henüz yok.
+- Türkçe ad: 4 onaylı, 353 taslak, 1653 kayıtta henüz yok.
 - Adı olmayan kayıt: 2 (`baglam_sulcus_occipitalis_anterior`, `baglam_regio_subcentralis`).
 
 ## Neye bakılacak
@@ -431,7 +431,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 338 | `ligamentum_pubicum_superius` | Bağ | 1857 | Ligamentum pubicum superius | Superior pubic ligament |  |  |  |
 | 339 | `ligamentum_pubicum_inferius` | Bağ | 1858 | Ligamentum pubicum inferius | Inferior pubic ligament |  | EN: Arcuate pubic ligament |  |
 | 340 | `articulationes_cinguli_pelvici` | Grup | 1860 | Articulationes cinguli pelvici | Synovial joints of pelvic girdle |  | LA: Juncturae synoviales cinguli pelvici |  |
-| 341 | `articulatio_sacroiliaca` | Eklem, çift | 1861 | Articulatio sacroiliaca | Sacroiliac joint |  | EN: Sacro-iliac joint |  |
+| 341 | `articulatio_sacroiliaca` | Eklem, çift | 1861 | Articulatio sacroiliaca | Sacroiliac joint | Sakroiliak eklem | EN: Sacro-iliac joint | Türkçe onaylı |
 | 342 | `ligamentum_sacroiliacum_anterius` | Bağ, çift | 1862 | Ligamentum sacroiliacum anterius | Anterior sacroiliac ligament |  | EN: Anterior sacro-iliac ligament |  |
 | 343 | `ligamentum_sacroiliacum_interosseum` | Bağ, çift | 1863 | Ligamentum sacroiliacum interosseum | Interosseous sacroiliac ligament |  | EN: Interosseous sacro-iliac ligament |  |
 | 344 | `ligamentum_sacroiliacum_posterius` | Bağ, çift | 1864 | Ligamentum sacroiliacum posterius | Posterior sacroiliac ligament |  | EN: Posterior sacro-iliac ligament |  |

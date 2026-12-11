@@ -1234,6 +1234,11 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - **Lisans.** Resimler çizildikleri levhanın türevidir: CC BY-SA 4.0, Z-Anatomy ve BodyParts3D atıflarıyla; kafa sinirlerini gösteren 14 levhanın resminde Dundee'nin "Cranial Nerves and Foramina" atfı da vardır. Ticari olmayan lisanslı böbrek levhaya çizilmediği için resimlere de girmez. `LISANSLAR.md`'deki "Levhalar (2B) ve küp görünümü depoda görüntü dosyası olarak durmaz" cümlesi sahibinin onayıyla değişti ve küçük resimler için bir madde eklendi. "Kaynaklar ve lisans" sayfasındaki aynı anlamdaki cümle de buna göre değişti; yeni metin taslaktır, sahibine okutulur.
    - 313'teki "her çizim için resim çizmek pahalı" gerekçesi böylece ortadan kalktı: resim sayfada değil, veri hattında çizilir.
 
+340. **Taslak kartların 1. grubu: iskelet ve eklemler (11 Aralık 2026).** On iki kart Gray 43 ve Moore 10 sayfalarıyla karşılaştırıldı, sahibi kart kart karar verdi.
+   - Onaylanan altı kart: articulatio_cubiti, articulatio_coxae, vertebrae_lumbales, os_scaphoideum, articulatio_talocruralis, articulatio_genus. Düzeltilip taslak kalanlar: articulatio_glenohumeralis, ossa_carpi, costae, calcaneus, talus; articulatio_sacroiliaca kartında sorun yok, Türkçe adı sahibince "Sakroiliak eklem" verildi ve onaylı yazıldı.
+   - Düzeltmeler kart notlarındadır (conus düzeyi "genellikle L1–L2", spondylolisthesis cümlesi, os scaphoideum'da tek merkez bilgisinin Kemikleşme'ye taşınması, Lig. talotibiale anterius'un eklenmesi, menisküs iyileşmesi, Arcus costalis'in 7. kıkırdaktan başlaması, Lig. plantare longum'un tutunma alanı, glenohumeral eklemin arter sırası).
+   - Değişmeyenler: "Retinaculum flexorium carpi" TA2'nin ana terimidir (2550); "Retinaculum flexorum" TA2'de yalnız ayak bileğindeki retinaculum'un (2714) eşanlamlısıdır. "Os tali" de TA2'nin ana terimidir (1448), "Talus" İngilizce ad ve Latince eşanlamlıdır. Kas adlarındaki çift yazım ("M. flexor longus hallucis (M. flexor hallucis longus)") TA2 ana terimini ve yaygın eski biçimi birlikte verir; yazılı bir kural değildir, sahibinin kararını bekler.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
