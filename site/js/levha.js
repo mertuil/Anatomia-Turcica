@@ -601,3 +601,181 @@ export function cizgileriKoyulastir(goruntu, sinir, oran) {
     goruntu[j + 2] *= oran;
   }
 }
+
+// ---------------------------------------------------------------------------------------
+// Çizim ekranının EasyAnat'taki davranışları (337): yön yazıları, taraf, yakınlaştırma,
+// yapılar arasında gezinme, gizli adlar ve listedeki tür başlıkları.
+// ---------------------------------------------------------------------------------------
+
+/**
+ * @typedef {'on' | 'arka' | 'sag' | 'sol' | 'ust' | 'alt'} LevhaYonu
+ * @typedef {'ust' | 'alt' | 'on' | 'arka' | 'sag' | 'sol' | 'lateral' | 'medial'} YonAdi
+ */
+
+/**
+ * Bakış yönleri: hedeften kameraya doğru yön ve levhanın yukarısı. glTF ekseninde +Y yukarı,
+ * +Z hastanın önü, −X hastanın sağıdır. Önden bakışta hastanın sağı levhanın solunda kalır;
+ * üstten bakışta levhanın yukarısı hastanın önüdür (ayak sırtında parmaklar yukarıda).
+ * @type {Readonly<Record<LevhaYonu, { bakis: [number, number, number], ust: [number, number, number] }>>}
+ */
+export const YONLER = Object.freeze({
+  on: { bakis: [0, 0, 1], ust: [0, 1, 0] },
+  arka: { bakis: [0, 0, -1], ust: [0, 1, 0] },
+  sag: { bakis: [-1, 0, 0], ust: [0, 1, 0] },
+  sol: { bakis: [1, 0, 0], ust: [0, 1, 0] },
+  ust: { bakis: [0, 1, 0], ust: [0, 0, 1] },
+  alt: { bakis: [0, -1, 0], ust: [0, 0, 1] },
+});
+
+/**
+ * Levhanın çizdiği taraf: levhada yazılıysa o, yoksa sahnenin adresinin sonundaki taraf
+ * (`bolge/ust-ekstremite/kemik/sag`). İki yanı birden çizen levhada null.
+ * @param {{ sahne: string, taraf?: 'sag' | 'sol' }} levha
+ * @returns {'sag' | 'sol' | null}
+ */
+export function levhaTarafi(levha) {
+  if (levha.taraf) return levha.taraf;
+  const son = levha.sahne.split('/').pop();
+  return son === 'sag' || son === 'sol' ? son : null;
+}
+
+/**
+ * Levhanın kenarlarının gösterdiği yönler: yukarısı, aşağısı, solu ve sağı. Yalnız bir tarafı
+ * çizilen levhada (kol, bacak, boyun kökü) hastanın sağı ve solu lateral ve medial olarak
+ * adlanır; iki yanı çizilen levhada sağ ve sol kalır.
+ * @param {LevhaYonu} yon
+ * @param {'sag' | 'sol' | null} taraf
+ * @returns {{ ust: YonAdi, alt: YonAdi, sol: YonAdi, sag: YonAdi }}
+ */
+export function kenarYonleri(yon, taraf) {
+  const { bakis: z, ust: u } = YONLER[yon];
+  // Levhanın sağı: yukarı × bakış (levhaCiz'deki kamera tabanıyla aynı).
+  const x = [u[1] * z[2] - u[2] * z[1], u[2] * z[0] - u[0] * z[2], u[0] * z[1] - u[1] * z[0]];
+  /** @param {number[]} v @returns {YonAdi} */
+  const ad = (v) => {
+    const i = [0, 1, 2].reduce((e, k) => (Math.abs(v[k]) > Math.abs(v[e]) ? k : e), 0);
+    if (i === 1) return v[1] > 0 ? 'ust' : 'alt';
+    if (i === 2) return v[2] > 0 ? 'on' : 'arka';
+    const hastaninSagi = v[0] < 0;
+    if (!taraf) return hastaninSagi ? 'sag' : 'sol';
+    return hastaninSagi === (taraf === 'sag') ? 'lateral' : 'medial';
+  };
+  const ters = (/** @type {number[]} */ v) => v.map((s) => -s);
+  return { ust: ad(u), alt: ad(ters(u)), sol: ad(ters(x)), sag: ad(x) };
+}
+
+/** Çizimin en çok bu kadar yakınlaştırılır (1: bütün çizim). */
+export const EN_YAKIN = 4;
+
+/**
+ * @typedef {object} Gorus
+ * @property {number} z yakınlık: 1 bütün çizim, EN_YAKIN en yakın
+ * @property {number} x görünen alanın ortası (çizim pikseli)
+ * @property {number} y
+ */
+
+/**
+ * Görüşü sınırlar: yakınlık 1 ile EN_YAKIN arasında, görünen alan çizimin içinde kalır.
+ * @param {Gorus} g
+ * @param {number} en çizimin eni (piksel)
+ * @param {number} boy
+ * @returns {Gorus}
+ */
+export function gorusSinirla(g, en, boy) {
+  const z = Math.min(EN_YAKIN, Math.max(1, Number.isFinite(g.z) ? g.z : 1));
+  const yariEn = en / z / 2;
+  const yariBoy = boy / z / 2;
+  return {
+    z,
+    x: Math.min(en - yariEn, Math.max(yariEn, Number.isFinite(g.x) ? g.x : en / 2)),
+    y: Math.min(boy - yariBoy, Math.max(yariBoy, Number.isFinite(g.y) ? g.y : boy / 2)),
+  };
+}
+
+/**
+ * Görünen alan: çizimin ekranda gösterilen dikdörtgeni (çizim pikseli).
+ * @param {Gorus} g sınırlanmış görüş
+ * @param {number} en
+ * @param {number} boy
+ * @returns {{ x: number, y: number, en: number, boy: number }}
+ */
+export function gorunenAlan(g, en, boy) {
+  const ge = en / g.z;
+  const gb = boy / g.z;
+  return { x: g.x - ge / 2, y: g.y - gb / 2, en: ge, boy: gb };
+}
+
+/**
+ * Yakınlığı çarpanla değiştirir; çizimdeki `nokta` ekranda yerinde kalır (fare tekerleği ve iki
+ * parmak altındaki nokta). Sınırda yerinden kayabilir.
+ * @param {Gorus} g
+ * @param {number} carpan 1'den büyükse yakınlaşır
+ * @param {[number, number]} nokta çizim pikseli
+ * @param {number} en
+ * @param {number} boy
+ * @returns {Gorus}
+ */
+export function gorusYakinlastir(g, carpan, nokta, en, boy) {
+  const once = gorusSinirla(g, en, boy);
+  const alan = gorunenAlan(once, en, boy);
+  const z = Math.min(EN_YAKIN, Math.max(1, once.z * carpan));
+  // Noktanın görünen alandaki oranı korunur.
+  const rx = (nokta[0] - alan.x) / alan.en;
+  const ry = (nokta[1] - alan.y) / alan.boy;
+  const ge = en / z;
+  const gb = boy / z;
+  return gorusSinirla({ z, x: nokta[0] - rx * ge + ge / 2, y: nokta[1] - ry * gb + gb / 2 }, en, boy);
+}
+
+/**
+ * Listede i'nin adim kadar ötesi; uçlarda öbür uca döner. Seçili yoksa (i < 0) ileri giderken
+ * ilki, geri giderken sonuncusu. Liste boşsa -1.
+ * @param {number} n
+ * @param {number} i
+ * @param {number} adim
+ */
+export function komsuSira(n, i, adim) {
+  if (n <= 0) return -1;
+  if (i < 0 || i >= n) return adim >= 0 ? 0 : n - 1;
+  return (((i + adim) % n) + n) % n;
+}
+
+/**
+ * Gizli adlar kipinde okun gideceği yapı: `simdiki`den adim yönünde ilk açılmamış yapı (uçlarda
+ * başa döner; simdiki listede yoksa baştan ya da sondan başlanır). Hepsi açıldıysa null.
+ * @param {number[]} sira
+ * @param {Set<number>} acilan
+ * @param {number | null} simdiki
+ * @param {number} [adim]
+ * @returns {number | null}
+ */
+export function siradakiGizli(sira, acilan, simdiki, adim = 1) {
+  const n = sira.length;
+  let i = simdiki === null ? -1 : sira.indexOf(simdiki);
+  if (i < 0) i = adim >= 0 ? -1 : n;
+  for (let k = 0; k < n; k++) {
+    i = (((i + adim) % n) + n) % n;
+    if (!acilan.has(sira[i])) return sira[i];
+  }
+  return null;
+}
+
+/** Listede tür başlıklarının sırası. */
+export const GRUP_SIRASI = Object.freeze(['kemik', 'kas', 'arter', 'ven', 'sinir', 'organ', 'diger']);
+
+/** @type {Readonly<Record<string, string>>} */
+const TUR_GRUPLARI = Object.freeze({
+  kemik: 'kemik', 'kemik-bolumu': 'kemik', kikirdak: 'kemik',
+  kas: 'kas', 'kas-bolumu': 'kas', tendon: 'kas', fasya: 'kas',
+  arter: 'arter', ven: 'ven', sinir: 'sinir',
+  organ: 'organ', 'organ-bolumu': 'organ',
+});
+
+/**
+ * Yapının türünden listedeki tür başlığı: kemik, kas, arter, ven, sinir, organ ya da diger.
+ * Kasın bölümü, tendon ve fasya kasların altında; kemiğin bölümü kemiklerin altında durur.
+ * @param {string} tur yapilar.json'daki tür
+ */
+export function turGrubu(tur) {
+  return TUR_GRUPLARI[tur] ?? 'diger';
+}

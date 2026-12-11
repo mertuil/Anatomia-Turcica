@@ -591,6 +591,14 @@ async function basla() {
         levhaHedefi = { levha: h.levha, kip: h.kip };
         if (kip === 'levha') adresYaz();
       },
+      // "Hata bildir": konu satırında çizimin adı, metinde seçili öğe (337).
+      hata: {
+        metin: t('hata.bildir'),
+        ipucu: t('hata.ipucu'),
+        adres: (cizim) => hataAdresi({
+          adres: AYAR.hataBildirimAdresi, t, sayfa: `${location.href.split('#')[0]}${durumAdresi()}`, surum: AYAR.surum, cizim,
+        }),
+      },
     }));
     levhaEkrani.then(
       (ekran) => {
@@ -2506,7 +2514,10 @@ async function basla() {
     const tus = e.key.toLocaleLowerCase('en');
     if (e.key === 'Escape') {
       if (kabuk.kapat()) {
-        // açık menü kapandı
+        // Açık menü kapandı; başka ekranlar (çizimler) bu basışla ayrıca bir şey kapatmasın.
+        e.preventDefault();
+      } else if (kip === 'levha') {
+        // Çizimler ekranı Esc'i kendisi karşılar (seçimi kaldırır; levha-arayuz.js).
       } else if (yan && (yanPaneller[yan].kap.contains(hedef) || !secim)) {
         if (yan === 'sistem') sistemAcikTercih = false;
         yanPanelAc(yan, false);

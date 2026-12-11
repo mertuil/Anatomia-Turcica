@@ -8,21 +8,29 @@
 /**
  * @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri
  * @typedef {{ kimlik: string, ad: string, taraf: 'sag' | 'sol' | null }} BildirilenYapi
+ * @typedef {{ ad: string, oge: string | null }} BildirilenCizim çizim ekranından: çizimin adı ve seçili öğe (yapı, işaret ya da alan)
  */
 
 /**
  * Bildirim bağlantısının adresi. Adres boşsa null: bağlantı gösterilmez.
- * @param {{ adres: string, t: Ceviri, sayfa: string, surum: string, yapi?: BildirilenYapi | null }} g
- *   adres: bildirim sayfası; sayfa: kullanıcının baktığı sayfanın adresi; yapi: kartı açık yapı
+ * @param {{ adres: string, t: Ceviri, sayfa: string, surum: string, yapi?: BildirilenYapi | null, cizim?: BildirilenCizim | null }} g
+ *   adres: bildirim sayfası; sayfa: kullanıcının baktığı sayfanın adresi; yapi: kartı açık yapı; cizim: çizim
+ *   ekranındaki çizim (başlıkta adı yazar)
  * @returns {string | null}
  */
-export function hataAdresi({ adres, t, sayfa, surum, yapi = null }) {
+export function hataAdresi({ adres, t, sayfa, surum, yapi = null, cizim = null }) {
   if (!adres) return null;
-  const baslik = yapi ? t('hata.baslik', { ad: yapi.ad }) : t('hata.baslikGenel');
+  let baslik = t('hata.baslikGenel');
+  if (yapi) baslik = t('hata.baslik', { ad: yapi.ad });
+  else if (cizim) baslik = t('hata.baslik', { ad: cizim.ad });
   const satirlar = [t('hata.soru'), '', '', '---'];
   if (yapi) {
     const ek = yapi.taraf ? `${yapi.kimlik}, ${t(`taraf.${yapi.taraf}`)}` : yapi.kimlik;
     satirlar.push(`${t('hata.yapi')}: ${yapi.ad} (${ek})`);
+  }
+  if (cizim) {
+    satirlar.push(`${t('hata.cizim')}: ${cizim.ad}`);
+    if (cizim.oge) satirlar.push(`${t('hata.secili')}: ${cizim.oge}`);
   }
   satirlar.push(`${t('hata.sayfa')}: ${sayfa}`, `${t('hata.surum')}: ${surum}`);
   // Boşluk + değil %20 olarak yazılır: e-posta programları + işaretini olduğu gibi gösterebilir.

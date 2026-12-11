@@ -52,3 +52,19 @@ test('e-posta adresinde konu alanı kullanılır; adres boşsa bağlantı yok', 
   assert.match(/** @type {string} */ (adres), /^mailto:ornek@example\.org\?subject=Hata%20bildirimi&body=/);
   assert.equal(hataAdresi({ adres: '', t: tr, sayfa, surum: '0.1.0' }), null);
 });
+
+test('çizimler ekranından: başlıkta çizimin adı, gövdede çizim ve seçili öğe (337)', () => {
+  const adres = hataAdresi({ adres: SORUN, t: tr, sayfa, surum: '0.1.0', cizim: { ad: 'El kemikleri, önden', oge: 'Os scaphoideum' } });
+  const url = new URL(/** @type {string} */ (adres));
+  assert.equal(url.searchParams.get('title'), 'Hata: El kemikleri, önden');
+  const govde = url.searchParams.get('body') ?? '';
+  assert.ok(govde.includes('Çizim: El kemikleri, önden'));
+  assert.ok(govde.includes('Seçili: Os scaphoideum'));
+  assert.ok(govde.includes(`Sayfa: ${sayfa}`));
+  // Seçili öğe yoksa yalnız çizim yazılır; İngilizce arayüzde İngilizce.
+  const ing = new URL(/** @type {string} */ (hataAdresi({ adres: SORUN, t: en, sayfa, surum: '0.1.0', cizim: { ad: 'Bones of the hand, anterior', oge: null } })));
+  assert.equal(ing.searchParams.get('title'), 'Error: Bones of the hand, anterior');
+  const ingGovde = ing.searchParams.get('body') ?? '';
+  assert.ok(ingGovde.includes('Plate: Bones of the hand, anterior'));
+  assert.ok(!ingGovde.includes('Selected:'));
+});

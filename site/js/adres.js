@@ -11,11 +11,11 @@
 //   #/goruntu/bt-karin-pelvis/voksel
 //                                         görüntüleme ekranı (set, yapı ve taraf ya da quiz isteğe bağlı)
 //   #/levha, #/levha/ust-ekstremite-kemikleri-on, #/levha/ust-ekstremite-kemikleri-on/bul
-//                                         levha ekranı (levha ve kip isteğe bağlı: keşfet, bul, adlandır)
+//                                         levha ekranı (levha ve kip isteğe bağlı: keşfet, gizli adlar, bul, adlandır)
 
 /**
  * @typedef {'sag' | 'sol'} SeciliTaraf
- * @typedef {'kesfet' | 'bul' | 'adlandir'} LevhaKipi
+ * @typedef {'kesfet' | 'gizli' | 'bul' | 'adlandir'} LevhaKipi
  * @typedef {{ id: string, taraf: SeciliTaraf | null }} AdresYapisi
  * @typedef {import('./sahneler.js').SahneKimligi} SahneKimligi
  * @typedef {{ kip: 'gezinti', yapi: AdresYapisi | null }
@@ -28,8 +28,8 @@
 
 /** @param {string | undefined} x @returns {x is SeciliTaraf} */
 const tarafMi = (x) => x === 'sag' || x === 'sol';
-/** @param {string | undefined} x @returns {x is 'bul' | 'adlandir'} */
-const levhaQuiziMi = (x) => x === 'bul' || x === 'adlandir';
+/** Adreste yazılan levha kipleri (Keşfet yazılmaz). @param {string | undefined} x @returns {x is 'gizli' | 'bul' | 'adlandir'} */
+const levhaKipiMi = (x) => x === 'gizli' || x === 'bul' || x === 'adlandir';
 
 /** Sahne adresindeki kimlikler: küçük harf, rakam ve tire. Sahnenin varlığına ana modül bakar. */
 const SAHNE_PARCASI = /^[a-z0-9-]+$/;
@@ -94,7 +94,7 @@ export function adresCoz(hash) {
   }
   if (bolum === 'levha') {
     const levha = a && SAHNE_PARCASI.test(a) ? a : null;
-    return { kip: 'levha', levha, levhaKipi: levha && levhaQuiziMi(b) ? b : 'kesfet' };
+    return { kip: 'levha', levha, levhaKipi: levha && levhaKipiMi(b) ? b : 'kesfet' };
   }
   if (bolum === 'yapi' && a) return { kip: 'gezinti', yapi: { id: a, taraf: tarafMi(b) ? b : null } };
   if (bolum === 'karsilastir') {

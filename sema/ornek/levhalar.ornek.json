@@ -9,6 +9,7 @@
         {
           "id": "ornek-levha",
           "ad": { "tr": "Örnek levha", "en": "Sample plate" },
+          "sistem": ["kemik"],
           "sahne": "sistem/iskelet",
           "yon": "on",
           "yapilar": ["femur", "humerus", "tibia", "fibula"]
@@ -16,6 +17,7 @@
         {
           "id": "ornek-ust-bakis",
           "ad": { "tr": "Örnek üstten bakış", "en": "Sample superior view" },
+          "sistem": ["kemik"],
           "sahne": "bolge/ayak/kemik/sag",
           "yon": "ust",
           "gizli": ["tibia", "fibula"]
@@ -23,6 +25,7 @@
         {
           "id": "ornek-kadraj",
           "ad": { "tr": "Örnek kadraj", "en": "Sample framing" },
+          "sistem": ["kemik"],
           "sahne": "bolge/el/kemik/sag",
           "yon": "on",
           "kadrajDisi": ["radius", "ulna"]
@@ -30,6 +33,7 @@
         {
           "id": "ornek-katman",
           "ad": { "tr": "Örnek alt katman levhası", "en": "Sample sublayer plate" },
+          "sistem": ["arter"],
           "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
           "yon": "on",
           "katmanlar": ["dolasim/arter"],
@@ -38,6 +42,7 @@
         {
           "id": "ornek-isaret",
           "ad": { "tr": "Örnek işaret levhası", "en": "Sample landmark plate" },
+          "sistem": ["kemik"],
           "tur": "isaret",
           "sahne": "bolge/ust-ekstremite/kemik/sag",
           "yon": "on",
@@ -46,6 +51,7 @@
         {
           "id": "ornek-yapisma",
           "ad": { "tr": "Örnek yapışma levhası", "en": "Sample attachment plate" },
+          "sistem": ["kas"],
           "tur": "yapisma",
           "sahne": "bolge/alt-ekstremite/kemik/sag",
           "yon": "arka",

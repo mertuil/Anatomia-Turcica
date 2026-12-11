@@ -6,9 +6,9 @@ import test from 'node:test';
 import { adresCoz, adresKur } from '../site/js/adres.js';
 import { tohumlu } from '../site/js/goruntu.js';
 import {
-  ARKA, INCE_TURLER, agKimlikleri, bolgeler, cizgileriKoyulastir, diskDamgala, doluHarita, doluKutu, etiketlenecekler, etiketYerlesimi,
-  gorunurBolge, haritaKes, kimlikHaritasi, kimlikRengi, levhaSorulari, numaraYerlesimi, renkGoruntusu, sinirPikselleri, sinirUzakligi, solukBirlestir,
-  yakinYapi,
+  ARKA, EN_YAKIN, GRUP_SIRASI, INCE_TURLER, agKimlikleri, bolgeler, cizgileriKoyulastir, diskDamgala, doluHarita, doluKutu, etiketlenecekler, etiketYerlesimi,
+  gorunenAlan, gorunurBolge, gorusSinirla, gorusYakinlastir, haritaKes, kenarYonleri, kimlikHaritasi, kimlikRengi, komsuSira, levhaSorulari, levhaTarafi,
+  numaraYerlesimi, renkGoruntusu, siradakiGizli, sinirPikselleri, sinirUzakligi, solukBirlestir, turGrubu, yakinYapi,
 } from '../site/js/levha.js';
 import { LEVHA_METINLERI } from '../site/js/levha-dil.js';
 import { AYAR } from '../site/js/ayar.js';
@@ -358,7 +358,8 @@ test('adres: levha ekranı, levha ve kip', () => {
   assert.deepEqual(adresCoz('#/levha/el-kemikleri-on/adlandir'), { kip: 'levha', levha: 'el-kemikleri-on', levhaKipi: 'adlandir' });
   assert.deepEqual(adresCoz('#/levha/el-kemikleri-on/baska'), { kip: 'levha', levha: 'el-kemikleri-on', levhaKipi: 'kesfet' });
   assert.deepEqual(adresCoz('#/levha/Kotu_ad'), { kip: 'levha', levha: null, levhaKipi: 'kesfet' });
-  for (const h of ['#/levha', '#/levha/el-kemikleri-on', '#/levha/el-kemikleri-on/bul', '#/levha/el-kemikleri-on/adlandir']) {
+  assert.deepEqual(adresCoz('#/levha/el-kemikleri-on/gizli'), { kip: 'levha', levha: 'el-kemikleri-on', levhaKipi: 'gizli' });
+  for (const h of ['#/levha', '#/levha/el-kemikleri-on', '#/levha/el-kemikleri-on/gizli', '#/levha/el-kemikleri-on/bul', '#/levha/el-kemikleri-on/adlandir']) {
     assert.equal(adresKur(adresCoz(h)), h);
   }
 });
@@ -367,7 +368,11 @@ test('levha ekranında kullanılan her metin anahtarı tanımlı, tanımlı her 
   const kod = readFileSync(new URL('../site/js/levha-arayuz.js', import.meta.url), 'utf8');
   const kullanilan = new Set([...kod.matchAll(/\bm\('([a-zA-Z]+)'/g)].map((x) => x[1]));
   // Kip adları m(k) ile alınır.
-  for (const k of ['kesfet', 'bul', 'adlandir']) kullanilan.add(k);
+  for (const k of ['kesfet', 'gizli', 'bul', 'adlandir']) kullanilan.add(k);
+  // Tür başlıkları ve katalogdaki sistemler m(`grup.${k}`), taraf m(`taraf.${t}`), kenarların yönleri m(`yon.${y}`) ile alınır.
+  for (const k of GRUP_SIRASI) kullanilan.add(`grup.${k}`);
+  for (const t of ['sag', 'sol']) kullanilan.add(`taraf.${t}`);
+  for (const y of ['ust', 'alt', 'on', 'arka', 'sag', 'sol', 'lateral', 'medial']) kullanilan.add(`yon.${y}`);
   // Levhanın türüne göre metinler mt('anahtar') ile alınır: anahtarın kendisi ve iki türdeki biçimi.
   for (const [, a] of kod.matchAll(/\bmt\('([a-zA-Z]+)'/g)) for (const ek of ['', '.isaret', '.yapisma']) kullanilan.add(a + ek);
   // Kaynak satırı levhanın türüyle, alanın adı ve renk açıklaması alanın türüyle alınır.
@@ -410,4 +415,80 @@ test('numaralar: çakışan kutular ayrılır, levhada kalır; çakışmayan yer
   }
   assert.deepEqual(yer[5], [200, 200]);
   assert.deepEqual(numaraYerlesimi(capalar, o), yer, 'her çizimde aynı');
+});
+
+test('levhanın tarafı: levhada yazılı taraf, yoksa sahnenin adresinin sonu', () => {
+  assert.equal(levhaTarafi({ sahne: 'bolge/ust-ekstremite/kemik/sag' }), 'sag');
+  assert.equal(levhaTarafi({ sahne: 'bolge/alt-ekstremite/damar-sinir/sol' }), 'sol');
+  assert.equal(levhaTarafi({ sahne: 'bolge/boyun/damar-sinir', taraf: 'sag' }), 'sag');
+  assert.equal(levhaTarafi({ sahne: 'bolge/govde/kemik' }), null);
+});
+
+test('kenar yönleri: önden ve arkadan bakışta sağ kolun lateral yanı', () => {
+  assert.deepEqual(kenarYonleri('on', 'sag'), { ust: 'ust', alt: 'alt', sol: 'lateral', sag: 'medial' });
+  assert.deepEqual(kenarYonleri('arka', 'sag'), { ust: 'ust', alt: 'alt', sol: 'medial', sag: 'lateral' });
+  assert.deepEqual(kenarYonleri('on', 'sol'), { ust: 'ust', alt: 'alt', sol: 'medial', sag: 'lateral' });
+  // İki yanı çizilen levhada hastanın sağı ve solu: önden bakışta sağ levhanın solundadır.
+  assert.deepEqual(kenarYonleri('on', null), { ust: 'ust', alt: 'alt', sol: 'sag', sag: 'sol' });
+  assert.deepEqual(kenarYonleri('arka', null), { ust: 'ust', alt: 'alt', sol: 'sol', sag: 'sag' });
+});
+
+test('kenar yönleri: yandan, üstten ve alttan bakış', () => {
+  // Sağdan bakışta ön levhanın sağında; soldan (sağ os coxae'nin iç yüzü) ön solda.
+  assert.deepEqual(kenarYonleri('sag', 'sag'), { ust: 'ust', alt: 'alt', sol: 'arka', sag: 'on' });
+  assert.deepEqual(kenarYonleri('sol', 'sag'), { ust: 'ust', alt: 'alt', sol: 'on', sag: 'arka' });
+  // Ayak sırtı üstten: parmaklar yukarıda, sağ ayağın lateral yanı sağda; tabandan bakışta solda.
+  assert.deepEqual(kenarYonleri('ust', 'sag'), { ust: 'on', alt: 'arka', sol: 'medial', sag: 'lateral' });
+  assert.deepEqual(kenarYonleri('alt', 'sag'), { ust: 'on', alt: 'arka', sol: 'lateral', sag: 'medial' });
+  // Beyin arterleri alttan: hastanın solu levhanın sağında.
+  assert.deepEqual(kenarYonleri('alt', null), { ust: 'on', alt: 'arka', sol: 'sag', sag: 'sol' });
+});
+
+test('görüş: yakınlık sınırlanır, görünen alan çizimin içinde kalır', () => {
+  assert.deepEqual(gorusSinirla({ z: 1, x: 10, y: 900 }, 200, 100), { z: 1, x: 100, y: 50 });
+  assert.deepEqual(gorusSinirla({ z: 9, x: 0, y: 0 }, 200, 100), { z: EN_YAKIN, x: 25, y: 12.5 });
+  assert.deepEqual(gorusSinirla({ z: 0.2, x: NaN, y: 1 }, 200, 100), { z: 1, x: 100, y: 50 });
+  assert.deepEqual(gorunenAlan({ z: 2, x: 100, y: 50 }, 200, 100), { x: 50, y: 25, en: 100, boy: 50 });
+});
+
+test('görüş: yakınlaşırken verilen nokta ekranda yerinde kalır', () => {
+  const g = gorusYakinlastir({ z: 1, x: 100, y: 50 }, 2, [50, 25], 200, 100);
+  assert.equal(g.z, 2);
+  const a = gorunenAlan(g, 200, 100);
+  // Nokta önce alanın çeyreğindeydi, yine öyle.
+  assert.equal((50 - a.x) / a.en, 0.25);
+  assert.equal((25 - a.y) / a.boy, 0.25);
+  // Uzaklaşınca bütün çizime döner; sınırda yakınlık değişmez.
+  assert.deepEqual(gorusYakinlastir(g, 0.1, [0, 0], 200, 100), { z: 1, x: 100, y: 50 });
+  assert.equal(gorusYakinlastir({ z: EN_YAKIN, x: 100, y: 50 }, 3, [100, 50], 200, 100).z, EN_YAKIN);
+});
+
+test('gezinme: uçlarda öbür uca döner, seçili yoksa ilk ya da son', () => {
+  assert.equal(komsuSira(4, 1, 1), 2);
+  assert.equal(komsuSira(4, 3, 1), 0);
+  assert.equal(komsuSira(4, 0, -1), 3);
+  assert.equal(komsuSira(4, -1, 1), 0);
+  assert.equal(komsuSira(4, -1, -1), 3);
+  assert.equal(komsuSira(0, -1, 1), -1);
+});
+
+test('gizli adlar: ok sıradaki açılmamış yapıya gider, hepsi açılınca null', () => {
+  const sira = [5, 6, 7, 8];
+  assert.equal(siradakiGizli(sira, new Set(), null), 5);
+  assert.equal(siradakiGizli(sira, new Set([5, 6]), 5), 7);
+  assert.equal(siradakiGizli(sira, new Set([8]), 7), 5);
+  assert.equal(siradakiGizli(sira, new Set([5]), 6, -1), 8);
+  assert.equal(siradakiGizli(sira, new Set(), null, -1), 8);
+  assert.equal(siradakiGizli(sira, new Set(sira), 6), null);
+  assert.equal(siradakiGizli([], new Set(), null), null);
+});
+
+test('tür başlıkları: kasın bölümü, tendon ve fasya kaslarda; bilinmeyen tür diğer', () => {
+  assert.equal(turGrubu('kas-bolumu'), 'kas');
+  assert.equal(turGrubu('fasya'), 'kas');
+  assert.equal(turGrubu('kemik-bolumu'), 'kemik');
+  assert.equal(turGrubu('organ-bolumu'), 'organ');
+  assert.equal(turGrubu('arter'), 'arter');
+  assert.equal(turGrubu('bursa'), 'diger');
+  for (const t of ['kemik', 'kas', 'arter', 'ven', 'sinir', 'organ', 'bursa']) assert.ok(GRUP_SIRASI.includes(turGrubu(t)));
 });

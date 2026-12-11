@@ -1311,7 +1311,7 @@ ul { padding: 0; list-style: none; }
 }
 
 /* Levha ekranı (7. faz; js/levha-arayuz.js) */
-/* Levha ekranı: EasyAnat'taki üç sütun (313). Solda katalog, ortada levha, sağda kipler ve yapılar. */
+/* Çizimler ekranı: EasyAnat'taki üç sütun (313, 337). Solda katalog, ortada çizim, sağda kipler ve yapılar. */
 .levhaIc {
   max-width: 1560px; margin: 0 auto;
   padding: 14px max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
@@ -1327,6 +1327,9 @@ ul { padding: 0; list-style: none; }
 .levhaBolumler button:hover { color: var(--metin); border-color: var(--metin-3); }
 .levhaBolumler button[aria-pressed="true"] { background: var(--metin); border-color: var(--metin); color: var(--zemin-2); font-weight: 600; }
 .levhaListesi { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; overflow: auto; }
+/* Katalogda bölge başlıkları (EasyAnat'taki gibi sistem, sonra bölge; 337). */
+.levhaListeBaslik { padding: 12px 10px 4px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--metin-3); }
+.levhaListeBaslik:first-child { padding-top: 2px; }
 .levhaKalem { display: grid; gap: 1px; width: 100%; padding: 8px 10px; border: 1px solid transparent; border-radius: 12px; background: none; text-align: left; color: var(--metin); cursor: pointer; font: inherit; }
 .levhaKalem:hover { background: var(--zemin-3); }
 .levhaKalem.secili { border-color: var(--kehribar-cizgi); background: color-mix(in srgb, var(--kehribar) 14%, var(--zemin-3)); }
@@ -1338,17 +1341,36 @@ ul { padding: 0; list-style: none; }
 .levhaBas p { margin: 2px 0 0; }
 .levhaAdlar { min-height: 34px; padding: 0 14px; border: 1px solid var(--cizgi); border-radius: 999px; background: none; color: var(--metin-2); font: 500 13.5px var(--yazi); cursor: pointer; }
 .levhaAdlar[aria-pressed="true"] { background: var(--zemin-4); border-color: var(--metin-3); color: var(--metin); }
-.levhaSahne { position: relative; min-height: 320px; padding: 16px; border: 1px solid var(--cizgi); border-radius: 16px; background: var(--zemin-2); }
+.levhaSahne { position: relative; min-height: 320px; padding: 12px 16px 14px; border: 1px solid var(--cizgi); border-radius: 16px; background: var(--zemin-2); }
 .levhaDurum { color: var(--metin-2); position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 16px; }
 .levhaDurum:empty { display: none; }
 .levhaGovde[hidden] { display: none; }
-.levhaKipler { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px; border: 1px solid var(--cizgi); border-radius: 999px; }
-.levhaKipler button { min-height: 34px; border: 0; border-radius: 999px; background: none; color: var(--metin-2); font: 500 13.5px var(--yazi); cursor: pointer; }
+/* Çizimin üstünde ve altında yön yazıları; üst şeridin sağında yakınlaştırma düğmeleri. */
+.levhaSerit { position: relative; min-height: 22px; }
+.levhaSerit.ust { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; margin-bottom: 8px; }
+.levhaSerit.alt { margin-top: 6px; }
+.levhaYon { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--metin-3); white-space: nowrap; }
+.levhaSerit.alt .levhaYon { position: absolute; top: 0; }
+.levhaYakin { justify-self: end; display: flex; gap: 4px; }
+.levhaYakinDugme { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--cizgi); border-radius: 50%; background: var(--zemin-3); color: var(--metin-2); cursor: pointer; }
+.levhaYakinDugme:hover:not(:disabled) { color: var(--metin); border-color: var(--metin-3); }
+.levhaYakinDugme:disabled { opacity: 0.4; cursor: default; }
+.levhaYakinDugme svg { width: 18px; height: 18px; }
+.levhaKipler { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--cizgi); border-radius: 999px; }
+.levhaKipler button { flex: 1 1 auto; min-height: 34px; padding: 0 8px; border: 0; border-radius: 999px; background: none; color: var(--metin-2); font: 500 13px var(--yazi); white-space: nowrap; cursor: pointer; }
 .levhaKipler button:hover { color: var(--metin); }
 .levhaKipler button[aria-pressed="true"] { background: var(--metin); color: var(--zemin-2); font-weight: 600; }
 .levhaYardim { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--cizgi); border-radius: 12px; background: var(--zemin-3); }
 .levhaIc .levhaYardim h2 { margin: 0; font-size: 17px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--metin); }
 .levhaYardim p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--metin-2); }
+.levhaIc .levhaYardim .levhaKlavye, .levhaGizli .levhaKlavye { font-size: 12.5px; color: var(--metin-3); }
+/* "Hata bildir" çizimin altında sağda. */
+.levhaAltSatir { display: flex; justify-content: flex-end; }
+.levhaAltSatir:empty { display: none; }
+.levhaHata { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid var(--cizgi); border-radius: 999px; color: var(--metin-2); font-size: 13px; text-decoration: none; }
+.levhaHata:hover { color: var(--metin); border-color: var(--metin-3); }
+.levhaHata svg { width: 16px; height: 16px; }
+.levhaHata[hidden] { display: none; }
 /* Geniş düzen: üç sütun; yan sütunlar ekran boyunda kalır, içleri kayar. */
 @media (min-width: 1100px) {
   .levhaIc { grid-template-columns: 280px minmax(0, 1fr) 320px; }
@@ -1356,36 +1378,59 @@ ul { padding: 0; list-style: none; }
   .levhaKatalog { grid-template-rows: auto auto auto auto minmax(0, 1fr); }
   .levhaSag { overflow: auto; }
 }
-/* Orta genişlik: katalog üstte bir satır, levha ve yan sütun yan yana. */
+/* Orta genişlik: katalog üstte bir satır, çizim ve yan sütun yan yana. */
 @media (min-width: 760px) and (max-width: 1099px) {
   .levhaIc { grid-template-columns: minmax(0, 1fr) 300px; }
   .levhaKatalog { grid-column: 1 / -1; }
 }
-/* Dar ve orta düzen: katalogdaki levhalar yana kayan kartlardır. */
+/* Dar ve orta düzen: katalogdaki çizimler yana kayan kartlardır; bölge adları aralarında küçük başlıktır. */
 @media (max-width: 1099px) {
   .levhaKatalog > p:not(.levhaUstYazi) { display: none; }
   .levhaBolumler { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .levhaBolumler button { flex: none; }
-  .levhaListesi { grid-auto-flow: column; grid-auto-columns: minmax(200px, 62%); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .levhaListesi { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
   .levhaListesi::-webkit-scrollbar { display: none; }
-  .levhaListesi li { scroll-snap-align: start; }
+  .levhaListesi li { flex: 0 0 min(240px, 62%); scroll-snap-align: start; }
+  .levhaListesi li.levhaListeBaslik { flex: none; align-self: center; max-width: 92px; padding: 0 2px 0 8px; white-space: normal; line-height: 1.3; }
+  .levhaListesi li.levhaListeBaslik:first-child { padding-left: 2px; }
   .levhaKalem { height: 100%; border-color: var(--cizgi); }
   .levhaSahne { padding: 10px; }
 }
+/* Telefon: çizimden sonra kipler ve yapı listesi, en altta "Hata bildir" ve kaynak yazısı (337). */
+@media (max-width: 759px) {
+  .levhaOrta { display: contents; }
+  .levhaKatalog { order: 1; }
+  .levhaBas { order: 2; }
+  .levhaSahne { order: 3; }
+  .levhaSag { order: 4; }
+  .levhaAltSatir { order: 5; justify-content: flex-start; }
+  .levhaKaynak { order: 6; }
+}
 .levhaCerceve { position: relative; width: 100%; }
-.levhaTuval { position: absolute; top: 0; display: block; cursor: pointer; touch-action: manipulation; }
+.levhaTuval { position: absolute; top: 0; display: block; cursor: pointer; }
+/* Yakınken çizim bir pencereden görünür: kesilen kenarları çerçeveyle belli olur. */
+.levhaTuval.yakin { cursor: grab; border-radius: 10px; box-shadow: 0 0 0 1px var(--cizgi); }
+.levhaTuval.suruklen { cursor: grabbing; }
 .levhaCizgiler { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .levhaCizgiler line { stroke: var(--metin-3); stroke-width: 1; }
 .levhaCizgiler circle { fill: var(--metin); stroke: var(--zemin); stroke-width: 1; }
-.levhaCizgiler .secili line { stroke: var(--vurgu); stroke-width: 1.5; }
-.levhaCizgiler .secili circle { fill: var(--vurgu); }
+/* Seçili yapının adı, çizgisi ve noktası çizimdeki vurgusuyla aynı renktedir (kehribar). */
+.levhaCizgiler .secili line { stroke: var(--kehribar); stroke-width: 1.5; }
+.levhaCizgiler .secili circle { fill: var(--kehribar); }
 .levhaCizgiler circle.levhaNokta { fill: var(--renk-isaret); stroke: var(--renk-isaret-kenar); stroke-width: 1.5; }
-.levhaCizgiler circle.levhaNokta.secili { fill: var(--vurgu); }
+.levhaCizgiler circle.levhaNokta.secili { fill: var(--kehribar); }
 .levhaEtiketler { position: absolute; inset: 0; pointer-events: none; }
-.levhaAd { position: absolute; transform: translateY(-50%); pointer-events: auto; border: 0; background: none; padding: 0 3px; font-size: 12.5px; line-height: 15px; color: var(--metin-2); text-align: left; white-space: normal; overflow-wrap: break-word; text-wrap: balance; overflow: hidden; border-radius: 4px; cursor: pointer; }
+/* Adlar kutu içindedir (EasyAnat'taki gibi; 337). */
+.levhaAd { position: absolute; transform: translateY(-50%); pointer-events: auto; border: 1px solid var(--cizgi); background: var(--zemin-2); padding: 1px 6px; font-size: 12.5px; line-height: 15px; color: var(--metin-2); text-align: left; white-space: normal; overflow-wrap: break-word; text-wrap: balance; overflow: hidden; border-radius: 6px; cursor: pointer; }
 .levhaAd.sol { text-align: right; }
-.levhaAd:hover { color: var(--metin); background: var(--zemin-3); }
-.levhaAd.secili { color: var(--vurgu); font-weight: 600; }
+.levhaAd:hover { color: var(--metin); border-color: var(--metin-3); background: var(--zemin-3); }
+/* Seçilen ad kalınlaşmaz: kutusu büyüyüp öbür adları kaydırmasın. */
+.levhaAd.secili { color: var(--metin); border-color: var(--kehribar); background: color-mix(in srgb, var(--kehribar) 18%, var(--zemin-2)); box-shadow: 0 0 0 1px var(--kehribar); }
+.levhaCerceve.secimli .levhaAd:not(.secili), .levhaCerceve.secimli .levhaNumara:not(.secili) { opacity: 0.55; }
+.levhaCerceve.secimli .levhaCizgiler g:not(.secili) { opacity: 0.45; }
+/* Gizli adlar kipinde açılmamış ad bulanıktır. */
+.levhaAd.gizli .levhaAdMetin { filter: blur(5px); user-select: none; -webkit-user-select: none; }
+.levhaAd.gizli:hover .levhaAdMetin { filter: blur(4px); }
 .levhaAd.alan::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 2px; vertical-align: 0; }
 .levhaAd.origo::before { background: var(--renk-origo); }
 .levhaAd.insersiyo::before { background: var(--renk-insersiyo); }
@@ -1394,23 +1439,42 @@ ul { padding: 0; list-style: none; }
 .levhaTur { color: var(--metin-3); }
 .levhaSatir .renk { flex: none; width: 10px; height: 10px; border-radius: 3px; }
 .levhaNumara { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; border: 1px solid var(--zemin); background: var(--metin); color: var(--zemin); font-size: 10px; font-weight: 700; line-height: 16px; cursor: pointer; }
-.levhaNumara.secili { background: var(--vurgu); color: var(--vurgu-ustu); }
-.levhaHalka { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 2px solid var(--vurgu); pointer-events: none; animation: levhaHalka 1.6s ease-in-out infinite; }
+.levhaNumara.secili { background: var(--kehribar); color: var(--kehribar-ustu); }
+.levhaHalka { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 2px solid var(--kehribar); pointer-events: none; animation: levhaHalka 1.6s ease-in-out infinite; }
 @keyframes levhaHalka { 50% { transform: scale(1.25); opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) { .levhaHalka { animation: none; } }
 .levhaBalon { position: absolute; z-index: 2; pointer-events: none; padding: 4px 8px; border-radius: 6px; background: var(--balon); color: var(--metin); font-size: 13px; white-space: nowrap; }
 .levhaYan { display: grid; gap: 14px; align-content: start; }
 .levhaYan section { display: grid; gap: 8px; }
-.levhaSeciliIc { display: grid; gap: 6px; }
+.levhaSeciliIc { display: grid; gap: 8px; }
 .levhaSeciliAd { color: var(--metin); font-size: 17px; }
+/* Seçili kutusunda ‹ 4 / 8 › gezinme (EasyAnat'taki gibi; 337). */
+.levhaGezgin { display: flex; align-items: center; gap: 8px; }
+.levhaGezginDugme { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--cizgi); border-radius: 50%; background: var(--zemin-3); color: var(--metin-2); cursor: pointer; }
+.levhaGezginDugme:hover { color: var(--metin); border-color: var(--metin-3); }
+.levhaGezginDugme svg { width: 18px; height: 18px; }
+.levhaGezginSayi { min-width: 52px; text-align: center; font-size: 13.5px; color: var(--metin-2); font-variant-numeric: tabular-nums; }
 .levhaEylem { display: flex; flex-wrap: wrap; gap: 6px; }
 .levhaYan .onay { display: inline-flex; align-items: center; gap: 8px; color: var(--metin-2); }
 .levhaYan .onay input { accent-color: var(--vurgu); }
-.levhaListe ul { list-style: none; padding: 0; display: grid; gap: 2px; max-height: 440px; overflow: auto; }
+.levhaListe ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.levhaListeIc { display: grid; gap: 4px; max-height: 440px; overflow: auto; }
+@media (max-width: 759px) { .levhaListeIc { max-height: none; overflow: visible; } }
+/* Birkaç türlü çizimde listede tür başlıkları ("Arterler 6"). */
+.levhaIc .levhaGrup { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 2px; padding: 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--metin-3); }
+.levhaIc .levhaGrup:first-child { margin-top: 0; }
+.levhaGrupSayi { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--zemin-3); font-size: 11.5px; letter-spacing: 0; text-align: center; font-variant-numeric: tabular-nums; }
 .levhaSatir { border: 0; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 2px 8px; border-radius: 6px; text-align: left; color: var(--metin-2); background: none; }
 .levhaSatir:hover { background: var(--zemin-3); }
-.levhaSatir.secili { background: var(--zemin-4); color: var(--metin); font-weight: 600; }
+.levhaSatir.secili { background: color-mix(in srgb, var(--kehribar) 16%, var(--zemin-3)); color: var(--metin); font-weight: 600; }
+.levhaSatir.gizli .levhaSatirAd { filter: blur(4.5px); user-select: none; -webkit-user-select: none; }
 .levhaSatirNo { flex: none; min-width: 22px; font-size: 12px; color: var(--metin-3); font-variant-numeric: tabular-nums; }
+/* Gizli adlar kipi: soru, sayaç, aç / geri al / hepsini aç. */
+.levhaGizli { display: grid; gap: 10px; }
+.levhaGizli p { margin: 0; }
+.levhaGizli .dugme.birincil { justify-content: center; gap: 10px; }
+.levhaTus { font: 600 11px/1.5 var(--yazi); padding: 1px 6px; border: 1px solid currentColor; border-radius: 5px; opacity: 0.75; }
+@media (hover: none) { .levhaKlavye, .levhaTus { display: none; } }
 .levhaQuiz { display: grid; gap: 10px; }
 .levhaSoru { font-size: 18px; color: var(--metin); }
 .levhaQuiz .secenekler { display: grid; gap: 6px; }

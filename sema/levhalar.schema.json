@@ -38,7 +38,7 @@
     },
     "levha": {
       "type": "object",
-      "required": ["id", "ad", "sahne", "yon"],
+      "required": ["id", "ad", "sistem", "sahne", "yon"],
       "additionalProperties": false,
       "if": { "required": ["tur"] },
       "then": {
@@ -49,6 +49,13 @@
       "properties": {
         "id": { "$ref": "#/$defs/kimlik" },
         "ad": { "$ref": "#/$defs/ad" },
+        "sistem": {
+          "description": "Katalogda levhanın listelendiği sistemler (EasyAnat'taki gibi sisteme, sonra bölgeye göre; 337. karar). Kemik işareti levhası kemiklerde, yapışma levhası kaslarda durur; birkaç sistemi birlikte çizen levha (omuz arterleri ve sinirleri) her birinde listelenir. İlki levhanın asıl sistemidir.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["kemik", "kas", "arter", "ven", "sinir"] }
+        },
         "sahne": {
           "description": "Levhanın çizdiği hazır sahne, adresteki yazımıyla (#/sahne/ sonrası): sistem/iskelet, bolge/ust-ekstremite/kemik/sag.",
           "type": "string",

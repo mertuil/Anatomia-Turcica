@@ -9,6 +9,7 @@
         {
           "id": "ust-ekstremite-kemikleri-on",
           "ad": { "tr": "Üst ekstremite kemikleri, önden", "en": "Bones of the upper limb, anterior view" },
+          "sistem": ["kemik"],
           "sahne": "bolge/ust-ekstremite/kemik/sag",
           "yon": "on",
           "yapilar": ["clavicula", "scapula", "humerus", "radius", "ulna"]
@@ -16,6 +17,7 @@
         {
           "id": "ust-ekstremite-kemikleri-arka",
           "ad": { "tr": "Üst ekstremite kemikleri, arkadan", "en": "Bones of the upper limb, posterior view" },
+          "sistem": ["kemik"],
           "sahne": "bolge/ust-ekstremite/kemik/sag",
           "yon": "arka",
           "yapilar": ["clavicula", "scapula", "humerus", "radius", "ulna"]
@@ -23,6 +25,7 @@
         {
           "id": "el-kemikleri-on",
           "ad": { "tr": "El kemikleri, palmar yüzden", "en": "Bones of the hand, palmar view" },
+          "sistem": ["kemik"],
           "sahne": "bolge/el/kemik/sag",
           "yon": "on",
           "kadrajDisi": ["radius", "ulna"]
@@ -30,6 +33,7 @@
         {
           "id": "el-kemikleri-arka",
           "ad": { "tr": "El kemikleri, dorsal yüzden", "en": "Bones of the hand, dorsal view" },
+          "sistem": ["kemik"],
           "sahne": "bolge/el/kemik/sag",
           "yon": "arka",
           "kadrajDisi": ["radius", "ulna"]
@@ -37,6 +41,7 @@
         {
           "id": "ust-ekstremite-kaslari-on",
           "ad": { "tr": "Üst ekstremite kasları, önden", "en": "Muscles of the upper limb, anterior view" },
+          "sistem": ["kas"],
           "sahne": "bolge/ust-ekstremite/kemik-kas/sag",
           "yon": "on",
           "yapilar": ["deltoideus", "supraspinatus", "infraspinatus", "teres_minor", "subscapularis", "teres_major", "biceps_brachii", "coracobrachialis", "brachialis", "triceps_brachii", "pronator_teres", "flexor_radialis_carpi", "palmaris_longus", "flexor_ulnaris_carpi", "flexor_superficialis_digitorum", "flexor_profundus_digitorum", "flexor_longus_pollicis", "pronator_quadratus", "brachioradialis", "extensor_radialis_longus_carpi", "extensor_radialis_brevis_carpi", "extensor_digitorum", "extensor_digiti_minimi", "extensor_ulnaris_carpi", "anconeus", "supinator", "extensor_indicis", "extensor_longus_pollicis", "abductor_longus_pollicis", "extensor_brevis_pollicis"]
@@ -44,6 +49,7 @@
         {
           "id": "ust-ekstremite-kaslari-arka",
           "ad": { "tr": "Üst ekstremite kasları, arkadan", "en": "Muscles of the upper limb, posterior view" },
+          "sistem": ["kas"],
           "sahne": "bolge/ust-ekstremite/kemik-kas/sag",
           "yon": "arka",
           "yapilar": ["deltoideus", "supraspinatus", "infraspinatus", "teres_minor", "subscapularis", "teres_major", "biceps_brachii", "coracobrachialis", "brachialis", "triceps_brachii", "pronator_teres", "flexor_radialis_carpi", "palmaris_longus", "flexor_ulnaris_carpi", "flexor_superficialis_digitorum", "flexor_profundus_digitorum", "flexor_longus_pollicis", "pronator_quadratus", "brachioradialis", "extensor_radialis_longus_carpi", "extensor_radialis_brevis_carpi", "extensor_digitorum", "extensor_digiti_minimi", "extensor_ulnaris_carpi", "anconeus", "supinator", "extensor_indicis", "extensor_longus_pollicis", "abductor_longus_pollicis", "extensor_brevis_pollicis"]
@@ -51,6 +57,7 @@
         {
           "id": "ust-ekstremite-arterleri-on",
           "ad": { "tr": "Üst ekstremite arterleri, önden", "en": "Arteries of the upper limb, anterior view" },
+          "sistem": ["arter"],
           "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
           "yon": "on",
           "katmanlar": ["dolasim/arter"],
@@ -59,6 +66,7 @@
         {
           "id": "ust-ekstremite-arterleri-arka",
           "ad": { "tr": "Üst ekstremite arterleri, arkadan", "en": "Arteries of the upper limb, posterior view" },
+          "sistem": ["arter"],
           "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
           "yon": "arka",
           "katmanlar": ["dolasim/arter"],
@@ -67,6 +75,7 @@
         {
           "id": "ust-ekstremite-venleri-on",
           "ad": { "tr": "Üst ekstremite venleri, önden", "en": "Veins of the upper limb, anterior view" },
+          "sistem": ["ven"],
           "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
           "yon": "on",
           "katmanlar": ["dolasim/ven"],
@@ -75,6 +84,7 @@
         {
           "id": "ust-ekstremite-venleri-arka",
           "ad": { "tr": "Üst ekstremite venleri, arkadan", "en": "Veins of the upper limb, posterior view" },
+          "sistem": ["ven"],
           "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
           "yon": "arka",
           "katmanlar": ["dolasim/ven"],
@@ -83,6 +93,7 @@
         {
           "id": "ust-ekstremite-sinirleri-on",
           "ad": { "tr": "Üst ekstremite sinirleri, önden", "en": "Nerves of the upper limb, anterior view" },
+          "sistem": ["sinir"],
           "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
           "yon": "on",
           "katmanlar": ["sinir/sinir"],
@@ -91,6 +102,7 @@
         {
           "id": "ust-ekstremite-sinirleri-arka",
           "ad": { "tr": "Üst ekstremite sinirleri, arkadan", "en": "Nerves of the upper limb, posterior view" },
+          "sistem": ["sinir"],
           "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
           "yon": "arka",
           "katmanlar": ["sinir/sinir"],
@@ -99,6 +111,7 @@
         {
           "id": "omuz-damar-sinir-on",
           "ad": { "tr": "Omuz arterleri ve sinirleri, önden", "en": "Arteries and nerves of the shoulder, anterior view" },
+          "sistem": ["arter", "sinir"],
           "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
           "yon": "on",
           "yalniz": ["arteria_axillaris", "arteria_thoracoacromialis", "rami_pectorales_arteriae_thoracoacromialis", "arteria_thoracica_lateralis", "arteria_subscapularis", "arteria_thoracodorsalis", "arteria_circumflexa_scapulae", "arteria_circumflexa_anterior_humeri", "arteria_circumflexa_posterior_humeri", "arteria_brachialis", "nervus_dorsalis_scapulae", "nervus_thoracicus_longus", "nervus_suprascapularis", "nervus_subclavius", "fasciculus_posterior_plexus_brachialis", "nervus_subscapularis_superior", "nervus_subscapularis_inferior", "nervus_thoracodorsalis", "nervus_axillaris", "rami_musculares_nervi_axillaris", "nervus_cutaneus_lateralis_superior_brachii", "nervus_musculocutaneus", "nervus_medianus", "nervus_ulnaris", "nervus_radialis", "nervus_cutaneus_medialis_brachii", "nervus_cutaneus_medialis_antebrachii"],
@@ -109,6 +122,7 @@
         {
           "id": "omuz-damar-sinir-arka",
           "ad": { "tr": "Omuz arterleri ve sinirleri, arkadan", "en": "Arteries and nerves of the shoulder, posterior view" },
+          "sistem": ["arter", "sinir"],
           "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
           "yon": "arka",
           "yalniz": ["arteria_axillaris", "arteria_thoracoacromialis", "rami_pectorales_arteriae_thoracoacromialis", "arteria_thoracica_lateralis", "arteria_subscapularis", "arteria_thoracodorsalis", "arteria_circumflexa_scapulae", "arteria_circumflexa_anterior_humeri", "arteria_circumflexa_posterior_humeri", "arteria_brachialis", "nervus_dorsalis_scapulae", "nervus_thoracicus_longus", "nervus_suprascapularis", "nervus_subclavius", "fasciculus_posterior_plexus_brachialis", "nervus_subscapularis_superior", "nervus_subscapularis_inferior", "nervus_thoracodorsalis", "nervus_axillaris", "rami_musculares_nervi_axillaris", "nervus_cutaneus_lateralis_superior_brachii", "nervus_musculocutaneus", "nervus_medianus", "nervus_ulnaris", "nervus_radialis", "nervus_cutaneus_medialis_brachii", "nervus_cutaneus_medialis_antebrachii"],
@@ -119,6 +133,7 @@
         {
           "id": "el-damar-sinir-on",
           "ad": { "tr": "El arterleri ve sinirleri, palmar yüzden", "en": "Arteries and nerves of the hand, palmar view" },
+          "sistem": ["arter", "sinir"],
           "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
           "yon": "on",
           "yalniz": ["arteria_radialis", "arteria_ulnaris", "ramus_carpeus_palmaris_arteriae_radialis", "arcus_palmaris_profundus", "arteriae_metacarpeae_palmares", "arcus_palmaris_superficialis", "arteriae_digitales_palmares_communes", "arteriae_digitales_palmares_propriae", "nervus_medianus", "ramus_palmaris_nervi_mediani", "ramus_communicans_ulnaris_nervi_mediani", "rami_digitales_palmares_communes_nervi_mediani", "rami_digitales_palmares_proprii_nervi_mediani", "nervus_ulnaris", "ramus_palmaris_nervi_ulnaris", "ramus_superficialis_nervi_ulnaris", "rami_digitales_palmares_communes_nervi_ulnaris", "rami_digitales_palmares_proprii_nervi_ulnaris", "ramus_profundus_nervi_ulnaris"],
@@ -129,12 +144,121 @@
         {
           "id": "el-damar-sinir-arka",
           "ad": { "tr": "El damarları ve sinirleri, dorsal yüzden", "en": "Vessels and nerves of the hand, dorsal view" },
+          "sistem": ["arter", "ven", "sinir"],
           "sahne": "bolge/ust-ekstremite/damar-sinir/sag",
           "yon": "arka",
           "yalniz": ["arteria_radialis", "rete_dorsale_carpi", "arteriae_metacarpeae_dorsales", "arteriae_digitales_dorsales_manus", "ramus_carpeus_dorsalis_arteriae_ulnaris", "vena_cephalica", "vena_basilica", "rete_venosum_dorsale_manus", "venae_digitales_dorsales_manus", "ramus_superficialis_nervi_radialis", "rami_digitales_dorsales_nervi_radialis", "ramus_dorsalis_nervi_ulnaris", "rami_digitales_dorsales_nervi_ulnaris"],
           "yapilar": ["arteria_radialis", "rete_dorsale_carpi", "arteriae_metacarpeae_dorsales", "arteriae_digitales_dorsales_manus", "ramus_carpeus_dorsalis_arteriae_ulnaris", "vena_cephalica", "vena_basilica", "rete_venosum_dorsale_manus", "venae_digitales_dorsales_manus", "ramus_superficialis_nervi_radialis", "rami_digitales_dorsales_nervi_radialis", "ramus_dorsalis_nervi_ulnaris", "rami_digitales_dorsales_nervi_ulnaris"],
           "gizli": ["ossa_cinguli_pectoralis", "humerus", "manubrium_sterni", "costa_1"],
           "kadrajDisi": ["radius", "ulna", "arteria_radialis", "vena_cephalica", "vena_basilica", "ramus_superficialis_nervi_radialis"]
+        },
+        {
+          "id": "humerus-isaretleri-on",
+          "ad": { "tr": "Humerus işaretleri, önden", "en": "Landmarks of the humerus, anterior view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "tur": "isaret",
+          "yalniz": ["humerus"]
+        },
+        {
+          "id": "humerus-isaretleri-arka",
+          "ad": { "tr": "Humerus işaretleri, arkadan", "en": "Landmarks of the humerus, posterior view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "tur": "isaret",
+          "yalniz": ["humerus"]
+        },
+        {
+          "id": "radius-ulna-isaretleri-on",
+          "ad": { "tr": "Radius ve ulna işaretleri, önden", "en": "Landmarks of the radius and ulna, anterior view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "tur": "isaret",
+          "yalniz": ["radius", "ulna"]
+        },
+        {
+          "id": "radius-ulna-isaretleri-arka",
+          "ad": { "tr": "Radius ve ulna işaretleri, arkadan", "en": "Landmarks of the radius and ulna, posterior view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "tur": "isaret",
+          "yalniz": ["radius", "ulna"]
+        },
+        {
+          "id": "scapula-isaretleri-on",
+          "ad": { "tr": "Scapula işaretleri, önden", "en": "Landmarks of the scapula, anterior view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "tur": "isaret",
+          "yalniz": ["scapula"]
+        },
+        {
+          "id": "scapula-isaretleri-arka",
+          "ad": { "tr": "Scapula işaretleri, arkadan", "en": "Landmarks of the scapula, posterior view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "tur": "isaret",
+          "yalniz": ["scapula"]
+        },
+        {
+          "id": "humerus-yapisma-on",
+          "ad": { "tr": "Humerus kas yapışma yerleri, önden", "en": "Muscle attachments of the humerus, anterior view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "tur": "yapisma",
+          "yalniz": ["humerus"]
+        },
+        {
+          "id": "humerus-yapisma-arka",
+          "ad": { "tr": "Humerus kas yapışma yerleri, arkadan", "en": "Muscle attachments of the humerus, posterior view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "tur": "yapisma",
+          "yalniz": ["humerus"]
+        },
+        {
+          "id": "radius-ulna-yapisma-on",
+          "ad": { "tr": "Radius ve ulna kas yapışma yerleri, önden", "en": "Muscle attachments of the radius and ulna, anterior view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "tur": "yapisma",
+          "yalniz": ["radius", "ulna"]
+        },
+        {
+          "id": "radius-ulna-yapisma-arka",
+          "ad": { "tr": "Radius ve ulna kas yapışma yerleri, arkadan", "en": "Muscle attachments of the radius and ulna, posterior view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "tur": "yapisma",
+          "yalniz": ["radius", "ulna"]
+        },
+        {
+          "id": "scapula-yapisma-on",
+          "ad": { "tr": "Scapula kas yapışma yerleri, önden", "en": "Muscle attachments of the scapula, anterior view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "on",
+          "tur": "yapisma",
+          "yalniz": ["scapula"]
+        },
+        {
+          "id": "scapula-yapisma-arka",
+          "ad": { "tr": "Scapula kas yapışma yerleri, arkadan", "en": "Muscle attachments of the scapula, posterior view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/ust-ekstremite/kemik/sag",
+          "yon": "arka",
+          "tur": "yapisma",
+          "yalniz": ["scapula"]
         }
       ]
     },
@@ -145,6 +269,7 @@
         {
           "id": "alt-ekstremite-kemikleri-on",
           "ad": { "tr": "Alt ekstremite kemikleri, önden", "en": "Bones of the lower limb, anterior view" },
+          "sistem": ["kemik"],
           "sahne": "bolge/alt-ekstremite/kemik/sag",
           "yon": "on",
           "yapilar": ["os_coxae", "os_sacrum", "femur", "patella", "tibia", "fibula", "talus", "calcaneus"]
@@ -152,6 +277,7 @@
         {
           "id": "alt-ekstremite-kemikleri-arka",
           "ad": { "tr": "Alt ekstremite kemikleri, arkadan", "en": "Bones of the lower limb, posterior view" },
+          "sistem": ["kemik"],
           "sahne": "bolge/alt-ekstremite/kemik/sag",
           "yon": "arka",
           "yapilar": ["os_coxae", "os_sacrum", "femur", "patella", "tibia", "fibula", "talus", "calcaneus"]
@@ -159,6 +285,7 @@
         {
           "id": "ayak-kemikleri-ust",
           "ad": { "tr": "Ayak kemikleri, dorsal yüzden", "en": "Bones of the foot, dorsal view" },
+          "sistem": ["kemik"],
           "sahne": "bolge/ayak/kemik/sag",
           "yon": "ust",
           "gizli": ["tibia", "fibula"]
@@ -166,6 +293,7 @@
         {
           "id": "alt-ekstremite-kaslari-on",
           "ad": { "tr": "Alt ekstremite kasları, önden", "en": "Muscles of the lower limb, anterior view" },
+          "sistem": ["kas"],
           "sahne": "bolge/alt-ekstremite/kemik-kas/sag",
           "yon": "on",
           "yapilar": ["iliacus", "psoas_major", "gluteus_maximus", "gluteus_medius", "gluteus_minimus", "tensor_fasciae_latae", "tractus_iliotibialis", "piriformis", "obturator_internus", "gemellus_superior", "gemellus_inferior", "quadratus_femoris", "sartorius", "rectus_femoris", "vastus_lateralis", "vastus_intermedius", "vastus_medialis", "pectineus", "adductor_longus", "adductor_brevis", "adductor_magnus", "gracilis", "obturator_externus", "biceps_femoris", "semitendinosus", "semimembranosus", "tibialis_anterior", "extensor_longus_digitorum", "fibularis_tertius", "extensor_longus_hallucis", "fibularis_longus", "fibularis_brevis", "gastrocnemius", "soleus", "tendo_calcaneus", "plantaris", "popliteus", "tibialis_posterior", "flexor_longus_digitorum", "flexor_longus_hallucis"]
@@ -173,6 +301,7 @@
         {
           "id": "alt-ekstremite-kaslari-arka",
           "ad": { "tr": "Alt ekstremite kasları, arkadan", "en": "Muscles of the lower limb, posterior view" },
+          "sistem": ["kas"],
           "sahne": "bolge/alt-ekstremite/kemik-kas/sag",
           "yon": "arka",
           "yapilar": ["iliacus", "psoas_major", "gluteus_maximus", "gluteus_medius", "gluteus_minimus", "tensor_fasciae_latae", "tractus_iliotibialis", "piriformis", "obturator_internus", "gemellus_superior", "gemellus_inferior", "quadratus_femoris", "sartorius", "rectus_femoris", "vastus_lateralis", "vastus_intermedius", "vastus_medialis", "pectineus", "adductor_longus", "adductor_brevis", "adductor_magnus", "gracilis", "obturator_externus", "biceps_femoris", "semitendinosus", "semimembranosus", "tibialis_anterior", "extensor_longus_digitorum", "fibularis_tertius", "extensor_longus_hallucis", "fibularis_longus", "fibularis_brevis", "gastrocnemius", "soleus", "tendo_calcaneus", "plantaris", "popliteus", "tibialis_posterior", "flexor_longus_digitorum", "flexor_longus_hallucis"]
@@ -180,6 +309,7 @@
         {
           "id": "alt-ekstremite-arterleri-on",
           "ad": { "tr": "Alt ekstremite arterleri, önden", "en": "Arteries of the lower limb, anterior view" },
+          "sistem": ["arter"],
           "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
           "yon": "on",
           "katmanlar": ["dolasim/arter"],
@@ -189,6 +319,7 @@
         {
           "id": "alt-ekstremite-arterleri-arka",
           "ad": { "tr": "Alt ekstremite arterleri, arkadan", "en": "Arteries of the lower limb, posterior view" },
+          "sistem": ["arter"],
           "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
           "yon": "arka",
           "katmanlar": ["dolasim/arter"],
@@ -198,6 +329,7 @@
         {
           "id": "ayak-arterleri-ust",
           "ad": { "tr": "Ayak arterleri, dorsal yüzden", "en": "Arteries of the foot, dorsal view" },
+          "sistem": ["arter"],
           "sahne": "bolge/ayak/damar-sinir/sag",
           "yon": "ust",
           "katmanlar": ["dolasim/arter"],
@@ -207,6 +339,7 @@
         {
           "id": "ayak-arterleri-alt",
           "ad": { "tr": "Ayak arterleri, plantar yüzden", "en": "Arteries of the foot, plantar view" },
+          "sistem": ["arter"],
           "sahne": "bolge/ayak/damar-sinir/sag",
           "yon": "alt",
           "katmanlar": ["dolasim/arter"],
@@ -216,6 +349,7 @@
         {
           "id": "alt-ekstremite-venleri-on",
           "ad": { "tr": "Alt ekstremite venleri, önden", "en": "Veins of the lower limb, anterior view" },
+          "sistem": ["ven"],
           "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
           "yon": "on",
           "katmanlar": ["dolasim/ven"],
@@ -225,6 +359,7 @@
         {
           "id": "alt-ekstremite-venleri-arka",
           "ad": { "tr": "Alt ekstremite venleri, arkadan", "en": "Veins of the lower limb, posterior view" },
+          "sistem": ["ven"],
           "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
           "yon": "arka",
           "katmanlar": ["dolasim/ven"],
@@ -234,6 +369,7 @@
         {
           "id": "ayak-venleri-ust",
           "ad": { "tr": "Ayak venleri, dorsal yüzden", "en": "Veins of the foot, dorsal view" },
+          "sistem": ["ven"],
           "sahne": "bolge/ayak/damar-sinir/sag",
           "yon": "ust",
           "katmanlar": ["dolasim/ven"],
@@ -243,6 +379,7 @@
         {
           "id": "ayak-venleri-alt",
           "ad": { "tr": "Ayak venleri, plantar yüzden", "en": "Veins of the foot, plantar view" },
+          "sistem": ["ven"],
           "sahne": "bolge/ayak/damar-sinir/sag",
           "yon": "alt",
           "katmanlar": ["dolasim/ven"],
@@ -252,6 +389,7 @@
         {
           "id": "alt-ekstremite-sinirleri-on",
           "ad": { "tr": "Alt ekstremite sinirleri, önden", "en": "Nerves of the lower limb, anterior view" },
+          "sistem": ["sinir"],
           "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
           "yon": "on",
           "katmanlar": ["sinir/sinir"],
@@ -261,6 +399,7 @@
         {
           "id": "alt-ekstremite-sinirleri-arka",
           "ad": { "tr": "Alt ekstremite sinirleri, arkadan", "en": "Nerves of the lower limb, posterior view" },
+          "sistem": ["sinir"],
           "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
           "yon": "arka",
           "katmanlar": ["sinir/sinir"],
@@ -270,6 +409,7 @@
         {
           "id": "ayak-sinirleri-ust",
           "ad": { "tr": "Ayak sinirleri, dorsal yüzden", "en": "Nerves of the foot, dorsal view" },
+          "sistem": ["sinir"],
           "sahne": "bolge/ayak/damar-sinir/sag",
           "yon": "ust",
           "katmanlar": ["sinir/sinir"],
@@ -279,6 +419,7 @@
         {
           "id": "ayak-sinirleri-alt",
           "ad": { "tr": "Ayak sinirleri, plantar yüzden", "en": "Nerves of the foot, plantar view" },
+          "sistem": ["sinir"],
           "sahne": "bolge/ayak/damar-sinir/sag",
           "yon": "alt",
           "katmanlar": ["sinir/sinir"],
@@ -288,12 +429,157 @@
         {
           "id": "diz-damar-sinir-arka",
           "ad": { "tr": "Diz çukuru damarları ve sinirleri, arkadan", "en": "Vessels and nerves of the popliteal fossa, posterior view" },
+          "sistem": ["arter", "ven", "sinir"],
           "sahne": "bolge/alt-ekstremite/damar-sinir/sag",
           "yon": "arka",
           "yalniz": ["arteria_poplitea", "arteria_superior_lateralis_genus", "arteria_superior_medialis_genus", "arteria_media_genus", "arteria_inferior_lateralis_genus", "arteria_inferior_medialis_genus", "arteria_tibialis_anterior", "arteria_tibialis_posterior", "vena_poplitea", "venae_geniculares", "vena_saphena_parva", "vena_saphena_magna", "nervus_ischiadicus", "nervus_tibialis", "nervus_fibularis_communis", "ramus_communicans_suralis_nervi_fibularis_communis", "nervus_cutaneus_medialis_surae"],
           "yapilar": ["arteria_poplitea", "arteria_superior_lateralis_genus", "arteria_superior_medialis_genus", "arteria_media_genus", "arteria_inferior_lateralis_genus", "arteria_inferior_medialis_genus", "arteria_tibialis_anterior", "arteria_tibialis_posterior", "vena_poplitea", "venae_geniculares", "vena_saphena_parva", "vena_saphena_magna", "nervus_ischiadicus", "nervus_tibialis", "nervus_fibularis_communis", "ramus_communicans_suralis_nervi_fibularis_communis", "nervus_cutaneus_medialis_surae"],
           "gizli": ["os_coxae", "os_sacrum", "os_coccygis", "vertebra_t12", "vertebra_l1", "vertebra_l2", "vertebra_l3", "vertebra_l4", "vertebra_l5", "ossa_pedis"],
           "kadrajDisi": ["femur", "tibia", "fibula", "arteria_tibialis_anterior", "arteria_tibialis_posterior", "vena_saphena_parva", "vena_saphena_magna", "nervus_ischiadicus", "nervus_tibialis"]
+        },
+        {
+          "id": "femur-isaretleri-on",
+          "ad": { "tr": "Femur işaretleri, önden", "en": "Landmarks of the femur, anterior view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "on",
+          "tur": "isaret",
+          "yalniz": ["femur"]
+        },
+        {
+          "id": "femur-isaretleri-arka",
+          "ad": { "tr": "Femur işaretleri, arkadan", "en": "Landmarks of the femur, posterior view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "arka",
+          "tur": "isaret",
+          "yalniz": ["femur"]
+        },
+        {
+          "id": "femur-isaretleri-yan",
+          "ad": { "tr": "Femur işaretleri, yandan", "en": "Landmarks of the femur, lateral view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sag",
+          "tur": "isaret",
+          "yalniz": ["femur"]
+        },
+        {
+          "id": "tibia-fibula-isaretleri-on",
+          "ad": { "tr": "Tibia ve fibula işaretleri, önden", "en": "Landmarks of the tibia and fibula, anterior view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "on",
+          "tur": "isaret",
+          "yalniz": ["tibia", "fibula"]
+        },
+        {
+          "id": "tibia-fibula-isaretleri-arka",
+          "ad": { "tr": "Tibia ve fibula işaretleri, arkadan", "en": "Landmarks of the tibia and fibula, posterior view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "arka",
+          "tur": "isaret",
+          "yalniz": ["tibia", "fibula"]
+        },
+        {
+          "id": "tibia-fibula-isaretleri-yan",
+          "ad": { "tr": "Tibia ve fibula işaretleri, yandan", "en": "Landmarks of the tibia and fibula, lateral view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sag",
+          "tur": "isaret",
+          "yalniz": ["tibia", "fibula"]
+        },
+        {
+          "id": "os-coxae-isaretleri-yan",
+          "ad": { "tr": "Os coxae işaretleri, yandan", "en": "Landmarks of the hip bone, lateral view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sag",
+          "tur": "isaret",
+          "yalniz": ["os_coxae"]
+        },
+        {
+          "id": "os-coxae-isaretleri-ic",
+          "ad": { "tr": "Os coxae işaretleri, içten", "en": "Landmarks of the hip bone, medial view" },
+          "sistem": ["kemik"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sol",
+          "tur": "isaret",
+          "yalniz": ["os_coxae"]
+        },
+        {
+          "id": "femur-yapisma-on",
+          "ad": { "tr": "Femur kas yapışma yerleri, önden", "en": "Muscle attachments of the femur, anterior view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "on",
+          "tur": "yapisma",
+          "yalniz": ["femur"]
+        },
+        {
+          "id": "femur-yapisma-arka",
+          "ad": { "tr": "Femur kas yapışma yerleri, arkadan", "en": "Muscle attachments of the femur, posterior view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "arka",
+          "tur": "yapisma",
+          "yalniz": ["femur"]
+        },
+        {
+          "id": "femur-yapisma-yan",
+          "ad": { "tr": "Femur kas yapışma yerleri, yandan", "en": "Muscle attachments of the femur, lateral view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sag",
+          "tur": "yapisma",
+          "yalniz": ["femur"]
+        },
+        {
+          "id": "tibia-fibula-yapisma-on",
+          "ad": { "tr": "Tibia ve fibula kas yapışma yerleri, önden", "en": "Muscle attachments of the tibia and fibula, anterior view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "on",
+          "tur": "yapisma",
+          "yalniz": ["tibia", "fibula"]
+        },
+        {
+          "id": "tibia-fibula-yapisma-arka",
+          "ad": { "tr": "Tibia ve fibula kas yapışma yerleri, arkadan", "en": "Muscle attachments of the tibia and fibula, posterior view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "arka",
+          "tur": "yapisma",
+          "yalniz": ["tibia", "fibula"]
+        },
+        {
+          "id": "tibia-fibula-yapisma-yan",
+          "ad": { "tr": "Tibia ve fibula kas yapışma yerleri, yandan", "en": "Muscle attachments of the tibia and fibula, lateral view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sag",
+          "tur": "yapisma",
+          "yalniz": ["tibia", "fibula"]
+        },
+        {
+          "id": "os-coxae-yapisma-yan",
+          "ad": { "tr": "Os coxae kas yapışma yerleri, yandan", "en": "Muscle attachments of the hip bone, lateral view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sag",
+          "tur": "yapisma",
+          "yalniz": ["os_coxae"]
+        },
+        {
+          "id": "os-coxae-yapisma-ic",
+          "ad": { "tr": "Os coxae kas yapışma yerleri, içten", "en": "Muscle attachments of the hip bone, medial view" },
+          "sistem": ["kas"],
+          "sahne": "bolge/alt-ekstremite/kemik/sag",
+          "yon": "sol",
+          "tur": "yapisma",
+          "yalniz": ["os_coxae"]
         }
       ]
     },
@@ -304,6 +590,7 @@
         {
           "id": "kafatasi-on",
           "ad": { "tr": "Kafatası, önden", "en": "Skull, anterior view" },
+          "sistem": ["kemik"],
           "sahne": "bolge/bas/kemik",
           "yon": "on",
           "yapilar": ["os_frontale", "os_parietale", "os_occipitale", "os_temporale", "os_sphenoideum", "os_ethmoideum", "concha_nasalis_inferior", "os_lacrimale", "os_nasale", "vomer", "maxilla", "os_palatinum", "os_zygomaticum", "mandibula", "os_hyoideum"]
@@ -311,6 +598,7 @@
         {
           "id": "kafatasi-yan",
           "ad": { "tr": "Kafatası, yandan", "en": "Skull, lateral view" },
+          "sistem": ["kemik"],
           "sahne": "bolge/bas/kemik",
           "yon": "sag",
           "yapilar": ["os_frontale", "os_parietale", "os_occipitale", "os_temporale", "os_sphenoideum", "os_ethmoideum", "concha_nasalis_inferior", "os_lacrimale", "os_nasale", "vomer", "maxilla", "os_palatinum", "os_zygomaticum", "mandibula", "os_hyoideum"]
@@ -318,6 +606,7 @@
         {
           "id": "govde-iskeleti-on",
           "ad": { "tr": "Gövde iskeleti, önden", "en": "Skeleton of the trunk, anterior view" },
+          "sistem": ["kemik"],
           "sahne": "bolge/govde/kemik",
           "yon": "on",
           "yapilar": ["atlas", "axis", "manubrium_sterni", "corpus_sterni", "processus_xiphoideus", "clavicula", "scapula", "os_sacrum", "os_coccygis", "os_coxae"]
@@ -325,6 +614,7 @@
         {
           "id": "bas-kaslari-yan",
           "ad": { "tr": "Baş kasları, yandan", "en": "Muscles of the head, lateral view" },
+          "sistem": ["kas"],
           "sahne": "bolge/bas/kemik-kas",
           "yon": "sag",
           "yapilar": ["frontalis", "occipitalis", "temporoparietalis", "galea_aponeurotica", "procerus", "nasalis", "depressor_septi_nasi", "orbicularis_oculi", "corrugator_supercilii", "orbicularis_oris", "depressor_anguli_oris", "risorius", "zygomaticus_major", "zygomaticus_minor", "levator_labii_superioris", "levator_nasolabialis", "depressor_labii_inferioris", "levator_anguli_oris", "bucinator", "mentalis", "masseter", "temporalis", "pterygoideus_lateralis", "pterygoideus_medialis"]
@@ -332,6 +622,7 @@
         {
           "id": "govde-kaslari-on",
           "ad": { "tr": "Gövde kasları, önden (yüzeyel katman)", "en": "Muscles of the trunk, anterior view (superficial layer)" },
+          "sistem": ["kas"],
           "sahne": "bolge/govde/kemik-kas",
           "yon": "on",
           "yapilar": ["trapezius", "pectoralis_major", "serratus_anterior", "latissimus_dorsi", "obliquus_externus_abdominis", "linea_alba", "ligamentum_inguinale"]
@@ -339,6 +630,7 @@
         {
           "id": "govde-kaslari-on-orta",
           "ad": { "tr": "Gövde kasları, önden (orta katman)", "en": "Muscles of the trunk, anterior view (middle layer)" },
+          "sistem": ["kas"],
           "sahne": "bolge/govde/kemik-kas",
           "yon": "on",
           "gizli": ["pectoralis_major", "obliquus_externus_abdominis"],
@@ -347,6 +639,7 @@
         {
           "id": "govde-kaslari-on-derin",
           "ad": { "tr": "Gövde kasları, önden (derin katman)", "en": "Muscles of the trunk, anterior view (deep layer)" },
+          "sistem": ["kas"],
           "sahne": "bolge/govde/kemik-kas",
           "yon": "on",
           "gizli": ["pectoralis_major", "pectoralis_minor", "obliquus_externus_abdominis", "obliquus_internus_abdominis"],
@@ -355,6 +648,7 @@
         {
           "id": "govde-kaslari-arka",
           "ad": { "tr": "Gövde kasları, arkadan (yüzeyel katman)", "en": "Muscles of the trunk, posterior view (superficial layer)" },
+          "sistem": ["kas"],
           "sahne": "bolge/govde/kemik-kas",
           "yon": "arka",
           "yapilar": ["trapezius", "latissimus_dorsi", "splenius_capitis", "serratus_anterior", "obliquus_externus_abdominis", "obliquus_internus_abdominis"]
@@ -362,6 +656,7 @@
         {
           "id": "govde-kaslari-arka-orta",
           "ad": { "tr": "Gövde kasları, arkadan (orta katman)", "en": "Muscles of the trunk, posterior view (middle layer)" },
+          "sistem": ["kas"],
           "sahne": "bolge/govde/kemik-kas",
           "yon": "arka",
           "gizli": ["trapezius", "latissimus_dorsi"],
@@ -370,6 +665,7 @@
         {
           "id": "govde-kaslari-arka-derin",
           "ad": { "tr": "Gövde kasları, arkadan (derin katman)", "en": "Muscles of the trunk, posterior view (deep layer)" },
+          "sistem": ["kas"],
           "sahne": "bolge/govde/kemik-kas",
           "yon": "arka",
           "gizli": ["trapezius", "latissimus_dorsi", "rhomboideus_major", "rhomboideus_minor", "levator_scapulae", "serratus_posterior_superior", "serratus_posterior_inferior", "splenius_capitis", "splenius_colli"],
@@ -378,6 +674,7 @@
         {
           "id": "govde-kaslari-yan",
           "ad": { "tr": "Gövde kasları, yandan", "en": "Muscles of the trunk, lateral view" },
+          "sistem": ["kas"],
           "sahne": "bolge/govde/kemik-kas",
           "yon": "sag",
           "yapilar": ["trapezius", "levator_scapulae", "splenius_capitis", "pectoralis_major", "serratus_anterior", "latissimus_dorsi", "musculi_intercostales_externi", "obliquus_externus_abdominis", "obliquus_internus_abdominis", "ligamentum_inguinale"]
@@ -385,6 +682,7 @@
         {
           "id": "boyun-damar-sinir-on",
           "ad": { "tr": "Boyun kökü arterleri ve sinirleri, önden", "en": "Arteries and nerves of the root of the neck, anterior view" },
+          "sistem": ["arter", "sinir"],
           "sahne": "bolge/boyun/damar-sinir",
           "yon": "on",
           "taraf": "sag",
@@ -396,6 +694,7 @@
         {
           "id": "bas-arterleri-yan",
           "ad": { "tr": "Baş arterleri, yandan", "en": "Arteries of the head, lateral view" },
+          "sistem": ["arter"],
           "sahne": "bolge/bas/damar-sinir",
           "yon": "sag",
           "taraf": "sag",
@@ -407,6 +706,7 @@
         {
           "id": "beyin-arterleri-alt",
           "ad": { "tr": "Beyin arterleri, alttan", "en": "Arteries of the brain, inferior view" },
+          "sistem": ["arter"],
           "sahne": "bolge/bas/damar-sinir",
           "yon": "alt",
           "ekle": ["arteria_vertebralis", "arteria_inferior_posterior_cerebelli"],
@@ -418,6 +718,7 @@
         {
           "id": "bas-venleri-yan",
           "ad": { "tr": "Baş venleri ve dural sinüsler, yandan", "en": "Veins and dural venous sinuses of the head, lateral view" },
+          "sistem": ["ven"],
           "sahne": "bolge/bas/damar-sinir",
           "yon": "sag",
           "taraf": "sag",
@@ -429,6 +730,7 @@
         {
           "id": "bas-sinirleri-yan",
           "ad": { "tr": "Baş sinirleri, yandan", "en": "Nerves of the head, lateral view" },
+          "sistem": ["sinir"],
           "sahne": "bolge/bas/damar-sinir",
           "yon": "sag",
           "taraf": "sag",
@@ -440,6 +742,7 @@
         {
           "id": "govde-arterleri-on",
           "ad": { "tr": "Gövde arterleri, önden", "en": "Arteries of the trunk, anterior view" },
+          "sistem": ["arter"],
           "sahne": "bolge/govde/damar-sinir",
           "yon": "on",
           "ekle": ["carotis_communis", "arteria_subclavia"],
@@ -451,6 +754,7 @@
         {
           "id": "govde-venleri-on",
           "ad": { "tr": "Gövde venleri, önden", "en": "Veins of the trunk, anterior view" },
+          "sistem": ["ven"],
           "sahne": "bolge/govde/damar-sinir",
           "yon": "on",
           "ekle": ["vena_jugularis_interna", "vena_subclavia"],
@@ -462,6 +766,7 @@
         {
           "id": "govde-sinirleri-on",
           "ad": { "tr": "Gövde sinirleri, önden", "en": "Nerves of the trunk, anterior view" },
+          "sistem": ["sinir"],
           "sahne": "bolge/govde/damar-sinir",
           "yon": "on",
           "ekle": ["nervus_vagus"],
@@ -473,6 +778,7 @@
         {
           "id": "kalp-damarlari-on",
           "ad": { "tr": "Kalp damarları, önden", "en": "Vessels of the heart, anterior view" },
+          "sistem": ["arter", "ven"],
           "sahne": "bolge/govde/damar-sinir",
           "yon": "on",
           "yalniz": ["atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_superior", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_coronaria_sinistra", "arteria_interventricularis_anterior", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
@@ -483,6 +789,7 @@
         {
           "id": "kalp-damarlari-arka",
           "ad": { "tr": "Kalp damarları, arkadan", "en": "Vessels of the heart, posterior view" },
+          "sistem": ["arter", "ven"],
           "sahne": "bolge/govde/damar-sinir",
           "yon": "arka",
           "yalniz": ["atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_superior", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_coronaria_sinistra", "arteria_interventricularis_anterior", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
@@ -493,6 +800,7 @@
         {
           "id": "kalp-damarlari-alt",
           "ad": { "tr": "Kalp damarları, alttan", "en": "Vessels of the heart, inferior view" },
+          "sistem": ["arter", "ven"],
           "sahne": "bolge/govde/damar-sinir",
           "yon": "alt",
           "yalniz": ["atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "truncus_pulmonalis", "vena_cava_superior", "vena_cava_inferior", "arteria_coronaria_dextra", "ramus_inferolateralis_dexter_arteriae_coronariae_dextrae", "arteria_coronaria_sinistra", "arteria_interventricularis_anterior", "arteria_circumflexa_cordis", "sinus_coronarius", "vena_magna_cordis", "vena_inferior_ventriculi_sinistri", "vena_media_cordis"],
@@ -503,6 +811,7 @@
         {
           "id": "akciger-damarlari-arka",
           "ad": { "tr": "Akciğer damarları, arkadan", "en": "Pulmonary vessels, posterior view" },
+          "sistem": ["arter", "ven"],
           "sahne": "bolge/govde/damar-sinir",
           "yon": "arka",
           "yalniz": ["truncus_pulmonalis", "bifurcatio_trunci_pulmonalis", "arteria_pulmonalis_dextra", "arteria_pulmonalis_sinistra", "vena_pulmonalis_dextra_superior", "vena_pulmonalis_dextra_inferior", "vena_pulmonalis_sinistra_superior", "vena_pulmonalis_sinistra_inferior", "atrium_dextrum", "ventriculus_dexter", "atrium_sinistrum", "ventriculus_sinister", "aorta_ascendens", "arcus_aortae", "vena_cava_superior"],
@@ -512,248 +821,13 @@
         {
           "id": "vena-portae-on",
           "ad": { "tr": "Vena portae hepatis ve kolları, önden", "en": "Hepatic portal vein and its tributaries, anterior view" },
+          "sistem": ["ven"],
           "sahne": "bolge/govde/damar-sinir",
           "yon": "on",
           "yalniz": ["vena_portae_hepatis", "vena_mesenterica_superior", "vena_gastroomentalis_dextra", "vena_colica_dextra", "vena_colica_media", "vena_splenica", "vena_gastroomentalis_sinistra", "vena_mesenterica_inferior", "venae_sigmoideae"],
           "yapilar": ["vena_portae_hepatis", "vena_mesenterica_superior", "vena_gastroomentalis_dextra", "vena_colica_dextra", "vena_colica_media", "vena_splenica", "vena_gastroomentalis_sinistra", "vena_mesenterica_inferior", "venae_sigmoideae"],
           "gizli": ["skeleton_thoracis", "ossa_membri_superioris", "cranium"],
           "kadrajDisi": ["columna_vertebralis", "ossa_membri_inferioris"]
-        }
-      ]
-    },
-    {
-      "id": "kemik-isaretleri",
-      "ad": { "tr": "Kemik işaretleri", "en": "Bony landmarks" },
-      "levhalar": [
-        {
-          "id": "humerus-isaretleri-on",
-          "ad": { "tr": "Humerus işaretleri, önden", "en": "Landmarks of the humerus, anterior view" },
-          "tur": "isaret",
-          "sahne": "bolge/ust-ekstremite/kemik/sag",
-          "yon": "on",
-          "yalniz": ["humerus"]
-        },
-        {
-          "id": "humerus-isaretleri-arka",
-          "ad": { "tr": "Humerus işaretleri, arkadan", "en": "Landmarks of the humerus, posterior view" },
-          "tur": "isaret",
-          "sahne": "bolge/ust-ekstremite/kemik/sag",
-          "yon": "arka",
-          "yalniz": ["humerus"]
-        },
-        {
-          "id": "radius-ulna-isaretleri-on",
-          "ad": { "tr": "Radius ve ulna işaretleri, önden", "en": "Landmarks of the radius and ulna, anterior view" },
-          "tur": "isaret",
-          "sahne": "bolge/ust-ekstremite/kemik/sag",
-          "yon": "on",
-          "yalniz": ["radius", "ulna"]
-        },
-        {
-          "id": "radius-ulna-isaretleri-arka",
-          "ad": { "tr": "Radius ve ulna işaretleri, arkadan", "en": "Landmarks of the radius and ulna, posterior view" },
-          "tur": "isaret",
-          "sahne": "bolge/ust-ekstremite/kemik/sag",
-          "yon": "arka",
-          "yalniz": ["radius", "ulna"]
-        },
-        {
-          "id": "scapula-isaretleri-on",
-          "ad": { "tr": "Scapula işaretleri, önden", "en": "Landmarks of the scapula, anterior view" },
-          "tur": "isaret",
-          "sahne": "bolge/ust-ekstremite/kemik/sag",
-          "yon": "on",
-          "yalniz": ["scapula"]
-        },
-        {
-          "id": "scapula-isaretleri-arka",
-          "ad": { "tr": "Scapula işaretleri, arkadan", "en": "Landmarks of the scapula, posterior view" },
-          "tur": "isaret",
-          "sahne": "bolge/ust-ekstremite/kemik/sag",
-          "yon": "arka",
-          "yalniz": ["scapula"]
-        },
-        {
-          "id": "femur-isaretleri-on",
-          "ad": { "tr": "Femur işaretleri, önden", "en": "Landmarks of the femur, anterior view" },
-          "tur": "isaret",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "on",
-          "yalniz": ["femur"]
-        },
-        {
-          "id": "femur-isaretleri-arka",
-          "ad": { "tr": "Femur işaretleri, arkadan", "en": "Landmarks of the femur, posterior view" },
-          "tur": "isaret",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "arka",
-          "yalniz": ["femur"]
-        },
-        {
-          "id": "femur-isaretleri-yan",
-          "ad": { "tr": "Femur işaretleri, yandan", "en": "Landmarks of the femur, lateral view" },
-          "tur": "isaret",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "sag",
-          "yalniz": ["femur"]
-        },
-        {
-          "id": "tibia-fibula-isaretleri-on",
-          "ad": { "tr": "Tibia ve fibula işaretleri, önden", "en": "Landmarks of the tibia and fibula, anterior view" },
-          "tur": "isaret",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "on",
-          "yalniz": ["tibia", "fibula"]
-        },
-        {
-          "id": "tibia-fibula-isaretleri-arka",
-          "ad": { "tr": "Tibia ve fibula işaretleri, arkadan", "en": "Landmarks of the tibia and fibula, posterior view" },
-          "tur": "isaret",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "arka",
-          "yalniz": ["tibia", "fibula"]
-        },
-        {
-          "id": "tibia-fibula-isaretleri-yan",
-          "ad": { "tr": "Tibia ve fibula işaretleri, yandan", "en": "Landmarks of the tibia and fibula, lateral view" },
-          "tur": "isaret",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "sag",
-          "yalniz": ["tibia", "fibula"]
-        },
-        {
-          "id": "os-coxae-isaretleri-yan",
-          "ad": { "tr": "Os coxae işaretleri, yandan", "en": "Landmarks of the hip bone, lateral view" },
-          "tur": "isaret",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "sag",
-          "yalniz": ["os_coxae"]
-        },
-        {
-          "id": "os-coxae-isaretleri-ic",
-          "ad": { "tr": "Os coxae işaretleri, içten", "en": "Landmarks of the hip bone, medial view" },
-          "tur": "isaret",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "sol",
-          "yalniz": ["os_coxae"]
-        }
-      ]
-    },
-    {
-      "id": "kas-yapisma-yerleri",
-      "ad": { "tr": "Kas yapışma yerleri", "en": "Muscle attachments" },
-      "levhalar": [
-        {
-          "id": "humerus-yapisma-on",
-          "ad": { "tr": "Humerus kas yapışma yerleri, önden", "en": "Muscle attachments of the humerus, anterior view" },
-          "tur": "yapisma",
-          "sahne": "bolge/ust-ekstremite/kemik/sag",
-          "yon": "on",
-          "yalniz": ["humerus"]
-        },
-        {
-          "id": "humerus-yapisma-arka",
-          "ad": { "tr": "Humerus kas yapışma yerleri, arkadan", "en": "Muscle attachments of the humerus, posterior view" },
-          "tur": "yapisma",
-          "sahne": "bolge/ust-ekstremite/kemik/sag",
-          "yon": "arka",
-          "yalniz": ["humerus"]
-        },
-        {
-          "id": "radius-ulna-yapisma-on",
-          "ad": { "tr": "Radius ve ulna kas yapışma yerleri, önden", "en": "Muscle attachments of the radius and ulna, anterior view" },
-          "tur": "yapisma",
-          "sahne": "bolge/ust-ekstremite/kemik/sag",
-          "yon": "on",
-          "yalniz": ["radius", "ulna"]
-        },
-        {
-          "id": "radius-ulna-yapisma-arka",
-          "ad": { "tr": "Radius ve ulna kas yapışma yerleri, arkadan", "en": "Muscle attachments of the radius and ulna, posterior view" },
-          "tur": "yapisma",
-          "sahne": "bolge/ust-ekstremite/kemik/sag",
-          "yon": "arka",
-          "yalniz": ["radius", "ulna"]
-        },
-        {
-          "id": "scapula-yapisma-on",
-          "ad": { "tr": "Scapula kas yapışma yerleri, önden", "en": "Muscle attachments of the scapula, anterior view" },
-          "tur": "yapisma",
-          "sahne": "bolge/ust-ekstremite/kemik/sag",
-          "yon": "on",
-          "yalniz": ["scapula"]
-        },
-        {
-          "id": "scapula-yapisma-arka",
-          "ad": { "tr": "Scapula kas yapışma yerleri, arkadan", "en": "Muscle attachments of the scapula, posterior view" },
-          "tur": "yapisma",
-          "sahne": "bolge/ust-ekstremite/kemik/sag",
-          "yon": "arka",
-          "yalniz": ["scapula"]
-        },
-        {
-          "id": "femur-yapisma-on",
-          "ad": { "tr": "Femur kas yapışma yerleri, önden", "en": "Muscle attachments of the femur, anterior view" },
-          "tur": "yapisma",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "on",
-          "yalniz": ["femur"]
-        },
-        {
-          "id": "femur-yapisma-arka",
-          "ad": { "tr": "Femur kas yapışma yerleri, arkadan", "en": "Muscle attachments of the femur, posterior view" },
-          "tur": "yapisma",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "arka",
-          "yalniz": ["femur"]
-        },
-        {
-          "id": "femur-yapisma-yan",
-          "ad": { "tr": "Femur kas yapışma yerleri, yandan", "en": "Muscle attachments of the femur, lateral view" },
-          "tur": "yapisma",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "sag",
-          "yalniz": ["femur"]
-        },
-        {
-          "id": "tibia-fibula-yapisma-on",
-          "ad": { "tr": "Tibia ve fibula kas yapışma yerleri, önden", "en": "Muscle attachments of the tibia and fibula, anterior view" },
-          "tur": "yapisma",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "on",
-          "yalniz": ["tibia", "fibula"]
-        },
-        {
-          "id": "tibia-fibula-yapisma-arka",
-          "ad": { "tr": "Tibia ve fibula kas yapışma yerleri, arkadan", "en": "Muscle attachments of the tibia and fibula, posterior view" },
-          "tur": "yapisma",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "arka",
-          "yalniz": ["tibia", "fibula"]
-        },
-        {
-          "id": "tibia-fibula-yapisma-yan",
-          "ad": { "tr": "Tibia ve fibula kas yapışma yerleri, yandan", "en": "Muscle attachments of the tibia and fibula, lateral view" },
-          "tur": "yapisma",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "sag",
-          "yalniz": ["tibia", "fibula"]
-        },
-        {
-          "id": "os-coxae-yapisma-yan",
-          "ad": { "tr": "Os coxae kas yapışma yerleri, yandan", "en": "Muscle attachments of the hip bone, lateral view" },
-          "tur": "yapisma",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "sag",
-          "yalniz": ["os_coxae"]
-        },
-        {
-          "id": "os-coxae-yapisma-ic",
-          "ad": { "tr": "Os coxae kas yapışma yerleri, içten", "en": "Muscle attachments of the hip bone, medial view" },
-          "tur": "yapisma",
-          "sahne": "bolge/alt-ekstremite/kemik/sag",
-          "yon": "sol",
-          "yalniz": ["os_coxae"]
         }
       ]
     }

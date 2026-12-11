@@ -86,6 +86,8 @@ const SIMGELER = /** @type {const} */ ({
   yukari: 'M12 8.3 18 14.3l-1.4 1.4-4.6-4.6-4.6 4.6L6 14.3l6-6Z',
   /** Ekle: artı */
   arti: 'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z',
+  /** Yakınlaştırma: eksi */
+  eksi: 'M5 11h14v2H5v-2Z',
   /** Tam ekran: dört köşe */
   tamEkran: 'M4 4h6v2H6v4H4V4Zm10 0h6v6h-2V6h-4V4ZM4 14h2v4h4v2H4v-6Zm14 0h2v6h-6v-2h4v-4Z',
   /** Quiz yolu: yıldız (açık ünite), kilit, kupa (bölüm sonu), onay (geçilen ünite) */

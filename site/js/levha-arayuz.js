@@ -7,22 +7,27 @@
 // kemiğin üzerine boyanan kas yapışma alanlarıdır (veri: isaretler.json, yapisma.json).
 // Saf mantık levha.js'tedir.
 import * as THREE from 'three';
-import { doldur, el } from './dom.js';
+import { doldur, el, simge } from './dom.js';
+import { hataBagHedefi } from './hata-bildir.js';
 import { modelAtiflari } from './kaynaklar.js';
 import {
-  agKimlikleri, bolgeler, cizgileriKoyulastir, diskDamgala, doluHarita, doluKutu, etiketlenecekler, etiketYerlesimi, gorunurBolge,
-  haritaKes, INCE_TURLER, kimlikHaritasi, kimlikRengi, levhaSorulari, numaraYerlesimi, renkGoruntusu, sinirPikselleri, sinirUzakligi, solukBirlestir,
-  yakinYapi,
+  agKimlikleri, bolgeler, cizgileriKoyulastir, diskDamgala, doluHarita, doluKutu, EN_YAKIN, etiketlenecekler, etiketYerlesimi, gorunenAlan,
+  gorunurBolge, gorusSinirla, gorusYakinlastir, GRUP_SIRASI, haritaKes, INCE_TURLER, kenarYonleri, kimlikHaritasi, kimlikRengi, komsuSira,
+  levhaSorulari, levhaTarafi, numaraYerlesimi, renkGoruntusu, siradakiGizli, sinirPikselleri, sinirUzakligi, solukBirlestir, turGrubu, yakinYapi,
+  YONLER,
 } from './levha.js';
 
 /**
  * @typedef {import('./levha.js').LevhaAdayi} LevhaAdayi
  * @typedef {import('./levha.js').Bolge} Bolge
  * @typedef {import('./levha.js').LevhaSorusu} LevhaSorusu
- * @typedef {'on' | 'arka' | 'sag' | 'sol' | 'ust' | 'alt'} LevhaYonu
+ * @typedef {import('./levha.js').LevhaYonu} LevhaYonu
+ * @typedef {import('./levha.js').Gorus} Gorus
  * @typedef {'isaret' | 'yapisma'} LevhaTuru
- * @typedef {{ id: string, ad: { tr: string, en: string }, sahne: string, yon: LevhaYonu, taraf?: 'sag' | 'sol', ekle?: string[], tur?: LevhaTuru,
- *   yalniz?: string[], katmanlar?: string[], yapilar?: string[], gizli?: string[], kadrajDisi?: string[] }} LevhaTanimi
+ * @typedef {'kemik' | 'kas' | 'arter' | 'ven' | 'sinir'} LevhaSistemi
+ * @typedef {{ id: string, ad: { tr: string, en: string }, sistem: LevhaSistemi[], sahne: string, yon: LevhaYonu, taraf?: 'sag' | 'sol', ekle?: string[],
+ *   tur?: LevhaTuru, yalniz?: string[], katmanlar?: string[], yapilar?: string[], gizli?: string[], kadrajDisi?: string[] }} LevhaTanimi
+ *   sistem: katalogda listelendiği sistemler (ilki asıl sistemi; 337);
  *   taraf: çift yapıların yalnız bu yanı çizilir (taraf seçilemeyen bölgenin sahnesinde; öbürlerinde taraf sahnenin adresindedir);
  *   ekle: sahnenin bölgesi dışından levhaya eklenen yapılar (baş ve gövde levhalarında boyun yapıları); yalniz verilmişse orada da yazılır;
  *   tur: yoksa yapı levhası; isaret: kemik işaretleri, yapisma: kas yapışma alanları sorulur; yalniz: yalnız bu
@@ -31,7 +36,7 @@ import {
  *   levhada çizilmeyen yapılar; kadrajDisi: çizilen ama levhanın çerçevesini belirlemeyen yapılar (kenarda kesilirler)
  * @typedef {{ id: string, ad: { tr: string, en: string }, levhalar: LevhaTanimi[] }} LevhaBolumu
  * @typedef {{ surum: number, haklar: string, bolumler: LevhaBolumu[] }} LevhaDosyasi
- * @typedef {'kesfet' | 'bul' | 'adlandir'} LevhaKipi
+ * @typedef {'kesfet' | 'gizli' | 'bul' | 'adlandir'} LevhaKipi
  * @typedef {{ levha?: string | null, kip?: LevhaKipi }} Hedef
  * @typedef {'origo' | 'insersiyo'} OgeTuru
  * @typedef {{ ad: string, dil: string, kart: string | null, tur?: OgeTuru, renk?: number, ortuAglari?: any[],
@@ -47,8 +52,9 @@ import {
  *   ogeler: işaret ve yapışma levhasında yapıların yerine sorulan öğeler (yapılar o zaman etiketlenmez)
  * @typedef {(anahtar: string, d?: Record<string, string | number>) => string} Ceviri
  * @typedef {{ kimlik: number, ad: string, dil: string, kart: string | null, tur: OgeTuru | null, nokta: [number, number] | null,
- *   istenen: boolean, bolge: Bolge | null, gorunur: boolean, ince: boolean }} LevhaYapisi
+ *   istenen: boolean, bolge: Bolge | null, gorunur: boolean, ince: boolean, grup: string | null }} LevhaYapisi
  *   kimlik: levha içi kimlik (sırası + 1); tur: yapışma alanının türü; nokta: işaretin levhadaki yeri (piksel);
+ *   grup: listedeki tür başlığı (turGrubu; işaret ve yapışma öğelerinde null);
  *   ince: damar ya da sinir (INCE_TURLER): görünürlük eşiği ayrıdır, yanına dokunmak da onu seçer;
  *   istenen: levhanın yapı listesinde (liste yoksa hepsi); gorunur: istenen ve etiketlenecek, sorulacak kadar
  *   görünüyor. Öbür yapılar dokununca adlarıyla tanınır.
@@ -58,7 +64,9 @@ import {
  * @typedef {{ kimlik: number, konum: number[], normal: number[], zemin: Set<number> }} LevhaNoktasi
  * @typedef {{ x: number, y: number, gorunur: boolean }} NoktaYeri
  * @typedef {{ levha: LevhaTanimi, en: number, boy: number, harita: Uint16Array, uzaklik: Uint16Array,
- *   taban: HTMLCanvasElement, yapilar: LevhaYapisi[], gorunenler: LevhaYapisi[] }} Cizim
+ *   taban: HTMLCanvasElement, goruntu: Uint8ClampedArray, yapilar: LevhaYapisi[], gorunenler: LevhaYapisi[] }} Cizim
+ *   goruntu: tabanın pikselleri (seçili yapı öbürleri soluklaşınca bunlardan kesilir); gorunenler: listenin,
+ *   numaraların ve gezinmenin sırası (birkaç türlü levhada türlere göre, sonra yukarıdan aşağı)
  */
 
 /** Levha ağlarının çizildiği katman: sahnedeki öbür çizimler (seçim örtüsü, işaretler) levhaya girmez. */
@@ -105,21 +113,12 @@ const SOLUK_ORTUCULUK = 0.35;
 const INCE_ORANI = 1 / 700;
 /** Boşluğa dokununca bu kadar (CSS pikseli) yakındaki ince yapı seçilir. */
 const DOKUNMA_PAYI = 10;
-
-/**
- * Bakış yönleri: hedeften kameraya doğru yön ve levhanın yukarısı. glTF ekseninde +Y yukarı,
- * +Z hastanın önü, −X hastanın sağıdır. Önden bakışta hastanın sağı levhanın solunda kalır;
- * üstten bakışta levhanın yukarısı hastanın önüdür (ayak sırtında parmaklar yukarıda).
- * @type {Readonly<Record<LevhaYonu, { bakis: [number, number, number], ust: [number, number, number] }>>}
- */
-const YONLER = Object.freeze({
-  on: { bakis: [0, 0, 1], ust: [0, 1, 0] },
-  arka: { bakis: [0, 0, -1], ust: [0, 1, 0] },
-  sag: { bakis: [-1, 0, 0], ust: [0, 1, 0] },
-  sol: { bakis: [1, 0, 0], ust: [0, 1, 0] },
-  ust: { bakis: [0, 1, 0], ust: [0, 0, 1] },
-  alt: { bakis: [0, -1, 0], ust: [0, 0, 1] },
-});
+/** Keşfet'te bir yapı seçilince öbürleri bu örtücülükle soluk çizilir (EasyAnat'taki gibi; 337). */
+const SECIM_SOLUKLUGU = 0.3;
+/** Yakınlaştırma düğmelerinin bir basışı. */
+const YAKIN_ADIMI = 1.5;
+/** Katalogdaki sistemlerin sırası (EasyAnat'taki gibi sistem, sonra bölge; 337). @type {readonly LevhaSistemi[]} */
+const SISTEM_SIRASI = Object.freeze(['kemik', 'kas', 'arter', 'ven', 'sinir']);
 
 /** Vurgu renkleri, 3B görünümdekilerle aynı (gorunum.js). @type {Readonly<Record<string, [number, number, number]>>} */
 const VURGU = Object.freeze({
@@ -492,8 +491,13 @@ function cizimKur(levha, ham, yapilar, noktalar) {
   taban.height = boy;
   /** @type {CanvasRenderingContext2D} */ (taban.getContext('2d')).putImageData(new ImageData(goruntu, en, boy), 0, 0);
   const capa = (/** @type {LevhaYapisi} */ y) => /** @type {Bolge} */ (y.bolge).capa;
-  const gorunenler = yapilar.filter((y) => y.gorunur).sort((a, b) => capa(a)[1] - capa(b)[1] || capa(a)[0] - capa(b)[0]);
-  return { levha, en, boy, harita, uzaklik, taban, yapilar, gorunenler };
+  // Birkaç türü birlikte gösteren levhada (arter ve sinir) liste türlere göre başlıklanır: sıra
+  // önce türe, sonra yukarıdan aşağı yere göredir; numaralar da bu sırayı izler.
+  const gorunur = yapilar.filter((y) => y.gorunur);
+  const grupSirasi = (/** @type {LevhaYapisi} */ y) => GRUP_SIRASI.indexOf(y.grup ?? 'diger');
+  const karisik = new Set(gorunur.map((y) => y.grup ?? 'diger')).size > 1;
+  const gorunenler = gorunur.sort((a, b) => (karisik ? grupSirasi(a) - grupSirasi(b) : 0) || capa(a)[1] - capa(b)[1] || capa(a)[0] - capa(b)[0]);
+  return { levha, en, boy, harita, uzaklik, taban, goruntu, yapilar, gorunenler };
 }
 
 /**
@@ -504,12 +508,19 @@ function cizimKur(levha, ham, yapilar, noktalar) {
  *   ad: (yapi: string) => { metin: string, dil: string } | null,
  *   kartAdresi: (yapi: string) => string,
  *   depoOku: (anahtar: string, varsayilan: any) => any, depoYaz: (anahtar: string, deger: any) => void,
- *   adresDegisti: (h: { levha: string, kip: LevhaKipi }) => void }} g
+ *   adresDegisti: (h: { levha: string, kip: LevhaKipi }) => void,
+ *   hata?: { metin: string, ipucu: string, adres: (c: { ad: string, oge: string | null }) => string | null } }} g
+ *   hata: "Hata bildir" bağlantısı
+ *   (metni, ipucu ve o anki çizim ile seçili öğeye göre adresi; hata-bildir.js)
  */
 export function levhaEkraniKur(g) {
   const { kap, m, dosya } = g;
   const levhalar = dosya.bolumler.flatMap((b) => b.levhalar);
   const dilde = (/** @type {{ tr: string, en: string }} */ x) => x[g.dil] ?? x.tr;
+  /** Katalogdaki sistemler: sabit sırayla, yalnız çizimi olanlar. */
+  const sistemler = SISTEM_SIRASI.filter((s) => levhalar.some((l) => l.sistem?.includes(s)));
+  const dar = window.matchMedia('(max-width: 759px)');
+  const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let levha = levhalar[0];
   /** @type {LevhaKipi} */
@@ -522,21 +533,40 @@ export function levhaEkraniKur(g) {
   let secili = null;
   /** @type {number | null} */
   let uzerinde = null;
-  /** Adlar levhada gösterilsin mi; null: çerçeve genişliğine göre (geniş ekranda açık). @type {boolean | null} */
-  let etiketlerAcik = null;
+  /** Keşfet'te adlar gösterilsin mi; telefonda da ilk açılışta açıktır (337). */
+  let etiketlerAcik = true;
+  /** Gizli adlar kipinde adı açılan yapılar, açılma sırası (geri almak için) ve halkayla gösterilen yapı. */
+  let acilan = /** @type {Set<number>} */ (new Set());
+  /** @type {number[]} */
+  let acilmaSirasi = [];
+  /** @type {number | null} */
+  let ok = null;
   /** @type {LevhaSorusu[]} */
   let sorular = [];
   let soruNo = 0;
   let dogruSayisi = 0;
   /** Verilen yanıt: dokunulan ya da seçilen yapının kimliği; 0 geçildi; null yanıt yok. @type {number | null} */
   let yanit = null;
-  /** Son yerleşimde görüntünün çerçevedeki yeri ve ölçeği (CSS pikseli). */
-  let yer = { sol: 0, olcek: 1 };
+  /** Yakınlık ve görünen alanın ortası (çizim pikseli); her çizimde bütün çizimle başlar. @type {Gorus} */
+  let gorus = { z: 1, x: 0, y: 0 };
+  /**
+   * Son yerleşim: görüntünün çerçevedeki yeri ve boyu (CSS pikseli), görünen alan (çizim pikseli) ve
+   * bir çizim pikselinin CSS pikseli karşılığı.
+   */
+  let yer = { sol: 0, en: 1, boy: 1, ox: 1, oy: 1, alan: { x: 0, y: 0, en: 1, boy: 1 } };
+  /** Son yerleşimde liste numaralı mıydı (dar çerçeve); değişince yan sütun yeniden çizilir. */
+  let sonNumarali = false;
+  /** Katalogda açık sistem (levhanın asıl sistemi; düğmeyle başkası seçilebilir). @type {LevhaSistemi | null} */
+  let katalogSistemi = null;
 
   const tuval = /** @type {HTMLCanvasElement} */ (el('canvas', { sinif: 'levhaTuval' }));
   const ortu = /** @type {HTMLCanvasElement} */ (document.createElement('canvas'));
   /** @type {ImageData | null} */
   let ortuVerisi = null;
+  /** Seçili yapının çizimden kesilmiş görüntüsü: öbürleri soluklaşınca üstüne tam renkle konur. */
+  const kesik = /** @type {HTMLCanvasElement} */ (document.createElement('canvas'));
+  /** @type {number | null} */
+  let kesikKimligi = null;
   const svgAdi = 'http://www.w3.org/2000/svg';
   const cizgiler = document.createElementNS(svgAdi, 'svg');
   cizgiler.classList.add('levhaCizgiler');
@@ -544,21 +574,42 @@ export function levhaEkraniKur(g) {
   const etiketler = el('div', { sinif: 'levhaEtiketler' });
   const balon = el('div', { sinif: 'levhaBalon', hidden: true });
   const cerceve = el('div', { sinif: 'levhaCerceve' }, tuval, cizgiler, etiketler, balon);
+  // Kenarların yönleri (EasyAnat'taki gibi; 337): üst şeridin ortasında yukarısı, alt şeritte
+  // görüntünün iki köşesinin altında solu ve sağı.
+  const yonUst = el('span', { sinif: 'levhaYon' });
+  const yonSol = el('span', { sinif: 'levhaYon sol' });
+  const yonSag = el('span', { sinif: 'levhaYon sag' });
+  /** @param {Parameters<typeof simge>[0]} ad simge @param {string} baslik @param {() => void} tikla */
+  const yuvarlak = (ad, baslik, tikla) => /** @type {HTMLButtonElement} */ (el('button', {
+    type: 'button', sinif: 'levhaYakinDugme', title: baslik, 'aria-label': baslik, onclick: tikla,
+  }, simge(ad)));
+  const uzakDugmesi = yuvarlak('eksi', m('uzaklastir'), () => yakinlik(1 / YAKIN_ADIMI));
+  const yakinDugmesi = yuvarlak('arti', m('yakinlastir'), () => yakinlik(YAKIN_ADIMI));
+  const sifirDugmesi = yuvarlak('on', m('gorusSifirla'), () => {
+    gorus = { z: 1, x: 0, y: 0 };
+    planla();
+  });
+  const ustSerit = el('div', { sinif: 'levhaSerit ust' }, el('span'), yonUst,
+    el('div', { sinif: 'levhaYakin', role: 'group', 'aria-label': m('yakinlik') }, uzakDugmesi, yakinDugmesi, sifirDugmesi));
+  const altSerit = el('div', { sinif: 'levhaSerit alt' }, yonSol, yonSag);
   const yan = el('div', { sinif: 'levhaYan' });
   const durum = el('div', { sinif: 'levhaDurum', role: 'status' });
   const lejant = el('ul', { sinif: 'levhaLejant', hidden: true });
-  const govde = el('div', { sinif: 'levhaGovde', hidden: true }, cerceve, lejant);
-  // EasyAnat'taki üç sütun (313): solda katalog (bölümler ve levhalar), ortada başlık ve
-  // çerçeveli levha, sağda kipler ve yapılar. Dar düzende alt alta gelir.
+  const govde = el('div', { sinif: 'levhaGovde', hidden: true }, ustSerit, cerceve, altSerit, lejant);
+  // EasyAnat'taki üç sütun (313): solda katalog (sistemler, bölgeler ve çizimler), ortada başlık ve
+  // çerçeveli çizim, sağda kipler ve yapılar. Dar düzende alt alta gelir; kaynak yazısı en alta iner.
   const katalog = el('aside', { sinif: 'levhaKatalog' });
   const bas = el('header', { sinif: 'levhaBas' });
   const kaynak = el('footer', { sinif: 'levhaKaynak soluk kucuk' });
-  const orta = el('div', { sinif: 'levhaOrta' }, bas, el('div', { sinif: 'levhaSahne' }, durum, govde), kaynak);
+  const hataBag = g.hata
+    ? /** @type {HTMLAnchorElement} */ (el('a', { sinif: 'levhaHata', title: g.hata.ipucu }, simge('hata'), el('span', {}, g.hata.metin)))
+    : null;
+  const altSatir = el('div', { sinif: 'levhaAltSatir' }, hataBag);
+  const sahneKutu = el('div', { sinif: 'levhaSahne' }, durum, govde);
+  const orta = el('div', { sinif: 'levhaOrta' }, bas, sahneKutu, altSatir, kaynak);
   const kipKabi = el('div', { sinif: 'levhaKipler', role: 'group', 'aria-label': m('kip') });
   const sag = el('aside', { sinif: 'levhaSag' }, kipKabi, yan);
   const makale = el('article', { sinif: 'levhaIc' }, katalog, orta, sag);
-  /** Katalogda açık bölüm (levhanın bölümü; düğmeyle başkası seçilebilir). @type {LevhaBolumu | null} */
-  let katalogBolumu = null;
   /** Levhanın adı iki parça: konu ve bakış ("Üst ekstremite kemikleri" / "önden"). @param {LevhaTanimi} l */
   const adParcalari = (l) => {
     const ad = dilde(l.ad);
@@ -603,6 +654,10 @@ export function levhaEkraniKur(g) {
   const enIyiAnahtari = () => `levhaQuiz:${levha.id}:${kip}`;
   /** @param {number} kimlik */
   const yapi = (kimlik) => (cizim && kimlik > 0 ? cizim.yapilar[kimlik - 1] ?? null : null);
+  /** Gizli adlar kipinin sırası: listedeki sıra. */
+  const gizliSira = () => (cizim ? cizim.gorunenler.map((y) => y.kimlik) : []);
+  /** Çizimde vurgulanan ana yapı: Keşfet'te seçili, Gizli adlar'da halkayla gösterilen. */
+  const vurgulu = () => (kip === 'kesfet' ? secili : kip === 'gizli' ? ok : null);
 
   // ---------------------------------------------------------------------------------------
   // Hazırlık: sahne, modeller, çizim
@@ -615,6 +670,8 @@ export function levhaEkraniKur(g) {
     secili = null;
     uzerinde = null;
     ortuVerisi = null;
+    kesikKimligi = null;
+    gorus = { z: 1, x: 0, y: 0 };
     govde.hidden = true;
     doldur(kaynak);
     doldur(lejant);
@@ -652,7 +709,7 @@ export function levhaEkraniKur(g) {
             const zemin = new Set(o.nokta.zemin.map((ad) => agKimligi.get(ad) ?? 0).filter((k) => k > 0));
             noktalar.push({ kimlik: i + 1, konum: o.nokta.konum, normal: o.nokta.normal, zemin });
           }
-          return { kimlik: i + 1, ad: o.ad, dil: o.dil, kart: o.kart, tur: o.tur ?? null, nokta: null, istenen: true, bolge: null, gorunur: false, ince: false };
+          return { kimlik: i + 1, ad: o.ad, dil: o.dil, kart: o.kart, tur: o.tur ?? null, nokta: null, istenen: true, bolge: null, gorunur: false, ince: false, grup: null };
         });
       } else {
         // Bütün adaylar dokununca tanınır; levhanın listesi yalnız etiketlenenleri ve sorulanları sınırlar.
@@ -665,7 +722,7 @@ export function levhaEkraniKur(g) {
           const ad = g.ad(a.kimlik);
           return {
             kimlik: i + 1, ad: ad?.metin ?? a.kimlik, dil: ad?.dil ?? 'la', kart: g.kartAdresi(a.kimlik), tur: null, nokta: null,
-            istenen: !liste || liste.has(a.kimlik), bolge: null, gorunur: false, ince: INCE_TURLER.has(a.tur),
+            istenen: !liste || liste.has(a.kimlik), bolge: null, gorunur: false, ince: INCE_TURLER.has(a.tur), grup: turGrubu(a.tur),
           };
         });
       }
@@ -677,7 +734,8 @@ export function levhaEkraniKur(g) {
       lejantCiz();
       durumYaz(null);
       govde.hidden = false;
-      if (kip !== 'kesfet') turHazirla();
+      if (kip === 'bul' || kip === 'adlandir') turHazirla();
+      if (kip === 'gizli') gizliHazirla();
       ciz();
     } catch (hata) {
       if (b !== belirtec) return;
@@ -694,9 +752,10 @@ export function levhaEkraniKur(g) {
   function vurgular() {
     /** @type {Map<number, [number, number, number]>} */
     const v = new Map();
-    if (kip === 'kesfet') {
-      if (uzerinde !== null && uzerinde !== secili) v.set(uzerinde, VURGU.uzerinde);
-      if (secili !== null) v.set(secili, VURGU.secili);
+    if (kip === 'kesfet' || kip === 'gizli') {
+      const ana = vurgulu();
+      if (uzerinde !== null && uzerinde !== ana) v.set(uzerinde, VURGU.uzerinde);
+      if (ana !== null) v.set(ana, VURGU.secili);
       return v;
     }
     const s = sorular[soruNo];
@@ -741,54 +800,119 @@ export function levhaEkraniKur(g) {
     /** @type {CanvasRenderingContext2D} */ (ortu.getContext('2d')).putImageData(ortuVerisi, 0, 0);
   }
 
+  /**
+   * Seçili yapının pikselleri çizimden kesilir (yalnız kutusu taranır). Öbürleri soluk çizilince bu
+   * kesik tam renkle üstüne konur.
+   * @param {number} kimlik
+   */
+  function kesikKur(kimlik) {
+    if (!cizim || kesikKimligi === kimlik) return;
+    kesikKimligi = kimlik;
+    const { en, boy, harita, goruntu } = cizim;
+    if (kesik.width !== en || kesik.height !== boy) {
+      kesik.width = en;
+      kesik.height = boy;
+    }
+    const c = /** @type {CanvasRenderingContext2D} */ (kesik.getContext('2d'));
+    c.clearRect(0, 0, en, boy);
+    const k = yapi(kimlik)?.bolge?.kutu;
+    if (!k) return;
+    const ke = k[2] - k[0] + 1;
+    const kb = k[3] - k[1] + 1;
+    const veri = new ImageData(ke, kb);
+    for (let py = k[1]; py <= k[3]; py++) {
+      for (let px = k[0]; px <= k[2]; px++) {
+        const i = py * en + px;
+        if (harita[i] !== kimlik) continue;
+        const s = i * 4;
+        const j = ((py - k[1]) * ke + (px - k[0])) * 4;
+        veri.data[j] = goruntu[s];
+        veri.data[j + 1] = goruntu[s + 1];
+        veri.data[j + 2] = goruntu[s + 2];
+        veri.data[j + 3] = goruntu[s + 3];
+      }
+    }
+    c.putImageData(veri, k[0], k[1]);
+  }
+
   function tuvalCiz() {
     if (!cizim) return;
     const c = /** @type {CanvasRenderingContext2D} */ (tuval.getContext('2d'));
+    const { alan } = yer;
     c.clearRect(0, 0, tuval.width, tuval.height);
     c.imageSmoothingEnabled = true;
     c.imageSmoothingQuality = 'high';
-    c.drawImage(cizim.taban, 0, 0, tuval.width, tuval.height);
+    // Keşfet'te seçilince öbür yapılar soluklaşır (yapı levhasında; işaret ve yapışma levhasında
+    // tek kemik çizildiği için soluklaşmaz).
+    const soluk = kip === 'kesfet' && secili !== null && !levha.tur;
+    c.globalAlpha = soluk ? SECIM_SOLUKLUGU : 1;
+    c.drawImage(cizim.taban, alan.x, alan.y, alan.en, alan.boy, 0, 0, tuval.width, tuval.height);
+    c.globalAlpha = 1;
+    if (soluk && secili !== null) {
+      kesikKur(secili);
+      c.drawImage(kesik, alan.x, alan.y, alan.en, alan.boy, 0, 0, tuval.width, tuval.height);
+    }
     ortuKur();
-    c.drawImage(ortu, 0, 0, tuval.width, tuval.height);
+    c.drawImage(ortu, alan.x, alan.y, alan.en, alan.boy, 0, 0, tuval.width, tuval.height);
   }
 
-  /** Adlar levhada gösteriliyor mu (Keşfet kipinde). */
-  const adlarAcik = () => kip === 'kesfet' && (etiketlerAcik ?? cerceve.clientWidth >= GENIS_CERCEVE);
+  /** Adlar levhada gösteriliyor mu: Keşfet'te Adlar düğmesine göre, Gizli adlar'da her zaman (bulanık). */
+  const adlarAcik = () => kip === 'gizli' || (kip === 'kesfet' && etiketlerAcik);
 
   /** Görüntüyü çerçeveye yerleştirir; adları ya da numaraları ve çizgilerini yazar. */
   function yerlestir() {
     if (!cizim) return;
+    const c = cizim;
     const alanEn = Math.max(160, cerceve.clientWidth);
     const acik = adlarAcik();
     const yanda = acik && alanEn >= GENIS_CERCEVE;
     const yanPay = yanda ? Math.min(250, Math.max(150, Math.round(alanEn * 0.24))) : 0;
-    const enYuksek = Math.max(340, window.innerHeight - 260);
-    const olcek = Math.min((alanEn - 2 * yanPay) / cizim.en, enYuksek / cizim.boy);
-    const gEn = Math.max(1, Math.round(cizim.en * olcek));
-    const gBoy = Math.max(1, Math.round(cizim.boy * olcek));
+    const enYuksek = Math.max(320, window.innerHeight - 300);
+    const sigdir = Math.min((alanEn - 2 * yanPay) / c.en, enYuksek / c.boy);
+    const gEn = Math.max(1, Math.round(c.en * sigdir));
+    const gBoy = Math.max(1, Math.round(c.boy * sigdir));
     const sol = Math.round((alanEn - gEn) / 2);
-    yer = { sol, olcek };
+    gorus = gorusSinirla(gorus, c.en, c.boy);
+    const alan = gorunenAlan(gorus, c.en, c.boy);
+    const ox = gEn / alan.en;
+    const oy = gBoy / alan.boy;
+    yer = { sol, en: gEn, boy: gBoy, ox, oy, alan };
     cerceve.style.height = `${gBoy}px`;
     tuval.style.left = `${sol}px`;
     tuval.style.width = `${gEn}px`;
     tuval.style.height = `${gBoy}px`;
+    // Yakınken tek parmak çizimi kaydırır; bütün çizimde sayfa kayar, iki parmak yine yakınlaştırır.
+    tuval.style.touchAction = gorus.z > 1 ? 'none' : 'pan-y';
+    tuval.classList.toggle('yakin', gorus.z > 1);
+    // Keşfet'te seçim varken öbür adlar da soluklaşır.
+    cerceve.classList.toggle('secimli', kip === 'kesfet' && secili !== null);
+    uzakDugmesi.disabled = gorus.z <= 1;
+    sifirDugmesi.disabled = gorus.z <= 1;
+    yakinDugmesi.disabled = gorus.z >= EN_YAKIN;
     const oran = Math.min(window.devicePixelRatio || 1, 2);
-    const tEn = Math.max(1, Math.round(Math.min(gEn * oran, cizim.en * 1.5)));
-    const tBoy = Math.max(1, Math.round(Math.min(gBoy * oran, cizim.boy * 1.5)));
+    const tEn = Math.max(1, Math.round(gEn * oran));
+    const tBoy = Math.max(1, Math.round(gBoy * oran));
     if (tuval.width !== tEn || tuval.height !== tBoy) {
       tuval.width = tEn;
       tuval.height = tBoy;
     }
     tuvalCiz();
+    yonSol.style.left = `${sol}px`;
+    yonSag.style.right = `${Math.max(0, alanEn - sol - gEn)}px`;
     cizgiler.setAttribute('width', String(alanEn));
     cizgiler.setAttribute('height', String(gBoy));
     cizgiler.setAttribute('viewBox', `0 0 ${alanEn} ${gBoy}`);
     cizgiler.replaceChildren();
     doldur(etiketler);
-    const capa = (/** @type {LevhaYapisi} */ y) => {
-      const c = /** @type {Bolge} */ (y.bolge).capa;
-      return /** @type {[number, number]} */ ([sol + (c[0] + 0.5) * olcek, (c[1] + 0.5) * olcek]);
+    const ana = vurgulu();
+    /** Yapının çapasının çerçevedeki yeri (CSS pikseli). @param {LevhaYapisi} y */
+    const capa = (y) => {
+      const k = /** @type {Bolge} */ (y.bolge).capa;
+      return /** @type {[number, number]} */ ([sol + (k[0] + 0.5 - alan.x) * ox, (k[1] + 0.5 - alan.y) * oy]);
     };
+    /** Çapası görünen alanda mı (yakınken öbürlerinin adı ve çizgisi yazılmaz). @param {[number, number]} p */
+    const icinde = (p) => p[0] >= sol - 1 && p[0] <= sol + gEn + 1 && p[1] >= -1 && p[1] <= gBoy + 1;
+    const gorunenler = c.gorunenler.filter((y) => icinde(capa(y)));
     /** @param {LevhaYapisi} y @param {number} x1 @param {number} y1 @param {number} x2 @param {number} y2 */
     const cizgi = (y, x1, y1, x2, y2) => {
       const ogeler = [];
@@ -808,26 +932,35 @@ export function levhaEkraniKur(g) {
         ogeler.push(n);
       }
       const kume = document.createElementNS(svgAdi, 'g');
-      if (y.kimlik === secili) kume.classList.add('secili');
+      if (y.kimlik === ana) kume.classList.add('secili');
       kume.append(...ogeler);
       cizgiler.append(kume);
     };
-    /** @param {LevhaYapisi} y @param {string} sinif @param {string} stil @param {string | number} metin */
-    const dugme = (y, sinif, stil, metin) => el('button', {
-      type: 'button', sinif: `${sinif}${y.tur ? ` alan ${y.tur}` : ''}${y.kimlik === secili ? ' secili' : ''}`, style: stil, title: tamAd(y), lang: y.dil,
-      onclick: () => sec(y.kimlik === secili ? null : y.kimlik),
-      onpointerenter: () => uzerindeYap(y.kimlik),
-      onpointerleave: () => uzerindeYap(null),
-    }, String(metin));
+    /**
+     * Ad kutusu ya da numara. Gizli adlar kipinde açılmamış adın yazısı bulanıktır; adı ipucunda ve
+     * erişilebilir adında da yazmaz.
+     * @param {LevhaYapisi} y @param {'levhaAd' | 'levhaNumara'} tur @param {string} stil @param {string | number} metin
+     */
+    const etiket = (y, tur, stil, metin) => {
+      const ad = tur === 'levhaAd';
+      const gizliAd = ad && kip === 'gizli' && !acilan.has(y.kimlik);
+      const sinif = [tur, y.tur ? `alan ${y.tur}` : '', y.kimlik === ana ? 'secili' : '', gizliAd ? 'gizli' : ''].filter(Boolean).join(' ');
+      // Adın dili ve yazı tipi içteki yazıdadır: bulanık ad açılınca kutusu aynı boyda kalır.
+      return el('button', {
+        type: 'button', sinif, style: stil, title: gizliAd ? null : tamAd(y),
+        'aria-label': gizliAd ? m('gizliAd') : null,
+        onclick: () => etiketeBas(y.kimlik),
+        onpointerenter: () => uzerindeYap(y.kimlik),
+        onpointerleave: () => uzerindeYap(null),
+      }, el('span', { sinif: ad ? 'levhaAdMetin terim' : 'levhaAdMetin', lang: ad ? y.dil : null, 'aria-hidden': gizliAd ? 'true' : null }, String(metin)));
+    };
 
-    if (kip === 'adlandir' && yanit === null) {
-      // Sorulan yapı küçük olabilir: çapasına halka konur.
-      const s = sorular[soruNo];
-      const y = s ? yapi(s.dogru) : null;
-      if (y?.bolge) {
-        const [ax, ay] = capa(y);
-        etiketler.append(el('span', { sinif: 'levhaHalka', style: `left:${ax.toFixed(1)}px;top:${ay.toFixed(1)}px` }));
-      }
+    // Sorulan ya da halkayla gösterilen yapı küçük olabilir: çapasına halka konur.
+    const halkali = kip === 'adlandir' && yanit === null ? sorular[soruNo]?.dogru ?? null : kip === 'gizli' ? ok : null;
+    const halkaYapisi = halkali !== null ? yapi(halkali) : null;
+    if (halkaYapisi?.bolge) {
+      const [ax, ay] = capa(halkaYapisi);
+      if (icinde([ax, ay])) etiketler.append(el('span', { sinif: 'levhaHalka', style: `left:${ax.toFixed(1)}px;top:${ay.toFixed(1)}px` }));
     }
     if (acik && yanda) {
       // Sütuna sığmayan ad kesilmez, satır satır iner. Adlar önce yerleştirilmeden yazılıp
@@ -835,18 +968,34 @@ export function levhaEkraniKur(g) {
       const sutun = Math.max(40, Math.min(sol - 14, alanEn - sol - gEn - 14));
       /** @type {Map<number, HTMLElement>} */
       const adlar = new Map();
-      for (const y of cizim.gorunenler) {
-        const d = dugme(y, 'levhaAd terim', `max-width:${sutun}px;visibility:hidden`, y.ad);
+      for (const y of gorunenler) {
+        const d = etiket(y, 'levhaAd', `max-width:${sutun}px;visibility:hidden`, y.ad);
         etiketler.append(d);
         adlar.set(y.kimlik, d);
       }
       const ilk = adlar.values().next().value;
-      const satir = ilk ? parseFloat(getComputedStyle(ilk).lineHeight) || 15 : 15;
-      const ogeler = cizim.gorunenler.map((y) => ({
-        kimlik: y.kimlik, capa: capa(y), ek: Math.max(0, (adlar.get(y.kimlik)?.offsetHeight ?? satir) - satir),
+      let tek = 21;
+      if (ilk) {
+        const st = getComputedStyle(ilk);
+        tek = (parseFloat(st.lineHeight) || 15) + (parseFloat(st.paddingTop) || 0) + (parseFloat(st.paddingBottom) || 0)
+          + (parseFloat(st.borderTopWidth) || 0) + (parseFloat(st.borderBottomWidth) || 0);
+      }
+      const ogeler = gorunenler.map((y) => ({
+        kimlik: y.kimlik, capa: capa(y), ek: Math.max(0, (adlar.get(y.kimlik)?.offsetHeight ?? tek) - tek),
       }));
-      const yerler = etiketYerlesimi(ogeler, { orta: sol + gEn / 2, ust: 8, alt: gBoy - 8, aralik: satir + 2 });
-      for (const y of cizim.gorunenler) {
+      // Birkaç satıra inen adın kutusu en uzun satırı kadar daralır (kutu yazıyı sarar).
+      /** @type {Map<number, number>} */
+      const daralt = new Map();
+      for (const o of ogeler) {
+        const d = adlar.get(o.kimlik);
+        const metin = d?.firstElementChild;
+        if (!d || !metin || o.ek < 1) continue;
+        const st = getComputedStyle(d);
+        const pay = (parseFloat(st.paddingLeft) || 0) + (parseFloat(st.paddingRight) || 0) + (parseFloat(st.borderLeftWidth) || 0) + (parseFloat(st.borderRightWidth) || 0);
+        daralt.set(o.kimlik, Math.ceil(metin.getBoundingClientRect().width + pay) + 1);
+      }
+      const yerler = etiketYerlesimi(ogeler, { orta: sol + gEn / 2, ust: tek / 2 + 2, alt: gBoy - tek / 2 - 2, aralik: tek + 3 });
+      for (const y of gorunenler) {
         const d = /** @type {HTMLElement} */ (adlar.get(y.kimlik));
         const p = yerler.get(y.kimlik);
         if (!p) {
@@ -857,25 +1006,27 @@ export function levhaEkraniKur(g) {
         const uc = p.yan === 'sol' ? sol - 6 : sol + gEn + 6;
         cizgi(y, ax, ay, uc, p.y);
         d.classList.add(p.yan);
-        d.style.cssText = p.yan === 'sol'
-          ? `right:${(alanEn - uc + 4).toFixed(1)}px;top:${p.y.toFixed(1)}px;max-width:${sutun}px`
-          : `left:${(uc + 4).toFixed(1)}px;top:${p.y.toFixed(1)}px;max-width:${sutun}px`;
+        const en = daralt.get(y.kimlik);
+        d.style.cssText = (p.yan === 'sol'
+          ? `right:${(alanEn - uc + 2).toFixed(1)}px;top:${p.y.toFixed(1)}px;max-width:${sutun}px`
+          : `left:${(uc + 2).toFixed(1)}px;top:${p.y.toFixed(1)}px;max-width:${sutun}px`) + (en ? `;width:${Math.min(en, sutun)}px` : '');
       }
     } else if (acik) {
       // Sık duran yapıların numaraları üst üste binmesin: çakışanlar itilir, yerinden kayan numaraya
       // çapasından kısa bir çizgi çekilir. Yerleşim levhanın kendi koordinatlarında yapılır.
-      const capalar = cizim.gorunenler.map(capa);
+      // Numara listedeki sıradır; yakınken de değişmez.
+      const capalar = gorunenler.map(capa);
       const yerler = numaraYerlesimi(capalar.map(([x, y]) => [x - sol, y]), { ...NUMARA_BOYU, en: gEn, boy: gBoy })
         .map(([x, y]) => [x + sol, y]);
-      cizim.gorunenler.forEach((y, i) => {
+      gorunenler.forEach((y, i) => {
         const [ax, ay] = capalar[i];
         const [nx, ny] = yerler[i];
         if (Math.hypot(nx - ax, ny - ay) > 3) cizgi(y, ax, ay, nx, ny);
-        etiketler.append(dugme(y, 'levhaNumara', `left:${nx.toFixed(1)}px;top:${ny.toFixed(1)}px`, i + 1));
+        etiketler.append(etiket(y, 'levhaNumara', `left:${nx.toFixed(1)}px;top:${ny.toFixed(1)}px`, c.gorunenler.indexOf(y) + 1));
       });
     }
     // İşaret noktaları her kipte görünür: Bul kipinde dokunulacak yerlerdir. Çizgilerin üstünde kalırlar.
-    for (const y of cizim.gorunenler) {
+    for (const y of gorunenler) {
       if (!y.nokta) continue;
       const [ax, ay] = capa(y);
       const n = document.createElementNS(svgAdi, 'circle');
@@ -883,49 +1034,227 @@ export function levhaEkraniKur(g) {
       n.setAttribute('cy', ay.toFixed(1));
       n.setAttribute('r', '3.6');
       n.classList.add('levhaNokta');
-      if (kip === 'kesfet' && y.kimlik === secili) n.classList.add('secili');
+      if (y.kimlik === ana) n.classList.add('secili');
       cizgiler.append(n);
     }
+    const numarali = acik && !yanda;
+    if (numarali !== sonNumarali) {
+      sonNumarali = numarali;
+      queueMicrotask(yanCiz);
+    }
+  }
+
+  /** Ekrandaki noktanın çizimdeki yeri (çizim pikseli). @param {number} cx @param {number} cy @returns {[number, number]} */
+  function cizimNoktasi(cx, cy) {
+    const r = tuval.getBoundingClientRect();
+    const { alan } = yer;
+    return [alan.x + ((cx - r.left) / Math.max(1, r.width)) * alan.en, alan.y + ((cy - r.top) / Math.max(1, r.height)) * alan.boy];
   }
 
   /** Olayın altındaki yapının levha içi kimliği; etiketli bir yapı yoksa null. @param {MouseEvent} olay */
   function altindaki(olay) {
     if (!cizim) return null;
     const r = tuval.getBoundingClientRect();
-    const x = Math.floor(((olay.clientX - r.left) / r.width) * cizim.en);
-    const y = Math.floor(((olay.clientY - r.top) / r.height) * cizim.boy);
+    const [fx, fy] = cizimNoktasi(olay.clientX, olay.clientY);
+    const x = Math.floor(fx);
+    const y = Math.floor(fy);
     if (x < 0 || y < 0 || x >= cizim.en || y >= cizim.boy) return null;
     const k = cizim.harita[y * cizim.en + x];
     if (k > 0) return k <= cizim.yapilar.length ? k : null;
     // Boşluğa (ya da soluk bağlama) dokunuldu: yakındaki ince yapı (damar, sinir) seçilir.
     const c = cizim;
-    const pay = Math.max(1, Math.round((DOKUNMA_PAYI * c.en) / r.width));
+    const pay = Math.max(1, Math.round((DOKUNMA_PAYI * yer.alan.en) / Math.max(1, r.width)));
     return yakinYapi(c.harita, c.en, c.boy, x, y, pay, (kk) => kk <= c.yapilar.length && c.yapilar[kk - 1].ince);
   }
 
   /** @param {number | null} kimlik */
   function uzerindeYap(kimlik) {
-    if (kip !== 'kesfet' || kimlik === uzerinde) return;
+    if ((kip !== 'kesfet' && kip !== 'gizli') || kimlik === uzerinde) return;
     uzerinde = kimlik;
     tuvalCiz();
   }
 
-  /** @param {number | null} kimlik */
-  function sec(kimlik) {
+  /**
+   * @param {number | null} kimlik
+   * @param {{ goster?: boolean, kaydir?: boolean }} [s] goster: yakınken yapı görünen alanın dışındaysa
+   *   ona gidilir; kaydir: dar düzende sayfa çizimin altındaki seçili kutusuna kayar (dokunuşta)
+   */
+  function sec(kimlik, s = {}) {
     secili = kimlik;
+    if (kimlik !== null && s.goster) gorunurYap(kimlik);
+    yerlestir();
+    yanCiz();
+    if (kimlik !== null && s.kaydir && dar.matches) {
+      yan.querySelector('.levhaSecili')?.scrollIntoView({ block: 'nearest', behavior: azHareket.matches ? 'auto' : 'smooth' });
+    }
+  }
+
+  /** Yakınken yapının çapası görünen alanın dışındaysa görüş ona taşınır. @param {number} kimlik */
+  function gorunurYap(kimlik) {
+    const k = yapi(kimlik)?.bolge?.capa;
+    if (!cizim || !k || gorus.z <= 1) return;
+    const a = gorunenAlan(gorusSinirla(gorus, cizim.en, cizim.boy), cizim.en, cizim.boy);
+    if (k[0] >= a.x && k[0] <= a.x + a.en && k[1] >= a.y && k[1] <= a.y + a.boy) return;
+    gorus = gorusSinirla({ z: gorus.z, x: k[0], y: k[1] }, cizim.en, cizim.boy);
+  }
+
+  /** Keşfet'te listedeki sıraya göre bir sonraki ya da önceki yapı seçilir (ok tuşları, ‹ ›). @param {number} adim */
+  function gez(adim) {
+    if (!cizim) return;
+    const sira = cizim.gorunenler;
+    const i = secili === null ? -1 : sira.findIndex((y) => y.kimlik === secili);
+    const j = komsuSira(sira.length, i, adim);
+    if (j >= 0) sec(sira[j].kimlik, { goster: true });
+  }
+
+  /** Addaki ya da numaradaki düğmeye basıldı. @param {number} kimlik */
+  function etiketeBas(kimlik) {
+    if (kip === 'gizli') ac(kimlik);
+    else sec(kimlik === secili ? null : kimlik, { kaydir: true });
+  }
+
+  // ---------------------------------------------------------------------------------------
+  // Gizli adlar (EasyAnat'taki "Hidden names"; 337)
+  // ---------------------------------------------------------------------------------------
+
+  function gizliHazirla() {
+    acilan = new Set();
+    acilmaSirasi = [];
+    ok = siradakiGizli(gizliSira(), acilan, null, 1);
+  }
+
+  /** Yapının adını açar; halka onun üstündeyse sıradaki açılmamış yapıya geçer. @param {number} kimlik */
+  function ac(kimlik) {
+    if (!cizim || acilan.has(kimlik) || !cizim.gorunenler.some((y) => y.kimlik === kimlik)) return;
+    acilan.add(kimlik);
+    acilmaSirasi.push(kimlik);
+    if (ok === kimlik || ok === null) ok = siradakiGizli(gizliSira(), acilan, kimlik, 1);
+    if (ok !== null) gorunurYap(ok);
     yerlestir();
     yanCiz();
   }
 
+  /** Son açılan adı yeniden gizler; halka ona döner. */
+  function geriAl() {
+    const k = acilmaSirasi.pop();
+    if (k === undefined) return;
+    acilan.delete(k);
+    ok = k;
+    gorunurYap(k);
+    yerlestir();
+    yanCiz();
+  }
+
+  function hepsiniAc() {
+    for (const k of gizliSira()) {
+      if (acilan.has(k)) continue;
+      acilan.add(k);
+      acilmaSirasi.push(k);
+    }
+    ok = null;
+    yerlestir();
+    yanCiz();
+  }
+
+  /** Halkayı sıradaki ya da önceki açılmamış yapıya taşır. @param {number} adim */
+  function okGez(adim) {
+    const k = siradakiGizli(gizliSira(), acilan, ok, adim);
+    if (k === null || k === ok) return;
+    ok = k;
+    gorunurYap(k);
+    yerlestir();
+    yanCiz();
+  }
+
+  // ---------------------------------------------------------------------------------------
+  // Yakınlaştırma ve kaydırma (EasyAnat'taki gibi düğmeler, tekerlek, sürükleme; telefonda iki parmak)
+  // ---------------------------------------------------------------------------------------
+
+  let planli = false;
+  /** Yerleşim bir sonraki karede yenilenir (tekerlek ve sürükleme sık gelir). */
+  function planla() {
+    if (planli) return;
+    planli = true;
+    const yap = () => {
+      if (!planli) return;
+      planli = false;
+      yerlestir();
+    };
+    requestAnimationFrame(yap);
+    setTimeout(yap, 60);
+  }
+
+  /** Düğmeyle yakınlaştırma: görünen alanın ortası yerinde kalır. @param {number} carpan */
+  function yakinlik(carpan) {
+    if (!cizim) return;
+    gorus = gorusYakinlastir(gorus, carpan, [gorus.x, gorus.y], cizim.en, cizim.boy);
+    planla();
+  }
+
+  /** Çizime değen işaretçiler (fare, parmak). @type {Map<number, { x: number, y: number }>} */
+  const degenler = new Map();
+  /** @type {{ x: number, y: number, gorus: Gorus, oynadi: boolean } | null} */
+  let surukleme = null;
+  /** @type {{ uzaklik: number, nokta: [number, number], ekran: [number, number], gorus: Gorus } | null} */
+  let tutam = null;
+  /** Bu ana dek gelen tıklama yok sayılır: sürükleme ya da iki parmakla yakınlaştırma yeni bitti. */
+  let tiklamaSiniri = 0;
+
+  function tutamBaslat() {
+    const [a, b] = [...degenler.values()];
+    const ekran = /** @type {[number, number]} */ ([(a.x + b.x) / 2, (a.y + b.y) / 2]);
+    tutam = { uzaklik: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), nokta: cizimNoktasi(ekran[0], ekran[1]), ekran, gorus: { ...gorus } };
+  }
+
+  tuval.addEventListener('pointerdown', (olay) => {
+    if (!cizim || (olay.pointerType === 'mouse' && olay.button !== 0)) return;
+    degenler.set(olay.pointerId, { x: olay.clientX, y: olay.clientY });
+    if (degenler.size === 1) surukleme = { x: olay.clientX, y: olay.clientY, gorus: { ...gorus }, oynadi: false };
+    else if (degenler.size === 2) {
+      surukleme = null;
+      tutamBaslat();
+    }
+  });
   tuval.addEventListener('pointermove', (olay) => {
-    if (olay.pointerType !== 'mouse' || kip !== 'kesfet') {
+    const p = degenler.get(olay.pointerId);
+    if (p && cizim) {
+      p.x = olay.clientX;
+      p.y = olay.clientY;
+      if (tutam && degenler.size >= 2) {
+        const [a, b] = [...degenler.values()];
+        const uzaklik = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+        const yeni = gorusYakinlastir(tutam.gorus, uzaklik / tutam.uzaklik, tutam.nokta, cizim.en, cizim.boy);
+        // İki parmağın ortası kayınca çizim de onunla kayar.
+        const o = yer.en / (cizim.en / yeni.z);
+        gorus = gorusSinirla({ z: yeni.z, x: yeni.x - ((a.x + b.x) / 2 - tutam.ekran[0]) / o, y: yeni.y - ((a.y + b.y) / 2 - tutam.ekran[1]) / o }, cizim.en, cizim.boy);
+        planla();
+        return;
+      }
+      if (surukleme) {
+        const dx = olay.clientX - surukleme.x;
+        const dy = olay.clientY - surukleme.y;
+        if (!surukleme.oynadi && Math.hypot(dx, dy) < 4) return;
+        surukleme.oynadi = true;
+        if (surukleme.gorus.z > 1) {
+          if (!tuval.hasPointerCapture(olay.pointerId)) tuval.setPointerCapture(olay.pointerId);
+          tuval.classList.add('suruklen');
+          balon.hidden = true;
+          const o = yer.en / (cizim.en / surukleme.gorus.z);
+          gorus = gorusSinirla({ z: surukleme.gorus.z, x: surukleme.gorus.x - dx / o, y: surukleme.gorus.y - dy / o }, cizim.en, cizim.boy);
+          planla();
+          return;
+        }
+      }
+    }
+    // Fareyle üzerine gelinen yapının adı balonda (yalnız Keşfet'te; Gizli adlar'da ad açılmaz).
+    if (olay.pointerType !== 'mouse' || (kip !== 'kesfet' && kip !== 'gizli') || (surukleme?.oynadi && gorus.z > 1)) {
       balon.hidden = true;
       return;
     }
     const k = altindaki(olay);
     uzerindeYap(k);
     const y = k ? yapi(k) : null;
-    if (!y) {
+    if (!y || kip !== 'kesfet') {
       balon.hidden = true;
       return;
     }
@@ -936,47 +1265,136 @@ export function levhaEkraniKur(g) {
     balon.style.top = `${olay.clientY - r.top + 12}px`;
     balon.hidden = false;
   });
+  /** @param {PointerEvent} olay */
+  const birak = (olay) => {
+    if (!degenler.has(olay.pointerId)) return;
+    if (tutam || (surukleme?.oynadi && surukleme.gorus.z > 1)) tiklamaSiniri = performance.now() + 350;
+    degenler.delete(olay.pointerId);
+    tuval.classList.remove('suruklen');
+    if (degenler.size < 2) tutam = null;
+    if (degenler.size === 1) {
+      // İki parmaktan biri kalktı: kalan parmak kaydırmayı sürdürür.
+      const [p] = degenler.values();
+      surukleme = { x: p.x, y: p.y, gorus: { ...gorus }, oynadi: true };
+    } else if (!degenler.size) surukleme = null;
+  };
+  tuval.addEventListener('pointerup', birak);
+  tuval.addEventListener('pointercancel', birak);
   tuval.addEventListener('pointerleave', () => {
     balon.hidden = true;
     uzerindeYap(null);
   });
+  tuval.addEventListener('wheel', (olay) => {
+    if (!cizim) return;
+    const birim = olay.deltaMode === 1 ? 16 : olay.deltaMode === 2 ? 400 : 1;
+    const dy = olay.deltaY * birim;
+    // En uzaktayken aşağı tekerlek sayfayı kaydırır.
+    if (gorus.z <= 1 && dy >= 0) return;
+    olay.preventDefault();
+    gorus = gorusYakinlastir(gorus, Math.exp(-dy * (olay.ctrlKey ? 0.01 : 0.0025)), cizimNoktasi(olay.clientX, olay.clientY), cizim.en, cizim.boy);
+    planla();
+  }, { passive: false });
   tuval.addEventListener('click', (olay) => {
+    if (performance.now() < tiklamaSiniri) return;
     const k = altindaki(olay);
     if (kip === 'kesfet') {
-      sec(k === secili ? null : k);
+      sec(k === secili ? null : k, { kaydir: true });
+      return;
+    }
+    if (kip === 'gizli') {
+      if (k !== null) ac(k);
       return;
     }
     if (kip !== 'bul' || yanit !== null || k === null) return;
     yanitla(k);
   });
+  // Çerçevenin boş yerine (çizimin yanına) tıklamak da seçimi kaldırır (EasyAnat'taki gibi).
+  sahneKutu.addEventListener('click', (olay) => {
+    const h = olay.target;
+    if (!(h instanceof Element) || h === tuval || h.closest('button, a, input, select, label')) return;
+    if (kip === 'kesfet' && secili !== null) sec(null);
+  });
+  // Klavye (ekran açıkken, yazı alanında değilken): ← → yapılar arasında gezer, Esc seçimi kaldırır;
+  // Gizli adlar'da Boşluk adı açar, Geri silme son açılanı kapatır.
+  document.addEventListener('keydown', (olay) => {
+    if (!makale.isConnected || !cizim || olay.defaultPrevented || olay.ctrlKey || olay.metaKey || olay.altKey) return;
+    const hedef = olay.target instanceof Element ? olay.target : null;
+    if (hedef?.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (olay.key === 'Escape') {
+      if (kip === 'kesfet' && secili !== null) {
+        olay.preventDefault();
+        sec(null);
+      }
+      return;
+    }
+    if (olay.key === 'ArrowRight' || olay.key === 'ArrowLeft') {
+      if (kip !== 'kesfet' && kip !== 'gizli') return;
+      olay.preventDefault();
+      const adim = olay.key === 'ArrowRight' ? 1 : -1;
+      if (kip === 'kesfet') gez(adim);
+      else okGez(adim);
+      return;
+    }
+    if (kip !== 'gizli') return;
+    if (olay.key === ' ' && !hedef?.closest('button, a')) {
+      olay.preventDefault();
+      if (ok !== null) ac(ok);
+    } else if (olay.key === 'Backspace') {
+      olay.preventDefault();
+      geriAl();
+    }
+  });
   new ResizeObserver(() => {
     if (cizim && !govde.hidden) yerlestir();
   }).observe(cerceve);
+
+  // "Hata bildir": adresi tıklanmadan hemen önce o anki çizime ve seçili öğeye göre kurulur.
+  if (hataBag && g.hata) {
+    const hata = g.hata;
+    const guncelle = () => {
+      const o = kip === 'kesfet' && secili !== null ? yapi(secili) : null;
+      const adres = hata.adres({ ad: dilde(levha.ad), oge: o ? tamAd(o) : null });
+      hataBag.hidden = !adres;
+      if (!adres) return;
+      hataBag.href = adres;
+      const { target, rel } = hataBagHedefi(adres);
+      if (target) hataBag.target = target;
+      else hataBag.removeAttribute('target');
+      if (rel) hataBag.rel = rel;
+      else hataBag.removeAttribute('rel');
+    };
+    for (const olay of ['pointerdown', 'focus', 'click']) hataBag.addEventListener(olay, guncelle);
+    guncelle();
+  }
 
   // ---------------------------------------------------------------------------------------
   // Üst bölüm ve yan sütun
   // ---------------------------------------------------------------------------------------
 
   function ustCiz() {
-    const bolumu = dosya.bolumler.find((b) => b.levhalar.includes(levha)) ?? dosya.bolumler[0];
-    const acik = katalogBolumu ?? bolumu;
+    const acikSistem = katalogSistemi ?? levha.sistem?.[0] ?? sistemler[0];
+    // EasyAnat'taki gibi önce sistem, sonra bölge (337): bölgeler başlıktır, altında o sistemin çizimleri.
+    const bolgeler = dosya.bolumler.map((b) => ({ b, ls: b.levhalar.filter((l) => l.sistem?.includes(acikSistem)) })).filter((x) => x.ls.length);
     doldur(katalog,
       el('h1', {}, m('baslik')),
       el('p', { sinif: 'soluk' }, m('giris')),
-      el('p', { sinif: 'levhaUstYazi' }, m('bolum')),
-      el('div', { sinif: 'levhaBolumler', role: 'group', 'aria-label': m('bolum') },
-        ...dosya.bolumler.map((b) => el('button', {
-          type: 'button', 'aria-pressed': String(b === acik),
-          onclick: () => { katalogBolumu = b; ustCiz(); },
-        }, dilde(b.ad)))),
+      el('p', { sinif: 'levhaUstYazi' }, m('sistem')),
+      el('div', { sinif: 'levhaBolumler', role: 'group', 'aria-label': m('sistem') },
+        ...sistemler.map((s) => el('button', {
+          type: 'button', 'aria-pressed': String(s === acikSistem),
+          onclick: () => { katalogSistemi = s; ustCiz(); },
+        }, m(`grup.${s}`)))),
       el('ul', { sinif: 'levhaListesi', 'aria-label': m('levha') },
-        ...acik.levhalar.map((l) => {
-          const [konu, bakis] = adParcalari(l);
-          return el('li', {}, el('button', {
-            type: 'button', sinif: l === levha ? 'levhaKalem secili' : 'levhaKalem', 'aria-current': l === levha ? 'true' : null,
-            onclick: () => levhaSec(l.id),
-          }, el('span', { sinif: 'levhaKalemAd' }, konu), bakis ? el('span', { sinif: 'levhaKalemAlt' }, bakis) : null));
-        })));
+        ...bolgeler.flatMap(({ b, ls }) => [
+          el('li', { sinif: 'levhaListeBaslik' }, dilde(b.ad)),
+          ...ls.map((l) => {
+            const [konu, bakis] = adParcalari(l);
+            return el('li', {}, el('button', {
+              type: 'button', sinif: l === levha ? 'levhaKalem secili' : 'levhaKalem', 'aria-current': l === levha ? 'true' : null,
+              onclick: () => levhaSec(l.id),
+            }, el('span', { sinif: 'levhaKalemAd' }, konu), bakis ? el('span', { sinif: 'levhaKalemAlt' }, bakis) : null));
+          }),
+        ])));
     // Seçili levha listede görünür kalsın; yalnız liste kaydırılır, sayfa yerinde kalır.
     const liste = katalog.querySelector('.levhaListesi');
     const secik = katalog.querySelector('.levhaKalem.secili')?.parentElement;
@@ -989,16 +1407,24 @@ export function levhaEkraniKur(g) {
       });
     }
 
+    // Başlığın altında bakış ve tek tarafı çizilen levhada taraf ("önden · sağ taraf").
     const [konu, bakis] = adParcalari(levha);
+    const taraf = levhaTarafi(levha);
+    const alt = [bakis, taraf ? m(`taraf.${taraf}`) : ''].filter(Boolean).join(' · ');
     const adlarDugmesi = kip === 'kesfet' && cizim
       ? el('button', {
         type: 'button', sinif: 'levhaAdlar', 'aria-pressed': String(adlarAcik()),
         onclick: () => { etiketlerAcik = !adlarAcik(); yerlestir(); ustCiz(); yanCiz(); },
       }, m('adlar'))
       : null;
-    doldur(bas, el('div', {}, el('h2', {}, konu), bakis ? el('p', { sinif: 'soluk' }, bakis) : null), adlarDugmesi);
+    doldur(bas, el('div', {}, el('h2', {}, konu), alt ? el('p', { sinif: 'soluk' }, alt) : null), adlarDugmesi);
 
-    doldur(kipKabi, ...(/** @type {LevhaKipi[]} */ (['kesfet', 'adlandir', 'bul'])).map((k) => el('button', {
+    const yonler = kenarYonleri(levha.yon, taraf);
+    yonUst.textContent = m(`yon.${yonler.ust}`);
+    yonSol.textContent = m(`yon.${yonler.sol}`);
+    yonSag.textContent = m(`yon.${yonler.sag}`);
+
+    doldur(kipKabi, ...(/** @type {LevhaKipi[]} */ (['kesfet', 'gizli', 'adlandir', 'bul'])).map((k) => el('button', {
       type: 'button', 'aria-pressed': String(kip === k), onclick: () => kipSec(k),
     }, m(k))));
   }
@@ -1008,37 +1434,91 @@ export function levhaEkraniKur(g) {
       doldur(yan);
       return;
     }
-    if (kip === 'kesfet') {
-      kesfetCiz();
-      return;
+    if (kip === 'kesfet') kesfetCiz();
+    else if (kip === 'gizli') gizliCiz();
+    else quizCiz();
+  }
+
+  /**
+   * Yapı listesi: dar ekranda numaralı (numaralar çizimdekilerle aynı), birkaç türlü levhada tür
+   * başlıklarıyla. Gizli adlar kipinde açılmamış adlar bulanıktır; satıra basmak adı açar.
+   */
+  function listeBolumu() {
+    const c = /** @type {Cizim} */ (cizim);
+    const numarali = adlarAcik() && cerceve.clientWidth < GENIS_CERCEVE;
+    const ana = vurgulu();
+    /** @param {LevhaYapisi} x */
+    const satir = (x) => {
+      const no = c.gorunenler.indexOf(x) + 1;
+      const gizliAd = kip === 'gizli' && !acilan.has(x.kimlik);
+      return el('li', {}, el('button', {
+        type: 'button', sinif: `levhaSatir${x.kimlik === ana ? ' secili' : ''}${gizliAd ? ' gizli' : ''}`,
+        'aria-label': gizliAd ? (numarali ? `${no}. ${m('gizliAd')}` : m('gizliAd')) : null,
+        onclick: () => (kip === 'gizli' ? ac(x.kimlik) : sec(x.kimlik === secili ? null : x.kimlik, { goster: true })),
+        onpointerenter: () => uzerindeYap(x.kimlik),
+        onpointerleave: () => uzerindeYap(null),
+      }, numarali ? el('span', { sinif: 'levhaSatirNo' }, String(no)) : null,
+      x.tur ? el('span', { sinif: `renk ${x.tur}`, 'aria-hidden': 'true' }) : null,
+      el('span', { sinif: 'levhaSatirAd' }, ...adOgeleri(x))));
+    };
+    /** @type {Map<string, LevhaYapisi[]>} */
+    const gruplar = new Map();
+    for (const y of c.gorunenler) {
+      const k = y.grup ?? 'diger';
+      gruplar.set(k, [...(gruplar.get(k) ?? []), y]);
     }
-    quizCiz();
+    return el('section', { sinif: 'levhaListe' },
+      el('h2', {}, mt('yapiSayisi', { n: c.gorunenler.length })),
+      el('div', { sinif: 'levhaListeIc' }, ...(gruplar.size > 1
+        ? [...gruplar].flatMap(([k, ys]) => [
+          el('h3', { sinif: 'levhaGrup' }, el('span', {}, m(`grup.${k}`)), el('span', { sinif: 'levhaGrupSayi' }, String(ys.length))),
+          el('ul', {}, ...ys.map(satir))])
+        : [el('ul', {}, ...c.gorunenler.map(satir))])));
   }
 
   function kesfetCiz() {
     if (!cizim) return;
     const y = secili !== null ? yapi(secili) : null;
-    const numarali = adlarAcik() && cerceve.clientWidth < GENIS_CERCEVE;
+    const sira = cizim.gorunenler;
+    const i = y ? sira.indexOf(y) : -1;
     doldur(yan,
       el('section', { sinif: 'levhaSecili' },
         y
           ? el('div', { sinif: 'levhaSeciliIc' },
             el('h2', {}, mt('secili')),
             el('p', { sinif: 'levhaSeciliAd' }, ...adOgeleri(y)),
+            sira.length > 1
+              ? el('div', { sinif: 'levhaGezgin' },
+                el('button', { type: 'button', sinif: 'levhaGezginDugme', title: m('onceki'), 'aria-label': m('onceki'), onclick: () => gez(-1) }, simge('sol')),
+                el('span', { sinif: 'levhaGezginSayi', 'aria-live': 'polite' }, i >= 0 ? m('sira', { i: i + 1, n: sira.length }) : ''),
+                el('button', { type: 'button', sinif: 'levhaGezginDugme', title: m('ileri'), 'aria-label': m('ileri'), onclick: () => gez(1) }, simge('sag')))
+              : null,
             el('div', { sinif: 'levhaEylem' },
               y.kart ? el('a', { sinif: 'dugme', href: y.kart }, mt('kartAc')) : null,
               el('button', { type: 'button', sinif: 'dugme', onclick: () => sec(null) }, m('secimiKaldir'))))
-          : el('div', { sinif: 'levhaYardim' }, el('h2', {}, mt('yardimBaslik')), el('p', {}, mt('secimYok')))),
-      el('section', { sinif: 'levhaListe' },
-        el('h2', {}, mt('yapiSayisi', { n: cizim.gorunenler.length })),
-        el('ul', {}, ...cizim.gorunenler.map((x, i) => el('li', {}, el('button', {
-          type: 'button', sinif: x.kimlik === secili ? 'levhaSatir secili' : 'levhaSatir',
-          onclick: () => sec(x.kimlik === secili ? null : x.kimlik),
-          onpointerenter: () => uzerindeYap(x.kimlik),
-          onpointerleave: () => uzerindeYap(null),
-        }, numarali ? el('span', { sinif: 'levhaSatirNo' }, String(i + 1)) : null,
-        x.tur ? el('span', { sinif: `renk ${x.tur}`, 'aria-hidden': 'true' }) : null, el('span', {}, ...adOgeleri(x))))))),
-    );
+          : el('div', { sinif: 'levhaYardim' }, el('h2', {}, mt('yardimBaslik')), el('p', {}, mt('secimYok')),
+            el('p', { sinif: 'levhaKlavye' }, mt('klavye')))),
+      listeBolumu());
+  }
+
+  function gizliCiz() {
+    if (!cizim) return;
+    const n = cizim.gorunenler.length;
+    const bitti = n > 0 && acilan.size >= n;
+    doldur(yan,
+      el('section', { sinif: 'levhaGizli' },
+        el('p', { sinif: 'levhaSoru' }, bitti ? m('gizliBitti') : mt('gizliSoru')),
+        el('p', { sinif: 'soluk' }, m('gizliSayac', { i: acilan.size, n })),
+        bitti
+          ? el('button', { type: 'button', sinif: 'dugme birincil', onclick: () => { gizliHazirla(); yerlestir(); yanCiz(); } }, m('yenidenGizle'))
+          : el('button', { type: 'button', sinif: 'dugme birincil', disabled: ok === null, onclick: () => { if (ok !== null) ac(ok); } },
+            m('adiAc'), el('kbd', { sinif: 'levhaTus' }, m('bosluk'))),
+        el('div', { sinif: 'levhaEylem' },
+          el('button', { type: 'button', sinif: 'dugme', disabled: !acilmaSirasi.length, onclick: geriAl }, m('geriAl')),
+          bitti ? null : el('button', { type: 'button', sinif: 'dugme', onclick: hepsiniAc }, m('hepsiniAc'))),
+        el('p', { sinif: 'soluk kucuk' }, m('gizliIpucu')),
+        el('p', { sinif: 'soluk kucuk levhaKlavye' }, m('gizliKlavye'))),
+      listeBolumu());
   }
 
   // ---------------------------------------------------------------------------------------
@@ -1129,7 +1609,8 @@ export function levhaEkraniKur(g) {
     secili = null;
     uzerinde = null;
     balon.hidden = true;
-    if (k !== 'kesfet') turHazirla();
+    if (k === 'bul' || k === 'adlandir') turHazirla();
+    if (k === 'gizli') gizliHazirla();
     ciz();
     bildir();
   }
@@ -1139,7 +1620,6 @@ export function levhaEkraniKur(g) {
     const yeni = levhalar.find((l) => l.id === id);
     if (!yeni || yeni === levha) return;
     levha = yeni;
-    katalogBolumu = null;
     ustCiz();
     hazirla();
     bildir();
@@ -1162,11 +1642,16 @@ export function levhaEkraniKur(g) {
       const istenen = levhalar.find((l) => l.id === hedef.levha) ?? levha;
       const yeniKip = hedef.kip ?? 'kesfet';
       const degisti = istenen !== levha || !cizim;
+      // Adresten gelen çizim kendi sistemiyle açılır; katalogda başka sistem seçiliyse o kalır.
+      if (istenen !== levha && !istenen.sistem?.includes(katalogSistemi ?? istenen.sistem?.[0])) katalogSistemi = null;
       levha = istenen;
       if (yeniKip !== kip) {
         kip = yeniKip;
         secili = null;
-        if (kip !== 'kesfet' && cizim && !degisti) turHazirla();
+        if (cizim && !degisti) {
+          if (kip === 'bul' || kip === 'adlandir') turHazirla();
+          if (kip === 'gizli') gizliHazirla();
+        }
       }
       if (degisti) {
         ustCiz();
@@ -1179,6 +1664,7 @@ export function levhaEkraniKur(g) {
       belirtec++;
       cizim = null;
       ortuVerisi = null;
+      kesikKimligi = null;
       balon.hidden = true;
       govde.hidden = true;
     },

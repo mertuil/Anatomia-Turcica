@@ -10,7 +10,7 @@ Sayfanın verisi `site/veri/` altında altı dosyada durur. Ayrımın nedeni lis
 | `yapisma.json` | Kas yapışma alanları: alanın ağ adı, bağlı olduğu kayıtlar, tür (origo, insersiyo, tutunma, belirsiz), taraf, üzerinde durduğu kemik | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/yapisma.schema.json` |
 | `isaretler.json` | Kemik işaretleri: TA2 kimliği, Latince ve İngilizce ad, üzerinde durduğu kemik, kemiğin yüzeyindeki noktası ya da noktaları | CC BY-SA 4.0 (Z-Anatomy'den türetilir) | `sema/isaretler.schema.json` |
 | `quiz-yolu.json` | Quiz yolunun bölümleri ve üniteleri: ünitenin adı, sahnesi ve sorulabilecek yapıları | © Tüm hakları saklıdır | `sema/quiz-yolu.schema.json` |
-| `levhalar.json` | 2B levhaların bölümleri ve levhaları: levhanın adı, çizdiği sahne, bakış yönü ve isteğe bağlı olarak etiketlenecek yapıları ve çizilecek alt katmanları; işaret ve yapışma levhalarında türü ve çizilecek kemikleri | © Tüm hakları saklıdır | `sema/levhalar.schema.json` |
+| `levhalar.json` | 2B levhaların bölümleri ve levhaları: levhanın adı, katalogdaki sistemleri, çizdiği sahne, bakış yönü ve isteğe bağlı olarak etiketlenecek yapıları ve çizilecek alt katmanları; işaret ve yapışma levhalarında türü ve çizilecek kemikleri | © Tüm hakları saklıdır | `sema/levhalar.schema.json` |
 
 İlk üç dosya yapı kimliğiyle (`id`) birbirine bağlanır; sayfa açılırken birleştirilir (`site/js/veri.js`, `yapilariBirlestir`). Yapışma ve işaret dosyaları da kayıtlara kimlikle bağlanır (`yapilar`, `kemik`). Örnek kayıtlar `sema/ornek/` altındadır; şemalar ve örnekler kod sayıldığı için örneklerde yer tutucu metin kullanılır. Alan adları, sahibinin Oyun Tabanlı Kas Öğrenme Simülatörü'ndeki veriyle aynı dildedir; iki veri kümesi kimlikler üzerinden bağlanabilir.
 
@@ -302,7 +302,7 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Levhalar say
     {
       "id": "ust-ekstremite", "ad": { "tr": "Üst ekstremite", "en": "Upper limb" },
       "levhalar": [
-        { "id": "ust-ekstremite-kemikleri-on", "ad": { "tr": "Üst ekstremite kemikleri, önden", "en": "Bones of the upper limb, anterior view" }, "sahne": "bolge/ust-ekstremite/kemik/sag", "yon": "on" }
+        { "id": "ust-ekstremite-kemikleri-on", "ad": { "tr": "Üst ekstremite kemikleri, önden", "en": "Bones of the upper limb, anterior view" }, "sistem": ["kemik"], "sahne": "bolge/ust-ekstremite/kemik/sag", "yon": "on" }
       ]
     }
   ]
@@ -313,6 +313,7 @@ Elle düzenlenir; kendi içeriğimizdir (tüm hakları saklıdır). Levhalar say
 |---|---|
 | `id` | Bölümün ya da levhanın kimliği: küçük harf, rakam ve tire. Levhanın kimliği adreste (`#/levha/<id>`) ve en iyi sonucun kaydında kullanılır |
 | `ad` | `tr` ve `en`: arayüz diline göre gösterilen ad |
+| `sistem` | Levhanın katalogda listelendiği sistemler: `kemik`, `kas`, `arter`, `ven`, `sinir` (en az biri, yinelenmeden). İlki levhanın asıl sistemidir; levha adresten açılınca katalog onu gösterir. Katalog önce sisteme, sonra bölüme göre dizilir; bölümler bölgedir (EasyAnat'taki gibi; 337. karar). İşaret levhaları `kemik`, yapışma levhaları `kas`; damar ve sinir levhalarında içerdikleri sistemler |
 | `sahne` | Levhanın çizdiği hazır sahne, adresteki yazımıyla (`#/sahne/` sonrası): `bolge/el/kemik/sag`. Taraflı bölgelerde tek taraf çizilir |
 | `yon` | Kameranın durduğu yan: `on`, `arka`, `sag`, `sol`, `ust`, `alt`. Çizim ortografiktir (derinlikle küçülme yoktur) |
 | `taraf` | İsteğe bağlı. `sag` ya da `sol`. Levhada çift yapıların yalnız bu yanı çizilir; tek yapılar (omurlar) çizilir. Taraf seçilemeyen bölgenin sahnesi içindir; taraf seçilebilen bölgede taraf sahnenin adresinde yazılır ve `npm run dogrula` bu alanı orada kabul etmez. Örnek: boyun kökü levhasında `{ "sahne": "bolge/boyun/damar-sinir", "taraf": "sag" }` (286. karar) |
