@@ -35,6 +35,14 @@ const GRUP_SIRASI = ['kemik', 'dis', 'kikirdak', 'kas', 'organ', 'akciger', 'hav
 const ESZAMANLI = 4;
 /** Etiket katmanının saydamlığı (renkler açıkken). */
 const SAYDAMLIK = 0.45;
+/**
+ * Gerçek kesitte "Git" listesinin bölgeleri ve her bölgenin kesitini veren yapı (342): aksiyel
+ * kesit, setteki o yapının etiket kutusunun ortasıdır (iki yan varsa ortalaması).
+ */
+const GIT_YERLERI = /** @type {const} */ ([
+  ['gitBas', 'cranium'], ['gitBoyun', 'vertebra_c4'], ['gitGogus', 'vertebra_t6'], ['gitKarin', 'vertebra_l2'],
+  ['gitPelvis', 'os_coxae'], ['gitUyluk', 'femur'], ['gitDiz', 'patella'], ['gitBacak', 'tibia'], ['gitAyak', 'talus'],
+]);
 
 /**
  * Bir setin bellekteki hacmi ve inişi. Diziler baştan bütün hacim boyundadır; inmemiş kesitler
@@ -154,6 +162,11 @@ export function goruntuEkraniKur(g) {
   let pencere = varsayilanPencere(set);
   // Renkler EasyAnat'taki gibi kapalı başlar; seçili ve üzerine gelinen yapı yine çizilir.
   let etiketAcik = false;
+  // Gerçek kesitte EasyAnat'taki "Annotations" ve "Outlines" gibi (342): adlar açıkken üzerine
+  // gelinen yapının adı çıkar, yapı seçilir ve yan panelde liste durur; çizgiler etiketlerin
+  // sınırlarını kendi renkleriyle çizer.
+  let adlarAcik = true;
+  let cizgilerAcik = false;
   /** @type {number | null} */
   let secili = null;
   /** İmlecin altındaki etiket. @type {number | null} */
@@ -267,6 +280,8 @@ export function goruntuEkraniKur(g) {
     for (const d of DUZLEMLER) dilimler[d] = Math.floor(duzlemOlcusu(set.boyut, d).dilim / 2);
     gizli.clear();
     sonFoto = {};
+    // Adlar düğmesi yalnız gerçek kesitte var; öbür setlerde adlar hep açıktır.
+    if (!set.foto && !adlarAcik) adlarAc(true);
   }
 
   /** @param {string} anahtar */
@@ -436,10 +451,11 @@ export function goruntuEkraniKur(g) {
     const katman = ec.createImageData(en, boy);
     etiketBoya({
       etiket, en, boy, renkler,
-      saydamlik: etiketAcik && !quizde ? SAYDAMLIK : 0,
-      secili: quizde ? sorular[soruNo].etiket.no : secili,
-      uzerinde: quizde ? null : uzerinde,
+      saydamlik: etiketAcik && adlarAcik && !quizde ? SAYDAMLIK : 0,
+      secili: quizde ? sorular[soruNo].etiket.no : adlarAcik ? secili : null,
+      uzerinde: quizde || !adlarAcik ? null : uzerinde,
       yalnizSinir: quizde,
+      cizgiler: cizgilerAcik && adlarAcik && !quizde,
     }, katman.data);
     ec.putImageData(katman, 0, 0);
   }
@@ -728,7 +744,7 @@ export function goruntuEkraniKur(g) {
     const acikti = /** @type {HTMLDetailsElement | null} */ (kaynak.querySelector('details'))?.open ?? false;
     doldur(kaynak, el('details', { open: acikti },
       el('summary', {}, m(`kaynaklar${set.tur}`)),
-      el('p', {}, `${m('kaynak')}: `, m('kaynakMetin', { ad: dilde(k.ad), yazar: dilde(k.yazar), lisans: k.lisans }), ' ', el('a', { href: k.adres, rel: 'noopener noreferrer', target: '_blank' }, k.adres)),
+      el('p', {}, `${m('kaynak')}: `, m('kaynakMetin', { ad: dilde(k.ad), yazar: dilde(k.yazar), lisans: k.lisansAyrinti ? dilde(k.lisansAyrinti) : k.lisans }), ' ', el('a', { href: k.adres, rel: 'noopener noreferrer', target: '_blank' }, k.adres)),
       k.degisiklik ? el('p', {}, m('degisiklik', { metin: dilde(k.degisiklik) })) : null,
       k.not ? el('p', {}, dilde(k.not)) : null));
   }
@@ -804,11 +820,65 @@ export function goruntuEkraniKur(g) {
       hapGrubu(m('duzlem'), DUZLEMLER.filter((d) => uygun.includes(d)).map((d) => hapDugme(m(d), d === duzlem, () => duzlemSec(d)))),
       // Gerçek kesitte pencere füzyon satırındadır (BT yalnız orada görünür)
       pencereler.length && !set.foto ? hapGrubu(m('pencere'), pencereler.map((p) => hapDugme(m(p.ad), p === pencere, () => { pencere = p; gri = griTablosu(hu, p); ciz(); }))) : null,
-      el('button', { type: 'button', sinif: 'goruntuTek', 'aria-pressed': String(etiketAcik), onclick: () => { etiketAcik = !etiketAcik; ciz(); } }, m('renkler')),
+      set.foto ? gitSecici() : null,
+      set.foto ? el('button', { type: 'button', sinif: 'goruntuTek', 'aria-pressed': String(adlarAcik), title: m('adlarIpucu'), onclick: () => adlarAc(!adlarAcik) }, m('adlar')) : null,
+      !set.foto || adlarAcik ? el('button', { type: 'button', sinif: 'goruntuTek', 'aria-pressed': String(etiketAcik), onclick: () => { etiketAcik = !etiketAcik; ciz(); } }, m('renkler')) : null,
+      set.foto && adlarAcik ? el('button', { type: 'button', sinif: 'goruntuTek', 'aria-pressed': String(cizgilerAcik), title: m('cizgilerIpucu'), onclick: () => { cizgilerAcik = !cizgilerAcik; denetimCiz(); ciz(); } }, m('cizgiler')) : null,
       set.foto ? el('button', { type: 'button', sinif: 'goruntuTek', 'aria-pressed': String(fuzyon), onclick: () => { fuzyon = !fuzyon; ciz(); } }, m('fuzyon')) : null,
     );
     dilimSatiriCiz();
     fuzyonSatiriCiz();
+  }
+
+  /** Gerçek kesitte adları aç ya da kapat; kapalıyken seçim kalkar, yan panel gizlenir. @param {boolean} ac */
+  function adlarAc(ac) {
+    adlarAcik = ac;
+    if (!ac) {
+      secili = null;
+      uzerinde = null;
+      balon.hidden = true;
+    }
+    yan.hidden = !ac;
+    yanDugmesi.hidden = !ac;
+    govde.classList.toggle('yanYok', !ac);
+    denetimCiz();
+    ciz();
+  }
+
+  /** "Git" listesinin bölgeleri ve aksiyel kesitleri (setin etiketlerinden). */
+  function gitYerleri() {
+    /** @type {{ ad: string, z: number }[]} */
+    const yerler = [];
+    for (const [ad, yapi] of GIT_YERLERI) {
+      const uyan = set.etiketler.filter((e) => e.yapi === yapi);
+      if (!uyan.length) continue;
+      const z = uyan.reduce((t, e) => t + (e.kutu[2] + e.kutu[5]) / 2, 0) / uyan.length;
+      yerler.push({ ad, z: Math.round(z) });
+    }
+    return yerler;
+  }
+
+  /** "Git…" seçicisi: bölgenin aksiyel kesitine atlar (EasyAnat'taki "Go to…" gibi). */
+  function gitSecici() {
+    const yerler = gitYerleri();
+    if (yerler.length < 2) return null;
+    const secici = /** @type {HTMLSelectElement} */ (el('select', { sinif: 'goruntuGit', 'aria-label': m('git') },
+      el('option', { value: '' }, m('git')),
+      ...yerler.map((y) => el('option', { value: String(y.z) }, m(y.ad)))));
+    secici.addEventListener('change', () => {
+      const deger = secici.value;
+      secici.value = '';
+      if (!deger) return;
+      const z = Number(deger);
+      if (duzlem !== 'aksiyel') {
+        dilimler.aksiyel = z;
+        duzlemSec('aksiyel');
+        denetimCiz();
+        return;
+      }
+      dilimeGit(z);
+    });
+    return secici;
   }
 
   /** Etiketin listede kullanılan rengi ve adı. @param {GoruntuEtiketi} e */
@@ -850,6 +920,7 @@ export function goruntuEkraniKur(g) {
         el('p', { sinif: 'goruntuSeciliGrup' }, el('span', { sinif: 'renkNokta', style: `background:${s.renk}` }), grupAdi(s.kategori)),
         el('p', { sinif: 'goruntuSeciliAd', lang: etiketDili(s) }, etiketAdi(s)),
         s.yaklasik ? el('p', { sinif: 'soluk kucuk' }, m('yaklasik')) : null,
+        s.otomatik ? el('p', { sinif: 'soluk kucuk' }, m('otomatik')) : null,
         el('div', { sinif: 'goruntuSeciliEylem' },
           el('button', { type: 'button', sinif: 'dugme kucukDugme', onclick: () => enGenisGit(s) }, m('enGenis')),
           el('a', { href: g.kartAdresi(s.yapi, s.taraf ?? null), sinif: 'dugme kucukDugme' }, m('kartAc')),
@@ -872,6 +943,7 @@ export function goruntuEkraniKur(g) {
       const gruplar = [...new Set(bu.map((e) => e.kategori))].sort(grupSirasi);
       doldur(liste,
         el('p', { sinif: 'goruntuUstYazi' }, m('buKesitteBaslik')),
+        bu.some((e) => e.otomatik) ? el('p', { sinif: 'soluk kucuk goruntuOtomatikNot' }, m('otomatikNot')) : null,
         ...gruplar.map((k) => {
           const uyeler = bu.filter((e) => e.kategori === k).sort((a, b) => etiketAdi(a).localeCompare(etiketAdi(b), g.dil));
           return el('section', { sinif: 'goruntuGrupListe' },
@@ -1083,6 +1155,7 @@ export function goruntuEkraniKur(g) {
       }
     }
     if (olay.pointerType === 'touch') return;
+    if (!adlarAcik) return;
     const no = altindaki(olay);
     const e = no ? etiketler.get(no) : undefined;
     uzerindeYap(e ? no : null, true);
@@ -1102,7 +1175,7 @@ export function goruntuEkraniKur(g) {
     uzerindeYap(null, false);
   });
   tuval.addEventListener('click', (olay) => {
-    if (kip === 'quiz' || surukle?.oynadi || perdeOynadi) return;
+    if (kip === 'quiz' || surukle?.oynadi || perdeOynadi || !adlarAcik) return;
     const no = altindaki(olay);
     sec(no ? (no === secili ? null : no) : null, false);
     // Dokunmada balon yapının adını kısa süre gösterir

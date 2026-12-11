@@ -31,6 +31,9 @@ Set bilgisi: {"tur": "BT" | "MR", "bolge": "karin-pelvis", "baslik": {"tr": "...
               (ticari olmayan lisanslı setler kendi dosyasında durur; LISANSLAR.md).
               İsteğe bağlı: "duzeySorulur": true, tek tek omur ve disk etiketleri bu sette quizde sorulur
               (eşlemedeki "sorulmaz" bu sınıflar için yok sayılır; bütün omurga MR'ı, 329. karar).
+İnceleme klasöründe otomatik.json (sınıf adları listesi) varsa bu sınıflar otomatik segmentasyondan
+gelir: önce yazılırlar (öbür etiketler üstlerine biner) ve kayıtlarında "otomatik": true olur; sayfa
+"otomatik etiket, doğrulanmadı" notunu gösterir (Visible Human kadın, TotalSegmentator; 342).
 """
 import gzip
 import json
@@ -170,7 +173,11 @@ def main():
     etiket = np.zeros(ct.shape, dtype=np.uint8)
     kayitlar = []
     alinmayan = []
-    for dosya in sorted(os.listdir(os.path.join(klasor, "segmentations"))):
+    otomatik_yolu = os.path.join(klasor, "otomatik.json")
+    otomatik = set(json.load(open(otomatik_yolu, encoding="utf-8"))) if os.path.exists(otomatik_yolu) else set()
+    dosyalar_ = sorted(os.listdir(os.path.join(klasor, "segmentations")),
+                       key=lambda d: (d.removesuffix(".nii.gz") not in otomatik, d))
+    for dosya in dosyalar_:
         sinif = dosya.removesuffix(".nii.gz")
         e = eslestir(sinif, kural)
         if e is None:
@@ -212,6 +219,8 @@ def main():
             kayit["ekYapilar"] = e["ekYapilar"]
         if e.get("yaklasik"):
             kayit["yaklasik"] = True
+        if sinif in otomatik:
+            kayit["otomatik"] = True
         if e.get("sorulmaz") and not (bilgi.get("duzeySorulur") and re.fullmatch(DUZEY_SINIFI, sinif)):
             kayit["sorulmaz"] = True
         for alan in ("yer", "kesim"):

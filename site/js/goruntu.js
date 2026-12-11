@@ -8,12 +8,12 @@
  * @typedef {{ tr: string, en: string }} IkiDil
  * @typedef {{ no: number, sinif: string, yapi: string, ekYapilar?: string[], taraf?: 'sag' | 'sol',
  *   kategori: string, renk: string, merkez: [number, number, number],
- *   kutu: [number, number, number, number, number, number], voksel: number, yaklasik?: boolean,
+ *   kutu: [number, number, number, number, number, number], voksel: number, yaklasik?: boolean, otomatik?: boolean,
  *   sorulmaz?: boolean, yer?: string, kesim?: 'medialis' | 'lateralis' }} GoruntuEtiketi
  * @typedef {{ ad: string, tur: string, bolge: string, baslik: { tr: string, en: string }, inceleme?: string,
  *   boyut: [number, number, number], aralik: [number, number, number], olcekBilinmiyor?: true, quizDuzlemleri?: Duzlem[], pencere?: string, kodlama: [number, number][],
  *   dosyalar: { blok: number, bloklar: { dosya: string, bayt: number }[] },
- *   kaynak: { ad: IkiDil, yazar: IkiDil, adres: string, lisans: string, degisiklik?: IkiDil, not?: IkiDil },
+ *   kaynak: { ad: IkiDil, yazar: IkiDil, adres: string, lisans: string, lisansAyrinti?: IkiDil, degisiklik?: IkiDil, not?: IkiDil },
  *   foto?: { klasor: string, bicim: string, bayt: number },
  *   pencereler?: string[], etiketler: GoruntuEtiketi[] }} GoruntuSeti
  * @typedef {{ surum: number, setler: GoruntuSeti[], ekSetler?: string[] }} GoruntuDosyasi
@@ -286,7 +286,8 @@ export function dilimBoya(g, cikti) {
  * Gerçek kesit setlerinde fotoğrafın üstüne binen etiket katmanı: dilimBoya'nın renkleri ve
  * sınırları, ama gri görüntü olmadan (etiketsiz pikseller saydam).
  * @param {{ etiket: Uint8Array, en: number, boy: number, renkler: ([number, number, number] | null)[],
- *   saydamlik: number, secili: number | null, uzerinde?: number | null, yalnizSinir?: boolean }} g
+ *   saydamlik: number, secili: number | null, uzerinde?: number | null, yalnizSinir?: boolean, cizgiler?: boolean }} g
+ *   cizgiler: bütün etiketlerin sınırları kendi renkleriyle çizilir (EasyAnat'taki "Outlines" gibi; 342)
  * @param {Uint8ClampedArray} cikti en*boy*4 RGBA
  */
 export function etiketBoya(g, cikti) {
@@ -322,6 +323,23 @@ export function etiketBoya(g, cikti) {
       }
     }
   };
+  if (g.cizgiler) {
+    for (let v = 0; v < boy; v++) {
+      for (let u = 0; u < en; u++) {
+        const i = v * en + u;
+        const no = etiket[i];
+        if (!no) continue;
+        const kenar = u === 0 || v === 0 || u === en - 1 || v === boy - 1 || etiket[i - 1] !== no || etiket[i + 1] !== no || etiket[i - en] !== no || etiket[i + en] !== no;
+        const renk = kenar ? renkler[no] : null;
+        if (!renk) continue;
+        const j = i * 4;
+        cikti[j] = renk[0];
+        cikti[j + 1] = renk[1];
+        cikti[j + 2] = renk[2];
+        cikti[j + 3] = secili === null || no === secili ? 255 : 140;
+      }
+    }
+  }
   if (g.uzerinde && g.uzerinde !== secili && !g.yalnizSinir) sinirCiz(g.uzerinde, UZERINDE_RENGI);
   if (secili !== null) sinirCiz(secili, renkli ? (renkler[secili] ?? SECIM_RENGI) : SECIM_RENGI);
 }

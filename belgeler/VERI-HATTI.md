@@ -517,11 +517,13 @@ python3 -I veri-hatti/vh-kesit-hazirla.py uyum     # kesit başına kayma (yakla
 python3 -I veri-hatti/vh-kesit-hazirla.py duzlestir # blok başına yükseklik düzeltmesi, kaymaların ortancası
 python3 -I veri-hatti/vh-kesit-hazirla.py bt        # fotoğraf kesitlerinde BT -> ham/vh-kadin/hazir/ct.nii.gz
 python3 -I veri-hatti/vh-kesit-hazirla.py etiket    # kemik etiketleri -> ham/vh-kadin/hazir/segmentations/
+ham/araclar/ts-venv/bin/TotalSegmentator -i ham/vh-kadin/hazir/ct.nii.gz -o ham/vh-kadin/ts-total --task total --device mps
+python3 -I veri-hatti/vh-kesit-hazirla.py ts        # TotalSegmentator'ın kemik dışı sınıfları aynı klasöre, liste hazir/otomatik.json
 python3 -I veri-hatti/vh-kesit-hazirla.py foto      # site/goruntuleme/vh-kadin-kesit/{a,k,s}/NNNN.webp, set bilgisinde foto alanı
 python3 -I veri-hatti/goruntu-hazirla.py ham/vh-kadin/hazir vh-kadin-kesit veri-hatti/kurallar/goruntu-setleri/vh-kadin-kesit.json
 ```
 
-Set bilgisinde `kirpmaYok` vardır: hacim fotoğrafların ızgarasında kalır, kırpılmaz. Yöntem ve sonuç 325. kararda. Sonuç: 336 × 260 × 1297 voksel, 143 etiket, 325 blok, 41,6 MB; fotoğraflar 59 MB.
+Set bilgisinde `kirpmaYok` vardır: hacim fotoğrafların ızgarasında kalır, kırpılmaz. Organ, damar ve kas etiketleri TotalSegmentator'ın açık `total` göreviyle (2.18, `ham/araclar/ts-venv`) aynı BT'den üretilir; BT fotoğraflarla hizalı olduğu için etiketler fotoğraflara da oturur. Kemik sınıfları alınmaz; `goruntu-hazirla.py` `otomatik.json`'daki sınıfları önce yazar (kemikler üstlerine biner) ve kayıtlarını `otomatik` diye işaretler (342). Yöntem ve sonuç 325. kararda. Sonuç: 336 × 260 × 1297 voksel, 143 etiket, 325 blok, 41,6 MB; fotoğraflar 59 MB.
 
 #### MR füzyonu denemesi (NLM 1993)
 

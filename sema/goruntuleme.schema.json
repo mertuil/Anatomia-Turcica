@@ -88,6 +88,7 @@
             "yazar": { "$ref": "#/$defs/ikiDil" },
             "adres": { "type": "string", "pattern": "^https://" },
             "lisans": { "enum": ["CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0", "CC BY-NC 4.0", "opendata.swiss BY ASK", "Kamu malı"] },
+            "lisansAyrinti": { "$ref": "#/$defs/ikiDil", "description": "Parçaların lisansı farklıysa kaynak satırında lisans yerine yazılan açıklama (gerçek kesit: fotoğraflar NLM'nin koşullarıyla, BT ve etiketler CC BY 4.0; 342)" },
             "degisiklik": { "$ref": "#/$defs/ikiDil" },
             "not": { "$ref": "#/$defs/ikiDil", "description": "Ek atıflar ve kaynağın istediği teşekkür ya da uyarı" }
           }
@@ -110,6 +111,7 @@
               "kutu": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "type": "integer", "minimum": 0 } },
               "voksel": { "type": "integer", "minimum": 1 },
               "yaklasik": { "type": "boolean" },
+              "otomatik": { "type": "boolean", "description": "Etiket otomatik segmentasyondandır ve bu platformda doğrulanmadı (gerçek kesitte TotalSegmentator; 342)" },
               "sorulmaz": { "type": "boolean" },
               "yer": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Etiketin üzerinde durduğu yapı (TA2'de bölgeye özgü terimi olmayan eklem kıkırdağı gibi); ad bununla birlikte yazılır" },
               "kesim": { "enum": ["medialis", "lateralis"], "description": "Etiketin, yer yapısının hangi bölümünde durduğu" }

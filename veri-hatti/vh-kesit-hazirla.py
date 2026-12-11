@@ -8,6 +8,8 @@ Aşamalar (depo kökünde; Python 3, numpy, scipy, Pillow):
   python3 -I veri-hatti/vh-kesit-hazirla.py uyum   # kesit başına z, satır, sütun kayması -> ham/vh-kadin/hizalama.json
   python3 -I veri-hatti/vh-kesit-hazirla.py bt     # fotoğraf ızgarasında BT -> ham/vh-kadin/hazir/ct.nii.gz
   python3 -I veri-hatti/vh-kesit-hazirla.py etiket # BoneHub kemik etiketleri -> ham/vh-kadin/hazir/segmentations/
+  python3 -I veri-hatti/vh-kesit-hazirla.py ts     # TotalSegmentator'ın organ, damar ve kas etiketleri (ham/vh-kadin/ts-total/)
+                                                   # -> aynı klasöre, listesi ham/vh-kadin/hazir/otomatik.json
   python3 -I veri-hatti/vh-kesit-hazirla.py foto   # hizalı fotoğraflar -> site/goruntuleme/vh-kadin-kesit/{a,k,s}/NNNN.webp
 
 Hizalama:
@@ -271,6 +273,35 @@ def etiket_yaz():
         print(os.path.basename(yol), len(seg))
 
 
+def ts_yaz():
+    """TotalSegmentator'ın 'total' görevinin (açık görev) hizalı BT üzerindeki çıktısından kemik dışı
+    sınıfları (organ, damar, kas, akciğer, sinir, kostal kıkırdak) etiket klasörüne ekler. Kemikler BoneHub'dan gelir;
+    TotalSegmentator'ın kemik sınıfları alınmaz. Çıktı BT ile aynı ızgaradadır, dolayısıyla fotoğraflara da
+    oturur. Eklenen sınıflar otomatik.json'a yazılır (goruntu-hazirla.py bunları otomatik diye işaretler)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import importlib
+    gh = importlib.import_module("goruntu-hazirla")
+    kural = json.load(open(os.path.join(KOK, "veri-hatti/kurallar/goruntu-etiketleri.json"), encoding="utf-8"))
+    kaynak = os.path.join(HAM, "ts-total")
+    hedef = os.path.join(HAM, "hazir", "segmentations")
+    eklenen = []
+    for yol in sorted(glob.glob(os.path.join(kaynak, "*.nii.gz"))):
+        sinif = os.path.basename(yol).removesuffix(".nii.gz")
+        e = gh.eslestir(sinif, kural)
+        if e is None or e["kategori"] in ("kemik", "dis"):
+            continue
+        if os.path.exists(os.path.join(hedef, os.path.basename(yol))):
+            continue
+        b = gzip.open(yol).read()
+        if not np.frombuffer(b[352:], np.uint8).any():
+            continue
+        with open(os.path.join(hedef, os.path.basename(yol)), "wb") as f:
+            f.write(gzip.compress(b, compresslevel=6, mtime=0))
+        eklenen.append(sinif)
+    json.dump(eklenen, open(os.path.join(HAM, "hazir", "otomatik.json"), "w"), indent=1)
+    print(f"{len(eklenen)} otomatik etiket eklendi")
+
+
 def bt_yaz():
     h = hizalama()
     v = bt()
@@ -364,4 +395,4 @@ def foto_yaz():
 
 
 if __name__ == "__main__":
-    {"uyum": uyum, "duzlestir": duzlestir_yaz, "bt": bt_yaz, "etiket": etiket_yaz, "foto": foto_yaz}[sys.argv[1]]()
+    {"uyum": uyum, "duzlestir": duzlestir_yaz, "bt": bt_yaz, "etiket": etiket_yaz, "ts": ts_yaz, "foto": foto_yaz}[sys.argv[1]]()

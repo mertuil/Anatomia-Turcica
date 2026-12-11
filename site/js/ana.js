@@ -208,8 +208,8 @@ async function basla() {
   let isaret = { durum: 'bekliyor' };
   /** Kartta ya da modelde seçilen kemik işaretinin kimliği; yapı seçimi değişince bırakılır. @type {string | null} */
   let aktifIsaret = null;
-  /** Kemik işaretleri ve adları modelde görünür mü (331: EasyAnat'taki gibi kapalı başlar, karttaki düğmeyle açılır) */
-  let kemikIsaretGorunur = false;
+  /** Kemik işaretleri ve adları modelde görünür mü (342: EasyAnat'taki gibi kemik seçilince açık gelir, karttaki "İşaretleri gizle" kapatır) */
+  let kemikIsaretGorunur = true;
   /** Karttaki işaret listesi açık mı */
   let kemikIsaretAcik = false;
   /**
@@ -2028,7 +2028,7 @@ async function basla() {
     karsiBirak();
     if (secim?.yapi !== yapi) {
       kemikIsaretAcik = false;
-      kemikIsaretGorunur = false;
+      kemikIsaretGorunur = true; // her yeni yapıda işaretler açık gelir (342)
       kemikYapismaAcik = false;
     }
     secim = yeni;
@@ -2287,6 +2287,12 @@ async function basla() {
       doldur(sayfa);
       atlas.inert = false;
     }
+    // Keşfet'ten başka bölüme geçerken seçimin sahnedeki izleri kalkar (342): bölge renkleri ve
+    // renklendirmenin açtığı izole. İşaret adları aşağıda isaretGuncelle ile gizlenir.
+    if (kip === 'gezinti') {
+      bolgeRenkli = null;
+      izoleyiBitir();
+    }
     const onceki = kip;
     kip = yeni;
     uygulama.dataset.kip = kip;
@@ -2336,6 +2342,7 @@ async function basla() {
     else {
       yapismaGuncelle();
       isaretGuncelle();
+      bolgeGuncelle();
     }
     baslikYaz();
   }
