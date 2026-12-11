@@ -34,7 +34,6 @@
 
 ## Diğer
 
-- Çizim listesinde küçük resimler yoktur: çizimler modelden tarayıcıda çizilir, depoda görüntü dosyası olarak durmaz. Küçük resimleri bir kez çizip depoda tutmak lisans metnini değiştirir; sahibinin kararını bekliyor (313, 337).
 - Çizimler ekranında numaralar telefonda da yapının üstündedir; EasyAnat'ta çizgi ucunda durur (337).
 - Diğer menüsünde bizde olup EasyAnat'ta olmayan satırlar vardır: Voksel ve Küp görünümü, Kaynaklar ve lisans, Hata bildir.
 

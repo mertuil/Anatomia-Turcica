@@ -355,6 +355,19 @@ Baş ve boyun yapılarının bir kısmının kart metni sahibinin Baş-Boyun Ana
 
    Atlas kart dosyası (yaklaşık 0,7 MB) ilk açılışta inmez; sayfa onu ilk kart açılınca indirir (`KARARLAR.md`, 274). Yayın kopyasına yalnız onaylı kartlar, notları olmadan girer.
 
+## Çizimlerin küçük resimleri
+
+Çizimler ekranının kataloğundaki küçük resimler (`site/modeller/levha/<çizim>.webp`) çizimlerin kendisinden üretilir (`KARARLAR.md`, 339). Çizimler sayfada, tarayıcıda çizilir; resimler için aynı çizim kodu başsız Chrome'da çalıştırılır. Gerekenler: Node.js 22 ve Google Chrome (yeri `CHROME` ortam değişkeniyle verilebilir). Betik `site/` klasörünü kendi küçük sunucusuyla yalnız bu bilgisayara sunar; dışarıya istek atılmaz.
+
+```bash
+node veri-hatti/levha-resimleri.mjs
+```
+
+- Her çizim yeni bir sayfada, masaüstü boyunda (1440 × 900, iki kat yoğun ekran) Keşfet kipinde açılır. Çizim hazır olunca tuvalinden boş kenarlar kesilir; resim, uzun kenarı 144 pikseli geçmeyecek biçimde yarıya yarıya küçültülür ve WebP (kalite 0,82) olarak yazılır. Adlar, çizgiler ve işaret noktaları ayrı katmandadır; resme girmez.
+- Kimlik verilirse yalnız o çizimler yeniden çizilir (`node veri-hatti/levha-resimleri.mjs femur-isaretleri-on`). Kimlik verilmezse bütün çizimler çizilir ve listede olmayan eski resimler silinir.
+- Betik sonunda çizimlere giren modellerin atıflarını sayar. Yeni bir atıf çıkarsa `LISANSLAR.md` güncellenir (3. bölüm, "Modelden çizilen görüntüler").
+- Çizim listesi (`site/veri/levhalar.json`), modeller ya da çizim kodu değişince betik yeniden çalıştırılır. `npm test` her çizimin resmi olduğuna, fazlası olmadığına, resimlerin WebP olduğuna ve 20 KB'ı geçmediğine bakar.
+
 ## Görüntüleme
 
 Etiketli kesit setleri herkese açık araştırma verisinden üretilir (`KARARLAR.md`, 227-236). BT için TotalSegmentator v2.0.1, MR için TotalSegmentator MRI v3.0.0 kullanılır; MR arşivi: `https://zenodo.org/api/records/22688334/files/TotalsegmentatorMRI_dataset_v300.zip/content` (15,2 GB; md5 `33622489fbea62de33410031fd7cbf61`), üyeleri `Totalsegmentator_dataset_v300/` klasörü altındadır. MR'da yalnız `source` sütunu `usb` olan incelemeler alınır. Lisans ve atıf `LISANSLAR.md` 6. bölümdedir. Ham dosyalar `ham/goruntuleme/` altında durur ve depoya girmez. Komutlar depo kökünde çalıştırılır; Python 3 ve numpy gerekir.

@@ -129,3 +129,13 @@ export function varlikAdresi(taban, dosya, sayfaAdresi = document.baseURI) {
 export function modelDosyaAdi(dosya, duzey) {
   return `${dosya}-${duzey}.glb`;
 }
+
+/**
+ * Çizimin (levhanın) küçük resminin model klasörüne göre yolu: "femur-on" -> "levha/femur-on.webp".
+ * Resimler modellerden çizildiği için modellerle aynı klasörde durur ve onlarla birlikte taşınır
+ * (veri-hatti/levha-resimleri.mjs; belgeler/KARARLAR.md, 339).
+ * @param {string} levha
+ */
+export function levhaResmiAdi(levha) {
+  return `levha/${levha}.webp`;
+}

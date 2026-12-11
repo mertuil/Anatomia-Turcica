@@ -1,7 +1,7 @@
 // @ts-check
 // 2B levhaların saf mantığı (site/js/levha.js).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { adresCoz, adresKur } from '../site/js/adres.js';
 import { tohumlu } from '../site/js/goruntu.js';
@@ -11,7 +11,7 @@ import {
   numaraYerlesimi, renkGoruntusu, siradakiGizli, sinirPikselleri, sinirUzakligi, solukBirlestir, turGrubu, yakinYapi,
 } from '../site/js/levha.js';
 import { LEVHA_METINLERI } from '../site/js/levha-dil.js';
-import { AYAR } from '../site/js/ayar.js';
+import { AYAR, levhaResmiAdi } from '../site/js/ayar.js';
 import { modelAtiflari } from '../site/js/kaynaklar.js';
 
 /**
@@ -491,4 +491,20 @@ test('tür başlıkları: kasın bölümü, tendon ve fasya kaslarda; bilinmeyen
   assert.equal(turGrubu('arter'), 'arter');
   assert.equal(turGrubu('bursa'), 'diger');
   for (const t of ['kemik', 'kas', 'arter', 'ven', 'sinir', 'organ', 'bursa']) assert.ok(GRUP_SIRASI.includes(turGrubu(t)));
+});
+
+test('her çizimin küçük resmi var, fazlası yok; resimler WebP ve küçük (339)', () => {
+  /** @type {{ bolumler: { levhalar: { id: string }[] }[] }} */
+  const dosya = JSON.parse(readFileSync(new URL('../site/veri/levhalar.json', import.meta.url), 'utf8'));
+  const klasor = new URL('../site/modeller/levha/', import.meta.url);
+  const beklenen = dosya.bolumler.flatMap((b) => b.levhalar.map((l) => levhaResmiAdi(l.id).replace(/^levha\//, ''))).sort();
+  const var_ = readdirSync(klasor).filter((ad) => ad !== '.DS_Store').sort();
+  assert.deepEqual(var_, beklenen, 'resimler çizim listesiyle aynı olmalı: node veri-hatti/levha-resimleri.mjs');
+  for (const ad of var_) {
+    const yol = new URL(ad, klasor);
+    const bas = readFileSync(yol).subarray(0, 12);
+    assert.equal(bas.toString('latin1', 0, 4), 'RIFF', `${ad}: WebP değil`);
+    assert.equal(bas.toString('latin1', 8, 12), 'WEBP', `${ad}: WebP değil`);
+    assert.ok(statSync(yol).size <= 20_000, `${ad}: küçük resim 20 KB'ı geçmemeli`);
+  }
 });

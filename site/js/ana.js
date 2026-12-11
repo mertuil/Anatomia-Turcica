@@ -5,7 +5,7 @@
 // yalnız AYAR.ilkModeller yüklenir, öbürleri kullanıcı istediğinde gelir.
 import * as THREE from 'three';
 import { adresCoz, adresKur, sahneMetniCoz } from './adres.js';
-import { AYAR, modelDosyaAdi, varlikAdresi } from './ayar.js';
+import { AYAR, levhaResmiAdi, modelDosyaAdi, varlikAdresi } from './ayar.js';
 import { ara, aramaDizini } from './arama.js';
 import { depoOku, depoYaz } from './depo.js';
 import { ARAYUZ_DILLERI, METINLER, adDili, aramaDilleri, arayuzDiliOku, boyutYaz, ceviriOlustur, dilAdresi } from './dil.js';
@@ -585,6 +585,8 @@ async function basla() {
         return y ? { metin: yapiAdi(y, terimDili), dil: adinDili(y, terimDili) } : null;
       },
       kartAdresi: (id) => adresKur({ kip: 'gezinti', yapi: { id, taraf: null } }),
+      // Katalogdaki küçük resimler modellerin yanında durur (339).
+      resimAdresi: (levha) => surumlu(varlikAdresi(AYAR.modelTabani, levhaResmiAdi(levha))),
       depoOku,
       depoYaz,
       adresDegisti: (h) => {

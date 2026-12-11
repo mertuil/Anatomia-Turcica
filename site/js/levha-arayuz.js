@@ -1,7 +1,7 @@
 // @ts-check
 // Levha ekranı (7. faz): 3B modelden sabit bir bakışla çizilen 2B levhalar. Levha, sayfadaki
-// modellerden tarayıcıda çizilir (dik izdüşüm; bir renk, bir kimlik geçişi); görüntü dosyası
-// inmez. Keşfet kipinde yapıların adları levhanın iki yanına yazılır (dar ekranda numarayla),
+// modellerden tarayıcıda çizilir (dik izdüşüm; bir renk, bir kimlik geçişi); levha için görüntü
+// dosyası inmez (katalogdaki küçük resimler dışında: veri-hatti/levha-resimleri.mjs, 339). Keşfet kipinde yapıların adları levhanın iki yanına yazılır (dar ekranda numarayla),
 // dokunulan yapının adı ve kartı gösterilir; Bul ve Adlandır kiplerinde on soruluk tur oynanır.
 // Kemik işareti levhasında sorulan öğeler kemiğin üzerindeki işaret noktaları, yapışma levhasında
 // kemiğin üzerine boyanan kas yapışma alanlarıdır (veri: isaretler.json, yapisma.json).
@@ -507,9 +507,11 @@ function cizimKur(levha, ham, yapilar, noktalar) {
  *     tur: LevhaTuru | null }) => Promise<LevhaSahnesi | null>,
  *   ad: (yapi: string) => { metin: string, dil: string } | null,
  *   kartAdresi: (yapi: string) => string,
+ *   resimAdresi?: (levha: string) => string,
  *   depoOku: (anahtar: string, varsayilan: any) => any, depoYaz: (anahtar: string, deger: any) => void,
  *   adresDegisti: (h: { levha: string, kip: LevhaKipi }) => void,
  *   hata?: { metin: string, ipucu: string, adres: (c: { ad: string, oge: string | null }) => string | null } }} g
+ *   resimAdresi: katalogdaki küçük resmin adresi (339; verilmezse katalog resimsizdir)
  *   hata: "Hata bildir" bağlantısı
  *   (metni, ipucu ve o anki çizim ile seçili öğeye göre adresi; hata-bildir.js)
  */
@@ -610,6 +612,25 @@ export function levhaEkraniKur(g) {
   const kipKabi = el('div', { sinif: 'levhaKipler', role: 'group', 'aria-label': m('kip') });
   const sag = el('aside', { sinif: 'levhaSag' }, kipKabi, yan);
   const makale = el('article', { sinif: 'levhaIc' }, katalog, orta, sag);
+  /** Katalogdaki küçük resimler: katalog her yeniden kurulduğunda aynı öğe kullanılır, resim yeniden inmez. @type {Map<string, HTMLElement>} */
+  const kalemResimleri = new Map();
+  /**
+   * Çizimin küçük resmi (EasyAnat'taki gibi her çizimin solunda; 339). Resim adı taşımaz: adı
+   * yanındaki yazıdır (alt boş). İnmezse gizlenir, kalem yalnız yazıyla kalır.
+   * @param {LevhaTanimi} l
+   */
+  const kalemResmi = (l) => {
+    if (!g.resimAdresi) return null;
+    let resim = kalemResimleri.get(l.id);
+    if (!resim) {
+      resim = el('img', {
+        sinif: 'levhaKalemResim', src: g.resimAdresi(l.id), alt: '', width: '48', height: '48', loading: 'lazy', decoding: 'async',
+        onerror: (/** @type {Event} */ e) => { /** @type {HTMLElement} */ (e.currentTarget).hidden = true; },
+      });
+      kalemResimleri.set(l.id, resim);
+    }
+    return resim;
+  };
   /** Levhanın adı iki parça: konu ve bakış ("Üst ekstremite kemikleri" / "önden"). @param {LevhaTanimi} l */
   const adParcalari = (l) => {
     const ad = dilde(l.ad);
@@ -1392,7 +1413,8 @@ export function levhaEkraniKur(g) {
             return el('li', {}, el('button', {
               type: 'button', sinif: l === levha ? 'levhaKalem secili' : 'levhaKalem', 'aria-current': l === levha ? 'true' : null,
               onclick: () => levhaSec(l.id),
-            }, el('span', { sinif: 'levhaKalemAd' }, konu), bakis ? el('span', { sinif: 'levhaKalemAlt' }, bakis) : null));
+            }, kalemResmi(l), el('span', { sinif: 'levhaKalemMetin' },
+              el('span', { sinif: 'levhaKalemAd' }, konu), bakis ? el('span', { sinif: 'levhaKalemAlt' }, bakis) : null)));
           }),
         ])));
     // Seçili levha listede görünür kalsın; yalnız liste kaydırılır, sayfa yerinde kalır.

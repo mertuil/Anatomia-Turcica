@@ -1,7 +1,7 @@
 // @ts-check
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AYAR, modelDosyaAdi, varlikAdresi } from '../site/js/ayar.js';
+import { AYAR, levhaResmiAdi, modelDosyaAdi, varlikAdresi } from '../site/js/ayar.js';
 
 test('varlikAdresi: sayfa bir alt klasörden yayınlansa da adres doğru çözülür', () => {
   assert.equal(varlikAdresi('veri/', 'yapilar.json', 'https://ornek.test/'), 'https://ornek.test/veri/yapilar.json');
@@ -22,6 +22,11 @@ test('varlikAdresi: taban tam adres olabilir (modeller başka sunucuya taşını
 test('modelDosyaAdi', () => {
   assert.equal(modelDosyaAdi('iskelet', 'hafif'), 'iskelet-hafif.glb');
   assert.equal(modelDosyaAdi('iskelet', 'ayrintili'), 'iskelet-ayrintili.glb');
+});
+
+test('levhaResmiAdi: çizimin küçük resmi model klasöründe, levha/ altında (339)', () => {
+  assert.equal(levhaResmiAdi('femur-isaretleri-on'), 'levha/femur-isaretleri-on.webp');
+  assert.equal(varlikAdresi(AYAR.modelTabani, levhaResmiAdi('kafatasi-on'), 'https://ornek.test/atlas/'), 'https://ornek.test/atlas/modeller/levha/kafatasi-on.webp');
 });
 
 test('ayarlar tutarlı: taban adresleri göreli, ilk düzey tanımlı, her modelin her düzeyde boyutu var', () => {
