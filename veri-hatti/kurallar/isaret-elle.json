@@ -7,6 +7,17 @@
   "bolgeler": [
     {"kemik": "corpus_sterni", "ta2": 1136, "renk": "#4fb3d9", "komsu": {"yapilar": ["cartilago_costalis_2", "cartilago_costalis_3", "cartilago_costalis_4", "cartilago_costalis_5", "cartilago_costalis_6", "cartilago_costalis_7"], "mm": 2}},
     {"kemik": "corpus_sterni", "ta2": 1717, "renk": "#e0a23c", "komsu": {"yapilar": ["manubrium_sterni"], "mm": 2}},
-    {"kemik": "corpus_sterni", "ta2": 1716, "renk": "#a77bd6", "komsu": {"yapilar": ["processus_xiphoideus"], "mm": 2}}
+    {"kemik": "corpus_sterni", "ta2": 1716, "renk": "#a77bd6", "komsu": {"yapilar": ["processus_xiphoideus"], "mm": 2}},
+    {"kemik": "femur", "grup": "proksimal", "ta2": 1361, "renk": "#4fb3d9", "tohumlar": [{"konum": [-0.081, 0.862, -0.004], "yaricap": 0.027}]},
+    {"kemik": "femur", "grup": "proksimal", "ta2": 1362, "renk": "#e05a5a", "tohumlar": [{"konum": [-0.0647, 0.8633, -0.0097], "yaricap": 0.01}]},
+    {"kemik": "femur", "grup": "proksimal", "ta2": 1363, "renk": "#6cc070", "tohumlar": [{"konum": [-0.104, 0.85, -0.007], "yaricap": 0.026}]},
+    {"kemik": "femur", "grup": "proksimal", "ta2": 1364, "renk": "#e0a23c", "tohumlar": [{"konum": [-0.1342, 0.8395, -0.0135], "yaricap": 0.025}, {"konum": [-0.13, 0.846, -0.026], "yaricap": 0.018}]},
+    {"kemik": "femur", "grup": "proksimal", "ta2": 1366, "renk": "#a77bd6", "tohumlar": [{"konum": [-0.0946, 0.7899, -0.0231], "yaricap": 0.012}]},
+    {"kemik": "femur", "grup": "distal", "ta2": 1380, "renk": "#4fb3d9", "tohumlar": [{"konum": [-0.052, 0.452, -0.036], "yaricap": 0.03}]},
+    {"kemik": "femur", "grup": "distal", "ta2": 1383, "renk": "#6cc070", "tohumlar": [{"konum": [-0.1027, 0.4558, -0.0363], "yaricap": 0.03}]},
+    {"kemik": "femur", "grup": "distal", "ta2": 1386, "renk": "#e0a23c", "tohumlar": [{"konum": [-0.079, 0.455, 0], "yaricap": 0.026}]},
+    {"kemik": "femur", "grup": "distal", "ta2": 1387, "renk": "#e05a5a", "tohumlar": [{"konum": [-0.0753, 0.4564, -0.036], "yaricap": 0.013}, {"konum": [-0.0765, 0.443, -0.03], "yaricap": 0.013}]},
+    {"kemik": "femur", "grup": "distal", "ta2": 1381, "renk": "#a77bd6", "tohumlar": [{"konum": [-0.0336, 0.4518, -0.0349], "yaricap": 0.02}]},
+    {"kemik": "femur", "grup": "distal", "ta2": 1384, "renk": "#d9d24f", "tohumlar": [{"konum": [-0.1156, 0.4593, -0.0295], "yaricap": 0.02}]}
   ]
 }

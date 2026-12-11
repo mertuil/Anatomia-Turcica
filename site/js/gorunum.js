@@ -142,7 +142,11 @@ export class Gorunum {
      * küplere ağın malzemesi ve katmanı geçer) @type {Set<() => void>}
      */
     this.uygulamaSonrasi = new Set();
-    /** Bölgeleri renklendirilmiş ağlar: ad -> ağın asıl köşe rengi (geri koymak için) @type {Map<string, THREE.BufferAttribute | undefined>} */
+    /**
+     * Bölgeleri renklendirilmiş ağlar: ad -> ağın asıl geometrisi (geri koymak için). Renk,
+     * geometrinin kopyasına yazılır: sağ ve sol kemik çoğu zaman aynı geometriyi paylaşır
+     * (biri öbürünün aynası), iki yan ayrı renk alır. @type {Map<string, THREE.BufferGeometry>}
+     */
     this.bolgeli = new Map();
   }
 
@@ -153,21 +157,28 @@ export class Gorunum {
    * @param {Map<string, Float32Array> | null} renkler ağ adı -> köşe renkleri (RGB)
    */
   bolgeleriBoya(renkler) {
-    for (const [ad, asil] of this.bolgeli) {
-      const ag = this.aglar.get(ad);
-      if (!ag) continue;
-      if (asil) ag.geometry.setAttribute('color', asil);
-      else ag.geometry.deleteAttribute('color');
-    }
-    this.bolgeli = new Map();
+    for (const ad of [...this.bolgeli.keys()]) this.#bolgeGeriAl(ad);
     for (const [ad, renk] of renkler ?? []) {
       const ag = this.aglar.get(ad);
       if (!ag) continue;
-      this.bolgeli.set(ad, /** @type {THREE.BufferAttribute | undefined} */ (ag.geometry.attributes.color));
-      ag.geometry.setAttribute('color', new THREE.BufferAttribute(renk, 3));
+      const asil = ag.geometry;
+      const kopya = asil.clone();
+      kopya.setAttribute('color', new THREE.BufferAttribute(renk, 3));
+      ag.geometry = kopya;
+      this.bolgeli.set(ad, asil);
     }
     this.#ortuleriKur();
     this.uygula();
+  }
+
+  /** Ağın renkli kopyasını bırakır, asıl geometrisini geri takar. @param {string} ad */
+  #bolgeGeriAl(ad) {
+    const asil = this.bolgeli.get(ad);
+    this.bolgeli.delete(ad);
+    const ag = this.aglar.get(ad);
+    if (!asil || !ag || ag.geometry === asil) return;
+    ag.geometry.dispose();
+    ag.geometry = asil;
   }
 
   /**
@@ -182,8 +193,8 @@ export class Gorunum {
     if (eski) {
       this.sahne.sahne.remove(eski.kok);
       for (const a of eski.aglar.keys()) {
+        this.#bolgeGeriAl(a); // asıl geometri modelle birlikte bırakılır; renkler yeni ağlara yeniden boyanır
         this.aglar.delete(a);
-        this.bolgeli.delete(a); // eski ağın rengi kendisiyle gider; renkler yeni ağlara yeniden boyanır
       }
       modelBirak(eski.kok);
     }

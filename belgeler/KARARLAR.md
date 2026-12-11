@@ -1171,6 +1171,8 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Bölgeler sayfada, yüklü modelin köşelerinden hesaplanır (`site/js/bolge.js`); hafif ve ayrıntılı modelde aynı kural çalışır. İki yol var: `komsu` (kemiğin verilen yapılara birkaç mm uzaklıktaki köşeleri; eklem yüzleri için) ve `tohumlar` (yarıçaplı tohum noktaları; köşe en yakın tohuma gider). Tohumlar sağ taraf için yazılır, sol tarafta aynalanır.
    - Kartta "Bölgeleri renklendir" düğmesi kemiği izole eder ve bölgeleri boyar; altında renkli liste çıkar (gruplu kemikte proksimal ve distal başlıklarıyla). "Renkleri kaldır" yalnız renkleri kaldırır; izole kalır. Kart kapanınca renkler de kalkar.
    - İlk kemik corpus sterni: Angulus sterni'nin Z-Anatomy noktası gövdenin ortasındaydı (açının yaklaşık 4 cm altında); manubrium ile birleşme yerine taşındı. Incisurae costales (TA2 1136) işaret olarak eklendi. Bölgeler: Incisurae costales, Symphysis manubriosternalis (1717), Synchondrosis xiphosternalis (1716). Üç terim FIPAT'tan okunup tabloya eklendi (okuma `ham/ta2/okuma/isaret-elle/`). EasyAnat'taki "Sternum" adlı işaret kemiğin kendisi olduğu için eklenmedi.
+   - Femur: EasyAnat'taki 28 işaretin hepsi bizde zaten vardı. Bölgeler tohumlarla: proksimal uçta caput (merkezi köşelere küre oturtularak bulundu), fovea capitis, collum, trochanter major ve minor; distal uçta iki condylus, facies patellaris, fossa intercondylaris ve iki epicondylus.
+   - Sağ ve sol kemik çoğu zaman aynı geometriyi paylaşır (biri öbürünün aynası). Renk bu yüzden geometrinin kopyasına yazılır; renkler kalkınca asıl geometri geri takılır. Her yan kendi tohumlarıyla ayrı hesaplanır.
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 

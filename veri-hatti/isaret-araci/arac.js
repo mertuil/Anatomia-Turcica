@@ -3,6 +3,7 @@
 // komsuKoseler(yapi, taraf, komsular, mm)
 import * as THREE from 'three';
 import { modelYukle } from '../../site/js/model.js';
+import { bolgeleriHesapla } from '../../site/js/bolge.js';
 
 const tuval = /** @type {HTMLCanvasElement} */ (document.getElementById('c'));
 const ust = /** @type {HTMLCanvasElement} */ (document.getElementById('ust'));
@@ -48,7 +49,7 @@ async function ekYukle(model) {
 /**
  * @param {string} yapi @param {string} taraf @param {string | number[]} yon
  * @param {{ ad: string, konum: number[], renk?: string }[]} [noktalar]
- * @param {{ komsular?: string[], pay?: number, renkler?: { koseler: number[], renk: string }[] }} [secenek]
+ * @param {{ komsular?: string[], pay?: number, merkez?: number[], renkler?: { koseler: number[], renk: string }[] }} [secenek]
  */
 function goster(yapi, taraf, yon, noktalar = [], secenek = {}) {
   for (const a of aglar.values()) { a.visible = false; a.material = malzeme; }
@@ -58,7 +59,7 @@ function goster(yapi, taraf, yon, noktalar = [], secenek = {}) {
   for (const k of secenek.komsular ?? []) for (const a of bul(k, taraf)) { a.visible = true; a.material = soluk; }
   for (const r of secenek.renkler ?? []) boya(gorunen[0], r.koseler, r.renk);
   const kutu = new THREE.Box3(); for (const a of gorunen) kutu.expandByObject(a);
-  const merkez = kutu.getCenter(new THREE.Vector3());
+  const merkez = secenek.merkez ? new THREE.Vector3(...secenek.merkez) : kutu.getCenter(new THREE.Vector3());
   const yaricap = kutu.getSize(new THREE.Vector3()).length() / 2;
   const d = new THREE.Vector3(...(typeof yon === 'string' ? YONLER[yon] : yon)).normalize();
   const uzak = (yaricap * (secenek.pay ?? 1.15)) / Math.sin(THREE.MathUtils.degToRad(kamera.fov / 2)) / Math.min(1, G / Y);
@@ -172,9 +173,44 @@ function boya(ag, indisler, renk) {
 /** @param {THREE.Mesh} ag */
 function renkleriKaldir(ag) { if (ag.geometry.attributes.color) ag.geometry.deleteAttribute('color'); }
 
+/**
+ * Bölgeleri sayfadaki hesapla (site/js/bolge.js) boyar ve çizer; bölge başına köşe sayısını verir.
+ * @param {string} yapi @param {string} taraf @param {string | number[]} yon @param {any[]} bolgeler
+ * @param {{ ad: string, konum: number[], renk?: string }[]} [noktalar] @param {any} [secenek]
+ */
+function bolgeGoster(yapi, taraf, yon, bolgeler, noktalar = [], secenek = {}) {
+  goster(yapi, taraf, yon, [], secenek);
+  const sonuc = bolgeleriHesapla(gorunen, bolgeler, /** @type {any} */ (taraf), (y) => bul(y, taraf));
+  const sayi = bolgeler.map(() => 0);
+  for (const [ag, sira] of sonuc) {
+    bolgeler.forEach((b, j) => {
+      const ind = []; for (let i = 0; i < sira.length; i++) if (sira[i] === j) ind.push(i);
+      sayi[j] += ind.length; if (ind.length) boya(ag, ind, b.renk);
+    });
+  }
+  const yerler = goster2(noktalar);
+  return { sayi, yerler };
+}
+
+/** Görünen ağları yeniden çizer (renkleri silmeden), noktaları üstüne koyar. */
+function goster2(noktalar) {
+  ciz.render(sahne, kamera);
+  const c = ust.getContext('2d'); c.clearRect(0, 0, G, Y);
+  c.font = '13px system-ui'; c.textBaseline = 'middle';
+  const out = [];
+  for (const n of noktalar) {
+    const p = new THREE.Vector3(...n.konum).project(kamera);
+    const x = (p.x + 1) / 2 * G, y = (1 - p.y) / 2 * Y;
+    c.fillStyle = n.renk ?? '#ffd23f'; c.beginPath(); c.arc(x, y, 4, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff'; c.fillText(n.ad, x + 8, y);
+    out.push({ ad: n.ad, x: Math.round(x), y: Math.round(y) });
+  }
+  return out;
+}
+
 function yapilar() { return [...new Set([...aglar.values()].map((a) => a.userData.yapi))].sort(); }
 
 // @ts-ignore
-window.A = { yukle, ekYukle, goster, isin, enYakin, komsuKoseler, koseler, yapilar, boya, aglar: () => [...aglar.keys()] };
+window.A = { yukle, ekYukle, goster, bolgeGoster, isin, enYakin, komsuKoseler, koseler, yapilar, boya, aglar: () => [...aglar.keys()] };
 // @ts-ignore
 window.HAZIR = true;

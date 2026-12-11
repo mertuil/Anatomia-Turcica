@@ -126,14 +126,14 @@ export function bolgeleriHesapla(kemikAglari, bolgeler, taraf, komsuAglari) {
 /**
  * Bölgelerin köşe renkleri: ağın kendi köşe renkleri, bölgedeki köşelerde bölgenin rengiyle
  * değiştirilir.
- * @param {THREE.Mesh} ag
+ * @param {THREE.BufferGeometry} geometri Ağın asıl (boyanmamış) geometrisi
  * @param {Int16Array} bolgeSirasi
  * @param {Bolge[]} bolgeler
  * @returns {Float32Array}
  */
-export function bolgeRenkleri(ag, bolgeSirasi, bolgeler) {
-  const eski = /** @type {THREE.BufferAttribute | undefined} */ (ag.geometry.attributes.color);
-  const say = ag.geometry.attributes.position.count;
+export function bolgeRenkleri(geometri, bolgeSirasi, bolgeler) {
+  const eski = /** @type {THREE.BufferAttribute | undefined} */ (geometri.attributes.color);
+  const say = geometri.attributes.position.count;
   const renk = new Float32Array(say * 3);
   const varsayilan = new THREE.Color('#e9dcc0');
   for (let i = 0; i < say; i++) {

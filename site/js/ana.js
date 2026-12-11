@@ -33,7 +33,7 @@ import { sistemPaneliKur } from './sahneler-arayuz.js';
 import { sahneCubuguKur } from './cubuk-arayuz.js';
 import { gecerliTema, temaSec } from './tema.js';
 import { rehberKur } from './rehber-arayuz.js';
-import { adinDili, atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, kartlariBagla, quizAdaylari, veriYukle, yandaMi, yapiAdi, yapiAglari } from './veri.js';
+import { adinDili, agTarafi, atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, kartlariBagla, quizAdaylari, veriYukle, yandaMi, yapiAdi, yapiAglari } from './veri.js';
 import { gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from './yapisma.js';
 import { ALAN_RENGI, YapismaGorunumu } from './yapisma-arayuz.js';
 
@@ -1794,22 +1794,26 @@ async function basla() {
     for (const { kemik, bolgeler } of secimBolgeleri(s)) {
       const kayit = dizin.kimlikten.get(kemik);
       if (!kayit) continue;
-      const adlar = yapiAglari(kayit, taraf).filter((a) => gorunum.aglar.has(a));
-      const aglar = adlar.map((a) => /** @type {THREE.Mesh} */ (gorunum.aglar.get(a)));
-      boyanan.push(...aglar);
-      const yan = /** @type {'sag' | 'sol' | 'tek'} */ (kayit.taraf === 'cift' ? (taraf ?? 'sag') : 'tek');
-      const komsuAglari = (/** @type {string} */ id) => {
-        const k = dizin.kimlikten.get(id);
-        if (!k) return [];
-        return yapiAglari(k, k.taraf === 'cift' ? (yan === 'tek' ? null : yan) : null)
-          .map((a) => gorunum.aglar.get(a))
-          .filter((a) => a !== undefined);
-      };
-      const siralar = bolgeleriHesapla(aglar, bolgeler, yan, komsuAglari);
-      adlar.forEach((ad, i) => {
-        const sira = siralar.get(aglar[i]);
-        if (sira) renkler.set(ad, bolgeRenkleri(aglar[i], sira, bolgeler));
-      });
+      const tumAdlar = yapiAglari(kayit, taraf).filter((a) => gorunum.aglar.has(a));
+      // Her yan ayrı hesaplanır: tohumlar sağ yan için yazılır, sol yanda aynalanır.
+      for (const yan of /** @type {const} */ (['sag', 'sol', 'tek'])) {
+        const adlar = tumAdlar.filter((a) => agTarafi(a) === yan);
+        if (!adlar.length) continue;
+        const aglar = adlar.map((a) => /** @type {THREE.Mesh} */ (gorunum.aglar.get(a)));
+        boyanan.push(...aglar);
+        const komsuAglari = (/** @type {string} */ id) => {
+          const k = dizin.kimlikten.get(id);
+          if (!k) return [];
+          return yapiAglari(k, k.taraf === 'cift' && yan !== 'tek' ? yan : null)
+            .map((a) => gorunum.aglar.get(a))
+            .filter((a) => a !== undefined);
+        };
+        const siralar = bolgeleriHesapla(aglar, bolgeler, yan, komsuAglari);
+        adlar.forEach((ad, i) => {
+          const sira = siralar.get(aglar[i]);
+          if (sira) renkler.set(ad, bolgeRenkleri(gorunum.bolgeli.get(ad) ?? aglar[i].geometry, sira, bolgeler));
+        });
+      }
     }
     const ayni = bolgeRenkli.aglar.length === boyanan.length && boyanan.every((a, i) => a === bolgeRenkli?.aglar[i]) && gorunum.bolgeli.size === renkler.size;
     if (ayni) return;
