@@ -1191,6 +1191,7 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Kalıplı işaret yeni bir alandır (`kalip`): işaret dosyasında (CC BY-SA) TA2 terimi ve noktaları durur; kurulmuş ad, yapı adlarındaki gibi korumalı ad dosyasında (`adlar.json`) aynı kimlikle durur. Kalıp onaylanmadıkça işaretler yalnız `?taslak=1` görünümünde çıkar; yayın kopyasında adlar çıktığı için yayında görünmezler. Bir kemikte kalıplı işaretler gösterilince aynı terimin tek noktası (Incisurae costales) listeden ve modelden çıkar.
    - Orta hattaki kemikte iki yanlı işaret artık `sag` ve `sol` noktalarla durabilir (denetim ve sayfanın çizimi buna göre düzeltildi).
    - Noktalar modelin köşelerinden hesaplandı: her kıkırdağın gövdeye değdiği yerin hizasında, gövdenin ön yüzünün yan kenarı. Temas yerinin kendisi kıkırdağın arkasında kalıyor, etiket önden görünmüyordu. Aynı sebeple yayındaki Incisurae costales noktası da ön kenara alındı; önceden modelde etiketi hiç görünmüyordu.
+   - Sahibi 11 Aralık'ta `incisura-costalis` kalıbını onayladı (bayrak onun adına çevrildi); altı ad yayına girer, tek Incisurae costales noktası sayfada gösterilmez.
 
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
