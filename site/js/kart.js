@@ -209,7 +209,7 @@ function isaretBolumu(g) {
     el('summary', {}, el('h3', {}, el('span', { sinif: 'renk isaret', 'aria-hidden': 'true' }), t('isaret.baslik'), el('span', { sinif: 'isaretSayi' }, String(sayi)))),
   ));
   // Liste kapalı gelir; bir işaret seçiliyken açıktır. İşaretler ve adları modelde
-  // varsayılan olarak görünür; düğme gizler ve yeniden gösterir (310).
+  // kapalı başlar; düğme gösterir ve yeniden gizler (331).
   ayrinti.open = b.acik || Boolean(b.aktif);
   ayrinti.addEventListener('toggle', () => g.olay.isaretAc?.(ayrinti.open));
   const goster = el(

@@ -1161,6 +1161,11 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Kartta "Görüntülemede" bölümü (EasyAnat'taki "In imaging" listesinin karşılığı): yapı birden çok görüntüleme setinde etiketliyse açılır bölüm setleri listeler; her bağ yapıyı o sette açar (`#/goruntu/<set>/<yapı>`). "Kesit görüntüsü" düğmesi ilk sete gitmeyi sürdürür. Bölüm kapalı gelir, kart yeniden çizilince açıklığı korunur.
    - Sahibinin kararı: bundan sonra her ekranda EasyAnat ile yan yana görüntüyle birlikte düğme düğme davranış listesi verilir.
 
+331. **Yapı kartında işaretler ve Gizle EasyAnat'taki gibi (11 Aralık 2026).** Sahibinin kararı ("EasyAnat gibi olsun"); 330'daki davranış listesinin B bölümü.
+   - Kemik işaretleri modelde kapalı başlar; karttaki "İşaretleri göster" düğmesi açar, "İşaretleri gizle" yeniden kapatır (310'daki "varsayılan açık" kararı bu yönüyle değişti). Kapalıyken listeden seçilen işaret yine çizilir.
+   - "Gizle" yapıyı sahneden kaldırır ve kartı kapatır (EasyAnat'ta "Delete"). Geri getirme üst çubuktaki "Tümünü göster" ya da "Geri al" ile. İzoleyken gizlenen yapı, kart kapanıp eski sahneye dönülünce de gizli kalır. Yapı listeden gizlenmişse kartta düğme "Göster"dir; basınca yapı döner, kart açık kalır.
+   - Seçimde kamera: modelde dokunulan yapıya kamera zaten uçuyordu (`secimeUc`; genel görünümden Corpus sterni'ye uzaklık 4,14 → 0,38). Değişiklik gerekmedi; 330'daki listede bu madde yanlışlıkla fark diye yazılmıştı.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.

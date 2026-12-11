@@ -207,8 +207,8 @@ async function basla() {
   let isaret = { durum: 'bekliyor' };
   /** Kartta ya da modelde seçilen kemik işaretinin kimliği; yapı seçimi değişince bırakılır. @type {string | null} */
   let aktifIsaret = null;
-  /** Kemik işaretleri ve adları modelde görünür mü (310: seçimde açık başlar) */
-  let kemikIsaretGorunur = true;
+  /** Kemik işaretleri ve adları modelde görünür mü (331: EasyAnat'taki gibi kapalı başlar, karttaki düğmeyle açılır) */
+  let kemikIsaretGorunur = false;
   /** Karttaki işaret listesi açık mı */
   let kemikIsaretAcik = false;
   /** Seçili kemiğin yapışma alanları modelde çiziliyor mu (karttaki liste açık; 306) */
@@ -1876,8 +1876,18 @@ async function basla() {
             sahne.sigdir(gorunum.kutu(aglar), { pay: 1.5 });
           },
           gizle: () => {
-            if (gorunum.hepsiGizli(aglar)) gorunum.goster(aglar);
-            else gorunum.gizle(aglar);
+            // EasyAnat'taki "Delete" gibi: yapı sahneden kalkar ve kart kapanır (331). Geri getirme
+            // üst çubuktaki "Tümünü göster" ya da "Geri al" ile. İzoleyken kart kapanınca eski sahneye
+            // dönülür; gizlenen yapı orada da gizli kalır.
+            if (gorunum.hepsiGizli(aglar)) {
+              // listeden gizlenmiş yapının kartında düğme "Göster"dir: geri getirir, kart açık kalır
+              gorunum.goster(aglar);
+              gorunurlukDegisti();
+              return;
+            }
+            gorunum.gizle(aglar);
+            if (izoleOncesi) for (const a of aglar) izoleOncesi.gizli.add(a);
+            secimiKaldir();
             gorunurlukDegisti();
           },
           karsilastir: () => karsilastirmayaBasla(),
@@ -1916,7 +1926,7 @@ async function basla() {
     karsiBirak();
     if (secim?.yapi !== yapi) {
       kemikIsaretAcik = false;
-      kemikIsaretGorunur = true;
+      kemikIsaretGorunur = false;
       kemikYapismaAcik = false;
     }
     secim = yeni;
