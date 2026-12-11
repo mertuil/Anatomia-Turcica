@@ -1153,6 +1153,13 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
    - Set bilgisine iki isteğe bağlı alan eklendi: `duzeySorulur` (hazırlama betiği tek tek omur ve disk sınıflarının "sorulmaz"ını yok sayar; alan set kaydına yazılmaz) ve `quizDuzlemleri` (şemada; quiz soruları yalnız bu düzlemlerde sorulur). Düzey ancak sagitalde sayılarak bulunur; koronal kesitte küçük bir disk tahmine kalıyordu.
    - Görüntü gövdenin alt kısmında çok koyuydu: `omurga-ayir.py` parlaklığı yatay kesit kesit eşitler (dokunun %95 yüzdeliği 15 mm'lik pencereyle yumuşatılır, çarpan 0,5-8) ve üst sınırı omurganın 30 mm çevresindeki dokunun %99,5 yüzdeliğinden alır. Set "parlak" pencereyle açılır. Gürültü de yükseldiği için set 6,5 MB'tan 13 MB'a çıktı.
 
+330. **Keşfet'te yapı kartının izole düğmesi geri döner, kart kapanınca izole biter, önden görünüm görünenleri kadraja alır (11 Aralık 2026).** Sahibinin yayındaki sitede bulduğu dört davranış:
+   - İzole edince kartın düğmesi "Tümünü göster" olur (EasyAnat'ta "Show the whole skeleton"); basınca gizlenenler ve kamera izole etmeden önceki hâline döner (`izoleOncesi`: gizli küme ve kamera pozu; `gorunum.gizliyiKur`, `sahne.pozaGit`).
+   - Kart kapanınca (çarpı, Esc, boşa tıklama, adresin seçimsiz hâle dönmesi) izole biter ve aynı geri dönüş olur. Sahne değişirken ya da yapının katmanı kapanınca geri dönülmez, yalnız kayıt silinir. EasyAnat burada izoleyi sürdürüp altta "Show everything again" şeridi gösteriyor; sahibinin açık talimatı izlendi.
+   - "Önden görünüm" düğmesi görünen yapıları 1,15 payla kadraja alır (önceden 1,03; izole edilmiş femurun başı üst çubuğun altına giriyordu). Açılıştaki bütün beden görünümü 1,03'te kaldı. EasyAnat'ta izoleyken "Front view" bütün beden kadrajına gidiyor, kemik küçücük kalıyor; sahibinin talimatı izlendi.
+   - Üst çubuktaki "Tümünü göster" gizlenenleri gösterir ve kamerayı önden bütün sahneye götürür; izole kaydını siler ("Geri al" da siler).
+   - Sahibinin kararı: bundan sonra her ekranda EasyAnat ile yan yana görüntüyle birlikte düğme düğme davranış listesi verilir.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.

@@ -519,9 +519,11 @@ export class Sahne {
    * Önden görünüm: hasta karşıdan görülür (hastanın sağı ekranın solunda).
    * @param {THREE.Box3} kutu
    * @param {number} [sure]
+   * @param {number} [pay] Açılıştaki bütün beden ekranı doldursun diye 1,03; düğme daha geniş
+   *   bir pay verir ki izole edilmiş tek yapı çubukların altına girmesin.
    */
-  ondenBak(kutu, sure = 420) {
-    this.sigdir(kutu, { yon: ONDEN, pay: 1.03, sure, ortaya: true });
+  ondenBak(kutu, sure = 420, pay = 1.03) {
+    this.sigdir(kutu, { yon: ONDEN, pay, sure, ortaya: true });
   }
 
   /**

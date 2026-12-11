@@ -65,6 +65,8 @@ const DAR_DUZEN = '(max-width: 767px), (hover: none) and (pointer: coarse) and (
  * Kameranın seçilen yapıya bakabileceği yönler (hedeften kameraya; secimeUc): yatayda 45 derece
  * aralıkla sekiz yön, hafif yukarıdan, bir de tepeden.
  */
+/** Önden görünüm düğmesinin ve "Tümünü göster"in çerçeve payı: görünenler çubukların altına girmez. */
+const ONDEN_PAYI = 1.15;
 const BAKIS_ADAYLARI = [
   ...Array.from({ length: 8 }, (_, i) => new THREE.Vector3(Math.sin((i * Math.PI) / 4), 0.25, Math.cos((i * Math.PI) / 4)).normalize()),
   new THREE.Vector3(0, 1, 0.35).normalize(),
@@ -157,6 +159,12 @@ async function basla() {
   let kip = 'gezinti';
   /** Seçili kayıt; taraf null ise iki taraf birden. @type {{ yapi: Yapi, taraf: 'sag' | 'sol' | null } | null} */
   let secim = null;
+  /**
+   * İzole etmeden önceki görünürlük ve kamera pozu; izole yokken null. Kartın "Tümünü göster"i
+   * ve kartın kapanması bu hâle döndürür (330. karar).
+   * @type {{ gizli: Set<string>, poz: ReturnType<Sahne['pozAl']> } | null}
+   */
+  let izoleOncesi = null;
   /** İlk açılış rehberi (306-307): model yüklenince, Keşfet'te, kart ve kesit kapalıyken görünür. */
   let rehberHazir = false;
   const rehber = rehberKur(rehberOgesi, { dokunmatik: window.matchMedia?.('(pointer: coarse)').matches === true, t });
@@ -709,7 +717,7 @@ async function basla() {
   const kesitIpucu = ipucu('↑ ↓', t('ipucu.oklar'));
   const ondenDugme = el(
     'button',
-    { type: 'button', sinif: 'yuvarlak ondenDugme', id: 'ondenBak', title: t('arac.onGorunum'), 'aria-label': t('arac.onGorunum'), onclick: () => sahne.ondenBak(gorunum.kutu(gorunum.gorunenler())) },
+    { type: 'button', sinif: 'yuvarlak ondenDugme', id: 'ondenBak', title: t('arac.onGorunum'), 'aria-label': t('arac.onGorunum'), onclick: () => sahne.ondenBak(gorunum.kutu(gorunum.gorunenler()), 420, ONDEN_PAYI) },
     simge('on'),
     el('span', { sinif: 'etiket', 'aria-hidden': 'true' }, t('arac.onGorunum')),
   );
@@ -1111,7 +1119,7 @@ async function basla() {
     // Seçili yapının hiçbir ağı çizilmiyorsa (katmanı kapatıldı) seçim kalkar.
     if (secim && kip === 'gezinti') {
       const aglar = kapsananAglar(secim.yapi, dizin.cocuklar, secim.taraf);
-      if (aglar.length && aglar.every((a) => kapali.has(a))) secimiKaldir();
+      if (aglar.length && aglar.every((a) => kapali.has(a))) secimiKaldir(false);
     }
     // Karşılaştırmadaki ikinci yapı için de aynısı: karşılaştırma yeni bir ikinci yapı bekler.
     if (karsi?.b) {
@@ -1375,10 +1383,14 @@ async function basla() {
       karsilastir: () => (karsi ? karsilastirmayiBitir() : karsilastirmayaBasla()),
       liste: () => yanPanelAc('liste', !listePaneli.acik()),
       tumu: () => {
+        // Gizlenenler döner, kamera da bütün sahneye önden bakar.
+        izoleOncesi = null;
         gorunum.tumunuGoster();
         gorunurlukDegisti();
+        sahne.ondenBak(gorunum.kutu(gorunum.gorunenler()), 420, ONDEN_PAYI);
       },
       geri: () => {
+        izoleOncesi = null;
         gorunum.geriAl();
         gorunurlukDegisti();
       },
@@ -1517,7 +1529,7 @@ async function basla() {
     const kurulum = sahneKur(sahneVerisi, kimlik);
     if (!kurulum) return false;
     karsiBirak();
-    secimiKaldir();
+    secimiKaldir(false);
     ekli = new Set();
     gorunum.gorunurluguSifirla();
     katmanDurumu = kurulum.durum;
@@ -1828,6 +1840,7 @@ async function basla() {
         altYapilar: dizin.cocuklar.get(s.yapi.id) ?? [],
         uyeSayisi: kapsananYapilar(s.yapi, dizin.cocuklar).length,
         gizli: gorunum.hepsiGizli(aglar),
+        izoleli: Boolean(izoleOncesi),
         daraltilmis: kartDaraltilmis,
         hataAdresi: hataBagi(s),
         yapisma: yapismaKarti(s),
@@ -1844,6 +1857,9 @@ async function basla() {
             sahne.sigdir(gorunum.kutu(aglar), { pay: 1.9 });
           },
           izole: () => {
+            // İzoleyken düğme "Tümünü göster"dir: sahne ve kamera izole etmeden önceki hâline döner.
+            if (izoleyiBitir()) return;
+            izoleOncesi = { gizli: new Set(gorunum.gizli), poz: sahne.pozAl() };
             gorunum.izoleEt(aglar);
             gorunurlukDegisti();
             sahne.sigdir(gorunum.kutu(aglar), { pay: 1.5 });
@@ -1944,7 +1960,26 @@ async function basla() {
     sahne.sigdir(kutu, { ...secenek, yon, sure: 560, donerek: yon !== simdiki });
   }
 
-  function secimiKaldir() {
+
+  /** İzoleyi bitirir: gizlenenler ve kamera izole etmeden önceki hâline döner. @returns {boolean} İzole varsa true */
+  function izoleyiBitir() {
+    if (!izoleOncesi) return false;
+    const { gizli, poz } = izoleOncesi;
+    izoleOncesi = null;
+    gorunum.gizliyiKur(gizli);
+    sahne.pozaGit(poz, 420);
+    gorunurlukDegisti();
+    return true;
+  }
+
+  /**
+   * Seçimi kaldırır (kart kapanır). Kullanıcı kartı kapatınca izole de biter; sahne değişirken
+   * (geriGetir false) eski görünürlüğe dönülmez, yalnız izole kaydı silinir.
+   * @param {boolean} [geriGetir]
+   */
+  function secimiKaldir(geriGetir = true) {
+    if (geriGetir) izoleyiBitir();
+    else izoleOncesi = null;
     if (!secim) return;
     karsiBirak();
     secim = null;

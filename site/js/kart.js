@@ -30,7 +30,7 @@ import { KART_BOLUMLERI, TERIM_DILLERI, adinDili, altAd, esanlamlar, kartGorunur
  * @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri
  * @typedef {{
  *   yapi: Yapi, taraf: 'sag' | 'sol' | null, terimDili: TerimDili, arayuzDili: 'tr' | 'en', t: Ceviri,
- *   taslak: boolean, kimlikten: Map<string, Yapi>, altYapilar?: Yapi[], uyeSayisi: number, gizli: boolean, daraltilmis: boolean,
+ *   taslak: boolean, kimlikten: Map<string, Yapi>, altYapilar?: Yapi[], uyeSayisi: number, gizli: boolean, izoleli?: boolean, daraltilmis: boolean,
  *   hataAdresi: string | null, yapisma?: YapismaBolumu | null, isaret?: IsaretBolumu | null,
  *   tablolar?: KartTablolari, kartDurumu?: 'hazir' | 'iniyor' | 'hata', atlasKart?: AtlasKarti | null,
  *   goruntuAdresi?: string | null,
@@ -395,7 +395,8 @@ export function kartOlustur(g) {
     'div',
     { sinif: 'kartEylem' },
     eylemDugmesi('odak', t('arac.odakla'), g.olay.odakla),
-    eylemDugmesi('izole', t('arac.izole'), g.olay.izole),
+    // izoleyken aynı düğme izole etmeden önceki sahneyi geri getirir
+    g.izoleli ? eylemDugmesi('goster', t('arac.tumu'), g.olay.izole) : eylemDugmesi('izole', t('arac.izole'), g.olay.izole),
     eylemDugmesi(g.gizli ? 'goster' : 'gizle', g.gizli ? t('arac.goster') : t('arac.gizle'), g.olay.gizle),
     eylemDugmesi('karsilastir', t('arac.karsilastir'), g.olay.karsilastir),
   );

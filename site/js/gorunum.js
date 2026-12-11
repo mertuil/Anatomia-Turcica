@@ -416,6 +416,12 @@ export class Gorunum {
     if (degisti) this.#gizliyiDegistir(yeni);
   }
 
+  /** Gizli ağları verilen kümeye eşitler (geri alınabilir). @param {Iterable<string>} aglar */
+  gizliyiKur(aglar) {
+    const yeni = new Set(aglar);
+    if (yeni.size !== this.gizli.size || [...yeni].some((a) => !this.gizli.has(a))) this.#gizliyiDegistir(yeni);
+  }
+
   tumunuGoster() {
     if (this.gizli.size) this.#gizliyiDegistir(new Set());
   }
