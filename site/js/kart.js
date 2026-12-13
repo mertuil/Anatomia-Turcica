@@ -405,7 +405,11 @@ export function kartOlustur(g) {
   if (yapi.ad.kisa) baslik.append(' ', el('span', { sinif: 'kisaAd', lang: 'la' }, yapi.ad.kisa));
   const adlar = el('div', { sinif: 'kartAdlar' }, ustSatir, baslik);
   const es = esanlamlar(yapi, baslikDili);
-  if (es.length) adlar.append(terimOgesi('p', es.join(' · '), baslikDili, 'kartEs'));
+  if (es.length) {
+    // Eş anlamlılar etiketli tek satırda (TA2'deki öbür adlar); aramada da bulunur.
+    const esSatir = el('p', { sinif: 'kartEs' }, el('span', { sinif: 'kartEsEtiket' }, `${t('kart.esanlam')}: `), terimOgesi('span', es.join(' · '), baslikDili));
+    adlar.append(esSatir);
+  }
   const trAd = altAd(yapi, terimDili);
   if (trAd) {
     const satir = terimOgesi('p', trAd, 'tr', 'kartTr');
