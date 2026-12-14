@@ -14,7 +14,8 @@
 //  5. TA2 kimliği olan kayıtların adı var mı; denetlenmiş kayıtların Latince ve
 //     İngilizce adı terim tablosuyla (veri-hatti/terimler/ta2-fipat.csv) aynı mı
 //  6. adlar.json ve kartlar.json kayıtları bir yapıya bağlı mı; kalıpla kurulmuş
-//     adlar yalnız TA2'de tekil terimi olmayan yapılarda mı; kalıpları tanımlı mı
+//     adlar yalnız TA2'de tekil terimi olmayan yapılarda mı; kalıpları tanımlı mı; kartın
+//     ortak metin kaydı üst zincirdeki, kartı olan bir grup mu (347. karar)
 //  7. Model dosyalarındaki her ağın bir yapı kaydı, her yapı kaydının modelde
 //     karşılığı var mı (hafif ve ayrıntılı dosyada ayrı ayrı)
 //  8. Eşleme tablolarındaki her yapının kaydı var mı (yapışma tablosu 11., işaret tablosu
@@ -356,6 +357,24 @@ export function tumDenetimler() {
     if (kartSahibi.has(k.id)) hatalar.push(`kartlar.json: "${k.id}" kaydı yineleniyor`);
     kartSahibi.add(k.id);
     if (!kayit.has(k.id)) hatalar.push(`kartlar.json: "${k.id}" için yapı kaydı yok`);
+  }
+  // Ortak metin (347. karar): kart, üst zincirindeki bir grup kaydının kartına bağlanır; o kart
+  // kendisi ortak metne bağlı olmaz.
+  const kartlarDizini = new Map(kartlar.map((k) => [k.id, k]));
+  for (const k of kartlar) {
+    if (k.ortak === undefined) continue;
+    const ad = `kartlar.json: "${k.id}"`;
+    const hedef = kartlarDizini.get(k.ortak);
+    if (!hedef) hatalar.push(`${ad}: ortak metin kaydı "${k.ortak}" için kart yok`);
+    else if (hedef.ortak !== undefined) hatalar.push(`${ad}: ortak metin kaydı "${k.ortak}" kendisi de ortak metne bağlı`);
+    if (kayit.get(k.ortak)?.tur !== 'grup') hatalar.push(`${ad}: ortak metin kaydı "${k.ortak}" grup kaydı değil`);
+    const gorulen = new Set([k.id]);
+    let u = kayit.get(k.id)?.ust;
+    while (u != null && u !== k.ortak && !gorulen.has(u)) {
+      gorulen.add(u);
+      u = kayit.get(u)?.ust;
+    }
+    if (u !== k.ortak) hatalar.push(`${ad}: ortak metin kaydı "${k.ortak}" yapının üst zincirinde değil`);
   }
 
   // 7. Model dosyaları

@@ -166,6 +166,7 @@ Metin bölümleri Baş-Boyun Anatomi Atlası'ndaki kartlarla aynıdır. Her böl
 | `kaynak` | Dayanılan kaynaklar: `eser` ve `sayfa` |
 | `dogrulandi` | Kart metninin sahibince onaylandığını gösterir (zorunlu) |
 | `not` | Düzenleme notu; yayınlanmaz |
+| `ortak` | Türün ortak metnini taşıyan grup kaydı (347. karar). Tipik omur, costa ve phalanx kartları yalnız kemiğe özgü cümleleri taşır; ortak metin bu kaydın kartındadır ve kartta, kemiğin kendi metni ve kaynaklarından sonra "Ortak özellikler" başlığıyla gösterilir. Kayıt yapının üst zincirinde durur ve kendi kartı ortak metne bağlı olmaz (`veri-hatti/dogrula.mjs`) |
 
 **Kas bilgisi.** Sahibinin kas simülatöründeki onaylı kayıtlardan `veri-hatti/kas-kartlari.mjs` ile üretilir; metin değiştirilmez, elle düzenlenmez (`VERI-HATTI.md`, "Kas kartları"). Dört alanın her biri en az bir değer taşır:
 

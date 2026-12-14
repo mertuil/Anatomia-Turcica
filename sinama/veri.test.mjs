@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  adinDili, agTarafi, bolumAnahtari, altAd, cocukDizini, dizinKur, esanlamlar, gorunurYapilar, kapsananAglar, kapsananYapilar, kartGorunur, kartlariBagla,
+  adinDili, agTarafi, bolumAnahtari, altAd, cocukDizini, dizinKur, esanlamlar, gorunurYapilar, kapsananAglar, kapsananYapilar, kartGorunur, kartlariBagla, ortakKartYapisi,
   quizAdaylari, ustZinciri, yandaMi, yapiAdi, yapiAglari, yapilariBirlestir, yayinAdlari, yayinGorunumu, yayinKartlari, yayinYapilari,
 } from '../site/js/veri.js';
 import { ornekYapilar, yapi } from './ornekler.mjs';
@@ -220,6 +220,22 @@ test('kartGorunur: onaylanmamış kart metni yayın görünümünde görünmez',
   assert.equal(kartGorunur(bosKart, true), false, 'metni boş kart');
   const yalnizEn = yapi('x', { la: 'X' }, { kart: { klinik: { en: 'Text.' }, dogrulandi: true } });
   assert.equal(kartGorunur(yalnizEn, false), true);
+});
+
+test('ortakKartYapisi: ortak metin grubun kartından gelir; onaysız grup kartı yayında gösterilmez', () => {
+  const grup = yapi('vertebrae_thoracicae', { la: 'Vertebrae thoracicae' }, { tur: 'grup', taraf: 'tek', kart: { kisaca: { tr: 'Ortak metin.' }, dogrulandi: false } });
+  const kemik = yapi('vertebra_t5', { la: 'Vertebra thoracica V' }, { taraf: 'tek', ust: 'vertebrae_thoracicae', kart: { kisaca: { tr: 'Özgü metin.' }, ortak: 'vertebrae_thoracicae', dogrulandi: true } });
+  const yalin = yapi('vertebra_t1', { la: 'Vertebra thoracica I' }, { taraf: 'tek', ust: 'vertebrae_thoracicae', kart: { kisaca: { tr: 'Tam kart.' }, dogrulandi: true } });
+  const kimlikten = new Map([grup, kemik, yalin].map((y) => [y.id, y]));
+  assert.equal(ortakKartYapisi(kemik, kimlikten, true), grup, 'taslak görünümünde onaysız grup kartı da gelir');
+  assert.equal(ortakKartYapisi(kemik, kimlikten, false), null, 'yayında onaysız grup kartı gösterilmez');
+  assert.equal(ortakKartYapisi(yalin, kimlikten, true), null, 'ortak metne bağlı olmayan kart');
+  /** @type {any} */ (grup.kart).dogrulandi = true;
+  assert.equal(ortakKartYapisi(kemik, kimlikten, false), grup);
+  /** @type {any} */ (grup.kart).ortak = 'columna_vertebralis';
+  assert.equal(ortakKartYapisi(kemik, kimlikten, true), null, 'ortak metin tek basamaklıdır');
+  const kayip = yapi('vertebra_t6', { la: 'Vertebra thoracica VI' }, { taraf: 'tek', kart: { kisaca: { tr: 'Özgü.' }, ortak: 'yok_boyle', dogrulandi: true } });
+  assert.equal(ortakKartYapisi(kayip, kimlikten, true), null, 'kaydı olmayan grup');
 });
 
 test('kartGorunur: metni olmayan kas kartı kas bilgisiyle görünür; onay kuralı aynıdır', () => {

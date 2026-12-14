@@ -14,11 +14,12 @@
 import { el, simge } from './dom.js';
 import { hataBagHedefi } from './hata-bildir.js';
 import { isaretAdi } from './isaret.js';
-import { KART_BOLUMLERI, TERIM_DILLERI, bolumAnahtari, adinDili, altAd, esanlamlar, kartGorunur, ustZinciri, yapiAdi } from './veri.js';
+import { KART_BOLUMLERI, TERIM_DILLERI, bolumAnahtari, adinDili, altAd, esanlamlar, kartGorunur, ortakKartYapisi, ustZinciri, yapiAdi } from './veri.js';
 
 
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
+ * @typedef {import('./veri.js').Kart} Kart
  * @typedef {import('./veri.js').TerimDili} TerimDili
  * @typedef {import('./veri.js').KasBilgisi} KasBilgisi
  * @typedef {import('./veri.js').KasYeri} KasYeri
@@ -377,6 +378,62 @@ function atlasBolumleri(g, atlas) {
 }
 
 /**
+ * Kart metninin bölümleri, KART_BOLUMLERI sırasıyla. Arayüz dilinde metin yoksa Türkçesi
+ * (27. karar); başka dildeki metin dil işaretini taşır. İngilizce arayüzde yalnız Türkçesi
+ * olan metin gösterilmez (177. karar).
+ * @param {KartGirdisi} g
+ * @param {Kart} kart
+ * @param {string} tur bölüm başlıklarının seçildiği yapı türü
+ * @param {'h3' | 'h4'} [baslik]
+ * @returns {HTMLElement[]}
+ */
+function metinBolumleri(g, kart, tur, baslik = 'h3') {
+  /** @type {HTMLElement[]} */
+  const ogeler = [];
+  for (const bolum of KART_BOLUMLERI) {
+    const iki = kart[bolum];
+    const kendi = (iki?.[g.arayuzDili] ?? '').trim();
+    const metin = kendi || (g.arayuzDili === 'en' ? '' : (iki?.tr ?? iki?.en ?? '').trim());
+    if (!metin) continue;
+    const dil = kendi ? null : (iki?.tr ?? '').trim() ? 'tr' : 'en';
+    ogeler.push(el('section', { sinif: 'kartBolum' }, el(baslik, {}, g.t(bolumAnahtari(bolum, tur))), ...metin.split(/\n{2,}/).map((/** @type {string} */ p) => el('p', dil ? { lang: dil } : {}, p))));
+  }
+  return ogeler;
+}
+
+/**
+ * Kartın dayandığı kaynakların listesi.
+ * @param {KartGirdisi} g
+ * @param {import('./veri.js').Kaynak[]} kaynaklar
+ * @param {'h3' | 'h4'} [baslik]
+ * @returns {HTMLElement}
+ */
+function kaynakBolumu(g, kaynaklar, baslik = 'h3') {
+  const liste = el('ul', {});
+  for (const k of kaynaklar) liste.append(el('li', {}, k.sayfa ? `${k.eser}, ${g.t('kart.sayfa')} ${k.sayfa}` : k.eser));
+  return el('section', { sinif: 'kartKaynak' }, el(baslik, {}, g.t('kart.kaynak')), liste);
+}
+
+/**
+ * Ortak özellikler (347. karar): tipik omur, costa ve phalanx kartı yalnız kemiğe özgü
+ * cümleleri taşır; türün ortak metni üst gruptaki kartta durur ve kemiğin kendi metninden ve
+ * kaynaklarından sonra, grubun bağlantısı ve kaynaklarıyla birlikte burada gösterilir. Grubun
+ * kartı onaylı değilse (yalnız taslak görünümünde görünür) taslak rozeti taşır.
+ * @param {KartGirdisi} g
+ * @param {Yapi} grup
+ * @returns {HTMLElement}
+ */
+function ortakBolumu(g, grup) {
+  const { t } = g;
+  const kart = /** @type {Kart} */ (grup.kart);
+  const kutu = el('section', { sinif: 'kartOrtak' }, el('h3', {}, t('kart.ortak')), el('p', { sinif: 'kartOrtakKayit' }, `${t('kart.ortakKayit')} `, yapiBagi(grup, g)));
+  if (!kart.dogrulandi) kutu.append(el('p', { sinif: 'rozet rozetTaslak tekSatir' }, t('kart.taslak')));
+  kutu.append(...metinBolumleri(g, kart, grup.tur, 'h4'));
+  if (kart.kaynak?.length) kutu.append(kaynakBolumu(g, kart.kaynak, 'h4'));
+  return kutu;
+}
+
+/**
  * Kartı kurar.
  * @param {KartGirdisi} g
  * @returns {HTMLElement}
@@ -526,27 +583,17 @@ export function kartOlustur(g) {
 
   if (kart) {
     taslakRozeti();
-    for (const bolum of KART_BOLUMLERI) {
-      // Arayüz dilinde metin yoksa Türkçesi (27. karar); başka dildeki metin dil işaretini taşır.
-      // İngilizce arayüzde yalnız Türkçesi olan metin gösterilmez (177. karar).
-      const iki = kart[bolum];
-      const kendi = (iki?.[g.arayuzDili] ?? '').trim();
-      const metin = kendi || (g.arayuzDili === 'en' ? '' : (iki?.tr ?? iki?.en ?? '').trim());
-      if (!metin) continue;
-      const dil = kendi ? null : (iki?.tr ?? '').trim() ? 'tr' : 'en';
-      govde.append(el('section', { sinif: 'kartBolum' }, el('h3', {}, t(bolumAnahtari(bolum, yapi.tur))), ...metin.split(/\n{2,}/).map((/** @type {string} */ p) => el('p', dil ? { lang: dil } : {}, p))));
-    }
+    govde.append(...metinBolumleri(g, kart, yapi.tur));
   }
   const atlas = g.atlasKart ?? null;
   if (atlas) govde.append(...atlasBolumleri(g, atlas));
   if (kartDurumu === 'hazir' && !kart && !atlas && !grup) govde.append(el('p', { sinif: 'soluk kucuk' }, t('kart.metinYok')));
 
   const kaynaklar = kart?.kaynak ?? [];
-  if (kaynaklar.length) {
-    const liste = el('ul', {});
-    for (const k of kaynaklar) liste.append(el('li', {}, k.sayfa ? `${k.eser}, ${t('kart.sayfa')} ${k.sayfa}` : k.eser));
-    govde.append(el('section', { sinif: 'kartKaynak' }, el('h3', {}, t('kart.kaynak')), liste));
-  }
+  if (kaynaklar.length) govde.append(kaynakBolumu(g, kaynaklar));
+  // Türün ortak metni kemiğin kendi metninden ve kaynaklarından sonra gelir (347. karar).
+  const ortak = kart ? ortakKartYapisi(yapi, g.kimlikten, g.taslak) : null;
+  if (ortak) govde.append(ortakBolumu(g, ortak));
 
   if (g.taslak && yapi.not) {
     govde.append(el('section', { sinif: 'kartNot' }, el('h3', {}, t('kart.not')), el('p', {}, yapi.not)));

@@ -182,7 +182,11 @@
           "description": "Kart metninin sahibince onaylandığını gösterir.",
           "type": "boolean"
         },
-        "not": { "description": "Düzenleme notu; yayınlanmaz.", "type": "string" }
+        "not": { "description": "Düzenleme notu; yayınlanmaz.", "type": "string" },
+        "ortak": {
+          "description": "Türün ortak metnini taşıyan grup kaydı (347. karar): kart yalnız kemiğe özgü cümleleri taşır; ortak metin bu kaydın kartındadır ve kartta \"Ortak özellikler\" başlığıyla gösterilir.",
+          "$ref": "#/$defs/kimlik"
+        }
       },
       "allOf": [
         {

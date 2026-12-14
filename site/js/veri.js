@@ -17,7 +17,8 @@
  * @typedef {{ tr?: string, en?: string }} IkiDil
  * @typedef {{ eser: string, sayfa?: string }} Kaynak
  * @typedef {{ [bolum in KartBolumu]?: IkiDil } & { kas?: KasBilgisi, kaynak?: Kaynak[], dogrulandi: boolean,
- *             not?: string }} Kart
+ *             not?: string, ortak?: string }} Kart
+ *   ortak: türün ortak metnini taşıyan grup kaydı (347. karar); kart yalnız kemiğe özgü cümleleri taşır
  * @typedef {typeof KART_BOLUMLERI[number]} KartBolumu
  *
  * Kas kartının bilgileri (KARARLAR 158 ve 169; sahibinin kas simülatöründen). Yerlerin "la"
@@ -347,6 +348,25 @@ export function kartGorunur(yapi, taslak) {
   if (!yapi.kart) return false;
   const dolu = KART_BOLUMLERI.some((b) => (yapi.kart?.[b]?.tr ?? yapi.kart?.[b]?.en ?? '').trim() !== '') || !!yapi.kart.kas;
   return dolu && (taslak || yapi.kart.dogrulandi === true);
+}
+
+/**
+ * Kartın ortak metnini taşıyan grup kaydı (347. karar). Tipik omur, costa ve phalanx kartları
+ * yalnız kemiğe özgü cümleleri taşır; türün ortak metni üst gruptaki kartta durur ve kartta
+ * "Ortak özellikler" başlığıyla gösterilir. Kayıt ortak metne bağlı değilse ya da grubun kartı
+ * bu görünümde gösterilemiyorsa (yayında onaysızsa) null döner. Ortak metin tek basamaklıdır:
+ * kendisi de ortak metne bağlı bir kart gösterilmez.
+ * @param {Yapi} yapi
+ * @param {Map<string, Yapi>} kimlikten
+ * @param {boolean} taslak
+ * @returns {Yapi | null}
+ */
+export function ortakKartYapisi(yapi, kimlikten, taslak) {
+  const id = yapi.kart?.ortak;
+  if (!id || id === yapi.id) return null;
+  const grup = kimlikten.get(id);
+  if (!grup || grup.kart?.ortak) return null;
+  return kartGorunur(grup, taslak) ? grup : null;
 }
 
 /**
