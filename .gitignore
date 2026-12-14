@@ -6,7 +6,7 @@ ham/
 /yayin/
 
 # Gelistirme araclari
-node_modules/
+node_modules
 .venv/
 __pycache__/
 
@@ -15,3 +15,7 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Devir defteri: yerel durum notu, depoya girmez (bkz. AGENTS.md)
+/DEVIR.md
+/DEVIR-ARSIV.md

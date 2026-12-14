@@ -11,5 +11,5 @@
     "types": ["node"],
     "skipLibCheck": true
   },
-  "include": ["site/js/**/*.js", "sinama/**/*.mjs", "veri-hatti/**/*.mjs", "tipler/**/*.d.ts"]
+  "include": ["site/js/**/*.js", "sinama/**/*.mjs", "veri-hatti/**/*.mjs", "araclar/**/*.mjs", "tipler/**/*.d.ts"]
 }
