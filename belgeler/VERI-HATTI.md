@@ -513,8 +513,8 @@ Sonuç: 268 × 293 × 184 voksel, 30 etiket, 46 blok, 7,7 MB (327. karar).
 Kaynaklar `veri-hatti/vh-indir.sh` ile `ham/vh-kadin/` altına iner: BoneHub'dan (Hugging Face) kadın BT'si (`02_Female.nii.gz`, Denver Üniversitesi'nin hizalı BT'si) ve 11 kemik segmentasyonu (`*.seg.nrrd`); NLM'den kesit fotoğraflarının PNG kopyası (`nlm-png/`, her dördüncü kesit, bölge klasörleriyle `liste.tsv`).
 
 ```bash
-python3 -I veri-hatti/vh-kesit-hazirla.py uyum     # kesit başına kayma (yaklaşık 4 dk) -> ham/vh-kadin/hizalama.json
-python3 -I veri-hatti/vh-kesit-hazirla.py duzlestir # blok başına yükseklik düzeltmesi, kaymaların ortancası
+python3 -I veri-hatti/vh-kesit-hazirla.py uyum     # kesit başına iki aşamalı çok-özellikli hizalama + aykırı-dirençli düzleştirme -> ham/vh-kadin/hizalama.json
+python3 -I veri-hatti/vh-kesit-hazirla.py duzlestir # blok içi z kilidi (--z-oto ile otomatik) ve aykırısız alt-piksel düzgünleştirme
 python3 -I veri-hatti/vh-kesit-hazirla.py bt        # fotoğraf kesitlerinde BT -> ham/vh-kadin/hazir/ct.nii.gz
 python3 -I veri-hatti/vh-kesit-hazirla.py etiket    # kemik etiketleri -> ham/vh-kadin/hazir/segmentations/
 ham/araclar/ts-venv/bin/TotalSegmentator -i ham/vh-kadin/hazir/ct.nii.gz -o ham/vh-kadin/ts-total --task total --device mps
@@ -523,21 +523,21 @@ python3 -I veri-hatti/vh-kesit-hazirla.py foto      # site/goruntuleme/vh-kadin-
 python3 -I veri-hatti/goruntu-hazirla.py ham/vh-kadin/hazir vh-kadin-kesit veri-hatti/kurallar/goruntu-setleri/vh-kadin-kesit.json
 ```
 
-Set bilgisinde `kirpmaYok` vardır: hacim fotoğrafların ızgarasında kalır, kırpılmaz. Organ, damar ve kas etiketleri TotalSegmentator'ın açık `total` göreviyle (2.18, `ham/araclar/ts-venv`) aynı BT'den üretilir; BT fotoğraflarla hizalı olduğu için etiketler fotoğraflara da oturur. Kemik sınıfları alınmaz; `goruntu-hazirla.py` `otomatik.json`'daki sınıfları önce yazar (kemikler üstlerine biner) ve kayıtlarını `otomatik` diye işaretler (342). Yöntem ve sonuç 325. kararda. Sonuç: 336 × 260 × 1297 voksel, 143 etiket, 325 blok, 41,6 MB; fotoğraflar 59 MB.
+Set bilgisinde `kirpmaYok` vardır: hacim fotoğrafların ızgarasında kalır, kırpılmaz. Hizalama (`vh-kesit-hazirla.py`) `exact_zoom` (`ndimage.affine_transform`) ile ölçek kaymasını, `reduce(K)` + `Image.AFFINE` yarım piksel merkez farkını ve sarı numara etiketleri ile boş ara kesitlerin (`avf1493a..1497a`) yol açtığı sıçramaları önleyen iki aşamalı blok-çapalı çok-özellikli eşleme (siluet Dice + yağ ilintisi + gradyan ilintisi) kullanır (366. karar). Organ, damar ve kas etiketleri TotalSegmentator'ın açık `total` göreviyle (2.18, `ham/araclar/ts-venv`) aynı BT'den üretilir; BT fotoğraflarla hizalı olduğu için etiketler fotoğraflara da oturur. Kemik sınıfları alınmaz; `goruntu-hazirla.py` `otomatik.json`'daki sınıfları önce yazar (kemikler üstlerine biner) ve kayıtlarını `otomatik` diye işaretler (342). Yöntem ve sonuç 325 ve 366. kararlarda. Sonuç: 336 × 260 × 1297 voksel, 143 etiket, 325 blok, 41,6 MB; fotoğraflar 58,6 MB.
 
 #### MR füzyonu denemesi (NLM 1993)
 
-MR dosyaları NLM'nin `Female-Images/radiological/mri` klasöründen (`m_vfNNNN.t1.Z`, `.t2.Z`; `gzip -dc` ile açılır) ve başlıkları `radiological/mriHeaders` klasöründen (`.txt`) `ham/vh-kadin/mr/z/` ve `ham/vh-kadin/mr/bas/` altına iner. Betik SimpleITK istemez; numpy ve scipy yeter.
+MR dosyaları NLM'nin `Female-Images/radiological/mri` klasöründen (`m_vfNNNN.t1.Z`, `.t2.Z`; `gzip -dc` ile açılır) ve başlıkları `radiological/mriHeaders` klasöründen (`.txt`) `ham/vh-kadin/mr/z/` ve `ham/vh-kadin/mr/bas/` altına iner. Betik SimpleITK istemez; numpy ve scipy yeter. Yumuşak doku ağırlıklı parçalı doğrusal BT eşlemesi (`ct_harita`), bacak/kol kütle merkezli dönme eksenleri, T1'den başlatılan bağımsız T2 ince ayarı, `18.t1`/`19.t2` ayak istasyonu hizalaması ve anatomik kemik uzaklığı/kenar rampalı yumuşak istasyon harmanlama kullanılır (367. karar).
 
 ```bash
 python3 -I veri-hatti/vh-mr-hizala.py oku     # seriler.json, seri-*.npy
-python3 -I veri-hatti/vh-mr-hizala.py hizala  # mr-hiza.json (yaklaşık 2 dk)
-python3 -I veri-hatti/vh-mr-hizala.py kollar  # kol maskesi ve kol dönüşümleri
-python3 -I veri-hatti/vh-mr-hizala.py yaz     # ham/vh-kadin/hazir-mr/{t1,t2}.npy (BT setinin ızgarasında)
-python3 -I veri-hatti/vh-mr-hizala.py bak     # denetim görüntüleri
+python3 -I veri-hatti/vh-mr-hizala.py hizala  # T1 ve T2 istasyonları + ayaklar + yanlar -> mr-hiza.json
+python3 -I veri-hatti/vh-mr-hizala.py kollar  # kol maskesi, T1 ve T2 kol dönüşümleri
+python3 -I veri-hatti/vh-mr-hizala.py yaz     # yumuşak harmanlı T1 ve T2 -> ham/vh-kadin/hazir-mr/{t1,t2}.npy
+python3 -I veri-hatti/vh-mr-hizala.py bak     # denetim görüntüleri -> ham/vh-kadin/mr/bak-*.png
 ```
 
-Sonuç ve karar bekleyen soru 326. kararda ve 71. açık kararda; veri henüz siteye girmedi.
+Sonuç ve karar bekleyen soru 326, 367. kararlarda ve 71. açık kararda; veri henüz siteye girmedi.
 
 ## Terim ve yapı verisi hattı
 

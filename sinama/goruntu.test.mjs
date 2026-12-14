@@ -1,12 +1,12 @@
 // @ts-check
 // Görüntüleme ekranının saf mantığı (site/js/goruntu.js), adresleri ve metinleri.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
 import { adresCoz, adresKur } from '../site/js/adres.js';
 import {
-  blokSirasi, blokYerlestir, bloklar, dilimAl, dilimBoya, dilimEtiketleri, enGenisDilim, duzlemOlcusu, griTablosu, huTablosu, merkezDilimi, quizSorulari, rgb, sorulabilir, tohumlu, uygunDuzlemler, voksel, yapiEtiketleri,
+  blokSirasi, blokYerlestir, bloklar, dilimAl, dilimBoya, dilimEtiketleri, duzlemOlcusu, enGenisDilim, etiketBoya, goruntuAgirligi, griTablosu, huTablosu, merkezDilimi, quizSorulari, rgb, sorulabilir, tohumlu, tumdenGecis, uygunDuzlemler, voksel, yapiEtiketleri,
 } from '../site/js/goruntu.js';
 import { GORUNTU_METINLERI } from '../site/js/goruntu-dil.js';
 
@@ -227,4 +227,36 @@ test('en geniş dilim yapının en çok piksel kapladığı kesittir', () => {
   const e = /** @type {any} */ ({ no: 1, merkez: [0, 0, 2], kutu: [0, 0, 0, 2, 2, 2] });
   assert.equal(enGenisDilim(h, [3, 3, 3], 'aksiyel', e), 1);
   assert.equal(enGenisDilim(h, [3, 3, 3], 'sagital', e), 0);
+});
+
+test('gerçek kesit füzyon ağırlığı, geçişi ve saydam etiket katmanı tutarlıdır', () => {
+  assert.equal(goruntuAgirligi('perde', 0), 0);
+  assert.equal(goruntuAgirligi('perde', 65), 0.65);
+  assert.equal(goruntuAgirligi('harman', 20), 0.8);
+  assert.equal(tumdenGecis('perde', 20), 100);
+  assert.equal(tumdenGecis('perde', 80), 0);
+  assert.equal(tumdenGecis('harman', 20), 100);
+  assert.equal(tumdenGecis('harman', 80), 0);
+
+  const cikti = new Uint8ClampedArray(36);
+  const etiket = Uint8Array.from([0, 0, 0, 0, 1, 0, 0, 0, 0]);
+  const renkler = [null, /** @type {[number, number, number]} */ ([200, 100, 50])];
+  etiketBoya({ etiket, en: 3, boy: 3, renkler, saydamlik: 0.4, secili: 1, cizgiler: true }, cikti);
+  assert.equal(cikti[3], 0); // etiketsiz piksel tamamen saydam
+  assert.deepEqual([...cikti.slice(4 * 4, 4 * 4 + 4)], [200, 100, 50, 255]); // tek piksellik etiketin sınırı tam opak
+
+  for (const set of dosya.setler) {
+    if (!set.foto) continue;
+    assert.deepEqual(uygunDuzlemler(set), ['aksiyel', 'koronal', 'sagital']);
+    const kokFoto = new URL(`site/goruntuleme/${set.foto.klasor}`, kok);
+    if (!existsSync(kokFoto)) continue;
+    let toplamBayt = 0;
+    for (const [d, kl] of /** @type {const} */ ([['aksiyel', 'a'], ['koronal', 'k'], ['sagital', 's']])) {
+      const dir = new URL(`site/goruntuleme/${set.foto.klasor}/${kl}`, kok);
+      const dosyalar = readdirSync(dir).filter((f) => f.endsWith(`.${set.foto?.bicim}`));
+      assert.equal(dosyalar.length, duzlemOlcusu(set.boyut, d).dilim, `${set.ad} ${kl} dilim sayısı`);
+      for (const f of dosyalar) toplamBayt += statSync(new URL(`${kl}/${f}`, `${kokFoto}/`)).size;
+    }
+    assert.equal(toplamBayt, set.foto.bayt, `${set.ad} foto.bayt`);
+  }
 });

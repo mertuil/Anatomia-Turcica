@@ -28,6 +28,7 @@ import re
 import struct
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 
 import numpy as np
 from PIL import Image
@@ -42,7 +43,7 @@ FOTO_ADIM = 0.33  # mm, fotoğraf pikseli
 K = 4  # hizalamada fotoğraf küçültmesi
 TABAN = BT_ADIM / (FOTO_ADIM * K)
 Z0 = 1726  # N = 1001 kesitinin BT'deki z'si (kaba)
-ARA_Z = 10
+ARA_Z = 16
 BT_KUCULT = 2  # setin BT hacmi fotoğraf ızgarasından bu kadar kaba (düzlem içinde)
 FOTO_KAT = 4  # aksiyel fotoğraf, BT setinin düzlem içi vokselinin bu kadar katı ince (0,36 mm)
 WEBP_KALITE = 80
@@ -85,12 +86,39 @@ def foto_yag(p):
     return ((g > 0.75 * r) & (r > 120) & (r > b + 15)).astype(np.float32)
 
 
-def bt_dilim(z, olcek):
+def exact_zoom(arr, olcek=TABAN, order=1):
+    """Ölçek kaymasını önlemek için ndimage.zoom yerine exact affine_transform ile ölçekler."""
+    h_out = int(round(arr.shape[0] * olcek))
+    w_out = int(round(arr.shape[1] * olcek))
+    return ndimage.affine_transform(
+        arr.astype(np.float32),
+        [1.0 / olcek, 1.0 / olcek],
+        offset=0.0,
+        output_shape=(h_out, w_out),
+        order=order,
+    )
+
+
+@lru_cache(maxsize=256)
+def _bt_verisi(z):
+    a = bt()[z].astype(np.float32) - 1024
+    m_bt = ndimage.binary_fill_holes(ndimage.binary_opening(a > -300, iterations=2))[::-1]
+    y_bt = ((a > -190) & (a < -30)).astype(np.float32)[::-1]
+    M = exact_zoom(m_bt, TABAN, order=1) > 0.5
+    Cy = exact_zoom(y_bt, TABAN, order=1)
+    Gct = ndimage.gaussian_gradient_magnitude(exact_zoom(np.clip(a, -300, 500)[::-1], TABAN, order=1), 0.8)
+    return M, Cy, Gct
+
+
+def bt_dilim(z, olcek=TABAN):
     """BT kesiti, fotoğrafın yönünde (dikey çevrilmiş) ve ölçeğinde: (maske, yağ)."""
+    if abs(olcek - TABAN) < 1e-9:
+        M, Cy, _ = _bt_verisi(z)
+        return M, Cy
     a = bt()[z].astype(np.float32) - 1024
     m = ndimage.binary_fill_holes(ndimage.binary_opening(a > -300, iterations=2))[::-1]
     y = ((a > -190) & (a < -30)).astype(np.float32)[::-1]
-    return ndimage.zoom(m.astype(np.float32), olcek, order=1) > 0.5, ndimage.zoom(y, olcek, order=1)
+    return exact_zoom(m, olcek, order=1) > 0.5, exact_zoom(y, olcek, order=1)
 
 
 def xcorr(A, B):
@@ -102,72 +130,207 @@ def xcorr(A, B):
 
 
 def yerlestir(B, shape, dy, dx):
-    out = np.zeros(shape, np.float32)
     H, W = shape
-    h, w = B.shape
-    ys = slice(max(0, dy), min(H, dy + h))
-    xs = slice(max(0, dx), min(W, dx + w))
-    if ys.start < ys.stop and xs.start < xs.stop:
-        out[ys, xs] = B[ys.start - dy:ys.stop - dy, xs.start - dx:xs.stop - dx]
-    return out
+    if abs(dy - round(dy)) < 1e-6 and abs(dx - round(dx)) < 1e-6:
+        dy_i, dx_i = int(round(dy)), int(round(dx))
+        out = np.zeros(shape, np.float32)
+        h, w = B.shape
+        ys = slice(max(0, dy_i), min(H, dy_i + h))
+        xs = slice(max(0, dx_i), min(W, dx_i + w))
+        if ys.start < ys.stop and xs.start < xs.stop:
+            out[ys, xs] = B[ys.start - dy_i:ys.stop - dy_i, xs.start - dx_i:xs.stop - dx_i]
+        return out
+    return ndimage.affine_transform(B.astype(np.float32), [1.0, 1.0], offset=(-dy, -dx), output_shape=shape, order=1, mode="constant", cval=0.0)
 
 
-def tek_uyum(kayit):
+def coklu_skor(F, Y, gp, M, Cy, Gct, dy, dx):
+    Mp = yerlestir(M, F.shape, dy, dx) > 0.5
+    alan_f = int(F.sum())
+    alan_m = int(Mp.sum())
+    if alan_f == 0 or alan_m == 0:
+        return -2.0, -2.0, 0.0, 0.0
+    dice = 2.0 * float(np.logical_and(F, Mp).sum()) / float(alan_f + alan_m)
+    m = F | Mp
+    ym = Y[m]
+    cm = yerlestir(Cy, Y.shape, dy, dx)[m]
+    dy_v = ym - ym.mean()
+    dc_v = cm - cm.mean()
+    denom_f = float(np.sqrt((dy_v * dy_v).sum() * (dc_v * dc_v).sum()))
+    rf = float((dy_v * dc_v).sum()) / denom_f if denom_f > 1e-6 else 0.0
+    if gp is not None and Gct is not None:
+        Gco = yerlestir(Gct, gp.shape, dy, dx)[m]
+        gm = gp[m]
+        denom_g = float(np.sqrt((gm * gm).sum() * (Gco * Gco).sum()))
+        rg = float((gm * Gco).sum()) / denom_g if denom_g > 1e-6 else 0.0
+    else:
+        rg = 0.0
+    skor = 0.50 * dice + 0.25 * max(0.0, rf) + 0.25 * rg
+    return skor, rf, dice, rg
+
+
+def on_hazirla(kayit):
     blok, ad, N = kayit
     p = foto_oku(ad)
+    if float(p.max()) < 5.0:
+        return None
     F = foto_maske(p)
+    if int(F.sum()) < 200:
+        return None
     Y = foto_yag(p)
-    m = F > 0
+    gp = ndimage.gaussian_gradient_magnitude(p.mean(axis=2) * ndimage.binary_dilation(F, iterations=2), 0.8)
     z0 = Z0 - (N - 1001)
     zc = min(1726, max(0, z0))
-    M, _ = bt_dilim(zc, TABAN)
+    return blok, ad, N, F, Y, gp, z0, zc
+
+
+def kaba_uyum(kayit):
+    h_ = on_hazirla(kayit)
+    blok, ad, N = kayit
+    if h_ is None:
+        return {"N": N, "ad": ad, "blok": blok, "r": -2.0, "dice": 0.0, "skor": -2.0, "dz": 0, "dy": 0.0, "dx": 0.0, "alan": 0}
+    _, _, _, F, Y, gp, z0, zc = h_
+    M, Cy, g_bt = _bt_verisi(zc)
     dy, dx = xcorr(F, M)
-    en = (-2.0, 0, dy, dx)
-    for dz in range(-ARA_Z, ARA_Z + 1):
-        z = zc + dz
+    en = (-2.0, -2.0, 0.0, zc - z0, float(dy), float(dx))
+    for ey in range(-2, 3, 2):
+        for ex in range(-2, 3, 2):
+            sc, rf, dc, _ = coklu_skor(F, Y, gp, M, Cy, g_bt, dy + ey, dx + ex)
+            if sc > en[0]:
+                en = (sc, rf, dc, zc - z0, float(dy + ey), float(dx + ex))
+    return {"N": N, "ad": ad, "blok": blok, "r": round(en[1], 4), "dice": round(en[2], 4), "skor": round(en[0], 4), "dz": en[3], "dy": en[4], "dx": en[5], "alan": int(F.sum())}
+
+
+def ince_uyum(args):
+    kayit, dy_ref, dx_ref, dz_ref = args
+    blok, ad, N = kayit
+    h_ = on_hazirla(kayit)
+    if h_ is None:
+        return {"N": N, "ad": ad, "blok": blok, "r": -2.0, "dice": 0.0, "skor": -2.0, "dz": 0, "dy": float(dy_ref), "dx": float(dx_ref), "alan": 0}
+    _, _, _, F, Y, gp, z0, zc = h_
+    z_bas = min(1726, max(0, int(round(z0 + dz_ref))))
+    M0, Cy0, Gct0 = _bt_verisi(z_bas)
+    dy_x, dx_x = xcorr(F, M0)
+    sc_x, _, _, _ = coklu_skor(F, Y, gp, M0, Cy0, Gct0, dy_x, dx_x)
+    sc_r, _, _, _ = coklu_skor(F, Y, gp, M0, Cy0, Gct0, dy_ref, dx_ref)
+    if abs(dy_x - dy_ref) <= 22 and abs(dx_x - dx_ref) <= 22 and sc_x > sc_r:
+        dy0, dx0 = float(dy_x), float(dx_x)
+    else:
+        dy0, dx0 = float(dy_ref), float(dx_ref)
+
+    # Kaba -> orta yanal tarama (±10 px, 2 px adım, sonra ±2 px, 1 px adım)
+    en_xy = (-2.0, -2.0, 0.0, dy0, dx0)
+    for ey in range(-10, 11, 2):
+        for ex in range(-10, 11, 2):
+            sc, rf, dc, _ = coklu_skor(F, Y, gp, M0, Cy0, Gct0, dy0 + ey, dx0 + ex)
+            if sc > en_xy[0]:
+                en_xy = (sc, rf, dc, dy0 + ey, dx0 + ex)
+    dy1, dx1 = en_xy[3], en_xy[4]
+    for ey in range(-2, 3):
+        for ex in range(-2, 3):
+            sc, rf, dc, _ = coklu_skor(F, Y, gp, M0, Cy0, Gct0, dy1 + ey, dx1 + ex)
+            if sc > en_xy[0]:
+                en_xy = (sc, rf, dc, dy1 + ey, dx1 + ex)
+    dy1, dx1 = en_xy[3], en_xy[4]
+
+    # Z taraması (-ARA_Z .. +ARA_Z, 2 mm adım + +-1 yanal)
+    en_z = (-2.0, -2.0, 0.0, int(round(dz_ref)), dy1, dx1)
+    for dz in range(-ARA_Z, ARA_Z + 1, 2):
+        z = z0 + dz
         if not 0 <= z < 1727:
             continue
-        _, Cy = bt_dilim(z, TABAN)
-        for ey in (-2, -1, 0, 1, 2):
-            for ex in (-2, -1, 0, 1, 2):
-                o = yerlestir(Cy, Y.shape, dy + ey, dx + ex)
-                if o[m].std() == 0 or Y[m].std() == 0:
-                    continue
-                r = float(np.corrcoef(Y[m], o[m])[0, 1])
-                if r > en[0]:
-                    en = (r, z - z0, dy + ey, dx + ex)
-    return {"N": N, "ad": ad, "blok": blok, "r": round(en[0], 4), "dz": en[1], "dy": int(en[2]), "dx": int(en[3]), "alan": int(m.sum())}
+        Mz, Cyz, Gctz = _bt_verisi(z)
+        for ey, ex in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)):
+            sc, rf, dc, _ = coklu_skor(F, Y, gp, Mz, Cyz, Gctz, dy1 + ey, dx1 + ex)
+            if sc > en_z[0]:
+                en_z = (sc, rf, dc, z - z0, dy1 + ey, dx1 + ex)
+
+    # En iyi Z çevresinde +-1 Z seçimi + alt-piksel koordinat arama (0.5 -> 0.25 px = 1 tam foto px)
+    z_en = min(1726, max(0, z0 + en_z[3]))
+    en = en_z
+    for z in (z_en - 1, z_en, z_en + 1):
+        if not 0 <= z < 1727:
+            continue
+        Mz, Cyz, Gctz = _bt_verisi(z)
+        sc, rf, dc, _ = coklu_skor(F, Y, gp, Mz, Cyz, Gctz, en_z[4], en_z[5])
+        if sc > en[0]:
+            en = (sc, rf, dc, z - z0, en_z[4], en_z[5])
+    Mz, Cyz, Gctz = _bt_verisi(min(1726, max(0, z0 + en[3])))
+    cy, cx = en[4], en[5]
+    for adim in (0.5, 0.25):
+        cy0, cx0 = cy, cx
+        for ey in (-adim, 0.0, adim):
+            for ex in (-adim, 0.0, adim):
+                sc, rf, dc, _ = coklu_skor(F, Y, gp, Mz, Cyz, Gctz, cy0 + ey, cx0 + ex)
+                if sc > en[0]:
+                    en = (sc, rf, dc, en[3], round(float(cy0 + ey), 2), round(float(cx0 + ex), 2))
+                    cy, cx = en[4], en[5]
+    return {"N": N, "ad": ad, "blok": blok, "r": round(en[1], 4), "dice": round(en[2], 4), "skor": round(en[0], 4), "dz": int(en[3]), "dy": float(en[4]), "dx": float(en[5]), "alan": int(F.sum())}
 
 
 def uyum():
     L = liste()
     with ThreadPoolExecutor(8) as ex:
-        sonuc = list(ex.map(tek_uyum, L))
-    json.dump({"K": K, "taban": TABAN, "Z0": Z0, "kesitler": sonuc}, open(os.path.join(HAM, "hizalama.json"), "w"), indent=0)
+        kaba = list(ex.map(kaba_uyum, L))
+    # Blok başına güvenilir büyük kesitlerden referans (dy, dx, dz) bul
+    blok_ref = {}
+    for blok in dict.fromkeys(s["blok"] for s in kaba):
+        sub = [s for s in kaba if s["blok"] == blok and s["alan"] > 6000 and s["dice"] > 0.80]
+        if not sub:
+            sub = [s for s in kaba if s["blok"] == blok and s["alan"] > 1000]
+        dy_m = float(np.median([s["dy"] for s in sub]))
+        dx_m = float(np.median([s["dx"] for s in sub]))
+        blok_ref[blok] = (dy_m, dx_m, 6.0)
+    with ThreadPoolExecutor(8) as ex:
+        sonuc = list(ex.map(ince_uyum, [(k, *blok_ref[k[0]]) for k in L]))
+    json.dump({"K": K, "taban": TABAN, "Z0": Z0, "merkez_duzeltme": True, "kesitler": sonuc}, open(os.path.join(HAM, "hizalama.json"), "w"), indent=0)
     duzlestir_yaz()
 
 
+Z_BLOK = {"head": 8.0, "thorax": 6.0, "abdomen": 5.0, "pelvis": 4.0, "thighs": 6.0, "legs": 8.0}
+
+
 def duzlestir_yaz():
-    """Kesit başına bulunan değerleri dondurma bloğu içinde düzleştirir (bloklar ayrı ayrı kesilmiştir).
-    z: yağ eşleşmesi tek tek kesitlerde gürültülüdür (uyluk gibi kesiti boy boyunca az değişen yerlerde
-    z iyi belirlenmez); blok içinde güvenilir kesitlerin ortancası alınır. Satır ve sütun: aykırıları
-    ayıklayan 7 kesitlik ortanca."""
+    """Aykırıları eleyip eksik kesitleri doğrusal ara değerleyerek düzleştirir."""
     h = hizalama()
     sonuc = h["kesitler"]
+    z_oto = "--z-oto" in sys.argv
     for blok in dict.fromkeys(s["blok"] for s in sonuc):
-        i = [j for j, s in enumerate(sonuc) if s["blok"] == blok]
-        guvenilir = [sonuc[j]["dz"] for j in i if sonuc[j]["r"] > 0.3 and abs(sonuc[j]["dz"]) < ARA_Z]
-        dz = float(np.median(guvenilir)) if guvenilir else 0.0
-        for j in i:
+        idx = [j for j, s in enumerate(sonuc) if s["blok"] == blok]
+        guv_z = [sonuc[j]["dz"] for j in idx if sonuc[j].get("dice", 0) >= 0.88 and sonuc[j]["alan"] > 5000 and abs(sonuc[j]["dz"]) < ARA_Z]
+        dz_oto = float(np.median(guv_z)) if guv_z else 0.0
+        dz = dz_oto if (z_oto or blok not in Z_BLOK) else Z_BLOK[blok]
+        for j in idx:
             sonuc[j]["dz_d"] = dz
+
+        # Yalnız geçerli ve blok içi ani sıçrama göstermeyen kesitleri al
+        aday = [j for j in idx if sonuc[j]["alan"] >= 1500 and sonuc[j].get("dice", 0) >= 0.78]
+        if not aday:
+            aday = [j for j in idx if sonuc[j]["alan"] > 0]
         for alan in ("dy", "dx"):
-            d = ndimage.median_filter(np.array([sonuc[j][alan] for j in i], dtype=np.float64), size=min(7, len(i) | 1), mode="nearest")
-            for j, v in zip(i, d):
-                sonuc[j][alan + "_d"] = float(v)
-        print(f"{blok}: {len(i)} kesit, z düzeltmesi {dz:+.1f} mm ({len(guvenilir)} güvenilir kesitten)")
+            med_b = float(np.median([sonuc[j][alan] for j in aday]))
+            gecerli = [k for k, j in enumerate(idx) if j in aday and abs(sonuc[j][alan] - med_b) <= 18.0]
+            if not gecerli:
+                gecerli = [k for k, j in enumerate(idx) if sonuc[j]["alan"] > 0]
+            ham_d = np.array([sonuc[idx[k]][alan] for k in gecerli], dtype=np.float64)
+            # Aykırı tekil sıçramaları 7'li ortanca ile temizle
+            loc_med = ndimage.median_filter(ham_d, size=min(7, len(ham_d) | 1), mode="nearest")
+            temiz_mask = np.abs(ham_d - loc_med) <= 6.0
+            if temiz_mask.sum() >= 3:
+                gk = np.array(gecerli)[temiz_mask]
+                gv = ham_d[temiz_mask]
+            else:
+                gk = np.array(gecerli)
+                gv = loc_med
+            tum = np.interp(np.arange(len(idx)), gk, gv)
+            # Yumuşak hareketli pencere: alt piksel akıcılığı
+            d = ndimage.gaussian_filter1d(ndimage.median_filter(tum, size=min(5, len(tum) | 1), mode="nearest"), sigma=1.2, mode="nearest")
+            for j, v in zip(idx, d):
+                sonuc[j][alan + "_d"] = round(float(v), 2)
+        print(f"{blok}: {len(idx)} kesit, z düzeltmesi {dz:+.1f} mm ({len(guv_z)} güvenilir kesitten)")
     json.dump(h, open(os.path.join(HAM, "hizalama.json"), "w"), indent=0)
-    r = np.array([s["r"] for s in sonuc])
-    print(f"{len(sonuc)} kesit; yağ ilintisi ortanca {np.median(r):.3f}")
+    r = np.array([s["r"] for s in sonuc if s["alan"] > 0])
+    d_all = np.array([s.get("dice", 0) for s in sonuc if s["alan"] > 0])
+    print(f"{len(sonuc)} kesit; geçerli {len(r)} kesitte Dice ortanca {np.median(d_all):.4f}, yağ r ortanca {np.median(r):.3f}")
 
 
 def hizalama():
@@ -363,9 +526,14 @@ def foto_yaz():
     def tek(i):
         s = h["kesitler"][i]
         p = Image.open(os.path.join(FOTO, s["ad"])).convert("RGB")
-        dy, dx = s["dy_d"] * K, s["dx_d"] * K
-        # çıktı pikseli (u, v) -> BT (x0 + u / f, y0 + v / f) -> fotoğraf: sütun = dx + a x, satır = dy + a (ny - 1 - y)
-        veri = (a / f, 0, dx + a * x0, 0, -a / f, dy + a * (ny_bt - 1 - y0))
+        # reduce(K) merkez düzeltmesi +(K-1)/2 ve Image.AFFINE yarım piksel merkez düzeltmesi (0.00 px sapma)
+        ofset = (K - 1) / 2.0 if h.get("merkez_duzeltme") else 0.0
+        dy = s["dy_d"] * K + ofset
+        dx = s["dx_d"] * K + ofset
+        if h.get("merkez_duzeltme"):
+            veri = (a / f, 0, dx + a * (x0 - 0.5) + 0.5, 0, -a / f, dy + a * (ny_bt - 1 - y0) + 0.5 * a + 0.5)
+        else:
+            veri = (a / f, 0, dx + a * x0, 0, -a / f, dy + a * (ny_bt - 1 - y0))
         r = p.transform((W * f, H * f), Image.AFFINE, veri, resample=Image.BILINEAR, fillcolor=(0, 0, 0))
         z = int(round(min(1726.0, max(0.0, zs[i]))))
         b = ndimage.binary_fill_holes(bt()[z, y0:y0 + H, x0:x0 + W] > 724)

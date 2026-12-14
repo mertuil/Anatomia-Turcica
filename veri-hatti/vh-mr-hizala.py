@@ -170,8 +170,85 @@ ORTAK = ["7.t1", "9.t1", "12.t1", "15.t1"]
 # istasyon, masa işaretine göre S kayması, z tarama yarıçapı (mm)
 ISTASYONLAR = [("7.t1", 0, 40), ("9.t1", 0, 40), ("12.t1", 0, 40), ("15.t1", 0, 60), ("3.t1", -248.4, 80)]
 # her yan için ayrı dönüşüm: istasyon, BT z alt sınırı (kesit indisi; uyluklar)
-YANLAR = [("15.t1", 0), ("12.t1", 700)]
-T2 = {"3.t1": "2.t2", "7.t1": "6.t2", "9.t1": "10.t2", "12.t1": "13.t2", "15.t1": "16.t2"}
+YANLAR = [("15.t1", 0), ("12.t1", 700), ("18.t1", 1080)]
+T2 = {"3.t1": "2.t2", "7.t1": "6.t2", "9.t1": "10.t2", "12.t1": "13.t2", "15.t1": "16.t2", "18.t1": "19.t2"}
+
+
+def ct_harita(ct_val):
+    """BT HU değerlerini [0, 1] aralığına yumuşak doku ağırlıklı eşler (MI çözünürlüğü için)."""
+    return np.interp(ct_val, [-1000.0, -400.0, -200.0, 150.0, 1500.0], [0.0, 0.15, 0.25, 0.80, 1.0]).astype(np.float32)
+
+
+def _norm_mr(mr):
+    """Arka plan gürültü tabanını sıfıra yakınlaştırıp foreground 99.3 persentile böler."""
+    nz = mr[mr > 0]
+    if len(nz) == 0:
+        return mr
+    alt = float(np.percentile(nz, 3))
+    ust = float(np.percentile(nz, 99.3))
+    return np.clip((mr - alt) / max(1e-3, ust - alt), 0.0, 1.2)
+
+
+def cevir_merkez(prm, eski_m, yeni_m):
+    """Aynı katı dönüşümün dönme merkezini eski_m'den yeni_m'ye taşır (t güncellenir)."""
+    R = rot(*np.radians(prm[:3]))
+    t = np.asarray(prm[3:], dtype=np.float64)
+    d = np.asarray(yeni_m, dtype=np.float64) - np.asarray(eski_m, dtype=np.float64)
+    t_yeni = t + F @ (R @ d - d)
+    return np.concatenate([prm[:3], t_yeni])
+
+
+def bolge_merkezi_mr(g, adim, prm, merkez, O, A):
+    """CT alt bölgesinin ağırlık merkezini mevcut dönüşümle MR RAS uzayına (mm) taşır."""
+    zz, yy, xx = np.nonzero(g)
+    if len(zz) == 0:
+        return np.asarray(merkez, dtype=np.float64)
+    p_c = np.array([xx.mean() * adim[0], yy.mean() * adim[1], zz.mean() * adim[2]], dtype=np.float64)
+    R = rot(*np.radians(prm[:3]))
+    t = np.asarray(prm[3:], dtype=np.float64)
+    m = np.asarray(merkez, dtype=np.float64)
+    return R.T @ (F @ (p_c - t) - m) + m
+
+
+def seri_yukle(S, a):
+    mr = np.load(os.path.join(MR, f"seri-{a}.npy"))
+    return _norm_mr(mr), *seri_afin(S[a])
+
+
+def mi_amac(mr, O, A, merkez, P, C, ref=None, aci_sinir=9.0, z_sinir=20.0):
+    def f(p, sec):
+        v, _ = mr_ornekle(mr, O, A, p, P[sec], merkez)
+        ok = v >= 0
+        if ok.sum() < 2000:
+            return 0.0
+        ceza = 0.0
+        if ref is not None:
+            dr = np.abs(np.asarray(p[:3]) - np.asarray(ref[:3])) - aci_sinir
+            dz = abs(float(p[5]) - float(ref[5])) - z_sinir
+            ceza = 0.004 * float(np.square(np.maximum(0.0, dr)).sum()) + 0.0008 * float(max(0.0, dz) ** 2)
+        return -karsilikli_bilgi(C[sec][ok], np.clip(v[ok], 0, 1.2), 32) * min(1, ok.mean() / 0.5) + ceza
+    return f
+
+
+def _ayri_t2_iyilestir(S, sonuc, anahtar, t1_anahtar, t2_seri, P_sub, C_sub, rng, n_ornek=70000):
+    """Verilen T1 anahtarından başlayarak T2 serisinin kendi geometrisinde MI optimizasyonu yapar."""
+    mr2, O2, A2 = seri_yukle(S, t2_seri)
+    p0 = np.array(sonuc[t1_anahtar]["prm"], dtype=np.float64)
+    m0 = np.array(sonuc[t1_anahtar]["merkez"], dtype=np.float64)
+    f2 = mi_amac(mr2, O2, A2, m0, P_sub, C_sub, ref=p0, aci_sinir=6.0, z_sinir=12.0)
+    sec = kapsanan(mr2, O2, A2, p0, P_sub, m0, rng, n_ornek)
+    if len(sec) < 2500:
+        sonuc[anahtar] = {**sonuc[t1_anahtar], "mi_once": 0.0, "mi": 0.0}
+        return
+    once = -f2(p0, sec)
+    x = optimize.minimize(f2, p0, args=(sec,), method="Powell", options={"xtol": 0.25, "ftol": 1e-5, "maxfev": 1500}).x
+    sec2 = kapsanan(mr2, O2, A2, x, P_sub, m0, rng, n_ornek)
+    sonra = -f2(x, sec2)
+    if sonra < once:
+        x, sonra = p0, once
+    extra = {k: sonuc[t1_anahtar][k] for k in ("x", "zmin", "kol") if k in sonuc[t1_anahtar]}
+    sonuc[anahtar] = {"prm": x.tolist(), "merkez": m0.tolist(), "mi": float(sonra), **extra}
+    print(f"  T2 {anahtar:14s} MI {once:.3f} -> {sonra:.3f} fark {np.round(x - p0, 1)}", flush=True)
 
 
 def hizala():
@@ -180,7 +257,7 @@ def hizala():
     nz, ny, nx = ct.shape
     govde = ndimage.binary_dilation(ct > -500, iterations=3)
     P, (zz, yy, xx) = ornek_noktalar(govde, adim)
-    C = np.clip(ct[zz, yy, xx], -1000, 1500)
+    C = ct_harita(ct[zz, yy, xx])
     rng = np.random.default_rng(0)
     # 1. ortak çerçeve
     veri = [seri_yukle(S, a) for a in ORTAK]
@@ -221,24 +298,82 @@ def hizala():
         for _ in range(2):
             sec = kapsanan(mr, O, A, x, P, merkez, rng, 80000)
             x = optimize.minimize(f, x, args=(sec,), method="Powell", options={"xtol": 0.25, "ftol": 1e-5, "maxfev": 1500}).x
-        sonuc[a] = {"prm": x.tolist(), "merkez": merkez.tolist(), "mi": -f(x, sec)}
+        sonuc[a] = {"prm": x.tolist(), "merkez": merkez.tolist(), "mi": float(-f(x, sec))}
         print(a, S[a]["aciklama"], "MI", round(sonuc[a]["mi"], 3), flush=True)
-    # 3. yanlar
+
+    # 2b. ayak istasyonu (18.t1): ayrı masa sıfırlaması olduğundan CT ayak ağırlık merkezinden başlat
+    mr18, O18, A18 = seri_yukle(S, "18.t1")
+    tl = np.array(S["18.t1"]["koseler"][0][0])
+    br = np.array(S["18.t1"]["koseler"][-1][2])
+    m18 = (tl + br) / 2
+    g_ayak = govde.copy()
+    g_ayak[:1000] = False
+    Pa, (za, ya, xa) = ornek_noktalar(g_ayak, adim, 1)
+    Ca = ct_harita(ct[za, ya, xa])
+    kk18, jj18, ii18 = np.nonzero(mr18 > 0.15)
+    q18 = O18 + np.stack([kk18, jj18, ii18], 1) @ A18.T
+    ct_c = np.array([xa.mean() * adim[0], ya.mean() * adim[1], za.mean() * adim[2]])
+    mr_c = (-q18).mean(axis=0)
+    # m18 merkezi etrafında t dönüşümü
+    p18_bas = cevir_merkez(np.array([sonuc["15.t1"]["prm"][0], sonuc["15.t1"]["prm"][1], 0.0, *(ct_c - mr_c)]), np.zeros(3), m18)
+    f18 = mi_amac(mr18, O18, A18, m18, Pa, Ca)
+    en18 = None
+    for dz in np.arange(-80, 81, 10):
+        for dy in (-20, 0, 20):
+            p = p18_bas.copy()
+            p[4] += dy
+            p[5] += dz
+            sec = kapsanan(mr18, O18, A18, p, Pa, m18, rng, 70000)
+            if len(sec) < 3000:
+                continue
+            d = f18(p, sec)
+            if en18 is None or d < en18[0]:
+                en18 = (d, p)
+    x18 = en18[1]
+    f18_reg = mi_amac(mr18, O18, A18, m18, Pa, Ca, ref=x18, aci_sinir=8.0, z_sinir=25.0)
+    for _ in range(2):
+        sec = kapsanan(mr18, O18, A18, x18, Pa, m18, rng, 80000)
+        x18 = optimize.minimize(f18_reg, x18, args=(sec,), method="Powell", options={"xtol": 0.25, "ftol": 1e-5, "maxfev": 1500}).x
+    sonuc["18.t1"] = {"prm": x18.tolist(), "merkez": m18.tolist(), "mi": float(-f18(x18, sec))}
+    print("18.t1", S["18.t1"]["aciklama"], "MI", round(sonuc["18.t1"]["mi"], 3), flush=True)
+
+    # 3. yanlar: dönme merkezi yan/bacak kütle merkezinde ve sapma sınırlı
     for a, zmin in YANLAR:
         mr, O, A = seri_yukle(S, a)
-        merkez = np.array(sonuc[a]["merkez"])
-        for yan, (xa, xb) in {"sag": (0, nx // 2), "sol": (nx // 2, nx)}.items():
+        m_ist = np.array(sonuc[a]["merkez"])
+        for yan, (xa_k, xb_k) in {"sag": (0, nx // 2), "sol": (nx // 2, nx)}.items():
             g = govde.copy()
             g[:zmin] = False
-            g[:, :, :xa] = False
-            g[:, :, xb:] = False
+            g[:, :, :xa_k] = False
+            g[:, :, xb_k:] = False
             Py, (z2, y2, x2) = ornek_noktalar(g, adim)
-            f = mi_amac(mr, O, A, merkez, Py, np.clip(ct[z2, y2, x2], -1000, 1500))
-            p0 = np.array(sonuc[a]["prm"])
-            sec = kapsanan(mr, O, A, p0, Py, merkez, rng, 60000)
-            x = optimize.minimize(f, p0, args=(sec,), method="Powell", options={"xtol": 0.2, "ftol": 1e-5, "maxfev": 2000}).x
-            sonuc[f"{a}-{yan}"] = {"prm": x.tolist(), "merkez": merkez.tolist(), "mi": -f(x, sec), "x": [xa, xb], "zmin": zmin}
-            print(a, yan, "MI", round(-f(p0, sec), 3), "->", round(sonuc[f"{a}-{yan}"]["mi"], 3), flush=True)
+            merkez_y = bolge_merkezi_mr(g, adim, sonuc[a]["prm"], m_ist, O, A)
+            p0 = cevir_merkez(sonuc[a]["prm"], m_ist, merkez_y)
+            f = mi_amac(mr, O, A, merkez_y, Py, ct_harita(ct[z2, y2, x2]), ref=p0, aci_sinir=6.0, z_sinir=14.0)
+            sec = kapsanan(mr, O, A, p0, Py, merkez_y, rng, 70000)
+            x = optimize.minimize(f, p0, args=(sec,), method="Powell", options={"xtol": 0.2, "ftol": 1e-5, "maxfev": 1800}).x
+            once_mi = -mi_amac(mr, O, A, merkez_y, Py, ct_harita(ct[z2, y2, x2]))(p0, sec)
+            sonra_mi = -mi_amac(mr, O, A, merkez_y, Py, ct_harita(ct[z2, y2, x2]))(x, sec)
+            sonuc[f"{a}-{yan}"] = {"prm": x.tolist(), "merkez": merkez_y.tolist(), "mi": float(sonra_mi), "x": [xa_k, xb_k], "zmin": zmin}
+            print(a, yan, "MI", round(once_mi, 3), "->", round(sonra_mi, 3), "fark", np.round(x - p0, 1), flush=True)
+
+    # 4. T2 serilerini kendi anatomisinde T1 çözümünden bağımsız incelt
+    print("--- T2 ince ayar ---", flush=True)
+    for a_t1, a_t2 in T2.items():
+        if a_t1 == "18.t1":
+            _ayri_t2_iyilestir(S, sonuc, a_t2, a_t1, a_t2, Pa, Ca, rng)
+        else:
+            _ayri_t2_iyilestir(S, sonuc, a_t2, a_t1, a_t2, P, C, rng)
+    for a, zmin in YANLAR:
+        a_t2 = T2[a]
+        for yan, (xa_k, xb_k) in {"sag": (0, nx // 2), "sol": (nx // 2, nx)}.items():
+            g = govde.copy()
+            g[:zmin] = False
+            g[:, :, :xa_k] = False
+            g[:, :, xb_k:] = False
+            Py, (z2, y2, x2) = ornek_noktalar(g, adim)
+            _ayri_t2_iyilestir(S, sonuc, f"{a_t2}-{yan}", f"{a}-{yan}", a_t2, Py, ct_harita(ct[z2, y2, x2]), rng, 70000)
+
     json.dump(sonuc, open(os.path.join(MR, "mr-hiza.json"), "w"), indent=1)
 
 
@@ -289,20 +424,28 @@ def kollar():
     rng = np.random.default_rng(3)
     for a in ("7.t1", "9.t1", "12.t1"):
         mr, O, A = seri_yukle(S, a)
-        merkez = np.array(H[a]["merkez"])
+        m_ist = np.array(H[a]["merkez"])
         for deger, yan in ((1, "sag"), (2, "sol")):
-            Pk, (z2, y2, x2) = ornek_noktalar(ndimage.binary_dilation(km == deger, iterations=2), adim, 1)
-            f = mi_amac(mr, O, A, merkez, Pk, np.clip(ct[z2, y2, x2], -1000, 1500))
-            p0 = np.array(H[a]["prm"])
-            sec = kapsanan(mr, O, A, p0, Pk, merkez, rng, 60000)
+            k_m = ndimage.binary_dilation(km == deger, iterations=2)
+            Pk, (z2, y2, x2) = ornek_noktalar(k_m, adim, 1)
+            merkez_k = bolge_merkezi_mr(k_m, adim, H[a]["prm"], m_ist, O, A)
+            p0 = cevir_merkez(H[a]["prm"], m_ist, merkez_k)
+            Ck = ct_harita(ct[z2, y2, x2])
+            f = mi_amac(mr, O, A, merkez_k, Pk, Ck, ref=p0, aci_sinir=8.0, z_sinir=16.0)
+            sec = kapsanan(mr, O, A, p0, Pk, merkez_k, rng, 60000)
             if len(sec) < 5000:
                 print(a, yan, "kol yok", len(sec))
                 continue
             x = optimize.minimize(f, p0, args=(sec,), method="Powell", options={"xtol": 0.2, "ftol": 1e-5, "maxfev": 2000}).x
-            sec = kapsanan(mr, O, A, x, Pk, merkez, rng, 60000)
-            once, sonra = -f(p0, sec), -f(x, sec)
+            sec = kapsanan(mr, O, A, x, Pk, merkez_k, rng, 60000)
+            once = -mi_amac(mr, O, A, merkez_k, Pk, Ck)(p0, sec)
+            sonra = -mi_amac(mr, O, A, merkez_k, Pk, Ck)(x, sec)
             print(a, yan, "kol MI", round(once, 3), "->", round(sonra, 3), "fark", np.round(x - p0, 1), flush=True)
-            H[f"{a}-kol-{yan}"] = {"prm": x.tolist(), "merkez": merkez.tolist(), "mi": sonra, "kol": deger}
+            H[f"{a}-kol-{yan}"] = {"prm": x.tolist(), "merkez": merkez_k.tolist(), "mi": float(sonra), "kol": deger}
+            # İlgili T2 kolunu da ayrı incelt
+            t2 = T2[a]
+            mr2, O2, A2 = seri_yukle(S, t2)
+            _ayri_t2_iyilestir(S, H, f"{t2}-kol-{yan}", f"{a}-kol-{yan}", t2, Pk, Ck, rng, 60000)
     json.dump(H, open(os.path.join(MR, "mr-hiza.json"), "w"), indent=1)
 
 
@@ -313,8 +456,30 @@ def kenar_uzakligi(idx, n, A):
     return np.minimum(np.minimum(d[0], d[1]), d[2])
 
 
+def _yumusak_bacak_sol(adim, sekil):
+    """Bacak/kalça kemiklerine (femur, tibia, fibula) uzaklığa göre sol yan ağırlığı (0=sağ, 1=sol)."""
+    adlar = os.listdir(os.path.join(HAZIR, "segmentations"))
+    sag = np.zeros(sekil, bool)
+    sol = np.zeros(sekil, bool)
+    for ad in adlar:
+        if ad.startswith(("femur_", "tibia_", "fibula_", "patella_", "talus_", "calcaneus_")):
+            if "_left" in ad:
+                sol |= etiket_oku(ad)
+            elif "_right" in ad:
+                sag |= etiket_oku(ad)
+    if not sag.any() or not sol.any():
+        nx = sekil[2]
+        w = np.clip((np.arange(nx) - nx / 2.0) / 8.0 + 0.5, 0.0, 1.0)
+        return np.broadcast_to(w, sekil).astype(np.float32)
+    k = 2
+    ds = ndimage.distance_transform_edt(~sag[::k, ::k, ::k], sampling=adim[::-1] * k)
+    dl = ndimage.distance_transform_edt(~sol[::k, ::k, ::k], sampling=adim[::-1] * k)
+    w = np.clip((ds - dl) / 14.0 + 0.5, 0.0, 1.0).astype(np.float32)
+    return np.repeat(np.repeat(np.repeat(w, k, 0), k, 1), k, 2)[:sekil[0], :sekil[1], :sekil[2]]
+
+
 def yaz():
-    """Her BT vokseli için onu kapsayan istasyonlardan kenara en uzak olanı seçilir (baş aksiyel çekimi önce gelir)."""
+    """Her BT vokseli için örtüşen istasyonları kenar mesafesi ve yumuşak geçişlerle harmanlar."""
     S = json.load(open(os.path.join(MR, "seriler.json")))
     H = json.load(open(os.path.join(MR, "mr-hiza.json")))
     ct, adim = bt_seti()
@@ -322,60 +487,133 @@ def yaz():
     del ct
     cikis = os.path.join(KOK, "ham/vh-kadin/hazir-mr")
     os.makedirs(cikis, exist_ok=True)
-    # dönüşüm adları: yan dönüşümleri temel istasyonun yerini alır
-    parcalar = []
-    for a, _, _ in ISTASYONLAR:
-        yanli = [(b, zmin) for b, zmin in YANLAR if b == a]
-        if yanli:
-            zmin = yanli[0][1]
-            if zmin > 0:
-                parcalar.append((a, a, None, (0, zmin)))
-            parcalar.append((a, f"{a}-sag", (0, nx // 2), (zmin, nz)))
-            parcalar.append((a, f"{a}-sol", (nx // 2, nx), (zmin, nz)))
-        else:
-            parcalar.append((a, a, None, (0, nz)))
-    # kol dönüşümleri, kol maskesinin içinde öbürlerinin önüne geçer
+    w_sol_3d = _yumusak_bacak_sol(adim, (nz, ny, nx))
     km_yol = os.path.join(MR, "kol-maskesi.npy")
     km = np.load(km_yol) if os.path.exists(km_yol) else None
-    kol_parcalari = [(ad.split("-")[0], ad, H[ad]["kol"]) for ad in H if "-kol-" in ad] if km is not None else []
+    kol_yumusak = None
+    if km is not None:
+        k_s = ndimage.gaussian_filter((km == 1).astype(np.float32), sigma=1.5)
+        k_l = ndimage.gaussian_filter((km == 2).astype(np.float32), sigma=1.5)
+        kol_yumusak = (k_s, k_l)
+
     for kip in ("t1", "t2"):
+        # Her ana parça: (seri_adi, hiza_anahtari, yan ('all'|'sag'|'sol'), z_aralik(z0, z1), z_rampa_mm, oncelik)
+        st = lambda t1: t1 if kip == "t1" else T2[t1]
+        parcalar = [
+            (st("3.t1"), st("3.t1"), "all", None, 4.0),
+            (st("7.t1"), st("7.t1"), "all", None, 1.0),
+            (st("9.t1"), st("9.t1"), "all", None, 1.0),
+            (st("12.t1"), st("12.t1"), "all", (-100, 725), 1.0),
+            (st("12.t1"), f"{st('12.t1')}-sag", "sag", (675, 2000), 1.0),
+            (st("12.t1"), f"{st('12.t1')}-sol", "sol", (675, 2000), 1.0),
+            (st("15.t1"), f"{st('15.t1')}-sag", "sag", None, 1.0),
+            (st("15.t1"), f"{st('15.t1')}-sol", "sol", None, 1.0),
+        ]
+        if f"{st('18.t1')}-sag" in H:
+            parcalar.append((st("18.t1"), f"{st('18.t1')}-sag", "sag", (1050, 2000), 1.2))
+            parcalar.append((st("18.t1"), f"{st('18.t1')}-sol", "sol", (1050, 2000), 1.2))
+        elif st("18.t1") in H:
+            parcalar.append((st("18.t1"), st("18.t1"), "all", (1050, 2000), 1.2))
+
+        kol_parcalar = []
+        if kol_yumusak is not None:
+            for a_t1 in ("7.t1", "9.t1", "12.t1"):
+                a_k = f"{st(a_t1)}-kol"
+                for kd, yan in ((1, "sag"), (2, "sol")):
+                    if f"{a_k}-{yan}" in H:
+                        kol_parcalar.append((st(a_t1), f"{a_k}-{yan}", kd))
+
+        # Tüm serileri ön yükle (normalize) + referans istasyona (9.t1 / 10.t2) göre parlaklık ölçeği eşle
+        yuklu = {}
+        for seri_ad, *_ in parcalar + kol_parcalar:
+            if seri_ad not in yuklu:
+                yuklu[seri_ad] = seri_yukle(S, seri_ad)
+
         hacim = np.zeros((nz, ny, nx), np.uint8)
         istasyon = np.zeros((nz, ny, nx), np.uint8)
+        ref_seri = st("9.t1")
+        kazanc = {s_ad: 1.0 for s_ad in yuklu}
+        # Basit örtüşme medyan kazanç eşlemesi (kaba 4x örnekte)
+        zz_g, yy_g, xx_g = np.mgrid[0:nz:4, 0:ny:4, 0:nx:4]
+        Pg = np.stack([xx_g.ravel() * adim[0], yy_g.ravel() * adim[1], zz_g.ravel() * adim[2]], 1)
+        ref_ornek = {}
+        for seri_ad, anahtar, yan, zar, onc in parcalar:
+            if anahtar not in H:
+                continue
+            mr, O, A = yuklu[seri_ad]
+            v, _ = mr_ornekle(mr, O, A, H[anahtar]["prm"], Pg, np.array(H[anahtar]["merkez"]))
+            ref_ornek[anahtar] = v
+        mr_ref, O_r, A_r = yuklu[ref_seri]
+        # Sırasıyla komşu istasyonlarla örtüşme oranından kazanç çıkar
+        zincir = [(st("9.t1"), st("7.t1")), (st("7.t1"), st("3.t1")), (st("9.t1"), st("12.t1")),
+                  (st("12.t1"), f"{st('12.t1')}-sag"), (st("12.t1"), f"{st('12.t1')}-sol"),
+                  (f"{st('12.t1')}-sag", f"{st('15.t1')}-sag"), (f"{st('12.t1')}-sol", f"{st('15.t1')}-sol"),
+                  (f"{st('15.t1')}-sag", f"{st('18.t1')}-sag"), (f"{st('15.t1')}-sol", f"{st('18.t1')}-sol")]
+        anahtar_kazanc = {st("9.t1"): 1.0}
+        for u_a, v_a in zincir:
+            if u_a in anahtar_kazanc and u_a in ref_ornek and v_a in ref_ornek and v_a not in anahtar_kazanc:
+                va, vb = ref_ornek[u_a], ref_ornek[v_a]
+                m_uv = (va > 0.12) & (vb > 0.12)
+                if m_uv.sum() > 200:
+                    oran = float(np.median(va[m_uv] * anahtar_kazanc[u_a]) / max(1e-3, np.median(vb[m_uv])))
+                    anahtar_kazanc[v_a] = float(np.clip(oran, 0.72, 1.38))
+
         for z0 in range(0, nz, 48):
             z1 = min(nz, z0 + 48)
             zz, yy, xx = np.mgrid[z0:z1, 0:ny, 0:nx]
-            Pd = np.stack([xx.ravel() * adim[0], yy.ravel() * adim[1], zz.ravel() * adim[2]], 1)
-            en_d = np.full(len(Pd), -1.0)
-            deger = np.zeros(len(Pd))
+            zz_r = zz.ravel()
+            Pd = np.stack([xx.ravel() * adim[0], yy.ravel() * adim[1], zz_r * adim[2]], 1)
+            ws = w_sol_3d[z0:z1].ravel()
+            top_w = np.zeros(len(Pd), dtype=np.float32)
+            top_v = np.zeros(len(Pd), dtype=np.float32)
+            en_w = np.zeros(len(Pd), dtype=np.float32)
             sec_ist = np.zeros(len(Pd), np.uint8)
-            for n_, (a, ad, xs, zs) in enumerate(parcalar):
-                seri = a if kip == "t1" else T2[a]
-                mr = np.load(os.path.join(MR, f"seri-{seri}.npy"))
-                ust = np.percentile(mr, 99.5)
-                O, A = seri_afin(S[seri])
-                v, idx = mr_ornekle(mr, O, A, H[ad]["prm"], Pd, np.array(H[ad]["merkez"]))
-                d = kenar_uzakligi(idx, mr.shape, A) + (1000 if a == "3.t1" else 0)
-                ok = v >= 0
-                if xs:
-                    ok &= (xx.ravel() >= xs[0]) & (xx.ravel() < xs[1])
-                ok &= (zz.ravel() >= zs[0]) & (zz.ravel() < zs[1])
-                al = ok & (d > en_d)
-                en_d[al] = d[al]
-                deger[al] = v[al] / ust
-                sec_ist[al] = n_ + 1
-            if kol_parcalari:
-                kmd = km[z0:z1].ravel()
-                kol_d = np.full(len(Pd), -1.0)
-                for n_, (a, ad, kd) in enumerate(kol_parcalari):
-                    seri = a if kip == "t1" else T2[a]
-                    mr = np.load(os.path.join(MR, f"seri-{seri}.npy"))
-                    O, A = seri_afin(S[seri])
-                    v, idx = mr_ornekle(mr, O, A, H[ad]["prm"], Pd, np.array(H[ad]["merkez"]))
+
+            for n_, (seri_ad, anahtar, yan, zar, onc) in enumerate(parcalar):
+                if anahtar not in H:
+                    continue
+                mr, O, A = yuklu[seri_ad]
+                v, idx = mr_ornekle(mr, O, A, H[anahtar]["prm"], Pd, np.array(H[anahtar]["merkez"]))
+                d = kenar_uzakligi(idx, mr.shape, A)
+                w = (np.clip(d / 20.0, 0.0, 1.0) ** 2) * onc
+                w[v < 0] = 0.0
+                if yan == "sag":
+                    w *= (1.0 - ws)
+                elif yan == "sol":
+                    w *= ws
+                if zar is not None:
+                    za, zb = zar
+                    if za > 0:
+                        w *= np.clip((zz_r - za) / 40.0, 0.0, 1.0)
+                    if zb < nz:
+                        w *= np.clip((zb - zz_r) / 40.0, 0.0, 1.0)
+                k = anahtar_kazanc.get(anahtar, 1.0)
+                top_w += w
+                top_v += w * np.maximum(0.0, v) * k
+                baskin = w > en_w
+                en_w[baskin] = w[baskin]
+                sec_ist[baskin] = n_ + 1
+
+            deger = np.where(top_w > 1e-6, top_v / np.maximum(top_w, 1e-6), 0.0)
+
+            if kol_parcalar and kol_yumusak is not None:
+                kw_top = [np.zeros(len(Pd), np.float32), np.zeros(len(Pd), np.float32)]
+                kv_top = [np.zeros(len(Pd), np.float32), np.zeros(len(Pd), np.float32)]
+                for n_, (seri_ad, anahtar, kd) in enumerate(kol_parcalar):
+                    mr, O, A = yuklu[seri_ad]
+                    v, idx = mr_ornekle(mr, O, A, H[anahtar]["prm"], Pd, np.array(H[anahtar]["merkez"]))
                     d = kenar_uzakligi(idx, mr.shape, A)
-                    al = (v >= 0) & (kmd == kd) & (d > kol_d)
-                    kol_d[al] = d[al]
-                    deger[al] = v[al] / np.percentile(mr, 99.5)
-                    sec_ist[al] = 100 + n_
+                    w = np.clip(d / 15.0, 0.0, 1.0) ** 2
+                    w[v < 0] = 0.0
+                    k = anahtar_kazanc.get(seri_ad, 1.0)
+                    kw_top[kd - 1] += w
+                    kv_top[kd - 1] += w * np.maximum(0.0, v) * k
+                for kd in (1, 2):
+                    alpha = kol_yumusak[kd - 1][z0:z1].ravel() * np.clip(kw_top[kd - 1] / 0.1, 0.0, 1.0)
+                    kol_val = np.where(kw_top[kd - 1] > 1e-6, kv_top[kd - 1] / np.maximum(kw_top[kd - 1], 1e-6), deger)
+                    deger = (1.0 - alpha) * deger + alpha * kol_val
+                    sec_ist[alpha > 0.5] = 100 + kd
+
             hacim[z0:z1] = np.clip(deger * 255, 0, 255).reshape(z1 - z0, ny, nx).astype(np.uint8)
             istasyon[z0:z1] = sec_ist.reshape(z1 - z0, ny, nx)
         np.save(os.path.join(cikis, f"{kip}.npy"), hacim)
