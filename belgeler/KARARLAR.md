@@ -1314,6 +1314,8 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
 
 - **376. Portal, popliteal ve pulmoner venler setinde sekiz yeni taslak kart eklendi.** İncelenen yapılar: `vena_mesenterica_superior`, `vena_mesenterica_inferior`, `vena_splenica`, `vena_poplitea`, `vena_saphena_parva`, `vena_pulmonalis_dextra_superior`, `vena_pulmonalis_dextra_inferior`, `vena_pulmonalis_sinistra_superior`. Gray 43e ve Moore 10e dayanakları mekanik kontrol (`0 sorun`) ve bağımsız içerik denetimi ile doğrulandı; `V. mesenterica superior` alt duodenum drenajı ve `V. pulmonalis dextra superior`/`inferior` duvar-komşuluk düzeltmeleri sonrası `site/veri/kartlar.json`'a işlendi ve inceleme PDF'i üretildi (`yeni-hat/raporlar/venler-3-portal-ve-pulmoner.pdf`).
 
+- **377. Toraks ve ekstremite ana arter dalları setinde sekiz yeni taslak kart eklendi.** İncelenen yapılar: `arteria_thoracica_interna`, `arteria_profunda_brachii`, `arteria_radialis`, `arteria_ulnaris`, `arteria_profunda_femoris`, `arteria_tibialis_anterior`, `arteria_tibialis_posterior`, `arteria_fibularis`. Gray 43e ve Moore 10e dayanakları mekanik kontrol (`0 sorun`, `kart: 389`) ve bağımsız içerik denetimi ile doğrulandı; kolda brakiyal/ulnar/radyal komşuluk ve girişim sınırları, uylukta perforan ve sirkumfleks femoral dal kapsamı ile Crus'ta tibial/fibular arter ve flep sınırları düzeltilerek `site/veri/kartlar.json`'a işlendi (`yeni-hat/raporlar/arterler-4-ekstremite-ana-dallar.pdf`).
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
