@@ -5,7 +5,7 @@ Bu dosya `npm run ad-tablosu` ile `site/veri/yapilar.json` ve `site/veri/adlar.j
 **Durum:** 2014 kayıt (1762 yapı, 252 grup başlığı).
 
 - Latince ve İngilizce ad: 1901 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 113 kayıt kalıpla kuruldu.
-- Türkçe ad: 9 onaylı, 359 taslak, 1646 kayıtta henüz yok.
+- Türkçe ad: 19 onaylı, 349 taslak, 1646 kayıtta henüz yok.
 - Adı olmayan kayıt: 2 (`baglam_sulcus_occipitalis_anterior`, `baglam_regio_subcentralis`).
 
 ## Neye bakılacak
@@ -1603,15 +1603,15 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 |---|---|---|---|---|---|---|---|---|
 | 1446 | `systema_nervosum` | Grup | 5363 | Systema nervosum | Nervous system | Sinir sistemi |  |  |
 | 1447 | `systema_nervosum_centrale` | Grup | 5364 | Systema nervosum centrale | Central nervous system | Merkezî sinir sistemi | LA: Pars centralis systematis nervosi |  |
-| 1448 | `meninges` | Grup | 5369 | Meninges | Meninges | Beyin ve omurilik zarları | TR: Meninksler |  |
-| 1449 | `dura` | Grup | 5370 | Dura | Dura | Sert zar | LA: Dura mater; Pachymeninx · EN: Dura mater; Pachymeninx |  |
-| 1450 | `dura_cranialis` | Grup | 5371 | Dura cranialis | Cranial dura | Beynin sert zarı | LA: Dura mater cranialis · EN: Cranial dura mater · TR: Kraniyal dura |  |
+| 1448 | `meninges` | Grup | 5369 | Meninges | Meninges | Beyin ve omurilik zarları | TR: Meninksler | Türkçe onaylı |
+| 1449 | `dura` | Grup | 5370 | Dura | Dura | Sert zar | LA: Dura mater; Pachymeninx · EN: Dura mater; Pachymeninx | Türkçe onaylı |
+| 1450 | `dura_cranialis` | Grup | 5371 | Dura cranialis | Cranial dura | Beynin sert zarı | LA: Dura mater cranialis · EN: Cranial dura mater | Türkçe onaylı |
 | 1451 | `falx_cerebri` | Zar | 5374 | Falx cerebri | Falx cerebri |  | EN: Cerebral falx |  |
 | 1452 | `tentorium_cerebelli` | Zar | 5375 | Tentorium cerebelli | Tentorium cerebelli |  | EN: Cerebellar tentorium |  |
-| 1453 | `dura_spinalis` | Zar | 5382 | Dura spinalis | Spinal dura | Omuriliğin sert zarı | LA: Dura mater spinalis · EN: Spinal dura mater · TR: Spinal dura |  |
+| 1453 | `dura_spinalis` | Zar | 5382 | Dura spinalis | Spinal dura | Omuriliğin sert zarı | LA: Dura mater spinalis · EN: Spinal dura mater | Türkçe onaylı |
 | 1454 | `leptomeninges` | Grup | 5385 | Leptomeninges | Leptomeninges | Leptomeninksler |  |  |
-| 1455 | `pia` | Grup | 5405 | Pia | Pia | İnce zar | LA: Pia mater · EN: Pia mater |  |
-| 1456 | `pia_cranialis` | Grup | 5406 | Pia cranialis | Cranial pia | Beynin ince zarı | LA: Pia mater cranialis · EN: Cranial pia mater · TR: Kraniyal pia |  |
+| 1455 | `pia` | Grup | 5405 | Pia | Pia | İnce zar | LA: Pia mater · EN: Pia mater | Türkçe onaylı |
+| 1456 | `pia_cranialis` | Grup | 5406 | Pia cranialis | Cranial pia | Beynin ince zarı | LA: Pia mater cranialis · EN: Cranial pia mater | Türkçe onaylı |
 | 1457 | `plexus_chorioideus` | Zar, çift | 5409 | Plexus chorioideus | Choroid plexus |  | LA: Plexus choroideus |  |
 | 1458 | `encephalon` | Organ | 5415 | Encephalon | Brain | Beyin |  |  |
 | 1459 | `cerebrum` | Organ bölümü | 5416 | Cerebrum | Cerebrum |  | LA: Prosencephalon · EN: Forebrain |  |
@@ -2205,10 +2205,10 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 1990 | `arachnoidea` | Grup | 5386 | Arachnoidea | Arachnoid | Örümceksi zar | LA: Arachnoidea mater · EN: Arachnoid mater · TR: Araknoid zar |  |
-| 1991 | `arachnoidea_cranialis` | Zar | 5391 | Arachnoidea cranialis | Cranial arachnoid | Beynin örümceksi zarı | LA: Arachnoidea mater cranialis · EN: Cranial arachnoid mater · TR: Kraniyal araknoid zar |  |
-| 1992 | `arachnoidea_spinalis` | Zar | 5403 | Arachnoidea spinalis | Spinal arachnoid | Omuriliğin örümceksi zarı | LA: Arachnoidea mater spinalis · EN: Spinal arachnoid mater · TR: Spinal araknoid zar |  |
-| 1993 | `pia_spinalis` | Zar | 5410 | Pia spinalis | Spinal pia | Omuriliğin ince zarı | LA: Pia mater spinalis · EN: Spinal pia mater · TR: Spinal pia |  |
+| 1990 | `arachnoidea` | Grup | 5386 | Arachnoidea | Arachnoid | Örümceksi zar | LA: Arachnoidea mater · EN: Arachnoid mater | Türkçe onaylı |
+| 1991 | `arachnoidea_cranialis` | Zar | 5391 | Arachnoidea cranialis | Cranial arachnoid | Beynin örümceksi zarı | LA: Arachnoidea mater cranialis · EN: Cranial arachnoid mater | Türkçe onaylı |
+| 1992 | `arachnoidea_spinalis` | Zar | 5403 | Arachnoidea spinalis | Spinal arachnoid | Omuriliğin örümceksi zarı | LA: Arachnoidea mater spinalis · EN: Spinal arachnoid mater | Türkçe onaylı |
+| 1993 | `pia_spinalis` | Zar | 5410 | Pia spinalis | Spinal pia | Omuriliğin ince zarı | LA: Pia mater spinalis · EN: Spinal pia mater | Türkçe onaylı |
 
 ## Göz (Oculus)
 
