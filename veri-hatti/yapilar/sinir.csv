@@ -7,8 +7,8 @@ dura_cranialis,5371,grup,sinir,bas,,dura,tek,
 falx_cerebri,5374,zar,sinir,bas,,dura_cranialis,tek,sinir
 tentorium_cerebelli,5375,zar,sinir,bas,,dura_cranialis,tek,sinir
 dura_spinalis,5382,zar,sinir,govde,omurga,dura,tek,sinir
-leptomeninges,5385,grup,sinir,bas,,meninges,tek,
-pia,5405,grup,sinir,bas,,leptomeninges,tek,
+leptomeninges,5385,grup,sinir,,,meninges,tek,
+pia,5405,grup,sinir,,,leptomeninges,tek,
 pia_cranialis,5406,grup,sinir,bas,,pia,tek,
 plexus_chorioideus,5409,zar,sinir,bas,,pia_cranialis,cift,sinir
 encephalon,5415,organ,sinir,bas,,systema_nervosum_centrale,tek,

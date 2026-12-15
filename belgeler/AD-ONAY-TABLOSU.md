@@ -2,10 +2,10 @@
 
 Bu dosya `npm run ad-tablosu` ile `site/veri/yapilar.json` ve `site/veri/adlar.json` dosyalarından üretilir; elle düzenlenmez. Düzeltmeler veri dosyalarında yapılır, tablo yeniden üretilir.
 
-**Durum:** 2010 kayıt (1759 yapı, 251 grup başlığı).
+**Durum:** 2014 kayıt (1762 yapı, 252 grup başlığı).
 
-- Latince ve İngilizce ad: 1897 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 113 kayıt kalıpla kuruldu.
-- Türkçe ad: 9 onaylı, 349 taslak, 1652 kayıtta henüz yok.
+- Latince ve İngilizce ad: 1901 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 113 kayıt kalıpla kuruldu.
+- Türkçe ad: 9 onaylı, 359 taslak, 1646 kayıtta henüz yok.
 - Adı olmayan kayıt: 2 (`baglam_sulcus_occipitalis_anterior`, `baglam_regio_subcentralis`).
 
 ## Neye bakılacak
@@ -1603,15 +1603,15 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 |---|---|---|---|---|---|---|---|---|
 | 1446 | `systema_nervosum` | Grup | 5363 | Systema nervosum | Nervous system | Sinir sistemi |  |  |
 | 1447 | `systema_nervosum_centrale` | Grup | 5364 | Systema nervosum centrale | Central nervous system | Merkezî sinir sistemi | LA: Pars centralis systematis nervosi |  |
-| 1448 | `meninges` | Grup | 5369 | Meninges | Meninges | Beyin zarları | TR: Meninksler |  |
-| 1449 | `dura` | Grup | 5370 | Dura | Dura |  | LA: Dura mater; Pachymeninx · EN: Dura mater; Pachymeninx |  |
-| 1450 | `dura_cranialis` | Grup | 5371 | Dura cranialis | Cranial dura |  | LA: Dura mater cranialis · EN: Cranial dura mater |  |
+| 1448 | `meninges` | Grup | 5369 | Meninges | Meninges | Beyin ve omurilik zarları | TR: Meninksler |  |
+| 1449 | `dura` | Grup | 5370 | Dura | Dura | Sert zar | LA: Dura mater; Pachymeninx · EN: Dura mater; Pachymeninx |  |
+| 1450 | `dura_cranialis` | Grup | 5371 | Dura cranialis | Cranial dura | Beynin sert zarı | LA: Dura mater cranialis · EN: Cranial dura mater · TR: Kraniyal dura |  |
 | 1451 | `falx_cerebri` | Zar | 5374 | Falx cerebri | Falx cerebri |  | EN: Cerebral falx |  |
 | 1452 | `tentorium_cerebelli` | Zar | 5375 | Tentorium cerebelli | Tentorium cerebelli |  | EN: Cerebellar tentorium |  |
-| 1453 | `dura_spinalis` | Zar | 5382 | Dura spinalis | Spinal dura |  | LA: Dura mater spinalis · EN: Spinal dura mater |  |
-| 1454 | `leptomeninges` | Grup | 5385 | Leptomeninges | Leptomeninges |  |  |  |
-| 1455 | `pia` | Grup | 5405 | Pia | Pia |  | LA: Pia mater · EN: Pia mater |  |
-| 1456 | `pia_cranialis` | Grup | 5406 | Pia cranialis | Cranial pia |  | LA: Pia mater cranialis · EN: Cranial pia mater |  |
+| 1453 | `dura_spinalis` | Zar | 5382 | Dura spinalis | Spinal dura | Omuriliğin sert zarı | LA: Dura mater spinalis · EN: Spinal dura mater · TR: Spinal dura |  |
+| 1454 | `leptomeninges` | Grup | 5385 | Leptomeninges | Leptomeninges | Leptomeninksler |  |  |
+| 1455 | `pia` | Grup | 5405 | Pia | Pia | İnce zar | LA: Pia mater · EN: Pia mater |  |
+| 1456 | `pia_cranialis` | Grup | 5406 | Pia cranialis | Cranial pia | Beynin ince zarı | LA: Pia mater cranialis · EN: Cranial pia mater · TR: Kraniyal pia |  |
 | 1457 | `plexus_chorioideus` | Zar, çift | 5409 | Plexus chorioideus | Choroid plexus |  | LA: Plexus choroideus |  |
 | 1458 | `encephalon` | Organ | 5415 | Encephalon | Brain | Beyin |  |  |
 | 1459 | `cerebrum` | Organ bölümü | 5416 | Cerebrum | Cerebrum |  | LA: Prosencephalon · EN: Forebrain |  |
@@ -2201,33 +2201,42 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1988 | `tuba_uterina` | Organ, çift | 3486 | Tuba uterina | Uterine tube |  | LA: Salpinx |  |
 | 1989 | `uterus` | Organ | 3500 | Uterus | Uterus |  |  |  |
 
+## Sinir sistemi (Systema nervosum)
+
+| # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 1990 | `arachnoidea` | Grup | 5386 | Arachnoidea | Arachnoid | Örümceksi zar | LA: Arachnoidea mater · EN: Arachnoid mater · TR: Araknoid zar |  |
+| 1991 | `arachnoidea_cranialis` | Zar | 5391 | Arachnoidea cranialis | Cranial arachnoid | Beynin örümceksi zarı | LA: Arachnoidea mater cranialis · EN: Cranial arachnoid mater · TR: Kraniyal araknoid zar |  |
+| 1992 | `arachnoidea_spinalis` | Zar | 5403 | Arachnoidea spinalis | Spinal arachnoid | Omuriliğin örümceksi zarı | LA: Arachnoidea mater spinalis · EN: Spinal arachnoid mater · TR: Spinal araknoid zar |  |
+| 1993 | `pia_spinalis` | Zar | 5410 | Pia spinalis | Spinal pia | Omuriliğin ince zarı | LA: Pia mater spinalis · EN: Spinal pia mater · TR: Spinal pia |  |
+
 ## Göz (Oculus)
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 1990 | `corpus_ciliare` | Organ bölümü, çift | 6765 | Corpus ciliare | Ciliary body |  |  |  |
-| 1991 | `corona_ciliaris` | Organ bölümü, çift | 6766 | Corona ciliaris | Corona ciliaris |  | LA: Pars plicata corporis ciliaris · EN: Ciliary crown |  |
+| 1994 | `corpus_ciliare` | Organ bölümü, çift | 6765 | Corpus ciliare | Ciliary body |  |  |  |
+| 1995 | `corona_ciliaris` | Organ bölümü, çift | 6766 | Corona ciliaris | Corona ciliaris |  | LA: Pars plicata corporis ciliaris · EN: Ciliary crown |  |
 
 ## Kulak (Auris)
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 1992 | `auris_interna` | Organ bölümü, çift | 6935 | Auris interna | Internal ear | İç kulak |  |  |
-| 1993 | `labyrinthus_osseus` | Organ bölümü, çift | 6936 | Labyrinthus osseus | Bony labyrinth |  |  |  |
-| 1994 | `vestibulum` | Organ bölümü, çift | 6942 | Vestibulum | Vestibule |  |  |  |
-| 1995 | `cochlea` | Organ bölümü, çift | 6964 | Cochlea | Cochlea | Koklea | TR: Salyangoz |  |
-| 1996 | `scala_vestibuli` | Organ bölümü, çift | 6968 | Scala vestibuli | Scala vestibuli |  |  |  |
-| 1997 | `scala_tympani` | Organ bölümü, çift | 6970 | Scala tympani | Scala tympani |  |  |  |
-| 1998 | `labyrinthus_membranaceus` | Organ bölümü, çift | 6995 | Labyrinthus membranaceus | Membranous labyrinth |  |  |  |
-| 1999 | `labyrinthus_vestibularis` | Organ bölümü, çift | 6998 | Labyrinthus vestibularis | Vestibular labyrinth |  |  |  |
-| 2000 | `utriculus` | Organ bölümü, çift | 6999 | Utriculus | Utricle |  |  |  |
-| 2001 | `sacculus` | Organ bölümü, çift | 7001 | Sacculus | Saccule |  |  |  |
-| 2002 | `ductus_semicirculares` | Organ bölümü, çift | 7009 | Ductus semicirculares | Semicircular ducts |  |  |  |
-| 2003 | `ductus_semicircularis_anterior` | Organ bölümü, çift | 7010 | Ductus semicircularis anterior | Anterior semicircular duct |  |  |  |
-| 2004 | `ampulla_membranacea_anterior` | Organ bölümü, çift | 7011 | Ampulla membranacea anterior | Anterior membranous ampulla |  |  |  |
-| 2005 | `ductus_semicircularis_posterior` | Organ bölümü, çift | 7013 | Ductus semicircularis posterior | Posterior semicircular duct |  |  |  |
-| 2006 | `ampulla_membranacea_posterior` | Organ bölümü, çift | 7014 | Ampulla membranacea posterior | Posterior membranous ampulla |  |  |  |
-| 2007 | `crus_membranaceum_commune` | Organ bölümü, çift | 7016 | Crus membranaceum commune | Common membranous limb |  |  |  |
-| 2008 | `ductus_semicircularis_lateralis` | Organ bölümü, çift | 7018 | Ductus semicircularis lateralis | Lateral semicircular duct |  |  |  |
-| 2009 | `ampulla_membranacea_lateralis` | Organ bölümü, çift | 7019 | Ampulla membranacea lateralis | Lateral membranous ampulla |  |  |  |
-| 2010 | `crus_membranaceum_simplex` | Organ bölümü, çift | 7021 | Crus membranaceum simplex | Simple membranous limb |  |  |  |
+| 1996 | `auris_interna` | Organ bölümü, çift | 6935 | Auris interna | Internal ear | İç kulak |  |  |
+| 1997 | `labyrinthus_osseus` | Organ bölümü, çift | 6936 | Labyrinthus osseus | Bony labyrinth |  |  |  |
+| 1998 | `vestibulum` | Organ bölümü, çift | 6942 | Vestibulum | Vestibule |  |  |  |
+| 1999 | `cochlea` | Organ bölümü, çift | 6964 | Cochlea | Cochlea | Koklea | TR: Salyangoz |  |
+| 2000 | `scala_vestibuli` | Organ bölümü, çift | 6968 | Scala vestibuli | Scala vestibuli |  |  |  |
+| 2001 | `scala_tympani` | Organ bölümü, çift | 6970 | Scala tympani | Scala tympani |  |  |  |
+| 2002 | `labyrinthus_membranaceus` | Organ bölümü, çift | 6995 | Labyrinthus membranaceus | Membranous labyrinth |  |  |  |
+| 2003 | `labyrinthus_vestibularis` | Organ bölümü, çift | 6998 | Labyrinthus vestibularis | Vestibular labyrinth |  |  |  |
+| 2004 | `utriculus` | Organ bölümü, çift | 6999 | Utriculus | Utricle |  |  |  |
+| 2005 | `sacculus` | Organ bölümü, çift | 7001 | Sacculus | Saccule |  |  |  |
+| 2006 | `ductus_semicirculares` | Organ bölümü, çift | 7009 | Ductus semicirculares | Semicircular ducts |  |  |  |
+| 2007 | `ductus_semicircularis_anterior` | Organ bölümü, çift | 7010 | Ductus semicircularis anterior | Anterior semicircular duct |  |  |  |
+| 2008 | `ampulla_membranacea_anterior` | Organ bölümü, çift | 7011 | Ampulla membranacea anterior | Anterior membranous ampulla |  |  |  |
+| 2009 | `ductus_semicircularis_posterior` | Organ bölümü, çift | 7013 | Ductus semicircularis posterior | Posterior semicircular duct |  |  |  |
+| 2010 | `ampulla_membranacea_posterior` | Organ bölümü, çift | 7014 | Ampulla membranacea posterior | Posterior membranous ampulla |  |  |  |
+| 2011 | `crus_membranaceum_commune` | Organ bölümü, çift | 7016 | Crus membranaceum commune | Common membranous limb |  |  |  |
+| 2012 | `ductus_semicircularis_lateralis` | Organ bölümü, çift | 7018 | Ductus semicircularis lateralis | Lateral semicircular duct |  |  |  |
+| 2013 | `ampulla_membranacea_lateralis` | Organ bölümü, çift | 7019 | Ampulla membranacea lateralis | Lateral membranous ampulla |  |  |  |
+| 2014 | `crus_membranaceum_simplex` | Organ bölümü, çift | 7021 | Crus membranaceum simplex | Simple membranous limb |  |  |  |

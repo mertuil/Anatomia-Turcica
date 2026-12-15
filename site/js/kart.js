@@ -109,6 +109,26 @@ function yapiBagi(hedef, g) {
   return el('button', { type: 'button', sinif: 'bag terim', lang: adinDili(hedef, g.terimDili), onclick: () => g.olay.yapiSec(hedef) }, yapiAdi(hedef, g.terimDili));
 }
 
+/**
+ * Meninges kartında dıştan içe doğru üç çift bağlantı. Künye ve üst zinciri
+ * TA2'deki Leptomeninges grubunu korur. Yalnız görünür kayıtları kullanır.
+ * @param {KartGirdisi} g
+ */
+function meninksTablosu(g) {
+  const satirlar = el('tbody');
+  for (const zar of ['dura', 'arachnoidea', 'pia']) {
+    const kraniyal = g.kimlikten.get(`${zar}_cranialis`);
+    const spinal = g.kimlikten.get(`${zar}_spinalis`);
+    if (!kraniyal || !spinal) return null;
+    satirlar.append(el('tr', {}, el('td', {}, yapiBagi(kraniyal, g)), el('td', {}, yapiBagi(spinal, g))));
+  }
+  return el('table', { sinif: 'meninksTablosu' },
+    el('thead', {}, el('tr', {},
+      el('th', { scope: 'col' }, g.t('kart.kraniyal')),
+      el('th', { scope: 'col' }, g.t('kart.spinal')),
+    )), satirlar);
+}
+
 /** Künyedeki alt yapılar satırında baştan gösterilen bağlantı sayısı; fazlası bir düğmeyle açılır. */
 const ALT_SINIRI = 12;
 
@@ -583,6 +603,10 @@ export function kartOlustur(g) {
 
   if (kart) {
     taslakRozeti();
+    if (yapi.id === 'meninges') {
+      const tablo = meninksTablosu(g);
+      if (tablo) govde.append(tablo);
+    }
     govde.append(...metinBolumleri(g, kart, yapi.tur));
   }
   const atlas = g.atlasKart ?? null;

@@ -11,6 +11,10 @@ organa_genitalia_feminina_interna,3469,grup,urogenital,govde,pelvis,systema_geni
 ovarium,3470,organ,urogenital,govde,pelvis,organa_genitalia_feminina_interna,cift,genital-hra
 tuba_uterina,3486,organ,urogenital,govde,pelvis,organa_genitalia_feminina_interna,cift,genital-hra
 uterus,3500,organ,urogenital,govde,pelvis,organa_genitalia_feminina_interna,tek,genital-hra
+arachnoidea,5386,grup,sinir,,,leptomeninges,tek,yok
+arachnoidea_cranialis,5391,zar,sinir,bas,,arachnoidea,tek,yok
+arachnoidea_spinalis,5403,zar,sinir,govde,omurga,arachnoidea,tek,yok
+pia_spinalis,5410,zar,sinir,govde,omurga,pia,tek,yok
 corpus_ciliare,6765,organ-bolumu,duyu,bas,,bulbus_oculi,cift,
 corona_ciliaris,6766,organ-bolumu,duyu,bas,,corpus_ciliare,cift,duyu-bp3d
 auris_interna,6935,organ-bolumu,duyu,bas,,auris,cift,

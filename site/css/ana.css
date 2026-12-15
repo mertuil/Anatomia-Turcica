@@ -901,6 +901,10 @@ ul { padding: 0; list-style: none; }
 .ustZincir { display: flex; flex-wrap: wrap; gap: 4px 6px; }
 /* Alt yapılar kardeştir: zincirdeki gibi ayraç yok, her biri kendi satırında */
 .altYapilar { display: grid; gap: 5px; justify-items: start; }
+.meninksTablosu { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.meninksTablosu th { padding-bottom: 5px; text-align: left; color: var(--metin-3); font-size: 12px; font-weight: 600; }
+.meninksTablosu td { border-top: 1px solid var(--cizgi); vertical-align: top; }
+.meninksTablosu .bag { width: 100%; padding: 8px 4px 8px 0; overflow-wrap: anywhere; }
 /* Kas kartının bölümleri (169. karar): her değer bir satır, ikincil bilgi soluk */
 .kasDegerler { display: grid; gap: 5px; margin-top: 2px; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
 .kasDegerler .ek { color: var(--metin-2); font-size: 13px; }

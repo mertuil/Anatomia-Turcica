@@ -376,7 +376,6 @@ function gez(d, ust, bolge) {
     const { k, id } = /** @type {NonNullable<ReturnType<typeof kalipBul>>} */ (kalipBul(d));
     if (!taraf(d)) hatalar.push(`"${d.ad}": yan sonekleri çözülemedi (${[...d.yanlar].join(', ')})`);
     if (kimlikSahibi.has(id)) hatalar.push(`kimlik çakışması: ${id} ("${kimlikSahibi.get(id)}" ve "${d.ad}")`);
-    if (oburKimlikler.has(id)) hatalar.push(`kimlik çakışması: ${id}, ${oburKimlikler.get(id)}.csv tablosunda da var ("${d.ad}")`);
     kimlikSahibi.set(id, d.ad);
     const [b, alt = ''] = (k.bolge ?? buBolge).split('/');
     const model = kuralBul(kural.tur, d, ust?.tur ?? null)?.model ?? kural.model;
@@ -476,7 +475,6 @@ function kayitEkle(d, tur, sistem, model, ust, bolge) {
   }
   const id = kural.kimlik?.[String(ta2)] ?? kimlikUret(la);
   if (kimlikSahibi.has(id)) hatalar.push(`kimlik çakışması: ${id} ("${kimlikSahibi.get(id)}" ve "${d.ad}"); kural dosyasında "kimlik" ile ayrılmalı`);
-  if (oburKimlikler.has(id)) hatalar.push(`kimlik çakışması: ${id}, ${oburKimlikler.get(id)}.csv tablosunda da var ("${d.ad}")`);
   kimlikSahibi.set(id, d.ad);
   ta2denKimlik.set(ta2, id);
   const [b, alt = ''] = bolge.split('/');
@@ -520,7 +518,6 @@ for (const u of kural.ustYapi ?? []) {
     }
     ustKimlik = kural.kimlik?.[String(u.ta2)] ?? kimlikUret(la);
     if (kimlikSahibi.has(ustKimlik)) hatalar.push(`kimlik çakışması: ${ustKimlik} (ustYapi ${u.ta2}); kural dosyasında "kimlik" ile ayrılmalı`);
-    if (oburKimlikler.has(ustKimlik)) hatalar.push(`kimlik çakışması: ${ustKimlik}, ${oburKimlikler.get(ustKimlik)}.csv tablosunda da var (ustYapi ${u.ta2})`);
     kimlikSahibi.set(ustKimlik, `ustYapi ${u.ta2}`);
     ta2denKimlik.set(u.ta2, ustKimlik);
     // Üst kayıt verilmişse yeni kayıt ona bağlanır (kaynakta yanlış başlığın altına konmuş parça).
@@ -563,6 +560,12 @@ for (const u of kural.ustYapi ?? []) {
       degisti = true;
     }
   }
+}
+// Ağı olmayan boş başlıklar ek.csv içinde tanımlanabilir. Yalnız tabloda kalan
+// kayıtlar başka bir tablodaki kimlikle çakışabilir.
+for (const { id } of yapiSatirlari) {
+  const tablo = oburKimlikler.get(id);
+  if (tablo) hatalar.push(`kimlik çakışması: ${id}, ${tablo}.csv tablosunda da var ("${kimlikSahibi.get(id)}")`);
 }
 for (const t of kural.tekYapi ?? []) if (!dugumler.has(`n:${t}`)) uyarilar.push(`kural dosyasındaki tekYapi nesnesi bulunamadı: ${t}`);
 

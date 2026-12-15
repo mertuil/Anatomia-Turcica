@@ -2055,9 +2055,13 @@ ta2,la,la_esanlam,en,en_us,en_esanlam,diger,bolum,sayfa
 5375,Tentorium cerebelli,,Tentorium cerebelli,,Cerebellar tentorium,,5,2
 5382,Dura spinalis,Dura mater spinalis,Spinal dura,,Spinal dura mater,,5,2
 5385,Leptomeninges,,Leptomeninges,,,,5,2
+5386,Arachnoidea,Arachnoidea mater,Arachnoid,,Arachnoid mater,Arachnoid membrane,5,2
+5391,Arachnoidea cranialis,Arachnoidea mater cranialis,Cranial arachnoid,,Cranial arachnoid mater,Arachnoidea encephali,5,2
+5403,Arachnoidea spinalis,Arachnoidea mater spinalis,Spinal arachnoid,,Spinal arachnoid mater,,5,3
 5405,Pia,Pia mater,Pia,,Pia mater,,5,3
 5406,Pia cranialis,Pia mater cranialis,Cranial pia,,Cranial pia mater,Pia mater encephali; Pia encephali,5,3
 5409,Plexus chorioideus,Plexus choroideus,Choroid plexus,,,,5,3
+5410,Pia spinalis,Pia mater spinalis,Spinal pia,,Spinal pia mater,,5,3
 5415,Encephalon,,Brain,,,,5,3
 5416,Cerebrum,Prosencephalon,Cerebrum,,Forebrain,,5,3
 5419,Polus frontalis,,Frontal pole,,,,5,3

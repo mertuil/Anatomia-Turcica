@@ -159,6 +159,23 @@ test('iskelet Latince ve İngilizce adlarıyla yayında: yayın görünümünde 
   assert.equal(d.kimlikten.get('sternum')?.tur, 'grup');
 });
 
+test('Meninges altında üç zarın kraniyal ve spinal bölümleri ayrı kayıtlara bağlıdır', () => {
+  const { kimlikten } = dizinKur(yapilar, true);
+  assert.equal(kimlikten.get('leptomeninges')?.ust, 'meninges');
+  for (const [zar, ust, bas, omurga] of /** @type {const} */ ([
+    ['dura', 'meninges', 5371, 5382],
+    ['arachnoidea', 'leptomeninges', 5391, 5403],
+    ['pia', 'leptomeninges', 5406, 5410],
+  ])) {
+    assert.equal(kimlikten.get(zar)?.ust, ust);
+    const kraniyal = kimlikten.get(`${zar}_cranialis`);
+    const spinal = kimlikten.get(`${zar}_spinalis`);
+    assert.deepEqual([kraniyal?.ust, kraniyal?.ta2, kraniyal?.bolge], [zar, bas, 'bas']);
+    assert.deepEqual([spinal?.ust, spinal?.ta2, spinal?.altBolge], [zar, omurga, 'omurga']);
+    assert.ok(kraniyal?.kart?.kisaca?.tr && spinal?.kart?.kisaca?.tr, zar);
+  }
+});
+
 test('sahibinin onaylamadığı Türkçe ad yayın görünümünde görünmez; yerine Latince ad gösterilir', () => {
   const d = dizinKur(yapilar, false);
   const onayli = new Set(adDosyasi.adlar.filter((a) => a.dogrulandi === true).map((a) => a.id));

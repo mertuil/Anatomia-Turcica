@@ -1770,9 +1770,13 @@ ta2,la,en
 5375,Tentorium cerebelli,Tentorium cerebelli
 5382,Dura spinalis,Spinal dura
 5385,Leptomeninges,Leptomeninges
+5386,Arachnoidea,Arachnoid
+5391,Arachnoidea cranialis,Cranial arachnoid
+5403,Arachnoidea spinalis,Spinal arachnoid
 5405,Pia,Pia
 5406,Pia cranialis,Cranial pia
 5409,Plexus chorioideus,Choroid plexus
+5410,Pia spinalis,Spinal pia
 5415,Encephalon,Brain
 5416,Cerebrum,Cerebrum
 5419,Polus frontalis,Frontal pole
