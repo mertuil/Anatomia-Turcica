@@ -1369,6 +1369,8 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
 
 - **422. Kemik bölümleri ve eklem ilişkili diğer yapılar setinde altı yeni taslak kart eklenerek `kemik-bolumu` ve `diger` kategorileri tamamlandı.** `manubrium_sterni`, `corpus_sterni`, `processus_xiphoideus`, `canalis_mandibulae`, `nucleus_pulposus`, `corpus_adiposum_infrapatellare` kartları hazırlanıp doğruluk denetiminden geçirildi ve taslak olarak `site/veri/kartlar.json` içine aktarıldı; inceleme PDF çıktısı `yeni-hat/raporlar/kemik-bolumleri-ve-eklem-yapilari-01.pdf` olarak üretildi.
 
+- **423. Tendon kategorisindeki üç yeni taslak kart eklenerek `tendon` kategorisinin tamamı tamamlandı.** `tendo_calcaneus`, `trochlea_musculi_obliqui_superioris`, `arcus_tendineus_levatoris_ani` kartları hazırlanıp doğruluk denetiminden geçirildi ve taslak olarak `site/veri/kartlar.json` içine aktarıldı; inceleme PDF çıktısı `yeni-hat/raporlar/tendonlar-01.pdf` olarak üretildi.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
