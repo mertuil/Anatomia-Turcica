@@ -1361,6 +1361,8 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
 
 - **418. Hava yolları sağ ana, üst-orta lobar ve ilk grup segmental bronşlar setinde sekiz yeni taslak kart eklendi.** `bronchus_principalis_dexter`, `bronchus_lobaris_superior_dexter`, `bronchus_segmentalis_apicalis_pulmonis_dextri`, `bronchus_segmentalis_posterior_pulmonis_dextri`, `bronchus_segmentalis_anterior_pulmonis_dextri`, `bronchus_intermedius`, `bronchus_lobaris_medius`, `bronchus_segmentalis_lateralis_pulmonis_dextri` kartları `organ` şemasıyla hazırlanıp doğruluk denetiminden geçirildi ve taslak olarak `site/veri/kartlar.json` içine aktarıldı; inceleme PDF çıktısı `yeni-hat/raporlar/hava-yollari-01-sag-brons-agaci.pdf` olarak üretildi.
 
+- **419. Hava yolları sağ alt lob ve sol ana bronş setinde sekiz yeni taslak kart eklendi.** `bronchus_segmentalis_medialis_pulmonis_dextri`, `bronchus_lobaris_inferior_dexter`, `bronchus_segmentalis_superior_pulmonis_dextri`, `bronchus_segmentalis_basalis_medialis_pulmonis_dextri`, `bronchus_segmentalis_basalis_anterior_pulmonis_dextri`, `bronchus_segmentalis_basalis_lateralis_pulmonis_dextri`, `bronchus_segmentalis_basalis_posterior_pulmonis_dextri`, `bronchus_principalis_sinister` kartları `organ` şemasıyla hazırlanıp doğruluk denetiminden geçirildi ve taslak olarak `site/veri/kartlar.json` içine aktarıldı; inceleme PDF çıktısı `yeni-hat/raporlar/hava-yollari-02-sag-alt-ve-sol-ana-brons.pdf` olarak üretildi.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
