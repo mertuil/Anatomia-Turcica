@@ -535,9 +535,10 @@ python3 -I veri-hatti/vh-mr-hizala.py hizala  # T1 ve T2 istasyonları + ayaklar
 python3 -I veri-hatti/vh-mr-hizala.py kollar  # kol maskesi, T1 ve T2 kol dönüşümleri
 python3 -I veri-hatti/vh-mr-hizala.py yaz     # yumuşak harmanlı T1 ve T2 -> ham/vh-kadin/hazir-mr/{t1,t2}.npy
 python3 -I veri-hatti/vh-mr-hizala.py bak     # denetim görüntüleri -> ham/vh-kadin/mr/bak-*.png
+python3 -I veri-hatti/vh-mr-hizala.py webp    # site/goruntuleme/vh-kadin-kesit/mr-{t1,t2}/{a,k,s}/NNNN.webp + ekGoruntuler
 ```
 
-Sonuç ve karar bekleyen soru 326, 367, 494. kararlarda ve 71. açık kararda; veri henüz siteye girmedi.
+Sonuç ve uygulama 326, 367, 494 ve 496. kararlarda: `mr-t1` (`10,53 MB`) ve `mr-t2` (`10,65 MB`) `ekGoruntuler` olarak gerçek kesitler ekranının füzyon çubuğunda yayındadır.
 
 ## Terim ve yapı verisi hattı
 

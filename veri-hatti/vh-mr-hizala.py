@@ -651,5 +651,82 @@ def bak():
         T.resize((W, int(nz * adim[2] / adim[0]))).save(os.path.join(MR, f"bak-{kip}.png"))
 
 
+def webp():
+    """Hizalı T1 ve T2 MR hacimlerini site/goruntuleme/vh-kadin-kesit/mr-{t1,t2}/{a,k,s}/NNNN.webp olarak
+    yazar ve vh-kadin-kesit.json ile site/veri/goruntuleme.json içindeki ekGoruntuler/kaynak alanlarını günceller."""
+    from concurrent.futures import ThreadPoolExecutor
+    from PIL import Image
+
+    ct, _ = bt_seti()
+    nz, ny, nx = ct.shape
+    del ct
+    cikti_kok = os.path.join(KOK, "site/goruntuleme/vh-kadin-kesit")
+    ek_liste = []
+    basliklar = {"t1": {"tr": "MR T1", "en": "MRI T1"}, "t2": {"tr": "MR T2", "en": "MRI T2"}}
+
+    for kip in ("t1", "t2"):
+        mr = np.load(os.path.join(KOK, f"ham/vh-kadin/hazir-mr/{kip}.npy"))
+        assert mr.shape == (nz, ny, nx), f"beklenmeyen şekil: {mr.shape}"
+        kok_kip = os.path.join(cikti_kok, f"mr-{kip}")
+        for ad in ("a", "k", "s"):
+            d_yol = os.path.join(kok_kip, ad)
+            os.makedirs(d_yol, exist_ok=True)
+            for eski in glob.glob(os.path.join(d_yol, "*")):
+                os.remove(eski)
+
+        def kaydet(gorev):
+            ad, idx, dilim = gorev
+            yol = os.path.join(kok_kip, ad, f"{idx:04d}.webp")
+            Image.fromarray(np.ascontiguousarray(dilim), mode="L").save(yol, quality=82, method=6)
+            return os.path.getsize(yol)
+
+        gorevler = (
+            [("a", i, mr[i, :, :]) for i in range(nz)]
+            + [("k", j, mr[:, j, :]) for j in range(ny)]
+            + [("s", k, mr[:, :, k]) for k in range(nx)]
+        )
+        with ThreadPoolExecutor(8) as ex:
+            bayt = sum(ex.map(kaydet, gorevler))
+        ek_liste.append({
+            "id": f"mr-{kip}",
+            "ad": basliklar[kip],
+            "klasor": f"vh-kadin-kesit/mr-{kip}",
+            "bicim": "webp",
+            "bayt": int(bayt),
+        })
+        print(f"mr-{kip}: {len(gorevler)} webp, {bayt / 1e6:.2f} MB", flush=True)
+
+    mr_tr_yazar = "; MR görüntüleri ABD Ulusal Tıp Kütüphanesi (Visible Human kadın, 1993, 1,5 T GE Signa)"
+    mr_en_yazar = "; MRI images by U.S. National Library of Medicine (Visible Human female, 1993, 1.5 T GE Signa)"
+    mr_tr_deg = " Ayrıca NLM'nin 1993 tarihli 1,5 T T1 ve T2 MR serileri BT'ye karşılıklı bilgiyle parçalı katı dönüşümle (baş, boyun, göğüs, pelvis, sağ/sol uyluk-bacak-ayak ve kol alt bölgeleri) oturtulup WebP olarak eklendi."
+    mr_en_deg = " In addition, NLM's 1993 1.5 T T1 and T2 MRI series were fitted to the CT via piecewise rigid mutual-information registration (head, neck, chest, pelvis, left/right leg-foot and arm subregions) and saved as WebP."
+    mr_tr_not = " MR füzyonu yaklaşık hizadadır (birkaç milimetre; yan kol kenarları kısmen MR görüş alanı dışındadır)."
+    mr_en_not = " MRI fusion alignment is approximate (a few millimetres; lateral arm margins lie partly outside the MRI field of view)."
+
+    kural_yol = os.path.join(KOK, "veri-hatti/kurallar/goruntu-setleri/vh-kadin-kesit.json")
+    gor_yol = os.path.join(KOK, "site/veri/goruntuleme.json")
+    kural = json.load(open(kural_yol, encoding="utf-8"))
+    gor = json.load(open(gor_yol, encoding="utf-8"))
+
+    for hedef in [kural, next(s for s in gor["setler"] if s["ad"] == "vh-kadin-kesit")]:
+        hedef["ekGoruntuler"] = ek_liste
+        kay = hedef["kaynak"]
+        if "MR görüntüleri" not in kay["yazar"]["tr"]:
+            kay["yazar"]["tr"] += mr_tr_yazar
+            kay["yazar"]["en"] += mr_en_yazar
+        if "T1 ve T2 MR" not in kay["degisiklik"]["tr"]:
+            kay["degisiklik"]["tr"] += mr_tr_deg
+            kay["degisiklik"]["en"] += mr_en_deg
+        if "MR füzyonu" not in kay["not"]["tr"]:
+            kay["not"]["tr"] += mr_tr_not
+            kay["not"]["en"] += mr_en_not
+
+    with open(kural_yol, "w", encoding="utf-8") as f:
+        f.write(json.dumps(kural, ensure_ascii=False, indent=1) + "\n")
+    with open(gor_yol, "w", encoding="utf-8") as f:
+        f.write(json.dumps(gor, ensure_ascii=False, separators=(",", ":")))
+    print("Güncellendi:", kural_yol, "ve", gor_yol)
+
+
 if __name__ == "__main__":
-    {"oku": oku, "hizala": hizala, "kollar": kollar, "yaz": yaz, "bak": bak}[sys.argv[1]]()
+    {"oku": oku, "hizala": hizala, "kollar": kollar, "yaz": yaz, "bak": bak, "webp": webp}[sys.argv[1]]()

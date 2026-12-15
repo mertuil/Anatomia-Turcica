@@ -68,6 +68,23 @@
             "bayt": { "type": "integer", "minimum": 1 }
           }
         },
+        "ekGoruntuler": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Gerçek kesit setine hizalı ek görüntü kipleri (ör. MR T1 ve MR T2 füzyonu): <klasor>/{a,k,s}/NNNN.<bicim>",
+          "items": {
+            "type": "object",
+            "required": ["id", "ad", "klasor", "bicim", "bayt"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/kimlik" },
+              "ad": { "$ref": "#/$defs/ikiDil" },
+              "klasor": { "type": "string", "pattern": "^[a-z0-9-]+(?:/[a-z0-9-]+)*$" },
+              "bicim": { "enum": ["webp", "jpg"] },
+              "bayt": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
         "egim": { "type": "number", "minimum": 0, "maximum": 5, "description": "Dizi eksenlerinin hasta eksenlerinden sapması (derece); küçük olduğu için düzeltilmedi" },
         "kodlama": {
           "type": "array", "minItems": 2,

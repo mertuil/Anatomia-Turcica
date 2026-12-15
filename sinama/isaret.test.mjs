@@ -145,6 +145,9 @@ test('işaretin adı terim diline göre; Türkçe seçiliyken Latince ad göster
   assert.deepEqual(isaretAdi(i, 'en'), { ad: 'En tuberositas_tibiae', dil: 'en' });
   assert.deepEqual(isaretAdi(i, 'tr'), { ad: 'La tuberositas_tibiae', dil: 'la' });
   assert.deepEqual(isaretAdi({ ...i, ad: { la: 'Crista', en: ' ' } }, 'en'), { ad: 'Crista', dil: 'la' });
+  const ekli = { ...i, ad: { la: 'Processus transversus', en: 'Transverse process' }, adEk: { la: 'Processus costalis', en: 'Costal process' } };
+  assert.deepEqual(isaretAdi(ekli, 'tr'), { ad: 'Processus transversus (Processus costalis)', dil: 'la' });
+  assert.deepEqual(isaretAdi(ekli, 'en'), { ad: 'Transverse process (Costal process)', dil: 'en' });
 });
 
 test('yayınlanan işaret verisi tablodan üretilmiştir ve her işaretin kemiği veriyi indirten bir kayıttır', () => {

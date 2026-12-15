@@ -248,15 +248,17 @@ test('gerçek kesit füzyon ağırlığı, geçişi ve saydam etiket katmanı tu
   for (const set of dosya.setler) {
     if (!set.foto) continue;
     assert.deepEqual(uygunDuzlemler(set), ['aksiyel', 'koronal', 'sagital']);
-    const kokFoto = new URL(`site/goruntuleme/${set.foto.klasor}`, kok);
-    if (!existsSync(kokFoto)) continue;
-    let toplamBayt = 0;
-    for (const [d, kl] of /** @type {const} */ ([['aksiyel', 'a'], ['koronal', 'k'], ['sagital', 's']])) {
-      const dir = new URL(`site/goruntuleme/${set.foto.klasor}/${kl}`, kok);
-      const dosyalar = readdirSync(dir).filter((f) => f.endsWith(`.${set.foto?.bicim}`));
-      assert.equal(dosyalar.length, duzlemOlcusu(set.boyut, d).dilim, `${set.ad} ${kl} dilim sayısı`);
-      for (const f of dosyalar) toplamBayt += statSync(new URL(`${kl}/${f}`, `${kokFoto}/`)).size;
+    for (const resim of [set.foto, ...(set.ekGoruntuler ?? [])]) {
+      const kokResim = new URL(`site/goruntuleme/${resim.klasor}`, kok);
+      if (!existsSync(kokResim)) continue;
+      let toplamBayt = 0;
+      for (const [d, kl] of /** @type {const} */ ([['aksiyel', 'a'], ['koronal', 'k'], ['sagital', 's']])) {
+        const dir = new URL(`site/goruntuleme/${resim.klasor}/${kl}`, kok);
+        const dosyalar = readdirSync(dir).filter((f) => f.endsWith(`.${resim.bicim}`));
+        assert.equal(dosyalar.length, duzlemOlcusu(set.boyut, d).dilim, `${set.ad} ${resim.klasor}/${kl} dilim sayısı`);
+        for (const f of dosyalar) toplamBayt += statSync(new URL(`${kl}/${f}`, `${kokResim}/`)).size;
+      }
+      assert.equal(toplamBayt, resim.bayt, `${set.ad} ${resim.klasor}.bayt`);
     }
-    assert.equal(toplamBayt, set.foto.bayt, `${set.ad} foto.bayt`);
   }
 });

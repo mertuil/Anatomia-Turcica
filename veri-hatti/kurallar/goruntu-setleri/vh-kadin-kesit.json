@@ -14,8 +14,8 @@
    "en": "Visible Human Project, female: cryosection photographs, CT aligned to the photographs, bone labels and automatic organ, vessel and muscle labels"
   },
   "yazar": {
-   "tr": "ABD Ulusal Tıp Kütüphanesi (fotoğraflar); BT'yi fotoğraflara Denver Üniversitesi hizaladı (Andreassen ve ark., Scientific Data, 2023); kemik etiketleri BoneHub (Alavi ve Asseln, 2026); organ, damar ve kas etiketleri bu platformda TotalSegmentator ile (Wasserthal ve ark., 2023)",
-   "en": "U.S. National Library of Medicine (photographs); the CT was aligned to the photographs by the University of Denver (Andreassen et al., Scientific Data, 2023); bone labels by BoneHub (Alavi and Asseln, 2026); organ, vessel and muscle labels made on this platform with TotalSegmentator (Wasserthal et al., 2023)"
+   "tr": "ABD Ulusal Tıp Kütüphanesi (fotoğraflar); BT'yi fotoğraflara Denver Üniversitesi hizaladı (Andreassen ve ark., Scientific Data, 2023); kemik etiketleri BoneHub (Alavi ve Asseln, 2026); organ, damar ve kas etiketleri bu platformda TotalSegmentator ile (Wasserthal ve ark., 2023); MR görüntüleri ABD Ulusal Tıp Kütüphanesi (Visible Human kadın, 1993, 1,5 T GE Signa)",
+   "en": "U.S. National Library of Medicine (photographs); the CT was aligned to the photographs by the University of Denver (Andreassen et al., Scientific Data, 2023); bone labels by BoneHub (Alavi and Asseln, 2026); organ, vessel and muscle labels made on this platform with TotalSegmentator (Wasserthal et al., 2023); MRI images by U.S. National Library of Medicine (Visible Human female, 1993, 1.5 T GE Signa)"
   },
   "adres": "https://doi.org/10.56902/COB.vh.2022.1",
   "lisans": "CC BY 4.0",
@@ -24,17 +24,39 @@
    "en": "photographs under NLM's terms (\"Courtesy of the U.S. National Library of Medicine\"); aligned CT and labels CC BY 4.0"
   },
   "degisiklik": {
-   "tr": "NLM'nin kesit fotoğraflarının her dördüncüsü (1297 kesit) bu platformda hizalı BT'ye oturtuldu: dondurma bloğu başına bir yükseklik düzeltmesi ve kesit başına kayma, beden sınırı ve yağ dokusu eşleşmesiyle bulundu. Fotoğraflar 0,36 mm'lik piksellere yeniden örneklendi, arka planları silindi ve WebP olarak yazıldı; koronal ve sagital resimler aksiyel fotoğraflardan kuruldu. BT fotoğrafların kesit yerlerinde örneklendi, 1,45 mm'lik piksellere kabalaştırıldı ve 8 bite kodlandı. BoneHub'ın 143 kemik etiketi aynı ızgaraya indirildi ve bu platformun yapı kayıtlarına eşlendi. Organ, damar ve kas etiketleri bu platformda aynı BT'den TotalSegmentator'ın açık 'total' göreviyle (sürüm 2.18) üretildi; kemik sınıfları alınmadı, kemik etiketleri bunların üstüne yazıldı.",
-   "en": "Every fourth NLM cryosection photograph (1297 sections) was fitted to the aligned CT on this platform: one height correction per freezing block and a shift per section were found by matching the body outline and fat tissue. The photographs were resampled to 0.36 mm pixels, their backgrounds removed and saved as WebP; coronal and sagittal images were built from the axial photographs. The CT was sampled at the photograph positions, coarsened to 1.45 mm pixels and encoded to 8 bits. BoneHub's 143 bone labels were brought onto the same grid and mapped to this platform's structure records. The organ, vessel and muscle labels were made on this platform from the same CT with TotalSegmentator's open 'total' task (version 2.18); its bone classes were not used and the bone labels were written over them."
+   "tr": "NLM'nin kesit fotoğraflarının her dördüncüsü (1297 kesit) bu platformda hizalı BT'ye oturtuldu: dondurma bloğu başına bir yükseklik düzeltmesi ve kesit başına kayma, beden sınırı ve yağ dokusu eşleşmesiyle bulundu. Fotoğraflar 0,36 mm'lik piksellere yeniden örneklendi, arka planları silindi ve WebP olarak yazıldı; koronal ve sagital resimler aksiyel fotoğraflardan kuruldu. BT fotoğrafların kesit yerlerinde örneklendi, 1,45 mm'lik piksellere kabalaştırıldı ve 8 bite kodlandı. BoneHub'ın 143 kemik etiketi aynı ızgaraya indirildi ve bu platformun yapı kayıtlarına eşlendi. Organ, damar ve kas etiketleri bu platformda aynı BT'den TotalSegmentator'ın açık 'total' göreviyle (sürüm 2.18) üretildi; kemik sınıfları alınmadı, kemik etiketleri bunların üstüne yazıldı. Ayrıca NLM'nin 1993 tarihli 1,5 T T1 ve T2 MR serileri BT'ye karşılıklı bilgiyle parçalı katı dönüşümle (baş, boyun, göğüs, pelvis, sağ/sol uyluk-bacak-ayak ve kol alt bölgeleri) oturtulup WebP olarak eklendi.",
+   "en": "Every fourth NLM cryosection photograph (1297 sections) was fitted to the aligned CT on this platform: one height correction per freezing block and a shift per section were found by matching the body outline and fat tissue. The photographs were resampled to 0.36 mm pixels, their backgrounds removed and saved as WebP; coronal and sagittal images were built from the axial photographs. The CT was sampled at the photograph positions, coarsened to 1.45 mm pixels and encoded to 8 bits. BoneHub's 143 bone labels were brought onto the same grid and mapped to this platform's structure records. The organ, vessel and muscle labels were made on this platform from the same CT with TotalSegmentator's open 'total' task (version 2.18); its bone classes were not used and the bone labels were written over them. In addition, NLM's 1993 1.5 T T1 and T2 MRI series were fitted to the CT via piecewise rigid mutual-information registration (head, neck, chest, pelvis, left/right leg-foot and arm subregions) and saved as WebP."
   },
   "not": {
-   "tr": "Kesit fotoğrafları: Courtesy of the U.S. National Library of Medicine. NLM bu sayfayı onaylamış ya da desteklemiş değildir. CC BY 4.0 lisansı hizalı BT ve etiketler içindir. Kemik etiketleri iki işaretleyicinin model yardımıyla yaptığı segmentasyondandır; organ, damar ve kas etiketleri otomatiktir (TotalSegmentator). Etiketler bu platformda anatomik olarak ayrıca doğrulanmadı. Fotoğraflarla BT'nin hizası yaklaşıktır (birkaç milimetre). Atıflar: Andreassen TE ve ark. Three dimensional lower extremity musculoskeletal geometry of the visible human female and male. Scientific Data 2023;10:34 (doi:10.1038/s41597-022-01905-2). Alavi SH, Asseln M. Visible-Human-3d-Models. Hugging Face, 2026 (doi:10.57967/hf/10464). Wasserthal J ve ark. TotalSegmentator: robust segmentation of 104 anatomic structures in CT images. Radiology: Artificial Intelligence 2023;5(5):e230024 (doi:10.1148/ryai.230024).",
-   "en": "Cryosection photographs: Courtesy of the U.S. National Library of Medicine. NLM has not approved or endorsed this page. The CC BY 4.0 licence applies to the aligned CT and the labels. The bone labels come from a model-assisted segmentation by two annotators; the organ, vessel and muscle labels are automatic (TotalSegmentator). The labels were not separately verified anatomically on this platform. The fit between the photographs and the CT is approximate (a few millimetres). Citations: Andreassen TE et al. Three dimensional lower extremity musculoskeletal geometry of the visible human female and male. Scientific Data 2023;10:34 (doi:10.1038/s41597-022-01905-2). Alavi SH, Asseln M. Visible-Human-3d-Models. Hugging Face, 2026 (doi:10.57967/hf/10464). Wasserthal J et al. TotalSegmentator: robust segmentation of 104 anatomic structures in CT images. Radiology: Artificial Intelligence 2023;5(5):e230024 (doi:10.1148/ryai.230024)."
+   "tr": "Kesit fotoğrafları: Courtesy of the U.S. National Library of Medicine. NLM bu sayfayı onaylamış ya da desteklemiş değildir. CC BY 4.0 lisansı hizalı BT ve etiketler içindir. Kemik etiketleri iki işaretleyicinin model yardımıyla yaptığı segmentasyondandır; organ, damar ve kas etiketleri otomatiktir (TotalSegmentator). Etiketler bu platformda anatomik olarak ayrıca doğrulanmadı. Fotoğraflarla BT'nin hizası yaklaşıktır (birkaç milimetre). Atıflar: Andreassen TE ve ark. Three dimensional lower extremity musculoskeletal geometry of the visible human female and male. Scientific Data 2023;10:34 (doi:10.1038/s41597-022-01905-2). Alavi SH, Asseln M. Visible-Human-3d-Models. Hugging Face, 2026 (doi:10.57967/hf/10464). Wasserthal J ve ark. TotalSegmentator: robust segmentation of 104 anatomic structures in CT images. Radiology: Artificial Intelligence 2023;5(5):e230024 (doi:10.1148/ryai.230024). MR füzyonu yaklaşık hizadadır (birkaç milimetre; yan kol kenarları kısmen MR görüş alanı dışındadır).",
+   "en": "Cryosection photographs: Courtesy of the U.S. National Library of Medicine. NLM has not approved or endorsed this page. The CC BY 4.0 licence applies to the aligned CT and the labels. The bone labels come from a model-assisted segmentation by two annotators; the organ, vessel and muscle labels are automatic (TotalSegmentator). The labels were not separately verified anatomically on this platform. The fit between the photographs and the CT is approximate (a few millimetres). Citations: Andreassen TE et al. Three dimensional lower extremity musculoskeletal geometry of the visible human female and male. Scientific Data 2023;10:34 (doi:10.1038/s41597-022-01905-2). Alavi SH, Asseln M. Visible-Human-3d-Models. Hugging Face, 2026 (doi:10.57967/hf/10464). Wasserthal J et al. TotalSegmentator: robust segmentation of 104 anatomic structures in CT images. Radiology: Artificial Intelligence 2023;5(5):e230024 (doi:10.1148/ryai.230024). MRI fusion alignment is approximate (a few millimetres; lateral arm margins lie partly outside the MRI field of view)."
   }
  },
  "foto": {
   "klasor": "vh-kadin-kesit",
   "bicim": "webp",
   "bayt": 58846702
- }
+ },
+ "ekGoruntuler": [
+  {
+   "id": "mr-t1",
+   "ad": {
+    "tr": "MR T1",
+    "en": "MRI T1"
+   },
+   "klasor": "vh-kadin-kesit/mr-t1",
+   "bicim": "webp",
+   "bayt": 10531636
+  },
+  {
+   "id": "mr-t2",
+   "ad": {
+    "tr": "MR T2",
+    "en": "MRI T2"
+   },
+   "klasor": "vh-kadin-kesit/mr-t2",
+   "bicim": "webp",
+   "bayt": 10654760
+  }
+ ]
 }

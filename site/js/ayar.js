@@ -65,7 +65,7 @@ export const AYAR = Object.freeze({
    * görünümünde (?taslak=1) çıkar; sinama/hareket.test.mjs bunu verideki onaylarla karşılaştırır
    * (belgeler/KARARLAR.md, 304).
    */
-  hareket: Object.freeze({ veri: 'hareketler.json', yayinda: false }),
+  hareket: Object.freeze({ veri: 'hareketler.json', yayinda: true }),
   /**
    * İlk açılışta inmeyen kod dosyaları (js/ altında): kesit ve hareket araçları panelleri ilk
    * açılınca import() ile yüklenir. veri-hatti/dogrula.mjs ilk açılış ölçüsünde bunları saymaz.

@@ -131,6 +131,16 @@
             "en": { "type": "string", "minLength": 1 }
           }
         },
+        "adEk": {
+          "description": "Bu kemikte kullanılan öbür ad; adın ardında parantez içinde gösterilir (bel omurunda Processus transversus (Processus costalis)). TA2 satırındaki eş anlamlılardan alınır.",
+          "type": "object",
+          "required": ["la", "en"],
+          "additionalProperties": false,
+          "properties": {
+            "la": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 }
+          }
+        },
         "esanlam": {
           "description": "TA2 satırındaki eş anlamlılar.",
           "type": "object",

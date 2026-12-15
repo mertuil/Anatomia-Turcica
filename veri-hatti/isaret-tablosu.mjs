@@ -80,7 +80,7 @@ function sayilar(v, basamak) {
 
 /**
  * Elle konan işaretler ve bölgeler (ISARET_ELLE). Dosya yoksa boştur.
- * @returns {{ noktalar?: { id: string, ta2: number, kemik: string, taraf: string, konum: number[], normal: number[], tasi?: boolean, kalip?: string, not: string }[],
+ * @returns {{ noktalar?: { id: string, ta2: number, kemik: string, taraf: string, konum: number[], normal: number[], tasi?: boolean, kalip?: string, adEk?: { la: string, en: string }, not: string }[],
  *   bolgeler?: { kemik: string, grup?: string, ta2: number, renk: string, komsu?: { yapilar: string[], mm: number }, tohumlar?: { konum: number[], yaricap: number, dis?: boolean }[], not?: string }[] }}
  */
 export function elleOku() {
@@ -144,6 +144,8 @@ export function isaretVerisi(tabloMetni) {
       hatalar.push(`${ISARET_ELLE}: ${n.id}: tablodaki işaretle TA2, kemik ya da kalıp uyuşmuyor`);
       continue;
     }
+    // Bu kemikte kullanılan öbür ad parantezde (örnek: bel omurunda Processus transversus (Processus costalis)).
+    if (n.adEk) i.adEk = n.adEk;
     if (i.noktalar.some((/** @type {any} */ x) => x.taraf === n.taraf)) hatalar.push(`${ISARET_ELLE}: ${n.id}: ${n.taraf} noktası iki kez var`);
     i.noktalar.push({ taraf: n.taraf, konum: n.konum, normal: n.normal });
   }

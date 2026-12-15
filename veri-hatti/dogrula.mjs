@@ -823,25 +823,25 @@ export function tumDenetimler() {
         const kesit = Math.min(nz, (i + 1) * blok) - i * blok;
         if (n !== 2 * kesit * nx * ny) hatalar.push(`${d.dosya}: ${n} bayt, ${kesit} kesitten beklenen ${2 * kesit * nx * ny}`);
       });
-      // Gerçek kesit setinin fotoğrafları: her düzlemde hacmin dilim sayısı kadar, toplam boyu kayıttaki gibi
-      if (s.foto) {
-        let fotoBayt = 0;
+      // Gerçek kesit setinin fotoğrafları ve ek füzyon görüntüleri: her düzlemde hacmin dilim sayısı kadar, toplam boyu kayıttaki gibi
+      for (const resim of [s.foto, ...(s.ekGoruntuler ?? [])].filter(Boolean)) {
+        let resimBayt = 0;
         for (const [harf, dilim] of /** @type {[string, number][]} */ ([['a', nz], ['k', ny], ['s', nx]])) {
           for (let n = 0; n < dilim; n++) {
-            const f = `${s.foto.klasor}/${harf}/${String(n).padStart(4, '0')}.${s.foto.bicim}`;
+            const f = `${resim.klasor}/${harf}/${String(n).padStart(4, '0')}.${resim.bicim}`;
             kullanilan.add(f);
             const yol = path.join(taban, f);
             if (!existsSync(yol)) {
-              hatalar.push(`${ad}: ${s.ad} fotoğraf yok: ${f}`);
+              hatalar.push(`${ad}: ${s.ad} görüntü yok: ${f}`);
               continue;
             }
             const bayt = statSync(yol).size;
-            fotoBayt += bayt;
+            resimBayt += bayt;
             if (bayt > GORUNTU_DOSYA_SINIRI) hatalar.push(`${f}: ${bayt} bayt; tek dosya sınırı ${GORUNTU_DOSYA_SINIRI}`);
           }
         }
-        toplam += fotoBayt;
-        if (fotoBayt !== s.foto.bayt) hatalar.push(`${ad}: ${s.ad} fotoğrafların boyu ${s.foto.bayt}, dosyalar ${fotoBayt} bayt; veri-hatti/vh-kesit-hazirla.py foto ile üretilir`);
+        toplam += resimBayt;
+        if (resimBayt !== resim.bayt) hatalar.push(`${ad}: ${s.ad} ${resim.klasor} boyu ${resim.bayt}, dosyalar ${resimBayt} bayt`);
       }
       const nolar = new Set();
       for (const e of s.etiketler ?? []) {

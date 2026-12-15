@@ -12,7 +12,7 @@ import { kapsananYapilar } from './veri.js';
  * @typedef {import('./veri.js').TerimDili} TerimDili
  * @typedef {{ taraf: 'sag' | 'sol' | 'tek', konum: number[], normal: number[] }} IsaretNoktasi
  * @typedef {{
- *   id: string, ta2: number, kemik: string, ad: { la: string, en: string },
+ *   id: string, ta2: number, kemik: string, ad: { la: string, en: string }, adEk?: { la: string, en: string },
  *   esanlam?: { la?: string[], en?: string[] }, degisken?: true, cinsiyet?: 'erkek' | 'kadin',
  *   denetlendi: boolean, noktalar: IsaretNoktasi[], kalip?: string
  * }} Isaret
@@ -171,5 +171,7 @@ export function isaretGruplari(gosterilecek, kimlikten) {
  */
 export function isaretAdi(isaret, dil) {
   const ad = dil === 'en' ? (isaret.ad.en ?? '').trim() : '';
-  return ad ? { ad, dil: 'en' } : { ad: isaret.ad.la, dil: 'la' };
+  const d = ad ? 'en' : 'la';
+  const ek = isaret.adEk ? ` (${isaret.adEk[d]})` : '';
+  return { ad: (ad || isaret.ad.la) + ek, dil: d };
 }

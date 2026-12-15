@@ -10,11 +10,13 @@
  *   kategori: string, renk: string, merkez: [number, number, number],
  *   kutu: [number, number, number, number, number, number], voksel: number, yaklasik?: boolean, otomatik?: boolean,
  *   sorulmaz?: boolean, yer?: string, kesim?: 'medialis' | 'lateralis' }} GoruntuEtiketi
+ * @typedef {{ id: string, ad: IkiDil, klasor: string, bicim: string, bayt: number }} EkGoruntu
  * @typedef {{ ad: string, tur: string, bolge: string, baslik: { tr: string, en: string }, inceleme?: string,
  *   boyut: [number, number, number], aralik: [number, number, number], olcekBilinmiyor?: true, quizDuzlemleri?: Duzlem[], pencere?: string, kodlama: [number, number][],
  *   dosyalar: { blok: number, bloklar: { dosya: string, bayt: number }[] },
  *   kaynak: { ad: IkiDil, yazar: IkiDil, adres: string, lisans: string, lisansAyrinti?: IkiDil, degisiklik?: IkiDil, not?: IkiDil },
  *   foto?: { klasor: string, bicim: string, bayt: number },
+ *   ekGoruntuler?: EkGoruntu[],
  *   pencereler?: string[], etiketler: GoruntuEtiketi[] }} GoruntuSeti
  * @typedef {{ surum: number, setler: GoruntuSeti[], ekSetler?: string[] }} GoruntuDosyasi
  * @typedef {{ ad: string, merkez: number, genislik: number }} Pencere

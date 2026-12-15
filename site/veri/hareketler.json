@@ -4,7 +4,7 @@
   "eklemler": [
     {
       "id": "omuz",
-      "dogrulandi": false,
+      "dogrulandi": true,
       "hareketler": [
         {
           "hareket": "fleksiyon",
@@ -28,7 +28,7 @@
     },
     {
       "id": "dirsek",
-      "dogrulandi": false,
+      "dogrulandi": true,
       "hareketler": [
         {
           "hareket": "fleksiyon",
@@ -43,7 +43,7 @@
     },
     {
       "id": "on-kol",
-      "dogrulandi": false,
+      "dogrulandi": true,
       "hareketler": [
         {
           "hareket": "pronasyon",
@@ -58,7 +58,7 @@
     },
     {
       "id": "el-bilegi",
-      "dogrulandi": false,
+      "dogrulandi": true,
       "hareketler": [
         {
           "hareket": "fleksiyon",
@@ -88,7 +88,7 @@
     },
     {
       "id": "kalca",
-      "dogrulandi": false,
+      "dogrulandi": true,
       "hareketler": [
         {
           "hareket": "fleksiyon",
@@ -125,7 +125,7 @@
     },
     {
       "id": "diz",
-      "dogrulandi": false,
+      "dogrulandi": true,
       "hareketler": [
         {
           "hareket": "fleksiyon",
@@ -147,7 +147,7 @@
     },
     {
       "id": "ayak-bilegi",
-      "dogrulandi": false,
+      "dogrulandi": true,
       "hareketler": [
         {
           "hareket": "dorsifleksiyon",

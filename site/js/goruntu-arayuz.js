@@ -192,14 +192,15 @@ export function goruntuEkraniKur(g) {
   const vokselYan = { aksiyel: -1, koronal: 1, sagital: -1 };
   /** @type {Set<number>} */
   const gizli = new Set();
-  // Gerçek kesit setleri: füzyon satırı açık mı, kipi ve kaydırıcısı (0-100)
+  // Gerçek kesit setleri: füzyon satırı açık mı, seçili füzyon kaynağı, kipi ve kaydırıcısı (0-100)
   let fuzyon = false;
+  let fuzyonKaynak = 'bt';
   /** @type {'harman' | 'perde'} */
   let fuzyonKipi = 'perde';
   let oran = 50;
-  /** Fotoğraflar (setin adı/düzlem/dilim). @type {Map<string, HTMLImageElement>} */
+  /** Kesit ve ek görüntü resimleri (setin adı/katman/düzlem/dilim). @type {Map<string, HTMLImageElement>} */
   const fotoBellek = new Map();
-  /** Her düzlemde en son inmiş fotoğraf: yenisi inene dek o gösterilir. @type {Partial<Record<Duzlem, HTMLImageElement>>} */
+  /** Her katman ve düzlemde en son inmiş resim: yenisi inene dek o gösterilir. @type {Record<string, Partial<Record<Duzlem, HTMLImageElement>>>} */
   let sonFoto = {};
   /** Perde çizgisi sürükleniyor mu. */
   let perdeSurukleniyor = false;
@@ -279,6 +280,7 @@ export function goruntuEkraniKur(g) {
     for (const e of set.etiketler) renkler[e.no] = rgb(e.renk);
     for (const d of DUZLEMLER) dilimler[d] = Math.floor(duzlemOlcusu(set.boyut, d).dilim / 2);
     gizli.clear();
+    fuzyonKaynak = 'bt';
     sonFoto = {};
     // Adlar düğmesi yalnız gerçek kesitte var; öbür setlerde adlar hep açıktır.
     if (!set.foto && !adlarAcik) adlarAc(true);
@@ -400,10 +402,9 @@ export function goruntuEkraniKur(g) {
   const etiketAra = /** @type {HTMLCanvasElement} */ (document.createElement('canvas'));
   const BOS = { dizi: new Uint8Array(0) };
 
-  /** @param {Duzlem} d @param {number} n */
-  function fotoResmi(d, n) {
-    const f = /** @type {NonNullable<GoruntuSeti['foto']>} */ (set.foto);
-    const anahtar = `${set.ad}/${d}/${n}`;
+  /** @param {string} katman @param {string} klasor @param {string} bicim @param {Duzlem} d @param {number} n */
+  function dilimResmi(katman, klasor, bicim, d, n) {
+    const anahtar = `${set.ad}/${katman}/${d}/${n}`;
     let r = fotoBellek.get(anahtar);
     if (r) return r;
     r = new Image();
@@ -413,24 +414,35 @@ export function goruntuEkraniKur(g) {
       const { d: gd, n: gn } = gorunenDilim();
       if (set === s0 && gd === d && gn === n && veri && kip !== 'voksel') tuvalCiz();
     };
-    r.src = g.adres(`${f.klasor}/${d[0]}/${String(n).padStart(4, '0')}.${f.bicim}`);
+    r.src = g.adres(`${klasor}/${d[0]}/${String(n).padStart(4, '0')}.${bicim}`);
     fotoBellek.set(anahtar, r);
-    // Bellekte en çok 96 fotoğraf kalır (en eskisi çıkar)
-    if (fotoBellek.size > 96) fotoBellek.delete(/** @type {string} */ (fotoBellek.keys().next().value));
+    // Bellekte en çok 144 resim kalır (en eskisi çıkar)
+    if (fotoBellek.size > 144) fotoBellek.delete(/** @type {string} */ (fotoBellek.keys().next().value));
     return r;
+  }
+
+  /** @param {string} katman @param {string} klasor @param {string} bicim @param {Duzlem} d @param {number} n */
+  function dilimResmiAl(katman, klasor, bicim, d, n) {
+    const r = dilimResmi(katman, klasor, bicim, d, n);
+    const { dilim } = duzlemOlcusu(set.boyut, d);
+    // Komşu kesitler önden iner (kaydırırken bekletmesin)
+    for (const k of [1, -1, 2, -2, 3]) if (n + k >= 0 && n + k < dilim) dilimResmi(katman, klasor, bicim, d, n + k);
+    if (r.complete && r.naturalWidth) {
+      sonFoto[katman] ??= {};
+      sonFoto[katman][d] = r;
+      return r;
+    }
+    return sonFoto[katman]?.[d] ?? null;
   }
 
   /** Gösterilecek fotoğraf: istenen inmişse o, değilse aynı düzlemde son inen. @param {Duzlem} d @param {number} n */
   function fotoAl(d, n) {
-    const r = fotoResmi(d, n);
-    const { dilim } = duzlemOlcusu(set.boyut, d);
-    // Komşu kesitler önden iner (kaydırırken bekletmesin)
-    for (const k of [1, -1, 2, -2, 3]) if (n + k >= 0 && n + k < dilim) fotoResmi(d, n + k);
-    if (r.complete && r.naturalWidth) {
-      sonFoto[d] = r;
-      return r;
-    }
-    return sonFoto[d] ?? null;
+    const f = /** @type {NonNullable<GoruntuSeti['foto']>} */ (set.foto);
+    return dilimResmiAl('foto', f.klasor, f.bicim, d, n);
+  }
+
+  function aktifEkGoruntu() {
+    return fuzyonKaynak === 'bt' ? null : (set.ekGoruntuler?.find((x) => x.id === fuzyonKaynak) ?? null);
   }
 
   /**
@@ -471,18 +483,20 @@ export function goruntuEkraniKur(g) {
     if (foto) t.drawImage(foto, 0, 0, W, H);
     else t.drawImage(ara, 0, 0, W, H);
     const fuzyonda = fuzyon && kip === 'gezin';
-    if (fuzyonda && foto) {
+    const ek = fuzyonda ? aktifEkGoruntu() : null;
+    const fuzyonKatmani = fuzyonda && foto ? (ek ? dilimResmiAl(ek.id, ek.klasor, ek.bicim, d, n) : ara) : null;
+    if (fuzyonKatmani) {
       if (fuzyonKipi === 'perde') {
         const x = Math.round((W * oran) / 100);
         t.save();
         t.beginPath();
         t.rect(0, 0, x, H);
         t.clip();
-        t.drawImage(ara, 0, 0, W, H);
+        t.drawImage(fuzyonKatmani, 0, 0, W, H);
         t.restore();
       } else {
         t.globalAlpha = goruntuAgirligi('harman', oran);
-        t.drawImage(ara, 0, 0, W, H);
+        t.drawImage(fuzyonKatmani, 0, 0, W, H);
         t.globalAlpha = 1;
       }
     }
@@ -515,7 +529,7 @@ export function goruntuEkraniKur(g) {
     return Math.abs(olay.clientX - (r.left + (r.width * oran) / 100)) <= 24;
   }
 
-  /** Füzyon satırı: görüntü, pencere, kip, kaydırıcı ("BT" ... "Kesit") ve "Değiştir". */
+  /** Füzyon satırı: görüntü (BT, MR T1, MR T2), pencere, kip, kaydırıcı ve "Değiştir". */
   function fuzyonSatiriCiz() {
     const goster = Boolean(set.foto) && fuzyon && kip === 'gezin';
     fuzyonSatiri.hidden = !goster;
@@ -523,18 +537,27 @@ export function goruntuEkraniKur(g) {
       doldur(fuzyonSatiri);
       return;
     }
+    const ekler = set.ekGoruntuler ?? [];
+    if (fuzyonKaynak !== 'bt' && !ekler.some((ek) => ek.id === fuzyonKaynak)) fuzyonKaynak = 'bt';
+    const seciliEk = aktifEkGoruntu();
+    const solEtiket = seciliEk ? (seciliEk.ad[g.dil] ?? seciliEk.ad.tr) : m('modBT');
     const kaydirac = el('input', {
       type: 'range', min: 0, max: 100, step: 1, value: oran, 'aria-label': m('fuzyonOran'),
       oninput: (/** @type {Event} */ e) => oranYap(Number(/** @type {HTMLInputElement} */ (e.target).value)),
     });
     doldur(fuzyonSatiri,
-      hapGrubu(m('fuzyonGoruntu'), [hapDugme(m('modBT'), true, () => {})]),
-      hapGrubu(m('pencere'), pencereleri(set).map((p) => hapDugme(m(p.ad), p === pencere, () => { pencere = p; gri = griTablosu(hu, p); ciz(); }))),
+      hapGrubu(m('fuzyonGoruntu'), [
+        hapDugme(m('modBT'), fuzyonKaynak === 'bt', () => { fuzyonKaynak = 'bt'; ciz(); }),
+        ...ekler.map((ek) => hapDugme(ek.ad[g.dil] ?? ek.ad.tr, fuzyonKaynak === ek.id, () => { fuzyonKaynak = ek.id; ciz(); })),
+      ]),
+      fuzyonKaynak === 'bt'
+        ? hapGrubu(m('pencere'), pencereleri(set).map((p) => hapDugme(m(p.ad), p === pencere, () => { pencere = p; gri = griTablosu(hu, p); ciz(); })))
+        : null,
       hapGrubu(m('fuzyonKip'), [
         hapDugme(m('harman'), fuzyonKipi === 'harman', () => { fuzyonKipi = 'harman'; ciz(); }),
         hapDugme(m('perde'), fuzyonKipi === 'perde', () => { fuzyonKipi = 'perde'; ciz(); }),
       ]),
-      el('div', { sinif: 'goruntuFuzyonOran' }, el('span', {}, m('modBT')), kaydirac, el('span', {}, m('fuzyonSag'))),
+      el('div', { sinif: 'goruntuFuzyonOran' }, el('span', {}, solEtiket), kaydirac, el('span', {}, m('fuzyonSag'))),
       el('button', { type: 'button', sinif: 'goruntuTek', title: m('degistirIpucu'), onclick: () => degistir() }, m('degistir'), ' ', el('kbd', {}, '␣')));
   }
 
