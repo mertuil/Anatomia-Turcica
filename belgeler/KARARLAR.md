@@ -1367,6 +1367,8 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
 
 - **421. Sol bazal segmental bronşlar setinde dört yeni taslak kart eklenerek `hava-yolu` kategorisinin tamamı tamamlandı.** `bronchus_segmentalis_basalis_anteromedialis_pulmonis_sinistri`, `bronchus_segmentalis_basalis_anterior_pulmonis_sinistri`, `bronchus_segmentalis_basalis_lateralis_pulmonis_sinistri`, `bronchus_segmentalis_basalis_posterior_pulmonis_sinistri` kartları `organ` şemasıyla hazırlanıp doğruluk denetiminden geçirildi ve taslak olarak `site/veri/kartlar.json` içine aktarıldı; inceleme PDF çıktısı `yeni-hat/raporlar/hava-yollari-04-sol-bazal-bronslar.pdf` olarak üretildi.
 
+- **422. Kemik bölümleri ve eklem ilişkili diğer yapılar setinde altı yeni taslak kart eklenerek `kemik-bolumu` ve `diger` kategorileri tamamlandı.** `manubrium_sterni`, `corpus_sterni`, `processus_xiphoideus`, `canalis_mandibulae`, `nucleus_pulposus`, `corpus_adiposum_infrapatellare` kartları hazırlanıp doğruluk denetiminden geçirildi ve taslak olarak `site/veri/kartlar.json` içine aktarıldı; inceleme PDF çıktısı `yeni-hat/raporlar/kemik-bolumleri-ve-eklem-yapilari-01.pdf` olarak üretildi.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
