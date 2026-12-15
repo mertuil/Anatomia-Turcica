@@ -5,7 +5,7 @@ Bu dosya `npm run ad-tablosu` ile `site/veri/yapilar.json` ve `site/veri/adlar.j
 **Durum:** 2014 kayıt (1762 yapı, 252 grup başlığı).
 
 - Latince ve İngilizce ad: 1901 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 113 kayıt kalıpla kuruldu.
-- Türkçe ad: 19 onaylı, 349 taslak, 1646 kayıtta henüz yok.
+- Türkçe ad: 20 onaylı, 348 taslak, 1646 kayıtta henüz yok.
 - Adı olmayan kayıt: 2 (`baglam_sulcus_occipitalis_anterior`, `baglam_regio_subcentralis`).
 
 ## Neye bakılacak
@@ -1609,7 +1609,7 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 | 1451 | `falx_cerebri` | Zar | 5374 | Falx cerebri | Falx cerebri |  | EN: Cerebral falx |  |
 | 1452 | `tentorium_cerebelli` | Zar | 5375 | Tentorium cerebelli | Tentorium cerebelli |  | EN: Cerebellar tentorium |  |
 | 1453 | `dura_spinalis` | Zar | 5382 | Dura spinalis | Spinal dura | Omuriliğin sert zarı | LA: Dura mater spinalis · EN: Spinal dura mater | Türkçe onaylı |
-| 1454 | `leptomeninges` | Grup | 5385 | Leptomeninges | Leptomeninges | Leptomeninksler |  |  |
+| 1454 | `leptomeninges` | Grup | 5385 | Leptomeninges | Leptomeninges | Leptomeninksler |  | Türkçe onaylı |
 | 1455 | `pia` | Grup | 5405 | Pia | Pia | İnce zar | LA: Pia mater · EN: Pia mater | Türkçe onaylı |
 | 1456 | `pia_cranialis` | Grup | 5406 | Pia cranialis | Cranial pia | Beynin ince zarı | LA: Pia mater cranialis · EN: Cranial pia mater | Türkçe onaylı |
 | 1457 | `plexus_chorioideus` | Zar, çift | 5409 | Plexus chorioideus | Choroid plexus |  | LA: Plexus choroideus |  |

@@ -276,7 +276,7 @@
     {"id":"dura","tr":"Sert zar","dogrulandi":true},
     {"id":"dura_cranialis","tr":"Beynin sert zarı","dogrulandi":true},
     {"id":"dura_spinalis","tr":"Omuriliğin sert zarı","dogrulandi":true},
-    {"id":"leptomeninges","tr":"Leptomeninksler","dogrulandi":false},
+    {"id":"leptomeninges","tr":"Leptomeninksler","dogrulandi":true},
     {"id":"arachnoidea","tr":"Örümceksi zar","dogrulandi":true},
     {"id":"arachnoidea_cranialis","tr":"Beynin örümceksi zarı","dogrulandi":true},
     {"id":"arachnoidea_spinalis","tr":"Omuriliğin örümceksi zarı","dogrulandi":true},
