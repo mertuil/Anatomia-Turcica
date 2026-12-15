@@ -1365,6 +1365,8 @@ Geliştirme oturumunun 172-178. kararları uygularken verdiği kararlar:
 
 - **420. Hava yolları sol üst, lingular ve alt lob bronşları setinde sekiz yeni taslak kart eklendi.** `bronchus_lobaris_superior_sinister`, `bronchus_segmentalis_apicoposterior_pulmonis_sinistri`, `bronchus_segmentalis_anterior_pulmonis_sinistri`, `bronchus_segmentalis_lingularis_superior_pulmonis_sinistri`, `bronchus_segmentalis_lingularis_inferior_pulmonis_sinistri`, `bronchus_lobaris_inferior_sinister`, `bronchus_segmentalis_superior_pulmonis_sinistri`, `bronchus_segmentalis_basalis_medialis_pulmonis_sinistri` kartları `organ` şemasıyla hazırlanıp doğruluk denetiminden geçirildi ve taslak olarak `site/veri/kartlar.json` içine aktarıldı; inceleme PDF çıktısı `yeni-hat/raporlar/hava-yollari-03-sol-ust-lingular-ve-alt-bronslar-1.pdf` olarak üretildi.
 
+- **421. Sol bazal segmental bronşlar setinde dört yeni taslak kart eklenerek `hava-yolu` kategorisinin tamamı tamamlandı.** `bronchus_segmentalis_basalis_anteromedialis_pulmonis_sinistri`, `bronchus_segmentalis_basalis_anterior_pulmonis_sinistri`, `bronchus_segmentalis_basalis_lateralis_pulmonis_sinistri`, `bronchus_segmentalis_basalis_posterior_pulmonis_sinistri` kartları `organ` şemasıyla hazırlanıp doğruluk denetiminden geçirildi ve taslak olarak `site/veri/kartlar.json` içine aktarıldı; inceleme PDF çıktısı `yeni-hat/raporlar/hava-yollari-04-sol-bazal-bronslar.pdf` olarak üretildi.
+
 ## Varsayılan teknik seçimler (ilk oturumda gözden geçirilir)
 
 Aşağıdakiler, sahibinin mevcut atlasındaki ve araçlarındaki düzene uyacak biçimde önerilmiştir.
