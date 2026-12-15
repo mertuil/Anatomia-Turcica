@@ -523,11 +523,11 @@ python3 -I veri-hatti/vh-kesit-hazirla.py foto      # site/goruntuleme/vh-kadin-
 python3 -I veri-hatti/goruntu-hazirla.py ham/vh-kadin/hazir vh-kadin-kesit veri-hatti/kurallar/goruntu-setleri/vh-kadin-kesit.json
 ```
 
-Set bilgisinde `kirpmaYok` vardır: hacim fotoğrafların ızgarasında kalır, kırpılmaz. Hizalama (`vh-kesit-hazirla.py`) `exact_zoom` (`ndimage.affine_transform`) ile ölçek kaymasını, `reduce(K)` + `Image.AFFINE` yarım piksel merkez farkını ve sarı numara etiketleri ile boş ara kesitlerin (`avf1493a..1497a`) yol açtığı sıçramaları önleyen iki aşamalı blok-çapalı çok-özellikli eşleme (siluet Dice + yağ ilintisi + gradyan ilintisi) kullanır (366. karar). Organ, damar ve kas etiketleri TotalSegmentator'ın açık `total` göreviyle (2.18, `ham/araclar/ts-venv`) aynı BT'den üretilir; BT fotoğraflarla hizalı olduğu için etiketler fotoğraflara da oturur. Kemik sınıfları alınmaz; `goruntu-hazirla.py` `otomatik.json`'daki sınıfları önce yazar (kemikler üstlerine biner) ve kayıtlarını `otomatik` diye işaretler (342). Yöntem ve sonuç 325 ve 366. kararlarda. Sonuç: 336 × 260 × 1297 voksel, 143 etiket, 325 blok, 41,6 MB; fotoğraflar 58,6 MB.
+Set bilgisinde `kirpmaYok` vardır: hacim fotoğrafların ızgarasında kalır, kırpılmaz. Hizalama (`vh-kesit-hazirla.py`) `exact_zoom` (`ndimage.affine_transform`) ile ölçek kaymasını, `reduce(K)` + `Image.AFFINE` yarım piksel merkez farkını ve sarı numara etiketleri ile boş ara kesitlerin (`avf1493a..1497a`) yol açtığı sıçramaları önleyen iki aşamalı blok-çapalı çok-özellikli eşleme (siluet Dice + yağ ilintisi + gradyan ilintisi) kullanır (366. karar); `foto_yaz()` ise boş ve kısmen testere izli 12 kesiti komşularından doğrusal ara değerleyip kesitin kendi BT maskesiyle kırparak koronal/sagital siyah şeritleri giderir (494. karar). Organ, damar ve kas etiketleri TotalSegmentator'ın açık `total` göreviyle (2.18, `ham/araclar/ts-venv`) aynı BT'den üretilir; BT fotoğraflarla hizalı olduğu için etiketler fotoğraflara da oturur. Kemik sınıfları alınmaz; `goruntu-hazirla.py` `otomatik.json`'daki sınıfları önce yazar (kemikler üstlerine biner) ve kayıtlarını `otomatik` diye işaretler (342). Yöntem ve sonuç 325, 366 ve 494. kararlarda. Sonuç: 336 × 260 × 1297 voksel, 143 etiket, 325 blok, 41,6 MB; fotoğraflar 58,8 MB.
 
 #### MR füzyonu denemesi (NLM 1993)
 
-MR dosyaları NLM'nin `Female-Images/radiological/mri` klasöründen (`m_vfNNNN.t1.Z`, `.t2.Z`; `gzip -dc` ile açılır) ve başlıkları `radiological/mriHeaders` klasöründen (`.txt`) `ham/vh-kadin/mr/z/` ve `ham/vh-kadin/mr/bas/` altına iner. Betik SimpleITK istemez; numpy ve scipy yeter. Yumuşak doku ağırlıklı parçalı doğrusal BT eşlemesi (`ct_harita`), bacak/kol kütle merkezli dönme eksenleri, T1'den başlatılan bağımsız T2 ince ayarı, `18.t1`/`19.t2` ayak istasyonu hizalaması ve anatomik kemik uzaklığı/kenar rampalı yumuşak istasyon harmanlama kullanılır (367. karar).
+MR dosyaları NLM'nin `Female-Images/radiological/mri` klasöründen (`m_vfNNNN.t1.Z`, `.t2.Z`; `gzip -dc` ile açılır) ve başlıkları `radiological/mriHeaders` klasöründen (`.txt`) `ham/vh-kadin/mr/z/` ve `ham/vh-kadin/mr/bas/` altına iner. Betik SimpleITK istemez; numpy ve scipy yeter. Yumuşak doku ağırlıklı parçalı doğrusal BT eşlemesi (`ct_harita`), bacak/kol kütle merkezli dönme eksenleri, eşli T1/T2 geometrilerinde T1 dönüşüm kilidi, ayrı serilerde sıkı düzenli bağımsız T2 ince ayarı, tam çözünürlüklü `18.t1`/`19.t2` ayak istasyonu hizalaması ve anatomik kemik uzaklığı/kenar rampalı yumuşak istasyon harmanlama kullanılır (367 ve 494. kararlar).
 
 ```bash
 python3 -I veri-hatti/vh-mr-hizala.py oku     # seriler.json, seri-*.npy
@@ -537,7 +537,7 @@ python3 -I veri-hatti/vh-mr-hizala.py yaz     # yumuşak harmanlı T1 ve T2 -> h
 python3 -I veri-hatti/vh-mr-hizala.py bak     # denetim görüntüleri -> ham/vh-kadin/mr/bak-*.png
 ```
 
-Sonuç ve karar bekleyen soru 326, 367. kararlarda ve 71. açık kararda; veri henüz siteye girmedi.
+Sonuç ve karar bekleyen soru 326, 367, 494. kararlarda ve 71. açık kararda; veri henüz siteye girmedi.
 
 ## Terim ve yapı verisi hattı
 

@@ -507,6 +507,8 @@ def arka_plan_sil(r, beden):
 def foto_yaz():
     """Aksiyel fotoğraflar BT setinin düzlem içi ızgarasının FOTO_KAT katı inceliğinde; koronal ve sagital
     resimler aksiyel yığından, BT setinin her satırı ve sütunu için birer tane kurulur (BT ile aynı sayıda)."""
+    from bisect import bisect_right
+
     h = hizalama()
     x0, x1, y0, y1 = kutu(h)
     nx = int(x1 - x0) // BT_KUCULT
@@ -522,9 +524,10 @@ def foto_yaz():
     yigin = np.zeros((nz, ny, nx, 3), np.uint8)  # BT setinin ızgarasında (yan düzlemler için)
     ny_bt = bt().shape[1]
     zs = z_listesi(h)
+    k = BT_KUCULT * f
 
-    def tek(i):
-        s = h["kesitler"][i]
+    def kesit_hazirla(idx):
+        s = h["kesitler"][idx]
         p = Image.open(os.path.join(FOTO, s["ad"])).convert("RGB")
         # reduce(K) merkez düzeltmesi +(K-1)/2 ve Image.AFFINE yarım piksel merkez düzeltmesi (0.00 px sapma)
         ofset = (K - 1) / 2.0 if h.get("merkez_duzeltme") else 0.0
@@ -535,16 +538,52 @@ def foto_yaz():
         else:
             veri = (a / f, 0, dx + a * x0, 0, -a / f, dy + a * (ny_bt - 1 - y0))
         r = p.transform((W * f, H * f), Image.AFFINE, veri, resample=Image.BILINEAR, fillcolor=(0, 0, 0))
-        z = int(round(min(1726.0, max(0.0, zs[i]))))
+        z = int(round(min(1726.0, max(0.0, zs[idx]))))
         b = ndimage.binary_fill_holes(bt()[z, y0:y0 + H, x0:x0 + W] > 724)
         b = ndimage.binary_dilation(b, iterations=6)
-        d = arka_plan_sil(r, np.repeat(np.repeat(b, f, 0), f, 1))
+        return arka_plan_sil(r, np.repeat(np.repeat(b, f, 0), f, 1))
+
+    bos_kume = {i for i, s in enumerate(h["kesitler"]) if s.get("alan", 0) == 0 or s.get("r", 0) <= -1.5}
+    gecerli_ilk = [i for i in range(nz) if i not in bos_kume]
+    doluluk = [0.0] * nz
+
+    def tek(i):
+        d = kesit_hazirla(i)
+        z = int(round(min(1726.0, max(0.0, zs[i]))))
+        b_s = np.repeat(np.repeat(bt()[z, y0:y0 + H, x0:x0 + W] > 724, f, 0), f, 1)
+        doluluk[i] = 1.0 if b_s.sum() < 200 else float((d[b_s].max(axis=1) > 12).mean())
         Image.fromarray(d).save(os.path.join(CIKTI, "a", f"{i:04d}.webp"), quality=WEBP_KALITE, method=6)
-        k = BT_KUCULT * f
         yigin[i] = d.reshape(ny, k, nx, k, 3).mean((1, 3)).astype(np.uint8)
 
     with ThreadPoolExecutor(8) as ex:
-        list(ex.map(tek, range(nz)))
+        list(ex.map(tek, gecerli_ilk))
+
+    # Kısmen testere izli / buzlu kesitleri (gövde içi doluluk < %72) de ara değerle
+    for i in gecerli_ilk:
+        if 10 <= i < nz - 15 and doluluk[i] < 0.72:
+            bos_kume.add(i)
+    gecerli = [i for i in range(nz) if i not in bos_kume]
+
+    # Testere boşluğu / eksik kesitler komşu geçerli kesitlerden doğrusal ara değerlenir (koronal/sagital siyah şeritleri önler)
+    ara_onbellek = {}
+    for i in sorted(bos_kume):
+        pos = bisect_right(gecerli, i)
+        i0 = gecerli[max(0, pos - 1)]
+        i1 = gecerli[min(len(gecerli) - 1, pos)]
+        for u in (i0, i1):
+            if u not in ara_onbellek:
+                ara_onbellek[u] = kesit_hazirla(u).astype(np.float32)
+        w = 0.0 if i1 == i0 else (i - i0) / (i1 - i0)
+        d = np.rint((1.0 - w) * ara_onbellek[i0] + w * ara_onbellek[i1]).astype(np.uint8)
+        z = int(round(min(1726.0, max(0.0, zs[i]))))
+        b = ndimage.binary_fill_holes(bt()[z, y0:y0 + H, x0:x0 + W] > 724)
+        b = ndimage.binary_dilation(b, iterations=6)
+        b_f = np.repeat(np.repeat(b, f, 0), f, 1)
+        d[~b_f] = 0
+        Image.fromarray(d).save(os.path.join(CIKTI, "a", f"{i:04d}.webp"), quality=WEBP_KALITE, method=6)
+        yigin[i] = d.reshape(ny, k, nx, k, 3).mean((1, 3)).astype(np.uint8)
+    print(f"eksik kesit ara değerleme: {len(bos_kume)} kesit dolduruldu {sorted(bos_kume)}")
+
     # Koronal (sabit satır) ve sagital (sabit sütun): yukarıdan aşağı kesit sırası
     for ad, eksen, n in (("k", 1, ny), ("s", 2, nx)):
         for j in range(n):

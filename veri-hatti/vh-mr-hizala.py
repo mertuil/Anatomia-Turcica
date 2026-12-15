@@ -145,21 +145,6 @@ def ornek_noktalar(govde, adim, adimla=2):
     return np.stack([xx * adim[0], yy * adim[1], zz * adim[2]], 1), (zz, yy, xx)
 
 
-def seri_yukle(S, a):
-    mr = np.load(os.path.join(MR, f"seri-{a}.npy"))
-    return mr / np.percentile(mr, 99.5), *seri_afin(S[a])
-
-
-def mi_amac(mr, O, A, merkez, P, C):
-    def f(p, sec):
-        v, _ = mr_ornekle(mr, O, A, p, P[sec], merkez)
-        ok = v >= 0
-        if ok.sum() < 2000:
-            return 0.0
-        return -karsilikli_bilgi(C[sec][ok], np.clip(v[ok], 0, 1.2), 32) * min(1, ok.mean() / 0.5)
-    return f
-
-
 def kapsanan(mr, O, A, p, P, merkez, rng, n):
     v, _ = mr_ornekle(mr, O, A, p, P, merkez)
     i = np.nonzero(v >= 0)[0]
@@ -169,8 +154,12 @@ def kapsanan(mr, O, A, p, P, merkez, rng, n):
 ORTAK = ["7.t1", "9.t1", "12.t1", "15.t1"]
 # istasyon, masa işaretine göre S kayması, z tarama yarıçapı (mm)
 ISTASYONLAR = [("7.t1", 0, 40), ("9.t1", 0, 40), ("12.t1", 0, 40), ("15.t1", 0, 60), ("3.t1", -248.4, 80)]
-# her yan için ayrı dönüşüm: istasyon, BT z alt sınırı (kesit indisi; uyluklar)
-YANLAR = [("15.t1", 0), ("12.t1", 700), ("18.t1", 1080)]
+# her yan için ayrı dönüşüm: istasyon, BT z alt sınırı, örnekleme adımı, açı/z/xy sınırları
+YANLAR = [
+    ("15.t1", 0, 2, 6.0, 14.0, None),
+    ("12.t1", 700, 2, 6.0, 14.0, None),
+    ("18.t1", 1060, 1, 5.0, 10.0, 8.0),
+]
 T2 = {"3.t1": "2.t2", "7.t1": "6.t2", "9.t1": "10.t2", "12.t1": "13.t2", "15.t1": "16.t2", "18.t1": "19.t2"}
 
 
@@ -215,7 +204,7 @@ def seri_yukle(S, a):
     return _norm_mr(mr), *seri_afin(S[a])
 
 
-def mi_amac(mr, O, A, merkez, P, C, ref=None, aci_sinir=9.0, z_sinir=20.0):
+def mi_amac(mr, O, A, merkez, P, C, ref=None, aci_sinir=9.0, z_sinir=20.0, xy_sinir=None):
     def f(p, sec):
         v, _ = mr_ornekle(mr, O, A, p, P[sec], merkez)
         ok = v >= 0
@@ -226,29 +215,43 @@ def mi_amac(mr, O, A, merkez, P, C, ref=None, aci_sinir=9.0, z_sinir=20.0):
             dr = np.abs(np.asarray(p[:3]) - np.asarray(ref[:3])) - aci_sinir
             dz = abs(float(p[5]) - float(ref[5])) - z_sinir
             ceza = 0.004 * float(np.square(np.maximum(0.0, dr)).sum()) + 0.0008 * float(max(0.0, dz) ** 2)
+            if xy_sinir is not None:
+                dxy = np.abs(np.asarray(p[3:5]) - np.asarray(ref[3:5])) - xy_sinir
+                ceza += 0.0012 * float(np.square(np.maximum(0.0, dxy)).sum())
         return -karsilikli_bilgi(C[sec][ok], np.clip(v[ok], 0, 1.2), 32) * min(1, ok.mean() / 0.5) + ceza
     return f
 
 
-def _ayri_t2_iyilestir(S, sonuc, anahtar, t1_anahtar, t2_seri, P_sub, C_sub, rng, n_ornek=70000):
-    """Verilen T1 anahtarından başlayarak T2 serisinin kendi geometrisinde MI optimizasyonu yapar."""
+def _ayri_t2_iyilestir(S, sonuc, anahtar, t1_anahtar, t2_seri, P_sub, C_sub, rng, n_ornek=70000, t1_seri=None):
+    """T1 ile birebir aynı köşe geometrisine sahip eşli T2 serilerinde T1 dönüşümünü korur;
+    ayrı çekilmiş T2 serilerinde sıkı düzenli MI ince ayarı uygular."""
     mr2, O2, A2 = seri_yukle(S, t2_seri)
     p0 = np.array(sonuc[t1_anahtar]["prm"], dtype=np.float64)
     m0 = np.array(sonuc[t1_anahtar]["merkez"], dtype=np.float64)
-    f2 = mi_amac(mr2, O2, A2, m0, P_sub, C_sub, ref=p0, aci_sinir=6.0, z_sinir=12.0)
+    extra = {k: sonuc[t1_anahtar][k] for k in ("x", "zmin", "kol") if k in sonuc[t1_anahtar]}
+    es_geometri = False
+    if t1_seri and t1_seri in S and t2_seri in S:
+        k1 = np.array(S[t1_seri]["koseler"], dtype=np.float64)
+        k2 = np.array(S[t2_seri]["koseler"], dtype=np.float64)
+        es_geometri = k1.shape == k2.shape and np.allclose(k1, k2, atol=1e-2)
+    f2_ham = mi_amac(mr2, O2, A2, m0, P_sub, C_sub)
     sec = kapsanan(mr2, O2, A2, p0, P_sub, m0, rng, n_ornek)
     if len(sec) < 2500:
-        sonuc[anahtar] = {**sonuc[t1_anahtar], "mi_once": 0.0, "mi": 0.0}
+        sonuc[anahtar] = {**sonuc[t1_anahtar], "mi": 0.0}
         return
-    once = -f2(p0, sec)
+    once_ham = -f2_ham(p0, sec)
+    if es_geometri:
+        sonuc[anahtar] = {"prm": p0.tolist(), "merkez": m0.tolist(), "mi": float(once_ham), **extra}
+        print(f"  T2 {anahtar:14s} eşli geometri (T1 kilidi) MI {once_ham:.3f}", flush=True)
+        return
+    f2 = mi_amac(mr2, O2, A2, m0, P_sub, C_sub, ref=p0, aci_sinir=2.0, z_sinir=6.0, xy_sinir=6.0)
     x = optimize.minimize(f2, p0, args=(sec,), method="Powell", options={"xtol": 0.25, "ftol": 1e-5, "maxfev": 1500}).x
     sec2 = kapsanan(mr2, O2, A2, x, P_sub, m0, rng, n_ornek)
-    sonra = -f2(x, sec2)
-    if sonra < once:
-        x, sonra = p0, once
-    extra = {k: sonuc[t1_anahtar][k] for k in ("x", "zmin", "kol") if k in sonuc[t1_anahtar]}
-    sonuc[anahtar] = {"prm": x.tolist(), "merkez": m0.tolist(), "mi": float(sonra), **extra}
-    print(f"  T2 {anahtar:14s} MI {once:.3f} -> {sonra:.3f} fark {np.round(x - p0, 1)}", flush=True)
+    sonra_ham = -f2_ham(x, sec2)
+    if sonra_ham <= once_ham + 0.005:
+        x, sonra_ham = p0, once_ham
+    sonuc[anahtar] = {"prm": x.tolist(), "merkez": m0.tolist(), "mi": float(sonra_ham), **extra}
+    print(f"  T2 {anahtar:14s} MI {once_ham:.3f} -> {sonra_ham:.3f} fark {np.round(x - p0, 1)}", flush=True)
 
 
 def hizala():
@@ -338,41 +341,43 @@ def hizala():
     print("18.t1", S["18.t1"]["aciklama"], "MI", round(sonuc["18.t1"]["mi"], 3), flush=True)
 
     # 3. yanlar: dönme merkezi yan/bacak kütle merkezinde ve sapma sınırlı
-    for a, zmin in YANLAR:
+    for a, zmin, adimla, aci_lim, z_lim, xy_lim in YANLAR:
         mr, O, A = seri_yukle(S, a)
         m_ist = np.array(sonuc[a]["merkez"])
+        n_ornek_yan = 80000 if adimla == 1 else 70000
         for yan, (xa_k, xb_k) in {"sag": (0, nx // 2), "sol": (nx // 2, nx)}.items():
             g = govde.copy()
             g[:zmin] = False
             g[:, :, :xa_k] = False
             g[:, :, xb_k:] = False
-            Py, (z2, y2, x2) = ornek_noktalar(g, adim)
+            Py, (z2, y2, x2) = ornek_noktalar(g, adim, adimla)
             merkez_y = bolge_merkezi_mr(g, adim, sonuc[a]["prm"], m_ist, O, A)
             p0 = cevir_merkez(sonuc[a]["prm"], m_ist, merkez_y)
-            f = mi_amac(mr, O, A, merkez_y, Py, ct_harita(ct[z2, y2, x2]), ref=p0, aci_sinir=6.0, z_sinir=14.0)
-            sec = kapsanan(mr, O, A, p0, Py, merkez_y, rng, 70000)
+            f = mi_amac(mr, O, A, merkez_y, Py, ct_harita(ct[z2, y2, x2]), ref=p0, aci_sinir=aci_lim, z_sinir=z_lim, xy_sinir=xy_lim)
+            sec = kapsanan(mr, O, A, p0, Py, merkez_y, rng, n_ornek_yan)
             x = optimize.minimize(f, p0, args=(sec,), method="Powell", options={"xtol": 0.2, "ftol": 1e-5, "maxfev": 1800}).x
             once_mi = -mi_amac(mr, O, A, merkez_y, Py, ct_harita(ct[z2, y2, x2]))(p0, sec)
             sonra_mi = -mi_amac(mr, O, A, merkez_y, Py, ct_harita(ct[z2, y2, x2]))(x, sec)
             sonuc[f"{a}-{yan}"] = {"prm": x.tolist(), "merkez": merkez_y.tolist(), "mi": float(sonra_mi), "x": [xa_k, xb_k], "zmin": zmin}
             print(a, yan, "MI", round(once_mi, 3), "->", round(sonra_mi, 3), "fark", np.round(x - p0, 1), flush=True)
 
-    # 4. T2 serilerini kendi anatomisinde T1 çözümünden bağımsız incelt
+    # 4. T2 serilerini kendi anatomisinde T1 çözümünden bağımsız incelt (eşli geometriler kilitlenir)
     print("--- T2 ince ayar ---", flush=True)
     for a_t1, a_t2 in T2.items():
         if a_t1 == "18.t1":
-            _ayri_t2_iyilestir(S, sonuc, a_t2, a_t1, a_t2, Pa, Ca, rng)
+            _ayri_t2_iyilestir(S, sonuc, a_t2, a_t1, a_t2, Pa, Ca, rng, t1_seri=a_t1)
         else:
-            _ayri_t2_iyilestir(S, sonuc, a_t2, a_t1, a_t2, P, C, rng)
-    for a, zmin in YANLAR:
+            _ayri_t2_iyilestir(S, sonuc, a_t2, a_t1, a_t2, P, C, rng, t1_seri=a_t1)
+    for a, zmin, adimla, *_ in YANLAR:
         a_t2 = T2[a]
+        n_ornek_yan = 80000 if adimla == 1 else 70000
         for yan, (xa_k, xb_k) in {"sag": (0, nx // 2), "sol": (nx // 2, nx)}.items():
             g = govde.copy()
             g[:zmin] = False
             g[:, :, :xa_k] = False
             g[:, :, xb_k:] = False
-            Py, (z2, y2, x2) = ornek_noktalar(g, adim)
-            _ayri_t2_iyilestir(S, sonuc, f"{a_t2}-{yan}", f"{a}-{yan}", a_t2, Py, ct_harita(ct[z2, y2, x2]), rng, 70000)
+            Py, (z2, y2, x2) = ornek_noktalar(g, adim, adimla)
+            _ayri_t2_iyilestir(S, sonuc, f"{a_t2}-{yan}", f"{a}-{yan}", a_t2, Py, ct_harita(ct[z2, y2, x2]), rng, n_ornek_yan, t1_seri=a)
 
     json.dump(sonuc, open(os.path.join(MR, "mr-hiza.json"), "w"), indent=1)
 
@@ -445,7 +450,7 @@ def kollar():
             # İlgili T2 kolunu da ayrı incelt
             t2 = T2[a]
             mr2, O2, A2 = seri_yukle(S, t2)
-            _ayri_t2_iyilestir(S, H, f"{t2}-kol-{yan}", f"{a}-kol-{yan}", t2, Pk, Ck, rng, 60000)
+            _ayri_t2_iyilestir(S, H, f"{t2}-kol-{yan}", f"{a}-kol-{yan}", t2, Pk, Ck, rng, 60000, t1_seri=a)
     json.dump(H, open(os.path.join(MR, "mr-hiza.json"), "w"), indent=1)
 
 
