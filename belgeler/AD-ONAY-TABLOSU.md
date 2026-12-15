@@ -5,7 +5,7 @@ Bu dosya `npm run ad-tablosu` ile `site/veri/yapilar.json` ve `site/veri/adlar.j
 **Durum:** 2010 kayıt (1759 yapı, 251 grup başlığı).
 
 - Latince ve İngilizce ad: 1897 kayıt FIPAT'ın TA2 belgesiyle denetlendi, 0 kayıt denetlenmedi, 113 kayıt kalıpla kuruldu.
-- Türkçe ad: 5 onaylı, 353 taslak, 1652 kayıtta henüz yok.
+- Türkçe ad: 9 onaylı, 349 taslak, 1652 kayıtta henüz yok.
 - Adı olmayan kayıt: 2 (`baglam_sulcus_occipitalis_anterior`, `baglam_regio_subcentralis`).
 
 ## Neye bakılacak
@@ -68,10 +68,10 @@ Onay için kimlikleri (ikinci sütun) ya da bölüm adını söylemek yeterlidir
 
 | # | Kimlik | Tür | TA2 | Latince | İngilizce | Türkçe | Eş anlamlılar | Durum |
 |---|---|---|---|---|---|---|---|---|
-| 18 | `ossicula_auditus` | Grup | 880 | Ossicula auditus | Auditory ossicles | Kulak kemikçikleri | LA: Ossicula auditoria; Ossicula auditiva |  |
-| 19 | `malleus` | Kemik, çift | 881 | Malleus | Malleus | Çekiç kemiği |  |  |
-| 20 | `incus` | Kemik, çift | 888 | Incus | Incus | Örs kemiği |  |  |
-| 21 | `stapes` | Kemik, çift | 895 | Stapes | Stapes | Üzengi kemiği |  |  |
+| 18 | `ossicula_auditus` | Grup | 880 | Ossicula auditus | Auditory ossicles | Kulak kemikçikleri | LA: Ossicula auditoria; Ossicula auditiva | Türkçe onaylı |
+| 19 | `malleus` | Kemik, çift | 881 | Malleus | Malleus | Çekiç kemiği |  | Türkçe onaylı |
+| 20 | `incus` | Kemik, çift | 888 | Incus | Incus | Örs kemiği |  | Türkçe onaylı |
+| 21 | `stapes` | Kemik, çift | 895 | Stapes | Stapes | Üzengi kemiği |  | Türkçe onaylı |
 
 ## Dişler (Dentes)
 
