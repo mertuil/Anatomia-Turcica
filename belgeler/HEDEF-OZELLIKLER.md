@@ -63,7 +63,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 - [ ] Onaylı Türkçe adlar ve Türkçe kartlar
 - [x] Kas kartlarında onaylı origo, insersiyo, sinir ve hareket verisi (sahibinin kas simülatöründen; `KARARLAR.md`, 169)
 - [ ] Türkiye'deki sınavlara dönük soru biçimleri
-- [ ] İlk açılıştan sonra internetsiz çalışma
+- [x] İlk açılıştan sonra internetsiz çalışma (`KARARLAR.md`, 493)
 - [ ] Diş ve baş-boyun ayrıntısı
 
 ## Kaynak modelde hazır bulunan veriler

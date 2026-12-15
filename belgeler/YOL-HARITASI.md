@@ -14,7 +14,7 @@ Hedef, `HEDEF-OZELLIKLER.md` içindeki listenin tamamıdır. Fazlar aşağıdaki
 | 7. Levhalar ve voksel | 2B levhalar (keşfet, adlandır, bul); voksel görünümü | En az bir bölgenin levhaları oynanabiliyor. Bitti (8 Aralık 2026); yayında (9 Aralık 2026). Levha listeleri sahibinin gözden geçirmesini bekliyor |
 | Yayın hazırlığı | Elle çalışan yayın iş akışı; taslakların çıkarıldığı yayın kopyası; Pages ve alan adı ayarlarının adımları (`YAYIN.md`) | Bitti. İlk yayın 9 Aralık 2026'da yapıldı (`KARARLAR.md`, 295). Site deposundaki yönlendirme ve araç kartı sahibinin onayını bekliyor |
 | 8. Ön yüz | Arayüzün düzeni, menüleri ve davranışı EasyAnat'taki gibi: altta (telefonda) ya da üstte (geniş ekranda) gezinme çubuğu; Keşfet, Görüntüleme, Quiz ve Diğer ekranları; Sistemler paneli; önizleme kesitiyle açılan görüntüleme; yol olarak açılan quiz (`KARARLAR.md`, 296-305) | Bitti (10 Aralık 2026); yayın sahibinin onayını bekler. Bitiş ölçütü: her ekran EasyAnat'la yan yana karşılaştırılmış ve kalan farklar listelenmiş; sınamalar geçiyor; ilk açılış 5 MB'ın altında. Dört ekranı sahibi tek tek onayladı (310-313), eksik özellikler kuruldu (314). Kalan farklar: `ON-YUZ-FARKLAR.md`. İlk açılış 3,1 MB, 304 sınama geçiyor |
-| 9. İnternetsiz çalışma | İlk açılıştan sonra sayfanın internetsiz de çalışması | Ön yüzden sonra; içeriği ve bitiş ölçütü başlarken yazılır (`KARARLAR.md`, 269 ve 297) |
+| 9. İnternetsiz çalışma | İlk açılıştan sonra sayfanın internetsiz de çalışması | Bitti (15 Aralık 2026; `KARARLAR.md`, 493). Klasik Service Worker (`site/sw.js`) ve `site/js/cevrimdisi.js` kuruldu |
 
 İçerik işi (Türkçe adların onayı, kart metinleri) bu sıraya koşut yürür.
 

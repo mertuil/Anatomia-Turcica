@@ -36,6 +36,7 @@ import { rehberKur } from './rehber-arayuz.js';
 import { adinDili, agTarafi, atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, kartlariBagla, quizAdaylari, veriYukle, yandaMi, yapiAdi, yapiAglari } from './veri.js';
 import { gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from './yapisma.js';
 import { ALAN_RENGI, YapismaGorunumu } from './yapisma-arayuz.js';
+import { cevrimdisiKur } from './cevrimdisi.js';
 
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
@@ -2592,6 +2593,7 @@ async function basla() {
   araclariGuncelle();
   yonlendir();
   yukleme.hidden = true;
+  void cevrimdisiKur({ bildir, t });
   // Geliştirme: "?gelistirme=1" ile sahne ve görünüm tarayıcı konsolundan (window.AT) incelenebilir.
   if (sorgu.get('gelistirme') === '1') /** @type {any} */ (window).AT = { gorunum, sahne, dizin, quizDisi, katmanlar, agKatmani, quiz };
 

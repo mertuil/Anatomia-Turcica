@@ -5,7 +5,7 @@
 ## Bütün ekranlar
 
 - **Hesap ve giriş yok.** İlerleme tarayıcıda saklanır. Giriş ayrı bir fazdır; başlamadan önce sahibine plan getirilir (308).
-- **İnternetsiz çalışma yok.** 9. fazdır. "Ana ekrana ekle" var, ama sayfa internetsiz açılmaz (314).
+- **İlk açılıştan sonra internetsiz çalışma kuruldu (9. faz, `KARARLAR.md`, 493).** Service Worker (`site/sw.js`) açılışta inen 53 çekirdek dosyayı ve sonrasında açılan modelleri, veri dosyalarını ve kesit görüntülerini önbellekte tutar.
 - **Ad ve logo bizimdir;** renkler kendi temamızdır, açık ve koyu görünüm vardır.
 - **Telefonda üst çubukta "Hakkında" düğmesi yok;** yer olmadığı için 480 pikselden dar ekranda Diğer menüsüne geçer (314).
 
