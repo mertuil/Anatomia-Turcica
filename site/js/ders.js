@@ -54,13 +54,16 @@ export function karistir(dizi, rastgele) {
 
 /**
  * Tanıma sorusunun seçenekleri: doğru yapı ve havuzdan (ünitenin yapıları) rastgele üç başkası,
- * karışık sırada.
+ * karışık sırada. Çakışma süzgeci verilmişse kapsayan ya da kapsanan yapılar elenir.
  * @param {string} yapiId
  * @param {string[]} havuz
  * @param {() => number} rastgele
+ * @param {(a: string, b: string) => boolean} [cakisir]
  */
-export function secenekler(yapiId, havuz, rastgele) {
-  const obur = karistir([...new Set(havuz)].filter((id) => id !== yapiId), rastgele);
+export function secenekler(yapiId, havuz, rastgele, cakisir) {
+  const temiz = karistir([...new Set(havuz)].filter((id) => id !== yapiId), rastgele);
+  const ayrik = cakisir ? temiz.filter((id) => !cakisir(yapiId, id)) : temiz;
+  const obur = ayrik.length >= SECENEK_SAYISI - 1 ? ayrik : [...ayrik, ...temiz.filter((id) => !ayrik.includes(id))];
   return karistir([yapiId, ...obur.slice(0, SECENEK_SAYISI - 1)], rastgele);
 }
 
@@ -68,18 +71,18 @@ export function secenekler(yapiId, havuz, rastgele) {
  * Bir aşamanın adımları.
  * @param {string[]} yapilar Dersin bu sahnede sorulabilen yapıları, dersteki sırayla
  * @param {number} asama 0 Keşfet, 1 Alıştır, 2 Ustalaş
- * @param {{ rastgele?: () => number, havuz?: string[] }} [secenek]
+ * @param {{ rastgele?: () => number, havuz?: string[], cakisir?: (a: string, b: string) => boolean }} [secenek]
  *   havuz: tanıma seçeneklerinin alınacağı yapılar (ünitenin sahnede sorulabilen yapıları)
  * @returns {Adim[]}
  */
-export function dersPlani(yapilar, asama, { rastgele = Math.random, havuz = yapilar } = {}) {
+export function dersPlani(yapilar, asama, { rastgele = Math.random, havuz = yapilar, cakisir } = {}) {
   const tanit = yapilar.map((yapiId) => /** @type {Adim} */ ({ tip: 'tanit', yapiId, sonuc: null }));
   const sirali = karistir(yapilar, rastgele);
   if (asama === 0) {
     // Gösterme ve tanıma soruları sırayla dağıtılır.
     const sorular = sirali.map((yapiId, i) => /** @type {Adim} */ (i % 2 === 0
       ? { tip: 'goster', yapiId, sonuc: null }
-      : { tip: 'tani', yapiId, secenekler: secenekler(yapiId, havuz, rastgele), sonuc: null }));
+      : { tip: 'tani', yapiId, secenekler: secenekler(yapiId, havuz, rastgele, cakisir), sonuc: null }));
     return [...tanit, ...sorular];
   }
   if (asama === 1) {

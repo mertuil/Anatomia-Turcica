@@ -12,7 +12,7 @@ import {
 } from './ders.js';
 import { doldur, el, simge } from './dom.js';
 import { terimOgesi } from './kart.js';
-import { adinDili, altAd, esanlamlar, yapiAdi } from './veri.js';
+import { adinDili, altAd, esanlamlar, klinikOzetle, yapiAdi } from './veri.js';
 
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
@@ -41,6 +41,7 @@ export class DersOyunu {
    *   gorunum: import('./gorunum.js').Gorunum, sahne: import('./sahne.js').Sahne,
    *   kimlikten: Map<string, Yapi>, kapsanan: (yapi: Yapi) => string[], agdan: Map<string, { yapi: Yapi }>,
    *   terimDili: () => TerimDili,
+   *   cakisir?: (a: string, b: string) => boolean,
    *   cevap: (yapiId: string, dogru: boolean, puan: number) => void,
    *   bitti: (tur: DersTuru) => void, cik: () => void
    * }} g
@@ -68,7 +69,17 @@ export class DersOyunu {
     this.alt = null;
     /** @type {HTMLInputElement | null} */
     this.giris = null;
+    /** @type {HTMLElement | null} */
+    this.canli = null;
+    this.bilesik = false;
     this.tusDinleyici = (/** @type {KeyboardEvent} */ e) => this.tus(e);
+    this.kartTusDinleyici = (/** @type {KeyboardEvent} */ e) => {
+      if (e.key === 'Escape' && !this.g.katman.hidden && !this.tur) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        this.g.cik();
+      }
+    };
   }
 
   get acik() {
@@ -81,9 +92,10 @@ export class DersOyunu {
    */
   baslat(girdi) {
     this.girdi = girdi;
-    const adimlar = dersPlani(girdi.yapilar.map((y) => y.id), girdi.asama, { havuz: girdi.havuz });
+    const adimlar = dersPlani(girdi.yapilar.map((y) => y.id), girdi.asama, { havuz: girdi.havuz, cakisir: this.g.cakisir });
     this.tur = dersTuru({ unite: girdi.unite, ders: girdi.ders, asama: girdi.asama, adimlar, basla: Date.now() });
     this.g.katman.hidden = false;
+    window.removeEventListener('keydown', this.kartTusDinleyici, true);
     window.addEventListener('keydown', this.tusDinleyici, true);
     this.adimaBasla();
   }
@@ -92,11 +104,14 @@ export class DersOyunu {
   birak() {
     this.zamanlayiciyiDurdur();
     window.removeEventListener('keydown', this.tusDinleyici, true);
+    window.removeEventListener('keydown', this.kartTusDinleyici, true);
     this.tur = null;
     this.girdi = null;
     this.ust = null;
     this.alt = null;
     this.giris = null;
+    this.canli = null;
+    this.bilesik = false;
     doldur(this.g.katman);
     this.g.katman.hidden = true;
     this.g.gorunum.isaretle(new Map(), false);
@@ -110,6 +125,8 @@ export class DersOyunu {
   kartGoster(kart) {
     this.g.katman.hidden = false;
     doldur(this.g.katman, el('div', { sinif: 'dersKartKabi' }, kart));
+    window.removeEventListener('keydown', this.kartTusDinleyici, true);
+    window.addEventListener('keydown', this.kartTusDinleyici, true);
   }
 
   zamanlayiciyiDurdur() {
@@ -262,7 +279,7 @@ export class DersOyunu {
       gorunum.uzerindeYap([]);
       gorunum.isaretle(new Map(this.aglar(yapi).map((a) => [a, /** @type {const} */ ('dogru')])), false);
       this.ciz();
-      this.dogrudanSonra();
+      if (!this.yanlisTik) this.dogrudanSonra();
       return;
     }
     // Yanlış tıklama: soru yanlış sayılır ve sonra yeniden sorulur; doğru yapı bulunana ya da
@@ -325,6 +342,7 @@ export class DersOyunu {
     if (!s) return;
     if (!s.kabul) {
       this.yazim.hata = true;
+      if (this.canli) this.canli.textContent = `${harf} ×`;
       this.titret();
       return;
     }
@@ -337,6 +355,7 @@ export class DersOyunu {
       this.dogrudanSonra();
       return;
     }
+    if (this.canli) this.canli.textContent = harf;
     this.hucreleriGuncelle();
   }
 
@@ -348,6 +367,7 @@ export class DersOyunu {
     if (!adim || adim.tip !== 'yaz' || !yapi || adim.sonuc !== null) return;
     this.yazim.ipucu = true;
     this.yazim.harfIpucu = siradakiHarf(this.kabulAdlari(yapi)[this.yazim.hedef], this.yazim.yazilan);
+    if (this.canli && this.yazim.harfIpucu) this.canli.textContent = this.yazim.harfIpucu;
     this.hucreleriGuncelle();
     this.giris?.focus({ preventScroll: true });
   }
@@ -382,7 +402,7 @@ export class DersOyunu {
       const id = adim.secenekler?.[Number(e.key) - 1];
       if (id) this.sec(id);
     } else if (e.key === 'Enter' && adim.sonuc !== null && (adim.tip !== 'goster' || this.gosterildi)) this.ileri();
-    else if (adim.tip === 'yaz' && e.key === 'Tab') this.ipucu();
+    else if (adim.tip === 'yaz' && !adim.ezber && e.key === '?') this.ipucu();
     else isledi = false;
     if (isledi) {
       e.preventDefault();
@@ -405,7 +425,7 @@ export class DersOyunu {
     const kart = /** @type {any} */ (yapi).kart;
     if (!kart || kart.dogrulandi !== true) return { kisaca: '', klinik: '' };
     const dil = this.g.arayuzDili;
-    return { kisaca: String(kart.kisaca?.[dil] ?? ''), klinik: String(kart.klinik?.[dil] ?? '') };
+    return { kisaca: String(kart.kisaca?.[dil] ?? ''), klinik: klinikOzetle(kart.klinik?.[dil], 240) ?? '' };
   }
 
   /** @param {Yapi} yapi */
@@ -512,7 +532,6 @@ export class DersOyunu {
         } else {
           alt.append(el('p', { sinif: 'dersIpucu' }, t(adim.aci ? 'ders.aciIpucu' : 'ders.gosterIpucu')));
         }
-        alt.append(this.klinikKutusu(yapi) ?? '');
         alt.append(el('div', { sinif: 'dersEylem' }, el('button', { type: 'button', sinif: 'dersHafif', onclick: () => this.bilmiyorum() }, t('ders.bilmiyorum'))));
       }
     } else if (adim.tip === 'tani') {
@@ -548,18 +567,27 @@ export class DersOyunu {
       if (adim.tekrar) alt.append(el('p', { sinif: 'dersEtiket' }, t('ders.yeniden')));
       alt.append(el('p', { sinif: 'dersSoru' }, t(adim.ezber ? 'ders.ezber' : 'ders.yazSoru')));
       const yazim = el('div', { sinif: `dersYazim${bitti ? ' dogru' : ''}`, 'aria-hidden': 'true' });
+      this.canli = el('span', { sinif: 'dersCanli', role: 'status', 'aria-live': 'polite' });
       // Yazı alanı harf çizgilerinin üstünde saydam durur: yazılanlar çizgilerde görünür,
       // dokunmatik ekranda alana dokununca klavye açılır.
-      const alan = el('div', { sinif: 'dersYazimAlani' }, yazim);
+      const alan = el('div', { sinif: 'dersYazimAlani' }, yazim, this.canli);
       alt.append(alan);
       if (this.yazim.bilmiyorum && !bitti) alt.append(el('p', { sinif: 'dersIpucu' }, t('ders.cevap'), ' ', this.adOgesi('span', yapi, ''), ' · ', t('ders.yazinca')));
       if (bitti) alt.append(el('p', { sinif: 'dersSonuc dogru', role: 'status' }, t(adim.sonuc === 'dogru' ? 'ders.dogru' : 'ders.yazildi')), this.klinikKutusu(yapi) ?? '');
       else {
         const giris = /** @type {HTMLInputElement} */ (el('input', {
-          type: 'text', sinif: 'dersGiris', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+          type: 'text', sinif: 'dersGiris', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
           'aria-label': t('ders.yazEtiket'),
         }));
-        giris.addEventListener('input', () => {
+        giris.addEventListener('compositionstart', () => { this.bilesik = true; });
+        giris.addEventListener('compositionend', () => {
+          this.bilesik = false;
+          const v = giris.value;
+          giris.value = '';
+          for (const c of v) this.harf(c);
+        });
+        giris.addEventListener('input', (e) => {
+          if (/** @type {InputEvent} */ (e).isComposing || this.bilesik) return;
           const v = giris.value;
           giris.value = '';
           for (const c of v) this.harf(c);
@@ -567,7 +595,7 @@ export class DersOyunu {
         this.giris = giris;
         alan.append(giris);
         alt.append(el('div', { sinif: 'dersEylem' },
-          adim.ezber ? null : el('button', { type: 'button', sinif: 'dersHafif', onclick: () => this.ipucu() }, el('span', { sinif: 'dersTus' }, 'Tab'), t('ders.ipucuDugme')),
+          adim.ezber ? null : el('button', { type: 'button', sinif: 'dersHafif', onclick: () => this.ipucu() }, el('span', { sinif: 'dersTus' }, '?'), t('ders.ipucuDugme')),
           el('button', { type: 'button', sinif: 'dersHafif', onclick: () => this.bilmiyorum() }, t('ders.bilmiyorum'))));
         odak = giris;
       }
@@ -589,7 +617,8 @@ export class DersOyunu {
     const bitti = adim.sonuc !== null;
     const hucreler = yazimHucreleri(ad, bitti ? [...ad].filter((c) => /[\p{L}\p{N}]/u.test(c)).join('') : this.yazim.yazilan, { ezber: !!adim.ezber });
     // Ezberde harf yerleri gösterilmez: yalnız yazılanlar ve imleç.
-    const gorunen = adim.ezber && !bitti ? hucreler.filter((h) => h.durum === 'yazildi' || h.durum === 'ayirici') : hucreler;
+    const ilkBos = hucreler.findIndex((h) => h.durum === 'bos');
+    const gorunen = adim.ezber && !bitti ? (ilkBos < 0 ? hucreler : hucreler.slice(0, ilkBos)) : hucreler;
     let ipucuKondu = false;
     doldur(/** @type {HTMLElement} */ (kutu), ...gorunen.map((h) => {
       if (h.durum === 'ayirici') return el('span', { sinif: 'dersHucre ayirici' }, h.karakter === ' ' ? ' ' : h.karakter);

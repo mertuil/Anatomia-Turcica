@@ -2262,6 +2262,7 @@ async function basla() {
       });
       return yolSozu;
     },
+    kartlariYukle: () => kartlariIste(),
     kartAdresi: (id) => adresKur({ kip: 'gezinti', yapi: { id, taraf: null } }),
     sinavVerisiYukle: async () => {
       const [tabloSonuc, isaretDosyasi, hareketDosyasi] = await Promise.all([
