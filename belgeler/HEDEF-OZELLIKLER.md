@@ -2,7 +2,7 @@
 
 Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türkçe içerik, kas verisi ve sınav odaklı çalışma ile geçen bir platformdur. Bu liste, EasyAnat'ın 6 Aralık 2026'da incelenen özelliklerine bakılarak ve üzerine eklemeler yapılarak hazırlandı. Özellik fikirleri örnek alınır; metin, veri, görsel ve kod alınmaz. Arayüzün düzeni, menüleri ve davranışı ise sahibinin kararıyla EasyAnat'takine olabildiğince yakındır; bu düzen kendi kodumuzla ve içeriğimizle kurulur (`CLAUDE.md`, 1. kural; `KARARLAR.md`, 296).
 
-İşaretler: `[x]` var, `[ ]` yok. Durum 7 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. 2. fazda iskelete kaslar, eklemler ve bağlar, dolaşım, lenf sistemi, sinir sistemi (beyin, merkezî ve periferik ayrı alt katmanlarda), solunum, sindirim, ürogenital ve endokrin sistemler ile duyu organları eklendi; yapılar Latince ve İngilizce adlarıyla yayın görünümünde seçilebilir. Katman paneli, aramadan sahneye yapı ekleme ve sahneye özel quiz kuruldu. Keşif araçları da kuruldu: sistem ve bölge sahneleri, iki yapıyı karşılaştırma, sahnedeki yapıların listesi, açık ve koyu görünüm, hata bildirme yolu (`KARARLAR.md`, 141-151). 2. faz bitti; yayın sahibinin onayını bekler. 3. fazda kas yapışma alanları, kemik işaretleri, kart iskeleti ve sahibinin kas simülatöründen gelen kas kartları eklendi; terim dili seçimi arayüz diliyle birleşti (`KARARLAR.md`, 154-157, 163-166, 167, 168 ve 169). Türkçe adlar onay bekler; yerleşik Türkçe adı olan yapıların taslakları onay tablosundadır (170). Kaynakta modeli olmayan yapılar için bulunan açık kaynaklar sahibinin kararını bekler (171).
+İşaretler: `[x]` var, `[ ]` yok. Durum 16 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. İlk fazlardan sonra yapılan eklemelerle: bütün sistemlerdeki yapılar için **1.487** onaylı kart ve **296** atlas kartı kuruldu (`KARARLAR.md`, 351–492, 505–506); 7 eklemin hareket açıklıkları yayına girdi (496); 7T beyin MR, beyin arterleri MRA, diz MR, bütün omurga MR, yüz iskeleti ve temporal kemik KIBT ile Visible Human kadın kadavra kesitleri + BT/MR T1/MR T2 füzyonu eklendi (319–329, 494, 496); ilk açılıştan sonra internetsiz çalışma kuruldu (493) ve Türkiye'deki sınavlara dönük 5 şıklı (A–E) sınav kipi eklendi (507). Türkçe adlardan **20**'si yayında onaylıdır; kalan **348** taslak Türkçe ad sahibinin onayını bekler. Kaynakta modeli olmayan yapılar için bulunan açık kaynakların bir bölümü eklendi (172–176).
 
 ## 1. 3B keşif
 
@@ -23,22 +23,22 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 ## 2. Yapı kartları
 
 - [x] Ad kartı (üç dil, bölge, üst ve alt yapılar; `KARARLAR.md`, 168)
-- [ ] Kemik kartı: özet, eklemler, klinik notlar, kaynaklar
-- [x] Kemik işaretleri: kemik üzerinde etiketli noktalar ve listesi; varyantlar ayrı gösterilir (28 kemikte 283 işaret, çoğu ekstremite kemiklerinde ve os sacrum'da; kafatasının ve omurların işaretlerinin çoğu kaynakta konumu belirsiz olduğu için henüz yok: `KARARLAR.md`, 163-166)
-- [x] Kas kartı: origo, insersiyo, innervasyon, fonksiyon, klinik (üst ve alt ekstremitenin 99 kasında, sahibinin kas simülatöründen; öbür kasların kartı yok: `KARARLAR.md`, 158 ve 169)
-- [ ] Damar, sinir ve organ kartları
-- [ ] Diş kartı: numaralandırma, sürme yaşı, morfoloji
+- [x] Kemik kartı: özet, eklemler, klinik notlar, kaynaklar (`KARARLAR.md`, 347–352, 505–506)
+- [x] Kemik işaretleri: kemik üzerinde etiketli noktalar ve listesi; varyantlar ayrı gösterilir (52 kemikte 508 işaret ve 859 nokta; `KARARLAR.md`, 163-166, 266-271, 332-334)
+- [x] Kas kartı: origo, insersiyo, innervasyon, fonksiyon, klinik (tüm kas kartları Gray's Anatomy 43 ve Moore 10 ile yazıldı ve onaylandı; `KARARLAR.md`, 158, 169, 486-492, 505-506)
+- [x] Damar, sinir ve organ kartları (`1.487` onaylı kart ve `296` atlas kartı ile tüm sistemler kapsandı; `KARARLAR.md`, 354-485, 505-506)
+- [x] Diş kartı: numaralandırma, sürme yaşı, morfoloji (`KARARLAR.md`, 426, 505)
 - [x] Karttan ilgili görüntüleme kesitine geçiş (`KARARLAR.md`, 232)
 
 ## 3. Kaslar: yapışma ve hareket
 
 - [x] Yapışma haritaları: kemik üzerinde origo ve insersiyo alanları; kemiğin kartında ona tutunan kaslar ve bağlar (kaynakta alanı olmayan birkaç kas eksik; 57 alanın türü onay bekliyor: `KARARLAR.md`, 154-157 ve açık karar 45)
-- [x] Eklem hareketleri: omuz, dirsek, el bileği, kalça, diz, ayak bileği; hareket türü, açı kaydırıcısı, katılan kaslar (`KARARLAR.md`, 203-206; açıklık değerleri onay bekliyor)
+- [x] Eklem hareketleri: omuz, dirsek, el bileği, kalça, diz, ayak bileği; hareket türü, açı kaydırıcısı, katılan kaslar (`KARARLAR.md`, 203-206; açıklık değerleri 496. kararla onaylı yayında)
 
 ## 4. Görüntüleme
 
-- [x] Etiketli BT: bölgeler, üç düzlem, pencere seçenekleri, renkli etiket katmanı, kesitteki yapıların listesi, yapı arama (`KARARLAR.md`, 227-234; şimdilik bir bölge: karın ve pelvis)
-- [ ] Etiketli MR: beyin, omurga, diz (omurga kuruldu: bel omurgası sagital T2; ayrıca karın MR; `KARARLAR.md`, 235-236. Beyin ve diz için veri setinde ayrıntılı etiket yok)
+- [x] Etiketli BT: bölgeler, üç düzlem, pencere seçenekleri, renkli etiket katmanı, kesitteki yapıların listesi, yapı arama (`KARARLAR.md`, 227-234, 321-323; 4 set: boyun-gövde BT, karın-pelvis BT, yüz iskeleti KIBT, temporal kemik KIBT)
+- [x] Etiketli MR: beyin, arterler, omurga, karın, diz (`KARARLAR.md`, 235-236, 319-329; 6 set: bel omurgası T2, karın MR, 7T beyin MR, beyin arterleri MRA, bütün omurga T1 MR, diz DESS MR)
 - [ ] Etiketsiz normal incelemeler (eklem bölgeleri)
 - [x] Gerçek kesitler (kadavra kesit fotoğrafları) ve BT, MR ile üst üste gösterim (kuruldu: Visible Human kadın, üç düzlem, BT, MR T1 ve MR T2 füzyonu ve etiketler; `KARARLAR.md`, 325, 494 ve 496)
 
@@ -60,11 +60,11 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 
 ## 7. Bizi öne geçirecekler
 
-- [ ] Onaylı Türkçe adlar ve Türkçe kartlar
+- [ ] Onaylı Türkçe adlar ve Türkçe kartlar (Türkçe kartlar **1.487/1.487** onaylandı; Türkçe adlarda **20** onaylı, **348** taslak onay bekliyor)
 - [x] Kas kartlarında onaylı origo, insersiyo, sinir ve hareket verisi (sahibinin kas simülatöründen; `KARARLAR.md`, 169)
-- [ ] Türkiye'deki sınavlara dönük soru biçimleri
+- [x] Türkiye'deki sınavlara dönük soru biçimleri (5 şıklı Çalışma ve Deneme kipi; `KARARLAR.md`, 507)
 - [x] İlk açılıştan sonra internetsiz çalışma (`KARARLAR.md`, 493)
-- [ ] Diş ve baş-boyun ayrıntısı
+- [x] Diş ve baş-boyun ayrıntısı (baş-boyun atlas kartları, diş kartları, yüz iskeleti KIBT ve temporal kemik KIBT ile kuruldu; `KARARLAR.md`, 220-226, 321, 323, 426)
 
 ## Kaynak modelde hazır bulunan veriler
 

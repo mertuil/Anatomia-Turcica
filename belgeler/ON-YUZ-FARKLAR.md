@@ -1,6 +1,6 @@
 # Ön yüz: EasyAnat'la kalan farklar
 
-8. fazın bitiş ölçütü için yazıldı (10 Aralık 2026). Her ekran EasyAnat'taki karşılığıyla yan yana karşılaştırıldı; düzen, menüler ve davranış sahibinin kararıyla ona yakındır (`KARARLAR.md`, 296). Kod, simgeler, metinler, sorular ve modeller bizimdir; bu yüzden görünüş birebir değildir. Aşağıdakiler bilerek bırakılan ya da sonraya kalan farklardır.
+8. fazın bitiş ölçütü için yazıldı (10 Aralık 2026); 16 Aralık 2026'da kart, görüntüleme, internetsiz çalışma ve sınav güncellemelerine göre yenilendi. Her ekran EasyAnat'taki karşılığıyla yan yana karşılaştırıldı; düzen, menüler ve davranış sahibinin kararıyla ona yakındır (`KARARLAR.md`, 296). Kod, simgeler, metinler, sorular ve modeller bizimdir; bu yüzden görünüş birebir değildir. Aşağıdakiler bilerek bırakılan ya da sonraya kalan farklardır.
 
 ## Bütün ekranlar
 
@@ -11,26 +11,26 @@
 
 ## Keşfet
 
-- Kaynak modelde ağı olmayan yapılar eksiktir (`EKSIK-YAPILAR.md`; açık karar 38).
-- Kart metinleri ve Türkçe adlar sahibinin onayıyla yayına girer; onaylanmamış kart bölümü gösterilmez. Kemik, damar, sinir, organ ve diş kartları henüz yoktur (`HEDEF-OZELLIKLER.md`).
-- Kartta klinik notlar yalnız onaylı kartta, notu varsa çıkar; şu an üç kartta vardır (314).
+- Kaynak modelde ağı olmayan yapıların bir bölümü eksiktir (`EKSIK-YAPILAR.md`; açık karar 38).
+- Türkçe adların taslakları (348 kayıt) sahibinin onayıyla yayına girer (20 ad onaylıdır). Kemik, eklem, kas, damar, sinir, lenf, solunum, sindirim, ürogenital, endokrin, duyu organı ve diş kartları Gray's Anatomy 43 ve Moore 10'a göre yazılmış ve onaylanmıştır (**1.487** onaylı yapı kartı + **296** atlas kartı).
+- Kartta klinik notlar onaylı kartta notu varsa çıkar; artık 1.250'den fazla onaylı kartta klinik bölümü vardır (`KARARLAR.md`, 505–506).
 
 ## Görüntüleme
 
-- Yalnız elimizdeki açık lisanslı BT ve MR setleri vardır; beyin ve diz MR'ı, etiketsiz normal incelemeler ve kadavra kesit fotoğrafları yoktur (`HEDEF-OZELLIKLER.md`).
-- EasyAnat'taki "Ayrıntılı" düğmesi (akciğer segmentleri gibi ince etiketler) yoktur; setlerimizde ayrıntılı etiket katmanı yoktur.
-- EasyAnat'ta seçili yapının kutusunda eş adlar ("Also: ...") yazar; bizde eş ad verisi olmadığı için yazmaz. Bizde kutuda "Kartı aç" düğmesi de vardır.
-- Bizde ayrıca Voksel (3B) ve görüntüleme quizi vardır; EasyAnat'ta "Normal exams" ve "Real sections" vardır, bizde yoktur (yukarıdaki madde).
+- 11 açık lisanslı set vardır: 4 BT (boyun-gövde, karın-pelvis, yüz iskeleti KIBT, temporal kemik KIBT), 6 MR (bel omurgası T2, karın, 7T beyin, beyin arterleri MRA, bütün omurga T1, diz DESS) ve Visible Human kadın kadavra kesitleri (BT, MR T1 ve MR T2 füzyonuyla; `KARARLAR.md`, 319–329, 494, 496). Etiketsiz normal eklem incelemeleri henüz yoktur (`HEDEF-OZELLIKLER.md`).
+- EasyAnat'taki "Ayrıntılı" düğmesi (akciğer segmentleri gibi ince etiketler) yoktur; setlerimizde ayrıntılı alt-segment etiket katmanı yoktur.
+- EasyAnat'ta seçili yapının kutusunda eş adlar ("Also: ...") yazar; bizde eş ad verisi yalnızca arama dizinindedir. Bizde kutuda "Kartı aç" düğmesi de vardır.
+- Bizde ayrıca Voksel (3B) ve görüntüleme quizi vardır; "Gerçek kesitler" (BT ve MR T1/T2 füzyonuyla) kuruludur, EasyAnat'taki "Normal exams" ise henüz yoktur (yukarıdaki madde).
 
 ## Quiz
 
 - Dersler, üç aşama ve "Bunu biliyorum" kuruldu (317); aşamalar EasyAnat'taki gibi tam ekran oynanır, kendi soru biçimleri ve sonuç kartıyla (318).
 - Ad yazmada ekran klavyesi yoktur; telefonun kendi klavyesi açılır.
 - Ustalaş'ta ad yazılırken model kendi kendine dönmez.
-- Tanıtmadaki not ve "Klinikte" kutusu yalnız onaylı kart metninden gelir; bugün onaylı kısa not yoktur, "Klinikte" yalnız üç kasta vardır.
+- Tanıtmadaki not ve "Klinikte" kutusu onaylı kart metinlerinden gelir; artık tüm onaylı kas ve yapı kartlarından beslenir.
 - Ders turu yarıda bırakılınca saklanmaz (EasyAnat'taki gibi); bizde ünite, günlük ve serbest turlar sürdürülebilir.
 - Rütbe adları (EasyAnat'ta "Med student" gibi) yoktur; bizde düzey numarası vardır (187).
-- Türkiye'deki sınavlara dönük soru biçimleri henüz yoktur.
+- Türkiye'deki sınavlara (TUS, DUS, komite) dönük 5 şıklı (A–E) çoktan seçmeli soru kipi Çalışma ve Deneme kipleriyle kuruldu (`KARARLAR.md`, 507).
 
 ## Diğer
 
@@ -39,5 +39,5 @@
 
 ## Ölçümler
 
-- İlk açılış (Keşfet, hafif iskelet modeli): 46 dosya, sıkıştırılmadan 3,1 MB; en büyükleri hafif iskelet modeli (1,0 MB), yapı verisi (0,7 MB) ve three.js (0,75 MB). Dış sunucuya istek yok.
-- Sınamalar: 321 sınama geçiyor, tip denetimi temiz.
+- İlk açılış (Keşfet, hafif iskelet modeli): 53 dosya, sıkıştırılmadan 3,43 MB; en büyükleri hafif iskelet modeli (1,04 MB), yapı verisi (0,99 MB) ve three.js (0,75 MB). Dış sunucuya istek yok (`KARARLAR.md`, 493 ve 507).
+- Sınamalar: 358 sınama geçiyor, tip denetimi ve `npm run dogrula` temiz (`Veri geçerli.`).
