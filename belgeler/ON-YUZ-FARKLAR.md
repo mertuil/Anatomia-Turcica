@@ -12,7 +12,7 @@
 ## Keşfet
 
 - Kaynak modelde ağı olmayan yapıların bir bölümü eksiktir (`EKSIK-YAPILAR.md`; açık karar 38).
-- **368** Türkçe adın tamamı denetlenip yerel olarak onaylanmıştır (`KARARLAR.md`, 497, 500–501, 509; `0` taslak; yayına çıkması gönderim onayını bekler). Kemik, eklem, kas, damar, sinir, lenf, solunum, sindirim, ürogenital, endokrin, duyu organı ve diş kartları Gray's Anatomy 43 ve Moore 10'a göre yazılmış ve onaylanmıştır (**1.487** onaylı yapı kartı + **296** atlas kartı).
+- **368** Türkçe adın tamamı denetlenip yerel olarak onaylanmıştır (`KARARLAR.md`, 497, 500–501, 509; `0` taslak; yayına çıkması gönderim onayını bekler). Kemik, eklem, kas, damar, sinir, lenf, solunum, sindirim, ürogenital, endokrin, duyu organı ve diş kartları Gray's Anatomy 43 ve Moore 10'a göre yazılmış ve yerel olarak onaylanmıştır (**1.487 / 1.487** onaylı yapı kartı + **296 / 296** onaylı baş-boyun atlas kartı; `KARARLAR.md`, 505–506, 516).
 - Kartta klinik notlar onaylı kartta notu varsa çıkar; artık 1.250'den fazla onaylı kartta klinik bölümü vardır (`KARARLAR.md`, 505–506).
 
 ## Görüntüleme
