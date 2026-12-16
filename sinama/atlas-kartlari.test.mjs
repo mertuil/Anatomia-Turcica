@@ -64,13 +64,31 @@ test('atlasEslemesi: etiket koda çevrilir; bilinmeyen etiket ve iki kartın bir
   assert.match(atlasEslemesi({ a: kart('X') }, yapilar, { ...kural, elle: { a: { yapi: 'olmayan' } } }).hatalar.join(), /kaydı yok/);
 });
 
-test('atlasEslemesi: onay bayrağı, kaynak, ekler ve not yeniden üretimde korunur', () => {
-  const onceki = { kartlar: [{ id: 'mandibula', dogrulandi: true, kaynak: [{ eser: 'Gray', sayfa: '1' }], ekler: [{ tur: 'klinik', tr: 'Ek.' }], not: 'n' }] };
-  const [k] = atlasEslemesi({ mandibula: kart('Mandibula') }, yapilar, kural, onceki).kartlar;
+test('atlasEslemesi: onay bayrağı, kaynak, ekler ve not yeniden üretimde korunur; onaylı metin varsayılan olarak korunur', () => {
+  const onceki = {
+    kartlar: [{
+      id: 'mandibula',
+      dogrulandi: true,
+      kisaca: { tr: 'Denetlenmiş özet.' },
+      bolumler: [{ tur: 'konum', tr: 'Denetlenmiş konum.' }],
+      kaynak: [{ eser: 'Gray', sayfa: '1' }],
+      ekler: [{ tur: 'klinik', tr: 'Ek.' }],
+      not: 'n',
+    }],
+  };
+  const kaynakKart = { tr: 'Ad', la: 'Mandibula', en: 'Name', kisaca: 'Ham özet.', fields: /** @type {[string, string][]} */ ([['Konum', 'Ham konum.']]) };
+  const [k] = atlasEslemesi({ mandibula: kaynakKart }, yapilar, kural, onceki).kartlar;
   assert.equal(k.dogrulandi, true);
+  assert.deepEqual(k.kisaca, onceki.kartlar[0].kisaca);
+  assert.deepEqual(k.bolumler, onceki.kartlar[0].bolumler);
   assert.deepEqual(k.kaynak, onceki.kartlar[0].kaynak);
   assert.deepEqual(k.ekler, onceki.kartlar[0].ekler);
   assert.equal(k.not, 'n');
+
+  const [yenilenen] = atlasEslemesi({ mandibula: kaynakKart }, yapilar, kural, onceki, { metniYenile: true }).kartlar;
+  assert.equal(yenilenen.dogrulandi, true);
+  assert.deepEqual(yenilenen.kisaca, { tr: 'Ham özet.' });
+  assert.deepEqual(yenilenen.bolumler, [{ tur: 'konum', tr: 'Ham konum.' }]);
 });
 
 test('atlasKartDizini ve yayinAtlasKartlari: taslaklar yalnız taslak görünümünde; yayında not yok', () => {

@@ -78,8 +78,9 @@ export function atlasKartlari(html) {
  * @param {any[]} yapilar
  * @param {any} kural
  * @param {any} [onceki] Var olan çıktı
+ * @param {{ metniYenile?: boolean }} [secenek]
  */
-export function atlasEslemesi(kartlar, yapilar, kural, onceki = null) {
+export function atlasEslemesi(kartlar, yapilar, kural, onceki = null, secenek = {}) {
   /** @type {Map<string, { id: string, yontem: string }[]>} */
   const dizin = new Map();
   const ekle = (/** @type {string} */ ad, /** @type {string} */ id, /** @type {string} */ yontem) => {
@@ -141,13 +142,14 @@ export function atlasEslemesi(kartlar, yapilar, kural, onceki = null) {
       if (String(metin).trim()) bolumler.push({ tur, tr: String(metin).trim() });
     }
     const eski = oncekiler.get(bulunan.id);
+    const metniKoru = !secenek.metniYenile && eski?.dogrulandi === true && Array.isArray(eski.bolumler) && eski.bolumler.length > 0;
     /** @type {any} */
     const kart = {
       id: bulunan.id,
       atlas: anahtar,
       atlasAdi: { tr: k.tr, la: k.la, en: k.en, ...(k.aka?.length ? { esanlam: k.aka } : {}) },
-      ...(k.kisaca?.trim() ? { kisaca: { tr: k.kisaca.trim() } } : {}),
-      bolumler,
+      ...(metniKoru ? (eski.kisaca?.tr ? { kisaca: eski.kisaca } : {}) : (k.kisaca?.trim() ? { kisaca: { tr: k.kisaca.trim() } } : {})),
+      bolumler: metniKoru ? eski.bolumler : bolumler,
       dogrulandi: eski?.dogrulandi === true,
     };
     if (eski?.ekler?.length) kart.ekler = eski.ekler;
@@ -161,6 +163,7 @@ export function atlasEslemesi(kartlar, yapilar, kural, onceki = null) {
 function calistir() {
   const arg = process.argv.slice(2);
   const rapor = arg.includes('--rapor');
+  const metniYenile = arg.includes('--metni-yenile');
   const ki = arg.indexOf('--kaynak');
   const kaynak = ki >= 0 ? arg[ki + 1] : path.join(kok, ATLAS_KAYNAGI);
   if (!existsSync(kaynak)) {
@@ -173,7 +176,7 @@ function calistir() {
   const kural = JSON.parse(readFileSync(path.join(kok, ATLAS_KURALI), 'utf8'));
   const cikis = path.join(kok, ATLAS_DOSYASI);
   const onceki = existsSync(cikis) ? JSON.parse(readFileSync(cikis, 'utf8')) : null;
-  const s = atlasEslemesi(kartlar, yapilar, kural, onceki);
+  const s = atlasEslemesi(kartlar, yapilar, kural, onceki, { metniYenile });
   const sayi = (/** @type {string} */ y) => s.satirlar.filter((x) => x.yontem === y).length;
   console.log(`Atlas kartı: ${Object.keys(kartlar).length}; eşleşen ${s.kartlar.length} (ad ${sayi('ad')}, eş anlamlı ${sayi('esanlam')}, kalıp ${sayi('kalip')}, kimlik ${sayi('kimlik')}, elle ${sayi('elle')}), dışarıda ${s.satirlar.length - s.kartlar.length}`);
   console.log(`Kaynak: ${path.relative(kok, kaynak)} sha256 ${createHash('sha256').update(tampon).digest('hex')}`);
