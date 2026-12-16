@@ -105,6 +105,7 @@ function yukAl(s, ilkZ, adres) {
   /** @param {number} [zorunlu] kuyruğun başındaki bu kadar blok arkadan inme kapalıyken de iner */
   function pompala(zorunlu = 0) {
     if (y.hata) return;
+    if (zorunlu === 0 && y.dinleyiciler.size === 0) return;
     const sinir = y.inenBlok === 0 ? 1 : ESZAMANLI;
     let sira = 0;
     for (const no of kuyruk) {
@@ -850,6 +851,7 @@ export function goruntuEkraniKur(g) {
       type: 'button', 'aria-pressed': String(kip === k), disabled: !veri,
       onclick: () => {
         kip = kip === k ? 'gezin' : k;
+        if (kip !== 'gezin') veri?.tumunuIste();
         if (kip === 'quiz') {
           yakinSifirla();
           sorular = [];
@@ -1386,8 +1388,8 @@ export function goruntuEkraniKur(g) {
     }
   });
 
-  /** @param {string} ad */
-  function setSec(ad) {
+  /** @param {string} ad @param {boolean} [sessiz] */
+  function setSec(ad, sessiz = false) {
     const yeni = dosya.setler.find((s) => s.ad === ad);
     if (!yeni || yeni === set) return;
     set = yeni;
@@ -1403,9 +1405,11 @@ export function goruntuEkraniKur(g) {
     yakinSifirla();
     setHazirla();
     if (kip === 'quiz') kip = 'gezin';
-    yukle();
-    ciz();
-    bildir();
+    if (!sessiz) {
+      yukle();
+      ciz();
+      bildir();
+    }
   }
 
   // -- Yapı arama katmanı (üstteki "Yapı ara"): bütün incelemelerdeki etiketli yapılar.
@@ -1735,11 +1739,11 @@ export function goruntuEkraniKur(g) {
             .filter((x) => !hedef.taraf || !x.taraf || x.taraf === hedef.taraf)
             .sort((a, b) => b.voksel - a.voksel)[0] ?? null;
           if (e) {
-            if (s !== set) setSec(s.ad);
+            if (s !== set) setSec(s.ad, true);
             break;
           }
         }
-      } else if (istenenSet && istenenSet !== set) setSec(istenenSet.ad);
+      } else if (istenenSet && istenenSet !== set) setSec(istenenSet.ad, true);
       kip = hedef.quiz ? 'quiz' : hedef.voksel ? 'voksel' : 'gezin';
       yakinSifirla();
       if (e) {
@@ -1757,6 +1761,8 @@ export function goruntuEkraniKur(g) {
       bildir();
     },
     birak() {
+      birakDinleyici?.();
+      birakDinleyici = null;
       balonHedefi = null;
       balon.hidden = true;
       aramaKapat();
