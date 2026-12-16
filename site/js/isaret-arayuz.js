@@ -230,6 +230,13 @@ export class IsaretGorunumu {
     if (this.cizilen.length) this.goster([], null, this.terimDili);
   }
 
+  /** @param {THREE.Vector3} konum */
+  #kesitIcinde(konum) {
+    const planes = this.sahne.cizici.clippingPlanes;
+    if (!planes?.length) return true;
+    return planes.every((/** @type {THREE.Plane} */ p) => p.distanceToPoint(konum) >= 0);
+  }
+
   /**
    * Nokta göz noktasından (verilmezse kameradan) görünüyor mu: kemiklerden biri (gizlenmemiş)
    * önünü kapatmıyor. Kapatan kemik, çizimdeki gibi derinlik yazan kemiklerdir.
@@ -237,14 +244,15 @@ export class IsaretGorunumu {
    * @param {THREE.Vector3} [goz]
    */
   #acikta(konum, goz = this.sahne.kamera.position) {
+    if (!this.#kesitIcinde(konum)) return false;
     const yon = konum.clone().sub(goz);
     const uzaklik = yon.length();
     if (uzaklik < 1e-6) return false;
     this.isin.set(goz, yon.divideScalar(uzaklik));
     this.isin.far = uzaklik;
-    /** @type {{ object: THREE.Object3D, distance: number }[]} */
+    /** @type {{ object: THREE.Object3D, distance: number, point?: THREE.Vector3 }[]} */
     const carpanlar = this.isin.intersectObject(this.sahne.sahne, true);
-    return !carpanlar.some((c) => c.object.visible && c.distance < uzaklik - ORTU_PAYI);
+    return !carpanlar.some((c) => c.object.visible && c.distance < uzaklik - ORTU_PAYI && (!c.point || this.#kesitIcinde(c.point)));
   }
 
   /**
@@ -324,7 +332,10 @@ export class IsaretGorunumu {
    */
   #acikliklar() {
     const k = this.sahne.kamera;
-    const anahtar = `${k.position.toArray().map((/** @type {number} */ x) => x.toFixed(4))}|${this.sahne.kontrol.target.toArray().map((/** @type {number} */ x) => x.toFixed(4))}|${this.cizilen.length}`;
+    const kesitIm = (this.sahne.cizici.clippingPlanes ?? [])
+      .map((/** @type {THREE.Plane} */ p) => `${p.normal.x.toFixed(2)},${p.normal.y.toFixed(2)},${p.normal.z.toFixed(2)},${p.constant.toFixed(4)}`)
+      .join(';');
+    const anahtar = `${k.position.toArray().map((/** @type {number} */ x) => x.toFixed(4))}|${this.sahne.kontrol.target.toArray().map((/** @type {number} */ x) => x.toFixed(4))}|${this.cizilen.length}|${kesitIm}`;
     const simdi = performance.now();
     const o = this.ortu;
     if (anahtar === o.anahtar && o.acik.length === this.cizilen.length) return o.acik;

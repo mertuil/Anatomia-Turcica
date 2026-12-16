@@ -840,7 +840,7 @@ async function basla() {
 
   /**
    * İsteğe bağlı yüklenen yan panel: ilk açılışta modülünü yükler, o sırada "Yükleniyor" yazar.
-   * @template {{ ac: (acik: boolean) => void, acik: () => boolean, ciz: () => void, birak: () => void, etkin: () => boolean, adim?: (yon: number) => void }} P
+   * @template {{ ac: (acik: boolean) => void, acik: () => boolean, ciz: () => void, birak: () => void, etkin: () => boolean, adim?: (yon: number) => void, sinirlariYenile?: () => void }} P
    * @param {HTMLElement} kap
    * @param {() => Promise<P>} yukle
    */
@@ -883,6 +883,7 @@ async function basla() {
       etkin: () => gercek?.etkin() ?? false,
       /** Kesit görünümünde düzlemi kaydırır (yalnız kesit panelinde vardır). @param {number} yon */
       adim: (yon) => gercek?.adim?.(yon),
+      sinirlariYenile: () => gercek?.sinirlariYenile?.(),
     };
   }
 
@@ -954,7 +955,7 @@ async function basla() {
       yapismaCizimi,
       iskeletSahnesi: async () => {
         if (kip !== 'gezinti') return;
-        if (!(sahneKimligi?.tur === 'sistem' && sahneKimligi.sistem === 'iskelet') || bolgeSuzgeci) sahneUygula({ tur: 'sistem', sistem: 'iskelet' });
+        if (!(sahneKimligi?.tur === 'sistem' && sahneKimligi.sistem === 'iskelet') || bolgeSuzgeci || gorunum.gizli.size > 0 || izoleOncesi || secim) sahneUygula({ tur: 'sistem', sistem: 'iskelet' });
         await katmanModelleriniGetir();
       },
       kapat: () => {
@@ -1178,6 +1179,7 @@ async function basla() {
     katmanPaneli.ciz();
     listePaneli.ciz();
     sistemPaneli.ciz();
+    if (kesitPaneli.acik()) kesitPaneli.sinirlariYenile();
     araclariGuncelle();
   }
 
@@ -1323,8 +1325,9 @@ async function basla() {
 
   /** Listeden ya da aramadan seçilen yapı: sahnede değilse eklenir, kamera ona gider. @param {Yapi} yapi */
   function listedenSec(yapi) {
-    if (karsi) karsiSec(yapi, null);
-    else sec(yapi, null, { odakla: true });
+    const taraf = bolgeSuzgeci?.taraf ?? null;
+    if (karsi) karsiSec(yapi, taraf);
+    else sec(yapi, taraf, { odakla: true });
     // Dar düzende liste kartın üstünü örter: seçilen yapının kartı görünsün diye kapanır.
     if (darDuzen()) yanPanelAc('liste', false);
   }
@@ -1597,7 +1600,7 @@ async function basla() {
     if (gerekenModeller(katmanlar, katmanDurumu).some((m) => !gorunum.modelVar(m))) {
       const hareket = sahne.elleHareket;
       katmanModelleriniGetir().then(() => {
-        if (sonSahne === belirtec && sahne.elleHareket === hareket && kip === 'gezinti' && !secim) bak();
+        if (sonSahne === belirtec && sahne.elleHareket === hareket && (kip === 'gezinti' || (quizIcin && kip === 'quiz')) && !secim) bak();
       });
     }
     return true;
@@ -1991,7 +1994,7 @@ async function basla() {
             gorunurlukDegisti();
           },
           karsilastir: () => karsilastirmayaBasla(),
-          yapiSec: (yapi) => sec(yapi, null, { odakla: true }),
+          yapiSec: (yapi) => sec(yapi, s.taraf ?? bolgeSuzgeci?.taraf ?? null, { odakla: true }),
           isaretSec: (id) => isaretSec(id),
           bolge: () => {
             // EasyAnat gibi: renklendirince kemik izole edilir; "Renkleri kaldır" yalnız renkleri kaldırır.
@@ -2041,6 +2044,10 @@ async function basla() {
     const yeni = { yapi, taraf: yapi.taraf === 'cift' ? taraf : null };
     karsiBirak();
     if (secim?.yapi !== yapi) {
+      if (bolgeRenkli || (izoleOncesi && odakla)) {
+        bolgeRenkli = null;
+        izoleyiBitir();
+      }
       kemikIsaretAcik = false;
       kemikIsaretGorunur = true; // her yeni yapıda işaretler açık gelir (342)
       kemikYapismaAcik = false;
@@ -2050,8 +2057,8 @@ async function basla() {
     const hepsi = kapsananAglar(yapi, dizin.cocuklar, yeni.taraf);
     if (odakla) gorunurYap(hepsi);
     gorunum.seciliYap(hepsi);
-    // Dar düzende Sistemler paneli alttan açılır ve kartın üstünü örter: kart açılınca kapanır.
-    if (darDuzen() && sistemPaneli.acik()) yanPanelAc('sistem', false);
+    // Dar düzende yan paneller alttan açılır ve kartın üstünü örter: kart açılınca kapanırlar.
+    if (darDuzen()) for (const y of Object.values(yanPaneller)) if (y.panel.acik()) y.panel.ac(false);
     panelCiz();
     listePaneli.ciz();
     rehberGoster(); // kart açıldı; rehber altında kalmasın (görülmüş sayılmaz)
@@ -2117,8 +2124,8 @@ async function basla() {
   function secimiKaldir(geriGetir = true) {
     if (geriGetir) izoleyiBitir();
     else izoleOncesi = null;
-    if (!secim) return;
     karsiBirak();
+    if (!secim) return;
     secim = null;
     aktifIsaret = null;
     gorunum.seciliYap([]);
@@ -2328,16 +2335,18 @@ async function basla() {
     uygulama.dataset.kip = kip;
     kabuk.kapat();
     gorunum.saydamDelinir = kip === 'quiz';
-    // Kesit, hareket sahnesi ve küpler yalnız gezintidedir: quizde, levhalarda ve kaynaklar
-    // sayfasında kalkar (quizin tıklanabilirlik ölçümü de levha çizimi de asıl ağlara bakar).
+    // Kesit, hareket sahnesi, küpler ve yan paneller yalnız gezintidedir.
     if (kip !== 'gezinti') {
-      for (const y of [hareketPaneli, vokselPaneli]) if (y.acik()) y.ac(false);
+      for (const y of Object.values(yanPaneller)) if (y.panel.acik()) y.panel.ac(false);
       kesitAc(false);
       hareketPaneli.birak();
       vokselPaneli.birak();
     }
-    // Quizden dönünce geniş düzende Sistemler paneli (daraltılmadıysa) yeniden açılır.
-    if (kip === 'gezinti' && onceki === 'quiz' && sistemAcikTercih && !darDuzen()) sistemPaneli.ac(true);
+    // Gezintiye dönünce geniş düzende Sistemler paneli (tercih açıksa) yeniden açılır.
+    if (kip === 'gezinti' && onceki !== 'gezinti' && sistemAcikTercih && !darDuzen() && !hareketPaneli.acik() && !vokselPaneli.acik()) {
+      sistemPaneli.ac(true);
+    }
+    sistemDugmesi.setAttribute('aria-expanded', String(sistemPaneli.acik()));
     rehberGoster();
     if (kip === 'quiz') {
       // Quiz sahnede o an duran yapılardan sorar; katmanlar ve gizlenenler olduğu gibi kalır.
@@ -2366,6 +2375,8 @@ async function basla() {
       atlas.inert = true;
       levhaAc();
     }
+    bekleyen = null;
+    uzerindeTemizle();
     balon.hidden = true;
     araclariGuncelle();
     if (kip === 'gezinti') panelCiz();
@@ -2398,8 +2409,17 @@ async function basla() {
       kipAyarla('gezinti');
       const hedef = d.kip === 'karsilastir' ? d.a : d.yapi;
       const yapi = hedef ? dizin.kimlikten.get(hedef.id) : undefined;
-      if (!yapi || !hedef) secimiKaldir();
-      else {
+      if (!yapi || !hedef) {
+        secimiKaldir();
+        if ((location.hash === '#/' || location.hash === '') && (bolgeSuzgeci || sahneKimligi)) {
+          if (bolgeSuzgeci) bolgeyiKaldir();
+          else {
+            sahneKimligi = null;
+            sonSahne = {};
+            adresYaz();
+          }
+        }
+      } else {
         sec(yapi, hedef.taraf, { odakla: true });
         if (d.kip === 'karsilastir') {
           karsilastirmayaBasla();
@@ -2477,6 +2497,10 @@ async function basla() {
 
   function uzerindeIsle() {
     kareIstendi = false;
+    if (kip !== 'gezinti' && kip !== 'quiz') {
+      uzerindeTemizle();
+      return;
+    }
     const h = bekleyen;
     if (!h) return;
     const quizde = kip === 'quiz';

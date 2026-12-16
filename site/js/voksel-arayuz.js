@@ -74,6 +74,8 @@ export function vokselPaneliKur(g) {
   let etkin = false;
   /** Son kurulumun ağları ve küpleri (küpü kalmayan ağda null). @type {Map<any, any>} */
   let kupler = new Map();
+  /** Son kurulumdaki ağ -> geometri eşlemesi (bölge boyama gibi geometri değişimlerini algılar). @type {Map<any, any>} */
+  let geometriler = new Map();
   /** Son kurulumun küp kenarı (m) ve küp sayısı. */
   let ozet = { boyut: 0, sayi: 0 };
   /** Kurulum belirteci: sonradan biten eski hesap sonucunu yazmasın. */
@@ -123,9 +125,9 @@ export function vokselPaneliKur(g) {
       }
       ag.layers.set(GIZLI_KATMAN);
     }
-    // Görünen yapılar değiştiyse (gizleme, sahne, ayrıntılı model) küpler yeniden kurulur.
+    // Görünen yapılar veya ağ geometrileri değiştiyse (gizleme, sahne, bölge boyama, ayrıntılı model) küpler yeniden kurulur.
     const simdi = cizilenler();
-    if (simdi.length !== kupler.size || simdi.some((ag) => !kupler.has(ag))) {
+    if (simdi.length !== kupler.size || simdi.some((ag) => !kupler.has(ag) || geometriler.get(ag) !== ag.geometry)) {
       clearTimeout(sayac);
       sayac = setTimeout(kur, BEKLEME);
     }
@@ -139,6 +141,8 @@ export function vokselPaneliKur(g) {
     const aglar = cizilenler();
     /** @type {Map<any, any>} */
     const yeni = new Map(aglar.map((ag) => [ag, null]));
+    /** @type {Map<any, any>} */
+    const yeniGeometriler = new Map(aglar.map((ag) => [ag, ag.geometry]));
     let toplam = 0;
     let boyut = 0;
     if (aglar.length) {
@@ -206,6 +210,7 @@ export function vokselPaneliKur(g) {
     }
     birakKupler(kupler);
     kupler = yeni;
+    geometriler = yeniGeometriler;
     for (const [ag, kup] of kupler) {
       if (kup) ag.add(kup);
       isinKuplere(ag, kup);
@@ -233,6 +238,7 @@ export function vokselPaneliKur(g) {
     gorunum.uygulamaSonrasi.delete(esitle);
     birakKupler(kupler);
     kupler = new Map();
+    geometriler = new Map();
     ozet = { boyut: 0, sayi: 0 };
     for (const o of gorunum.ortuler) o.visible = true;
     gorunum.uygula(); // ağlar kendi katmanlarına döner

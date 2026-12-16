@@ -103,7 +103,7 @@ function hedefOnbellek(goreli, gezinmeMi) {
 
 /** @param {Response | undefined} yanit */
 function saklanabilir(yanit) {
-  return Boolean(yanit && yanit.ok && yanit.status === 200 && yanit.type === 'basic');
+  return Boolean(yanit && yanit.ok && yanit.status === 200 && yanit.type === 'basic' && !yanit.redirected);
 }
 
 /** @param {string} anahtar @param {string} onbellekAdi @param {Response} yanit */
@@ -126,7 +126,7 @@ async function agOnceYanitla(istek, bilgi, onbellekAdi, gezinmeMi) {
     const kasa = await caches.open(onbellekAdi);
     const kayit = await kasa.match(bilgi.anahtar);
     if (kayit) return kayit;
-    if (gezinmeMi) {
+    if (gezinmeMi && (!bilgi.goreli.includes('.') || bilgi.goreli.endsWith('.html'))) {
       const anaSayfa = await kasa.match(new URL('index.html', sw.registration.scope).href);
       if (anaSayfa) return anaSayfa;
     }
@@ -149,15 +149,17 @@ sw.addEventListener('install', (/** @type {any} */ olay) => {
     (async () => {
       const kasa = await caches.open(CEKIRDEK_ONBELLEK);
       const kapsam = sw.registration.scope;
-      for (const goreli of ACILIS_DOSYALARI) {
-        const tamAdres = new URL(goreli, kapsam).href;
-        try {
-          const yanit = await fetch(tamAdres);
-          if (saklanabilir(yanit)) await kasa.put(tamAdres, yanit);
-        } catch {
-          // Tek bir açılış dosyasının anlık hatası diğerlerinin saklanmasını engellemesin.
-        }
-      }
+      await Promise.all(
+        ACILIS_DOSYALARI.map(async (goreli) => {
+          const tamAdres = new URL(goreli, kapsam).href;
+          try {
+            const yanit = await fetch(tamAdres);
+            if (saklanabilir(yanit)) await kasa.put(tamAdres, yanit);
+          } catch {
+            // Tek bir açılış dosyasının anlık hatası diğerlerinin saklanmasını engellemesin.
+          }
+        }),
+      );
       await sw.skipWaiting();
     })(),
   );

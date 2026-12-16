@@ -258,7 +258,7 @@ export function kaynaklarSayfasi(dil, t) {
     el('p', {}, m.model3),
     atif(ATIF_BRAINDER),
     el('p', { sinif: 'soluk kucuk' }, m.modelNot2),
-    el('p', {}, m.modelNc[0], kod(m.modelNc[1]), m.modelNc[2], kod(m.modelNc[3]), m.modelNc[4]),
+    el('p', {}, m.modelNc[0], kod(m.modelNc[1]), m.modelNc[2]),
     atif(ATIF_BOBREK),
     el('p', {}, m.modelLisans[0], kod(m.modelLisans[1]), m.modelLisans[2], bag(ADRES_CC_BY_SA, 'CC BY-SA 4.0'), m.modelLisans[3], bag(ADRES_Z_ANATOMY), '.'),
     el('p', {}, m.modelCizim),

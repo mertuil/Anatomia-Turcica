@@ -376,23 +376,25 @@ function atlasBolumleri(g, atlas) {
   const { t } = g;
   /** @type {HTMLElement[]} */
   const ogeler = [];
+  let yaziVar = false;
   if (!atlas.dogrulandi) ogeler.push(el('p', { sinif: 'rozet rozetTaslak tekSatir' }, t('kart.taslak')));
   const bolumler = [...(atlas.kisaca ? [{ tur: 'kisaca', ...atlas.kisaca }] : []), ...atlas.bolumler, ...(atlas.ekler ?? [])];
   for (const b of bolumler) {
     const kendi = (/** @type {Record<string, any>} */ (b)[g.arayuzDili] ?? '').trim();
-    const metin = kendi || (b.tr ?? '').trim();
+    const metin = kendi || (g.arayuzDili === 'en' ? '' : (b.tr ?? '').trim());
     if (!metin) continue;
+    yaziVar = true;
     const dil = kendi ? null : 'tr';
-    ogeler.push(el('section', { sinif: 'kartBolum' }, el('h3', {}, t(`bolum.${b.tur}`)), ...metin.split(/\n{2,}/).map((/** @type {string} */ p) => el('p', dil ? { lang: dil } : {}, p))));
+    ogeler.push(el('section', { sinif: 'kartBolum' }, el('h3', {}, t(bolumAnahtari(b.tur, g.yapi.tur))), ...metin.split(/\n{2,}/).map((/** @type {string} */ p) => el('p', dil ? { lang: dil } : {}, p))));
   }
-  if (atlas.kaynak?.length) {
+  if ((yaziVar || g.taslak) && atlas.kaynak?.length) {
     const liste = el('ul', {});
     for (const k of atlas.kaynak) liste.append(el('li', {}, k.sayfa ? `${k.eser}, ${t('kart.sayfa')} ${k.sayfa}` : k.eser));
     // Kitap sayfaları kartın dayandığı kaynak değil, cümlelerin karşılaştırıldığı yerlerdir: atlas
     // kartlarının çoğunda cümlelerin yarısından azı o sayfalarda bulundu (238. karar).
     ogeler.push(el('section', { sinif: 'kartKaynak' }, el('h3', {}, t('kart.karsilastirilan')), liste));
   }
-  ogeler.push(el('p', { sinif: 'soluk kucuk kartAtif' }, t('kart.atlasAtif')));
+  if (yaziVar || g.taslak) ogeler.push(el('p', { sinif: 'soluk kucuk kartAtif' }, t('kart.atlasAtif')));
   if (g.taslak && atlas.not) ogeler.push(el('section', { sinif: 'kartNot' }, el('h3', {}, t('kart.not')), el('p', {}, atlas.not)));
   return ogeler;
 }
@@ -441,15 +443,17 @@ function kaynakBolumu(g, kaynaklar, baslik = 'h3') {
  * kartı onaylı değilse (yalnız taslak görünümünde görünür) taslak rozeti taşır.
  * @param {KartGirdisi} g
  * @param {Yapi} grup
- * @returns {HTMLElement}
+ * @returns {HTMLElement | null}
  */
 function ortakBolumu(g, grup) {
   const { t } = g;
   const kart = /** @type {Kart} */ (grup.kart);
+  const bolumler = metinBolumleri(g, kart, grup.tur, 'h4');
+  if (!bolumler.length && !(g.taslak && !kart.dogrulandi)) return null;
   const kutu = el('section', { sinif: 'kartOrtak' }, el('h3', {}, t('kart.ortak')), el('p', { sinif: 'kartOrtakKayit' }, `${t('kart.ortakKayit')} `, yapiBagi(grup, g)));
   if (!kart.dogrulandi) kutu.append(el('p', { sinif: 'rozet rozetTaslak tekSatir' }, t('kart.taslak')));
-  kutu.append(...metinBolumleri(g, kart, grup.tur, 'h4'));
-  if (kart.kaynak?.length) kutu.append(kaynakBolumu(g, kart.kaynak, 'h4'));
+  kutu.append(...bolumler);
+  if (bolumler.length && kart.kaynak?.length) kutu.append(kaynakBolumu(g, kart.kaynak, 'h4'));
   return kutu;
 }
 
@@ -601,23 +605,28 @@ export function kartOlustur(g) {
   const yapisma = yapismaBolumu(g);
   if (yapisma) govde.append(yapisma);
 
+  const metinOgeleri = kart ? metinBolumleri(g, kart, yapi.tur) : [];
   if (kart) {
     taslakRozeti();
     if (yapi.id === 'meninges') {
       const tablo = meninksTablosu(g);
       if (tablo) govde.append(tablo);
     }
-    govde.append(...metinBolumleri(g, kart, yapi.tur));
+    govde.append(...metinOgeleri);
   }
   const atlas = g.atlasKart ?? null;
-  if (atlas) govde.append(...atlasBolumleri(g, atlas));
-  if (kartDurumu === 'hazir' && !kart && !atlas && !grup) govde.append(el('p', { sinif: 'soluk kucuk' }, t('kart.metinYok')));
+  const atlasOgeleri = atlas ? atlasBolumleri(g, atlas) : [];
+  if (atlasOgeleri.length) govde.append(...atlasOgeleri);
+  const ortak = kart ? ortakKartYapisi(yapi, g.kimlikten, g.taslak) : null;
+  const ortakOge = ortak ? ortakBolumu(g, ortak) : null;
+  if (kartDurumu === 'hazir' && !kart?.kas && !(yapi.id === 'meninges' && kart) && !metinOgeleri.length && !atlasOgeleri.length && !ortakOge) {
+    govde.append(el('p', { sinif: 'soluk kucuk' }, t('kart.metinYok')));
+  }
 
   const kaynaklar = kart?.kaynak ?? [];
-  if (kaynaklar.length) govde.append(kaynakBolumu(g, kaynaklar));
+  if (kaynaklar.length && (metinOgeleri.length > 0 || Boolean(kart?.kas) || (yapi.id === 'meninges' && kart))) govde.append(kaynakBolumu(g, kaynaklar));
   // Türün ortak metni kemiğin kendi metninden ve kaynaklarından sonra gelir (347. karar).
-  const ortak = kart ? ortakKartYapisi(yapi, g.kimlikten, g.taslak) : null;
-  if (ortak) govde.append(ortakBolumu(g, ortak));
+  if (ortakOge) govde.append(ortakOge);
 
   if (g.taslak && yapi.not) {
     govde.append(el('section', { sinif: 'kartNot' }, el('h3', {}, t('kart.not')), el('p', {}, yapi.not)));

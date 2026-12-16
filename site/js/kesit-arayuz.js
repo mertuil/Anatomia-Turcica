@@ -260,6 +260,21 @@ export function kesitPaneliKur(g) {
     /** Düzlemi 1 cm kaydırır (ok tuşları). @param {number} yon 1 ya da -1 */
     adim: adimAt,
     acik: () => !kap.hidden,
+    /** Kesit sınırlarını sahnedeki güncel yapılara göre yeniler. */
+    sinirlariYenile() {
+      if (!kesit) return;
+      const kutu = gorunenKutu();
+      if (!kutu) return;
+      const aralik = seviyeAraligi(kesit.tur, kutu);
+      const taban = kutu.min[DUZLEMLER[kesit.tur].eksen];
+      kesit.aralik = aralik;
+      kesit.taban = taban;
+      if (kesit.seviye < aralik.en || kesit.seviye > aralik.enCok) {
+        kesit.seviye = Math.min(aralik.enCok, Math.max(aralik.en, ortaSeviye(aralik)));
+      }
+      uygula();
+      ciz();
+    },
     /** Kesit konmuş mu. */
     etkin: () => kesit !== null,
     /** Kesiti kaldırır (gezinti dışına çıkılınca). */

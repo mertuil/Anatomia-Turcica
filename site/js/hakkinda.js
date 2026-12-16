@@ -13,8 +13,8 @@ const METIN = {
     ekranBaslik: 'Ekranlar',
     ekranlar: [
       ['Keşfet', 'Sistemleri açıp kapatın, yapıları seçip kartlarını okuyun, kesit alın.'],
-      ['Görüntüleme', 'BT ve MR kesitlerinde yapıları tanıyın.'],
-      ['Quiz', 'Bölüm bölüm ilerleyen sorularla kendinizi sınayın.'],
+      ['Görüntüleme', 'BT, MR ve kadavra kesitlerinde (füzyon ve 3B voksel dahil) yapıları tanıyın.'],
+      ['Quiz', 'Bölüm bölüm ilerleyen dersler ve 5 şıklı sınavlarla kendinizi sınayın.'],
       ['Çizimler', 'Modelden hazırlanan 2B çizimlerde adları öğrenin, sonra kendinizi deneyin.'],
     ],
     terimBaslik: 'Terimler ve içerik',
@@ -40,8 +40,8 @@ const METIN = {
     ekranBaslik: 'Screens',
     ekranlar: [
       ['Explore', 'Turn systems on and off, select structures and read their cards, cut sections.'],
-      ['Imaging', 'Identify structures on CT and MRI slices.'],
-      ['Quiz', 'Test yourself with questions that progress section by section.'],
+      ['Imaging', 'Identify structures on CT, MRI and cadaver cryosections (including fusion and 3D voxels).'],
+      ['Quiz', 'Test yourself with section-by-section lessons and 5-option exams.'],
       ['Plates', 'Learn the names on 2D plates drawn from the model, then test yourself.'],
     ],
     terimBaslik: 'Terms and content',
@@ -89,7 +89,7 @@ export function hakkindaSayfasi(dil, t, k) {
     k.kurulu
       ? el('p', {}, m.kurKurulu)
       : el('div', { sinif: 'hakkindaKur' },
-        el('img', { src: 'gorsel/simge-192.png', alt: '', width: '56', height: '56' }),
+        el('img', { src: 'gorsel/simge.svg', alt: '', width: '56', height: '56' }),
         el('div', {},
           el('p', {}, m.kur),
           k.kurulabilir
