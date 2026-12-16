@@ -804,7 +804,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Arcus zygomaticus'tan angulus mandibulae'ye aşağı-geriye oblik uzanan, masseterin en büyük ve en yüzeyel bölümüdür; mandibulayı güçlü biçimde kapatır. N. massetericus ile innerve edilir; bruksizmde hipertrofi köşeli alt yüz görünümü verebilir."
+    "tr": "Arcus zygomaticus'tan angulus mandibulae'ye aşağı-geriye oblik uzanan, masseterin en büyük ve en yüzeyel bölümüdür; mandibulayı güçlü biçimde eleve ederek ağzı kapatır. N. massetericus ile innerve edilir; diş sıkma alışkanlığıyla ilişkili hipertrofisinde angulus mandibulae belirginleşebilir."
    },
    "bolumler": [
     {
@@ -813,11 +813,11 @@
     },
     {
      "tur": "origo",
-     "tr": "Kalın bir aponevrozla maxilla'nın processus zygomaticus'u ve arcus zygomaticus alt kenarının ön üçte ikisinden başlar."
+     "tr": "Kalın bir aponevrozla os zygomaticum'un maksiller çıkıntısı ve arcus zygomaticus alt kenarının ön üçte ikisinden başlar."
     },
     {
      "tur": "insersiyo",
-     "tr": "Angulus mandibulae ve ramus mandibulae dış yüzünün alt yarısı (tuberositas masseterica)."
+     "tr": "Angulus mandibulae ve ramus mandibulae dış yüzünün alt arka yarısı."
     },
     {
      "tur": "innervasyon",
@@ -833,18 +833,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Diş sıkarken kolayca palpe edilir; TME ve miyofasiyal ağrı muayenesinde tetik noktaları aranır. Bruksizm ve diş sıkma ile ilişkili hipertrofi alt yüze köşeli görünüm verebilir. Botulinum toksini uygulamasında kasın ön kenarının önüne yayılım M. risorius ve M. zygomaticus major'u etkileyerek gülüş asimetrisine yol açabilir."
+     "tr": "Diş sıkarken kolayca palpe edilir. Tek veya iki taraflı hipertrofisi diş sıkma alışkanlığıyla ilişkili olabilir ve angulus mandibulae'de belirginleşmeye eşlik edebilir. Hipertrofi tedavisinde motor son plak işlevini engelleyerek kas atrofisi sağlayan botulinum toksini enjeksiyonları veya cerrahi küçültme uygulanabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "683, 731, 735"
+     "sayfa": "599, 683, 731, 735–736"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1021"
+     "sayfa": "948, 956, 1008, 1016, 1021"
     }
    ]
   },
@@ -862,20 +862,20 @@
     ]
    },
    "kisaca": {
-    "tr": "Arcus zygomaticus'un medial yüzünden ramus mandibulae üst yarısına inen, dikeye yakın lifli küçük kas bölümüdür; mandibulayı eleve eder. N. massetericus ile innerve edilir; alt üçüncü molar enfeksiyonu derinindeki submasseterik aralığa yayılabilir."
+    "tr": "Arcus zygomaticus'un medial yüzünden ramus mandibulae'nin üst kısmına inen, dikeye yakın lifli küçük kas bölümüdür; mandibulayı eleve eder. N. massetericus ile innerve edilir; alt üçüncü molar enfeksiyonu derinindeki submasseterik aralığa yayılabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Yüzeyel kısmın derininde ve arkasında kalan, daha küçük ve kalın kısımdır; lifleri dikeye yakın seyreder. Arka-üst bölümü TME kapsülünün lateraline komşudur; kas ile ramus arasında submasseterik (masseterik) aralık bulunur."
+     "tr": "Yüzeyel kısmın derininde ve arkasında yer alan daha küçük kas bölümüdür; lifleri dikey seyreder. Arka-üst bölümü yüzeyel tabakalarla örtülmez ve temporomandibular eklemin (TME) hemen önünde yer alır; kas ile ramus mandibulae arasında submasseterik aralık bulunur."
     },
     {
      "tur": "origo",
-     "tr": "Arcus zygomaticus alt kenarının arka üçte biri ve arkın tüm iç (medial) yüzü."
+     "tr": "Arcus zygomaticus'un derin (iç) yüzü."
     },
     {
      "tur": "insersiyo",
-     "tr": "Ramus mandibulae dış yüzünün üst yarısı ve processus coronoideus'un lateral yüzü."
+     "tr": "Ramus mandibulae dış yüzünün üst kısmı ve processus coronoideus."
     },
     {
      "tur": "innervasyon",
@@ -887,22 +887,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "Mandibulayı eleve eder; dikeye yakın ve arkaya yönelen lifleriyle retrüzyona ve ağız kapanırken kondilin stabilizasyonuna katkı yaptığı kabul edilir."
+     "tr": "Mandibulayı eleve eder; çiğnemede dişlerin kapanmasını sağlar ve yan hareketler ile protrüzyon-retrüzyonda ikincil rol oynar."
     },
     {
      "tur": "klinik",
-     "tr": "Alt üçüncü molar kaynaklı (özellikle perikoronitis) enfeksiyon masseter ile ramus arasındaki submasseterik aralığa yayılabilir; angulus bölgesinde şişlik ve dış şişliğe oranla belirgin trismus tipiktir. Kas spazmı ve miyozit de ağız açıklığını kısıtlar."
+     "tr": "Alt üçüncü molar kaynaklı (özellikle perikoronitis) enfeksiyon masseter ile ramus arasındaki submasseterik aralığa yayılabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "683, 731"
+     "sayfa": "683, 716, 725, 728–729, 731, 735–737"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "948"
+     "sayfa": "948, 1013–1017"
     }
    ]
   },
@@ -920,7 +920,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Fossa temporalis'i dolduran, arcus zygomaticus'un derininden processus coronoideus'a inen yelpaze biçimli çiğneme kasıdır; ön lifleri mandibulayı kapatır, arka lifleri retrüzyon yapar. Nn. temporales profundi ile innerve edilir; bruksizmde ağrı şakağa ve üst dişlere yansıyabilir."
+    "tr": "Fossa temporalis'i dolduran, arcus zygomaticus'un derininden processus coronoideus'a inen yelpaze biçimli çiğneme kasıdır; ön lifleri mandibulayı eleve eder, arka lifleri retrüzyon yapar. Nn. temporales profundi ile innerve edilir."
    },
    "bolumler": [
     {
@@ -953,18 +953,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "TME bozukluklarında ve bruksizmde ağrı şakak bölgesine, üst dişlere de yansıyabilir. İANB'de iğne, ramus ön kenarına tutunan temporal tendonun medialinden ve raphe pterygomandibularis'in lateralinden ilerletilir. Processus coronoideus hiperplazisi ağız açıklığını kısıtlayabilir."
+     "tr": "N. alveolaris inferior bloğunda iğne, ramus mandibulae ön kenarına tutunan M. temporalis tendonunun medialinden ve raphe pterygomandibularis'in lateralinden ilerletilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "665, 731–732"
+     "sayfa": "606, 665, 680, 684, 691, 720, 729, 731–732, 734–736, 793"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1009"
+     "sayfa": "1009–1010, 1013–1014, 1016–1017, 1021, 1055"
     }
    ]
   },
@@ -983,12 +983,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Ramus mandibulae'nin iç yüzünde masseter'in medial karşılığı olan çiğneme kasıdır; mandibulayı eleve eder, protrüzyon ve öğütmeye katılır. Kas ile ramus arasındaki pterigomandibular aralık İANB'nin hedefidir; kasa iğne girmesi trismus yapabilir."
+    "tr": "Ramus mandibulae'nin iç yüzünde masseter'in medial karşılığı olan çiğneme kasıdır; mandibulayı eleve eder, protrüzyon ve öğütmeye katılır. Kas ile ramus arasındaki pterigomandibular aralık N. alveolaris inferior bloğunun hedefidir; kasa iğne girmesi trismus yapabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Ramus mandibulae'nin iç yüzünde, masseter'in medial karşılığıdır; iki kas angulus mandibulae'yi saran pterygomasseterik askıyı oluşturur. Kas ile ramus arasındaki pterigomandibular aralıkta N. alveolaris inferior, A. ve V. alveolaris inferior ve N. lingualis bulunur."
+     "tr": "Ramus mandibulae'nin iç yüzünde, masseter'in medial karşılığıdır; iki kas angulus mandibulae'yi saran pterigomasseterik askıyı oluşturur. Kas ile ramus arasındaki pterigomandibular aralıkta N. alveolaris inferior, A. ve V. alveolaris inferior ve N. lingualis bulunur."
     },
     {
      "tur": "origo",
@@ -996,7 +996,7 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "Ramus mandibulae iç yüzünün arka-alt kısmı ve angulus mandibulae (tuberositas pterygoidea); yukarıda foramen mandibulae hizasına kadar."
+     "tr": "Ramus mandibulae iç yüzünün arka-alt kısmı ve angulus mandibulae; yukarıda foramen alveolare inferius hizasına kadar."
     },
     {
      "tur": "innervasyon",
@@ -1012,18 +1012,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "İANB'de anestezik bu kas ile ramus arasındaki pterigomandibular aralığa bırakılır; iğnenin kas içine girmesi sonrası trismus ve ağrı gelişebilir. Pterigomandibular aralık enfeksiyonunda (sıklıkla alt üçüncü molar kaynaklı) belirgin trismus ve yutkunma ağrısı görülür."
+     "tr": "N. alveolaris inferior bloğunda anestezik bu kas ile ramus arasındaki pterigomandibular aralığa bırakılır; iğnenin kas içine girmesi sonrası trismus ve ağrı gelişebilir. Pterigomandibular aralık enfeksiyonunda (sıklıkla alt üçüncü molar kaynaklı) belirgin trismus görülür; enfeksiyon parafaringeal aralığa yayılırsa yutma güçlüğü de gelişebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "674, 733, 736"
+     "sayfa": "674, 691, 716, 721, 724–725, 729, 732–733, 736–737, 771"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1016"
+     "sayfa": "1013–1014, 1016, 1020, 1031"
     }
    ]
   },
@@ -1042,39 +1042,43 @@
     ]
    },
    "kisaca": {
-    "tr": "Fossa infratemporalis'te, ala major'un facies infratemporalis'inden fovea pterygoidea'ya, kısmen TME kapsülü ve diske uzanan küçük baştır. N. pterygoideus lateralis ile innerve edilir; ağız kapamada kondil ve diski stabilize ettiği kabul edilir, disk deplasmanıyla ilişkisi tartışmalıdır."
+    "tr": "M. pterygoideus lateralis'in fossa infratemporalis'te ala major'un facies infratemporalis'inden fovea pterygoidea'ya, kısmen de TME kapsülü ve diske uzanan üst başıdır. N. pterygoideus lateralis ile innerve edilir; ağız kapamada kondil ve diski stabilize ettiği kabul edilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Fossa infratemporalis'in üst bölümünde, alt başın üzerinde yataya yakın seyreden küçük baştır. N. buccalis iki başın arasından çıkar."
+     "tr": "Fossa infratemporalis'in üst bölümünde, alt başın üzerinde yataya yakın seyreden üst başıdır. N. buccalis iki başın arasından geçer."
     },
     {
      "tur": "origo",
-     "tr": "Ala major ossis sphenoidalis'in facies infratemporalis'i ve crista infratemporalis."
+     "tr": "Ala major ossis sphenoidei'nin facies infratemporalis'i ve crista infratemporalis'i."
     },
     {
      "tur": "insersiyo",
-     "tr": "Liflerin çoğu collum mandibulae'deki fovea pterygoidea'ya, bir kısmı TME kapsülü ve discus articularis'in ön-medial kenarına tutunur; diske bağlanan lif oranı bireyler arasında değişkendir ve tartışmalıdır."
+     "tr": "Liflerin çoğu collum mandibulae'deki fovea pterygoidea'ya, bir kısmı TME kapsülü ve discus articularis'in ön-medial kenarına tutunur."
     },
     {
      "tur": "innervasyon",
-     "tr": "N. pterygoideus lateralis (N. mandibularis ön bölümü; sıklıkla N. buccalis ile birlikte)."
+     "tr": "N. pterygoideus lateralis (N. mandibularis'in ön bölümünden doğrudan ya da N. buccalis'ten ayrılan dal aracılığıyla)."
     },
     {
      "tur": "gorev",
-     "tr": "Yaygın kabul gören görüşe göre ağız kapama ve diş sıkma (güç fazı) sırasında aktiftir; kondil ve diski tuberculum articulare'ye karşı stabilize eder. Ağız açmadaki rolü alt başa göre sınırlıdır."
+     "tr": "Ağız kapama, ısırma ve diş sıkma sırasında aktiftir; mandibula kondilini os temporale'nin eklem çıkıntısına karşı stabilize eder ve mandibula geri çekilirken eklem diskini önde tutar. Ağız açma sırasında ise alt baş kasılırken üst baş gevşer."
     },
     {
      "tur": "klinik",
-     "tr": "Diskle ilişkisi nedeniyle anterior disk deplasmanı ve eklem sesleri (klik) patogenezinde rolü ileri sürülmüştür, ancak bu görüş tartışmalıdır. Lateral pterigoid kas ağız içinden güvenilir biçimde palpe edilemez; değerlendirmede fonksiyonel manipülasyon testleri kullanılır."
+     "tr": "Temporomandibular eklem disfonksiyonu sendromunda M. pterygoideus lateralis spazmı, maxilla tüberozitesinin arkasında ağız içi yanak oluğunun üst kısmına yapılan palpasyonda hassasiyete (pterigoid belirtisi) yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "609, 720, 733"
+     "sayfa": "609, 719–720, 726–727, 732–733, 736"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1009, 1014, 1016"
     }
    ]
   },
@@ -1093,12 +1097,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Fossa infratemporalis'te lamina lateralis processus pterygoidei'nin dış yüzünden fovea pterygoidea'ya uzanan, iki baştan büyük olanıdır. Kondili öne çekerek protrüzyon ve ağız açmayı sağlar; kondil boynu kırığında parçayı tipik olarak öne-mediale deplase eder."
+    "tr": "Fossa infratemporalis'te lamina lateralis processus pterygoidei'nin dış yüzünden fovea pterygoidea'ya uzanır. Kondili öne çekerek protrüzyon ve ağız açmayı sağlar; kondil boynu kırığında parçayı tipik olarak öne-mediale deplase eder."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Fossa infratemporalis'te üst başın altında yer alan büyük baştır. A. maxillaris çoğunlukla bu başın yüzeyinden, bazı bireylerde derininden geçer (toplumlar arası farklılık vardır); N. lingualis ve N. alveolaris inferior alt kenarının altından çıkar. Çevresini plexus pterygoideus sarar."
+     "tr": "Fossa infratemporalis'te üst başın altında yer alan baştır. A. maxillaris çoğunlukla bu başın yüzeyinden, bazı bireylerde derininden geçer; N. lingualis ve N. alveolaris inferior alt kenarının altından çıkar. Çevresini plexus pterygoideus sarar."
     },
     {
      "tur": "origo",
@@ -1118,14 +1122,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kondil boynu kırıklarında kondil başı bu kasın çekişiyle tipik olarak öne-mediale deplase olur. Spazmında aynı taraf posterior dişler temastan çıkar ve orta hat karşı tarafa kayar (akut maloklüzyon). PSA bloğunda iğnenin fazla derin ilerletilmesi plexus pterygoideus kaynaklı hematoma yol açabilir."
+     "tr": "Kondil boynu kırıklarında kondil başı bu kasın çekişiyle tipik olarak öne-mediale deplase olur. Temporomandibüler eklem disfonksiyonunda kas spazmı, maxilla tüberozitesinin gerisindeki yanak sulkusunun üst kısmında palpasyonla hassasiyet (pterygoid belirtisi) oluşturabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "724"
+     "sayfa": "675, 719, 721, 724, 728–729, 732–733, 735–736, 793"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1009, 1013–1014, 1016–1018"
     }
    ]
   },
@@ -1176,15 +1184,15 @@
      "tr": "Submental lenf nodları ve submental aralık iki ön karın arasında yer alır; apeksi M. mentalis tutunmasının altında kalan alt kesici dişlerin enfeksiyonu submental aralığa yayılabilir. Submandibular, sublingual ve submental aralıkların iki taraflı selüliti (Ludwig anjini) hava yolunu tehdit eden bir acildir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "306, 630, 635, 693, 712"
+     "sayfa": "306, 630–631, 634–635, 642, 693, 712, 716, 718, 722, 732, 736–737, 768–769"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1091"
+     "sayfa": "850, 861, 863–864, 866, 1014, 1016, 1091"
     }
    ]
   },
@@ -1203,7 +1211,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Incisura mastoidea'dan ara tendonla os hyoideum'a uzanan hyoid üstü kastır; hyoidi geri-yukarı çeker ve ağız açmaya yardım eder. N. facialis'in R. digastricus'u ile innerve edilir; parotidektomide N. facialis gövdesini bulmada yer işaretidir."
+    "tr": "Incisura mastoidea'dan ara tendonla os hyoideum'a uzanan hyoid üstü kastır; hyoidi yukarı kaldırır ve ağız açmaya yardım eder. N. facialis'in R. digastricus'u ile innerve edilir; parotidektomide N. facialis gövdesini bulmada yer işaretidir."
    },
    "bolumler": [
     {
@@ -1216,7 +1224,7 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "Ara tendon aracılığıyla os hyoideum gövdesi ile cornu majus birleşim yeri."
+     "tr": "Ara tendon ve fibröz askı aracılığıyla os hyoideum'un gövdesi ve cornu majus'u."
     },
     {
      "tur": "innervasyon",
@@ -1228,18 +1236,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "Yutma ve konuşmada hyoidi geri-yukarı çeker; ön karınla birlikte ağız açmaya yardım eder."
+     "tr": "Yutma ve konuşmada hyoidi yukarı kaldırır ve sabitler; ön karınla birlikte ağız açmaya yardım eder."
     },
     {
      "tur": "klinik",
-     "tr": "Parotidektomide arka karnın mastoide tutunduğu bölgedeki üst kenarı, N. facialis gövdesini bulmada kullanılan yer işaretlerinden biridir. N. hypoglossus arka karnın alt kenarının hemen altından öne seyrettiğinden submandibular bölge cerrahisinde korunmalıdır."
+     "tr": "Parotidektomide arka karın, N. facialis gövdesini bulmada kullanılan yer işaretlerinden biridir. N. hypoglossus arka karnın derininden ve altından öne doğru seyrederek submandibular üçgene girdiğinden boyun diseksiyonlarında korunmalıdır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "642"
+     "sayfa": "308, 599, 610, 630, 634–636, 641–642, 647, 654–655, 687–688, 732"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "863–864, 867, 956, 1014, 1019, 1091–1092"
     }
    ]
   },
@@ -1257,16 +1269,16 @@
     ]
    },
    "kisaca": {
-    "tr": "Ön ve arka karnı birleştiren, os hyoideum'a fibröz bir halkayla tutturulmuş yuvarlak tendondur; kayan bir makara gibi çalışır. Trigonum submandibulare'nin alt köşesini ve Pirogoff üçgeninin alt sınırını oluşturur; submandibular bez sıklıkla üzerine taşar."
+    "tr": "Ön ve arka karnı birleştiren ve os hyoideum'a tutunan fibröz bir halka içinden geçen ara tendondur; halka makara görevi görerek tendonun kaymasını sağlar. Trigonum submandibulare'nin alt köşesini oluşturur; submandibular bez sıklıkla üzerine taşar."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Ön ve arka karını birleştiren yuvarlak tendondur; os hyoideum gövdesi ile cornu majus birleşiminin üstünde yer alır ve çoğunlukla M. stylohyoideus'un insersiyonunu delerek geçer."
+     "tr": "Ön ve arka karnı birleştiren ara tendondur; os hyoideum gövdesi ile cornu majus birleşiminin üstünde yer alır ve çoğunlukla M. stylohyoideus'un insersiyonunu delerek geçer."
     },
     {
      "tur": "yapisi",
-     "tr": "Hyoide fibröz bir halka (askı) ile tutturulur; bu halka bazen sinoviyal kılıfla döşelidir. Böylece kayabilen bir makara gibi çalışır ve kasın çekiş yönü bu noktada açı yapar."
+     "tr": "Hyoide fibröz bir halka (askı) ile tutturulur; bu halka bazen sinoviyal kılıfla döşelidir. Bu halka bir makara görevi görür; tendon halka içinde öne-arkaya kayabilir ve kasın çekiş yönü bu noktada açı yapar."
     },
     {
      "tur": "innervasyon",
@@ -1278,14 +1290,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Trigonum submandibulare'nin alt köşesini oluşturur; submandibular bezin yüzeyel kısmı sıklıkla tendonun üzerine taşar. Pirogoff üçgeni ara tendon, N. hypoglossus ve M. mylohyoideus'un arka kenarı arasında kalır; tabanını oluşturan M. hyoglossus'un derininde A. lingualis bulunur."
+     "tr": "Trigonum submandibulare'nin alt köşesini oluşturur; submandibular bezin yüzeyel kısmı sıklıkla tendonun üzerine taşar. N. hypoglossus, M. hyoglossus yüzeyinde ilerlerken ara tendon ve M. mylohyoideus'un arka kenarının derininden geçer; A. lingualis ise M. hyoglossus ile ara tendonun derininde seyreder."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "635, 712"
+     "sayfa": "308, 630, 635, 641, 699, 711–712, 732"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "850, 861, 863–864, 1016"
     }
    ]
   },
@@ -1322,18 +1338,28 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "N. mylohyoideus (N. alveolaris inferior'un foramen mandibulae'ye girmeden önce verdiği dal)."
+     "tr": "N. mylohyoideus (N. alveolaris inferior'un foramen alveolare inferius'a girmeden önce verdiği dal)."
     },
     {
      "tur": "gorev",
-     "tr": "Yutmanın ilk fazında ağız döşemesini ve dili yükseltir, hyoidi öne-yukarı kaldırır; hyoid sabitken mandibulanın depresyonuna yardım eder."
+     "tr": "Yutmanın ilk fazında ağız döşemesini ve dili yükseltir, hyoidi yukarı kaldırır; hyoid sabitken mandibulanın depresyonuna yardım eder."
     },
     {
      "tur": "klinik",
-     "tr": "Apeksi linea mylohyoidea'nın üstünde kalan dişlerin (kesici, kanin, premolarlar; birinci molarda değişken) enfeksiyonu sublingual aralığa, altında kalan ikinci ve üçüncü molarlarınki submandibular aralığa yayılır. Kasın hareketi ve keskin linea mylohyoidea alt total protezin lingual kanat sınırını etkiler. İmplant cerrahisinde lingual kortikal perforasyon (önde fovea sublingualis, arkada fovea submandibularis düzeyinde) ağız döşemesinde ciddi kanamaya yol açabilir."
+     "tr": "Lingual yönde linea mylohyoidea'nın üstüne açılan diş apseleri sublingual aralığa, bu çizginin altında ve arkasında açılan ikinci ve üçüncü mandibular molar apseleri ise doğrudan submandibular aralığa yayılır. Dişsiz mandibulada molar dişler hizasında keskinleşen belirgin linea mylohyoidea, protezlerin bu çizgi üzerindeki ağız mukozasını zedelemeden oturabilmesi için cerrahi olarak düzeltilmeyi gerektirebilir. İmplant cerrahisinde lingual kortikal plağın delinmesi ön ağız döşemesinde kanamaya yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "629–631, 634, 691, 693–694, 699–700, 712–713, 716–718, 722, 724–725, 736, 740"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "860–864, 1014–1016, 1022, 1038–1039"
+    }
+   ]
   },
   {
    "id": "geniohyoideus",
@@ -1358,7 +1384,7 @@
     },
     {
      "tur": "origo",
-     "tr": "Spina mentalis inferior (alt genial tüberkül)."
+     "tr": "Spina mentalis inferior."
     },
     {
      "tur": "insersiyo",
@@ -1378,14 +1404,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Spina mentalis çevresindeki lingual foramenlerden A. sublingualis ve A. submentalis dalları girdiğinden anterior mandibulada implant planlaması kesitsel görüntülemeyle (KIBT) yapılmalıdır. İleri rezorbe mandibulada genial tüberküller kret düzeyine yaklaşarak alt total protez kenarını etkileyebilir."
+     "tr": "Spina mentalis çevresindeki lingual foramenlerden A. sublingualis ve A. submentalis dalları girerek mandibula simfizisinin beslenmesine katılır; bu açıklıklar ön mandibulada uygulanan dental implant cerrahisi ve genioplasti gibi osteotomilerde özellikle önem taşır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "629, 651, 693–694, 696, 698, 722, 724–725, 732, 768–769, 782"
+    },
+    {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "859, 867"
+     "sayfa": "846, 859, 863–864, 867, 1016, 1035"
     }
    ]
   },
@@ -1428,10 +1458,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Komşu Lig. stylohyoideum'un kalsifikasyonu veya processus styloideus'un uzaması (Eagle sendromu) boğaz ve kulak ağrısı, yutma güçlüğü ve yabancı cisim hissine yol açabilir; uzamış stiloid çoğu kez belirtisizdir ve panoramik radyografide tesadüfen görülür. Origosu foramen stylomastoideum'a yakın olduğundan bu bölgedeki cerrahide N. facialis gövdesi risk altındadır."
+     "tr": "Komşu Lig. stylohyoideum'un kalsifikasyonu ya da kemikleşmesi ile processus styloideus'un uzaması (Eagle sendromu), yutkunmada N. glossopharyngeus'un çıkıntıya temasıyla aynı taraf yutakta şiddetli ağrıya veya baş çevrilirken N. hypoglossus basısına yol açabilir. Origosu foramen stylomastoideum'a yakın olduğundan bu bölgedeki cerrahide N. facialis gövdesi risk altındadır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "306, 308, 599, 610, 630, 634–636, 687, 697, 768–769, 795"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "863–864, 926, 947, 956, 1091–1092, 1106"
+    }
+   ]
   },
   {
    "id": "lingua",
@@ -1505,12 +1545,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Spina mentalis superior'dan başlayıp yelpaze gibi dilin alt yüzüne ve os hyoideum'a yayılan en büyük dil dış kasıdır; dili öne çeker. N. hypoglossus ile innerve edilir; periferik lezyonunda dil lezyon tarafına sapar."
+    "tr": "Spina mentalis superior'dan başlayıp yelpaze gibi dilin alt yüzüne ve os hyoideum'a yayılan, dilin kitlesini oluşturan dış kastır; dili öne çeker. N. hypoglossus ile innerve edilir; periferik lezyonunda dil lezyon tarafına sapar."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Dilin en büyük dış kasıdır; orta hattın iki yanında sagittal düzlemde yelpaze biçiminde yayılır, iki taraf kası septum linguae ile ayrılır. Alt kenarı M. geniohyoideus'un üstündedir."
+     "tr": "Dilin kitlesini oluşturan dış kastır; orta hattın iki yanında sagittal düzlemde yelpaze biçiminde yayılır, iki taraf kası arkada septum linguae ile ayrılır. Alt kenarı M. geniohyoideus'un üstündedir."
     },
     {
      "tur": "origo",
@@ -1518,7 +1558,7 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "Alt lifler os hyoideum gövdesine, diğer lifler yelpaze gibi açılarak dilin alt yüzüne, kökten uca kadar tüm uzunluğu boyunca tutunur."
+     "tr": "Alt lifler os hyoideum gövdesine, ara lifler dilin arka bölümüne, üst lifler ise yelpaze gibi açılarak kökten uca kadar dilin alt yüzüne tutunur."
     },
     {
      "tur": "innervasyon",
@@ -1526,18 +1566,18 @@
     },
     {
      "tur": "beslenme",
-     "tr": "A. lingualis (A. sublingualis ve A. profunda linguae)."
+     "tr": "A. sublingualis (A. lingualis dalı) ve A. submentalis (A. facialis dalı)."
     },
     {
      "tur": "gorev",
-     "tr": "Arka lifleri dili öne çeker (dil çıkarma); iki taraflı kasılma dil sırtının ortasını çukurlaştırır, ön lifleri dil ucunu geri-aşağı çeker. Tek taraflı kasılmada dil karşı tarafa yönelir."
+     "tr": "Arka lifleri dili öne çeker (dil çıkarma); iki taraflı kasılma dil sırtının ortasını çukurlaştırır, en ön lifleri dışarı çıkarılmış dilin ucunu geri çeker. Tek taraflı kasılmada dil karşı tarafa yönelir."
     },
     {
      "tur": "klinik",
-     "tr": "Periferik N. hypoglossus lezyonunda dil dışarı çıkarılırken lezyon tarafına sapar. Uykuda kas tonusunun azalması dil kökünün geriye düşmesine ve obstrüktif uyku apnesine katkıda bulunur; mandibular ilerletme apareyleri tutunma yerini öne alarak hava yolunu genişletir. Bilinç kaybında uygulanan çene itme manevrası da bu ilişkiye dayanır."
+     "tr": "Periferik N. hypoglossus lezyonunda dil dışarı çıkarılırken lezyon tarafına sapar. Kas felci veya genel anestezi sırasındaki tam gevşeme, dilin geriye düşerek hava yolunu tıkamasına yol açabilir; bu nedenle anestezide hava yolu yerleştirilir ya da mandibula öne çekilir. Özellikle bebek ve çocuklarda resüsitasyonda uygulanan çene kaldırma ve çene itme manevraları da kasın Spina mentalis superior'a tutunmasından yararlanarak farinks tıkanıklığını giderir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
@@ -1545,7 +1585,7 @@
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1035, 1042, 1099"
+     "sayfa": "1035–1036, 1042, 1099"
     }
    ]
   },
@@ -1567,7 +1607,7 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Dilin yan-arka bölümünde dörtgen biçimli ince kastır ve ağız döşemesinin önemli bir yer işaretidir. Lateral yüzünde yukarıdan aşağıya N. lingualis (ganglion submandibulare ile), ductus submandibularis ve N. hypoglossus; medial (derin) yüzünde A. lingualis bulunur."
+     "tr": "Dilin yan-arka bölümünde dörtgen biçimli ince kastır. Lateral yüzünde yukarıdan aşağıya N. lingualis, ductus submandibularis ve N. hypoglossus yer alır; N. lingualis'e asılı olan ganglion submandibulare de bu yüzey üzerindedir. Medial (derin) yüzünde ise A. lingualis bulunur."
     },
     {
      "tur": "origo",
@@ -1575,7 +1615,7 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "Dilin yan kısmı; lifleri M. styloglossus ve dilin iç kaslarıyla karışır."
+     "tr": "Dilin yan kısmı; lifleri M. styloglossus ile karışır."
     },
     {
      "tur": "innervasyon",
@@ -1587,22 +1627,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "Dili aşağı çeker ve kenarlarını indirerek dil sırtını konveks yapar; dilin geri çekilmesine yardım eder."
+     "tr": "Dili aşağı çeker ve özellikle yan kenarlarını indirir; dilin geri çekilmesine yardım eder."
     },
     {
      "tur": "klinik",
-     "tr": "Submandibular bez, kanal taşı ve ranula cerrahisinde yer işaretidir: N. lingualis kas üzerinde ductus submandibularis'i önce lateralden, sonra altından dolanarak mediale geçer. A. lingualis kasın derininde seyreder; Pirogoff üçgeninde kas lifleri ayrılarak artere ulaşılabilir."
+     "tr": "Submandibular bezin çıkarılması veya ductus submandibularis'teki taşın alınması sırasında N. lingualis yaralanma riski taşır; sinir, kasın ön kenarında kanalın altından dolanarak lateralden mediale geçer. A. lingualis kasın derininde seyreder."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "641, 696–697"
+     "sayfa": "629–630, 641, 696–697, 699–700, 712–714"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1034–1035"
+     "sayfa": "866, 1034–1035, 1038, 1043, 1082, 1099"
     }
    ]
   },
@@ -1621,20 +1661,20 @@
     ]
    },
    "kisaca": {
-    "tr": "Ağız aralığını çevreleyen, dudakların ana kitlesini oluşturan sfinkter benzeri mimik kastır; N. facialis ile innerve edilir. Dudak basıncı ön dişlerin konumunu etkiler; total protezde dudak desteği ve yarık dudak onarımında kas halkası önemlidir."
+    "tr": "Ağız aralığını çevreleyen, dudakların ana kitlesini oluşturan sfinkter benzeri mimik kastır; N. facialis ile innerve edilir. Dudak basıncı ön dişlerin konumunu etkiler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Ağız aralığını çevreleyen ve dudakların ana kitlesini oluşturan sfinkter benzeri kastır; kırmızı dudak altındaki pars marginalis ve çevredeki pars labialis olarak iki bölümde tanımlanır."
+     "tr": "Ağız aralığını çevreleyen ve dudakların ana kitlesini oluşturan sfinkter benzeri kastır; kırmızı dudak altındaki pars marginalis ve çevredeki pars peripheralis olarak iki bölümde tanımlanır."
     },
     {
      "tur": "origo",
-     "tr": "Kemik tutunması sınırlıdır: liflerin önemli kısmı çevredeki kaslardan (özellikle M. buccinator) gelir; ayrıca maxilla ve mandibulanın kesici diş bölgesinden incisivus demetleri ve burun septumundan lifler katılır."
+     "tr": "Liflerin çoğu modiolus'tan başlar; ayrıca maxilla ve mandibula'nın mediali (kesici dişler hizasındaki incisivus demetleri) ile perioral derinin derin yüzünden lifler köken alır ve M. bucinator başta olmak üzere çevre kaslardan takviye lifler katılır."
     },
     {
      "tur": "insersiyo",
-     "tr": "Dudak derisi ve mukozası; lifler modiolus'ta toplanır ve orta hatta karşı taraf lifleriyle kesişir."
+     "tr": "Dudak derisi ve mukozası; lifler modiolus'ta toplanır, orta hatta karşı taraf lifleriyle kesişir; üst dudakta az sayıda lif ise burun kanadına ve septumuna tutunur."
     },
     {
      "tur": "innervasyon",
@@ -1650,18 +1690,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Dudak ve dil basınçları arasındaki denge ön dişlerin konumunu etkiler; ortodontide dudak yetersizliği ve aşırı dudak basıncı değerlendirilir. Total protezde ön dişlerin konumu dudak desteğini belirler. Dudak yarığı onarımında kas halkasının yeniden oluşturulması fonksiyon ve estetik için esastır."
+     "tr": "Dudakların konumu ve M. orbicularis oris'in tonusu kesici dişlerin eğimini ve dizilimini etkiler; dudak yetersizliğinde veya tonus kaybında üst kesiciler öne eğilebilirken, gergin ya da aşırı aktif dudak kaslarında geriye eğilebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "680–681"
+     "sayfa": "663, 680–683, 687, 691–692, 768"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "939, 956"
+     "sayfa": "35, 939–941, 948–949, 954, 956, 1022"
     }
    ]
   },
@@ -1681,7 +1721,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Yanağın derin kas tabakasıdır; maxilla ve mandibulanın molar hizasındaki alveol kemiğinden ve raphe pterygomandibularis'ten modiolus'a uzanır. N. facialis innerve eder; çiğnemede lokmayı dişler arasında tutar, ductus parotideus ve N. buccalis tarafından delinir."
+    "tr": "Yanağın derin kas tabakasıdır; maxilla ve mandibulanın molar hizasındaki alveol kemiğinden ve raphe pterygomandibularis'ten modiolus'a uzanır. N. facialis innerve eder; çiğnemede lokmayı dişler arasında tutar; ductus parotideus tarafından delinir."
    },
    "bolumler": [
     {
@@ -1698,7 +1738,7 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "N. facialis'in Rr. buccales dalları. N. buccalis (V3) kası deler ancak yalnızca duyusaldır; kasa motor lif vermez."
+     "tr": "N. facialis'in Rr. buccales dalları. N. buccalis (V3) kası çaprazlar; kasa motor lif vermez, yanak derisi ve mukozasının duyusunu taşır."
     },
     {
      "tur": "gorev",
@@ -1706,18 +1746,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Raphe pterygomandibularis (hamulus pterygoideus ile linea mylohyoidea'nın arka ucu arasında) ağız açıkken mukoza kıvrımı olarak görülür ve İANB'de iğne giriş noktasının medial sınırıdır; iğne bu kıvrımın lateralinden kası delerek pterigomandibular aralığa girer. Ductus parotideus masseter'in ön kenarında kası deler ve üst ikinci molar karşısında açılır. Üst molar apeksleri kas tutunmasının üstünde, alt molar apeksleri altında kalırsa enfeksiyon vestibül yerine bukkal aralığa yayılır."
+     "tr": "Raphe pterygomandibularis (hamulus pterygoideus ile linea mylohyoidea'nın arka ucu arasında) ağız açıkken mukoza kıvrımı olarak görülür ve N. alveolaris inferior bloğunda iğne giriş noktasının medial sınırıdır; iğne bu kıvrımın lateralinden pterigomandibular aralığa girer. Ductus parotideus masseter'in ön kenarında kası deler ve üst ikinci molar karşısında açılır. Üst molar apeksleri kas tutunmasının üstünde, alt molar apeksleri altında kalırsa enfeksiyon vestibül yerine bukkal aralığa yayılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "664–665, 680, 768"
+     "sayfa": "599, 664–665, 673, 680, 687, 690–691, 716–718, 736, 761, 768"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "940–941, 1008"
+     "sayfa": "939–941, 945, 948, 1008, 1014, 1020, 1022"
     }
    ]
   },
@@ -1735,12 +1775,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Mandibulanın fossa incisiva'sından çene derisine uzanan, orta hattın iki yanındaki küçük konik mimik kasıdır; çene derisini kaldırıp alt dudağı öne iter. R. marginalis mandibularis ile innerve edilir; yüksek tutunması alt protez stabilitesini bozabilir."
+    "tr": "Mandibulanın fossa incisiva'sından çene derisine uzanan, orta hattın iki yanındaki küçük konik mimik kasıdır; çene derisini kaldırıp alt dudağı öne iter. R. marginalis mandibularis ile innerve edilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Alt dudağın altında, orta hattın iki yanında, M. depressor labii inferioris'in derininde yer alan küçük konik kastır."
+     "tr": "Alt dudağın altında, orta hatta alt dudak frenulumunun iki yanında yer alan küçük konik kastır."
     },
     {
      "tur": "origo",
@@ -1764,14 +1804,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Yüksek tutunması alt ön vestibülü sığlaştırarak alt total protezin stabilitesini bozabilir; vestibüloplasti ve protez kenar planlamasında dikkate alınır. Dudak yetersizliğinde ağız kapatılırken aşırı kasılması çenede kırışık görünüm oluşturur. Simfiz greft alımı ve genioplasti gibi girişimlerde kas yeniden tutturulmazsa çene yumuşak dokusunda sarkma (ptoz) gelişebilir."
+     "tr": "Alt kesici dişlerin kök uçlarından gelişen apseler, ince labial kemiği delip genellikle M. mentalis'in tutunma yerinin üzerinde, labial olukta şişlik oluşturur; apse kasın altında açılırsa çene altında belirir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "680"
+     "sayfa": "680, 684, 692, 718"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "938–940, 949"
     }
    ]
   },
@@ -1790,12 +1834,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Ağız köşesinin altında, tuberculum mentale ve linea obliqua'dan modiolus'a uzanan üçgen biçimli mimik kasıdır; ağız köşesini aşağı ve laterale çeker. N. facialis'in R. marginalis mandibularis dalı ile innerve edilir; foramen mentale kasın derininde kalır."
+    "tr": "Ağız köşesinin altında, tuberculum mentale ve linea obliqua'dan modiolus'a uzanan mimik kasıdır; ağız köşesini aşağı ve laterale çeker. N. facialis'in R. marginalis mandibularis dalı ile innerve edilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Ağız köşesinin altında, çenenin yan bölümünde yer alan üçgen biçimli yüzeyel kastır; M. depressor labii inferioris'i kısmen örter ve aşağıda platysma ile devamlılık gösterir. Foramen mentale ve N. mentalis bu kasın derininde yer alır."
+     "tr": "Ağız köşesinin altında, çenenin yan bölümünde yer alan yüzeyel kastır; M. depressor labii inferioris'in aşağısında ve lateralinde uzanır ve aşağıda platysma ile devamlılık gösterir. N. mentalis dalları, bu kasın platysma ile karışan liflerinden geçerek alt dudak ve çene derisine ulaşır."
     },
     {
      "tur": "origo",
@@ -1815,18 +1859,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "R. marginalis mandibularis platysma'nın derininde, A. ve V. facialis'in yüzeyinden geçer; özellikle arterin arkasında mandibula alt kenarının altına inebildiğinden submandibular insizyonlar (apse drenajı, kırık tedavisi) alt kenarın yaklaşık 2 cm altından planlanır. Hasarında etkilenen tarafta ağız köşesi ve alt dudak indirilemez, gülüş asimetrik görünür."
+     "tr": "R. marginalis mandibularis platysma'nın derininde, A. ve V. facialis'in yüzeyinden geçer; özellikle arterin arkasında mandibula alt kenarının altına inebildiğinden bu bölgedeki cerrahi kesiler (örneğin submandibular bez cerrahisi) alt kenarın en az iki parmak eni ya da 4 cm altından planlanır. Hasarında etkilenen tarafta ağız köşesi ve alt dudak indirilemez; aynı taraf ağız köşesi yukarı kalkar."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "680"
+     "sayfa": "599, 677, 680–682, 687, 712"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "941"
+     "sayfa": "938–941, 948, 956, 1043"
     }
    ]
   },
@@ -1845,12 +1889,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Alt dudak ile çene arasında, linea obliqua'dan alt dudak derisine uzanan dörtgen mimik kastır; alt dudağı aşağı-laterale çekip everte eder. N. facialis'in R. marginalis mandibularis'i ile innerve edilir; bu dalın hasarında alt dudak indirilemez."
+    "tr": "Mandibulanın linea obliqua'sından alt dudak derisine uzanan dörtgen mimik kastır; alt dudağı aşağı-laterale çekip everte eder. N. facialis'in R. marginalis mandibularis'i ile innerve edilir; bu dalın hasarında alt dudak indirilemez."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Alt dudak ile çene arasında, M. depressor anguli oris'in derininde ve medialinde yer alan dörtgen biçimli kastır; M. mentalis'in lateralindedir."
+     "tr": "Mandibulanın ön-lateral yüzünden yukarı ve mediale doğru alt dudağa uzanan dörtgen biçimli kastır; M. depressor anguli oris ile aynı düzlemde ve onun medialinde, M. mentalis'in ise lateralinde yer alır."
     },
     {
      "tur": "origo",
@@ -1866,22 +1910,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "Alt dudağı aşağı ve hafif laterale çeker, everte eder; alt dişlerin görünmesini sağlar."
+     "tr": "Alt dudağı aşağı ve hafif laterale çeker, everte eder."
     },
     {
      "tur": "klinik",
-     "tr": "R. marginalis mandibularis hasarında (submandibular insizyon, boyun cerrahisi) en belirgin bulgu bu kasın felcidir: gülümserken etkilenen tarafta alt dudak indirilemez. Platysma'yı innerve eden R. colli hasarı benzer bir psödoparalizi oluşturabilir; bu durumda M. mentalis sağlam olduğundan hasta alt dudağını everte edebilir."
+     "tr": "Submandibular bez cerrahisi veya boyun diseksiyonu gibi mandibula alt kenarına yakın insizyonlarda R. marginalis mandibularis yaralanabilir. Bu sinirin hasarı M. depressor labii inferioris ve M. depressor anguli oris felcine yol açarak alt dudak hareketlerini bozar ve aynı taraf ağız köşesinin yukarı kalkmasına neden olur. Platysma'yı innerve eden R. colli hasarı da alt dudak felcine yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "680"
+     "sayfa": "599, 634, 677, 680–681, 691"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "938"
+     "sayfa": "938–939, 948, 956"
     }
    ]
   },
@@ -1900,12 +1944,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Margo infraorbitalis'in altından çıkıp üst dudağa uzanan yassı mimik kasıdır; üst dudağı kaldırır. N. facialis ile innerve edilir; foramen infraorbitale bu kasın derinindedir, infraorbital sinir bloğu ve gingival gülüş açısından önemlidir."
+    "tr": "Margo infraorbitalis'in altından çıkıp üst dudağa uzanan mimik kasıdır; üst dudağı kaldırır. N. facialis ile innerve edilir; derininde yer alan foramen infraorbitale, infraorbital sinir bloğu açısından önemlidir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Üst dudak ile margo infraorbitalis arasında, M. levator labii superioris alaeque nasi'nin lateralinde ve M. zygomaticus minor'un medialinde yer alan yassı kastır. Foramen infraorbitale bu kasın derininde, M. levator anguli oris'in origosunun hemen üstündedir."
+     "tr": "Üst dudak ile margo infraorbitalis arasında, M. levator nasolabialis'in lateralinde ve M. zygomaticus minor'un medialinde yer alan kastır. Foramen infraorbitale bu kasın derininde, M. levator anguli oris'in origosunun hemen üstündedir."
     },
     {
      "tur": "origo",
@@ -1925,14 +1969,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "İnfraorbital sinir bloğunda anestezik bu kasın derinine, foramen infraorbitale çevresine bırakılır; foramen orbita alt kenarının hemen altında, pupilla hizasından inen dikey çizgi üzerinde palpe edilir. Gingival gülüşte (aşırı diş eti görünümü) üst dudağı kaldıran kasların hiperaktivitesi rol oynar; botulinum toksini uygulamalarında hedeflenir."
+     "tr": "İnfraorbital sinir bloğunda anestezik, bu kasın derininde yer alan foramen infraorbitale çevresine uygulanır; delik, margo infraorbitalis'in orta noktasının yaklaşık 1 cm altında (foramen supraorbitale ve foramen mentale ile yaklaşık aynı dikey hizada) yer alır ve maxilla üzerine bası uygulanarak belirlenebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "679"
+     "sayfa": "598, 604, 672, 675, 679, 681, 687"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "918, 938–939, 948, 954"
     }
    ]
   },
@@ -1951,12 +1999,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Fossa canina'dan modiolus'a inen, M. levator labii superioris'in derinindeki mimik kasıdır; ağız köşesini kaldırır. N. facialis ile innerve edilir; üst kanin apeksi origosunun üstünde kalırsa periapikal enfeksiyon kanin boşluğuna yayılabilir."
+    "tr": "Fossa canina'dan modiolus'a inen, M. levator labii superioris'in derinindeki mimik kasıdır; ağız köşesini kaldırır. N. facialis ile innerve edilir; M. levator labii superioris ile bu kasın kemik tutunma yerleri arasındaki infraorbital aralık diş kaynaklı enfeksiyonların yayılımında rol oynar."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "M. levator labii superioris ve M. zygomaticus minor'un derininde, fossa canina'dan ağız köşesine inen kastır. Foramen infraorbitale'den çıkan damar-sinir paketi bu kas ile M. levator labii superioris arasında yer alır."
+     "tr": "M. levator labii superioris'in derininde, fossa canina'dan ağız köşesine inen kastır. Foramen infraorbitale'den çıkan damar-sinir paketi bu kas ile M. levator labii superioris arasında yer alır."
     },
     {
      "tur": "origo",
@@ -1972,22 +2020,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "Ağız köşesini yukarı ve hafif mediale kaldırır; gülümsemeye ve nazolabial oluğun belirginleşmesine katkı yapar."
+     "tr": "Ağız köşesini kaldırır; gülümsemeye ve nazolabial oluğun belirginleşmesine katkı yapar."
     },
     {
      "tur": "klinik",
-     "tr": "Üst kanin kökünün apeksi bu kasın origosunun üstünde kalırsa periapikal enfeksiyon vestibüle değil kanin (infraorbital) aralığa yayılır; nazolabial oluğun silinmesi ve alt göz kapağına uzanan şişlik tipiktir. Enfeksiyonun V. angularis ve V. ophthalmica superior yoluyla sinus cavernosus'a ulaşması nadir ama ciddi bir komplikasyondur."
+     "tr": "M. levator labii superioris ile bu kasın kemik tutunma yerleri arasındaki infraorbital aralık diş kaynaklı enfeksiyonların yayılımına açık bir doku boşluğudur; kökü uzun olan üst kanin dişin apsesi sıklıkla orbita'nın hemen altında yüzün ön yüzüne açılır ve gelişen şişlik kapakçık içermeyen V. angularis'in drenajını engelleyebilir. Enfeksiyonun V. angularis ve V. ophthalmica superior yoluyla sinus cavernosus'a ulaşması nadir ama ciddi bir komplikasyondur."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "672, 679, 687"
+     "sayfa": "624, 665, 672, 677–679, 682, 685, 687, 718"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "939"
+     "sayfa": "938–939, 968–969"
     }
    ]
   },
@@ -2005,12 +2053,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Os zygomaticum'dan modiolus'a oblik uzanan şerit biçimli mimik kastır; ağız köşesini yukarı ve laterale çekerek gülmeyi sağlar. N. facialis'in Rr. zygomatici ve Rr. buccales dallarıyla innerve edilir; İANB'de parotise enjeksiyon geçici felç yapabilir."
+    "tr": "Os zygomaticum'dan modiolus'a uzanan mimik kastır; ağız köşesini yukarı ve laterale çekerek gülmeyi sağlar. N. facialis'in Rr. zygomatici ve Rr. buccales dallarıyla innerve edilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Os zygomaticum'dan ağız köşesine oblik uzanan şerit biçimli yüzeyel kastır; A. ve V. facialis kasın derininden geçer."
+     "tr": "Os zygomaticum'dan ağız köşesine uzanan yüzeyel kastır; A. ve V. facialis kasın derininden geçer."
     },
     {
      "tur": "origo",
@@ -2026,7 +2074,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Ağız köşesini yukarı ve laterale çeker; gülmenin ana kasıdır."
+     "tr": "Ağız köşesini yukarı ve laterale çeker; gülümseme ve kahkahada işlev görür, tek taraflı kasılması küçümseme ifadesi oluşturur."
     },
     {
      "tur": "kesitte",
@@ -2034,18 +2082,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "İANB'de iğnenin fazla arkaya ilerletilip parotis bezine girmesi N. facialis dallarını geçici olarak anestezi ederek bu kas dâhil mimik kaslarda geçici felce yol açabilir; göz kapanması da bozulabileceğinden kornea korunmalıdır. Gülüş analizinde bu kasın etkinliği dudak çizgisini ve diş görünümünü belirler."
+     "tr": "N. facialis'in ya da Rr. zygomatici ve Rr. buccales dallarının yaralanmasında (örneğin Bell felci, parotis cerrahisi veya travma) bu kasın işlevi kaybolur ve ağız köşesi aşağı sarkar; M. orbicularis oculi de etkilendiğinde göz kapakları tam kapanamaz ve kornea kuruma ile ülserasyona açık hâle gelir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "679"
+     "sayfa": "606, 664, 672, 677, 679–680, 682–683, 685, 687"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "939"
+     "sayfa": "937–941, 948, 954, 956, 1002"
     }
    ]
   },
@@ -2063,7 +2111,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Os zygomaticum'dan üst dudağın lateral kısmına uzanan ince mimik kasıdır; üst dudağı kaldırıp üst dişleri açığa çıkarır. N. facialis'in Rr. zygomatici ve Rr. buccales dalları ile innerve edilir; gingival gülüşte botulinum toksini hedeflerindendir."
+    "tr": "Os zygomaticum'dan üst dudağın lateral kısmına uzanan ince mimik kasıdır; üst dudağı kaldırıp üst dişleri açığa çıkarır. N. facialis'in Rr. zygomatici ve Rr. buccales dalları ile innerve edilir."
    },
    "bolumler": [
     {
@@ -2084,18 +2132,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "Üst dudağı yukarı ve laterale kaldırarak üst dişleri açığa çıkarır; nazolabial oluğu derinleştirir."
+     "tr": "Üst dudağı yukarı kaldırarak üst dişleri açığa çıkarır; nazolabial oluğu derinleştirir."
     },
     {
      "tur": "klinik",
-     "tr": "Gülümseme sırasında üst dudağın ne kadar yükseleceğini belirleyen kaslardandır. Gingival gülüşte M. levator labii superioris alaeque nasi, M. levator labii superioris ve bu kasın birlikte aşırı etkinliği rol oynayabilir; botulinum toksini bu kasların birleştiği bölgeye uygulanır. Yüz felcinde nazolabial oluk silikleşir."
+     "tr": "N. facialis veya özellikle Rr. buccales dallarının hasarında üst dudak kasları felç olur; etkilenen tarafta yüz sarkar, ağız köşesi düşer ve mimik ifadesi bozulur."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "672, 679"
+     "sayfa": "671–672, 675, 677, 679, 681, 687"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "938–939, 954, 956"
     }
    ]
   },
@@ -2113,24 +2165,24 @@
     ]
    },
    "kisaca": {
-    "tr": "Yanağın alt bölümünde parotis/masseter fasyasından modiolus'a yataya yakın uzanan ince, değişken mimik kasıdır; ağız köşesini laterale çeker. N. facialis'in bukkal dalları innerve eder; masseter'e botulinum toksini uygulamasında toksinin yayılması gülüş asimetrisine yol açabilir."
+    "tr": "Yanağın alt bölümünde parotis/masseter fasyasından modiolus'a yataya yakın uzanan ince, değişken mimik kasıdır; ağız köşesini laterale çeker. N. facialis'in bukkal dalları innerve eder."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Yanağın alt bölümünde, ağız köşesine yataya yakın uzanan ince ve yüzeyel kastır; gelişimi bireyler ve toplumlar arasında çok değişkendir, bazen bulunmaz."
+     "tr": "Yanağın alt bölümünde, ağız köşesine yataya yakın uzanan ince ve yüzeyel kastır; yapısı bir ya da birkaç ince lif demetinden geniş ve yüzeyel bir yelpaze biçimine kadar büyük değişkenlik gösterir."
     },
     {
      "tur": "origo",
-     "tr": "Parotis fasyası ve masseter üzerindeki fasya; bazen platysma ile ilişkili liflerle."
+     "tr": "Parotis fasyası ve masseter üzerindeki fasya; değişken olarak platysma'nın modiolus bölümünü saran fasya."
     },
     {
      "tur": "insersiyo",
-     "tr": "Modiolus (ağız köşesi derisi)."
+     "tr": "Modiolus (ağız köşesi lateralindeki fibromüsküler kitle)."
     },
     {
      "tur": "innervasyon",
-     "tr": "N. facialis'in Rr. buccales dalları."
+     "tr": "N. facialis'in bukkal dalları."
     },
     {
      "tur": "beslenme",
@@ -2139,17 +2191,17 @@
     {
      "tur": "gorev",
      "tr": "Ağız köşesini laterale çeker (gergin gülümseme, sırıtma)."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Masseter'e botulinum toksini uygulamasında toksinin bu kasa yayılması gülüş asimetrisine yol açabileceğinden enjeksiyon masseter'in ön kenarının gerisinde tutulur. Tutunduğu modiolus'un hareketi, total protezlerde premolar bölgedeki vestibül kanadının uzunluğunu ve biçimini sınırlar. N. facialis'in bukkal dalları kasın derininden seyreder; yanaktaki ekstraoral kesilerde korunmalıdır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "681"
+     "sayfa": "677, 681–682, 731"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "938–939, 941"
     }
    ]
   },
@@ -2332,7 +2384,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Farinks duvarının en üstteki büzücü kasıdır; raphe pterygomandibularis aracılığıyla M. buccinator ile devam eder ve tonsil yatağını oluşturur. Plexus pharyngeus ile innerve edilir; raphe İANB'nin medial yer işaretidir, odontojen enfeksiyonlar lateralindeki parafaringeal aralığa yayılabilir."
+    "tr": "Farinks duvarının en üstteki büzücü kasıdır; raphe pterygomandibularis aracılığıyla M. bucinator ile devam eder ve tonsil yatağını oluşturur. Plexus pharyngeus ile innerve edilir; raphe N. alveolaris inferior bloğunun medial yer işaretidir, odontojen enfeksiyonlar lateralindeki parafaringeal aralığa yayılabilir."
    },
    "bolumler": [
     {
@@ -2341,7 +2393,7 @@
     },
     {
      "tur": "origo",
-     "tr": "Dört bölümle başlar: hamulus pterygoideus ve lamina medialis (pars pterygopharyngea), raphe pterygomandibularis (pars buccopharyngea), linea mylohyoidea'nın arka ucu (pars mylopharyngea) ve dil kenarı (pars glossopharyngea)."
+     "tr": "Önde hamulus pterygoideus (bazen processus pterygoideus'un lamina medialis'inin komşu arka kenarı), raphe pterygomandibularis'in arka kenarı, mandibula'daki linea mylohyoidea'nın arka ucu ve az sayıda lifle dilin yan kenarından başlar."
     },
     {
      "tur": "insersiyo",
@@ -2361,18 +2413,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Raphe pterygomandibularis aracılığıyla M. buccinator ile devam eder; bu raphe İANB'nin medial yer işaretidir. Alt molar kaynaklı enfeksiyonlar pterigomandibular ve submandibular aralıklardan kasın lateralindeki parafaringeal aralığa yayılarak trismus, yutma güçlüğü ve hava yolu tehlikesi oluşturabilir; buradan retrofaringeal aralık ve mediastene ilerleyebilir. Öğürme refleksinin efferent kolu (N. vagus) bu kası kasar, afferent kolu çoğunlukla N. glossopharyngeus'tur."
+     "tr": "Raphe pterygomandibularis aracılığıyla M. bucinator ile devam eder; bu raphe N. alveolaris inferior bloğunun medial yer işaretidir. Alt molar kaynaklı enfeksiyonlar pterigomandibular ve submandibular aralıklardan kasın lateralindeki parafaringeal aralığa yayılarak trismus, yutma güçlüğü ve hava yolu tehlikesi oluşturabilir; buradan retrofaringeal aralık ve mediastene ilerleyebilir. Öğürme refleksinin efferent kolu (N. vagus) bu kası kasar, afferent kolu N. glossopharyngeus'tur."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "762, 767"
+     "sayfa": "633–634, 653, 680, 691, 698, 716, 729, 737, 757–759, 761–762, 765, 767–769, 771, 1122"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "897–898, 900"
+     "sayfa": "850–851, 894–895, 897–900, 940, 1020, 1042, 1094"
     }
    ]
   },
@@ -5410,7 +5462,7 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Boynun ön-yan yüzeyinde, fascia cervicalis'in lamina superficialis'i içinde oblik seyreden kalın kastır; boynu ön ve arka üçgenlere ayırır. Derininde karotis kılıfı ve plexus cervicalis, yüzeyinde V. jugularis externa bulunur."
+     "tr": "Boynun ön-yan yüzeyinde, fascia investiens superficialis colli içinde oblik seyreden kalın kastır; boynu ön ve arka üçgenlere ayırır. Derininde karotis kılıfı ve plexus cervicalis, yüzeyinde V. jugularis externa bulunur."
     },
     {
      "tur": "origo",
@@ -5422,7 +5474,7 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "N. accessorius (motor); plexus cervicalis'in C2–C3 dalları ağırlıklı olarak proprioseptif kabul edilir; bu dalların motor lif de taşıdığını bildiren kaynaklar vardır."
+     "tr": "N. accessorius (motor); plexus cervicalis'in C2–C3 (bazen C4) dalları başlıca propriosepsiyon ve ağrı duyusu taşır; klinik bulgular bu dalların motor lif de içerebildiğini göstermektedir."
     },
     {
      "tur": "gorev",
@@ -5434,18 +5486,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Konjenital müsküler tortikoliste fibrotik kısalan kas başı aynı tarafa eğer, yüzü karşı tarafa çevirir; tedavi edilmezse kafa ve yüz asimetrisi gelişebilir. Ağız kanserlerinin metastaz yaptığı derin servikal düğümler kasın derininde, V. jugularis interna boyunca uzanır; radikal boyun diseksiyonunda kas, bu ven ve N. accessorius ile birlikte çıkarılır. Tetik noktaları yüz ve kulak çevresine ağrı yansıtarak TME ağrısını taklit edebilir."
+     "tr": "Konjenital müsküler tortikoliste fibrotik kısalan kas başı aynı tarafa eğer, yüzü karşı tarafa çevirir. Ağız kanserlerinin metastaz yaptığı derin servikal düğümler kasın derininde, V. jugularis interna boyunca uzanır; radikal boyun diseksiyonunda kas, bu ven ve N. accessorius ile birlikte çıkarılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "634–635"
+     "sayfa": "633–635, 649–651, 654"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "851, 853–854"
+     "sayfa": "848–849, 851, 853–854, 858, 867, 869–870, 903, 1043"
     }
    ]
   },
@@ -5463,7 +5515,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Enseden sırta uzanan en yüzeyel, geniş üçgen kastır; scapula'yı yükseltir, geriye çeker ve yukarı döndürür. N. accessorius ile innerve edilir; öne eğik çalışma postüründe üst lifleri ağrı kaynağı olabilir."
+    "tr": "Enseden sırta uzanan en yüzeyel, geniş üçgen kastır; scapula'yı yükseltir, geriye çeker ve yukarı döndürür. N. accessorius ile innerve edilir."
    },
    "bolumler": [
     {
@@ -5492,18 +5544,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Arka üçgeni yüzeyel olarak çaprazlayan N. accessorius lenf düğümü biyopsisi ve boyun diseksiyonunda (özellikle seviye IIB ve V) yaralanabilir; trapez felcinde omuz düşer, kol baş üstüne güç kaldırılır. Öne eğik çalışma postürü diş hekimlerinde üst trapez ağrısına katkıda bulunur; tetik noktalar ağrıyı ense, şakak ve angulus mandibulae'ye yansıtabilir."
+     "tr": "Arka üçgeni yüzeyel olarak çaprazlayan N. accessorius lenf düğümü biyopsisi ve boyun diseksiyonunda (özellikle seviye II ve V) yaralanabilir; M. trapezius felcinde omuz düşer, kol baş üstüne güç kaldırılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "975–976"
+     "sayfa": "631, 634, 649, 654–655, 905, 908, 969, 975–976"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "176–177, 853–854"
+     "sayfa": "118, 124, 126, 176–178, 186, 848, 853–855, 871, 1097, 1106"
     }
    ]
   },
@@ -5521,7 +5573,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Boynun arka üçgen tabanında, C1–C4 transvers çıkıntılarından scapula'nın angulus superior'una inen şerit kastır; scapula'yı yükseltir. N. accessorius yüzeyinden geçer; diş hekimlerinde öne eğik çalışma postürü bu kasta ağrıya katkıda bulunabilir."
+    "tr": "Boynun arka üçgen tabanında, C1–C4 transvers çıkıntılarından scapula'nın angulus superior'una inen şerit kastır; scapula'yı yükseltir. N. accessorius yüzeyinden geçer."
    },
    "bolumler": [
     {
@@ -5542,7 +5594,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Scapula'yı yükseltir ve aşağı rotasyonla cavitas glenoidalis'i aşağı çevirir; scapula sabitken boynu aynı tarafa büker ve döndürür."
+     "tr": "Scapula'yı yükseltir ve aşağı rotasyonla fossa glenoidea'yı aşağı çevirir; scapula sabitken boynu aynı tarafa büker."
     },
     {
      "tur": "kesitte",
@@ -5550,18 +5602,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Arka üçgendeki biyopsi ve diseksiyonlarda N. accessorius'un bu kasın yüzeyinde seyrettiği gözetilir. Boyun tutulması ve ense-omuz ağrısında sık etkilenen kaslardandır; başın uzun süre öne eğik ve bir yana dönük tutulduğu çalışma postürü diş hekimlerinde bu kasta ağrıya katkıda bulunabilir."
+     "tr": "Arka üçgendeki biyopsi ve diseksiyonlarda N. accessorius'un bu kasın yüzeyinde seyrettiği gözetilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "631, 940, 977"
+     "sayfa": "631, 633–634, 638, 650–651, 654–655, 908, 940, 977"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "177, 186, 855"
+     "sayfa": "176–178, 186, 855, 858, 871, 874–875, 1106"
     }
    ]
   },
@@ -5609,18 +5661,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kas hipertrofisi, servikal kaburga ya da fibröz bantlar skalen aralıkta plexus brachialis ve A. subclavia'yı sıkıştırarak torasik çıkış sendromuna yol açabilir. İnterskalen blokta N. phrenicus'un yakınlığı nedeniyle aynı taraf diyafram felci sık görülür; boyun diseksiyonunda sinir kasın önünde, prevertebral fasyanın altında korunur."
+     "tr": "Fibröz ya da kemikleşmiş bir servikal kaburga gibi patolojiler skalen aralıkta plexus brachialis ve A. subclavia'yı sıkıştırarak torasik çıkış sendromuna yol açabilir. İnterskalen blokta N. phrenicus'un yakınlığı nedeniyle aynı taraf diyafram felci sık görülür; boyun diseksiyonunda sinir kasın önünde, prevertebral fasyanın altında korunur."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "637–638, 661"
+     "sayfa": "633, 637–639, 643, 650–651, 658, 661, 952, 1072"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "855, 874"
+     "sayfa": "299, 310–311, 313, 848, 855, 859, 871, 874–875, 877, 879, 881, 912–913"
     }
    ]
   },
@@ -5667,18 +5719,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Ön skalen kasla birlikte plexus brachialis ve A. subclavia'nın geçtiği aralığı sınırladığından hipertrofisi ya da fibröz bantlar torasik çıkış sendromuna katkıda bulunabilir. Arka yaklaşımla yapılan interskalen blokta iğne bu kası geçtiğinden kası delen N. dorsalis scapulae ve N. thoracicus longus risk altındadır."
+     "tr": "Ön skalen kasla birlikte plexus brachialis ve A. subclavia'nın geçtiği aralığı sınırladığından bu bölgedeki bası durumları ile servikal kosta ya da supraplevral membran ve kas anomalileri torasik çıkış sendromuna yol açabilir. Ön skalen kasla arasındaki oluk, plexus brachialis'e yönelik interskalen sinir bloğunda kılavuz olarak kullanılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "637–638"
+     "sayfa": "601–602, 631, 637–638, 658, 661, 940, 952–953, 1072"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "855, 875"
+     "sayfa": "197–198, 310–311, 848, 855, 858, 874–875"
     }
    ]
   },
@@ -5696,12 +5748,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Orta skalen kasın arkasında, M. levator scapulae'nin önünde yer alan en küçük skalen kastır; C4–C6'dan 2. kaburgaya uzanır. C6–C8 ventral dallarınca innerve edilir; solunum sıkıntısında yardımcı solunum kası olarak belirginleşir."
+    "tr": "Orta skalen kasın arka-dışında yer alan en küçük skalen kastır; C4–C6'dan 2. kaburgaya uzanır. C6–C8 ventral dallarınca innerve edilir; solunum sıkıntısında yardımcı solunum kası olarak belirginleşir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Skalen kasların en küçüğüdür; orta skalen kasın arkasında, M. levator scapulae'nin önünde yer alır ve sıklıkla orta skalen kasla kısmen kaynaşmıştır. 1. kaburgayı aşarak 2. kaburgaya ulaşan tek skalen kastır."
+     "tr": "Skalen kasların en küçüğüdür; orta skalen kasın arka-dışında yer alır ve zaman zaman orta skalen kasla kaynaşabilir. 1. kaburgayı aşarak 2. kaburgaya ulaşan tek skalen kastır."
     },
     {
      "tur": "origo",
@@ -5725,18 +5777,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Astım krizi, anafilaksi ya da hava yolu tıkanıklığına bağlı solunum sıkıntısında skalen kaslar ve M. sternocleidomastoideus boyunda belirgin biçimde kasılır. Bu yardımcı solunum kası kullanımı, diş hekimliği muayenehanesinde ve sedasyon sırasında acil durumun erken tanınmasında önemli bir bulgudur."
+     "tr": "Astım gibi solunum sorunlarına bağlı solunum sıkıntısında (dispne) skalen kaslar ve M. sternocleidomastoideus yardımcı solunum kası olarak boyunda belirgin biçimde kasılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "638–639, 1073"
+     "sayfa": "638–639, 1061, 1073"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "875"
+     "sayfa": "313, 323, 874–875"
     }
    ]
   },
@@ -5755,12 +5807,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Boynun ön-yan yüzeyinde, deri altında uzanan geniş ve ince mimik kasıdır; N. facialis'in R. colli'si ile innerve edilir. Ekstraoral yaklaşımlarda ilk kas tabakasıdır; R. marginalis mandibularis kasın derininde seyreder."
+    "tr": "Boynun ön-yan yüzeyinde, deri altında uzanan geniş ve ince mimik kasıdır; N. facialis'in R. colli'si ile innerve edilir. Boyun ve mandibula alt kenarı yaklaşımlarında deri altındaki ilk kas tabakasıdır; R. marginalis mandibularis kasın derininde seyreder."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Boynun ön-yan yüzeyinde, deri altı dokusunda, fascia cervicalis'in lamina superficialis'inin üzerinde uzanan geniş ve ince deri kasıdır. V. jugularis externa ve plexus cervicalis'in deri dalları derinindedir; alt boyunda iki kas arasında orta hat çoğunlukla açıktır."
+     "tr": "Boynun ön-yan yüzeyinde, deri altı dokusunda, fascia investiens superficialis colli'nin üzerinde uzanan geniş ve ince deri kasıdır. V. jugularis externa ve plexus cervicalis'in deri dalları derinindedir; alt boyunda iki kas arasında orta hat çoğunlukla açıktır."
     },
     {
      "tur": "origo",
@@ -5768,7 +5820,7 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "Ön lifler çene altında karşı taraf lifleriyle çaprazlaşır, orta lifler mandibula alt kenarına tutunur; arka lifler alt yüz derisine ve ağız köşesi kaslarına (M. depressor anguli oris, M. risorius) karışır."
+     "tr": "Ön lifler çene altında karşı taraf lifleriyle çaprazlaşır, orta lifler mandibula alt kenarına tutunur; arka lifler alt yüz derisine uzanır, ağız köşesindeki modiolus'a tutunur ve ağız çevresi kaslarına (M. depressor anguli oris, M. orbicularis oris) karışır."
     },
     {
      "tur": "innervasyon",
@@ -5784,18 +5836,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Submandibular apse drenajı, boyun diseksiyonu ve mandibula kırıklarına ekstraoral yaklaşımlarda deri altındaki ilk kas tabakasıdır; R. marginalis mandibularis kasın derininde seyrettiğinden derin plana dikkatle ilerlenir. R. colli hasarı ağız köşesinde psödoparalizi oluşturarak marjinal dal felcini taklit edebilir."
+     "tr": "Submandibular enfeksiyon drenajı, submandibular bez cerrahisi, mandibula alt kenarı kesileri ve boyun diseksiyonunda deri altındaki ilk kas tabakasıdır; R. marginalis mandibularis kasın derininde seyrettiğinden derin plana dikkatle ilerlenir. R. colli hasarı platysma felcine yol açarak boyun derisinin gevşek kıvrımlar hâlinde sarkmasına ve alt dudak felcine neden olabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "629, 634"
+     "sayfa": "308, 629, 631, 634, 646, 681, 687, 691, 712, 717"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "847"
+     "sayfa": "847–849, 851, 853, 939, 948, 956, 1014, 1016, 1043"
     }
    ]
   },
@@ -5843,14 +5895,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kasın linea obliqua'ya tutunması büyüyen tiroid lobunun yukarı uzanmasını sınırlar; bu nedenle guatr aşağıya, retrosternal bölgeye uzanma eğilimi gösterir. Tiroidektomide strap kasları orta hattan ayrılır; kesilmeleri gerekirse ansa cervicalis dalları kaslara alt bölümlerinden girdiği için kesi üst bölümden yapılır."
+     "tr": "Kasın linea obliqua'ya tutunması büyüyen tiroid lobunun yukarı uzanmasını sınırlar; bu nedenle guatr aşağıya, retrosternal bölgeye uzanma eğilimi gösterir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "636, 651, 657–658, 661, 774"
+    },
+    {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "863"
+     "sayfa": "858, 863–864, 880–881, 905, 1014, 1016"
     }
    ]
   },
@@ -5869,12 +5925,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Tiroid kıkırdağın linea obliqua'sından os hyoideum'a uzanan kısa, derin hyoid altı kastır; hyoidi aşağı çeker ya da larinksi kaldırır. N. hypoglossus ile seyreden C1 lifleriyle innerve edilir; komşu membrana thyrohyoidea superior laringeal sinir bloğunun yeridir."
+    "tr": "Tiroid kıkırdağın linea obliqua'sından os hyoideum'a uzanan kısa, derin hyoid altı kastır; hyoidi aşağı çeker ya da larinksi kaldırır. N. hypoglossus ile seyreden C1 lifleriyle innerve edilir; komşu membrana thyreohyoidea superior laringeal sinir bloğunun yeridir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Hyoid altı kasların derin tabakasında, M. sternothyroideus'un yukarı devamı gibi uzanan kısa, dörtgen kastır; M. sternohyoideus ve M. omohyoideus üst karnının derininde, membrana thyrohyoidea'nın önünde yer alır. N. laryngeus superior'un R. internus'u ve A. laryngea superior kasın derininde membranı deler."
+     "tr": "Hyoid altı kasların derin tabakasında, M. sternothyreoideus'un yukarı devamı gibi uzanan kısa, dörtgen kastır; M. sternohyoideus ve M. omohyoideus üst karnının derininde, membrana thyreohyoidea'nın önünde yer alır. N. laryngeus superior'un R. internus'u ve A. laryngea superior kasın derininde membranı deler."
     },
     {
      "tur": "origo",
@@ -5898,10 +5954,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Uyanık entübasyon öncesi yapılan superior laringeal sinir bloğunda yer işareti hyoid cornu majus'unun hemen altıdır; R. internus membrana thyrohyoidea'yı bu düzeyde deler. Komşuluğundaki Lig. thyrohyoideum laterale içinde bulunan cartilago triticea kalsifiye olduğunda panoramik radyografide karotis kalsifikasyonu ile karışabilir; BT bu ayrımı netleştirir."
+     "tr": "Uyanık entübasyon öncesi uygulanan superior laringeal sinir bloğunda iğne, tiroid kıkırdak ile os hyoideum arasındaki orta düzeyde ve cornu majus'un önünden membrana thyreohyoidea'yı geçer; böylece R. internus bloke edilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "629–630, 635–636, 641, 651, 654, 657, 773–774, 777, 782"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "858–859, 863–864, 883, 891–892, 909, 1099"
+    }
+   ]
   },
   {
    "id": "constrictor_medius_pharyngis",
@@ -5942,22 +6008,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Aksiyel kesitlerde hyoid (çoğunlukla C3) düzeyinde, orofarinksin alt ve hipofarinksin üst bölümünün arka-yan duvarında ince bir yumuşak doku bandı olarak izlenir; mukozadan ve komşu konstriktörlerden çoğunlukla ayrı seçilemez. Arkasında retrofaringeal aralık ve prevertebral kaslar bulunur."
+     "tr": "Aksiyel kesitlerde hyoid (C3–C4) düzeyinde, orofarinksin alt ve hipofarinksin üst bölümünün arka-yan duvarında ince bir yumuşak doku bandı olarak izlenir; mukozadan ve komşu konstriktörlerden çoğunlukla ayrı seçilemez. Arkasında retrofaringeal aralık ve prevertebral kaslar bulunur."
     },
     {
      "tur": "klinik",
-     "tr": "Odontojenik derin boyun enfeksiyonları parafaringeal aralıktan konstriktörlerin arkasındaki retrofaringeal aralığa geçerek mediastene ilerleyebilir; BT'de farinks arka duvarında kalınlaşma ve sıvı koleksiyonu bu yayılımı gösterir. Baş-boyun radyoterapisinde konstriktörlere düşen doz tedavi sonrası yutma güçlüğüyle ilişkili olduğundan bu kaslar korunmaya çalışılan risk organları arasındadır."
+     "tr": "Odontojenik derin boyun enfeksiyonları parafaringeal aralıktan konstriktörlerin arkasındaki retrofaringeal aralığa geçerek mediastene ilerleyebilir; bu yayılım farinks arka duvarında kabarıklığa, yutma güçlüğüne ve solunum sıkıntısına yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "767"
+     "sayfa": "600, 630, 633–634, 737, 757, 761, 763, 767–769, 771"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "898, 900"
+     "sayfa": "846, 850–851, 895, 897–900"
     }
    ]
   },
@@ -5978,16 +6044,16 @@
     ]
    },
    "kisaca": {
-    "tr": "Konstriktörlerin en altta ve en kalın olanıdır; hipofarinksin arka ve yan duvarlarını oluşturur. Pars cricopharyngea üst özofagus sfinkterinin başlıca bileşenidir; iki parça arasındaki Killian üçgeni Zenker divertikülünün çıkış yeridir, yutulan protezler bu düzeyde takılabilir."
+    "tr": "Konstriktörlerin en altta ve en kalın olanıdır; orta konstriktörle birlikte hipofarinksin arka ve yan duvarlarını oluşturur. Pars cricopharyngea üst özofagus sfinkterinin başlıca bileşenidir; iki parça arasındaki Killian üçgeni Zenker divertikülünün çıkış yeridir; yutulan yabancı cisimler ise krikofaringeal darlık düzeyinde takılabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Konstriktörlerin en kalını ve en alttakidir; larinksin arkasında hipofarinksin arka ve yan duvarlarını oluşturur. Oblik lifli pars thyropharyngea ile yatay lifli pars cricopharyngea arasında, arka duvarda kasça zayıf bir alan (Killian üçgeni) bulunur."
+     "tr": "Konstriktörlerin en kalını ve en alttakidir; larinksin arkasında, orta konstriktörle birlikte hipofarinksin arka ve yan duvarlarını oluşturur. Üst lifleri oblik seyreden pars thyropharyngea ile özofagus girişini halka gibi saran pars cricopharyngea arasında, arka duvarda kasça zayıf bir alan (Killian üçgeni) bulunur."
     },
     {
      "tur": "origo",
-     "tr": "Pars thyropharyngea tiroid kıkırdağın linea obliqua'sı ile M. cricothyroideus üzerinden geçen tendinöz banttan, pars cricopharyngea krikoid kıkırdağın yan yüzünden başlar."
+     "tr": "Pars thyropharyngea tiroid kıkırdağın linea obliqua'sı ile M. cricothyreoideus üzerinden geçen tendinöz banttan, pars cricopharyngea krikoid kıkırdağın yan yüzünden başlar."
     },
     {
      "tur": "insersiyo",
@@ -6007,18 +6073,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Killian üçgeninden mukozanın fıtıklaşmasıyla oluşan Zenker divertikülü ileri yaşta yutma güçlüğü, sindirilmemiş gıdanın geri gelmesi ve ağız kokusuyla seyreder. Krikofaringeal düzey sindirim kanalının en dar yerlerindendir; yutulan protezler burada takılabilir, akrilik olanlar düz radyografide gözden kaçabilir ve BT'de daha güvenilir saptanır."
+     "tr": "Killian üçgeninden mukozanın fıtıklaşmasıyla oluşan Zenker divertikülü gıda lokmasının kesede birikmesine bağlı olarak beklemiş gıdanın geri gelmesi, ağız kokusu, aspirasyon pnömonisi ve kilo kaybıyla seyredebilir. Krikofaringeal düzey sindirim kanalının en dar yerlerindendir; yutulan yabancı cisimler bu düzeyde takılabilir ve radyoopak cisimler radyografi ya da BT ile görüntülenebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "654, 767"
+     "sayfa": "654, 757, 763, 766–767, 771, 1131, 1133, 1135"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "892, 900"
+     "sayfa": "406, 459, 885, 892, 895, 897–900, 910"
     }
    ]
   },
@@ -7427,7 +7493,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Alnı örten ince, dörtgen mimik kastır; galea aponeurotica'dan kaş ve burun kökü derisine uzanır, kaşları kaldırır. N. facialis'in Rr. temporales'i ile innerve edilir; periferik yüz felcinde alın kırıştırılamaz."
+    "tr": "Alnı örten ince, dörtgen mimik kastır; galea aponeurotica'dan kaş ve alın derisine uzanır, kaşları kaldırır. N. facialis'in Rr. temporales'i ile innerve edilir; periferik yüz felcinde alın kırıştırılamaz."
    },
    "bolumler": [
     {
@@ -7440,15 +7506,15 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "Kaş ve burun kökü derisi; lifleri M. procerus, M. corrugator supercilii ve M. orbicularis oculi ile karışır."
+     "tr": "Kaş ve alın derisi ile deri altı dokusu; lifleri M. procerus, M. corrugator supercilii ve M. orbicularis oculi ile karışır."
     },
     {
      "tur": "innervasyon",
-     "tr": "N. facialis'in Rr. temporales dalları."
+     "tr": "N. facialis'in Rr. temporales'i."
     },
     {
      "tur": "gorev",
-     "tr": "Kaşları ve burun kökü derisini kaldırır, alında yatay kırışıklıklar oluşturur (şaşırma, dikkat ifadesi). Göz kapağı düşüklüğünde (pitozis) kaşı kaldırarak kapağın açılmasına yardım eder."
+     "tr": "Kaşları ve burun kökü derisini kaldırır, alında yatay kırışıklıklar oluşturur (şaşırma, dikkat ifadesi). Yukarı bakışta kaşları kaldırarak kaş çıkıntısının üst göz kapağını örtmesini azaltır."
     },
     {
      "tur": "kesitte",
@@ -7456,18 +7522,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Alın kırıştırma yüz siniri muayenesinin parçasıdır: periferik yüz felcinde (ör. Bell paralizisi) aynı tarafta alın kırıştırılamaz, santral felçte ise iki taraflı kortikal innervasyon nedeniyle alın büyük ölçüde korunur. Rr. temporales (klinikte frontal dal) arcus zygomaticus'u yüzeyel olarak çaprazladığından preauriküler TME yaklaşımında ve arkus kırığı cerrahisinde yaralanabilir; bu durumda aynı tarafta kaş kaldırılamaz."
+     "tr": "Alın kırıştırma yüz siniri muayenesinin parçasıdır: periferik yüz felcinde (ör. Bell paralizisi) aynı tarafta alın kırıştırılamaz, santral felçte ise iki taraflı kortikal innervasyon nedeniyle alın büyük ölçüde korunur. Rr. temporales, arcus zygomaticus'u yüzeyel olarak çaprazladığından yüz germe, kaş kaldırma, temporal kraniyotomi ve temporomandibular eklem cerrahisi gibi girişimlerde yaralanabilir; bu durumda aynı tarafta kaş kaldırılamaz ve alın kırıştırılamaz."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "663, 676, 686–687"
+     "sayfa": "494, 599, 663, 675–676, 686–687, 808, 833"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "937"
+     "sayfa": "937–939, 948, 954, 956, 1020, 1101, 1105"
     }
    ]
   },
@@ -7487,7 +7553,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Linea nuchalis suprema'dan galea aponeurotica'nın arka kenarına uzanan ince, dörtgen kastır; kafa derisini geriye çeker. N. auricularis posterior'un R. occipitalis'i ile innerve edilir; parotis içi lezyonlarda çoğunlukla etkilenmez."
+    "tr": "Linea nuchalis suprema'dan galea aponeurotica'nın arka kenarına uzanan ince, dörtgen kastır; kafa derisini geriye çeker. N. auricularis posterior ile innerve edilir; parotis içi lezyonlarda çoğunlukla etkilenmez."
    },
    "bolumler": [
     {
@@ -7496,7 +7562,7 @@
     },
     {
      "tur": "origo",
-     "tr": "Linea nuchalis suprema'nın lateral üçte ikisi (bazı kaynaklarda linea nuchalis superior) ve temporal kemiğin processus mastoideus'u; tendinöz liflerle başlar."
+     "tr": "Linea nuchalis suprema'nın lateral üçte ikisi (bazı kaynaklarda linea nuchalis superior) ve temporal kemiğin mastoid bölümü; tendinöz liflerle başlar."
     },
     {
      "tur": "insersiyo",
@@ -7504,7 +7570,7 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "N. facialis'in N. auricularis posterior dalı (R. occipitalis)."
+     "tr": "N. facialis'in N. auricularis posterior dalı."
     },
     {
      "tur": "beslenme",
@@ -7520,14 +7586,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "N. auricularis posterior yüz siniri parotise girmeden ayrıldığından, parotis içi lezyonlarda ve İANB'de anesteziğin parotise verilmesiyle gelişen geçici yüz felcinde bu kas çoğunlukla etkilenmez. Gerilim tipi baş ağrısında perikraniyal kaslarda (frontal, temporal, oksipital) palpasyonla hassasiyet bulunabilir; bu tablo TME bozukluklarıyla birlikte görülebilir ve ayırıcı tanıda değerlendirilir."
+     "tr": "N. auricularis posterior, N. facialis'ten parotise girmeden önce ayrıldığından parotis içi lezyonlarda bu kas çoğunlukla etkilenmez."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "684"
+     "sayfa": "605, 663, 675–676, 684, 687, 795, 880–881"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "922, 936–939, 947–949, 953, 1091"
     }
    ]
   },
@@ -7547,16 +7617,16 @@
     ]
    },
    "kisaca": {
-    "tr": "Şakakta, temporoparietal fasya içinde frontal karın ile kulak kasları arasında uzanan ince, gelişimi değişken kas tabakasıdır; N. facialis'in Rr. temporales dallarıyla innerve edilir. Aynı düzlemde seyreden temporal dallar TME ve koronal yaklaşımlarda korunur."
+    "tr": "Şakakta M. frontalis ile M. auricularis anterior ve M. auricularis superior arasında uzanan ince, gelişimi değişken bir kas tabakasıdır; N. facialis'in temporal dallarıyla innerve edilir. Şakakta galea aponeurotica ile kaynaşan temporoparietal fasya düzleminde seyreden bu temporal dallar TME cerrahisi ve koronal yaklaşımlarda yaralanma riski taşır; bu nedenle korunmalıdır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Şakakta, kulak kepçesinin üstünde, frontal karın ile M. auricularis anterior ve superior arasında uzanan ince, gelişimi bireyden bireye değişen kas tabakasıdır. Temporoparietal fasya (yüzeyel temporal fasya) içinde yer alır; A. ve V. temporalis superficialis ile N. auriculotemporalis aynı tabakada seyreder."
+     "tr": "Şakakta, M. frontalis ile M. auricularis anterior ve M. auricularis superior arasında uzanan ince, gelişimi bireyden bireye değişen kas tabakasıdır; M. epicranius'un bir parçası olarak galea aponeurotica'ya tutunur. Galea aponeurotica ile yukarıda kaynaşan temporoparietal fasya (yüzeyel temporal fasya) içinde veya hemen derininde A. temporalis superficialis, Vv. temporales superficiales ve N. auriculotemporalis seyreder."
     },
     {
      "tur": "origo",
-     "tr": "Kulak kepçesinin üstünde, fascia temporalis'in yüzeyi; kemiğe tutunmaz."
+     "tr": "Os temporale bölgesi."
     },
     {
      "tur": "insersiyo",
@@ -7564,11 +7634,11 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "N. facialis'in Rr. temporales dalları."
+     "tr": "N. facialis'in temporal dalları (Rr. temporales)."
     },
     {
      "tur": "gorev",
-     "tr": "Şakak derisini ve kafa derisini yukarı ve hafif geriye çekerek galea'yı yandan gerer; insanda işlevi sınırlıdır."
+     "tr": "Özelleşmiş arka bölümü sayılan M. auricularis superior kulak kepçesini yukarı çeker; insanda işlevi oldukça sınırlıdır."
     },
     {
      "tur": "kesitte",
@@ -7576,14 +7646,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "N. facialis'in temporal dalları bu kası taşıyan fasyanın içinde ya da derin yüzünde seyreder; preauriküler TME yaklaşımında ve koronal yaklaşımda dalları korumak için diseksiyon arcus zygomaticus'un üstünde fascia temporalis'in yüzeyel yaprağının derinine geçilerek sürdürülür. A. ve V. temporalis superficialis'e dayalı temporoparietal fasya flebi, TME ankilozu cerrahisinde interpozisyon materyali olarak ve kulak rekonstrüksiyonunda kullanılabilir."
+     "tr": "N. facialis'in temporal dalları temporoparietal fasyanın içinde ya da hemen derininde seyreder; bikoronal flep kaldırılırken iki fasya tabakası arasındaki yağlı gevşek bağ dokusu planı ayırt edilip diseksiyon temporoparietal fasyanın derininde sürdürüldüğünde bu dallar korunur; yüz germe, koronal yaklaşımlar, temporal kraniotomi ve TME cerrahisinde de yaralanma riski taşırlar."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "591, 599, 665, 676, 685, 687, 797"
+    },
+    {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "936"
+     "sayfa": "936–938, 940, 942, 948, 1020, 1055"
     }
    ]
   },
@@ -7629,15 +7703,15 @@
      "tr": "Galea'yı da kesen kafa derisi yaralanmaları kasların çekmesiyle aralanır; galea ayrıca dikilmelidir. Altındaki gevşek bağ dokusunda enfeksiyon Vv. emissariae aracılığıyla dural sinüslere yayılabilir; frontal karın kemiğe tutunmadığından buradaki kan ve sıvı göz kapaklarına inerek periorbital ekimoz yapabilir. Orta yüz ve zigomatik kompleks kırıklarında kullanılan koronal flep bu düzlemde kaldırılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "663, 676"
+     "sayfa": "625, 663–665, 675–676, 844, 881"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "936–937, 953"
+     "sayfa": "936–937, 939, 953, 957–958, 962–963"
     }
    ]
   },
@@ -7658,12 +7732,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Kaşın medial ucunda, frontal karın ve M. orbicularis oculi'nin derinindeki küçük piramidal mimik kasıdır; kaşı aşağı-mediale çekerek kaş çatar. N. facialis'in temporal dalları innerve eder; glabella kırışıklıklarında botulinum toksini hedefidir."
+    "tr": "Kaşın medial ucunda, M. frontalis ve M. orbicularis oculi'nin derinindeki küçük piramidal mimik kasıdır; kaşı aşağı-mediale çekerek kaş çatar. N. facialis'in temporal dalları innerve eder."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Kaşın medial bölümünde, frontal karın ve M. orbicularis oculi'nin derininde yer alan küçük, piramidal kastır; N. supratrochlearis ve N. supraorbitalis dalları kasın içinden ya da yakınından geçer."
+     "tr": "Kaşın medial bölümünde, M. frontalis ve M. orbicularis oculi'nin derininde yer alan küçük, piramidal kastır; N. supratrochlearis kasın altından yükselir ve dalları kası deler."
     },
     {
      "tur": "origo",
@@ -7671,11 +7745,11 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "Lifleri yukarı-dışa uzanıp M. orbicularis oculi'nin palpebral ve orbital kısımları arasından geçerek margo supraorbitalis'in orta bölümü üzerindeki kaş derisinin derin yüzüne tutunur."
+     "tr": "Lifleri yukarı-dışa uzanıp pars frontalis marginis orbitalis'in orta bölümü üzerindeki kaş derisinin derin yüzüne tutunur."
     },
     {
      "tur": "innervasyon",
-     "tr": "N. facialis'in Rr. temporales dalları; Rr. zygomatici de katkı verebilir."
+     "tr": "N. facialis'in temporal dalları."
     },
     {
      "tur": "gorev",
@@ -7687,18 +7761,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "M. procerus ile birlikte glabella kırışıklıklarının botulinum toksini tedavisinde hedef kastır; toksinin septum orbitale'yi aşarak M. levator palpebrae superioris'e ulaşması geçici göz kapağı düşüklüğüne (pitozis) yol açabilir. Kaş çatma hareketi, yüz siniri muayenesinde temporal dalların işlevini gösterir."
+     "tr": "Deriye doğrudan tutunan mimik kaslarından biri olarak, kırışıklıkları azaltmaya yönelik estetik botulinum toksini uygulamalarının fizyolojik temelini paylaşır. Kası innerve eden N. facialis'in temporal dalları arcus zygomaticus düzeyinde yüzeyel seyrettiğinden yüz germe, kaş kaldırma ve temporal kraniyotomi girişimlerinde yaralanma riski taşır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "679"
+     "sayfa": "599, 663, 667, 675–676, 679, 686–687"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "938"
+     "sayfa": "921, 938–939, 1053"
     }
    ]
   },
@@ -7718,12 +7792,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Glabellada, burun kökü üzerinde yer alan küçük piramidal mimik kastır; kaşların medial ucunu aşağı çekerek burun kökünde enine kırışıklıklar oluşturur. N. facialis innerve eder; glabella kırışıklıklarının botulinum toksini tedavisinde hedeflenir."
+    "tr": "Glabellada, burun kökü üzerinde yer alan küçük piramidal mimik kastır; kaşların medial ucunu aşağı çekerek burun kökünde enine kırışıklıklar oluşturur. N. facialis innerve eder; kırışıklıkların azaltılması ve cerrahi olmayan yüz gençleştirme uygulamalarında botulinum toksini ile sıkça hedeflenir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Burun kökünde, iki kaş arasında (glabella) yer alan küçük, piramidal kastır; yukarıda frontal karınların medial lifleriyle devam eder, aşağıda burun sırtında M. nasalis'in pars transversa'sıyla komşudur."
+     "tr": "Burun kökünde, iki kaş arasında (glabella) yer alan küçük, piramidal kastır; yukarıda M. frontalis'in medial kenarına yakın uzanır ve lifleri sıklıkla onunla kısmen karışır, aşağıda burun sırtında M. nasalis'in pars transversa'sıyla komşudur."
     },
     {
      "tur": "origo",
@@ -7731,7 +7805,7 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "İki kaş arasındaki alnın alt bölümünün derisi; lifleri frontal karınla karışır."
+     "tr": "İki kaş arasındaki alnın alt bölümünün derisi; lifleri M. frontalis ile karışır."
     },
     {
      "tur": "innervasyon",
@@ -7739,7 +7813,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Kaşların medial ucunu aşağı çeker ve burun kökünde enine kırışıklıklar oluşturur (kaş çatma, öfke ifadesi); parlak ışıkta gözü korumaya yardım eder."
+     "tr": "Kaşların medial ucunu aşağı çeker ve burun kökünde enine kırışıklıklar oluşturur (kaş çatma, odaklanma ya da hoşnutsuzluk ifadesi); parlak güneş ışığında kamaşmayı azaltmaya yardım eder."
     },
     {
      "tur": "kesitte",
@@ -7747,14 +7821,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "M. corrugator supercilii ile birlikte glabella kırışıklıklarının botulinum toksini tedavisinde hedeflenir. Üzerindeki deride bulunan yumuşak doku nasion'u, yüz profil analizinde ve yumuşak doku sefalometrisinde referans noktasıdır."
+     "tr": "Cerrahi olmayan yüz gençleştirme uygulamalarında cilt kırışıklıklarını azaltmak için botulinum toksini enjeksiyonlarının sık hedeflerindendir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "676, 743"
+     "sayfa": "598, 671, 675–676, 687, 743–744"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "920–921, 938–939, 941, 951"
     }
    ]
   },
@@ -7775,7 +7853,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Burnun yan yüzünde maksilladan burun sırtı ve kanadına uzanan mimik kasıdır; pars transversa burun deliğini daraltır, pars alaris genişletir. N. facialis'in Rr. buccales'i innerve eder; Le Fort I'de alar cinch dikişi taban genişlemesini sınırlar."
+    "tr": "Burnun yan yüzünde maksilladan burun sırtı ve kanadına uzanan mimik kasıdır; pars transversa burun deliğini daraltır, pars alaris genişletir. N. facialis'in Rr. buccales'i innerve eder."
    },
    "bolumler": [
     {
@@ -7784,7 +7862,7 @@
     },
     {
      "tur": "origo",
-     "tr": "Maksillanın ön yüzü: pars transversa kanin kökünün oluşturduğu kabartının (jugum alveolare) üst bölümünden, pars alaris lateral kesici dişin üstünden başlar."
+     "tr": "Maksillanın ön yüzü: pars transversa fossa incisiva'nın üst-dışından ve pars alaris'in lateralinden, pars alaris ise M. depressor septi nasi tutunmasının lateralinde lateral kesici ve kanin dişlerinin üstünden başlar."
     },
     {
      "tur": "insersiyo",
@@ -7796,7 +7874,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Pars transversa burun deliğini daraltır (kompresör), pars alaris burun kanadını aşağı-dışa çekerek burun deliğini genişletir (dilatör); derin inspirasyonda burun kanatlarının açılmasını sağlar."
+     "tr": "Pars transversa burun deliğini daraltır (kompresör), pars alaris burun kanadını aşağı-dışa çekerek burun deliğini genişletir (dilatör); inspirasyon sırasında burun kanatlarının açılmasına katkıda bulunur."
     },
     {
      "tur": "kesitte",
@@ -7804,18 +7882,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Burun kanadı solunumu (inspirasyonda burun kanatlarının belirgin açılması) artmış solunum çabasını gösterir; özellikle çocuklarda sedasyon sırasında solunum sıkıntısının işaretlerindendir. Le Fort I osteotomisinde burun tabanındaki kas tutunmalarının ayrılması burun kanadı tabanını genişletebilir; bunu sınırlamak için iki burun kanadı tabanını birbirine yaklaştıran alar cinch dikişi uygulanır."
+     "tr": "Burun kanatlarının inspirasyonda belirgin açılması (burun kanadı genişlemesi) artan solunum direnciyle orantılıdır ve nazal valvin çökmesini önler; kronik burun tıkanıklığına bağlı sürekli ağız solunumu ise burun kanatlarını açma yeteneğini azaltabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "743–744"
+     "sayfa": "672, 675–677, 687, 741–744"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "939"
+     "sayfa": "938–940, 954, 1048"
     }
    ]
   },
@@ -7835,20 +7913,20 @@
     ]
    },
    "kisaca": {
-    "tr": "Üst dudakta, M. orbicularis oris ile mukoza arasında yer alan küçük mimik kasıdır; maksilladan üst santral kesici üzerinden başlayıp burun septumunun hareketli bölümüne tutunur. N. facialis ile innerve edilir; gülerken burun ucunu aşağı çeker."
+    "tr": "Üst dudak mukozasının hemen derininde yer alan küçük mimik kasıdır; maksillada üst kesici dişlerin üzerinden başlayıp burun septumunun hareketli bölümüne tutunur. N. facialis ile innerve edilir; gülerken burun ucunu aşağı çeker."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Üst dudakta, orta hattın iki yanında, dudak mukozası ile M. orbicularis oris arasında yer alan küçük kastır; yukarıda burun septumunun hareketli bölümüne uzanır."
+     "tr": "Üst dudakta, orta hattın iki yanında ve dudak mukozasının hemen derininde yer alan küçük kastır; yukarıda burun septumunun hareketli bölümüne uzanır."
     },
     {
      "tur": "origo",
-     "tr": "Maksillanın üst santral kesici dişin üstündeki bölgesi; lifleri sıklıkla M. orbicularis oris'ten de katılır."
+     "tr": "Maksillada üst santral ve lateral kesici dişlerin üzerindeki sığ fossa incisiva ile spina nasalis anterior'u örten periosteum; ayrıca üst santral kesici diş düzeyinde M. orbicularis oris liflerine de tutunur."
     },
     {
      "tur": "insersiyo",
-     "tr": "Burun septumunun hareketli bölümü ve cartilago alaris major'un crus mediale'lerinin tabanı; bazı lifleri M. nasalis'in pars alaris'ine karışır."
+     "tr": "Columella, burun septumunun hareketli bölümü ve cartilago alaris major'un crus mediale'sinin tabanı; az sayıda kas demeti crus mediale'ler arasından burun ucuna uzanabilir."
     },
     {
      "tur": "innervasyon",
@@ -7856,7 +7934,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Burun septumunu ve burun ucunu aşağı çeker; konuşma ve gülümsemede üst dudak hareketiyle birlikte burun ucunun aşağı inmesine katkı yapar."
+     "tr": "Burun septumunu, columella'yı ve burun ucunu aşağı çeker; burun solunumunun başlangıcında septumu gerer, M. nasalis'in pars alaris'iyle birlikte burun deliğini genişletir ve bazı kişilerde gülümserken burun ucunun aşağı eğilmesine yol açar."
     },
     {
      "tur": "kesitte",
@@ -7864,14 +7942,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Bazı bireylerde aşırı etkinliği gülümserken burun ucunun düşmesine ve üst dudağın kısalmasına yol açar; gülüş ve burun estetiği değerlendirmesinde dikkate alınır, botulinum toksini ya da rinoplastide kasın serbestleştirilmesiyle düzeltilebilir. Tutunma yeri üst santral kesici dişlerin kökleri üzerinde olduğundan Le Fort I osteotomisi gibi ön maksilla girişimlerinde kemikten ayrılabilir."
+     "tr": "Bazı kişilerde gülümserken kasılması burun ucunun aşağı eğilmesine yol açar. Yarık dudak deformitelerinde burun grubundaki diğer kaslarla birlikte bulunmayabilir ve buna bağlı işlevsel ve estetik sonuçlar ortaya çıkabilir; ayrıca kas doğumsal olarak eksik ya da rudimenter olabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "744"
+     "sayfa": "672, 677, 741–744"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "938–939, 948"
     }
    ]
   },
@@ -7892,7 +7974,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Maksillanın processus frontalis'inden burun kanadına ve üst dudağa inen ince mimik kasıdır; üst dudağı kaldırır, burun deliğini genişletir. N. facialis ile innerve edilir; gingival gülüşte botulinum toksini uygulamasının hedeflerindendir."
+    "tr": "Maksillanın processus frontalis'inden burun kanadına ve üst dudağa inen ince mimik kasıdır; üst dudağı kaldırır, burun deliğini genişletir. N. facialis ile innerve edilir."
    },
    "bolumler": [
     {
@@ -7905,7 +7987,7 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "Medial demet cartilago alaris major'a ve burun kanadı derisine; lateral demet üst dudağın lateral bölümünde M. levator labii superioris ve M. orbicularis oris ile karışır."
+     "tr": "Medial demet cartilago alaris major'a ve burun kanadı derisine tutunur; lateral demet üst dudağın lateral bölümünde M. levator labii superioris ve M. orbicularis oris ile karışır."
     },
     {
      "tur": "innervasyon",
@@ -7921,14 +8003,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Gingival gülüşte M. levator labii superioris ve M. zygomaticus minor ile birlikte aşırı etkinliği rol oynayabilir; botulinum toksini bu kasların burun kanadının yanında birleştiği bölgeye uygulanır. Kanin aralığı enfeksiyonunda burun kanadı çevresindeki şişlik nazolabial oluğu siler; enfeksiyon V. angularis yoluyla sinus cavernosus'a yayılabilir."
+     "tr": "Diş kaynaklı kanin aralığı enfeksiyonlarında veya üst kanin diş apselerinde orbita altında şişlik gelişebilir; kapakçıksız V. angularis ve oftalmik venler yoluyla enfeksiyon sinus cavernosus'a yayılabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "673, 679, 744"
+     "sayfa": "673, 677, 679, 681, 683, 685, 687, 716, 718, 744"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "938–939, 948, 950, 968–969"
     }
    ]
   },
@@ -7949,12 +8035,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Orbita girişini ve göz kapaklarını saran yassı sfinkter mimik kastır; pars orbitalis, pars palpebralis ve pars profunda'dan oluşur. N. facialis innerve eder; İANB'de parotise verilen anestezik geçici olarak göz kapanmasını engelleyebilir."
+    "tr": "Orbita girişini ve göz kapaklarını saran yassı sfinkter mimik kastır; pars orbitalis, pars palpebralis ve pars profunda'dan oluşur. N. facialis innerve eder; sinirin felcinde göz kapakları tam kapanamaz."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Orbita girişini ve göz kapaklarını çevreleyen yassı sfinkter kastır. Orbita kenarını saran kalın pars orbitalis, göz kapaklarındaki ince pars palpebralis (preseptal ve pretarsal lifler) ve gözyaşı kesesinin arkasındaki pars profunda'dan (pars lacrimalis, Horner kası) oluşur."
+     "tr": "Orbita girişini ve göz kapaklarını çevreleyen yassı sfinkter kastır. Orbita kenarını saran pars orbitalis, göz kapaklarındaki ince pars palpebralis (preseptal ve pretarsal lifler) ve gözyaşı kesesinin arkasındaki pars profunda'dan (pars lacrimalis) oluşur."
     },
     {
      "tur": "origo",
@@ -7962,7 +8048,7 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "Pars orbitalis lifleri kesintisiz halkalar çizerek başladığı yere döner; pars palpebralis lifleri dış açıda raphe palpebralis lateralis'te birleşir; pars profunda tarsusların medial uçlarına tutunur."
+     "tr": "Pars orbitalis lifleri kesintisiz halkalar çizerek başladığı yere döner; pars palpebralis lifleri dış açıda raphe palpebralis lateralis'te birleşir; pars profunda liflerinin bir kısmı gözyaşı kesesi fasyasına ve gözyaşı kanalikülleri komşuluğunda tarsuslara tutunurken çoğu tarsusların önünden geçerek raphe palpebralis lateralis'te birleşir."
     },
     {
      "tur": "innervasyon",
@@ -7970,7 +8056,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Göz kapaklarını kapatır: pars palpebralis hafif kapamayı ve göz kırpmayı, pars orbitalis gözü sıkıca yummayı sağlar. Pars profunda kapak kenarlarını göz küresine yaslar ve gözyaşı drenajına yardım eder."
+     "tr": "Göz kapaklarını kapatır: pars palpebralis hafif kapamayı ve göz kırpmayı, pars orbitalis gözü sıkıca yummayı sağlar. Pars profunda göz kapaklarını mediale çeker ve gözyaşı drenajına yardım eder."
     },
     {
      "tur": "kesitte",
@@ -7978,18 +8064,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kornea refleksinin efektör kasıdır (efferent kol N. facialis). İANB'de anesteziğin parotise verilmesinde ya da periferik yüz felcinde göz kapanamaz; kornea korunmalıdır. Orbita tabanı ve zigomatik kompleks kırıklarında subsiliyer ve subtarsal yaklaşımlar bu kasın içinden geçer; alt kapakta ektropiyona yol açabilir."
+     "tr": "Kornea refleksinin efektör kasıdır (efferent kol N. facialis). Periferik yüz felcinde ya da Rr. zygomatici hasarında göz kapakları tam kapanamaz ve koruyucu göz kırpma kaybolur; alt göz kapağının tonus kaybıyla dışa dönmesi (ektropiyon) korneanın kurumasına ve ülserasyonuna yol açabileceğinden kornea korunmalıdır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "676, 679, 687"
+     "sayfa": "496, 671, 673, 676, 679, 687, 828, 843–844, 848"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "938, 942"
+     "sayfa": "938–939, 941–942, 948, 954, 956, 983–985, 1002, 1005"
     }
    ]
   },
@@ -8009,7 +8095,7 @@
     ]
    },
    "kisaca": {
-    "tr": "M. temporalis'i örten ve arcus zygomaticus'un üstünde ikiye ayrılan derin temporal fasyanın dış yaprağıdır; arkusun dış dudağına tutunur. Preauriküler ve koronal yaklaşımlarda bu yaprak kesilerek iki yaprak arasından ilerlenmesi N. facialis'in temporal dallarını korur."
+    "tr": "M. temporalis'i örten ve arcus zygomaticus'un üstünde ikiye ayrılan derin temporal fasyanın dış yaprağıdır; arkusun dış dudağına tutunur. Bikoronal flep kaldırılırken bu yaprağın yüzeyindeki temporoparietal fasyanın derininden ilerlenmesi, N. facialis'in temporal dallarını korur."
    },
    "bolumler": [
     {
@@ -8018,11 +8104,11 @@
     },
     {
      "tur": "yapisi",
-     "tr": "Derin yaprakla arasında yağ dokusu, V. temporalis media, A. zygomaticoorbitalis ve N. zygomaticus'tan (V2) ince bir dal bulunur. Yüzeyinde ayrı bir tabaka olan temporoparietal fasya (yüzeyel temporal fasya) yer alır; A. ve V. temporalis superficialis, N. auriculotemporalis ve N. facialis'in temporal dalları bu tabakada seyreder."
+     "tr": "Derin yaprakla arasında yağ dokusu, V. temporalis media, A. zygomaticoorbitalis ve N. zygomaticotemporalis'ten (V2) ince bir dal bulunur. Yüzeyinde ayrı bir tabaka olan temporoparietal fasya (yüzeyel temporal fasya) yer alır; A. ve V. temporalis superficialis, N. auriculotemporalis ve N. facialis'in temporal dalları bu tabakada seyreder."
     },
     {
      "tur": "gorev",
-     "tr": "Derin yüzü M. temporalis'in yüzeyel liflerine tutunma yeri sağlar. Arkusa tutunduğundan, ısırma sırasında masseterin arkusu aşağı çekmesine karşı koyarak arkusu dengelediği düşünülür."
+     "tr": "Bölünmemiş üst bölümde fascia temporalis'in derin yüzü M. temporalis'in yüzeyel liflerine tutunma yeri sağlar. Arcus zygomaticus'u üstten askılayarak M. masseter kasıldığında arkusu aşağı çeken kuvvete direnç sağlar."
     },
     {
      "tur": "kesitte",
@@ -8030,10 +8116,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Preauriküler ve koronal yaklaşımlarda N. facialis'in temporal dallarını korumak için arkusun üstünde bu yaprak kesilerek iki yaprak arasından arkusa ulaşılır. Gillies yaklaşımında elevatör, kafa derisi içinde fasya kesildikten sonra fasya ile M. temporalis arasından arkusun altına ilerletilir. Üst molar kaynaklı enfeksiyonlar fossa infratemporalis'ten fasyanın derinindeki temporal aralıklara ilerleyebilir; şişlik arkusun üstünde sınırlanır."
+     "tr": "Bikoronal flep kaldırılırken bu yaprağın yüzeyindeki temporoparietal yağ yastıkçığı ayırt edilerek temporoparietal fasya derininden ilerlenmesi, N. facialis'in temporal dallarını korur. Zigomatik kompleks ve arcus zygomaticus kırıklarının redüksiyonunda kullanılan Gillies yaklaşımında ise saçlı derideki kesiden derin yaprağın altına (M. temporalis'in yüzeyeline) girilerek elevatör yer değiştirmiş kemiğin veya arkusun derininde ilerletilir. Üst molar dişlerle yakın komşuluktaki fossa infratemporalis'e ulaşan diş kaynaklı enfeksiyonlar, aşağıdan çiğneme boşluğuyla bağlantılı olan ve üst-dış sınırı fascia temporalis ile belirlenen temporal aralıklara yayılabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "591, 665, 671, 684–685, 687, 716, 725, 731"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "946, 1009, 1016, 1055"
+    }
+   ]
   },
   {
    "id": "fascia_masseterica",
@@ -8051,20 +8147,20 @@
     ]
    },
    "kisaca": {
-    "tr": "Masseterin dış yüzünü örten, yukarıda arcus zygomaticus'a tutunan ve arkada fascia parotidea ile devam eden fasyadır; çiğneme aralığının dış duvarını yapar. Alt üçüncü molar kaynaklı submasseterik enfeksiyonlarda şişlik sınırlı, trismus belirgindir."
+    "tr": "Derin boyun fasyasının yüzeyel yaprağından köken alarak M. masseter'in dış yüzünü örten, yukarıda arcus zygomaticus'a tutunan ve çiğneme aralığının dış sınırını oluşturan fasyadır; parotis kapsülünden ayrı bir katman olarak kabul edilir. Alt üçüncü molar diş kaynaklı enfeksiyonlar, komşu boşlukların yanı sıra daha seyrek olarak submasseterik aralığa da yayılabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "M. masseter'in dış yüzünü örten ve kasa sıkıca yapışan fasyadır; yukarıda arcus zygomaticus'a tutunur, aşağıda mandibula alt kenarında boyun fasyasının yüzeyel yaprağıyla devam eder. Arkada parotis bezini saran fascia parotidea ile kesintisizdir; ikisine birlikte parotideomasseterik fasya denir."
+     "tr": "M. masseter'in dış yüzünü örten fasyadır; yukarıda arcus zygomaticus'a tutunur, aşağıda mandibula alt kenarının altında derin boyun fasyasının yüzeyel (örten) yaprağıyla devam eder. Güncel anatomik görüşe göre parotis kapsülünün yüzeyel yaprağıyla kesintisiz değildir; bu yaprak SMAS'ın bir parçası olarak ayrı bir katman hâlinde fascia masseterica'nın üzerinden öne doğru uzanır ve iki fasya arasında hücresel bir tabaka yer alır (geleneksel adlandırmada bu bölge için parotideomasseterik fasya terimi de kullanılır)."
     },
     {
      "tur": "yapisi",
-     "tr": "Boyun fasyasının yüzeyel yaprağı mandibula alt kenarında ikiye ayrılır: dış yaprak bu fasya olarak masseteri, iç yaprak medial pterigoid kasın iç yüzünü örter. Bu fasyanın yüzeyelinde SMAS (yüzeyel muskuloaponörotik sistem) bulunur; parotisten çıkan N. facialis dalları ve ductus parotideus masseter üzerinde fasyanın derininde seyreder."
+     "tr": "Derin boyun fasyasının yüzeyel (örten) yaprağı arcus zygomaticus'un altında M. masseter'i, M. temporalis'in alt bölümünü ve M. pterygoideus medialis'i saracak biçimde iki yaprağa ayrılır: dış yaprak fascia masseterica olarak M. masseter'i örterken iç yaprak M. pterygoideus medialis'in derin yüzünde ilerleyerek kafa tabanına tutunur. Yüzeyelinde SMAS (yüzeyel muskuloaponörotik sistem) yer alır. Parotideomasseterik fasya tanımında ductus parotideus ve N. facialis'in bukkal dalının bu fasyanın derininde kaldığı belirtilse de güncel görüşe göre N. facialis dalları ile ductus parotideus, SMAS'ın devamı olan yüzeyel parotis fasyası ile fascia masseterica arasındaki hücresel tabakada seyreder."
     },
     {
      "tur": "gorev",
-     "tr": "Masseteri sıkıca saran bir kılıf oluşturur ve ramus mandibulae ile çiğneme kaslarını içeren çiğneme aralığının dış duvarını yapar."
+     "tr": "M. masseter'in dış yüzünü örten bir fasya katmanı oluşturur ve ramus mandibulae ile çiğneme kaslarını içeren çiğneme aralığının dış duvarını yapar."
     },
     {
      "tur": "kesitte",
@@ -8072,10 +8168,16 @@
     },
     {
      "tur": "klinik",
-     "tr": "Alt üçüncü molar kaynaklı enfeksiyonlar bu fasyanın sınırladığı çiğneme aralığında, özellikle submasseterik bölümde kalabilir; kalın kas ve sıkı fasya nedeniyle dış şişlik sınırlı, trismus belirgindir. Yanak ve masseter bölgesindeki cerrahi diseksiyonlarda bu fasyanın yüzeyelinde kalmak, derinindeki N. facialis dallarını ve ductus parotideus'u korur."
+     "tr": "Alt üçüncü molar dişten kaynaklanan enfeksiyonlar komşu doku aralıklarına ve daha seyrek olarak bu fasya ile dıştan sınırlanan çiğneme aralığındaki submasseterik boşluğa (M. masseter ile ramus mandibulae arasındaki potansiyel aralığa) yayılabilir. Yanak ve masseter bölgesindeki derin kesilerde veya cerrahi girişimlerde, masseter yüzeyindeki bu fasya düzlemiyle ilişkili (güncel görüşe göre yüzeyel parotis fasyası ile fascia masseterica arasındaki hücresel tabakada yer alan) N. facialis dalları ve ductus parotideus zedelenme açısından risk altındadır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "591, 599, 632, 664–665, 689–690, 716, 725, 737"
+    }
+   ]
   },
   {
    "id": "rectus_superior",
@@ -8092,12 +8194,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Orbita tepesindeki anulus tendineus communis'ten göz küresinin üst yüzüne uzanan göz kasıdır; gözü yukarı kaldırır, intorsiyon ve addüksiyona katkı yapar. N. oculomotorius'un R. superior'u ile innerve edilir; kavernöz sinüs trombozunda altındaki V. ophthalmica superior genişleyebilir."
+    "tr": "Orbita tepesindeki anulus tendineus communis'ten göz küresinin üst yüzüne uzanan göz kasıdır; gözü yukarı kaldırır, intorsiyon ve addüksiyona katkı yapar. N. oculomotorius'un R. superior'u ile innerve edilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Göz küresi ve N. opticus'un üstünde, M. levator palpebrae superioris'in altında, orbita tepesinden öne ve dışa uzanır; görme ekseniyle yaklaşık 23° açı yapar. Kas ile optik sinir arasında N. nasociliaris ve çoğunlukla A. ophthalmica dıştan içe çaprazlar."
+     "tr": "Göz küresi ve N. opticus'un üstünde, M. levator palpebrae superioris'in altında, orbita tepesinden öne ve dışa uzanır; primer pozisyonda gözün median düzlemiyle yaklaşık 25° açı yapar. Kas ile optik sinir arasında N. nasociliaris ve çoğunlukla A. ophthalmica dıştan içe çaprazlar."
     },
     {
      "tur": "origo",
@@ -8109,7 +8211,7 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "N. oculomotorius'un R. superior'u; kasa alt (oküler) yüzünden girer, levatöre giden lifleri kası deler ya da kenarını dolanır."
+     "tr": "N. oculomotorius'un R. superior'u; kasa alt (oküler) yüzünden girer ve M. levator palpebrae superioris'in alt yüzüne de dal verir."
     },
     {
      "tur": "gorev",
@@ -8121,18 +8223,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "N. oculomotorius felcinde göz aşağı-dışa döner; pitozis ve pupil genişlemesi eşlik edebilir. Odontojenik kaynaklı da olabilen kavernöz sinüs trombozunda göz hareketleri kısıtlanır; kasın altındaki V. ophthalmica superior genişleyip trombüsle dolabilir."
+     "tr": "N. oculomotorius felcinde göz aşağı-dışa döner; pitozis ve pupil genişlemesi eşlik edebilir. Odontojenik kaynaklı da olabilen kavernöz sinüs trombozunda göz hareketleri kısıtlanır; enfekte pıhtılar kasın altından geçen V. ophthalmica superior aracılığıyla kavernöz sinüse taşınabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "833–834, 836"
+     "sayfa": "624, 718, 831–834, 836, 838, 840–842"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "992, 994, 996"
+     "sayfa": "969, 983, 992, 994–996, 998, 1000, 1006, 1055, 1086, 1101, 1103"
     }
    ]
   },
@@ -8151,7 +8253,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Orbita alt duvarı üzerinde, göz küresi ve optik sinirin altında uzanan ekstraoküler kastır; N. oculomotorius'un R. inferior'u ile innerve edilir ve gözü aşağı indirir. Orbita tabanı kırıklarında sıkışarak yukarı bakışı kısıtlayabilir."
+    "tr": "Orbita alt duvarı üzerinde, göz küresi ve optik sinirin altında uzanan ekstraoküler kastır; N. oculomotorius'un R. inferior'u ile innerve edilir ve gözü aşağı indirir. Orbita tabanı (blowout) kırıklarında yumuşak dokuların sıkışmasıyla göz hareketleri kısıtlanabilir ve çift görme gelişebilir."
    },
    "bolumler": [
     {
@@ -8184,18 +8286,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Orbita tabanı (blowout) ve zigomatikomaksiller kırıklarda kas ya da çevresindeki doku kırık hattına sıkışarak yukarı bakışı kısıtlar ve çift görme yapar; mekanik kısıtlanma sinir felcinden zorlu duksiyon testiyle ayrılır. Çocuklarda dış bulgusu az kapak (trapdoor) tipi kırıkta kas sıkışması okülokardiyak refleksle bradikardi ve bulantıya yol açabilir; erken cerrahi gerekir. Graves orbitopatisinde en sık kalınlaşan kastır."
+     "tr": "Orbita kenarının sağlam kaldığı orbita tabanı (blowout) kırıklarında yumuşak dokuların sıkışması göz hareketlerinde kısıtlılığa, çift görmeye ve enoftalmusa yol açabilir. Hipertiroidizmde (Graves hastalığı) orbita yağ dokusu artışıyla birlikte ekstraoküler kasların şişmesi göz küresinin öne çıkmasına (ekzoftalmus) neden olabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "831, 833, 840"
+     "sayfa": "828–834, 836, 838, 840–841"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "992"
+     "sayfa": "984, 987, 992–998, 1000–1002, 1056"
     }
    ]
   },
@@ -8213,12 +8315,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Orbitanın iç duvarı boyunca uzanan, anulus tendineus communis'ten göz küresinin iç yüzüne tutunan ekstraoküler kastır; gözü içe çevirir ve N. oculomotorius ile innerve edilir. Etmoid sinüzit ve iç duvar kırıkları hareketini kısıtlayabilir."
+    "tr": "Orbitanın iç duvarı boyunca uzanan, anulus tendineus communis'ten göz küresinin iç yüzüne tutunan ekstraoküler kastır; gözü içe çevirir ve N. oculomotorius ile innerve edilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Orbitanın iç duvarı boyunca, göz küresi ve N. opticus'un iç yanında uzanır; çok ince lamina orbitalis ossis ethmoidalis (lamina papyracea) onu etmoid hücrelerden ayırır. Üstündeki superior oblik kasla arasından etmoidal damar ve sinirler ile N. infratrochlearis geçer."
+     "tr": "Orbitanın iç duvarı boyunca, göz küresi ve N. opticus'un iç yanında uzanır; çok ince lamina orbitalis ossis ethmoidalis (lamina papyracea) onu etmoid hücrelerden ayırır. Üstünde M. obliquus superior bulbi oculi yer alır."
     },
     {
      "tur": "origo",
@@ -8242,18 +8344,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Etmoid sinüzit (odontojenik maksiller sinüzitin etmoid hücrelere yayılması da dâhil) ince iç duvar boyunca subperiostal apse yaparak kası dışa itebilir ve göz hareketlerini kısıtlayabilir. İç duvar kırıklarında kasın sıkışması abdüksiyonu kısıtlar; endoskopik sinüs cerrahisinde lamina papyracea'nın aşılması kası yaralayabilir."
+     "tr": "İnce lamina papyracea komşuluğu nedeniyle etmoid hücre enfeksiyonları orbitaya yayılabilir; orbita iç duvarı kırıkları da etmoidal ve sfenoidal sinüsleri etkileyebilir. N. oculomotorius felcinde M. rectus medialis ile birlikte diğer etkilenen kaslar işlevini yitirdiği için göz dışa ve aşağı yönelir; N. abducens felcinde ise kasın karşılanmamış çekişiyle göz içe döner."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "833–834"
+     "sayfa": "668, 752, 754, 756, 828–829, 832–834, 836, 841, 857, 859"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "992"
+     "sayfa": "982, 984, 992–994, 997–998, 1002, 1006, 1055, 1057, 1086, 1103–1104"
     }
    ]
   },
@@ -8272,7 +8374,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Orbitanın dış duvarı boyunca uzanan, anulus tendineus communis'ten ekvator önündeki skleraya giden göz dışı kastır; gözü dışa çevirir. N. abducens innerve eder; dental lokal anestezi sonrası geçici diplopide en sık bu kasın etkilendiği bildirilir."
+    "tr": "Orbitanın dış duvarı boyunca uzanan, anulus tendineus communis'ten ekvator önündeki skleraya giden göz dışı kastır; gözü dışa çevirir. N. abducens innerve eder."
    },
    "bolumler": [
     {
@@ -8281,7 +8383,7 @@
     },
     {
      "tur": "origo",
-     "tr": "Anulus tendineus communis'in fissura orbitalis superior'u köprüleyen dış bölümünden iki başla; iki baş arasından N. oculomotorius dalları, N. nasociliaris ve N. abducens geçer."
+     "tr": "Anulus tendineus communis'in fissura orbitalis superior'u köprüleyen dış bölümünden ve sfenoid kemiğin ala major'undaki çıkıntıdan başlar; N. oculomotorius dalları, N. nasociliaris ve N. abducens fissura orbitalis superior yoluyla bu halkanın içinden orbitaya girer."
     },
     {
      "tur": "insersiyo",
@@ -8301,18 +8403,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "N. abducens felcinde göz içe kayar, felçli tarafa bakışta yatay çift görme artar; sinir kavernöz sinüsün içinde seyrettiğinden odontojenik kaynaklı da olabilen kavernöz sinüs trombozunda erken etkilenir. Dental lokal anesteziden sonra nadiren gelişen geçici diplopide en sık bu kasın etkilendiği bildirilir; damar içi enjeksiyon ya da çözeltinin fissura orbitalis inferior yoluyla orbitaya yayılması olası nedenlerdir ve tablo anestezi geçince düzelir."
+     "tr": "N. abducens felcinde göz içe kayar, felçli tarafa bakışta yatay çift görme artar; sinir kavernöz sinüsün içinde seyrettiğinden odontojenik kaynaklı da olabilen kavernöz sinüs trombozunda özellikle etkilenmeye yatkındır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "834"
+     "sayfa": "623–624, 737, 828–829, 832–834, 836, 838, 841–843, 847"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "994"
+     "sayfa": "962, 969, 985–986, 992, 994, 998, 1000, 1006, 1089, 1091, 1100–1101, 1104"
     }
    ]
   },
@@ -8333,12 +8435,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Orbitanın üst-iç köşesinde seyreden en uzun ve en ince göz kasıdır; tendonu troklea makarasından döner. N. trochlearis ile innerve edilir; gözü içe döndürür, aşağı indirir; felcinde aşağı-içe bakışta dikey çift görme olur."
+    "tr": "Orbitanın üst-iç köşesinde seyreden iğ biçimli bir göz kasıdır; tendonu troklea makarasından döner. N. trochlearis ile innerve edilir; gözü içe döndürür, aşağı indirir; felcinde aşağı-içe bakışta çift görme olur."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Orbitanın üst-iç köşesinde, medial rektusun üstünde uzanan, göz kaslarının en uzun ve en incesidir. Tendonu, frontal kemiğin fovea trochlearis'ine tutunan fibrokıkırdak makaradan (troklea) sinovyal kılıfla geçer, keskin bir açıyla arkaya-dışa döner ve superior rektusun altından göz küresine ulaşır."
+     "tr": "Orbitanın üst-iç köşesinde, medial rektusun üstünde uzanır. Tendonu, frontal kemiğin fovea trochlearis'ine tutunan fibrokıkırdak makaradan (troklea) sinovyal kılıfla geçer, keskin bir açıyla arkaya-dışa döner ve superior rektusun altından göz küresine ulaşır."
     },
     {
      "tur": "origo",
@@ -8350,7 +8452,7 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "N. trochlearis; fissura orbitalis superior'dan ortak tendon halkasının dışından geçer ve kasa üst (orbital) yüzünden girer."
+     "tr": "N. trochlearis; fissura orbitalis superior'dan ortak tendon halkasının dışından geçer ve kasa üst yüzünden girer."
     },
     {
      "tur": "gorev",
@@ -8358,22 +8460,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Koronal kesitte orbitanın üst-iç köşesinde, superior kas kompleksi ile medial rektus arasında küçük oval kesittir. Troklea BT'de rastlantısal olarak kalsifiye görülebilir; orbita kenarının iç-üst köşesindeki bu parlak nokta, özellikle travma hastasında kırık parçası ya da yabancı cisim sanılmamalıdır."
+     "tr": "Koronal kesitte orbitanın üst-iç köşesinde, superior kas kompleksi ile medial rektus arasında küçük oval kesittir."
     },
     {
      "tur": "klinik",
-     "tr": "N. trochlearis felcinde aşağı-içe bakışta artan dikey çift görme nedeniyle hasta okurken ve merdiven inerken zorlanır, başını karşı tarafa eğer. Sinir, ince yapısı ve uzun kafa içi seyri nedeniyle travmada kolay etkilenir; frontal sinüs ve nazoorbitoetmoid kırıklarında ya da bu bölgenin cerrahisinde yerinden ayrılan troklea çift görme yapabilir."
+     "tr": "N. trochlearis felcinde aşağı-içe bakışta artan çift görme nedeniyle hasta okurken zorlanır, başını karşı tarafa eğer. Sinir, ince yapısı ve uzun kafa içi seyri nedeniyle travmada kolay etkilenir; orbita kırıklarında da zedelenebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "834, 841"
+     "sayfa": "667, 828–829, 831–832, 834, 836, 841"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "994"
+     "sayfa": "992–996, 998, 1007, 1051, 1055, 1087, 1101, 1103"
     }
    ]
   },
@@ -8425,18 +8527,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Orbita tabanının ön-iç bölümünü tutan kırıklarda ve tabana alt kapaktan yaklaşımlarda origosu ile hemen içindeki nazolakrimal kanal korunmalıdır. İANB'de anestezik parotise verildiğinde gelişen geçici yüz felcinde göz kapanamaz; kapatma girişiminde gözün yukarı dönmesi (Bell fenomeni) bu kas ve superior rektusla sağlanır, ancak korneayı yalnızca kısmen koruduğundan göz kapatılarak korunmalıdır."
+     "tr": "Künt travma sonrası orbita kenarı sağlam kalırken ince alt duvar kırılabilir (blowout kırığı). Orbita tabanıyla doğrudan ilişkili olan bu kas ve çevre yumuşak dokular kırık hattında sıkışabileceğinden göz hareketleri kısıtlanabilir ve çift görme (diplopi) gelişebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "834"
+     "sayfa": "594, 673, 828–829, 834, 836, 838, 840–841, 843"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "994, 996"
+     "sayfa": "982–983, 994–996, 998, 1000, 1002, 1007"
     }
    ]
   },
@@ -8469,7 +8571,7 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "Aponevrozu superior tarsusun ön yüzüne ve M. orbicularis oculi'yi delen lifleriyle üst kapak derisine tutunur (kapak çizgisi). Alt yüzündeki düz kas, M. tarsalis superior (Müller kası), tarsusun üst kenarına uzanır."
+     "tr": "Aponevrozu superior tarsusun ön yüzüne ve M. orbicularis oculi'yi delen lifleriyle üst kapak derisine tutunur. Alt yüzündeki düz kas, M. tarsalis superior (Müller kası), tarsusun üst kenarına uzanır."
     },
     {
      "tur": "innervasyon",
@@ -8477,7 +8579,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Üst kapağı kaldırır; superior rektusla fasyal bağlantısı yukarı bakışta kapağın da kalkmasını sağlar. Antagonisti N. facialis'in innerve ettiği M. orbicularis oculi'dir; yüz felcinde bu kas felçli olduğundan göz kapanamaz (lagoftalmi), karşıtsız levatör kapak aralığını genişletir."
+     "tr": "Üst kapağı kaldırır; superior rektusla fasyal bağlantısı yukarı bakışta kapağın da kalkmasını sağlar. Antagonisti N. facialis'in innerve ettiği M. orbicularis oculi'dir; yüz felcinde bu kas felçli olduğundan göz kapakları tam kapanamaz."
     },
     {
      "tur": "kesitte",
@@ -8485,18 +8587,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "N. oculomotorius felcinde belirgin, Horner sendromunda Müller kasının etkilenmesiyle hafif pitozis olur; ileri yaşta pitozisin sık nedeni aponevroz gevşemesidir. Marcus Gunn çene-göz kırpma fenomeninde doğumsal pitozisli kapak ağız açarken ya da çene karşı tarafa kaydırılırken yükselir; levatörün N. trigeminus motor lifleriyle anormal innervasyonuna bağlanır."
+     "tr": "N. oculomotorius felcinde belirgin, Horner sendromunda Müller kasının etkilenmesiyle hafif pitozis olur."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "832–834"
+     "sayfa": "831–834, 841–842, 844–845"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "983"
+     "sayfa": "983, 991, 994, 997, 1002, 1006, 1086"
     }
    ]
   },
@@ -8524,11 +8626,11 @@
     },
     {
      "tur": "yapisi",
-     "tr": "Dört rektus kası bu halkadan başlar; halka kas konisinin tepesidir. İçinden canalis opticus'taki N. opticus ve A. ophthalmica ile N. oculomotorius'un üst ve alt dalları, N. nasociliaris ve N. abducens geçer; N. lacrimalis, N. frontalis, N. trochlearis ve V. ophthalmica superior halkanın dışından, üstünden geçer."
+     "tr": "Dört rektus kası bu halkadan başlar; halka kas konisinin tepesidir. İçinden canalis opticus'taki N. opticus ve A. ophthalmica ile N. oculomotorius'un üst ve alt dalları, N. nasociliaris ve N. abducens geçer; N. lacrimalis, N. frontalis ve N. trochlearis halkanın dışından geçer; V. ophthalmica superior ise genellikle halkanın üstünden geçmekle birlikte oftalmik venler halkanın içinden de geçebilir."
     },
     {
      "tur": "gorev",
-     "tr": "Rektus kaslarına ortak sabit çıkış noktası sağlar ve orbitayı kas konisi içi (intrakonal) ve dışı (ekstrakonal) bölmelere ayırır; bu ayrım orbita lezyonlarının ayırıcı tanısında ve retrobulber ile peribulber anestezide temel alınır."
+     "tr": "Rektus kaslarına ortak sabit çıkış noktası sağlar ve orbitayı kas konisi içi (intrakonal) ve dışı (ekstrakonal) bölmelere ayırır."
     },
     {
      "tur": "kesitte",
@@ -8536,18 +8638,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Fissura orbitalis superior sendromunda III, IV ve VI. sinirler ile V1 tutulduğundan oftalmopleji, pitozis, pupil genişlemesi ve alın-üst kapak uyuşukluğu görülür; optik sinir de etkilenirse görme kaybıyla orbita tepesi sendromu gelişir. Orta yüz kırıkları, hematom, tümör ve orbitaya yayılan sinüs ya da odontojenik enfeksiyonlar başlıca nedenlerdir. Superior ve medial rektus optik sinir kılıfına tutunduğundan optik nevritte göz hareketleri ağrılıdır."
+     "tr": "Orbita tepesindeki ve fissura orbitalis superior düzeyindeki lezyonlarda III., IV. ve VI. kraniyal sinirler ile N. ophthalmicus (V1) tutulduğunda oftalmopleji, pitozis, pupil genişlemesi ve alın ile üst göz kapağında duyu kaybı gelişebilir; N. opticus da etkilenirse görme kaybı eşlik eder. Orta yüz ve orbita kırıkları, intraorbital kanama, tümörler ile orbitaya yayılan sinüs ve diş kökenli enfeksiyonlar bu bölgede bası veya tutulum oluşturabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "828–829, 833"
+     "sayfa": "737, 756, 828–829, 831–833, 840–842"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "992"
+     "sayfa": "931, 983–984, 992, 997, 1002, 1006, 1057, 1103"
     }
    ]
   },
@@ -8685,7 +8787,7 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Hyoid altı (strap) kasların yüzeyel tabakasında, orta hattın iki yanında uzanan ince, şerit biçimli kastır; M. sternothyroideus ve M. thyrohyoideus'un yüzeyelinde, M. omohyoideus üst karnının medialindedir. Alt ucu sternoklaviküler eklemin arkasında kalır; iki taraf kas aşağıda belirgin bir aralıkla ayrılır, yukarı doğru orta hatta yaklaşır."
+     "tr": "Hyoid altı (strap) kasların yüzeyel tabakasında, orta hattın iki yanında uzanan ince, şerit biçimli kastır; M. sternothyreoideus ve M. thyreohyoideus'un yüzeyelinde, M. omohyoideus üst karnının medialindedir. Alt ucu sternoklaviküler eklemin arkasında kalır; iki taraf kas aşağıda belirgin bir aralıkla ayrılır, yukarı doğru orta hatta yaklaşır."
     },
     {
      "tur": "origo",
@@ -8712,7 +8814,17 @@
      "tr": "Trakeostomide iki taraftaki sternohyoid ve sternotiroid kasları orta hattan yanlara ayrılarak tiroid istmusu ve trakeaya ulaşılır; kasların yüzeyelinde orta hatta yakın seyreden Vv. jugulares anteriores kanama kaynağı olabilir. Strap kaslarının derininde, trakeanın önündeki pretrakeal (ön visseral) aralık derin boyun enfeksiyonlarının ön mediastene inebildiği yollardandır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "601, 629, 631, 633–636, 646, 657–658, 661, 732, 964, 1097"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "851–852, 862–864, 877, 880–881, 888, 908, 1014, 1016"
+    }
+   ]
   },
   {
    "id": "omohyoideus",
@@ -8731,7 +8843,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Scapula'nın üst kenarından ara tendonla hyoide uzanan iki karınlı hyoid altı kastır; ansa cervicalis innerve eder, hyoidi aşağı çeker. Ara tendonu V. jugularis interna'yı çaprazlar; seviye III–IV sınırı ve supraomohyoid diseksiyon adının kaynağıdır."
+    "tr": "Scapula'nın üst kenarından ara tendonla hyoide uzanan iki karınlı hyoid altı kastır; ansa cervicalis innerve eder, hyoidi aşağı çeker. Üst karnı V. jugularis interna'yı çaprazlar; bu kas seviye III–IV sınırını oluşturur ve supraomohyoid diseksiyona adını verir."
    },
    "bolumler": [
     {
@@ -8740,7 +8852,7 @@
     },
     {
      "tur": "origo",
-     "tr": "Alt karın scapula'nın üst kenarından, incisura scapulae yakınından; bazen Lig. transversum scapulae superius'tan."
+     "tr": "Alt karın scapula'nın üst kenarından, incisura scapulae yakınından; bazen Lig. transversum superius scapulae'den."
     },
     {
      "tur": "insersiyo",
@@ -8760,14 +8872,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kasın V. jugularis interna'yı çaprazladığı yer boyun diseksiyonunda seviye III ile IV arasındaki cerrahi sınırdır (görüntülemede krikoid alt kenarı). Ağız boşluğu kanserlerinde N0 boyunda sık yapılan, seviye I–III'ü kapsayan seçici diseksiyon bu yüzden supraomohyoid boyun diseksiyonu adını alır; ara tendona komşu nodus juguloomohyoideus dil lenfinin başlıca duraklarındandır."
+     "tr": "Kasın V. jugularis interna'yı çaprazladığı yer boyun diseksiyonunda seviye III ile IV arasındaki cerrahi sınırdır. Seviye I–III'ü kapsayan seçici diseksiyon bu yüzden supraomohyoid boyun diseksiyonu adını alır; ara tendona komşu nodus juguloomohyoideus dil lenfinin başlıca duraklarındandır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "631, 636, 639, 647, 649, 651–652, 699"
+    },
+    {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "861, 863, 869"
+     "sayfa": "848, 850, 855, 858, 861–864, 869, 881, 1037–1038"
     }
    ]
   },
@@ -8807,7 +8923,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Yutmada farinksi ve larinksi yukarı çekip farinksi kısaltır, arka plikaları birbirine yaklaştırır; üst lifleri M. constrictor pharyngis superior ile birlikte Passavant kabarıntısını oluşturarak velofaringeal kapanmaya katılır."
+     "tr": "Yutmada farinksi ve larinksi yukarı çekip farinksi kısaltır, arka plikaları birbirine yaklaştırır; üst lifleri M. constrictor superior pharyngis ile birlikte Passavant kabarıntısını oluşturarak velofaringeal kapanmaya katılır."
     },
     {
      "tur": "kesitte",
@@ -8815,18 +8931,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Damak yarığına bağlı velofaringeal yetmezlikte uygulanan sfinkter faringoplastide bu kası içeren arka plika kas-mukoza flepleri farinks arka duvarına aktarılır. Tonsillektomide arka plikanın aşırı zedelenmesi nadiren velofaringeal yetmezliğe ve hipernazal konuşmaya yol açar."
+     "tr": "Tam damak yarığında nazal hava yolunu kapatma çabasıyla Passavant kabarıntısını oluşturan palatofaringeal lifler hipertrofiye uğrar; yetersiz velofaringeal kapanma besinlerin buruna kaçmasına yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "765–767"
+     "sayfa": "761, 764–769"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "900, 1031"
+     "sayfa": "897, 899–900, 1028, 1031"
     }
    ]
   },
@@ -8865,7 +8981,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Yutma ve konuşmada farinksi ve larinksi yukarı kaldırır; farinksin yan duvarlarını dışa çekerek lümeni lokmayı alacak biçimde genişletir."
+     "tr": "Yutma ve konuşmada farinksi ve larinksi yukarı kaldırır; farinksi kısaltıp lokmayı alacak biçimde genişletir."
     },
     {
      "tur": "kesitte",
@@ -8873,18 +8989,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "N. IX'un innerve ettiği tek kas olduğundan izole N. glossopharyngeus lezyonu belirgin motor bulgu vermez; muayenede öğürme refleksinin afferent kolu ve dilin arka üçte birinde tat değerlendirilir. Kasın yüzeyinden tonsil yatağına ilerleyen sinir, tonsillektomide derin diseksiyon sırasında ya da Eagle sendromunda tonsil çukurundan yapılan stiloidektomide yaralanabilir; dilin arka üçte birinde tat ve duyu kaybı gelişebilir."
+     "tr": "N. IX'un innerve ettiği tek kas olduğundan izole N. glossopharyngeus lezyonu belirgin motor bulgu vermez; muayenede öğürme refleksinin afferent kolu ve dilin arka üçte birinde tat değerlendirilir. Kasın yüzeyinden tonsil yatağına ilerleyen sinir, tonsillektomide derin diseksiyon sırasında yaralanabilir; dilin arka üçte birinde tat ve duyu kaybı gelişebilir. Ayrıca uzamış processus styloideus tonsil yatağına doğru uzanıp palpe edilebilir; yutma sırasında N. glossopharyngeus'un çıkıntıya sürtünmesi aynı taraf farinkste nevraljik ağrıya (Eagle sendromu) yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "308, 641, 653, 766–767"
+     "sayfa": "308, 641, 653, 762, 766–767, 771–772, 795"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "900, 1093"
+     "sayfa": "896–898, 900, 910, 1093–1094, 1105"
     }
    ]
   },
@@ -8903,12 +9019,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Krikoid arcus'u ile tiroid kıkırdak arasında, larinksin dış yüzünde yer alan yelpaze biçimli kastır; ses kıvrımlarını gerip perdeyi yükseltir. N. laryngeus superior'un R. externus'u ile innerve edilir; tiroidektomide bu dal zedelenebilir."
+    "tr": "Krikoid arcus'u ile tiroid kıkırdak arasında, larinksin dış yüzünde yer alan kastır; ses kıvrımlarını gerip perdeyi yükseltir. N. laryngeus superior'un R. externus'u ile innerve edilir; tiroidektomide bu dal zedelenebilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Larinksin ön-yan dış yüzünde, krikoid arcus'u ile tiroid kıkırdak arasında yer alan yelpaze biçimli kastır; larinks iç kaslarından dış yüzde bulunan tek kastır. Önde dikeye yakın pars recta ve arkada daha yatay pars obliqua'dan oluşur."
+     "tr": "Larinksin ön-yan dış yüzünde, krikoid arcus'u ile tiroid kıkırdak arasında yer alır; larinks iç kaslarından dış yüzde bulunan tek kastır. Önde dikeye yakın pars recta ve arkada daha yatay pars obliqua'dan oluşur."
     },
     {
      "tur": "origo",
@@ -8928,22 +9044,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Aksiyel kesitlerde tiroid kıkırdağın alt kenarı ile krikoid arcus'u düzeyinde, larinks iskeletinin ön-yan dış yüzünde, strap kaslarının ve tiroid loblarının derininde ince kas tabakası olarak izlenir; orta hatta iki kas arasında Lig. cricothyroideum medianum kalır."
+     "tr": "Aksiyel kesitlerde tiroid kıkırdağın alt kenarı ile krikoid arcus'u düzeyinde, larinks iskeletinin ön-yan dış yüzünde, strap kaslarının ve tiroid loblarının derininde ince kas tabakası olarak izlenir; orta hatta iki kas arasında Lig. cricothyreoideum medianum kalır."
     },
     {
      "tur": "klinik",
-     "tr": "R. externus üst polde A. thyroidea superior'a yakın seyrettiğinden tiroidektomide zedelenebilir; kasın felcinde tiz sesler çıkarılamaz, ses çabuk yorulur ve monotonlaşır. Acil krikotirotomide iki kas arasındaki Lig. cricothyroideum medianum krikoid arcus'unun üst kenarına yakın açılır; böylece zarın üst bölümünü çaprazlayan R. cricothyroideus (A. thyroidea superior) korunur."
+     "tr": "R. externus üst polde A. thyroidea superior'a yakın seyrettiğinden tiroidektomide zedelenebilir; kasın felcinde tiz sesler çıkarılamaz, ses çabuk yorulur ve monotonlaşır. Acil krikotirotomide iki kas arasındaki Lig. cricothyreoideum medianum üzerinden hava yoluna ulaşılır; zarın üst bölümünü çaprazlayan R. cricothyroideus (A. thyroidea superior) işlem sırasında zedelenme riski taşır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "784, 786"
+     "sayfa": "600, 657, 662, 773, 775–776, 778, 783–784, 786–787, 790–791"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "889, 891–892, 909"
+     "sayfa": "881, 888–892, 908–909, 1106"
     }
    ]
   },
@@ -8963,12 +9079,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Krikoid laminasının arka yüzünden aritenoidin processus muscularis'ine uzanan yelpaze biçimli kastır; rima glottidis'i açan tek kastır. N. laryngeus recurrens ile innerve edilir; iki taraflı sinir hasarında inspiratuvar stridor ve hava yolu tıkanıklığı gelişebilir."
+    "tr": "Krikoid laminasının arka yüzünden aritenoidin processus muscularis'ine uzanır; rima glottidis'i açan tek kastır. N. laryngeus recurrens ile innerve edilir; iki taraflı sinir hasarında inspiratuvar stridor ve hava yolu tıkanıklığı gelişebilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Krikoid laminasının arka yüzünde, orta hattın iki yanında yer alan yelpaze biçimli kastır; arka yüzü hipofarinksin ön duvarını yapan postkrikoid mukozayla örtülüdür. Lifleri yukarı-dışa doğru aritenoid kıkırdağa yakınsar."
+     "tr": "Krikoid laminasının arka yüzünde, orta hattın iki yanında yer alır; arka yüzü hipofarinksin ön duvarını yapan postkrikoid mukozayla örtülüdür. Lifleri yukarı-dışa doğru aritenoid kıkırdağa yakınsar."
     },
     {
      "tur": "origo",
@@ -8984,7 +9100,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Processus muscularis'i arkaya-içe çekerek aritenoidi dışa döndürür; processus vocalis'ler ve ses kıvrımları birbirinden uzaklaşır. Rima glottidis'i açan tek kastır; inspirasyonda ritmik kasılarak glottisi genişletir."
+     "tr": "Processus muscularis'i arkaya-içe çekerek aritenoidi dışa döndürür; processus vocalis'ler ve ses kıvrımları birbirinden uzaklaşır. Rima glottidis'i açan tek kastır; normal solunumda larinks kasları gevşekken derin inspirasyonda aktif kasılarak glottisi genişletir."
     },
     {
      "tur": "kesitte",
@@ -8995,15 +9111,15 @@
      "tr": "İki taraflı N. laryngeus recurrens hasarında (ör. tiroid cerrahisi) ses kıvrımları orta hatta yakın konumda kalır; ses görece korunurken inspiratuvar stridor ve hava yolu tıkanıklığı gelişebilir, acil trakeostomi gerekebilir. Tek taraflı hasarda ise ses kısıklığı ön plandadır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "784, 791"
+     "sayfa": "757, 763–764, 767, 775, 783–784, 790–792"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "890, 892"
+     "sayfa": "889–890, 892, 894, 899, 906, 908, 913, 1106"
     }
    ]
   },
@@ -9026,7 +9142,7 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Larinks iskeletinin içinde, tiroid laminasının derininde krikoid arcus'unun üst kenarından arkaya-yukarı aritenoide uzanan küçük kastır; içte conus elasticus'a yaslanır, üst kenarı M. thyroarytenoideus'a komşudur."
+     "tr": "Larinks iskeletinin içinde, tiroid laminasının derininde krikoid arcus'unun üst kenarından arkaya-yukarı aritenoide uzanan küçük kastır; içte conus elasticus'a yaslanır, üst kenarı M. thyreoarytenoideus'a komşudur."
     },
     {
      "tur": "origo",
@@ -9042,7 +9158,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Processus muscularis'i öne çekerek aritenoidi içe döndürür ve processus vocalis'leri orta hatta yaklaştırır; ses kıvrımlarının ana addüktörlerindendir ve rima glottidis'in ön (intermembranöz) bölümünü kapatır. Tek başına kasıldığında aritenoidler arasında arkada üçgen bir aralık açık kalır; bu fısıltı konumudur."
+     "tr": "Processus muscularis'i öne çekerek aritenoidi içe döndürür ve processus vocalis'leri orta hatta yaklaştırır; ses kıvrımlarının ana addüktörlerindendir ve rima glottidis'in ön (intermembranöz) bölümünü kapatır. Aritenoid kaslar gevşekken güçlü kasıldığında aritenoidler arasında arkada bir aralık açık kalır; bu fısıltı konumudur."
     },
     {
      "tur": "kesitte",
@@ -9053,15 +9169,15 @@
      "tr": "Tek taraflı N. laryngeus recurrens hasarında bu kas başta olmak üzere aynı taraf addüktörleri çalışmadığından glottis tam kapanamaz; ses kısıklığı, nefesli ses, zayıf öksürük ve sıvı yutarken aspirasyon görülebilir. Sol sinir arcus aortae'nin altından dolandığından göğüs içi hastalıklardan daha sık etkilenir; iki taraf sinir de tiroid cerrahisinde risk altındadır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "775, 784"
+     "sayfa": "645, 775, 778, 780–781, 783–784, 790–792, 1105"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "889–890, 892"
+     "sayfa": "406, 885, 888–892, 906, 908"
     }
    ]
   },
@@ -9080,7 +9196,7 @@
     ]
    },
    "kisaca": {
-    "tr": "İki aritenoid kıkırdağın arka yüzleri arasında enine uzanan tek çiftsiz larinks kasıdır; aritenoidleri yaklaştırarak rima glottidis'in arka bölümünü kapatır. N. laryngeus recurrens ile innerve edilir; uzun entübasyonda bu bölgede arka glottik darlık gelişebilir."
+    "tr": "İki aritenoid kıkırdağın arka yüzleri arasında enine uzanan tek (çiftsiz) larinks kasıdır; aritenoidleri yaklaştırarak rima glottidis'in arka bölümünü kapatır. N. laryngeus recurrens ile innerve edilir."
    },
    "bolumler": [
     {
@@ -9097,7 +9213,7 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "N. laryngeus recurrens; orta hat kası olduğundan iki taraf sinirden de lif alır. N. laryngeus superior'un R. internus'unun da motor lif verdiği bildirilmiştir."
+     "tr": "N. laryngeus recurrens; orta hat kası olduğundan iki taraf sinirden de lif alır. N. laryngeus superior'un R. internus'undan da dallar alır; ancak bu dalların motor lif içerip içermediği tartışmalıdır."
     },
     {
      "tur": "gorev",
@@ -9109,18 +9225,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Endotrakeal tüp glottisin arka bölümüne yaslandığından uzun süreli entübasyonda aritenoidler arası bölgede mukoza ülserasyonu ve arka glottik darlık gelişebilir; darlık aritenoid hareketini kısıtlayarak ses kıvrımı felcini taklit eder. Laringofaringeal reflüde arka komissür mukozası kalınlaşabilir; aynı reflü üst dişlerin palatinal yüzlerinde erozyona da yol açabilir."
+     "tr": "Ses kıvrımları yaklaştırıldığı halde bu kas kasılmadığında aritenoid kıkırdaklar birbirinden ayrı kalır; rima glottidis'in arka bölümünde açıklık oluşur ve hava kaçışı nedeniyle ses nefesli çıkabilir ya da fısıltı (tonsuz konuşma) ortaya çıkar. Kasın M. vocalis ile birlikte aşırı kasılması posterior veya lateral krikoaritenoid kaslarca dengelenemediğinde ise aritenoid kıkırdakların tepesi öne doğru yatabilir ve ses gerginleşebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "783–784"
+     "sayfa": "654, 757, 763–764, 775, 778–781, 783–784, 787–788, 790–791"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "890"
+     "sayfa": "889–892"
     }
    ]
   },
@@ -9140,20 +9256,20 @@
     ]
    },
    "kisaca": {
-    "tr": "Tiroid laminasının iç yüzünden aritenoid kıkırdağa uzanan, ses kıvrımının ana kasıdır; N. laryngeus recurrens ile innerve edilir. Ses kıvrımlarını kısaltıp gevşetir ve glottis kapanmasına katkıda bulunur; sedasyonda görülen laringospazmda refleks olarak kasılır."
+    "tr": "Tiroid kıkırdak açısının iç yüzünden aritenoid kıkırdağa uzanan, ses kıvrımının ana kasıdır; N. laryngeus recurrens ile innerve edilir. Ses kıvrımlarını kısaltıp gevşetir ve glottis kapanmasına katkıda bulunur."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Larinks içinde tiroid laminasının iç yüzü ile ses kıvrımı arasında, paraglottik aralıkta uzanan geniş, ince kas tabakasıdır; içte conus elasticus'a komşudur. Ses bağına bitişik iç lifleri M. vocalis olarak ayrıca adlandırılır; plica aryepiglottica içinde epiglottise uzanan lifleri pars thyroepiglottica'dır."
+     "tr": "Larinks içinde tiroid laminasının iç yüzü ile ses kıvrımı arasında, paraglottik aralıkta uzanan geniş, ince kas tabakasıdır; içte conus elasticus'a komşudur. Ses bağına bitişik iç lifleri M. vocalis olarak ayrıca adlandırılır; plica aryepiglottica içinde epiglottise uzanan lifleri pars thyreoepiglottica'dır."
     },
     {
      "tur": "origo",
-     "tr": "Tiroid kıkırdak açısının iç yüzünün alt yarısı ve komşu Lig. cricothyroideum medianum."
+     "tr": "Tiroid kıkırdak açısının iç yüzünün alt yarısı ve komşu Lig. cricothyreoideum medianum."
     },
     {
      "tur": "insersiyo",
-     "tr": "Aritenoid kıkırdağın ön-yan yüzü; pars thyroepiglottica lifleri plica aryepiglottica'ya ve epiglottisin yan kenarına ulaşır."
+     "tr": "Aritenoid kıkırdağın ön-yan yüzü; pars thyreoepiglottica lifleri plica aryepiglottica'ya ve epiglottisin yan kenarına ulaşır."
     },
     {
      "tur": "innervasyon",
@@ -9161,7 +9277,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Aritenoidleri öne çekerek ses kıvrımlarını kısaltır ve gevşetir, içe döndürerek glottisin kapanmasına yardım eder; ses perdesini alçaltır (M. cricothyroideus'un antagonisti). Pars thyroepiglottica'nın etkisi tartışmalıdır; çoğunlukla aditus laryngis'i genişlettiği kabul edilir."
+     "tr": "Aritenoidleri öne çekerek ses kıvrımlarını kısaltır ve gevşetir, içe döndürerek glottisin kapanmasına yardım eder; ses perdesini alçaltır (M. cricothyreoideus'un antagonisti). Pars thyreoepiglottica'nın etkisi tartışmalıdır; çoğunlukla aditus laryngis'i genişlettiği kabul edilir."
     },
     {
      "tur": "kesitte",
@@ -9169,18 +9285,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Larinks girişine ulaşan su, kan ya da sekresyon N. laryngeus superior aracılığıyla bu kası kasan koruyucu addüktör refleksi başlatır; abartılı ve sürekli yanıt, sedasyonda hava yolunu tıkayan laringospazmdır. Tek taraflı ses kıvrımı felcinde kas atrofiye olur; BT'de aynı tarafta ventriculus laryngis genişler, ses kıvrımı incelir."
+     "tr": "Larinks vestibülüne ya da ventrikülüne ulaşan sıvı ve yabancı cisimler, N. laryngeus superior'un iç dalı aracılığıyla glottisi refleks olarak kapatan koruyucu spazmı (laringospazm) tetikler; M. thyreoarytenoideus'un da katıldığı bu kapanma hava yolunu tıkayabilir. Tek taraflı ses kıvrımı felcinde kas atrofiye olur."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "778, 791"
+     "sayfa": "775, 778–783, 786–787, 790–792"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "890–891"
+     "sayfa": "885–892, 907–909"
     }
    ]
   },
@@ -9752,12 +9868,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Atlastan T3'e kadar omur gövdelerinin önünde uzanan prevertebral kastır; boynu öne eğer ve stabilize eder. Ön yüzünde truncus sympathicus seyreder; akut kalsifik tendiniti retrofaringeal apseyi taklit edebilir."
+    "tr": "Atlastan T3'e kadar omurganın ön yüzünde uzanan prevertebral kastır; boynu öne eğer. Ön yüzünde truncus sympathicus seyreder."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Atlastan T3'e kadar omur gövdelerinin önünde, orta hattın iki yanında uzanır; prevertebral fasya ile örtülüdür ve ön yüzünde truncus sympathicus seyreder. Dikey, üst oblik ve alt oblik kısımları vardır; üst bölümünün ön-dışında M. longus capitis bulunur."
+     "tr": "Atlastan T3'e kadar omurganın ön yüzünde, orta hattın iki yanında uzanır; prevertebral fasya ile örtülüdür ve ön yüzünde truncus sympathicus seyreder. Dikey, üst oblik ve alt oblik kısımları vardır; üst bölümünün ön-dışında M. longus capitis bulunur."
     },
     {
      "tur": "origo",
@@ -9773,7 +9889,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Boyun omurgasını öne eğer ve önden stabilize eder; tek taraflı kasılmada yana eğer, alt oblik kısmın karşı tarafa döndürmeye zayıf katkısı kabul edilir."
+     "tr": "Boyun omurgasını öne eğer; tek taraflı kasılmada yana eğer, alt oblik kısmı ise boynu karşı tarafa döndürür."
     },
     {
      "tur": "kesitte",
@@ -9781,18 +9897,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Akut kalsifik longus colli tendinitinde üst oblik kısmın tendonunda, C1–C2 önünde amorf kalsifikasyon ve prevertebral ödem gelişir; ağrılı yutma ve boyun hareket kısıtlılığıyla retrofaringeal apseyi taklit eder, ayrımda BT belirleyicidir. Ön servikal cerrahide kasın ön yüzündeki truncus sympathicus zedelenirse Horner sendromu gelişebilir."
+     "tr": "Radikal boyun diseksiyonu gibi boyun cerrahilerinde veya boyun yaralanmalarında kasın ön yüzündeki truncus sympathicus zedelenirse Horner sendromu gelişebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "637"
+     "sayfa": "594, 633, 637, 644–645, 655–656, 658, 890–891"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "874"
+     "sayfa": "848, 850, 874–877, 879"
     }
    ]
   },
@@ -9834,7 +9950,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Başı ve üst boyun omurgasını öne eğer; tek taraflı kasıldığında başı aynı tarafa eğer. M. longus colli ile birlikte derin servikal fleksör olarak baş ve boynu önden stabilize eder."
+     "tr": "Başı ve üst boyun omurgasını öne eğer."
     },
     {
      "tur": "kesitte",
@@ -9842,18 +9958,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Faringeal ve odontojenik enfeksiyonlar retrofaringeal aralığa ulaştığında BT'de kasın önünde sıvı koleksiyonu ve prevertebral yumuşak doku kalınlaşması görülür. Lateral retrofaringeal lenf düğümleri (en üstteki Rouvière düğümü) çoğunlukla atlas düzeyinde kasın dış kenarının önünde, A. carotis interna'nın medialindedir; nazofarinks karsinomunun sık tuttuğu bu düğümler ve tümörün kasa yayılımı kesitlerde değerlendirilir."
+     "tr": "Faringeal ve odontojenik enfeksiyonlar retrofaringeal aralığa ulaştığında kasın önünde apse gelişerek farinks arka duvarında kabarıklığa yol açabilir ve aşağıda mediastene yayılabilir. Lateral retrofaringeal lenf düğümleri atlas düzeyinde kasın dış kenarı boyunca ve atlasın massa lateralis'inin önünde yer alır; nazofarinks ile tuba auditiva'dan gelen lenfi üst derin servikal lenf düğümlerine aktarır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "637"
+     "sayfa": "633–634, 637, 639, 641–642, 649, 651, 655, 698, 737, 757–759, 767, 771, 880–881, 905–906, 914"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "874"
+     "sayfa": "128, 850–851, 874–876, 880, 922"
     }
    ]
   },
@@ -9873,12 +9989,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Atlasın massa lateralis'inden os occipitale'nin pars basilaris'ine uzanan kısa prevertebral kastır; başı atlantooksipital eklemde öne eğer. C1–C2 ön dallarından innerve edilir; üst boyun ağrısı trigeminoservikal konverjansla yüze yansıyabilir."
+    "tr": "Atlasın massa lateralis'inden os occipitale'nin pars basilaris'ine uzanan kısa prevertebral kastır; başı atlantooksipital eklemde öne eğer. C1–C2 ön dallarından innerve edilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Atlantooksipital eklemin hemen önünde, M. longus capitis'in üst bölümünün arkasında kalan kısa, yassı prevertebral kastır. Lateralinde M. rectus capitis lateralis bulunur; C1 spinal sinirinin ön dalı iki kasın arasından öne çıkar."
+     "tr": "Atlantooksipital eklemin hemen önünde, M. longus capitis'in üst bölümünün arkasında kalan kısa, yassı prevertebral kastır. Lateralinde M. rectus lateralis capitis bulunur; C1 spinal sinirinin ön dalı iki kasın arasından öne çıkar."
     },
     {
      "tur": "origo",
@@ -9894,26 +10010,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "Başı atlantooksipital eklemde öne eğer ve bu eklemi önden stabilize eder; M. longus capitis ile birlikte başın atlas üzerindeki ince postüral ayarına katılır."
+     "tr": "Başı atlantooksipital eklemde öne eğer."
     },
     {
      "tur": "kesitte",
      "tr": "Küçük olduğundan kesitlerde çoğu zaman ayrı seçilemez; atlantooksipital eklem düzeyinde massa lateralis atlantis'in önünde, M. longus capitis'in arkasında ince bir kas tabakası olarak aranır. Parasagittal MR kesitlerinde kondil ile atlas arasındaki eklemin önünde daha iyi ayırt edilir."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Tek başına klinik önemi sınırlıdır. Üst servikal (C1–C3) duyusal lifler N. trigeminus'un spinal çekirdeğinde trigeminal liflerle aynı ikinci nöronlarda sonlandığından (trigeminoservikal konverjans), kraniyovertebral bölgenin kas ve eklem kaynaklı ağrısı şakak, yüz ve TME bölgesine yansıyabilir; orofasiyal ağrının ayırıcı tanısında üst boyun da değerlendirilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "637, 891"
+     "sayfa": "637, 650–651, 880–881, 891, 905"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "874"
+     "sayfa": "128, 874–876"
     }
    ]
   },
@@ -9931,12 +10043,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Atlasın processus transversus'undan os occipitale'nin processus jugularis'ine uzanan kısa, dikey kastır; başı aynı tarafa yana eğer. C1–C2 ön dallarınca innerve edilir; önünde V. jugularis interna, arkasında A. vertebralis bulunur."
+    "tr": "Atlasın processus transversus'undan os occipitale'nin processus jugularis'ine uzanan kısa, dikey kastır; başı aynı tarafa yana eğer. C1–C2 ön dallarınca innerve edilir; önünde V. jugularis interna yer alır; A. vertebralis ise medialinden çıkarak atlasın massa lateralis'inin arkasına kıvrılır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Atlasın processus transversus'u ile kafa tabanı arasında, atlantooksipital eklemin lateralinde uzanan kısa, dikey kastır. Önünde foramen jugulare'den çıkan V. jugularis interna, iç-arka yanında ise atlasın foramen transversarium'undan çıkıp arkaya kıvrılan A. vertebralis bulunur; medialindeki M. rectus capitis anterior ile arasından C1 spinal sinirinin ön dalı geçer."
+     "tr": "Atlasın processus transversus'u ile kafa tabanı arasında, atlantooksipital eklemin lateralinde uzanan kısa, dikey kastır. Önünde foramen jugulare'den çıkan V. jugularis interna, iç-arka yanında ise atlasın foramen transversarium'undan çıkıp arkaya kıvrılan A. vertebralis bulunur; medialindeki M. rectus anterior capitis ile arasından C1 spinal sinirinin ön dalı geçer."
     },
     {
      "tur": "origo",
@@ -9960,18 +10072,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kasın tutunduğu atlas processus transversus'u, processus mastoideus ile angulus mandibulae arasında derin palpasyonla ele gelir; baş-boyun muayenesinde lenf düğümü ya da kitleyle karıştırılmamalıdır. Kafa tabanının lateral cerrahi yaklaşımlarında kas, önündeki foramen jugulare ve V. jugularis interna ile arkasındaki A. vertebralis için yer işaretidir."
+     "tr": "Kasın tutunduğu atlas processus transversus'u, processus mastoideus ile angulus mandibulae arasında derin palpasyonla ele gelir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "637"
+     "sayfa": "609, 637, 644, 647, 650, 882, 891, 905"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "128, 875"
+     "sayfa": "86, 128, 875–876"
     }
    ]
   },
@@ -9990,12 +10102,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Ensede M. trapezius'un derininde, Lig. nuchae ve üst torakal processus spinosus'lardan processus mastoideus'a uzanan yassı kastır. Başı ekstansiyona getirir ve aynı tarafa döndürür; tetik noktaları baş tepesine ağrı yansıtabilir."
+    "tr": "Ensede M. trapezius'un derininde, Lig. nuchae ve üst torakal processus spinosus'lardan processus mastoideus'a uzanan yassı kastır. Başı ekstansiyona getirir ve aynı tarafa döndürür."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Ensede M. trapezius'un, yukarıda M. sternocleidomastoideus'un derininde, M. semispinalis capitis ve M. longissimus capitis'in yüzeyelinde yer alan yassı, geniş kastır; spinotransversal kas grubundandır. İki taraf kas orta hattan yukarı-dışa ayrılarak V biçimi oluşturur; üst-dış bölümü boynun arka üçgeninin tabanına katılır."
+     "tr": "Ensede M. trapezius'un, yukarıda M. sternocleidomastoideus'un derininde, M. semispinalis capitis ve M. longissimus capitis'in yüzeyelinde yer alan yassı, geniş kastır; sırtın intrensek kaslarının yüzeyel tabakasındandır. Orta hattan yukarı-dışa doğru uzanır; M. sternocleidomastoideus ile M. trapezius arasında kalan bölümü boynun arka üçgeninin tabanına katılır."
     },
     {
      "tur": "origo",
@@ -10007,7 +10119,7 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "Orta servikal spinal sinirlerin arka dallarının (Rr. posteriores) lateral dalları."
+     "tr": "C2 ve C3 spinal sinirlerin arka dallarının (Rr. posteriores) lateral dalları."
     },
     {
      "tur": "gorev",
@@ -10019,18 +10131,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Servikal distonide (spazmodik tortikollis) başı aynı tarafa döndüren kas olarak, karşı taraf M. sternocleidomastoideus ile birlikte botulinum toksini enjeksiyonunun başlıca hedeflerindendir. Ense ağrısı ve gerilim tipi baş ağrısında sık etkilenir; tetik noktaları ağrıyı aynı taraf baş tepesine yansıtabilir."
+     "tr": "Fokal bir distoni olan spazmodik tortikolliste (servikal distoni), M. sternocleidomastoideus ve M. trapezius'un yanı sıra M. splenius capitis'in de katıldığı istemsiz kasılmalar boyunda sürekli dönme, yana eğilme, fleksiyon ya da ekstansiyona yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "634, 905, 908"
+     "sayfa": "631, 634, 655, 881, 905–906, 908, 927"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "120, 124, 128"
+     "sayfa": "120–121, 124, 128, 855, 870, 874–875"
     }
    ]
   },
@@ -10049,20 +10161,20 @@
     ]
    },
    "kisaca": {
-    "tr": "M. splenius capitis'in alt-dış komşusu olan ince kastır; T3–T6 processus spinosus'larından üst servikal transvers çıkıntılara uzanır. Alt servikal Rr. posteriores ile innerve edilir; öne eğik çalışma postüründe sürekli statik yüklenir, tetik noktaları göz arkasına yansıyabilir."
+    "tr": "M. splenius capitis ile devamlılık gösterip daha kaudalde yer alan kalın ve yassı bir kastır; T3–T6 processus spinosus'larından üst servikal transvers çıkıntılara uzanır. Alt servikal Rr. posteriores ile innerve edilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "M. splenius capitis'in alt-dış komşusu olan ince kastır; boyun kökü ve sırtın üst bölümünde M. trapezius, Mm. rhomboidei ve M. serratus posterior superior'un derininde, erektör spina kaslarının yüzeyelinde yer alır. Lifleri yukarı-dışa çıkarak M. splenius capitis'in lateralinden üst servikal transvers çıkıntılara ulaşır."
+     "tr": "M. splenius capitis ile devamlılık gösterip daha kaudalde yer alan kalın ve yassı bir kastır; boyun kökü ve sırtın üst bölümünde M. trapezius, Mm. rhomboidei ve M. serratus posterior superior'un derininde, Erector spinae kaslarının yüzeyelinde yer alır. Lifleri yukarı-dışa çıkarak üst servikal transvers çıkıntılara ulaşır."
     },
     {
      "tur": "origo",
-     "tr": "T3–T6 processus spinosus'ları ve bu düzeydeki Lig. supraspinale."
+     "tr": "T3–T6 processus spinosus'ları."
     },
     {
      "tur": "insersiyo",
-     "tr": "Atlas ve aksisin processus transversus'ları ile çoğunlukla C3'ün tuberculum posterius'u; tutunma yeri M. levator scapulae'nin origosuyla komşudur."
+     "tr": "Atlas ve aksisin processus transversus'ları ile C3'ün tuberculum posterius'u; tutunma yeri M. levator scapulae'nin origosuyla komşudur."
     },
     {
      "tur": "innervasyon",
@@ -10074,22 +10186,18 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Alt boyun ve üst toraks aksiyel kesitlerinde M. splenius capitis'in lateralinde, M. trapezius ve Mm. rhomboidei'nin derininde ince bir kas bandı olarak izlenir; komşu kaslardan ayrımı çoğu zaman güçtür. Üst boyunda M. levator scapulae ile birlikte üst servikal transvers çıkıntılara yaklaşır."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Başın uzun süre öne eğik ve bir yana dönük tutulduğu çalışma postürü bu kası ve öteki boyun ekstansörlerini sürekli statik kasılmada tutar; boyun ağrısı diş hekimlerinde en sık kas-iskelet yakınmaları arasındadır. Tetik noktaları ağrıyı ense köküne ve baş içinden göz arkasına yansıtabilir."
+     "tr": "Alt boyun ve üst toraks aksiyel kesitlerinde M. trapezius ve Mm. rhomboidei'nin derininde yassı bir kas bandı olarak izlenir; komşu kaslardan ayrımı çoğu zaman güçtür. Üst boyunda M. levator scapulae ile birlikte üst servikal transvers çıkıntılara yaklaşır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "891–892, 908, 927"
+     "sayfa": "890–892, 908, 914, 927, 977"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "121, 124"
+     "sayfa": "119–121, 124"
     }
    ]
   },
@@ -10108,12 +10216,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Ensenin derininde, M. semispinalis capitis ile Mm. multifidi arasında uzanan transversospinal kastır; üst torakal transvers çıkıntılardan C2–C5 dikensi çıkıntılarına gider. İki taraflı kasılmada boynu ekstansiyona getirir; aksise tutunan demetinin arka servikal cerrahide korunması önerilir."
+    "tr": "Ensenin derininde, M. semispinalis capitis ile Mm. multifidi arasında uzanan transversospinal kastır; üst torakal transvers çıkıntılardan C2–C5 dikensi çıkıntılarına gider. İki taraflı kasılmada boynu ekstansiyona getirir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Transversospinal kas grubundan, ensenin derin tabakasında yer alan kastır; M. semispinalis capitis'in derininde, Mm. multifidi'nin yüzeyelinde, processus spinosus'ların yanında uzanır. İki semispinalis kası arasındaki yağ planında A. ve V. cervicalis profunda yukarı çıkar."
+     "tr": "Transversospinal kas grubundan, ensenin derin tabakasında yer alan kastır; M. semispinalis capitis'in derininde, Mm. multifidi'nin yüzeyelinde, processus spinosus'ların yanında uzanır. M. semispinalis capitis ile arasındaki aralıkta A. cervicalis profunda yukarı çıkar ve V. cervicalis profunda ona eşlik eder."
     },
     {
      "tur": "origo",
@@ -10125,26 +10233,26 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "Servikal spinal sinirlerin arka dallarının (Rr. posteriores) medial dalları."
+     "tr": "İlgili spinal sinirlerin arka dallarının (Rr. posteriores) medial dalları."
     },
     {
      "tur": "gorev",
-     "tr": "İki taraflı kasılmada boyun omurgasını ekstansiyona getirir ve servikal lordozun korunmasına katılır; tek taraflı kasılmada boynu karşı tarafa döndürür. Aksise tutunan güçlü demeti üst boyun omurgasını arkadan stabilize eder."
+     "tr": "İki taraflı kasılmada boyun omurgasını ekstansiyona getirir ve servikal lordozun korunmasına katılır; tek taraflı kasılmada boynu karşı tarafa döndürür."
     },
     {
      "tur": "kesitte",
      "tr": "Aksiyel kesitlerde C2–C5 düzeyinde processus spinosus'ların yanında, laminaların arkasında ve M. semispinalis capitis'in derininde üçgen-oval kas kesitidir; Mm. multifidi'den çoğu zaman ayrı seçilemez. M. semispinalis capitis ile arasındaki yağ planında A. cervicalis profunda küçük bir damar kesiti (kontrastlı BT'de parlak nokta) olarak görülebilir."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Arka servikal cerrahide (laminoplasti, laminektomi) kasın aksise tutunmasının korunması, ameliyat sonrası servikal lordoz kaybı ve aksiyel boyun ağrısı riskini azaltmak için önerilir. Servikal distonide başın geriye çekildiği tipte (retrokollis) etkilenen derin ekstansörler arasındadır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "908, 910–911"
+     "sayfa": "645, 648, 652, 908, 910–912, 914, 927"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "117, 121, 123–124"
     }
    ]
   },
@@ -10164,16 +10272,16 @@
     ]
    },
    "kisaca": {
-    "tr": "M. erector spinae'nin longissimus kolunun baş bölümüdür; üst torakal ve alt servikal omurlardan processus mastoideus'a uzanır. Başı ekstansiyona getirir, aynı tarafa eğip çevirir; A. occipitalis çoğunlukla derininde seyreder."
+    "tr": "M. erector spinae'nin longissimus kolunun baş bölümüdür; üst torakal ve alt servikal omurlardan processus mastoideus'a uzanır. Başı ekstansiyona getirir, aynı tarafa eğip çevirir; A. occipitalis, kasın mastoid tutunma yerinin medialinden (derininden) geçer."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "M. erector spinae'nin longissimus kolunun baş bölümüdür; ensenin yan bölümünde M. splenius capitis'in derininde, medialindeki M. semispinalis capitis ile lateralindeki M. longissimus cervicis arasında uzanan ince, uzun kastır."
+     "tr": "M. erector spinae'nin longissimus kolunun baş bölümüdür; ensenin yan bölümünde M. splenius capitis'in derininde, medialindeki M. semispinalis capitis ile lateralindeki M. longissimus colli arasında uzanan ince, uzun kastır."
     },
     {
      "tur": "origo",
-     "tr": "Üst dört ya da beş torakal omurun processus transversus'ları ile alt üç ya da dört servikal omurun processus articularis'leri."
+     "tr": "Yaklaşık üst dört torakal omur ile alt üç ya da dört servikal omurun processus transversus'ları."
     },
     {
      "tur": "insersiyo",
@@ -10181,7 +10289,7 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "Orta ve alt servikal spinal sinirlerin arka dallarının (Rr. posteriores) lateral dalları."
+     "tr": "C2 ve C3 spinal sinirlerin arka dallarının (Rr. posteriores) lateral dalları."
     },
     {
      "tur": "gorev",
@@ -10190,21 +10298,17 @@
     {
      "tur": "kesitte",
      "tr": "Aksiyel kesitlerde ensenin yan bölümünde, M. splenius capitis'in derininde ve M. semispinalis capitis'in lateralinde küçük, yassı-oval kas kesitidir; yukarı kesitlerde processus mastoideus'un arka kenarına yaklaşır. İnce olduğundan ayrımı çevresindeki yağ planlarına bağlıdır, MR'da daha kolaydır."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Retroauriküler ve suboksipital cerrahi yaklaşımlarda, örneğin A. occipitalis'in bypass amacıyla hazırlanmasında, arter mastoidin medialindeki olukta çoğunlukla bu kasın derininde bulunur. Ense ağrısında öteki ekstansörlerle birlikte etkilenir; servikal distonide başın yana eğik ve dönük olduğu tiplerde enjeksiyon hedefleri arasında yer alabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "909"
+     "sayfa": "634, 641, 795, 908–909, 927"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "124, 128"
+     "sayfa": "120–121, 124, 128"
     }
    ]
   },
@@ -10224,24 +10328,24 @@
     ]
    },
    "kisaca": {
-    "tr": "M. erector spinae'nin longissimus kolunun boyun bölümüdür; üst torakal omurların processus transversus'larından C2–C6 processus transversus'larına uzanır. Boynu ekstansiyona getirir ve yana büker; spinal sinirlerin arka dallarıyla innerve edilir."
+    "tr": "M. erector spinae'nin longissimus kolunun boyun bölümüdür; C2–C6 omurların processus transversus'larının tuberculum posterius'larından üst dört veya beş torakal omurun processus transversus'larına uzanır. Boynu ekstansiyona getirir ve yana büker; spinal sinirlerin arka dallarıyla innerve edilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "M. erector spinae'nin longissimus kolunun boyun bölümüdür; M. longissimus thoracis'in üst ucunun medialinde başlar, M. longissimus capitis'in lateralinde ve M. splenius cervicis'in derininde yukarı çıkar. Lateralinde M. iliocostalis cervicis bulunur."
+     "tr": "M. erector spinae'nin longissimus kolunun boyun bölümüdür; M. splenius colli'nin derininde yer alır ve M. longissimus capitis ile M. longissimus thoracis'in tendonları arasından torakal bölgeye iner. Lateralinde M. iliocostalis colli bulunur."
     },
     {
      "tur": "origo",
-     "tr": "Üst dört ya da beş torakal omurun processus transversus'larının uçları."
+     "tr": "C2–C6 omurların processus transversus'larının tuberculum posterius'ları."
     },
     {
      "tur": "insersiyo",
-     "tr": "C2–C6 processus transversus'larının tuberculum posterius'ları."
+     "tr": "Üst dört ya da beş torakal omurun processus transversus'ları."
     },
     {
      "tur": "innervasyon",
-     "tr": "Alt servikal ve üst torakal spinal sinirlerin arka dallarının (Rr. posteriores) lateral dalları."
+     "tr": "Alt beş servikal spinal sinirin arka dallarının (Rr. posteriores) lateral dalları."
     },
     {
      "tur": "gorev",
@@ -10249,18 +10353,18 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Alt boyun ve üst toraks aksiyel kesitlerinde transvers çıkıntıların arkasında, M. longissimus capitis'in lateralinde ince kas demetleri olarak izlenir; erektör spinanın komşu demetlerinden çoğu zaman ayrı seçilemez. Servikal transvers çıkıntıların tuberculum posterius'ları yer işaretidir."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Başın öne uzandığı postürde başın ağırlık merkezi öne kayar ve boyun ekstansörlerinin sürekli taşıdığı yük artar; bu durum kronik boyun ağrısıyla ilişkilendirilir. Boyun ekstansörlerinin zayıfladığı nöromüsküler hastalıklarda (ör. miyastenia gravis, ALS) baş öne düşer (düşük baş sendromu); miyasteniye çiğneme kaslarında yorulma ve yutma güçlüğü eşlik edebilir."
+     "tr": "Alt boyun ve üst toraks aksiyel kesitlerinde transvers çıkıntıların arkasında, M. longissimus capitis'in lateralinde ince kas demetleri olarak izlenir; M. erector spinae'nin komşu demetlerinden çoğu zaman ayrı seçilemez. Servikal transvers çıkıntıların tuberculum posterius'ları yer işaretidir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "909"
+     "sayfa": "637, 908–911, 914, 927"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "120–121, 124"
     }
    ]
   },
@@ -10280,7 +10384,7 @@
     ]
    },
    "kisaca": {
-    "tr": "M. erector spinae'nin lateral sütunu M. iliocostalis'in en üst bölümüdür; 3.–6. kaburga açılarından C4–C6 transvers çıkıntılarının arka tüberküllerine uzanır. Boynu ekstansiyona getirir ve yana büker; öne eğik çalışma postüründe statik yüklenir."
+    "tr": "M. erector spinae'nin lateral sütunu M. iliocostalis'in en üst bölümüdür; 3.–6. kaburga açılarından C4–C6 transvers çıkıntılarının arka tüberküllerine uzanır. Tek taraflı kasıldığında boynu aynı tarafa büker; servikal ekstansiyondaki rolü ise sınırlı ve belirsizdir."
    },
    "bolumler": [
     {
@@ -10293,7 +10397,7 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "C4–C6 processus transversus'larının tuberculum posterius'ları; burada M. longissimus cervicis ve skalen kasların tutunma yerlerine komşudur."
+     "tr": "C4–C6 processus transversus'larının tuberculum posterius'ları; burada M. longissimus colli ve skalen kasların tutunma yerlerine komşudur."
     },
     {
      "tur": "innervasyon",
@@ -10301,22 +10405,26 @@
     },
     {
      "tur": "gorev",
-     "tr": "İki taraflı kasıldığında servikal omurgayı ekstansiyona getirir ve dik baş-boyun postürünün korunmasına katkı verir; tek taraflı kasıldığında boynu aynı tarafa yana büker."
+     "tr": "Tek taraflı kasıldığında boynu aynı tarafa yana büker. İki taraflı kasılması servikal omurga ekstansiyonuna katılan hareketler arasında sayılsa da M. erector spinae'nin servikal bölümleri küçük ve kuvvet kapasitesi düşük kaslardır; ekstansiyon için yönelimleri elverişli değildir ve servikal bölgedeki işlevleri tam belirlenmemiştir (başlıca ekstansörleri M. semispinalis ve M. splenius oluşturur)."
     },
     {
      "tur": "kesitte",
-     "tr": "Kesitlerde komşu M. longissimus'tan çoğunlukla ayrı seçilemez. Üst torakal aksiyel kesitlerde angulus costae'ların üzerinde, paraspinal kas kitlesinin en lateral bölümünde aranır; alt boyunda transvers çıkıntıların arka tüberküllerine yaklaşan ince bir kas demetidir."
+     "tr": "Kesitlerde komşu M. longissimus'tan çoğunlukla ayrı seçilemez. Üst torakal aksiyel kesitlerde angulus costae'ların üzerinde, paraspinal kas kitlesinin lateral bölümünde, M. iliocostalis thoracis'in medialinde aranır; alt boyunda transvers çıkıntıların arka tüberküllerine yaklaşan ince bir kas demetidir."
     },
     {
      "tur": "klinik",
-     "tr": "Baş öne eğik çalışıldığında servikal ekstansörler başın ağırlığını taşımak için sürekli kasılı kalır; diş hekimlerinde sık görülen ense ve üst sırt ağrısına bu statik yüklenme katkıda bulunur, ergonomik oturuş ve kısa aralar önerilir. Kesit görüntülerinde paraspinal kaslarda tek taraflı incelme ve yağlanma kronik denervasyonu ya da kullanılmamayı düşündürür."
+     "tr": "Kötü ergonomi, ağrı ya da travma servikal lordozu düzleştirerek alt boyunda hipolordoza ve çenenin öne çıkık duruşuna yol açabilir; kas zorlanması da boyun ağrısının nedenleri arasındadır. Ayrıca derin sırt kaslarının sinir desteğinin hasarlanması ya da hareketsizlik kas kütlesinde azalmaya (atrofi) ve omurga stabilitesinin bozulmasına neden olabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "910, 927, 1083"
+     "sayfa": "124, 638, 890, 904, 908–910, 914–915, 927, 1078, 1083"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "35, 118–121, 124, 847"
     }
    ]
   },
@@ -10341,7 +10449,7 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Mm. transversospinales grubunun orta tabakasıdır; processus spinosus'lar ile processus articularis'ler arasındaki olukta, M. semispinalis cervicis'in derininde ve Mm. rotatores'in yüzeyelinde uzanır. Sakrumdan aksise kadar uzanan kasın en kalın bölümü lumbal bölgededir, boyun bölümü daha incedir."
+     "tr": "Mm. transversospinales grubunun orta tabakasıdır; processus spinosus'lar ile processus articularis'ler arasındaki olukta, M. semispinalis colli'nin derininde ve Mm. rotatores'in yüzeyelinde uzanır. Sakrumdan aksise kadar uzanan kasın en kalın bölümü lumbal bölgededir, boyun bölümü daha incedir."
     },
     {
      "tur": "origo",
@@ -10349,7 +10457,7 @@
     },
     {
      "tur": "insersiyo",
-     "tr": "Lifler 2–4 omur yukarı çıkarak üstteki omurların processus spinosus'larına tutunur; yüzeyel demetler daha uzun, derin demetler daha kısadır. En üst tutunma yeri aksisin processus spinosus'udur."
+     "tr": "Lifler 2–4 omur yukarı çıkarak üstteki omurların processus spinosus'larına tutunur. En üst tutunma yeri aksisin processus spinosus'udur."
     },
     {
      "tur": "innervasyon",
@@ -10357,18 +10465,28 @@
     },
     {
      "tur": "gorev",
-     "tr": "Omur segmentlerini birbirine göre sabitleyerek hareket sırasında omurganın stabilitesine katkıda bulunur. İki taraflı kasılmada boynu ekstansiyona getirir; tek taraflı kasılmada aynı tarafa yana eğer ve karşı tarafa döndürür."
+     "tr": "Omur segmentlerini birbirine göre sabitleyerek hareket sırasında omurganın stabilitesine katkıda bulunur. İki taraflı kasılmada boynu ekstansiyona getirir; tek taraflı kasılmada karşı tarafa döndürür."
     },
     {
      "tur": "kesitte",
-     "tr": "Aksiyel kesitlerde laminalara ve processus spinosus'un yan yüzüne yaslanan, seçilebilen en derin paraspinal kas kesitidir; çoğu kesitte yüzeyelindeki M. semispinalis cervicis'ten ayırmak güçtür. MR'da kas içi yağlanma T1 ağırlıklı görüntülerde parlak alanlar olarak izlenir."
+     "tr": "Aksiyel kesitlerde laminalara ve processus spinosus'un yan yüzüne yaslanan, seçilebilen en derin paraspinal kas kesitidir; çoğu kesitte yüzeyelindeki M. semispinalis colli'den ayırmak güçtür. MR'da kas içi yağlanma T1 ağırlıklı görüntülerde parlak alanlar olarak izlenir."
     },
     {
      "tur": "klinik",
-     "tr": "Kası innerve eden medial dallar faset (zigapofizyal) eklemleri de innerve eder; faset kaynaklı boyun ağrısında tanısal medial dal blokları ve radyofrekans denervasyonu bu ilişkiye dayanır ve işlem kası da denerve edebilir. Segmental stabilizasyondaki rolü nedeniyle kronik boyun ağrısı rehabilitasyonunda hedeflenen derin servikal ekstansörlerdendir."
+     "tr": "Kası innerve eden medial dallar faset (zigapofizyal) eklemleri de innerve eder; faset kaynaklı boyun ağrısında tanısal medial dal blokları ve radyofrekans denervasyonu bu ilişkiye dayanır ve işlem kası da denerve edebilir. Omurlar arasındaki kayma hareketlerine direnç göstererek segmental stabiliteyi desteklediğinden, omurga sorunlarının rehabilitasyonunda derin sırt kaslarının güçlendirilmesi ve koordinasyonu önem taşır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "886–887, 890, 892, 904, 908, 910–912, 914–915, 927–928"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "100, 111, 120–121, 123–125"
+    }
+   ]
   },
   {
    "id": "rotatores",
@@ -10387,12 +10505,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Mm. transversospinales grubunun en derin, kısa segmental kaslarıdır; processus spinosus ile processus transversus arasında uzanır, boyunda düzensiz ve M. multifidus'tan ayrılması güçtür. Spinal sinirlerin dorsal dallarınca innerve edilir; çoğunlukla proprioseptif ve stabilizan rol üstlenir."
+    "tr": "Mm. transversospinales grubunun en derin, kısa segmental kaslarıdır; processus spinosus ile processus transversus arasında uzanır, boyun ve bel bölgelerinde belirgin değildir ve Mm. multifidi'nin derin demetlerinden ayrılması güçtür. Spinal sinirlerin dorsal dallarınca innerve edilir; çoğunlukla proprioseptif ve stabilizan rol üstlenir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Mm. transversospinales grubunun en derin tabakasıdır; M. multifidus'un derininde, laminaların arka yüzüne yaslanarak processus spinosus ile processus transversus arasındaki olukta uzanır. Göğüs bölgesinde en belirgindir; boyunda düzensiz ve değişkendir, çoğu zaman M. multifidus'un en derin demetlerinden ayrılamaz."
+     "tr": "Mm. transversospinales grubunun en derin tabakasıdır; Mm. multifidi'nin derininde, laminaların arka yüzüne yaslanarak processus spinosus ile processus transversus arasındaki olukta uzanır. Göğüs bölgesinde en belirgindir; boyun ve bel bölgelerinde belirgin değildir; buralarda Mm. multifidi'nin en derin demetleriyle temsil edilebilir."
     },
     {
      "tur": "origo",
@@ -10404,7 +10522,7 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "Servikal spinal sinirlerin dorsal dallarının medial dalları."
+     "tr": "İlgili spinal sinirlerin dorsal dallarının medial dalları."
     },
     {
      "tur": "gorev",
@@ -10412,22 +10530,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Kesitlerde ayrı bir kas olarak seçilemez; laminaların hemen arka yüzünde, M. multifidus'un en derin bölümüyle birlikte aranır."
+     "tr": "Kesitlerde ayrı bir kas olarak seçilemez; laminaların hemen arka yüzünde, Mm. multifidi'nin en derin bölümüyle birlikte aranır."
     },
     {
      "tur": "klinik",
-     "tr": "Boyundaki kısa segmental kasların proprioseptif girdisi baş-göz koordinasyonu ve postür kontrolü için önemlidir; boyun yaralanmalarından sonra görülen baş dönmesi ve denge yakınmalarında bu girdinin bozulmasının rol oynadığı düşünülmektedir. Ayrı seçilemedikleri için klinik ve radyolojik değerlendirmede M. multifidus'la birlikte derin servikal ekstansörler içinde ele alınırlar."
+     "tr": "Spinal sinirlerin dorsal dallarının medial dalları zigapofizyal (faset) eklemleri de innerve ettiğinden, bu eklemlere yönelik tanı ve tedavi amaçlı medial dal girişimleri veya zedelenmeler derin sırt kaslarında denervasyona yol açabilir. Postür ve segmental stabilitenin korunmasında rol alan bu kaslar, sırt zorlanmaları ve yaralanma sonrası gelişen refleks kas spazmlarından etkilenebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "910, 912"
+     "sayfa": "894, 904, 910–912, 928"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "121, 123"
+     "sayfa": "100, 111, 120–124, 126, 129–130"
     }
    ]
   },
@@ -10446,7 +10564,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Komşu processus spinosus'lar arasında, Lig. interspinale'nin iki yanında çift olarak uzanan kısa kas demetleridir; boyunda altı çift bulunur. Ekstansiyona zayıf katkı verir, daha çok proprioseptif işlev görür; travmada processus spinosus aralığının açılması servikal instabiliteyi düşündürür."
+    "tr": "Komşu processus spinosus'lar arasında, Lig. interspinale'nin iki yanında çift olarak uzanan kısa kas demetleridir; boyunda altı çift bulunur. Ekstansiyona zayıf katkı verir, daha çok proprioseptif işlev görür."
    },
    "bolumler": [
     {
@@ -10475,18 +10593,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Processus spinosus'lar arasındaki kas-bağ kompleksi boyun fleksiyonunu sınırlayan arka yapıların parçasıdır. Çene-yüz travmalı hastada lateral grafi ya da BT'de komşu processus spinosus'lar arasının belirgin açılması arka bağ kompleksinin yaralandığını ve servikal instabiliteyi düşündürür; boyun yaralanması dışlanana kadar boyun sabitlenir."
+     "tr": "Processus spinosus'lar arasındaki kas-bağ kompleksi boyun fleksiyonunu sınırlayan arka yapıların parçasıdır. Zorlayıcı boyun fleksiyonu yaralanmalarında kas koruyuculuğu yitirildiğinde arka bağlar yırtılabilir ve arka bağ kompleksinin hasarı omurga instabilitesine neden olabilir; belirgin kemik bulgusu vermeyen saf bağ yaralanmalarını radyografide saptamak güç olduğundan yumuşak doku hasarı MR ile gösterilebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "912"
+     "sayfa": "912–915, 927"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "123"
+     "sayfa": "81, 92, 110, 112, 123–124, 126, 846"
     }
    ]
   },
@@ -10511,7 +10629,7 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Ensenin en derin tabakasındaki arka suboksipital kaslardandır; M. semispinalis capitis'in derininde, orta hattın hemen yanında aksisten oksipital kemiğe yukarı ve dışa doğru genişleyerek uzanır. Suboksipital üçgenin üst-iç sınırını oluşturur; medialinde, kısmen onun tarafından örtülen M. rectus capitis posterior minor bulunur."
+     "tr": "Ensenin en derin tabakasındaki arka suboksipital kaslardandır; M. semispinalis capitis'in derininde, orta hattın hemen yanında aksisten oksipital kemiğe yukarı ve dışa doğru genişleyerek uzanır. Suboksipital üçgenin üst-iç sınırını oluşturur; medialinde, kısmen onun tarafından örtülen M. rectus posterior minor capitis bulunur."
     },
     {
      "tur": "origo",
@@ -10531,22 +10649,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Aksiyel kesitlerde atlas düzeyinde M. semispinalis capitis'in derininde, M. rectus capitis posterior minor'un yüzeyelinde ve lateralinde yassı bir kas kesitidir. Koronal kesitte iki taraf kası aksisin processus spinosus'undan yukarı doğru V biçiminde ayrılarak oksipital kemiğe uzanır."
+     "tr": "Aksiyel kesitlerde atlas düzeyinde M. semispinalis capitis'in derininde, M. rectus posterior minor capitis'in yüzeyelinde ve lateralinde yassı bir kas kesitidir. Koronal kesitte iki taraf kası aksisin processus spinosus'undan yukarı doğru V biçiminde ayrılarak oksipital kemiğe uzanır."
     },
     {
      "tur": "klinik",
-     "tr": "Suboksipital üçgenin tabanında atlasın arcus posterior'u üzerinde A. vertebralis ve N. suboccipitalis bulunur; arka kraniyoservikal girişimlerde üçgeni sınırlayan kaslar arterin yer işaretidir. Başın boyna göre ekstansiyonunda bu kas diğer suboksipital kaslar ve M. semispinalis capitis ile birlikte çalışır; nazal hava yolu darlığı ve ağız solunumunda baş bu yönde konumlanma eğilimi gösterir ve lateral sefalometride kraniyoservikal açıyla değerlendirilir."
+     "tr": "Suboksipital üçgenin tabanında atlasın arcus posterior'u üzerinde A. vertebralis ve N. suboccipitalis bulunur. Başın boyna göre ekstansiyonunda bu kas diğer suboksipital kaslar ve M. semispinalis capitis ile birlikte çalışır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "881, 892, 906, 912"
+     "sayfa": "644, 881, 892, 905–906, 912, 914, 926"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "127–128"
+     "sayfa": "126–129"
     }
    ]
   },
@@ -10567,12 +10685,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Atlasın tuberculum posterius'undan linea nuchalis inferior'un medial bölümüne uzanan, orta hatta en yakın suboksipital kastır. N. suboccipitalis ile innerve edilir; miyodural köprü ve servikojenik baş ağrısı nedeniyle yüz ağrısı ayırıcı tanısında anılır."
+    "tr": "Atlasın tuberculum posterius'undan linea nuchalis inferior'un medial bölümüne uzanan, orta hatta en yakın suboksipital kastır. N. suboccipitalis ile innerve edilir; membrana atlantooccipitalis posterior aracılığıyla dura spinalis ile yumuşak doku bağlantısı kurar ve başın ekstansiyonu ile postür kontrolüne katılır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Arka suboksipital kasların en medialidir; orta hattın yanında, atlasın arcus posterior'u ile oksipital kemik arasında ve membrana atlantooccipitalis posterior'un arkasında yer alır. Lateral bölümü M. rectus capitis posterior major ile örtülüdür; suboksipital üçgenin sınırlarına katılmaz."
+     "tr": "Arka suboksipital kasların en medialidir; orta hattın yanında, atlasın arcus posterior'u ile oksipital kemik arasında ve membrana atlantooccipitalis posterior'un arkasında yer alır. Lateral bölümü M. rectus posterior major capitis ile örtülüdür; suboksipital üçgenin sınırlarına katılmaz."
     },
     {
      "tur": "origo",
@@ -10592,22 +10710,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Aksiyel kesitlerde foramen magnum ile atlasın arcus posterior'u arasında, orta hattın hemen iki yanında ve M. rectus capitis posterior major'un medialinde ve kısmen derininde küçük kas kesitleridir; parasagittal kesitte atlasın tuberculum posterius'undan oksipital kemiğe uzanan kısa kas olarak seçilir."
+     "tr": "Aksiyel kesitlerde foramen magnum ile atlasın arcus posterior'u arasında, orta hattın hemen iki yanında ve M. rectus posterior major capitis'in medialinde ve kısmen derininde küçük kas kesitleridir; parasagittal kesitte atlasın tuberculum posterius'undan oksipital kemiğe uzanan kısa kas olarak seçilir."
     },
     {
      "tur": "klinik",
-     "tr": "Kas ile spinal dura mater arasında membrana atlantooccipitalis posterior düzeyinde bağ dokusu köprüsü (miyodural köprü) tanımlanmıştır; baş hareketlerinde duranın içe katlanmasını önlediği ve servikojenik baş ağrısında rol oynayabileceği ileri sürülmüştür. C1–C3 kökenli ağrı trigeminoservikal konverjans nedeniyle alın, göz çevresi ve şakağa yansıyabildiğinden yüz ağrısı ve TME bozukluklarının ayırıcı tanısında boyun kaynağı da düşünülür."
+     "tr": "Kas, genellikle kas veya tendon lifleri içeren bir yumuşak doku köprüsüyle membrana atlantooccipitalis posterior'a bağlanır; bu zar da ön yüzüyle aynı bölgede dura spinalis'e sıkıca tutunur. Arka kraniyal fossa durası üst servikal sinirlerden (C1–C3) duyu lifleri alır ve üst servikal arka kök afferentleri de N. trigeminus'un spinal çekirdeğinin kaudal bölümünde sinaps yapar; duradan doğan ağrı ilgili servikal ya da trigeminal dağılım alanlarına baş ağrısı olarak yansıyabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "912, 926"
+     "sayfa": "491, 620, 881, 891, 905, 912–913, 926"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "127"
+     "sayfa": "126–128, 964–965"
     }
    ]
   },
@@ -10627,20 +10745,20 @@
     ]
    },
    "kisaca": {
-    "tr": "Atlasın processus transversus'undan oksipital kemiğe uzanan kısa suboksipital kastır; suboksipital üçgenin üst-dış sınırını oluşturur, başı ekstansiyona getirir ve aynı tarafa eğer. N. suboccipitalis innerve eder; tetik noktaları göz çevresi ve şakağa yayılan baş ağrısı yapabilir."
+    "tr": "Atlasın processus transversus'undan oksipital kemiğe uzanan kısa suboksipital kastır; suboksipital üçgenin üst-dış sınırını oluşturur, başı ekstansiyona getirir ve aynı tarafa eğer. N. suboccipitalis innerve eder."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Arka suboksipital kaslardandır ve suboksipital üçgenin üst-dış sınırını oluşturur. Atlasın transvers çıkıntısından oksipital kemiğe yukarı ve içe doğru genişleyerek uzanır; M. semispinalis capitis ve M. splenius capitis'in derininde kalır."
+     "tr": "Arka suboksipital kaslardandır ve suboksipital üçgenin üst-dış sınırını oluşturur. Atlasın transvers çıkıntısından oksipital kemiğe yukarı ve arkaya doğru genişleyerek uzanır; M. semispinalis capitis ve M. splenius capitis'in derininde kalır."
     },
     {
      "tur": "origo",
-     "tr": "Atlasın processus transversus'unun üst yüzü; burada M. obliquus capitis inferior'un tutunma yerine komşudur."
+     "tr": "Atlasın processus transversus'unun üst yüzü; burada M. obliquus inferior capitis'in tutunma yerine komşudur."
     },
     {
      "tur": "insersiyo",
-     "tr": "Os occipitale'de linea nuchalis superior ile inferior arasında, M. semispinalis capitis'in lateraline tutunur ve M. rectus capitis posterior major'un tutunma yerini kısmen örter."
+     "tr": "Os occipitale'de linea nuchalis superior ile inferior arasında, M. semispinalis capitis'in lateraline tutunur ve M. rectus posterior major capitis'in tutunma yerini kısmen örter."
     },
     {
      "tur": "innervasyon",
@@ -10652,22 +10770,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Aksiyel kesitlerde atlas ile oksipital kemik arasında, M. rectus capitis posterior major'un lateralinde ve M. splenius capitis'in derininde izlenir; koronal ve sagittal kesitlerde atlasın transvers çıkıntısından oksipital kemiğe yükselen kısa kastır."
+     "tr": "Aksiyel kesitlerde atlas ile oksipital kemik arasında, M. rectus posterior major capitis'in lateralinde ve M. splenius capitis'in derininde izlenir; koronal ve sagittal kesitlerde atlasın transvers çıkıntısından oksipital kemiğe yükselen kısa kastır."
     },
     {
      "tur": "klinik",
-     "tr": "Kasın başladığı atlas transvers çıkıntısındaki foramen transversarium'dan çıkan A. vertebralis arkaya ve içe kıvrılarak suboksipital üçgenin tabanına geçer; bu bölgedeki girişim ve enjeksiyonlarda arterin yakınlığı gözetilir. Suboksipital kaslardaki tetik noktaları enseden göz çevresi ve şakağa yayılan baş ağrısına yol açabilir; TME kaynaklı ağrının ayırıcı tanısında ense kasları da muayene edilir."
+     "tr": "Kasın başladığı atlas transvers çıkıntısındaki foramen transversarium'dan çıkan A. vertebralis arkaya ve içe kıvrılarak suboksipital üçgenin tabanına geçer; bu nedenle atlasın arka arkına (arcus posterior atlantis) yönelik cerrahi girişimlerde arter yaralanması riski gözetilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "912"
+     "sayfa": "644, 881, 891, 905, 912, 926"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "127–128"
+     "sayfa": "126–128, 130"
     }
    ]
   },
@@ -10687,7 +10805,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Aksisin processus spinosus'undan atlasın processus transversus'una uzanan, suboksipital üçgenin alt-dış sınırını yapan kalın oblik kastır; başı aynı tarafa döndürür. N. suboccipitalis ile innerve edilir; N. occipitalis major alt kenarını dolanır."
+    "tr": "Aksisin processus spinosus'undan atlasın processus transversus'una uzanan, suboksipital üçgenin alt-dış sınırını yapan oblik kastır; başı aynı tarafa döndürür. N. suboccipitalis ile innerve edilir; N. occipitalis major alt kenarını dolanır."
    },
    "bolumler": [
     {
@@ -10696,7 +10814,7 @@
     },
     {
      "tur": "origo",
-     "tr": "Aksisin processus spinosus'unun ucu ve dış yüzü ile komşu lamina bölümü."
+     "tr": "Aksisin processus spinosus'unun dış yüzü ile komşu lamina bölümü."
     },
     {
      "tur": "insersiyo",
@@ -10704,7 +10822,7 @@
     },
     {
      "tur": "innervasyon",
-     "tr": "N. suboccipitalis (C1 spinal sinirinin dorsal dalı); C2 dorsal dalı da kasa ince bir dal verir."
+     "tr": "N. suboccipitalis (C1 spinal sinirinin dorsal dalı)."
     },
     {
      "tur": "gorev",
@@ -10716,18 +10834,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "C2 dorsal dalı atlasın arcus posterior'u ile aksis laminası arasından kasın alt kenarının altında çıkar; medial dalı olan N. occipitalis major kasın alt kenarını dolanıp kas ile M. semispinalis capitis arasından yükselir ve bu bölgedeki sıkışma oksipital nevraljinin olası nedenlerinden sayılır. Ultrason eşliğinde N. occipitalis major bloğu sinirin bu kasın yüzeyelinde seyrettiği C2 düzeyinde yapılabilir; oksipital nevraljide ağrı enseden verteks yönüne yayılır, göz çevresine de yansıyabilir."
+     "tr": "C2 dorsal dalı aksis laminası ile kasın arasından geçerek kasın alt kenarının altında dallarına ayrılır; medial dalı olan N. occipitalis major kasın alt kenarını dolanıp kas ile M. semispinalis capitis arasından yükselir. N. occipitalis major'un hasarı ya da irritasyonu, sinirin dağılım alanında ağrı ve paresteziye yol açan oksipital nevraljinin en sık nedenidir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "912"
+     "sayfa": "892, 906, 912–913, 926–927"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "127–129"
+     "sayfa": "103, 127–129, 945"
     }
    ]
   },
