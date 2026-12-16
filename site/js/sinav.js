@@ -1,0 +1,842 @@
+// @ts-check
+// Türkiye sınavlarına dönük 5 şıklı (A–E) çoktan seçmeli soru üretimi ve sınav
+// turu mantığı (KARARLAR.md, 507): yalnız onaylı veriden (kas kartları, kemik
+// işaretleri, eklem hareket açıklıkları) deterministik sorular türetir; metin ya da
+// bilgi uydurmaz. DOM'a dokunmaz; sinama/sinav.test.mjs içinde sınanır.
+
+import { yapiAdi } from './veri.js';
+
+/**
+ * @typedef {import('./veri.js').Yapi} Yapi
+ * @typedef {import('./veri.js').Kart} Kart
+ * @typedef {import('./veri.js').KartTablolari} KartTablolari
+ * @typedef {import('./isaret.js').IsaretDizini} IsaretDizini
+ * @typedef {import('./isaret.js').Isaret} Isaret
+ * @typedef {'tr' | 'en'} ArayuzDili
+ * @typedef {'tumu' | 'ust-ekstremite' | 'alt-ekstremite' | 'bas-govde'} SinavBolgesi
+ * @typedef {'karma' | 'sinir' | 'hareket' | 'yapisma' | 'isaret'} SinavKonusu
+ * @typedef {'calisma' | 'deneme'} SinavBicimi
+ * @typedef {'sinir' | 'hareket' | 'yapisma' | 'isaret'} SoruKonusu
+ * @typedef {'ust-ekstremite' | 'alt-ekstremite' | 'bas-govde'} SoruBolgesi
+ * @typedef {{
+ *   id: string,
+ *   konu: SoruKonusu,
+ *   bolge: SoruBolgesi,
+ *   olumsuz: boolean,
+ *   kok: string,
+ *   vurgu: string,
+ *   secenekler: string[],
+ *   dogruIndeks: number,
+ *   yapiId: string,
+ *   aciklama: string,
+ *   kanca?: string,
+ *   klinik?: string,
+ *   kaynak?: string,
+ * }} SinavSorusu
+ * @typedef {{ eklemler: { id: string, dogrulandi?: boolean, hareketler: { hareket: string, aci: number, aralik?: string, not?: { tr?: string, en?: string }, kaynak?: { eser: string, sayfa?: string } }[] }[] }} HareketDosyasi
+ * @typedef {{ surum: 1, bicim: SinavBicimi, bolge: SinavBolgesi, konu: SinavKonusu, dil: ArayuzDili, sorular: SinavSorusu[], secimler: (number | null)[], sira: number, bitti: boolean, basla: number }} SinavTuru
+ */
+
+export const SINAV_HARFLERI = Object.freeze(['A', 'B', 'C', 'D', 'E']);
+export const SINAV_SECENEK_SAYISI = 5;
+export const SINAV_DOGRU_PUANI = 10;
+export const SINAV_BOLGELERI = Object.freeze(/** @type {const} */ (['tumu', 'ust-ekstremite', 'alt-ekstremite', 'bas-govde']));
+export const SINAV_KONULARI = Object.freeze(/** @type {const} */ (['karma', 'sinir', 'hareket', 'yapisma', 'isaret']));
+export const SINAV_BICIMLERI = Object.freeze(/** @type {const} */ (['calisma', 'deneme']));
+export const SINAV_SAYILARI = Object.freeze([10, 20]);
+
+const HAREKET_BOLGESI = Object.freeze(/** @type {Record<string, SoruBolgesi>} */ ({
+  omuz: 'ust-ekstremite',
+  dirsek: 'ust-ekstremite',
+  'on-kol': 'ust-ekstremite',
+  'el-bilegi': 'ust-ekstremite',
+  kalca: 'alt-ekstremite',
+  diz: 'alt-ekstremite',
+  'ayak-bilegi': 'alt-ekstremite',
+}));
+
+const HAREKET_YAPISI = Object.freeze(/** @type {Record<string, string>} */ ({
+  omuz: 'articulatio_glenohumeralis',
+  dirsek: 'articulatio_cubiti',
+  'on-kol': 'articulatio_radioulnaris_distalis',
+  'el-bilegi': 'articulatio_radiocarpea',
+  kalca: 'articulatio_coxae',
+  diz: 'articulatio_genus',
+  'ayak-bilegi': 'articulatio_talocruralis',
+}));
+
+const ACI_HAVUZU = Object.freeze([10, 15, 20, 30, 35, 40, 45, 60, 75, 85, 90, 110, 120, 135, 150, 165, 180]);
+
+/**
+ * Diziyi yinelemesiz karıştırır (Fisher–Yates).
+ * @template T
+ * @param {readonly T[]} dizi
+ * @param {() => number} rastgele
+ * @returns {T[]}
+ */
+export function karistir(dizi, rastgele) {
+  const a = [...dizi];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rastgele() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/**
+ * Tohumlu sözde rastgele sayı üreteci (mulberry32).
+ * @param {number} tohum
+ * @returns {() => number}
+ */
+export function tohumlu(tohum) {
+  let t = tohum >>> 0;
+  return () => {
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** @param {string} metin */
+function sade(metin) {
+  return metin
+    .replace(/[İIı]/g, 'i')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** @param {string} metin */
+function basBuyuk(metin) {
+  const t = metin.trim();
+  return t ? t[0].toUpperCase() + t.slice(1) : '';
+}
+
+/** @param {string | undefined} bolge @returns {SoruBolgesi} */
+export function bolgeGrubu(bolge) {
+  if (bolge === 'ust-ekstremite') return 'ust-ekstremite';
+  if (bolge === 'alt-ekstremite') return 'alt-ekstremite';
+  return 'bas-govde';
+}
+
+/** @param {Yapi} yapi @param {ArayuzDili} dil */
+function adAl(yapi, dil) {
+  return yapiAdi(yapi, dil === 'en' ? 'en' : 'la');
+}
+
+/** @param {Yapi} yapi @param {ArayuzDili} dil */
+function aciklamaAdi(yapi, dil) {
+  const ana = adAl(yapi, dil);
+  if (dil === 'tr' && yapi.trOnayli && yapi.ad.tr && sade(yapi.ad.tr) !== sade(ana)) {
+    return `${ana} (${yapi.ad.tr})`;
+  }
+  return ana;
+}
+
+/** @param {Kart | undefined} kart @param {ArayuzDili} dil @returns {{ kanca?: string, klinik?: string, kaynak?: string }} */
+function kartEkleri(kart, dil) {
+  if (!kart || kart.dogrulandi !== true) return {};
+  const kanca = dil === 'tr' ? kart.kanca?.tr?.trim() : undefined;
+  const hamKlinik = (dil === 'en' ? kart.klinik?.en : kart.klinik?.tr)?.trim();
+  let klinik;
+  if (hamKlinik) {
+    const cumleler = hamKlinik.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ').trim();
+    klinik = cumleler.length > 260 ? `${cumleler.slice(0, 257).trimEnd()}…` : cumleler;
+  }
+  const kaynak = (kart.kaynak ?? [])
+    .map((k) => (k.sayfa ? `${k.eser}, s. ${k.sayfa}` : k.eser))
+    .join(' · ') || undefined;
+  return { ...(kanca ? { kanca } : {}), ...(klinik ? { klinik } : {}), ...(kaynak ? { kaynak } : {}) };
+}
+
+/** @param {{ eser: string, sayfa?: string } | undefined} k */
+function tekKaynak(k) {
+  if (!k) return undefined;
+  return k.sayfa ? `${k.eser}, s. ${k.sayfa}` : k.eser;
+}
+
+/** @param {string | undefined} aciklama */
+function duyusalSinirMi(aciklama) {
+  return Boolean(aciklama && /^propriyoseptif/i.test(aciklama.trim()));
+}
+
+/**
+ * Verilen doğru şık ve 4 çeldiriciyi karıştırarak 5 şıklı dizi kurar.
+ * @param {string} dogru
+ * @param {string[]} celdiriciler
+ * @param {() => number} rastgele
+ * @returns {{ secenekler: string[], dogruIndeks: number } | null}
+ */
+function besSikKur(dogru, celdiriciler, rastgele) {
+  const gorulen = new Set([sade(dogru)]);
+  /** @type {string[]} */
+  const temiz = [];
+  for (const c of celdiriciler) {
+    const k = sade(c);
+    if (!k || gorulen.has(k)) continue;
+    gorulen.add(k);
+    temiz.push(c.trim());
+    if (temiz.length === SINAV_SECENEK_SAYISI - 1) break;
+  }
+  if (temiz.length < SINAV_SECENEK_SAYISI - 1) return null;
+  const karisik = karistir([dogru.trim(), ...temiz], rastgele);
+  const dogruIndeks = karisik.findIndex((x) => sade(x) === sade(dogru));
+  if (dogruIndeks < 0) return null;
+  return { secenekler: karisik, dogruIndeks };
+}
+
+/**
+ * Onaylı platform verisinden TUS / DUS / komite biçiminde 5 şıklı soru havuzu kurar.
+ * @param {{
+ *   yapilar: Yapi[],
+ *   tablolar: KartTablolari | null,
+ *   isaretDizini: IsaretDizini | null,
+ *   hareketDosyasi: HareketDosyasi | null,
+ *   dil: ArayuzDili,
+ *   taslak?: boolean,
+ *   rastgele?: () => number,
+ * }} girdi
+ * @returns {SinavSorusu[]}
+ */
+export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi, dil, taslak = false, rastgele = Math.random }) {
+  /** @type {SinavSorusu[]} */
+  const sorular = [];
+  const kimlikten = new Map(yapilar.map((y) => [y.id, y]));
+  const sinirTablosu = tablolar?.sinirler ?? {};
+  const terimler = tablolar?.kasTerimleri;
+  const dilKodu = dil === 'en' ? 'en' : 'tr';
+
+  /** @param {string} id */
+  const sinirAdi = (id) => {
+    const s = sinirTablosu[id];
+    if (!s) return id;
+    return basBuyuk(dil === 'en' ? (s.en ?? s.tam) : s.tam);
+  };
+
+  // Uygun kaslar: adı yayında (taslakta hepsi), kas bilgisi var ve kartı onaylı (taslakta hepsi)
+  const kasKayitlari = yapilar.filter((y) => y.kart?.kas && (taslak || (y.adYayinda && y.kart.dogrulandi === true)));
+
+  // ---------------------------------------------------------------------------
+  // 1. SİNİR SORULARI (1A olumlu motor sinir, 1B olumsuz kas, 1C kök düzeyi)
+  // ---------------------------------------------------------------------------
+  const motorSinirHavuzu = new Map(); // bolge -> Set<sinirId>
+  const tumMotorSinirler = new Set();
+  const sinirKasHaritasi = new Map(); // sinirId -> Map<bolge, Yapi[]>
+  const kokHavuzu = new Map(); // bolge -> Set<string>
+  const tumKokler = new Set();
+
+  for (const y of kasKayitlari) {
+    const kas = y.kart?.kas;
+    if (!kas) continue;
+    const bolge = bolgeGrubu(y.bolge);
+    const motorlar = kas.sinir.filter((s) => !duyusalSinirMi(s.aciklama));
+    for (const s of motorlar) {
+      if (!sinirTablosu[s.id]) continue;
+      if (!motorSinirHavuzu.has(bolge)) motorSinirHavuzu.set(bolge, new Set());
+      motorSinirHavuzu.get(bolge).add(s.id);
+      tumMotorSinirler.add(s.id);
+      if (!sinirKasHaritasi.has(s.id)) sinirKasHaritasi.set(s.id, new Map());
+      if (!/değişken|bazen/i.test(s.aciklama ?? '')) {
+        const bm = sinirKasHaritasi.get(s.id);
+        if (!bm.has(bolge)) bm.set(bolge, []);
+        bm.get(bolge).push(y);
+      }
+    }
+    const kokler = [...new Set(motorlar.map((s) => (s.kok ?? '').trim()).filter((k) => k && !k.startsWith('CN')))];
+    if (kokler.length === 1) {
+      if (!kokHavuzu.has(bolge)) kokHavuzu.set(bolge, new Set());
+      kokHavuzu.get(bolge).add(kokler[0]);
+      tumKokler.add(kokler[0]);
+    }
+  }
+
+  for (const y of kasKayitlari) {
+    const kas = y.kart?.kas;
+    if (!kas) continue;
+    const bolge = bolgeGrubu(y.bolge);
+    const motorlar = kas.sinir.filter((s) => !duyusalSinirMi(s.aciklama) && Boolean(sinirTablosu[s.id]));
+    const tumSinirIdleri = new Set(kas.sinir.map((s) => s.id));
+    const benzersizMotor = [...new Set(motorlar.map((s) => s.id))];
+    const ek = kartEkleri(y.kart, dil);
+    const kasAdi = adAl(y, dil);
+
+    // 1A: Tek motor sinirli kas → siniri sor
+    if (benzersizMotor.length === 1) {
+      const dogruId = benzersizMotor[0];
+      const dogruMetin = sinirAdi(dogruId);
+      const bolgeAday = karistir([...(motorSinirHavuzu.get(bolge) ?? [])], rastgele);
+      const digerAday = karistir([...tumMotorSinirler], rastgele);
+      const celdiriciMetinler = [...bolgeAday, ...digerAday]
+        .filter((sid) => !tumSinirIdleri.has(sid))
+        .map((sid) => sinirAdi(sid));
+      const sik = besSikKur(dogruMetin, celdiriciMetinler, rastgele);
+      if (sik) {
+        const kokNot = motorlar[0].kok ? ` (${motorlar[0].kok})` : '';
+        sorular.push({
+          id: `sinir-motor:${y.id}`,
+          konu: 'sinir',
+          bolge,
+          olumsuz: false,
+          kok: dil === 'en'
+            ? `Which nerve provides the motor innervation of ${kasAdi}?`
+            : `Aşağıdaki sinirlerden hangisi ${kasAdi} için motor innervasyonu sağlar?`,
+          vurgu: '',
+          ...sik,
+          yapiId: y.id,
+          aciklama: dil === 'en'
+            ? `${aciklamaAdi(y, dil)} is innervated by ${dogruMetin}${kokNot}.`
+            : `${aciklamaAdi(y, dil)}, ${dogruMetin}${kokNot} tarafından innerve edilir.`,
+          ...ek,
+        });
+      }
+    }
+
+    // 1C: Tek spinal kök aralığı olan kas → kök düzeyini sor
+    const kokler = [...new Set(motorlar.map((s) => (s.kok ?? '').trim()).filter((k) => k && !k.startsWith('CN')))];
+    if (kokler.length === 1) {
+      const dogruKok = kokler[0];
+      const adayKokler = [
+        ...karistir([...(kokHavuzu.get(bolge) ?? [])], rastgele),
+        ...karistir([...tumKokler], rastgele),
+      ].filter((k) => sade(k) !== sade(dogruKok));
+      const sik = besSikKur(dogruKok, adayKokler, rastgele);
+      if (sik) {
+        sorular.push({
+          id: `sinir-kok:${y.id}`,
+          konu: 'sinir',
+          bolge,
+          olumsuz: false,
+          kok: dil === 'en'
+            ? `What are the predominant spinal root levels supplying ${kasAdi}?`
+            : `${kasAdi} için motor innervasyonun başlıca spinal segment (kök) düzeyi aşağıdakilerden hangisidir?`,
+          vurgu: '',
+          ...sik,
+          yapiId: y.id,
+          aciklama: dil === 'en'
+            ? `Spinal segments for ${aciklamaAdi(y, dil)}: ${dogruKok} (via ${benzersizMotor.map(sinirAdi).join(', ')}).`
+            : `${aciklamaAdi(y, dil)} innervasyon düzeyi: ${dogruKok} (${benzersizMotor.map(sinirAdi).join(', ')}).`,
+          ...ek,
+        });
+      }
+    }
+  }
+
+  // 1B: Olumsuz sinir sorusu ("Aşağıdaki kaslardan hangisi <Sinir> tarafından uyarılmaz?")
+  for (const [sinirId, bolgeHaritasi] of sinirKasHaritasi) {
+    for (const [bolge, liste] of bolgeHaritasi) {
+      if (liste.length < 4) continue;
+      const uyaranlar = karistir(liste, rastgele).slice(0, 4);
+      const uyarmayanAday = karistir(
+        kasKayitlari.filter((k) => bolgeGrubu(k.bolge) === bolge && !k.kart?.kas?.sinir.some((s) => s.id === sinirId)),
+        rastgele,
+      )[0];
+      if (!uyarmayanAday) continue;
+      const dogruMetin = adAl(uyarmayanAday, dil);
+      const sik = besSikKur(dogruMetin, uyaranlar.map((u) => adAl(u, dil)), rastgele);
+      if (!sik) continue;
+      const sinirMetni = sinirAdi(sinirId);
+      const adayMotor = (uyarmayanAday.kart?.kas?.sinir ?? []).filter((s) => !duyusalSinirMi(s.aciklama)).map((s) => sinirAdi(s.id));
+      sorular.push({
+        id: `sinir-degil:${sinirId}:${bolge}`,
+        konu: 'sinir',
+        bolge,
+        olumsuz: true,
+        kok: dil === 'en'
+          ? `Which of the following muscles is NOT innervated by ${sinirMetni}?`
+          : `Aşağıdaki kaslardan hangisi ${sinirMetni} tarafından uyarılmaz?`,
+        vurgu: dil === 'en' ? 'NOT' : 'uyarılmaz',
+        ...sik,
+        yapiId: uyarmayanAday.id,
+        aciklama: dil === 'en'
+          ? `${aciklamaAdi(uyarmayanAday, dil)} is innervated by ${adayMotor.join(', ')}; the remaining muscles receive motor fibres from ${sinirMetni}.`
+          : `${aciklamaAdi(uyarmayanAday, dil)}, ${adayMotor.join(', ')} tarafından uyarılır; öbür dört kas ${sinirMetni} innervasyonludur.`,
+        ...kartEkleri(uyarmayanAday.kart, dil),
+      });
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2. HAREKET SORULARI (2A agonist, 2B katılmayan kas, 2C eklem açıklığı)
+  // ---------------------------------------------------------------------------
+  if (terimler) {
+    const hareketGruplari = new Map(); // `${bolge}|${eklem}|${hareket}` -> { bolge, eklem, hareket, ana: Yapi[], katilan: Yapi[] }
+    for (const y of kasKayitlari) {
+      const kas = y.kart?.kas;
+      if (!kas) continue;
+      const bolge = bolgeGrubu(y.bolge);
+      for (const h of kas.hareket) {
+        const anahtar = `${bolge}|${h.eklem}|${h.hareket}`;
+        if (!hareketGruplari.has(anahtar)) {
+          hareketGruplari.set(anahtar, { bolge, eklem: h.eklem, hareket: h.hareket, ana: [], katilan: [] });
+        }
+        const g = hareketGruplari.get(anahtar);
+        if (h.rol === 'ana' && !g.ana.includes(y)) g.ana.push(y);
+        if (['ana', 'yardimci', 'baslatici'].includes(h.rol) && !g.katilan.includes(y)) g.katilan.push(y);
+      }
+    }
+
+    for (const g of hareketGruplari.values()) {
+      const eklemAd = terimler.eklemler[g.eklem]?.[dilKodu] ?? g.eklem;
+      const hareketAd = terimler.hareketler[g.hareket]?.[dilKodu] ?? g.hareket;
+      const katilmayanlar = kasKayitlari.filter((k) => {
+        if (bolgeGrubu(k.bolge) !== g.bolge) return false;
+        return !k.kart?.kas?.hareket.some((h) => h.eklem === g.eklem && h.hareket === g.hareket);
+      });
+      if (katilmayanlar.length < 4) continue;
+
+      // 2A: Ana hareket ettirici (olumlu)
+      if (g.ana.length > 0) {
+        const hedef = karistir(g.ana, rastgele)[0];
+        const celdiriciler = karistir(katilmayanlar, rastgele).slice(0, 6).map((k) => adAl(k, dil));
+        const sik = besSikKur(adAl(hedef, dil), celdiriciler, rastgele);
+        if (sik) {
+          sorular.push({
+            id: `hareket-agonist:${g.bolge}:${g.eklem}:${g.hareket}`,
+            konu: 'hareket',
+            bolge: g.bolge,
+            olumsuz: false,
+            kok: dil === 'en'
+              ? `Which muscle acts as a prime mover (agonist) of ${hareketAd} at the ${eklemAd}?`
+              : `${basBuyuk(eklemAd)} düzeyinde ${hareketAd} hareketinin ana hareket ettiricisi (agonisti) olan kaslar arasında aşağıdakilerden hangisi yer alır?`,
+            vurgu: '',
+            ...sik,
+            yapiId: hedef.id,
+            aciklama: dil === 'en'
+              ? `${aciklamaAdi(hedef, dil)} is a prime mover of ${hareketAd} at the ${eklemAd}.`
+              : `${aciklamaAdi(hedef, dil)}, ${eklemAd} düzeyinde ${hareketAd} hareketinin ana hareket ettiricisidir; öbür dört seçenek bu harekete katılmaz.`,
+            ...kartEkleri(hedef.kart, dil),
+          });
+        }
+      }
+
+      // 2B: Harekete katılmayan kas (olumsuz)
+      if (g.katilan.length >= 4) {
+        const katilanDortlu = karistir(g.katilan, rastgele).slice(0, 4);
+        const disarida = karistir(katilmayanlar, rastgele)[0];
+        const sik = besSikKur(adAl(disarida, dil), katilanDortlu.map((k) => adAl(k, dil)), rastgele);
+        if (sik) {
+          sorular.push({
+            id: `hareket-degil:${g.bolge}:${g.eklem}:${g.hareket}`,
+            konu: 'hareket',
+            bolge: g.bolge,
+            olumsuz: true,
+            kok: dil === 'en'
+              ? `Which of the following muscles does NOT participate in ${hareketAd} at the ${eklemAd}?`
+              : `Aşağıdaki kaslardan hangisi ${eklemAd} düzeyinde ${hareketAd} hareketine katılmaz?`,
+            vurgu: dil === 'en' ? 'NOT' : 'katılmaz',
+            ...sik,
+            yapiId: disarida.id,
+            aciklama: dil === 'en'
+              ? `${aciklamaAdi(disarida, dil)} has no role in ${hareketAd} at the ${eklemAd}; the other four muscles contribute to this movement.`
+              : `${aciklamaAdi(disarida, dil)}, ${eklemAd} düzeyinde ${hareketAd} hareketinde görev almaz; öbür dört kas bu harekete katılır.`,
+            ...kartEkleri(disarida.kart, dil),
+          });
+        }
+      }
+    }
+
+    // 2C: Normal eklem hareket açıklıkları (hareketler.json)
+    for (const e of hareketDosyasi?.eklemler ?? []) {
+      if (!taslak && e.dogrulandi !== true) continue;
+      const bolge = HAREKET_BOLGESI[e.id] ?? 'ust-ekstremite';
+      const yapiId = HAREKET_YAPISI[e.id] ?? e.id;
+      const eklemAd = terimler.eklemler[e.id]?.[dilKodu] ?? e.id;
+      for (const h of e.hareketler) {
+        const hareketAd = terimler.hareketler[h.hareket]?.[dilKodu] ?? h.hareket;
+        const dogruMetin = `${h.aci}°`;
+        const adayAcilar = karistir(
+          ACI_HAVUZU.filter((a) => Math.abs(a - h.aci) >= 15),
+          rastgele,
+        ).map((a) => `${a}°`);
+        const sik = besSikKur(dogruMetin, adayAcilar, rastgele);
+        if (!sik) continue;
+        const aciklamaNot = (dil === 'en' ? h.not?.en : h.not?.tr) ?? '';
+        sorular.push({
+          id: `hareket-aci:${e.id}:${h.hareket}`,
+          konu: 'hareket',
+          bolge,
+          olumsuz: false,
+          kok: dil === 'en'
+            ? `In the neutral anatomical frame, approximately how many degrees is the range of ${hareketAd} at the ${eklemAd}?`
+            : `Normal anatomik değerlendirmede ${eklemAd} düzeyinde ${hareketAd} hareketinin yaklaşık açıklığı kaç derecedir?`,
+          vurgu: '',
+          ...sik,
+          yapiId,
+          aciklama: aciklamaNot
+            ? `${dogruMetin} — ${aciklamaNot}`
+            : (dil === 'en' ? `Approximate range: ${dogruMetin}.` : `Yaklaşık açıklık: ${dogruMetin}.`),
+          kaynak: tekKaynak(h.kaynak),
+        });
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. YAPIŞMA SORULARI (3A insersiyo, 3B origo)
+  // ---------------------------------------------------------------------------
+  /** @param {import('./veri.js').KasYeri} yer */
+  const yerMetni = (yer) => {
+    if (dil === 'en') {
+      if (yer.enLatinceYok || !yer.en) return null;
+      return yer.en;
+    }
+    return yer.la;
+  };
+
+  /** @param {Yapi} y @returns {Set<string>} */
+  const tumTutunmalar = (y) => {
+    const out = new Set();
+    const kas = y.kart?.kas;
+    if (!kas) return out;
+    for (const item of [...kas.origo, ...kas.insersiyo]) {
+      const m = yerMetni(item);
+      if (m) out.add(sade(m));
+    }
+    return out;
+  };
+
+  /** @type {{ origo: Map<SoruBolgesi, string[]>, insersiyo: Map<SoruBolgesi, string[]>, tumOrigo: string[], tumInsersiyo: string[] }} */
+  const yapismaHavuzu = {
+    origo: new Map(), // bolge -> string[]
+    insersiyo: new Map(),
+    tumOrigo: [],
+    tumInsersiyo: [],
+  };
+  for (const y of kasKayitlari) {
+    const kas = y.kart?.kas;
+    if (!kas) continue;
+    const bolge = bolgeGrubu(y.bolge);
+    for (const tur of /** @type {const} */ (['origo', 'insersiyo'])) {
+      const listName = tur === 'origo' ? 'tumOrigo' : 'tumInsersiyo';
+      const harita = yapismaHavuzu[tur];
+      if (!harita.has(bolge)) harita.set(bolge, []);
+      for (const yer of kas[tur]) {
+        const m = yerMetni(yer);
+        if (!m || m.length > 90) continue;
+        harita.get(bolge)?.push(m);
+        yapismaHavuzu[listName].push(m);
+      }
+    }
+  }
+
+  for (const y of kasKayitlari) {
+    const kas = y.kart?.kas;
+    if (!kas) continue;
+    const bolge = bolgeGrubu(y.bolge);
+    const haric = tumTutunmalar(y);
+    const ek = kartEkleri(y.kart, dil);
+    const kasAdi = adAl(y, dil);
+
+    for (const tur of /** @type {const} */ (['insersiyo', 'origo'])) {
+      const gecerliler = kas[tur].map(yerMetni).filter((m) => Boolean(m) && /** @type {string} */ (m).length <= 90);
+      if (!gecerliler.length) continue;
+      const dogruYer = basBuyuk(/** @type {string} */ (karistir(gecerliler, rastgele)[0]));
+      const digerListe = tur === 'origo' ? yapismaHavuzu.tumOrigo : yapismaHavuzu.tumInsersiyo;
+      const adaylar = [
+        ...karistir(yapismaHavuzu[tur].get(bolge) ?? [], rastgele),
+        ...karistir(digerListe, rastgele),
+      ]
+        .filter((m) => !haric.has(sade(m)))
+        .map((m) => basBuyuk(m));
+      const sik = besSikKur(dogruYer, adaylar, rastgele);
+      if (!sik) continue;
+      const tamListe = kas[tur].map(yerMetni).filter(Boolean).join('; ');
+      sorular.push({
+        id: `yapisma-${tur}:${y.id}`,
+        konu: 'yapisma',
+        bolge,
+        olumsuz: false,
+        kok: dil === 'en'
+          ? `Which of the following is an ${tur === 'origo' ? 'origin' : 'insertion'} of ${kasAdi}?`
+          : `${kasAdi} için ${tur === 'origo' ? 'origo (başlangıç yeri)' : 'insersiyo (sonlanma yeri)'} olarak aşağıdakilerden hangisi doğrudur?`,
+        vurgu: '',
+        ...sik,
+        yapiId: y.id,
+        aciklama: dil === 'en'
+          ? `${aciklamaAdi(y, dil)} — ${tur === 'origo' ? 'Origin' : 'Insertion'}: ${tamListe}.`
+          : `${aciklamaAdi(y, dil)} · ${tur === 'origo' ? 'Origo' : 'İnsersiyo'}: ${tamListe}.`,
+        ...ek,
+      });
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. KEMİK İŞARETİ SORULARI (4A tekil oluşum → kemik, 4B olumsuz kemik)
+  // ---------------------------------------------------------------------------
+  if (isaretDizini) {
+    /** @type {Map<string, Set<string>>} */
+    const isaretKemikleri = new Map();
+    /** @type {Map<string, { yapi: Yapi, bolge: SoruBolgesi, isaretler: Isaret[] }>} */
+    const kemikIsaretleri = new Map();
+
+    for (const [kemikId, liste] of isaretDizini.kemikten) {
+      const kemik = kimlikten.get(kemikId);
+      if (!kemik || (!taslak && !kemik.adYayinda)) continue;
+      const bolge = bolgeGrubu(kemik.bolge);
+      const secili = liste.filter((i) => !i.degisken && !i.kalip && (taslak || i.denetlendi === true));
+      if (!secili.length) continue;
+      kemikIsaretleri.set(kemikId, { yapi: kemik, bolge, isaretler: secili });
+      for (const i of secili) {
+        const ad = dil === 'en' ? i.ad.en : i.ad.la;
+        const anahtar = sade(ad);
+        if (!isaretKemikleri.has(anahtar)) isaretKemikleri.set(anahtar, new Set());
+        isaretKemikleri.get(anahtar)?.add(kemikId);
+      }
+    }
+
+    /** @type {Map<SoruBolgesi, Yapi[]>} */
+    const kemikBolgeHaritasi = new Map();
+    for (const { yapi, bolge } of kemikIsaretleri.values()) {
+      const l = kemikBolgeHaritasi.get(bolge);
+      if (l) l.push(yapi);
+      else kemikBolgeHaritasi.set(bolge, [yapi]);
+    }
+
+    for (const [kemikId, { yapi, bolge, isaretler }] of kemikIsaretleri) {
+      const ek = kartEkleri(yapi.kart, dil);
+      const kemikAdi = adAl(yapi, dil);
+
+      // 4A: Yalnız bu kemikte geçen tekil oluşumları topla, kemik başına en fazla 2 soru ekle
+      const tekiller = karistir(
+        isaretler.filter((i) => {
+          const ad = dil === 'en' ? i.ad.en : i.ad.la;
+          return isaretKemikleri.get(sade(ad))?.size === 1;
+        }),
+        rastgele,
+      );
+      const digerKemikler = [
+        ...karistir((kemikBolgeHaritasi.get(bolge) ?? []).filter((k) => k.id !== kemikId), rastgele),
+        ...karistir([...kemikIsaretleri.values()].map((v) => v.yapi).filter((k) => k.id !== kemikId), rastgele),
+      ];
+      let tekilSayisi = 0;
+      for (const i of tekiller) {
+        if (tekilSayisi >= 2) break;
+        const sik = besSikKur(kemikAdi, digerKemikler.map((k) => adAl(k, dil)), rastgele);
+        if (!sik) continue;
+        const isaretMetni = dil === 'en' ? i.ad.en : i.ad.la;
+        sorular.push({
+          id: `isaret-kemik:${kemikId}:${i.id}`,
+          konu: 'isaret',
+          bolge,
+          olumsuz: false,
+          kok: dil === 'en'
+            ? `On which bone is the landmark "${isaretMetni}" located?`
+            : `"${isaretMetni}" anatomik oluşumu aşağıdaki kemiklerden hangisinin üzerinde yer alır?`,
+          vurgu: '',
+          ...sik,
+          yapiId: kemikId,
+          aciklama: dil === 'en'
+            ? `${isaretMetni} is an anatomical landmark on ${aciklamaAdi(yapi, dil)}.`
+            : `${isaretMetni}, ${aciklamaAdi(yapi, dil)} üzerinde bulunan kemik oluşumudur.`,
+          ...ek,
+        });
+        tekilSayisi++;
+      }
+
+      // 4B: Olumsuz ("Aşağıdaki anatomik oluşumlardan hangisi <Kemik> üzerinde yer almaz?")
+      if (isaretler.length >= 4) {
+        const kendiAdSet = new Set(isaretler.map((i) => sade(dil === 'en' ? i.ad.en : i.ad.la)));
+        const komsuIsaret = karistir(
+          [...kemikIsaretleri.values()]
+            .filter((v) => v.yapi.id !== kemikId && v.bolge === bolge)
+            .flatMap((v) => v.isaretler.map((i) => ({ kemik: v.yapi, i }))),
+          rastgele,
+        ).find(({ i }) => !kendiAdSet.has(sade(dil === 'en' ? i.ad.en : i.ad.la)));
+        if (komsuIsaret) {
+          const dogruIsaret = dil === 'en' ? komsuIsaret.i.ad.en : komsuIsaret.i.ad.la;
+          const kendiDort = karistir(isaretler, rastgele).slice(0, 4).map((i) => (dil === 'en' ? i.ad.en : i.ad.la));
+          const sik = besSikKur(dogruIsaret, kendiDort, rastgele);
+          if (sik) {
+            sorular.push({
+              id: `isaret-degil:${kemikId}`,
+              konu: 'isaret',
+              bolge,
+              olumsuz: true,
+              kok: dil === 'en'
+                ? `Which of the following anatomical landmarks does NOT belong to the ${kemikAdi}?`
+                : `Aşağıdaki anatomik oluşumlardan hangisi ${kemikAdi} üzerinde yer almaz?`,
+              vurgu: dil === 'en' ? 'NOT' : 'yer almaz',
+              ...sik,
+              yapiId: komsuIsaret.kemik.id,
+              aciklama: dil === 'en'
+                ? `${dogruIsaret} is located on ${aciklamaAdi(komsuIsaret.kemik, dil)}; the other four landmarks belong to ${aciklamaAdi(yapi, dil)}.`
+                : `${dogruIsaret}, ${aciklamaAdi(komsuIsaret.kemik, dil)} üzerindedir; öbür dört oluşum ${aciklamaAdi(yapi, dil)} kemik işaretleridir.`,
+              ...ek,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return sorular;
+}
+
+/**
+ * Bölge ve konu süzgecinden geçen aday soruları döndürür.
+ * @param {readonly SinavSorusu[]} havuz
+ * @param {SinavBolgesi} bolge
+ * @param {SinavKonusu} konu
+ * @returns {SinavSorusu[]}
+ */
+export function sinavAdaylari(havuz, bolge, konu) {
+  return havuz.filter((s) => (bolge === 'tumu' || s.bolge === bolge) && (konu === 'karma' || s.konu === konu));
+}
+
+/**
+ * Yeni sınav turu başlatır. Karma konuda konulardan dengeli dağılım gözetilir ve
+ * aynı yapı ardışık ya da yinelemeli gelmez.
+ * @param {readonly SinavSorusu[]} havuz
+ * @param {{ bolge?: SinavBolgesi, konu?: SinavKonusu, bicim?: SinavBicimi, sayi?: number, dil?: ArayuzDili, rastgele?: () => number, basla?: number }} [secenek]
+ * @returns {SinavTuru}
+ */
+export function sinavBaslat(
+  havuz,
+  { bolge = 'tumu', konu = 'karma', bicim = 'calisma', sayi = 10, dil = 'tr', rastgele = Math.random, basla = Date.now() } = {},
+) {
+  const adaylar = karistir(sinavAdaylari(havuz, bolge, konu), rastgele);
+  /** @type {SinavSorusu[]} */
+  const secilen = [];
+  const gorulenId = new Set();
+
+  if (konu === 'karma') {
+    const konuGruplari = /** @type {SoruKonusu[]} */ (['sinir', 'hareket', 'yapisma', 'isaret'])
+      .map((k) => adaylar.filter((s) => s.konu === k));
+    let turSayaci = 0;
+    while (secilen.length < sayi && konuGruplari.some((g) => g.length > 0)) {
+      const g = konuGruplari[turSayaci % konuGruplari.length];
+      turSayaci++;
+      const s = g.shift();
+      if (!s || gorulenId.has(s.id)) continue;
+      gorulenId.add(s.id);
+      secilen.push(s);
+    }
+  } else {
+    for (const s of adaylar) {
+      if (secilen.length >= sayi) break;
+      if (gorulenId.has(s.id)) continue;
+      gorulenId.add(s.id);
+      secilen.push(s);
+    }
+  }
+
+  const karisik = karistir(secilen, rastgele);
+  return {
+    surum: 1,
+    bicim,
+    bolge,
+    konu,
+    dil,
+    sorular: karisik,
+    secimler: karisik.map(() => null),
+    sira: 0,
+    bitti: false,
+    basla,
+  };
+}
+
+/** @param {SinavTuru} tur */
+export function gecerliSinavSorusu(tur) {
+  return tur.sorular[tur.sira] ?? null;
+}
+
+/**
+ * Geçerli soruda şık işaretler. Çalışma kipinde bir kez seçilen soru kilitlenir;
+ * deneme kipinde cevap değiştirilebilir, aynı şıkka tekrar basılırsa boş bırakılır.
+ * @param {SinavTuru} tur
+ * @param {number} indeks 0..4
+ * @returns {{ tur: SinavTuru, ilkCevap: boolean, dogru: boolean | null }}
+ */
+export function sinavSec(tur, indeks) {
+  const soru = gecerliSinavSorusu(tur);
+  if (!soru || tur.bitti || indeks < 0 || indeks >= soru.secenekler.length) {
+    return { tur, ilkCevap: false, dogru: null };
+  }
+  const onceki = tur.secimler[tur.sira];
+  if (tur.bicim === 'calisma') {
+    if (onceki !== null) return { tur, ilkCevap: false, dogru: null };
+    const secimler = tur.secimler.map((v, i) => (i === tur.sira ? indeks : v));
+    return { tur: { ...tur, secimler }, ilkCevap: true, dogru: indeks === soru.dogruIndeks };
+  }
+  const yeniDeger = onceki === indeks ? null : indeks;
+  const secimler = tur.secimler.map((v, i) => (i === tur.sira ? yeniDeger : v));
+  return { tur: { ...tur, secimler }, ilkCevap: false, dogru: null };
+}
+
+/**
+ * İstenen soru sırasına gider (deneme kipinde serbest geçiş).
+ * @param {SinavTuru} tur
+ * @param {number} sira
+ * @returns {SinavTuru}
+ */
+export function sinavGit(tur, sira) {
+  if (!tur.sorular.length || sira < 0 || sira >= tur.sorular.length) return tur;
+  return { ...tur, sira };
+}
+
+/**
+ * Sonraki soruya geçer; çalışma kipinde cevaplanmadan geçilmez, son soruda bitirir.
+ * @param {SinavTuru} tur
+ * @returns {SinavTuru}
+ */
+export function sinavIleri(tur) {
+  if (tur.bitti || !tur.sorular.length) return tur;
+  if (tur.bicim === 'calisma' && tur.secimler[tur.sira] === null) return tur;
+  if (tur.sira + 1 >= tur.sorular.length) return sinavBitir(tur);
+  return { ...tur, sira: tur.sira + 1 };
+}
+
+/** @param {SinavTuru} tur @returns {SinavTuru} */
+export function sinavBitir(tur) {
+  return { ...tur, bitti: true };
+}
+
+/**
+ * Bitmiş (veya anlık) sınavın doğruluk, TUS/ÖSYM neti, puan ve konu dökümünü verir.
+ * @param {SinavTuru} tur
+ */
+export function sinavOzeti(tur) {
+  let dogru = 0;
+  let yanlis = 0;
+  let bos = 0;
+  /** @type {Record<SoruKonusu, { dogru: number, toplam: number }>} */
+  const konular = {
+    sinir: { dogru: 0, toplam: 0 },
+    hareket: { dogru: 0, toplam: 0 },
+    yapisma: { dogru: 0, toplam: 0 },
+    isaret: { dogru: 0, toplam: 0 },
+  };
+  /** @type {string[]} */
+  const yanlisYapilar = [];
+
+  tur.sorular.forEach((s, i) => {
+    const secim = tur.secimler[i];
+    konular[s.konu].toplam++;
+    if (secim === null) {
+      bos++;
+    } else if (secim === s.dogruIndeks) {
+      dogru++;
+      konular[s.konu].dogru++;
+    } else {
+      yanlis++;
+      yanlisYapilar.push(s.yapiId);
+    }
+  });
+
+  const toplam = tur.sorular.length;
+  const net = dogru - yanlis / 4;
+  return {
+    toplam,
+    dogru,
+    yanlis,
+    bos,
+    net,
+    puan: dogru * SINAV_DOGRU_PUANI,
+    dogruluk: toplam ? dogru / toplam : 0,
+    konular,
+    yanlisYapilar: [...new Set(yanlisYapilar)],
+  };
+}

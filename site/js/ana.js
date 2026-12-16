@@ -2249,6 +2249,21 @@ async function basla() {
       });
       return yolSozu;
     },
+    kartAdresi: (id) => adresKur({ kip: 'gezinti', yapi: { id, taraf: null } }),
+    sinavVerisiYukle: async () => {
+      const [tabloSonuc, isaretDosyasi, hareketDosyasi] = await Promise.all([
+        kartlariIste(),
+        jsonIndir(veriAdresi(AYAR.isaret.veri)),
+        AYAR.hareket.yayinda || taslak ? jsonIndir(veriAdresi(AYAR.hareket.veri)) : Promise.resolve({ eklemler: [] }),
+      ]);
+      return {
+        yapilar: dizin.gorunur,
+        tablolar: tabloSonuc,
+        isaretDizini: isaretDizini(isaretDosyasi, taslak, adDosyasi),
+        hareketDosyasi,
+        taslak,
+      };
+    },
     gorunum,
     sahne,
     agdan: dizin.agdan,

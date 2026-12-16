@@ -1910,3 +1910,75 @@ a.yuvarlak { display: inline-grid; place-items: center; color: inherit; text-dec
   .dersSecenek { padding: 8px 10px; font-size: 13px; gap: 8px; }
 }
 @media (hover: none) { .dersHafif .dersTus { display: none; } }
+
+/* -------------------------------------------------------------------------
+   Türkiye sınavlarına dönük 5 şıklı sınav kipi (507): yalnız değişken renkler.
+   ------------------------------------------------------------------------- */
+.quizTurDugme.tamSatir { grid-column: 1 / -1; border-color: var(--vurgu-cizgi); }
+.sinavKurulum, .sinavEkrani, .sinavKarne { gap: 12px; padding-bottom: 18px; }
+.sinavBaslik { margin: 0; font-size: 20px; line-height: 1.25; }
+.sinavGrup { display: grid; gap: 6px; }
+.sinavGrupBaslik { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--metin-3); }
+.sinavHaplar { display: flex; flex-wrap: wrap; gap: 6px; }
+.sinavHap {
+  padding: 6px 12px; border: 1px solid var(--cizgi); border-radius: 999px;
+  background: var(--zemin-2); color: var(--metin-2); font: inherit; font-size: 13px; cursor: pointer;
+}
+.sinavHap:hover { border-color: var(--metin-3); color: var(--metin); }
+.sinavHap.secili { background: var(--vurgu); border-color: var(--vurgu); color: var(--vurgu-ustu); font-weight: 600; }
+.sinavBicimNotu { margin: -4px 0 0; }
+.sinavNumaralar { display: flex; flex-wrap: wrap; gap: 5px; }
+.sinavNumara {
+  min-width: 30px; height: 28px; padding: 0 6px; border: 1px solid var(--cizgi); border-radius: 8px;
+  background: var(--zemin-2); color: var(--metin-2); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.sinavNumara.dolu { background: color-mix(in srgb, var(--vurgu) 16%, var(--zemin-2)); border-color: var(--vurgu-cizgi); color: var(--metin); }
+.sinavNumara.aktif { outline: 2px solid var(--vurgu); outline-offset: 1px; color: var(--metin); }
+.sinavKok { margin: 0; font-size: 16px; line-height: 1.45; font-weight: 600; color: var(--metin); }
+.sinavVurgu { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.sinavSecenekler { display: grid; gap: 8px; }
+.sinavSecenek {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; text-align: left;
+  border: 1px solid var(--cizgi); border-radius: 12px; background: var(--zemin-3); color: var(--metin);
+  font: inherit; font-size: 14px; line-height: 1.4; cursor: pointer;
+}
+.sinavSecenek:hover:not(:disabled) { border-color: var(--vurgu); }
+.sinavSecenek:disabled { cursor: default; }
+.sinavSecenek.secili { border-color: var(--vurgu); background: color-mix(in srgb, var(--vurgu) 14%, var(--zemin-3)); }
+.sinavSecenek.dogru { border-color: var(--dogru); background: color-mix(in srgb, var(--dogru) 14%, var(--zemin-3)); }
+.sinavSecenek.yanlis { border-color: var(--yanlis); background: color-mix(in srgb, var(--yanlis) 14%, var(--zemin-3)); }
+.sinavHarf {
+  flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px;
+  border: 1px solid var(--cizgi); background: var(--zemin-2); font-size: 12.5px; font-weight: 700; color: var(--metin-2);
+}
+.sinavSecenek.secili .sinavHarf { border-color: var(--vurgu); background: var(--vurgu); color: var(--vurgu-ustu); }
+.sinavSecenek.dogru .sinavHarf { border-color: var(--dogru); background: var(--dogru); color: var(--vurgu-ustu); }
+.sinavSecenek.yanlis .sinavHarf { border-color: var(--yanlis); background: var(--yanlis); color: var(--vurgu-ustu); }
+.sinavSecenekMetin { flex: 1; }
+.sinavCozum {
+  display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--cizgi); background: var(--zemin-2); font-size: 13.5px; line-height: 1.5;
+}
+.sinavCozum p { margin: 0; }
+.sinavEkNot { padding: 8px 10px; border-radius: 8px; background: var(--zemin-3); border-left: 3px solid var(--kehribar); }
+.sinavKartBag { color: var(--vurgu-acik); font-weight: 600; text-decoration: underline; }
+.sinavKarneKutular { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sinavKonuOzet { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sinavKonuOzet li {
+  display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px;
+  border: 1px solid var(--cizgi); border-radius: 10px; background: var(--zemin-2); font-size: 13.5px;
+}
+.sinavCozumListesi { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sinavCozumOge {
+  display: grid; gap: 5px; padding: 12px; border: 1px solid var(--cizgi);
+  border-radius: 12px; background: var(--zemin-2); font-size: 13.5px; line-height: 1.45;
+}
+.sinavCozumOge p { margin: 0; }
+.sinavCozumOge.dogru { border-left: 3px solid var(--dogru); }
+.sinavCozumOge.yanlis { border-left: 3px solid var(--yanlis); }
+.sinavCozumOge.bos { border-left: 3px solid var(--kehribar); }
+.sinavOzetUst { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--metin-3); }
+.sinavOzetKok { font-weight: 600; color: var(--metin); }
+@media (max-width: 420px) {
+  .sinavKarneKutular { grid-template-columns: repeat(2, 1fr); }
+}
