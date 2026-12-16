@@ -3164,18 +3164,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Boyunda dal vermesiyle A. carotis interna'dan ayırt edilir. Kontrol edilemeyen ağız ve yüz kanamalarında bağlanabilir; ancak karşı taraf ve A. carotis interna dallarıyla zengin anastomozları nedeniyle etkinliği sınırlıdır, günümüzde seçici embolizasyon tercih edilir."
+     "tr": "Boyunda dal vermesiyle A. carotis interna'dan ayırt edilir. Erişimi güç dallarındaki kanamalarda veya boynun delici yaralanmalarında bağlanabilir; ancak karşı taraf A. carotis externa ve A. carotis interna dallarıyla kurduğu anastomozlar ile A. occipitalis üzerinden sağlanan kollateral dolaşım nedeniyle kan akımı azalsa da tamamen kesilmez."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "631, 640–642"
+     "sayfa": "592, 600, 626–627, 631, 639–642, 684, 689–690, 732–734, 738"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "866"
+     "sayfa": "860, 863, 865–866, 871, 948–949, 951, 963–964, 1008, 1017, 1036, 1038"
     }
    ]
   },
@@ -3194,16 +3194,16 @@
     ]
    },
    "kisaca": {
-    "tr": "A. carotis externa'nın büyük uç dalıdır; mandibula boynunun arkasında başlayıp fossa pterygopalatina'ya uzanır; çeneleri, dişleri, çiğneme kaslarını, damağı ve burun boşluğunu besler. PSA bloğunda iğnenin fazla derine ilerletilmesi hematoma yol açabilir."
+    "tr": "A. carotis externa'nın büyük uç dalıdır; mandibula boynunun arkasında başlayıp fossa pterygopalatina'ya uzanır; çeneleri, dişleri, çiğneme kaslarını, damağı ve burun boşluğunu besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. carotis externa'nın büyük uç dalıdır; parotis içinde mandibula boynunun arkasında başlar. Mandibular (1.) kısım boyun ile Lig. sphenomandibulare arasında öne seyreder; pterigoid (2.) kısım M. pterygoideus lateralis alt başının çoğunlukla yüzeyelinden, bazen derininden geçer (oran topluma göre değişir); pterigopalatin (3.) kısım fissura pterygomaxillaris'ten fossa pterygopalatina'ya girer."
+     "tr": "A. carotis externa'nın büyük uç dalıdır; parotis içinde mandibula boynunun arkasında başlar. Mandibular (1.) kısım boyun ile Lig. sphenomandibulare arasında öne seyreder; pterigoid (2.) kısım M. pterygoideus lateralis alt başının çoğunlukla yüzeyelinden, bazen derininden geçer; pterigopalatin (3.) kısım fissura pterygomaxillaris'ten fossa pterygopalatina'ya girer."
     },
     {
      "tur": "dallari",
-     "tr": "1. kısım: A. auricularis profunda, A. tympanica anterior, A. meningea media, A. alveolaris inferior. 2. kısım: A. masseterica, Aa. temporales profundae, Rr. pterygoidei, A. buccalis. 3. kısım: A. alveolaris superior posterior, A. infraorbitalis, A. palatina descendens, A. canalis pterygoidei, R. pharyngeus ve uç dal A. sphenopalatina."
+     "tr": "1. kısım: A. auricularis profunda, A. tympanica anterior, A. meningea media, R. accessorius arteriae meningeae mediae, A. alveolaris inferior. 2. kısım: A. masseterica, Aa. temporales profundae, Rr. pterygoidei, A. buccalis. 3. kısım: A. alveolaris superior posterior, A. infraorbitalis, A. palatina descendens, A. canalis pterygoidei, R. pharyngeus ve uç dal A. sphenopalatina."
     },
     {
      "tur": "besledigiAlan",
@@ -3211,18 +3211,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "PSA bloğunda iğnenin fazla derin (erişkinde yaklaşık 16 mm'den fazla) veya arkaya ilerletilmesi pterigoid venöz pleksusu, daha seyrek bu arteri ya da dallarını delerek hızla büyüyen hematoma yol açabilir; aspirasyon şarttır. Kondil boynunun iç yüzüne yakınlığı nedeniyle kondil cerrahisinde, 3. kısmı ise Le Fort I osteotomisinde risk altındadır."
+     "tr": "Üçüncü kısmı, Le Fort I osteotomisi gibi maksillofasiyal ve endoskopik burun cerrahilerinde yaralanma riski altındadır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "733, 737"
+     "sayfa": "626, 689, 694, 711, 733–735, 737–738, 755, 807"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1014–1015, 1046"
+     "sayfa": "1014–1015, 1017–1018, 1044, 1046"
     }
    ]
   },
@@ -3246,11 +3246,11 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. maxillaris'in 1. kısmından çıkar; M. pterygoideus lateralis'in derininde yukarı çıkarak N. auriculotemporalis'in iki kökü arasından geçer, foramen spinosum'dan orta kafa çukuruna girer ve frontal ve parietal dallarına ayrılır. Aksesuar dal A. meningea media'dan veya doğrudan A. maxillaris'ten çıkıp foramen ovale'den kafatası içine girer."
+     "tr": "A. maxillaris'in 1. kısmından çıkar; M. pterygoideus lateralis'in derininde yukarı çıkarak N. auriculotemporalis'in iki kökü arasından geçer, foramen spinosum'dan orta kafa çukuruna girerek frontal ve parietal dallarına ayrılır. Aksesuar dal A. meningea media'dan veya doğrudan A. maxillaris'ten çıkıp foramen ovale'den kafatası içine girer."
     },
     {
      "tur": "dallari",
-     "tr": "R. frontalis (pterion bölgesinin iç yüzünde seyreder), R. parietalis, R. petrosus, A. tympanica superior, R. orbitalis, A. lacrimalis ile anastomoz dalı ve R. accessorius."
+     "tr": "R. frontalis (pterion bölgesinin iç yüzünde seyreder), R. parietalis, R. petrosus, A. tympanica superior, R. orbitalis (A. lacrimalis ile anastomoz dalı) ve R. accessorius."
     },
     {
      "tur": "besledigiAlan",
@@ -3258,18 +3258,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Pterion bölgesindeki kırıklar frontal dalı yırtarak epidural hematoma yol açabilir. Başlangıç bölümü A. maxillaris ile birlikte kondil boynunun iç tarafına yakın olduğundan kondil kırıkları ve TME cerrahisinde kanama kaynağı olabilir."
+     "tr": "Pterion bölgesindeki kırıklar frontal dalı yırtarak epidural hematoma yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "626, 733–734"
+     "sayfa": "597, 615, 618, 626–627, 732–734, 807"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "927, 963"
+     "sayfa": "927, 963–964, 967, 969, 1014, 1017"
     }
    ]
   },
@@ -3286,27 +3286,27 @@
     ]
    },
    "kisaca": {
-    "tr": "A. maxillaris'in ikinci kısmından çıkan, N. buccalis ile birlikte M. buccinator'un dış yüzüne ulaşan küçük bir arterdir; yanak kası, derisi ve mukozasını besler. Bukkal yağ yastığı flebinin beslenmesine katılır; retromolar insizyonlarda kanama kaynağı olabilir."
+    "tr": "A. maxillaris'in ikinci kısmından çıkan, N. buccalis ile birlikte M. bucinator'un dış yüzüne ulaşan küçük bir arterdir; yanak kası, derisi ve mukozasını besler. Bukkal yağ yastığının beslenmesine de katılır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. maxillaris'in 2. kısmından çıkar; N. buccalis ile birlikte M. pterygoideus medialis ile M. temporalis'in insersiyosu arasından öne-aşağı seyrederek M. buccinator'un dış yüzüne ulaşır."
+     "tr": "A. maxillaris'in 2. kısmından çıkar; N. buccalis ile birlikte M. pterygoideus medialis ile M. temporalis'in insersiyosu arasından öne-aşağı seyrederek M. bucinator'un dış yüzüne ulaşır."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "M. buccinator, yanak derisi ve mukozası; A. facialis, A. infraorbitalis ve A. transversa faciei dallarıyla anastomoz yapar."
+     "tr": "M. bucinator, yanak derisi ve mukozası; A. facialis, A. infraorbitalis ve A. transversa faciei dallarıyla anastomoz yapar."
     },
     {
      "tur": "klinik",
-     "tr": "Bukkal yağ yastığının (Bichat) beslenmesine katılır; bu yastıktan hazırlanan saplı flep oroantral fistül ve küçük maksiller defektlerin kapatılmasında kullanılır. Retromolar bölgeden ramus ön kenarına uzanan insizyonlarda kanama kaynağı olabilir."
+     "tr": "Bukkal yağ yastığının (Bichat) beslenmesine katılır; bu yağ yastığı damak, yanak ve retromolar bölgelerdeki küçük ağız içi defektlerin cerrahi onarımında kullanılabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "684, 735"
+     "sayfa": "663, 680, 683–684, 735"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
@@ -3328,12 +3328,12 @@
     ]
    },
    "kisaca": {
-    "tr": "A. maxillaris'in 1. kısmından çıkıp N. alveolaris inferior ile foramen mandibulae'den canalis mandibulae'ye giren arterdir; mandibulayı, alt dişleri ve diş etini besler. İANB'de pozitif aspirasyon ve hematom kaynaklarındandır; kanalın açılması yoğun kanamaya yol açabilir."
+    "tr": "A. maxillaris'in 1. kısmından çıkıp N. alveolaris inferior ile foramen alveolare inferius'tan canalis mandibulae'ye giren arterdir; mandibulayı, alt dişleri ve diş etini besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. maxillaris'in 1. kısmından çıkar; N. alveolaris inferior ile birlikte Lig. sphenomandibulare ile ramus arasında aşağı iner ve foramen mandibulae'den canalis mandibulae'ye girer. Premolarlar hizasında mental ve insiziv dallarına ayrılır."
+     "tr": "A. maxillaris'in 1. kısmından çıkar; N. alveolaris inferior ile birlikte Lig. sphenomandibulare ile ramus arasında aşağı iner ve foramen alveolare inferius'tan canalis mandibulae'ye girer. Premolarlar hizasında mental ve insiziv dallarına ayrılır."
     },
     {
      "tur": "dallari",
@@ -3341,22 +3341,22 @@
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Mandibula, alt dişlerin pulpası ve periodonsiyumu, interdental kemik ve diş eti; mental dal ile çene ve alt dudak yumuşak dokuları."
+     "tr": "Mandibula, alt dişlerin pulpası ve periodonsiyumu, interdental kemik ve diş eti; mental dal ile çene bölgesi deri ve kasları."
     },
     {
      "tur": "klinik",
-     "tr": "Eşlik eden venle birlikte İANB'de pozitif aspirasyon ve hematomun kaynaklarındandır; her enjeksiyon öncesi aspirasyon yapılmalıdır. Üçüncü molar cerrahisi veya implant frezlemesi sırasında ani ve yoğun kanama kanalın açılmış olabileceğini düşündürür ve sinir hasarı açısından uyarıcıdır."
+     "tr": "İnferior alveolar sinir bloğunda enjeksiyon alanı olan foramen alveolare inferius çevresinde ve canalis mandibulae içinde arter, sinir ve ven birlikte seyreder; blok enjeksiyonu nadiren M. pterygoideus medialis içine kanamaya yol açarak ağrılı trismus oluşturabilir. Canalis mandibulae içeriği gömülü alt üçüncü molar kökleriyle yakın komşudur; bu nedenle üçüncü molar cerrahisi, mandibula osteotomileri ve dental implant uygulamalarında kanal seyrine dikkat edilir. Mandibula kırıklarında R. mentalis ile A. submentalis arasındaki anastomoz gövdeye retrograd kan akımı sağlayabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "711, 734"
+     "sayfa": "683–684, 692, 711, 718, 724–725, 733–734"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1017"
+     "sayfa": "949, 1015, 1017, 1020"
     }
    ]
   },
@@ -3373,31 +3373,27 @@
     ]
    },
    "kisaca": {
-    "tr": "A. alveolaris inferior'dan foramen mandibulae'ye girmeden önce ayrılan dal; N. mylohyoideus ile sulcus mylohyoideus'ta inerek M. mylohyoideus'u besler ve A. submentalis ile anastomoz yapar. Posterior mandibulada lingual korteks perforasyonu bu daldan kanamaya yol açabilir."
+    "tr": "A. alveolaris inferior'dan foramen alveolare inferius'a girmeden önce ayrılan dal; N. mylohyoideus ile sulcus mylohyoideus'ta inerek M. mylohyoideus'u besler ve A. submentalis ile anastomoz yapar."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. alveolaris inferior'dan, foramen mandibulae'ye girmeden hemen önce ayrılır; N. mylohyoideus ile birlikte sulcus mylohyoideus'ta aşağı-öne iner ve M. mylohyoideus'un alt (yüzeyel) yüzünde dağılır."
+     "tr": "A. alveolaris inferior'dan, foramen alveolare inferius'a girmeden hemen önce ayrılır; N. mylohyoideus ile birlikte sulcus mylohyoideus'ta aşağı-öne iner ve M. mylohyoideus'un alt (yüzeyel) yüzünde dağılır."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "M. mylohyoideus ve çevre yumuşak dokular; A. submentalis ile anastomoz yapar."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Linea mylohyoidea'nın altındaki fovea submandibularis bölgesinde lingual korteks ince ve içe çukurdur; posterior mandibulada implant frezinin bu düzeyde lingual korteksi delmesi bu dal veya A. submentalis kaynaklı submandibular aralık kanamasına yol açabilir. Lingual konkavite planlamada KIBT (CBCT) ile değerlendirilmelidir."
+     "tr": "M. mylohyoideus; A. submentalis ile anastomoz yapar."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "642, 711"
+     "sayfa": "642, 693–694, 711, 722, 724"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1017"
+     "sayfa": "1015, 1017"
     }
    ]
   },
@@ -3415,12 +3411,12 @@
     ]
    },
    "kisaca": {
-    "tr": "A. alveolaris inferior'un foramen mentale'den N. mentalis ile birlikte çıkan uç dallarındandır; çene derisi ve alt dudağı besler, A. labialis inferior ve A. submentalis ile anastomoz yapar. Premolar bölgesi fleplerinde damar-sinir demeti korunmalıdır."
+    "tr": "A. alveolaris inferior'un foramen mentale'den N. mentalis ile birlikte çıkan uç dallarındandır; çene derisi ve alt dudağı besler, A. labialis inferior ve A. submentalis ile anastomoz yapar."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. alveolaris inferior'un premolarlar hizasındaki uç dallarındandır; N. mentalis ile birlikte foramen mentale'den çıkar ve M. depressor anguli oris'in altında dağılır."
+     "tr": "A. alveolaris inferior'un premolarlar hizasındaki uç dallarındandır; N. mentalis ile birlikte foramen mentale'den çıkar ve çene bölgesinde dağılır."
     },
     {
      "tur": "besledigiAlan",
@@ -3428,10 +3424,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Premolar bölgesinde flep hazırlığı, vertikal gevşetici insizyonlar ve genioplastide foramenden çıkan damar-sinir demeti korunmalıdır; vertikal insizyonlar foramen hizasından uzakta planlanır. Mental ve insiziv bloklarda damar içine enjeksiyonu önlemek için aspirasyon yapılmalıdır."
+     "tr": "Premolar bölgesindeki diş çekimi, dental implant yerleştirilmesi ve mandibular osteotomilerde foramen mentale'den çıkan damar-sinir yapıları korunmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "597–598, 642, 680–681, 683–684, 702–703, 711, 724–725"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "922, 948–949, 1022"
+    }
+   ]
   },
   {
    "id": "arteria_alveolaris_superior_posterior",
@@ -3447,35 +3453,35 @@
     ]
    },
    "kisaca": {
-    "tr": "A. maxillaris'in üçüncü kısmından çıkıp tuber maxillae üzerinde inen arterdir; üst molar ve premolarlar ile maksiller sinüs mukozasını besler. Sinüs lateral duvarındaki A. infraorbitalis ile anastomozu sinüs yükseltmesi öncesi KIBT ile değerlendirilir."
+    "tr": "A. maxillaris'in üçüncü kısmından çıkıp tuber maxillae üzerinde inen arterdir; üst molar ve premolarlar ile maksiller sinüs mukozasını besler. Maksiller sinüsün lateral duvarında A. infraorbitalis dallarıyla kemik içi ve kemik dışı anastomozlar kurar."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. maxillaris'ten fossa pterygopalatina'ya girerken (3. kısım) çıkar ve maksillanın infratemporal yüzünde, tuber maxillae üzerinde aşağı iner. Dallarının bir kısmı foramina alveolaria'dan kemiğe girer, bir kısmı alveol çıkıntısının dış yüzünde öne ilerler."
+     "tr": "A. maxillaris'in üçüncü kısmından fossa pterygopalatina içinde (bazen hemen öncesinde) çıkar ve maksillanın infratemporal yüzünde, tuber maxillae üzerinde aşağı iner. Dallarının bir kısmı foramina alveolaria'dan kemiğe girer, bir kısmı alveol çıkıntısının dış yüzünde öne ilerler."
     },
     {
      "tur": "dallari",
-     "tr": "Rr. dentales ve Rr. peridentales ile maksiller sinüs mukozasına dallar."
+     "tr": "Dişlere ve periodonsiyuma giden dental dallar (Rr. dentales), diş eti dalları ile maksiller sinüs ve yanak mukozasına giden dallar verir."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Üst molar ve premolarlar ile periodonsiyumları, maksiller sinüs mukozası, molar bölgesinin bukkal diş eti ve yanak mukozası."
+     "tr": "Üst molar ve premolarlar ile periodonsiyumları, maksiller sinüs mukozası, molar ve premolar bölgesinin bukkal diş eti ve yanak mukozası."
     },
     {
      "tur": "klinik",
-     "tr": "PSA bloğunda hematom kaynağı olabilir. Maksiller sinüs lateral duvarında A. infraorbitalis ile kemik içi anastomoz yapar (alveoloantral arter); lateral pencere ile sinüs tabanı yükseltmesinden önce bu kanalın yeri KIBT (CBCT) ile değerlendirilmelidir. Tuber kırıklarında ve üst üçüncü molar çekiminde kanamaya yol açabilir."
+     "tr": "Maksiller sinüsün lateral duvarında A. infraorbitalis dallarıyla kemik içi ve kemik dışı anastomozlar kurarak çift arteriyel ark oluşturur. A. maxillaris'in üçüncü kısmı ve bu kısımda verdiği dallar, endoskopik burun cerrahisi ile Le Fort I osteotomisi gibi maksillofasiyal girişimlerde yaralanmaya açıktır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "692, 711, 737"
+     "sayfa": "672, 692, 711, 737, 755"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1017"
+     "sayfa": "1017, 1045–1046"
     }
    ]
   },
@@ -3502,26 +3508,26 @@
     },
     {
      "tur": "dallari",
-     "tr": "Orbital dallar (alt göz kasları ve gözyaşı kesesi), canalis sinuosus içinde inen Aa. alveolares superiores anteriores ve yüz dalları."
+     "tr": "Orbital dallar (M. rectus inferior, M. obliquus inferior bulbi oculi ve gözyaşı kesesi), canalis sinuosus içinde inen Aa. alveolares superiores anteriores ve yüz dalları."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Üst kesici ve kaninler ile periodonsiyumları, maksiller sinüs ön duvarı mukozası, alt göz kapağı, yanak, burun yanı ve üst dudak; yüzde A. angularis, A. transversa faciei ve A. buccalis ile anastomoz yapar."
+     "tr": "Üst kesici ve kaninler ile periodonsiyumları, maksiller sinüs ön duvarı mukozası, alt göz kapağı, yanak, burun yanı ve üst dudak; yüzde A. transversa faciei ve A. buccalis ile, ayrıca A. facialis ve A. ophthalmica dallarıyla anastomoz yapar."
     },
     {
      "tur": "klinik",
-     "tr": "İnfraorbital blokta damar-sinir demeti foramende birlikte bulunduğundan aspirasyon gereklidir. Orbita tabanı ve zigomatikomaksiller kırıklarda sinirle birlikte etkilenebilir. Ön maksillada canalis sinuosus KIBT (CBCT) incelemesinde ayırt edilmeli ve implant planlamasında dikkate alınmalıdır."
+     "tr": "İnfraorbital blokta damar-sinir demeti foramende birlikte bulunduğundan aspirasyon gereklidir. Orbita tabanı kırıklarında ve foramen infraorbitale'den geçen Le Fort II maksilla kırıklarında sinirle birlikte etkilenebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "684, 711, 737"
+     "sayfa": "673, 684, 711, 737, 755, 828, 840–841"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1017"
+     "sayfa": "931, 954, 1002, 1017"
     }
    ]
   },
@@ -3538,7 +3544,7 @@
     ]
    },
    "kisaca": {
-    "tr": "A. maxillaris'in 3. kısmından çıkıp canalis palatinus major'da inen arterdir; A. palatina major ve Aa. palatinae minores dallarıyla sert ve yumuşak damağı besler. Le Fort I osteotomisinde yaralanabilir, ciddi kanamaya yol açabilir."
+    "tr": "A. maxillaris'in 3. kısmından çıkıp canalis palatinus major'da inen arterdir; A. palatina major ve Aa. palatinae minores dallarıyla sert ve yumuşak damağı besler. Le Fort I osteotomisinde yaralanabilir."
    },
    "bolumler": [
     {
@@ -3555,14 +3561,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Le Fort I osteotomisinde pterygomaksiller ayırma ve maksiller sinüs iç-arka duvarının kesilmesi sırasında yaralanabilir; ciddi kanamaya yol açabilir, korunması ise maksillanın kanlanmasına katkı sağlar. Canalis palatinus major yoluyla yapılan maksiller blokta iğne bu arterle aynı kanala girer."
+     "tr": "Endoskopik burun girişimleri ile Le Fort I osteotomisi gibi maksillofasiyal cerrahilerde yaralanmaya açıktır; A. palatina major dalı maksillanın arteriyel beslenmesine de katkıda bulunur. Foramen palatinum majus'tan yapılan N. palatinus major bloğunda A. palatina major dallarından kaçınılmalıdır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "692, 694, 737–739, 755, 762"
+    },
+    {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1017, 1030"
+     "sayfa": "898, 1017, 1027, 1030, 1032, 1042, 1044"
     }
    ]
   },
@@ -3579,27 +3589,31 @@
     ]
    },
    "kisaca": {
-    "tr": "Foramen palatinum majus'tan sert damağa çıkan, A. palatina descendens'in devamı olan arterdir; sert damak mukozasını ve palatinal diş etini besler. Damak grefti alırken damar-sinir demeti mine-sement birleşiminden yaklaşık 7–17 mm uzaktadır."
+    "tr": "Foramen palatinum majus'tan sert damağa çıkan, A. palatina descendens'in dalı olan arterdir; sert damak mukozasını ve palatinal diş etini besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. palatina descendens'in devamıdır; foramen palatinum majus'tan (sıklıkla üçüncü molar hizasında veya ikinci ile üçüncü molar arasında) sert damağa çıkar ve aynı adlı sinirle birlikte alveol çıkıntısına yakın olukta öne seyreder. Uç dalı canalis incisivus'tan yukarı geçerek A. sphenopalatina'nın septal dalıyla anastomoz yapar."
+     "tr": "A. palatina descendens'in dalıdır; foramen palatinum majus'tan (sıklıkla üçüncü molar hizasında veya ikinci ile üçüncü molar arasında) sert damağa çıkar ve aynı adlı sinirle birlikte alveol çıkıntısına yakın olukta öne seyreder. Uç dalı canalis incisivus'tan yukarı geçerek A. sphenopalatina'nın septal dalıyla anastomoz yapar."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Sert damak mukozası ve bezleri, palatinal diş eti ve damak kemiği."
+     "tr": "Sert damak mukozası ve bezleri ile palatinal diş eti."
     },
     {
      "tur": "klinik",
-     "tr": "Serbest diş eti ve bağ dokusu grefti alırken premolar–molar bölgesinde damar-sinir demeti mine-sement birleşiminden yaklaşık 7–17 mm (ortalama yaklaşık 12 mm) uzaktadır; mesafe damak kubbesinin derinliğine göre değişir. Palatinal insizyonlar damara paralel, ön-arka yönde planlanır. Büyük palatin blokta aspirasyon yapılmalıdır."
+     "tr": "Foramen palatinum majus'a yapılan büyük palatin sinir bloğunda A. palatina major dallarından kaçınılmalı ve mukozanın sert damaktan ayrılmasını önlemek için anestezik yavaş verilmelidir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "673, 694"
+     "sayfa": "598, 673, 692, 694, 738, 749, 762"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "1017, 1027, 1030, 1032, 1042, 1052"
     }
    ]
   },
@@ -3617,7 +3631,7 @@
     ]
    },
    "kisaca": {
-    "tr": "A. carotis externa'dan çıkıp masseterin ön kenarında mandibula alt kenarını çaprazlayarak yüze geçer; dudak, burun ve A. angularis dallarıyla yüzü besler. Nabzı burada alınır; submandibular insizyonlarda V. facialis ve N. facialis'in marjinal dalıyla komşuluğu gözetilir."
+    "tr": "A. carotis externa'dan çıkıp masseterin ön kenarında mandibula alt kenarını çaprazlayarak yüze geçer; dudak, burun ve A. angularis dallarıyla yüzü besler. Nabzı burada alınır; submandibular insizyonlarda V. facialis ve N. facialis'in marjinal mandibular dalıyla komşuluğu gözetilir."
    },
    "bolumler": [
     {
@@ -3637,15 +3651,15 @@
      "tr": "Nabzı masseterin ön kenarında, mandibula alt kenarı üzerinde palpe edilir. Burada V. facialis arterin arkasında, N. facialis'in marjinal mandibular dalı ise her ikisinin yüzeyelindedir; submandibular insizyon ve ekstraoral apse drenajında bu ilişki gözetilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "599, 642, 683"
+     "sayfa": "599, 634, 640, 642, 683, 685, 691, 712–713, 744"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "948, 956"
+     "sayfa": "866, 898, 948–949, 956, 1043"
     }
    ]
   },
@@ -3662,7 +3676,7 @@
     ]
    },
    "kisaca": {
-    "tr": "A. facialis'in boyundaki en büyük dalıdır; M. mylohyoideus'un altında öne ilerleyerek çene altı bölgesini ve ağız döşemesinin ön kısmını besler. Ön mandibulada implant frezinin lingual korteksi delmesiyle yaralanabilir; ağız döşemesi hematomu hava yolunu tehdit edebilir."
+    "tr": "A. facialis'in boyundaki en büyük dalıdır; M. mylohyoideus'un altında öne ilerleyerek çene altı bölgesini ve ağız döşemesinin ön kısmını besler. Ön mandibulada dental implantın lingual korteksi delmesiyle yaralanarak ağız döşemesinin ön kısmında kanamaya yol açabilir."
    },
    "bolumler": [
     {
@@ -3671,22 +3685,26 @@
     },
     {
      "tur": "dallari",
-     "tr": "Kas ve deri dalları ile M. mylohyoideus'u delerek ağız döşemesine geçen dallar; A. sublingualis, R. mylohyoideus, A. labialis inferior ve R. mentalis ile anastomoz yapar."
+     "tr": "Kas ve deri dalları ile M. mylohyoideus'taki açıklıktan ağız döşemesine geçen dallar verir; A. sublingualis, A. labialis inferior ve A. alveolaris inferior'un R. mylohyoideus ve R. mentalis dallarıyla anastomoz yapar."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Submental bölge derisi ve kasları, alt dudak ve çene; delici dallarla ağız döşemesinin ön kısmı ve sublingual bez."
+     "tr": "Submental bölge derisi ve kasları, alt dudak ve çene; M. mylohyoideus'taki açıklıktan geçen dallarla ağız döşemesinin ön kısmı ve sublingual bez."
     },
     {
      "tur": "klinik",
-     "tr": "Ön mandibulada, özellikle kanin–kesici bölgesinde implant frezinin lingual korteksi delmesi bu arterin veya A. sublingualis'in dallarını yaralayabilir. Ağız döşemesinde hızla büyüyen hematom dili yukarı ve arkaya iterek hava yolu tıkanmasına yol açabilir ve acil hava yolu müdahalesi gerektirir; lingual konkavite ve orta hat lingual foramenleri KIBT (CBCT) ile değerlendirilmelidir."
+     "tr": "Ön mandibulada dental implant yerleştirilmesi sırasında lingual korteksin delinmesi bu arterin veya A. sublingualis'in dallarını yaralayarak ağız döşemesinin ön kısmında kanamaya yol açabilir. Mandibular simfizdeki aksesuar lingual foramenler ile premolar bölgedeki lateral lingual foramenlerden geçen bu arter dalları, dental implant cerrahisi ve genioplasti gibi osteotomilerde önem taşır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "642"
+     "sayfa": "628, 634–635, 642, 693–694, 696–698, 711, 714, 724–725, 740"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "861, 866, 1039"
     }
    ]
   },
@@ -3703,7 +3721,7 @@
     ]
    },
    "kisaca": {
-    "tr": "A. facialis'in ağız köşesi yakınında verdiği, alt dudak kenarı boyunca M. orbicularis oris ile mukoza arasında kıvrımlı seyreden daldır; alt dudağın mukozasını, bezlerini ve kaslarını besler. Mukozaya yakınlığı nedeniyle dudak laserasyonu ve mukosel eksizyonunda kanayabilir."
+    "tr": "A. facialis'in ağız köşesi yakınında verdiği, alt dudak kenarı boyunca M. orbicularis oris ile mukoza arasında kıvrımlı seyreden daldır; alt dudağın mukozasını, bezlerini ve kaslarını besler. Dudak laserasyonlarında kanayabilir; anastomozları nedeniyle tek taraflı bası kanamayı tamamen durdurmaz."
    },
    "bolumler": [
     {
@@ -3716,14 +3734,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Mukozaya yakın seyrettiğinden alt dudak laserasyonları ve mukosel eksizyonunda kanamaya yol açabilir; kanama dudak iki parmak arasında sıkıştırılarak kontrol edilir. Küçük tükürük bezi biyopsisinde insizyon yüzeyel tutulur."
+     "tr": "Alt dudak laserasyonlarında kanamaya yol açabilir; anastomozlar nedeniyle tek taraflı A. facialis basısı kanamayı tamamen durdurmaz, kesinin her iki yanına bası uygulanması gerekir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "683"
+     "sayfa": "642, 683–684"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "949, 956, 1022"
     }
    ]
   },
@@ -3740,12 +3762,12 @@
     ]
    },
    "kisaca": {
-    "tr": "A. facialis'in ağız köşesi yakınında verdiği, üst dudak kenarında M. orbicularis oris ile mukoza arasında seyreden daldır; karşı tarafla anastomoz yapar. Septal dalı Kiesselbach alanına katılır; dudak dolgusunda damar içi enjeksiyon riski taşır."
+    "tr": "A. facialis'in ağız köşesi yakınında verdiği, üst dudak kenarında M. orbicularis oris ile mukoza arasında seyreden daldır; karşı tarafla anastomoz yapar. Septal dalı Kiesselbach alanına katılır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. facialis'ten ağız köşesi yakınında çıkar; inferior labial arterden daha büyük ve kıvrımlıdır. Üst dudak kenarı boyunca M. orbicularis oris ile mukoza arasında orta hatta doğru uzanır ve karşı taraf arteriyle anastomoz yapar."
+     "tr": "A. facialis'ten ağız köşesi yakınında çıkar; A. labialis inferior'dan daha büyük ve kıvrımlıdır. Üst dudak kenarı boyunca M. orbicularis oris ile mukoza arasında orta hatta doğru uzanır ve karşı taraf arteriyle anastomoz yapar."
     },
     {
      "tur": "dallari",
@@ -3753,22 +3775,22 @@
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Üst dudak ve labial bezleri, nazal septumun ön-alt kısmı ve burun kanadı."
+     "tr": "Üst dudak, nazal septumun ön-alt kısmı ve burun kanadı."
     },
     {
      "tur": "klinik",
-     "tr": "Septal dalı Kiesselbach alanına katılır ve ön burun kanamalarının kaynakları arasındadır. Üst dudak laserasyonları ve labial frenektomide kanamaya yol açabilir; dudağa yapılan dolgu enjeksiyonlarında damar içine verilme riski bulunur."
+     "tr": "Septal dalı Kiesselbach alanına katılır ve ön burun kanamalarının kaynakları arasındadır. Üst dudak laserasyonlarında kanamaya yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "683, 749"
+     "sayfa": "683, 692, 749"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1052"
+     "sayfa": "949, 956, 1022, 1052, 1057"
     }
    ]
   },
@@ -3785,31 +3807,27 @@
     ]
    },
    "kisaca": {
-    "tr": "A. temporalis superficialis'in parotis bezi içinde verdiği daldır; arcus zygomaticus ile ductus parotideus arasında M. masseter üzerinde öne seyreder. Parotis bezi, masseter ve yanağı besler; parotis kanalı cerrahisinde yer belirleyicidir."
+    "tr": "A. temporalis superficialis'in parotis bezi içinde verdiği daldır; arcus zygomaticus ile ductus parotideus arasında M. masseter üzerinde öne seyreder. Parotis bezi ve kanalı ile M. masseter ve komşu yüz derisini besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. temporalis superficialis'ten parotis bezi içinde çıkar; masseter üzerinde, arcus zygomaticus ile parotis kanalı (Stensen kanalı) arasında öne seyreder ve N. facialis'in zigomatik ve bukkal dallarıyla komşudur."
+     "tr": "A. temporalis superficialis'ten parotis bezi içinde çıkar; M. masseter üzerinde, arcus zygomaticus ile parotis kanalı arasında öne seyreder ve kendisine N. facialis'in bir veya iki dalı eşlik eder."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Parotis bezi ve kanalı, M. masseter ve yanak derisi; A. facialis, A. buccalis ve A. infraorbitalis ile anastomoz yapar."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Parotis kanalının hemen üzerinde seyrettiğinden kanal ve bez cerrahisinde yer belirleyicidir. Bukkal yağ yastığının beslenmesine de katkı verir. Zigoma kırıklarının cerrahisinde ve preauriküler TME yaklaşımlarında karşılaşılabilir."
+     "tr": "Parotis bezi ve kanalı, M. masseter ve komşu yüz derisini besler; A. facialis, A. buccalis ve A. infraorbitalis ile anastomoz yapar."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "683"
+     "sayfa": "683–684, 689–690, 731"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "948"
+     "sayfa": "947–949"
     }
    ]
   },
@@ -3827,16 +3845,16 @@
     ]
    },
    "kisaca": {
-    "tr": "A. carotis externa'nın iki uç dalından küçüğüdür; parotis içinde başlayıp tragusun önünden kafa derisine çıkar. Nabzı tragus önünde palpe edilir; dev hücreli arteritte çene kladikasyonu TME ağrısıyla karışabilir."
+    "tr": "A. carotis externa'nın iki uç dalından küçüğüdür; parotis içinde başlayıp tragusun önünden kafa derisine çıkar. Nabzı tragus önünde palpe edilir; dev hücreli arterit tanısında biyopsi için kullanılabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. carotis externa'nın küçük uç dalıdır; parotis içinde mandibula boynunun arkasında başlar, arcus zygomaticus'un arka kökü üzerinden tragusun önünde yukarı çıkar ve frontal ve parietal dallarına ayrılır. N. auriculotemporalis arterin arkasında seyreder."
+     "tr": "A. carotis externa'nın küçük uç dalıdır; parotis içinde mandibula boynunun arkasında başlar, processus zygomaticus ossis temporalis'in arka kökü üzerinden tragusun önünde yukarı çıkar ve frontal ve parietal dallarına ayrılır. N. auriculotemporalis arterin arkasında seyreder."
     },
     {
      "tur": "dallari",
-     "tr": "A. transversa faciei, parotis dalları, Rr. auriculares anteriores, A. zygomaticoorbitalis, A. temporalis media, R. frontalis ve R. parietalis."
+     "tr": "A. transversa faciei, Rr. auriculares anteriores, A. zygomaticoorbitalis, A. temporalis media, R. frontalis ve R. parietalis."
     },
     {
      "tur": "besledigiAlan",
@@ -3844,18 +3862,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Nabzı tragusun hemen önünde palpe edilir. Dev hücreli (temporal) arteritte çiğnemeyle ortaya çıkan çene kladikasyonu TME bozukluğu veya diş ağrısıyla karışabilir; görme kaybı riski nedeniyle acil sevk gerekir. Preauriküler TME yaklaşımında arter ve N. auriculotemporalis insizyon hattındadır; arter gerektiğinde bağlanır."
+     "tr": "Nabzı tragusun hemen önünde palpe edilir. Dev hücreli arteritin histolojik tanısı gerektiğinde arterden biyopsi alınabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "599, 683–684"
+     "sayfa": "599, 683–684, 687, 729, 731, 793, 798"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "949, 956"
+     "sayfa": "948–949, 956, 1059"
     }
    ]
   },
@@ -3873,7 +3891,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Göz iç açısında V. angularis'in devamı olarak başlayıp A. facialis'in arkasında inen ana yüz venidir. V. ophthalmica superior ve pterigoid pleksus üzerinden sinus cavernosus'a bağlanır; üst dudak ve üst ön diş enfeksiyonları bu yolla yayılabilir."
+    "tr": "Orbita alt kenarında V. angularis'in devamı olarak başlayıp A. facialis'in arkasında inen ana yüz venidir. V. ophthalmica superior ve pterigoid pleksus üzerinden sinus cavernosus'a bağlanır; üst dudak ve üst ön diş enfeksiyonları bu yolla yayılabilir."
    },
    "bolumler": [
     {
@@ -3882,7 +3900,7 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Alın, burun, göz kapakları, dudaklar, yanak ve çene bölgesi; V. labialis superior, Vv. labiales inferiores, V. profunda faciei ve V. submentalis'i alır, doğrudan ya da V. retromandibularis'in ön dalıyla oluşturduğu ortak gövde (V. facialis communis) yoluyla V. jugularis interna'ya açılır."
+     "tr": "Alın, burun, göz kapakları, dudaklar, yanak ve çene bölgesini drene eder; V. labialis superior, Vv. labiales inferiores, V. profunda faciei ve V. submentalis'i alır, doğrudan ya da V. retromandibularis'in ön dalıyla oluşturduğu ortak gövde (V. facialis communis) yoluyla V. jugularis interna'ya açılır."
     },
     {
      "tur": "baglantilar",
@@ -3890,18 +3908,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kapaksız olduğu yaygın bir kanıdır; kapakçık bulunabilir, ancak bu bağlantılar nedeniyle akım iki yönlü olabilir. Üst dudak, burun ve üst ön dişlerden kaynaklanan enfeksiyonlar bu yolla sinus cavernosus trombozuna yol açabilir. Submandibular insizyonlarda mandibula kenarında arterin arkasında bulunur."
+     "tr": "Kapakçık içermediği için kan bu bağlantılar boyunca her iki yönde de akabilir. Üst dudak, burun ve üst ön dişlerden kaynaklanan enfeksiyonlar bu yolla sinus cavernosus trombozuna yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "647, 685"
+     "sayfa": "624, 630, 647, 683–685, 699, 718, 735"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "950–951"
+     "sayfa": "950–951, 968, 1011"
     }
    ]
   },
@@ -3924,7 +3942,7 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Göz iç açısında Vv. supratrochleares ile V. supraorbitalis'in birleşmesiyle oluşur; burun yanından aşağı iner ve orbita alt kenarı düzeyinde V. facialis olarak devam eder."
+     "tr": "Göz iç açısında Vv. supratrochleares ile V. supraorbitalis'in birleşmesiyle oluşur; burun yanından aşağı iner ve V. labialis superior ile birleştiği düzeyde V. facialis olarak devam eder."
     },
     {
      "tur": "drenaj",
@@ -3936,18 +3954,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Burun kökünden ağız köşelerine uzanan tehlike üçgenindeki enfeksiyonlar (üst dudak fronkülü, kanin aralığı enfeksiyonu) bu ven üzerinden sinus cavernosus trombozuna ilerleyebilir. Göz kapağı ödemi, proptozis, oftalmopleji ve yüksek ateş acil sevk gerektirir."
+     "tr": "Burun kökünden ağız köşelerine uzanan tehlike üçgenindeki enfeksiyonlar (üst dudak fronkülü, kanin aralığı enfeksiyonu) bu ven üzerinden sinus cavernosus trombozuna ilerleyebilir. Septik sinus cavernosus trombozu hayati tehlike taşıyan acil bir durumdur; N. abducens ile sinüsün dış duvarındaki kraniyal sinirleri etkileyebilir ve akut menenjite yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "685"
+     "sayfa": "624, 647, 684–685, 716, 718, 744, 840"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "950"
+     "sayfa": "950–951, 968–969, 1052"
     }
    ]
   },
@@ -3964,7 +3982,7 @@
     ]
    },
    "kisaca": {
-    "tr": "V. facialis ile V. retromandibularis'in ön dalının mandibula açısının altında birleşmesiyle oluşan kısa venöz gövdedir; karotis arterlerinin yüzeyelinden geçip yaklaşık hyoid düzeyinde V. jugularis interna'ya dökülür. Submandibular yaklaşımlarda kanama kaynağı olabilir."
+    "tr": "V. facialis ile V. retromandibularis'in ön dalının mandibula açısının altında birleşmesiyle oluşan kısa venöz gövdedir; karotis arterlerinin yüzeyelinden geçip yaklaşık hyoid düzeyinde V. jugularis interna'ya dökülür."
    },
    "bolumler": [
     {
@@ -3973,14 +3991,24 @@
     },
     {
      "tur": "drenaj",
-     "tr": "V. facialis yoluyla yüzün yüzeyel bölgeleri, V. retromandibularis ön dalı yoluyla temporal bölge ve pterigoid pleksus; V. lingualis ve V. thyroidea superior bazen buraya katılır."
+     "tr": "V. facialis yoluyla yüzün yüzeyel bölgeleri, V. retromandibularis ön dalı yoluyla temporal bölge ve pterigoid pleksus; V. lingualis genellikle, V. thyreoidea superior ise bazen buraya katılır."
     },
     {
      "tur": "klinik",
-     "tr": "Karotis bifurkasyonunun yüzeyelinde yer aldığından boyun diseksiyonu ve karotis cerrahisinde bağlanan bir yer belirleyicidir. Submandibular bölgeden yapılan ekstraoral cerrahi yaklaşımlarda kanama kaynağı olabilir."
+     "tr": "Karotis üçgeninde karotis bifurkasyonu ile N. hypoglossus'un yüzeyelinde seyreder. Boyun diseksiyonu sırasında V. jugularis interna ile birleşim yerindeki venöz pleksustan gelişen aşırı kanama N. hypoglossus yaralanmasına yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "311, 592–593, 641–642, 647–648, 655, 685, 689, 699, 735"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "857, 860, 865–866, 950–951, 1014"
+    }
+   ]
   },
   {
    "id": "vena_retromandibularis",
@@ -3996,7 +4024,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Parotis bezi içinde V. temporalis superficialis ile Vv. maxillares'in birleşmesiyle oluşur; A. carotis externa'nın yüzeyelinde, N. facialis dallarının derininde iner. Parotidektomide ve görüntülemede sinir düzlemi için yer belirleyicidir."
+    "tr": "Parotis bezi içinde Vv. temporales superficiales ile Vv. maxillares'in birleşmesiyle oluşur; A. carotis externa'nın yüzeyelinde, N. facialis dallarının derininde iner."
    },
    "bolumler": [
     {
@@ -4010,21 +4038,17 @@
     {
      "tur": "baglantilar",
      "tr": "Ön dal V. facialis ile birleşerek V. facialis communis'i, arka dal V. auricularis posterior ile birleşerek V. jugularis externa'yı oluşturur."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Parotidektomide N. facialis'in hemen derininde bulunduğundan sinirin bulunmasında yer belirleyicidir; görüntülemede parotis tümörlerinin yüzeyel veya derin lob ayrımında referans alınır. Retromandibular yaklaşımla kondil altı kırık tedavisinde kanama kaynağı olabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "311, 685, 689"
+     "sayfa": "311, 646–647, 685, 687, 689, 699, 735"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "950–951, 1008"
+     "sayfa": "857, 950–951, 1008, 1014"
     }
    ]
   },
@@ -4042,7 +4066,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Plexus pterygoideus'tan çıkan, A. maxillaris'in 1. kısmına eşlik eden kısa venlerdir; parotis içinde Vv. temporales superficiales ile birleşerek V. retromandibularis'i oluşturur. PSA bloğunda pleksusun delinmesi hematoma yol açabilir; pleksus sinus cavernosus ile bağlantılıdır."
+    "tr": "Plexus pterygoideus'tan çıkan, A. maxillaris'in 1. kısmına eşlik eden kısa venlerdir; parotis içinde Vv. temporales superficiales ile birleşerek V. retromandibularis'i oluşturur. Pleksus sinus cavernosus ile bağlantılıdır."
    },
    "bolumler": [
     {
@@ -4055,22 +4079,22 @@
     },
     {
      "tur": "baglantilar",
-     "tr": "Pleksus V. profunda faciei ile V. facialis'e; foramen ovale ve foramen venosum'dan (Vesalius) geçen emisser venler (Vv. emissariae) ile V. ophthalmica inferior yoluyla sinus cavernosus'a bağlanır."
+     "tr": "Pleksus V. profunda faciei ile V. facialis'e; foramen ovale ve foramen venosum'dan (Vesalius) geçen emisser venler (Vv. emissariae) ve V. ophthalmica inferior yoluyla sinus cavernosus'a bağlanır."
     },
     {
      "tur": "klinik",
-     "tr": "PSA bloğunda iğnenin fazla derin veya arkaya ilerletilmesi pleksusu delerek dakikalar içinde yüzde belirginleşen hematoma yol açabilir; bölgeye hemen basınç uygulanır. Bu bağlantılar dental enfeksiyonların sinus cavernosus'a yayılımında ikinci bir yol oluşturur."
+     "tr": "Bu bağlantılar dental enfeksiyonların sinus cavernosus'a yayılım yollarından birini oluşturur."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "735"
+     "sayfa": "624–627, 711, 735, 749, 840"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "951, 961, 1014"
+     "sayfa": "950–951, 961–962, 964, 968, 1000, 1014, 1017, 1030, 1044"
     }
    ]
   },
@@ -4089,7 +4113,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Dilin derin, sublingual ve dorsal venlerinin birleşmesiyle oluşup M. hyoglossus çevresinde arkaya seyreder; V. jugularis interna'ya ya da V. facialis'e dökülür. Dil altı ilaç emilimi ve ağız döşemesi cerrahisinde kanama açısından önemlidir."
+    "tr": "Dilin derin, sublingual ve dorsal venlerinin birleşmesiyle oluşup M. hyoglossus çevresinde arkaya seyreder; V. jugularis interna'ya ya da V. facialis'e dökülür. Dil altı ilaç emiliminde ve boyun diseksiyonu sırasındaki kanama riskinde önem taşır."
    },
    "bolumler": [
     {
@@ -4098,22 +4122,22 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Dil, ağız döşemesi ve sublingual bez; hyoid büyük boynuzu yakınında V. jugularis interna'ya veya V. facialis communis'e dökülür."
+     "tr": "Dil, ağız döşemesi ve sublingual bezin venöz kanını toplar; hyoid büyük boynuzu yakınında V. jugularis interna'ya veya V. facialis communis'e dökülür."
     },
     {
      "tur": "klinik",
-     "tr": "Dil altı mukozasının ince ve venöz drenajının zengin olması dil altı ilaç uygulamasında (ör. nitrogliserin) hızlı emilim sağlar. Yaşlılarda dil altında sık görülen sublingual varisler genellikle zararsızdır. Ağız döşemesi cerrahisinde ve dil biyopsisinde kanama kaynağı olabilir."
+     "tr": "Dil altı mukozasının ince ve venöz drenajının zengin olması dil altı ilaç uygulamasında (ör. nitrogliserin) hızlı emilim sağlar. Yaşlılarda dil altındaki sublingual venler sıklıkla genişleyip kıvrımlı bir görünüm (varis) alabilir. Boyun diseksiyonunda V. facialis communis ile V. jugularis interna birleşimi çevresindeki V. comitans nervi hypoglossi kaynaklı aşırı kanamalar N. hypoglossus hasarına yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "647, 699"
+     "sayfa": "647–648, 655, 693, 695–696, 698–699"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "866, 1033–1034"
+     "sayfa": "866, 950, 1033–1034, 1037, 1043"
     }
    ]
   },
@@ -4130,7 +4154,7 @@
     ]
    },
    "kisaca": {
-    "tr": "A. submentalis'e eşlik ederek M. mylohyoideus'un alt yüzünde arkaya seyreden ve V. facialis'e dökülen vendir; çene ucu ve submental bölgeyi drene eder. Submental insizyonlarda ve ön mandibula lingual korteks perforasyonunda kanama kaynağı olabilir."
+    "tr": "A. submentalis'e eşlik ederek M. mylohyoideus'un alt yüzünde arkaya seyreden ve V. facialis'e dökülen vendir; çene ucu ve submental bölgeyi drene eder."
    },
    "bolumler": [
     {
@@ -4140,17 +4164,19 @@
     {
      "tur": "drenaj",
      "tr": "Çene ucu ve submental bölge derisi, kasları ve ağız döşemesinin ön kısmı."
-    },
-    {
-     "tur": "baglantilar",
-     "tr": "V. sublingualis, V. jugularis anterior, alt dudak venleri ve karşı taraf submental ven ile bağlantılıdır."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Submental insizyonlar (submental entübasyon, genioplasti, apse drenajı) sırasında kanama kaynağı olabilir. Ön mandibulada lingual korteks perforasyonunda arteriyel kanamaya eşlik eden venöz kanama ağız döşemesi hematomunu artırabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "628, 630, 634–635, 642, 646–647, 693–694, 712, 714, 734"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "861, 865–866, 950, 1038–1039"
+    }
+   ]
   },
   {
    "id": "vena_labialis_superior",
@@ -4174,14 +4200,24 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Üst dudak derisi, kasları, mukozası ve labial bezleri."
+     "tr": "Üst dudak."
     },
     {
      "tur": "klinik",
-     "tr": "Yüzün tehlike üçgeninde yer alır; üst dudak fronkülü veya enfekte lezyonların sıkılması enfeksiyonun V. facialis ve V. angularis yoluyla sinus cavernosus'a yayılmasını kolaylaştırabilir. Üst kesici ve kaninlerden kaynaklanan vestibül ve dudak enfeksiyonlarında da aynı yayılım yolu söz konusudur. Dudak cerrahisinde ve laserasyonlarda venöz kanama kaynağıdır."
+     "tr": "Yüzün tehlike üçgeninde yer alır; üst dudaktaki püstüllerin veya enfekte lezyonların sıkılması enfeksiyonun V. facialis ve V. angularis yoluyla sinus cavernosus'a yayılmasını kolaylaştırabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "592, 624, 647, 683, 685, 744"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "949–951, 968"
+    }
+   ]
   },
   {
    "id": "venae_labiales_inferiores",
@@ -4196,12 +4232,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Alt dudakta A. labialis inferior'a eşlik eden, genellikle birden fazla küçük vendir; ağız köşesinin altında V. facialis'e dökülür. Alt dudak mukosel eksizyonu ve biyopsilerinde kanamaya katkıda bulunur; yaşlılarda venöz göl yüzeyel venüllerin genişlemesidir."
+    "tr": "Alt dudakta A. labialis inferior'a eşlik eden ve ağız köşesinin altında V. facialis'e dökülen venlerdir. Döküldüğü V. facialis kapakçıksız olduğundan, ağız ve dudak bölgesi enfeksiyonları bu yol üzerinden Sinus cavernosus'a yayılabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Alt dudakta A. labialis inferior'a eşlik eden, genellikle birden fazla sayıdaki venlerdir; ağız köşesinin altında V. facialis'e dökülürler."
+     "tr": "Alt dudakta A. labialis inferior'a eşlik eden venlerdir; ağız köşesinin altında V. facialis'e dökülürler."
     },
     {
      "tur": "drenaj",
@@ -4209,14 +4245,24 @@
     },
     {
      "tur": "baglantilar",
-     "tr": "V. submentalis ve foramen mentale'den çıkan mental venlerle bağlantılıdır."
+     "tr": "Orta hat boyunca karşı taraf eşleriyle kurduğu anastomozlar da dahil olmak üzere yüzün diğer yüzeyel venleriyle serbestçe anastomoz yapar; döküldüğü V. facialis aracılığıyla da derin venöz yollarla dolaylı bağlantı gösterir."
     },
     {
      "tur": "klinik",
-     "tr": "Mukosel eksizyonu ve küçük tükürük bezi biyopsisi gibi sık yapılan işlemlerde yüzeyel venler kanamaya katkı verir. Yaşlılarda alt dudakta sık görülen venöz göl (venous lake), yüzeyel venüllerin genişlemesidir ve basınçla solar."
+     "tr": "Alt dudak submukozası iyi damarlanmıştır; burada yer alan küçük tükürük bezleri histolojik tanı için örneklenebilir ve özellikle alt dudakta diş travmasına bağlı mukosel gelişebilir. Ayrıca bu venlerin döküldüğü V. facialis kapakçıksız olduğundan ağız ve dudak bölgesi enfeksiyonları ters yönde ilerleyerek V. angularis üzerinden Sinus cavernosus trombozuna yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "592, 663, 683, 685, 692"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "948–951, 968, 1022"
+    }
+   ]
   },
   {
    "id": "mandibula",
@@ -6161,18 +6207,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Nabız M. sternocleidomastoideus'un ön kenarında, tiroid kıkırdak düzeyinde alınır; muayenehanedeki acillerde temel yaşam desteğinde nabız buradan kontrol edilir ve iki taraf aynı anda bastırılmaz. Bifurkasyondaki sinus caroticus baroreseptördür; buraya dıştan bası duyarlı kişilerde refleks bradikardi, hipotansiyon ve senkopa yol açabilir."
+     "tr": "Nabız M. sternocleidomastoideus'un ön kenarında, tiroid kıkırdak düzeyinde alınır; kardiyopulmoner resüsitasyon (KPR) sırasında da buradan kontrol edilir. Bifurkasyondaki sinus caroticus baroreseptördür; buraya dıştan bası duyarlı kişilerde refleks bradikardi, hipotansiyon ve senkopa yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "639–640, 643, 1178"
+     "sayfa": "449, 592, 601, 639–643, 657, 661, 1178"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "850, 872"
+     "sayfa": "393, 850, 861–863, 866, 869, 872, 881, 975, 998"
     }
    ]
   },
@@ -6192,16 +6238,16 @@
     ]
    },
    "kisaca": {
-    "tr": "A. carotis communis'ten ayrılıp boyunda dal vermeden canalis caroticus'a girer; beynin ön dolaşımını, hipofizi ve gözü besler. Panoramik filmde C3–C4 düzeyinde bifurkasyon kalsifikasyonu görülebilir; hasta Doppler için yönlendirilir."
+    "tr": "A. carotis communis'ten ayrılıp boyunda dal vermeden canalis caroticus'a girer; beynin ön dolaşımını, hipofizi ve gözü besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. carotis communis'in bifurkasyonundan başlar; başlangıçta A. carotis externa'nın arka-dışında, yukarıda arka-içindedir. Karotis kılıfında V. jugularis interna'nın ön-içinde, farinks yan duvarının dışında (parafaringeal aralığın poststiloid bölümü) yükselerek canalis caroticus'a girer. Petröz bölümde önce yukarı sonra öne-içe döner ve foramen lacerum'un üzerinden sinus cavernosus'a geçer."
+     "tr": "A. carotis communis'in bifurkasyonundan başlar; başlangıçta A. carotis externa'nın arka-dışında, yukarıda medialinde ve derinindedir. Karotis kılıfında V. jugularis interna'nın medialinde (kafa tabanı yakınında önünde), farinks yan duvarının dışında (parafaringeal aralığın poststiloid bölümü) yükselerek canalis caroticus'a girer. Petröz bölümde önce yukarı sonra öne-içe döner ve foramen lacerum'un üzerinden sinus cavernosus'a geçer."
     },
     {
      "tur": "dallari",
-     "tr": "Boyunda dal vermez. Petröz bölümde Aa. caroticotympanicae, kavernöz bölümde hipofiz ve meninks dalları, serebral bölümde A. ophthalmica, A. communicans posterior ve A. choroidea anterior'u verir; A. cerebri anterior ve media ile sonlanır."
+     "tr": "Boyunda dal vermez. Petröz bölümde Aa. caroticotympanicae, kavernöz bölümde hipofiz ve meninks dalları, serebral bölümde A. ophthalmica, A. communicans posterior ve A. choroidea anterior'u verir; A. anterior cerebri ve A. media cerebri ile sonlanır."
     },
     {
      "tur": "besledigiAlan",
@@ -6213,18 +6259,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Panoramik radyografide mandibula açısının arka-altında, C3–C4 düzeyinde görülen nodüler ya da çizgisel opasiteler bifurkasyon ve bulbustaki aterom plağı kalsifikasyonunu düşündürür; hyoid büyük boynuzu, cartilago triticea ve kalsifiye lenf düğümünden ayırt edilmelidir. Bulgu tek başına darlık tanısı koydurmaz; hasta Doppler ultrasonografi için hekime yönlendirilir."
+     "tr": "A. carotis communis bifurkasyonundaki aterom plakları lümeni daraltarak geçici iskemik atağa, karşı taraf güçsüzlüğüyle seyreden inmeye ya da aynı taraf gözde görme bozukluğuna (amaurosis fugax) yol açabilir; akım darlığı renkli Doppler ultrasonografiyle değerlendirilir ve karotis endarterektomisiyle giderilebilir. Kavernöz bölüm anevrizmalarında N. abducens (CN VI), servikal bölüm kıvrımlı seyrettiğinde ise tonsillektomi sırasında damarın kendisi yaralanma riski taşır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "451, 640, 642"
+     "sayfa": "450–452, 541, 592, 639–643, 684, 749, 771, 800, 838"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "976"
+     "sayfa": "862–863, 866, 872, 910, 975–976, 980–981, 1052"
     }
    ]
   },
@@ -6242,7 +6288,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Sağda truncus brachiocephalicus'tan, solda arcus aortae'den çıkar; kemer yapıp 1. kaburganın dış kenarında A. axillaris olur. Üst ekstremite, boyun ve beynin arka dolaşımını besler; iki kol arasında belirgin kan basıncı farkı subklavian çalmayı düşündürür."
+    "tr": "Sağda truncus brachiocephalicus'tan, solda arcus aortae'den çıkar; kemer yapıp 1. kaburganın dış kenarında A. axillaris olur. Üst ekstremite, boyun ve beynin arka dolaşımını besler."
    },
    "bolumler": [
     {
@@ -6251,7 +6297,7 @@
     },
     {
      "tur": "dallari",
-     "tr": "1. kısım: A. vertebralis, A. thoracica interna ve truncus thyrocervicalis (solda truncus costocervicalis de çoğunlukla buradan çıkar); 2. kısım: truncus costocervicalis; 3. kısım: çoğunlukla A. dorsalis scapulae."
+     "tr": "1. kısım: A. vertebralis, A. thoracica interna ve truncus thyreocervicalis (solda truncus costocervicalis de çoğunlukla buradan çıkar); 2. kısım: truncus costocervicalis; 3. kısım: çoğunlukla A. dorsalis scapulae."
     },
     {
      "tur": "besledigiAlan",
@@ -6259,22 +6305,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Koronal kesitlerde akciğer tepesinin üzerinde kemer yapan bir tüp olarak en iyi izlenir (kontrastlı BT'de parlak). Aksiyel kesitlerde plexus brachialis'in ön-altında ve M. scalenus anterior'un arkasındadır; kas onu önündeki V. subclavia'dan ayırır."
+     "tr": "Koronal kesitlerde akciğer tepesinin üzerinde kemer yapan bir tüp olarak en iyi izlenir (kontrastlı BT'de parlak). Aksiyel kesitlerde plexus brachialis'in önünde ve M. scalenus anterior'un arkasındadır; kas onu önündeki V. subclavia'dan ayırır."
     },
     {
      "tur": "klinik",
-     "tr": "Vertebral arter çıkışından önceki ileri darlık ya da tıkanıklıkta (çoğunlukla solda) aynı taraf vertebral arterde akım tersine dönebilir (subklavian çalma fenomeni; belirti verdiğinde subklavian çalma sendromu); muayenehanede iki koldan ölçülen kan basıncı arasında belirgin fark dikkat çeker. Aberran sağ subklavian arter (A. lusoria) kavsin son dalı olarak çıkar ve çoğunlukla özofagusun arkasından geçerek yutma güçlüğü yapabilir."
+     "tr": "Aberran sağ subklavian arter (A. lusoria) kavsin son dalı olarak çıkar ve çoğunlukla özofagusun arkasından geçerek yutma güçlüğü yapabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "643, 1178"
+     "sayfa": "454, 592, 643–646, 652, 660, 791, 1079–1080, 1084, 1178"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "393, 876–877"
+     "sayfa": "137–138, 321, 326–327, 333, 393, 404–405, 856–857, 875–877, 882–883, 975"
     }
    ]
   },
@@ -6292,12 +6338,12 @@
     ]
    },
    "kisaca": {
-    "tr": "A. subclavia'nın ilk ve en büyük dalıdır; çoğunlukla C6–C1 foramina transversaria'dan geçip foramen magnum'dan girer, karşı taraftakiyle A. basilaris'i oluşturur. Aterosklerozlu yaşlılarda diş koltuğunda aşırı baş ekstansiyonu-rotasyonu vertebrobaziler yetmezliğe yol açabilir."
+    "tr": "A. subclavia'nın ilk dalıdır; çoğunlukla C6–C1 foramina transversaria'dan geçip foramen magnum'dan girer, karşı taraftakiyle A. basilaris'i oluşturur. Arterioskleroz nedeniyle kan akımının azaldığı durumlarda başın uzun süre çevrilmesi beyin sapı kanlanmasını bozarak baş dönmesine yol açabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. subclavia'nın 1. kısmının ilk ve en büyük dalıdır; solda bazen doğrudan arcus aortae'den çıkar. Çoğunlukla C6'dan C1'e kadar foramina transversaria'dan geçer, atlasın arka arkındaki sulcus arteriae vertebralis'te arkaya ve içe kıvrılır ve foramen magnum'dan kafa boşluğuna girer; pons'un alt kenarında karşı taraftakiyle birleşerek A. basilaris'i oluşturur."
+     "tr": "A. subclavia'nın 1. kısmının ilk dalıdır; solda bazen doğrudan arcus aortae'den çıkar. Çoğunlukla C6'dan C1'e kadar foramina transversaria'dan geçer, atlasın arka arkındaki sulcus arteriae vertebralis'te arkaya ve içe kıvrılır ve foramen magnum'dan kafa boşluğuna girer; pons'un alt kenarında karşı taraftakiyle birleşerek A. basilaris'i oluşturur."
     },
     {
      "tur": "dallari",
@@ -6313,18 +6359,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Başın uzun süre aşırı ekstansiyon ve rotasyonda tutulması, aterosklerozlu yaşlılarda vertebrobaziler yetmezliğe (baş dönmesi, senkop) yol açabilir; diş tedavisinde baş pozisyonu buna göre ayarlanır. Lateral sefalometrik radyografide atlasın arka arkındaki oluğu kanala çeviren kemik köprü (ponticulus posticus, Kimmerle anomalisi) rastlantısal görülebilir."
+     "tr": "Arterioskleroz nedeniyle kan akımının azaldığı durumlarda başın uzun süre çevrilmesi, beyin sapı kanlanmasını bozarak baş dönmesine yol açabilir; vertebrobaziler darlıkta senkop gibi geçici iskemik atak belirtileri görülebilir. Atlasın arka arkındaki oluğun kenarlarından gelişen kemik çıkıntılar (pontikül), yaklaşık %9 oranında oluğu arkuat foramene dönüştürebilir; lateral servikal radyografide görülebilen bu yapı, C1 arka arkı cerrahisinde damar yaralanması riskini artırabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "644"
+     "sayfa": "454–456, 592, 637, 644–645, 658, 891, 918, 1121"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "877"
+     "sayfa": "81, 127, 137, 877, 975, 978, 980–981"
     }
    ]
   },
@@ -6344,16 +6390,16 @@
     ]
    },
    "kisaca": {
-    "tr": "Sternal açı düzleminde aorta ascendens'ten başlayıp trakeanın solundan arkaya kıvrılarak aorta descendens'e geçen kemer biçimli damardır; truncus brachiocephalicus, sol A. carotis communis ve sol A. subclavia ile baş-boynu besler. Dal varyasyonları görülebilir."
+    "tr": "Sternal açı düzleminde aorta ascendens'ten başlayıp trakeanın solundan arkaya kıvrılarak aorta thoracica'ya geçen kemer biçimli damardır; truncus brachiocephalicus, sol A. carotis communis ve sol A. subclavia ile baş-boyun ve üst ekstremiteleri besler. Dal varyasyonları görülebilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Aorta ascendens'in devamıdır; sağ 2. sternokostal eklemin arkasında başlar, trakeanın önünden ve solundan arkaya kıvrılıp sol ana bronşun üzerinden geçer ve omurganın solunda aorta descendens olur; başlangıcı ve sonu sternal açı düzlemindedir (T4–T5). Alt yüzüne Lig. arteriosum tutunur ve sol N. laryngeus recurrens kavsin altından dolanır."
+     "tr": "Aorta ascendens'in devamıdır; sağ 2. sternokostal eklemin arkasında başlar, trakeanın önünden ve solundan arkaya kıvrılıp sol ana bronşun üzerinden geçer ve omurganın solunda aorta thoracica olur; başlangıcı ve sonu sternal açı düzlemindedir (T4–T5). Alt yüzüne Lig. arteriosum tutunur ve sol N. laryngeus recurrens kavsin altından dolanır."
     },
     {
      "tur": "dallari",
-     "tr": "Sağdan sola truncus brachiocephalicus, A. carotis communis sinistra ve A. subclavia sinistra. En sık varyasyon truncus brachiocephalicus ile sol ana karotisin ortak çıkışıdır (yaygın ama hatalı adlandırmayla bovin ark); sol A. vertebralis doğrudan kavisten, sağ subklavian arter kavsin son dalı olarak çıkabilir."
+     "tr": "Sağdan sola truncus brachiocephalicus, A. carotis communis sinistra ve A. subclavia sinistra. En sık varyasyon truncus brachiocephalicus ile sol ana karotisin ortak çıkışıdır (yaygın ama hatalı adlandırmayla bovin ark); sol A. vertebralis doğrudan kavisten, sağ A. subclavia kavsin son dalı olarak çıkabilir."
     },
     {
      "tur": "besledigiAlan",
@@ -6365,18 +6411,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Ağız ve yüz bölgesindeki kanama ve damar lezyonlarında yapılan seçici embolizasyonda kateter femoral ya da radial arterden kavse, oradan karotis dallarına ilerletilir; kavis biçimi ve varyasyonlar işlemi zorlaştırabilir. Kavis anevrizmaları ve mediastinal kitleler sol N. laryngeus recurrens'e bası yaparak ses kısıklığı yapabilir."
+     "tr": "Kavis anevrizmaları ve mediastinal kitleler sol N. laryngeus recurrens'e bası yaparak ses kısıklığı yapabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "1175–1177"
+     "sayfa": "1064, 1138–1139, 1175–1177"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "393–394, 404–406"
+     "sayfa": "75, 340, 360, 393–394, 404–406, 409–411, 1106"
     }
    ]
   },
@@ -6396,7 +6442,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Arcus aortae'nin ilk dalıdır; manubrium arkasından sağ sternoklaviküler eklem arkasına uzanıp A. carotis communis dextra ve A. subclavia dextra'ya ayrılır. Alçak trakeotomide yaralanabilir; trakea-innominat fistül nadir ancak ölüm oranı yüksek bir kanama nedenidir."
+    "tr": "Arcus aortae'nin ilk dalıdır; manubrium arkasından sağ sternoklaviküler eklem arkasına uzanıp A. carotis communis dextra ve A. subclavia dextra'ya ayrılır. Çocuklarda manubrium üst kenarı düzeyinde trakeanın önünden geçmesi trakeostomide önem taşır; trakea rezeksiyonu sonrası anastomoz enfeksiyonu damar duvarını aşındırarak yaşamı tehdit eden hemoptizili bir fistüle yol açabilir."
    },
    "bolumler": [
     {
@@ -6417,18 +6463,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Acil cerrahi hava yolunda krikotirotomi tercih edilir; alçak trakeotomide trakeanın önünü çaprazlayan trunkus yaralanabilir. Trakeostomi kanülünün basısıyla gelişen trakea-innominat arter fistülü nadir ancak ölüm oranı yüksek bir geç kanama nedenidir."
+     "tr": "Acil cerrahi hava yolunda krikotirotomi tercih edilir; trakeostomide özellikle çocuklarda manubrium sterni'nin üst kenarı (incisura jugularis sterni) düzeyinde trakeanın önünden eğik biçimde geçen trunkusa dikkat edilmelidir. Trakea rezeksiyonu sonrasında üst-orta trakea anastomozu trunkusun arkasında kalır; anastomoz kaçağı veya ayrışmasını izleyen enfeksiyon damar duvarını aşındırarak trakea ile Truncus brachiocephalicus arasında yaşamı tehdit eden şiddetli hemoptiziye yol açan bir fistül oluşturabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "1097, 1177–1178"
+     "sayfa": "454, 456, 643–644, 661–662, 1066, 1097, 1138–1139, 1175–1178"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "393, 404, 876"
+     "sayfa": "393–394, 404, 876–877, 881, 903, 908, 975"
     }
    ]
   },
@@ -6456,7 +6502,7 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Beyin, meninksler ve kafatası (dural sinüsler yoluyla), yüz ve boyun; başlıca kolları sinus petrosus inferior, V. facialis communis, V. lingualis, Vv. pharyngeae, V. thyroidea superior ve Vv. thyroideae mediae'dir."
+     "tr": "Beyin, meninksler ve kafatası (dural sinüsler yoluyla), yüz ve boyun; başlıca kolları sinus petrosus inferior, V. facialis communis, V. lingualis, Vv. pharyngeae, V. thyreoidea superior ve Vv. thyroideae mediae'dir."
     },
     {
      "tur": "kesitte",
@@ -6464,18 +6510,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Derin servikal lenf düğümleri ven boyunca dizildiğinden ağız kanserlerinde boyun diseksiyonunun temel yer işaretidir; radikal diseksiyonda çıkarılır, modifiye radikal (tip II–III) ve seçici diseksiyonlarda korunur. Orofaringeal ya da odontojenik enfeksiyon sonrası venin septik tromboflebiti (Lemierre sendromu) septik akciğer embolilerine yol açabilir. Santral venöz kateterizasyonda, V. cava superior'a daha düz bir yolla ulaştığından sıklıkla sağ ven ultrasonografi eşliğinde kullanılır."
+     "tr": "Derin servikal lenf düğümleri ven boyunca dizildiğinden baş-boyun kanserlerindeki boyun diseksiyonlarında önemli bir cerrahi yapıdır; klasik radikal diseksiyonda çıkarılır, modifiye radikal ve seçici diseksiyonlarda ise korunabilir. Faringeal enfeksiyonların parafaringeal alana ve karotis kılıfına yayılması venin trombozuna yol açabilir. Santral venöz kateterizasyonda, V. cava superior'a daha düz bir yolla ulaştığından sıklıkla sağ ven ultrasonografi eşliğinde kullanılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "647–648, 1179"
+     "sayfa": "617, 620–622, 638, 647–649, 699, 771, 795, 1179"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "393, 873, 877"
+     "sayfa": "393, 866, 870, 873, 877, 950, 960, 962, 1060"
     }
    ]
   },
@@ -6498,7 +6544,7 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "1. kaburganın dış kenarında V. axillaris'in devamı olarak başlar; klavikula ve M. subclavius'un arkasında, 1. kaburgada tuberculum musculi scaleni anterioris'in önündeki sulcus venae subclaviae'den geçer. Arterin ön-altındadır ve ondan M. scalenus anterior ile ayrılır. Kasın iç kenarında, sternoklaviküler eklemin arkasında V. jugularis interna ile birleşerek V. brachiocephalica'yı oluşturur."
+     "tr": "1. kaburganın dış kenarında V. axillaris'in devamı olarak başlar; klavikula ve M. subclavius'un arkasında, 1. kaburgada tuberculum musculi scaleni anterioris'in önündeki sulcus venae subclaviae'den geçer. A. subclavia'nın ön-altındadır ve ondan M. scalenus anterior ile ayrılır. Kasın iç kenarında, sternoklaviküler eklemin arkasında V. jugularis interna ile birleşerek V. brachiocephalica'yı oluşturur."
     },
     {
      "tur": "drenaj",
@@ -6514,18 +6560,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Santral venöz kateterizasyonda infraklaviküler ya da supraklaviküler yoldan girilir; cupula pleurae ve A. subclavia'ya komşuluğu nedeniyle pnömotoraks ve arter ponksiyonu başlıca risklerdir. Klavikula ile 1. kaburga arasındaki tekrarlayan bası, kolu zorlayan hareketlerle efor trombozuna (Paget–Schroetter sendromu) yol açabilir."
+     "tr": "Santral venöz kateterizasyonda infraklaviküler yoldan girilir; cupula pleurae ve A. subclavia'ya komşuluğu nedeniyle pnömotoraks ve arter ponksiyonu başlıca risklerdir. M. scalenus anterior ile yakın komşuluğu ya da kötü kaynamış klavikula kırığı, özellikle kol omuz düzeyinin üzerine kaldırıldığında damarı etkileyerek bası ve torasik çıkış sendromuna yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "601, 648, 938"
+     "sayfa": "601, 637, 644, 646, 648, 938, 957, 989–990, 1072, 1093"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "857, 877, 903"
+     "sayfa": "194, 299, 857, 870, 877, 903"
     }
    ]
   },
@@ -6549,7 +6595,7 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Sternoklaviküler eklemin arkasında V. jugularis interna ile V. subclavia'nın birleşmesiyle oluşur. Sağ ven kısadır ve hemen hemen dikey iner; sol ven belirgin olarak daha uzundur, manubrium sterni'nin arkasında aort kavsinin dallarının önünden sağa ve aşağıya oblik seyreder. İki ven sağ 1. kaburga kıkırdağının alt kenarı arkasında birleşerek V. cava superior'u oluşturur."
+     "tr": "Sternoklaviküler eklemin arkasında V. jugularis interna ile V. subclavia'nın birleşmesiyle oluşur. Sağ ven kısadır ve hemen hemen dikey iner; sol ven belirgin olarak daha uzundur, manubrium sterni'nin arkasında aort kavsinin dallarının önünden sağa ve aşağıya oblik seyreder. Klasik kaynaklarda sağ 1. kaburga kıkırdağının alt kenarı arkasında birleştikleri belirtilse de güncel BT çalışmaları V. cava superior'un çoğunlukla sağ 1. interkostal aralık ya da sağ 2. kaburga kıkırdağının arkasında oluştuğunu gösterir."
     },
     {
      "tur": "drenaj",
@@ -6561,22 +6607,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Sol ven aksiyel kesitlerde manubrium'un hemen arkasında, kavsin dallarının önünden soldan sağa uzanan tüp biçimli yapı olarak kolayca tanınır (kontrastlı BT'de parlak); sağ ven truncus brachiocephalicus'un sağında yuvarlak kesit verir. Kontrastın verildiği taraftaki ven yoğun kontrastla çok parlak görünebilir ve çizgisel artefakt oluşturabilir."
+     "tr": "Sol ven aksiyel kesitlerde manubrium'un hemen arkasında, aort kavsinin dallarının önünden soldan sağa uzanan tüp biçimli yapı olarak kolayca tanınır (kontrastlı BT'de parlak); sağ ven truncus brachiocephalicus'un sağında yuvarlak kesit verir. Kontrastın verildiği taraftaki ven yoğun kontrastla çok parlak görünebilir ve çizgisel artefakt oluşturabilir."
     },
     {
      "tur": "klinik",
      "tr": "Bebek ve küçük çocuklarda sol ven juguler çentiğin üzerine, boyna uzanabildiğinden alçak trakeotomide yaralanma riski taşır. Santral venöz kateterler ve kalp pili elektrotları bu venlerden geçer; retrosternal guatr ve mediastinal kitleler bası yaparak yüz ve boyunda venöz dolgunluk ve ödeme yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "1066, 1128, 1178–1179"
+     "sayfa": "648–650, 661–662, 989–990, 1065–1067, 1097, 1125, 1138–1139, 1178–1179"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "393"
+     "sayfa": "44–45, 315, 327, 388, 393, 402–403, 408, 870, 877, 882, 908"
     }
    ]
   },
@@ -6595,7 +6641,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Sağ ve sol V. brachiocephalica'nın birleşmesiyle oluşan, aorta ascendens'in sağında inip sağ atriyuma açılan kapakçıksız vendir; baş, boyun ve üst ekstremite kanını toplar. Superior vena kava sendromunda diş ünitinde yarı oturur pozisyon tercih edilir."
+    "tr": "Sağ ve sol V. brachiocephalica'nın birleşmesiyle oluşan, aorta ascendens'in sağında inip sağ atriyuma açılan kapakçıksız vendir; baş, boyun ve üst ekstremite kanını toplar."
    },
    "bolumler": [
     {
@@ -6604,11 +6650,11 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Kalp ve akciğerler dışında diyaframın üzerindeki bölgelerin venöz kanı: baş, boyun, üst ekstremiteler ve göğüs duvarı. Perikarda girmeden hemen önce arkadan V. azygos'u alır."
+     "tr": "Kalp ve akciğerler dışında diyaframın üzerindeki bölgelerin venöz kanı: baş, boyun, üst ekstremiteler ve göğüs duvarı. Perikarda girmeden hemen önce arkadan V. azyga'yı alır."
     },
     {
      "tur": "baglantilar",
-     "tr": "V. azygos ve vertebral venöz pleksuslar aracılığıyla V. cava inferior sistemine bağlanır; bu yollar tıkanmalarda kollateral dolaşım sağlar."
+     "tr": "V. azyga ve vertebral venöz pleksuslar aracılığıyla V. cava inferior sistemine bağlanır; bu yollar tıkanmalarda kollateral dolaşım sağlar."
     },
     {
      "tur": "kesitte",
@@ -6616,14 +6662,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Çoğunlukla akciğer kanseri ve lenfoma gibi kitlelerin basısıyla ya da kateter ilişkili trombozla gelişen superior vena kava sendromunda yüz, boyun ve kollarda ödem, boyun ve göğüs duvarı venlerinde dolgunluk görülür. Yakınmalar sırtüstü yatınca arttığından diş ünitinde yarı oturur pozisyon tercih edilir. Santral venöz kateter ucunun bu venin alt bölümünde ya da sağ atriyum girişinde olması istenir."
+     "tr": "Çoğunlukla akciğer kanseri ve lenfoma gibi kitlelerin basısıyla, daha seyrek olarak da ven trombozuyla gelişen superior vena kava sendromunda yüz, boyun ve kollarda ödem, boyun ve göğüs duvarı venlerinde dolgunluk görülür. Yakınmaların bir kısmı sırtüstü ya da yüzüstü yatışta hafiflerken ayakta dik duruşta artabilir. Santral venöz kateter ucunun bu venin alt bölümünde ya da sağ atriyum girişinde olması istenir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "1122, 1179"
+     "sayfa": "246, 885, 1066, 1122–1123, 1138, 1179–1180"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "308, 321, 367, 393, 403, 406, 409, 554, 870"
     }
    ]
   },
@@ -10899,7 +10949,7 @@
     ]
    },
    "kisaca": {
-    "tr": "A. subclavia'nın 1. kısmından, M. scalenus anterior'un iç kenarına yakın çıkan kısa gövdedir; klasik olarak A. thyroidea inferior, A. suprascapularis ve A. transversa cervicis'i verir. Solda ductus thoracicus kavsiyle komşudur; boyun diseksiyonunda şilöz fistül riski vardır."
+    "tr": "A. subclavia'nın 1. kısmından, M. scalenus anterior'un iç kenarına yakın çıkan kısa gövdedir; klasik olarak A. thyreoidea inferior, A. suprascapularis ve A. transversa colli'yi verir. Solda ductus thoracicus kavsiyle komşudur; boyun diseksiyonunda şilöz fistül riski vardır."
    },
    "bolumler": [
     {
@@ -10908,7 +10958,7 @@
     },
     {
      "tur": "dallari",
-     "tr": "Klasik olarak A. thyroidea inferior, A. suprascapularis ve A. transversa cervicis; A. cervicalis ascendens çoğunlukla A. thyroidea inferior'dan çıkar. Dallanma çok değişkendir: A. cervicalis ascendens ve A. cervicalis superficialis doğrudan gövdeden çıkarak dal sayısını dört ya da beşe çıkarabilir, dallar ayrı ayrı A. subclavia'dan da çıkabilir."
+     "tr": "Klasik olarak A. thyreoidea inferior, A. suprascapularis ve A. transversa colli; A. cervicalis ascendens çoğunlukla A. thyreoidea inferior'dan çıkar. Dallanma çok değişkendir: gövde üç ya da dört dal verebilir; A. cervicalis ascendens ve A. cervicalis superficialis doğrudan gövdeden çıkabileceği gibi dallar ayrı ayrı A. subclavia'dan da çıkabilir."
     },
     {
      "tur": "besledigiAlan",
@@ -10920,18 +10970,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Ağız kanserinde sol seviye IV'ü kapsayan boyun diseksiyonunda bu bölgede ductus thoracicus yaralanabilir ve şilöz fistül gelişebilir. Dalları skapula çevresinde A. axillaris dallarıyla anastomoz yaptığından, A. subclavia'nın gövde çıkışından sonraki bölümünün yavaş gelişen tıkanmalarında kola kollateral akım sağlar."
+     "tr": "Sol seviye IV'ü kapsayan boyun diseksiyonunda bu bölgede ductus thoracicus yaralanabilir ve şilöz fistül gelişebilir. Dalları skapula çevresinde A. axillaris dallarıyla anastomoz yaptığından, A. subclavia'nın gövde çıkışından sonraki bölümünün yavaş gelişen tıkanmalarında kola kollateral akım sağlar."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "645, 789, 986"
+     "sayfa": "637–638, 642–645, 647, 649, 657, 660–661, 789, 938, 986, 1125"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "193, 856, 877"
+     "sayfa": "105, 193, 202–203, 856, 875–878, 882, 891, 903"
     }
    ]
   },
@@ -10948,16 +10998,16 @@
     ]
    },
    "kisaca": {
-    "tr": "Truncus thyrocervicalis'in en büyük dalıdır; M. scalenus anterior'un iç kenarından yükselip C6 düzeyinde içe kıvrılarak tiroid lobunun arka-alt bölümüne ulaşır. Tiroidin alt bölümünü ve paratiroidleri besler; N. laryngeus recurrens ile değişken komşuluğu tiroidektomide önemlidir."
+    "tr": "Truncus thyreocervicalis'in en büyük dalıdır; M. scalenus anterior'un iç kenarından yükselip C6 düzeyinde içe kıvrılarak tiroid lobunun arka-alt bölümüne ulaşır. Tiroidin alt bölümünü ve paratiroidleri besler; N. laryngeus recurrens ile değişken komşuluğu tiroidektomide önemlidir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Truncus thyrocervicalis'in en büyük dalıdır; M. scalenus anterior'un iç kenarı boyunca yükselir, C6 transvers çıkıntısı yakınında içe kıvrılarak karotis kılıfının arkasından ve A. vertebralis'in önünden geçer. M. longus colli üzerinde inerek tiroid lobunun arka-alt bölümüne ulaşır; ganglion cervicale medium çoğunlukla bu kavse yakındır."
+     "tr": "Truncus thyreocervicalis'in en büyük dalıdır; M. scalenus anterior'un iç kenarı boyunca yükselir, C6 transvers çıkıntısı yakınında içe kıvrılarak karotis kılıfının arkasından ve A. vertebralis'in önünden geçer. M. longus colli üzerinde inerek tiroid lobunun arka-alt bölümüne ulaşır; ganglion cervicale medium çoğunlukla bu kavse yakındır."
     },
     {
      "tur": "dallari",
-     "tr": "A. laryngea inferior (N. laryngeus recurrens ile larinkse girer), Rr. glandulares, Rr. pharyngeales, Rr. oesophageales ve Rr. tracheales; A. cervicalis ascendens de çoğunlukla bu arterden, bazen doğrudan truncus thyrocervicalis'ten çıkar."
+     "tr": "A. laryngea inferior (N. laryngeus recurrens ile larinkse girer), Rr. glandulares, Rr. pharyngeales, Rr. oesophageales ve Rr. tracheales; A. cervicalis ascendens de çoğunlukla bu arterden, bazen doğrudan Truncus thyreocervicalis'ten çıkar."
     },
     {
      "tur": "besledigiAlan",
@@ -10969,14 +11019,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Tiroid lobunun arkasında N. laryngeus recurrens arterin önünden, arkasından ya da dalları arasından değişken biçimde geçer; tiroidektomide dallar bağlanmadan önce sinir bulunur. Dalların bez kapsülüne yakın bağlanması paratiroidlerin kanlanmasını korur; gövde çevresindeki diseksiyon nadiren sempatik zinciri yaralayarak Horner sendromuna yol açabilir."
+     "tr": "Tiroid lobunun arkasında N. laryngeus recurrens arterin önünden, arkasından ya da dalları arasından değişken biçimde geçer. Bu yakın komşuluk nedeniyle tiroidektomide arter sinirden uzak bir noktada bezin lateralinde bağlanır; paratiroid bezleri damarlarıyla birlikte özenle korunur."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "645, 656–657"
+     "sayfa": "638–639, 644–645, 654, 656–658, 660–661, 789–790"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "856, 877–879, 881–883, 891–892, 906–907"
     }
    ]
   },
@@ -10995,16 +11049,16 @@
     ]
    },
    "kisaca": {
-    "tr": "Çoğunlukla truncus thyrocervicalis'ten çıkıp arka üçgeni çaprazlayarak M. trapezius, M. levator scapulae ve Mm. rhomboidei'yi besler. Ağız kanseri rekonstrüksiyonunda serbest flepler için alıcı arter olarak kullanılabilir."
+    "tr": "Çoğunlukla truncus thyreocervicalis'ten çıkıp arka üçgeni çaprazlayarak M. trapezius, M. levator scapulae ve Mm. rhomboidei'yi besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Çoğunlukla truncus thyrocervicalis'ten çıkar ve A. suprascapularis'ten daha yukarıda dışa seyreder. M. scalenus anterior ve N. phrenicus'un önünden, plexus brachialis'in önünden ya da gövdeleri arasından ve M. omohyoideus alt karnının derininden arka üçgeni çaprazlar; M. levator scapulae'nin ön kenarında dallarına ayrılır."
+     "tr": "Çoğunlukla truncus thyreocervicalis'ten çıkar ve A. suprascapularis'ten daha yukarıda dışa seyreder. M. scalenus anterior ve N. phrenicus'un önünden, plexus brachialis'in önünden ya da gövdeleri arasından geçerek arka üçgenin tabanını çaprazlar; skapulanın üst kenarı yakınında ve M. levator scapulae düzeyinde dallarına ayrılır."
     },
     {
      "tur": "dallari",
-     "tr": "R. superficialis (A. cervicalis superficialis) N. accessorius ile birlikte M. trapezius'un derin yüzüne ulaşır; R. profundus (A. dorsalis scapulae) Mm. rhomboidei'nin derininde N. dorsalis scapulae ile iner. A. dorsalis scapulae çoğunlukla doğrudan A. subclavia'dan çıkar; bu durumda arter yalnız yüzeyel dalı verir."
+     "tr": "R. superficialis (A. cervicalis superficialis) N. accessorius ile birlikte M. trapezius'un derin yüzüne ulaşır; R. profundus (A. dorsalis scapulae) Mm. rhomboidei'nin derininde N. dorsalis scapulae ile iner. A. dorsalis scapulae çoğunlukla doğrudan A. subclavia'dan çıkar; bu durumda A. cervicalis superficialis truncus thyreocervicalis'ten ayrı olarak doğar."
     },
     {
      "tur": "besledigiAlan",
@@ -11016,10 +11070,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Önceden diseksiyon ya da radyoterapi uygulanmış boyunda çoğunlukla işlem alanının dışında kaldığından, ağız kanseri rekonstrüksiyonunda serbest flepler için alıcı arter olarak kullanılabilir. Supraklaviküler ada flebi çoğunlukla bu arterden çıkan supraklaviküler artere, trapez flepleri ise arterin dallarına dayanır."
+     "tr": "Boyundaki düzey V (arka üçgen) lenf düğümleri büyük ölçüde bu damarların çevresinde yerleşir; özellikle arter boyunca uzanan derin servikal (supraklaviküler) lenf düğümlerinin göğüs ve karın kaynaklı kanserlerde büyümesi ilk klinik bulguyu verebilir. Ayrıca boyun cildinin subdermal pleksusuna katılarak boyun diseksiyonu fleplerinin beslenmesine destek olur ve skapula çevresindeki anastomozlar aracılığıyla A. subclavia ya da A. axillaris tıkanıklıklarında üst ekstremiteye kollateral akım sağlar."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "628, 631, 645–646, 649, 651–652, 941, 976–977, 985–986"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "202–203, 852, 856–857, 859, 903, 913"
+    }
+   ]
   },
   {
    "id": "arteria_cervicalis_profunda",
@@ -11039,11 +11103,11 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Çoğunlukla truncus costocervicalis'in dalıdır; bu gövde A. subclavia'nın 2. kısmından, solda çoğunlukla 1. kısmından çıkar. Arter C7 transvers çıkıntısı ile 1. kaburga boynu arasından arkaya geçer ve ensede M. semispinalis capitis ile M. semispinalis cervicis arasında aksis düzeyine kadar yükselir."
+     "tr": "Çoğunlukla truncus costocervicalis'in dalıdır; bu gövde sağda A. subclavia'nın 2. kısmından, solda çoğunlukla 1. kısmından çıkar. Arter C7 transvers çıkıntısı ile 1. kaburga boynu arasından arkaya geçer ve ensede M. semispinalis capitis ile M. semispinalis colli arasında aksis düzeyine kadar yükselir."
     },
     {
      "tur": "dallari",
-     "tr": "Adlandırılmış dalı yoktur; ense kaslarına kas dalları ve C7–T1 intervertebral deliğinden canalis vertebralis'e giren bir spinal dal verir."
+     "tr": "Ense kaslarına kas dalları ve C7–T1 intervertebral deliğinden canalis vertebralis'e giren bir spinal dal verir."
     },
     {
      "tur": "besledigiAlan",
@@ -11051,18 +11115,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Kesitlerde çoğunlukla ayrı seçilemez; aksiyel kesitlerde ensede M. semispinalis capitis ile M. semispinalis cervicis arasındaki ince yağ düzleminde küçük bir damar kesiti olarak aranır (kontrastlı BT'de parlak nokta). Boyun-göğüs geçişindeki başlangıç bölümü 3B görüntülerde izlenebilir."
+     "tr": "Kesitlerde çoğunlukla ayrı seçilemez; aksiyel kesitlerde ensede M. semispinalis capitis ile M. semispinalis colli arasındaki ince yağ düzleminde küçük bir damar kesiti olarak aranır (kontrastlı BT'de parlak nokta). Boyun-göğüs geçişindeki başlangıç bölümü 3B görüntülerde izlenebilir."
     },
     {
      "tur": "klinik",
-     "tr": "Ense kasları içinde A. occipitalis'in R. descendens'i ve A. vertebralis dallarıyla anastomoz yaparak A. carotis externa ile A. subclavia sistemleri arasında kollateral yol oluşturur; bu yol A. vertebralis ya da karotis tıkanmalarında önem kazanır. Aynı bağlantılar endovasküler embolizasyonda istenmeyen embolinin vertebrobaziler sisteme ya da spinal arterlere geçme riskini doğurur."
+     "tr": "Ense kasları içinde A. occipitalis'in R. descendens'i ve A. vertebralis dallarıyla anastomoz yaparak A. carotis externa ile A. subclavia sistemleri arasında kollateral yol oluşturur; bu yol A. carotis externa ya da A. subclavia bağlandığında önem kazanır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "645"
+     "sayfa": "645–646, 885, 912"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "137, 871, 877"
     }
    ]
   },
@@ -11079,20 +11147,20 @@
     ]
    },
    "kisaca": {
-    "tr": "A. carotis externa'dan ayrılıp M. digastricus arka karnının derininden processus mastoideus'un iç yanına ve enseye uzanan arterdir; kafa derisinde N. occipitalis major'a eşlik eder. M. sternocleidomastoideus dalı boyun diseksiyonunda N. hypoglossus'un yer işaretidir."
+    "tr": "A. carotis externa'dan ayrılıp M. digastricus arka karnının derininden processus mastoideus'un iç yanına ve enseye uzanan arterdir; kafa derisinde N. occipitalis major'a eşlik eder."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. carotis externa'nın arka yüzünden, çoğunlukla A. facialis'in çıkışı karşısında ayrılır; N. hypoglossus başlangıcı yakınında arteri arkadan öne dolanır. M. digastricus arka karnının derininde A. carotis interna ve V. jugularis interna'nın yüzeyelinden geçer, processus mastoideus'un iç yanındaki sulcus arteriae occipitalis'ten enseye ulaşır. M. trapezius ile M. sternocleidomastoideus tutunmaları arasında fasyayı delip N. occipitalis major ile birlikte kafa derisinde kıvrımlı biçimde yükselir."
+     "tr": "A. carotis externa'nın arka yüzünden, A. facialis'in çıkışının üstünde (başlangıcından yaklaşık 2 cm sonra, angulus mandibulae düzeyinde) ayrılır; çıkış yerinde N. hypoglossus arteri arkadan dolanarak yüzeyelinden geçer. M. digastricus arka karnının derininde A. carotis interna ve V. jugularis interna'nın yüzeyelinden geçer, processus mastoideus'un iç yanındaki sulcus arteriae occipitalis'ten enseye ulaşır. M. trapezius ile M. sternocleidomastoideus tutunmaları arasında fasyayı delip N. occipitalis major ile birlikte kafa derisinde kıvrımlı biçimde yükselir."
     },
     {
      "tur": "dallari",
-     "tr": "Rr. sternocleidomastoidei, R. mastoideus, R. auricularis, R. meningeus, R. descendens ve kafa derisine Rr. occipitales."
+     "tr": "Rr. sternocleidomastoidei, R. mastoideus, R. meningeus, R. descendens ve kafa derisine Rr. occipitales."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "M. sternocleidomastoideus, M. digastricus arka karnı ve ense kasları, kulak kepçesinin arka yüzü, mastoid hücreler, arka kafa çukuru dura'sının bir bölümü ve oksipital bölgenin kafa derisi."
+     "tr": "M. sternocleidomastoideus, M. digastricus arka karnı ve ense kasları, mastoid hücreler, arka kafa çukuru dura'sının bir bölümü ve oksipital bölgenin kafa derisi."
     },
     {
      "tur": "kesitte",
@@ -11100,18 +11168,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Boyun diseksiyonunda (seviye II) M. sternocleidomastoideus dalı N. hypoglossus'u çaprazladığından sinirin yer işaretidir; dal bağlanarak sinir serbestleştirilir. Linea nuchalis superior düzeyinde N. occipitalis major arterin iç yanında seyrettiğinden, oksipital nevralji ve baş ağrısında yapılan sinir bloğunda arterin nabzı yer işaretidir."
+     "tr": "N. hypoglossus, kendisini besleyen alt M. sternocleidomastoideus dalının çevresinden dolanır; boyun diseksiyonu sırasında bu bölgedeki venöz pleksustan kaynaklanan kanamalar sinir yaralanmasına yol açabilir. A. carotis externa veya A. subclavia bağlandığında R. descendens, A. vertebralis ve A. cervicalis profunda ile yaptığı anastomozlarla başlıca kollateral dolaşımı sağlar; kafa derisindeki dalları sıkı bağ dokusuna tutunduğundan kesilerde yoğun kanama görülebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "642, 684"
+     "sayfa": "626, 631, 634–635, 641–642, 645–646, 655, 684, 795, 807, 912, 927"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "866"
+     "sayfa": "129, 866, 871, 949, 957"
     }
    ]
   },
@@ -11129,16 +11197,16 @@
     ]
    },
    "kisaca": {
-    "tr": "A. carotis externa'nın en küçük dalıdır; A. carotis interna ile farinks yan duvarı arasında kafa tabanına yükselir. Farinks, yumuşak damak ve tonsili besler; tonsillektomi sonrası kanamalarda kaynak olabilir, glomus jugulare/tympanicum paragangliomlarının çoğunlukla başlıca besleyicisidir."
+    "tr": "A. carotis externa'nın en küçük dalıdır; A. carotis interna ile farinks yan duvarı arasında kafa tabanına yükselir. Farinks, yumuşak damak ve tonsili besler; tonsillektomi sonrası kanamalarda kaynak olabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. carotis externa'nın en küçük dalıdır; başlangıcına yakın iç-arka yüzünden, bazen A. occipitalis ile ortak gövdeden çıkar. A. carotis interna ile farinks yan duvarı arasında, M. longus capitis'in önünde kafa tabanına dikey olarak yükselir."
+     "tr": "A. carotis externa'nın en küçük dalıdır; başlangıcına yakın iç (derin) yüzünden çıkar. A. carotis interna ile farinks yan duvarı arasında, M. longus capitis'in önünde kafa tabanına dikey olarak yükselir."
     },
     {
      "tur": "dallari",
-     "tr": "Rr. pharyngeales, prevertebral kas dalları, A. tympanica inferior (canaliculus tympanicus'tan orta kulağa) ve A. meningea posterior; meningeal dallar foramen jugulare ve canalis nervi hypoglossi'den kafa içine girer."
+     "tr": "Rr. pharyngeales, prevertebral kas dalları, A. tympanica inferior (canaliculus tympanicus'tan orta kulağa) ve A. meningea posterior; meningeal dallar foramen jugulare ve canalis hypoglossus'tan kafa içine girer."
     },
     {
      "tur": "besledigiAlan",
@@ -11150,18 +11218,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Tonsil ve yumuşak damağı da beslediğinden tonsillektomi sonrası kanamalarda kaynak olabilir. Glomus jugulare ve glomus tympanicum paragangliomlarının çoğunlukla başlıca besleyicisidir; embolizasyonda A. vertebralis ve A. carotis interna ile anastomozları ve kraniyal sinirleri besleyen dalları nedeniyle istenmeyen emboli ve sinir felci riski bulunur."
+     "tr": "Tonsil ve yumuşak damağı da beslediğinden tonsillektomi sonrası kanamalarda kaynak olabilir. A. carotis externa bağlanırken, yetersiz kalan A. carotis interna dolaşımını destekleyebilme olasılığı nedeniyle bu dalın ayırt edilip korunması gerekir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "617, 626, 641, 767"
+     "sayfa": "617, 626, 631, 637, 641, 757, 760–762, 767, 807"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "927, 1065"
+     "sayfa": "866, 898, 910, 927, 1064–1065"
     }
    ]
   },
@@ -11178,16 +11246,16 @@
     ]
    },
    "kisaca": {
-    "tr": "A. facialis'in uç bölümüdür; burun yan yüzü boyunca göz iç açısına yükselir ve A. dorsalis nasi ile anastomoz yaparak sonlanır. Burun yanı ve nazolabial dolgu enjeksiyonlarında damar içine kaçan madde ani görme kaybına yol açabilir."
+    "tr": "A. facialis'in uç bölümüdür; burun yan yüzü boyunca göz iç açısına yükselir ve A. dorsalis nasi ile anastomoz yaparak sonlanır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. facialis'in uç bölümüdür; burun yan yüzü boyunca M. levator labii superioris alaeque nasi'nin lifleri arasında ya da yakınında göz iç açısına yükselir, V. angularis ona eşlik eder. Göz iç açısında A. ophthalmica'nın dalı A. dorsalis nasi ile anastomoz yaparak sonlanır. A. facialis sık görülen bir varyasyon olarak burun yan duvarı, burun kanadı ya da üst dudak düzeyinde sonlanabilir; bu durumda göz iç açısı bölgesi A. dorsalis nasi gibi komşu arterlerin dallarıyla beslenir."
+     "tr": "A. facialis'in uç bölümüdür; burun yan yüzü boyunca M. levator nasolabialis'in lifleri arasında ya da yakınında göz iç açısına yükselir, V. angularis ona eşlik eder. Göz iç açısında A. ophthalmica'nın dalı A. dorsalis nasi ile anastomoz yaparak sonlanır. A. facialis ara sıra ağız köşesinin biraz ötesinde sonlanabilir; bu durumda normal beslenme alanını A. temporalis superficialis'ten çıkan genişlemiş A. transversa faciei ile karşı taraf A. facialis dalları üstlenir."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Burun yan yüzü ve kanadı, yanağın iç bölümü, alt göz kapağının iç kısmı, gözyaşı kesesi ve M. orbicularis oculi'nin iç bölümü; yanakta A. infraorbitalis ile anastomoz yapar."
+     "tr": "Yanağın üst bölümü ve alt göz kapağını besler; yüzdeki A. facialis dalları ayrıca M. orbicularis oculi'ye dal verir ve A. infraorbitalis ile anastomoz yapar."
     },
     {
      "tur": "kesitte",
@@ -11195,18 +11263,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "A. dorsalis nasi ile anastomozu A. carotis externa ve A. carotis interna sistemlerini bağlar; A. carotis interna tıkanmalarında kollateral yol olabilir. Nazolabial oluk ve burun yanına yapılan dolgu enjeksiyonlarında damar içine giren madde bu yolla A. ophthalmica ve A. centralis retinae'ye ulaşarak ani görme kaybına, ayrıca deri nekrozuna yol açabilir."
+     "tr": "A. dorsalis nasi ile anastomozu A. carotis externa ve A. carotis interna sistemlerini bağlar; A. carotis interna tıkanmalarında kollateral yol olabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "683"
+     "sayfa": "679, 683–685, 840"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "948"
+     "sayfa": "948–951, 957"
     }
    ]
   },
@@ -11225,12 +11293,12 @@
     ]
    },
    "kisaca": {
-    "tr": "A. temporalis superficialis'in iki uç dalından biridir; temporoparietal fasya içinde kıvrımlı bir seyirle alına uzanır ve alın derisini besler. Temporal arter biyopsisinde çoğunlukla örneklenir; N. facialis'in temporal dalı yakın komşuluğundadır."
+    "tr": "A. temporalis superficialis'in iki uç dalından biridir; temporoparietal fasya içinde alına uzanır ve alın derisini besler. Dev hücreli arterit tanısı için A. temporalis superficialis'ten zaman zaman biyopsi alınabilir; N. facialis'in temporal dalı yakın komşuluğundadır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. temporalis superficialis'in iki uç dalından biridir; arter arcus zygomaticus'un üstünde, bireye göre değişen bir düzeyde frontal ve parietal dallarına ayrılır. Frontal dal fascia temporalis'in yüzeyelinde, temporoparietal fasya içinde kıvrımlı bir seyirle öne ve yukarı, alına doğru uzanır."
+     "tr": "A. temporalis superficialis'in iki uç dalından biridir; arter arcus zygomaticus'un üstünde, bireye göre değişen bir düzeyde frontal ve parietal dallarına ayrılır. Frontal dal fascia temporalis'in yüzeyelinde, temporoparietal fasya içinde öne ve yukarı, alına doğru uzanır."
     },
     {
      "tur": "besledigiAlan",
@@ -11242,10 +11310,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Dev hücreli arterit tanısı için yapılan temporal arter biyopsisinde çoğunlukla bu dal ya da kulak önündeki ana gövde örneklenir. N. facialis'in temporal dalı şakakta bu dalın çoğunlukla aşağısında, ona yakın ve daha derin bir düzlemde (temporoparietal fasyanın derin yüzünde) seyreder; biyopside yaralanırsa alın kası felci ve kaş düşüklüğü gelişir. Zigoma ve orbita kırıklarında kullanılan koronal ve hemikoronal yaklaşımlarda da sinir dalını korumak için diseksiyon uygun fasya düzleminde sürdürülür."
+     "tr": "Dev hücreli arterit için histolojik tanı gerektiğinde zaman zaman A. temporalis superficialis'ten biyopsi alınır. N. facialis'in temporal dalları arcus zygomaticus'u A. temporalis superficialis'in yaklaşık 1 cm önünden çaprazlar ve damarlarla birlikte temporoparietal fasya içinde ya da hemen derininde seyreder; bu dalların zedelenmesi M. frontalis felcine ve alnın kırıştırılamamasına yol açabilir. Travma cerrahisinde nazo-etmoidal komplekse ve lateral zigomaya ulaşmak için bikoronal flep kaldırılırken, N. facialis'in temporal dalını korumak amacıyla diseksiyon temporoparietal fasyanın derinindeki düzlemde sürdürülür."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "591, 599, 663, 665, 683–684, 687, 732, 839"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "936, 948–949, 953, 1101"
+    }
+   ]
   },
   {
    "id": "arteria_canalis_pterygoidei",
@@ -11262,12 +11340,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Çoğunlukla A. maxillaris'in fossa pterygopalatina'daki 3. kısmından çıkan, aynı adlı sinirle canalis pterygoideus'ta arkaya seyreden küçük bir daldır; üst farinks ve tuba auditiva'yı besler. A. carotis interna ile bağlantısı embolizasyonda risk oluşturur."
+    "tr": "Çoğunlukla A. maxillaris'in fossa pterygopalatina'daki 3. kısmından çıkan, aynı adlı sinirle canalis pterygoideus'ta arkaya seyreden küçük bir daldır; üst farinks ve tuba auditiva'yı besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Çoğunlukla A. maxillaris'in fossa pterygopalatina'daki 3. kısmından çıkan küçük ve her zaman belirgin olmayan bir daldır. Aynı adlı sinirle (N. canalis pterygoidei, Vidius siniri) birlikte canalis pterygoideus'ta arkaya, foramen lacerum bölgesine seyreder; burada A. carotis interna'nın petröz bölümünden gelen aynı adlı küçük dalla birleşebilir."
+     "tr": "Çoğunlukla A. maxillaris'in fossa pterygopalatina'daki 3. kısmından, bazen de A. carotis interna'nın petröz bölümünden çıkan küçük bir daldır. Aynı adlı sinirle (N. canalis pterygoidei, Vidius siniri) birlikte canalis pterygoideus'ta arkaya, foramen lacerum bölgesine seyreder."
     },
     {
      "tur": "besledigiAlan",
@@ -11279,10 +11357,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Ergen erkeklerde görülen juvenil nazofaringeal anjiyofibrom foramen sphenopalatinum bölgesinden gelişir, sıklıkla canalis pterygoideus'a uzanarak kanalı genişletir ve bu arterden de beslenebilir. A. carotis interna ile bağlantısı nedeniyle dirençli burun kanaması ya da tümör için yapılan A. maxillaris embolizasyonunda istenmeyen embolinin iç karotis sistemine geçme riski bulunur."
+     "tr": "Fossa pterygopalatina'nın canalis pterygoideus yoluyla orta kraniyal fossayla ve diğer komşu boşluklarla bağlantılı olması, tümör ve enfeksiyonların bu geçitler boyunca yayılmasını kolaylaştırır. A. maxillaris'in bu fossadaki 3. kısmı ve dalları endoskopik burun cerrahisi ile Le Fort I osteotomisi gibi maksillofasiyal girişimlerde yaralanma riski taşır; kronik burun kanamasında (epistaksis) A. maxillaris'in 3. kısmı fossa içinde bağlanabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "450–451, 609, 615, 721, 737, 753–754, 757, 807"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "898, 925–926, 1015, 1017, 1045–1047, 1054, 1064"
+    }
+   ]
   },
   {
    "id": "arteria_ophthalmica",
@@ -11298,16 +11386,16 @@
     ]
    },
    "kisaca": {
-    "tr": "A. carotis interna'dan ayrılıp canalis opticus'tan orbitaya girer; göz küresini, orbita içeriğini, alın ve burun sırtını besler. A. carotis externa dallarıyla anastomozları nedeniyle yüze yapılan dolgu enjeksiyonları körlüğe yol açabilir."
+    "tr": "A. carotis interna'dan ayrılıp canalis opticus'tan orbitaya girer; göz küresini, orbita içeriğini, alın ve burun sırtını besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. carotis interna'nın serebral bölümünden, sinus cavernosus'tan çıktığı yerde processus clinoideus anterior'un medialinde ayrılır; nadiren A. meningea media'dan çıkar. Canalis opticus'tan optik sinirin alt-dışında orbitaya girer, çoğunlukla sinirin üstünden dıştan içe çaprazlar ve medial duvar boyunca ilerleyip trochlea yakınında uç dallarına ayrılır."
+     "tr": "A. carotis interna'nın serebral bölümünden, sinus cavernosus'tan çıktığı yerde processus clinoideus anterior'un medialinde ayrılır. Canalis opticus'tan optik sinirin alt-dışında orbitaya girer, çoğunlukla sinirin üstünden dıştan içe çaprazlar ve medial duvar boyunca ilerleyip trochlea yakınında uç dallarına ayrılır."
     },
     {
      "tur": "dallari",
-     "tr": "Göze A. centralis retinae ve Aa. ciliares posteriores'i; orbita ve çevresine A. lacrimalis, Aa. ciliares anteriores'i veren kas dalları, A. supraorbitalis, Aa. ethmoidales ve Aa. palpebrales mediales'i verir. Uç dalları A. supratrochlearis ve A. dorsalis nasi'dir."
+     "tr": "Göze A. centralis retinae ve Aa. ciliares posteriores'i; orbita ve çevresine A. lacrimalis, Aa. ciliares anteriores'i veren kas dalları, A. supraorbitalis, Aa. ethmoideae ve Aa. palpebrales mediales'i verir. Uç dalları A. supratrochlearis ve A. dorsalis nasi'dir."
     },
     {
      "tur": "besledigiAlan",
@@ -11319,18 +11407,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "A. carotis externa dallarıyla (A. angularis, A. temporalis superficialis, A. meningea media, A. sphenopalatina) anastomoz yapar; A. carotis interna tıkanıklığında bu yolla ters yönde dolarak kollateral akım sağlayabilir. Aynı bağlantılar nedeniyle glabella, burun ve nazolabial bölgede damar içine kaçan dolgu maddesi retinal arterlere ulaşarak kalıcı körlüğe yol açabilir."
+     "tr": "A. carotis externa dallarıyla (A. angularis, A. temporalis superficialis, A. meningea media, A. sphenopalatina) anastomoz yapar; A. carotis interna tıkanıklığında bu yolla ters yönde dolarak kollateral akım sağlayabilir. Dalı olan A. centralis retinae uç arter niteliğinde olduğundan, emboli ile tıkanması ani ve tam körlüğe yol açar."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "684, 838, 840"
+     "sayfa": "451, 626–627, 683–684, 749, 753, 838–840, 844"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "948, 957, 1000, 1007"
+     "sayfa": "948, 957, 999–1000, 1006–1007, 1052"
     }
    ]
   },
@@ -11350,7 +11438,7 @@
     ]
    },
    "kisaca": {
-    "tr": "A. ophthalmica'nın dalıdır; optik siniri alt-iç yüzünden delerek içinde ilerler ve retinanın iç tabakalarını besler. Uç arterdir; tıkanması ani, ağrısız, tek taraflı görme kaybı yapar, nedeni çoğunlukla karotis ya da kalp kaynaklı embolidir."
+    "tr": "A. ophthalmica'nın dalıdır; optik siniri alt-iç yüzünden delerek içinde ilerler ve retinanın iç tabakalarını besler. Uç arterdir; emboliyle tıkanması genellikle tek taraflı, ani ve tam görme kaybına yol açar."
    },
    "bolumler": [
     {
@@ -11371,18 +11459,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Tıkanması ani, ağrısız, tek taraflı görme kaybı yapar; fundusta soluk retina zemininde makulada kiraz kırmızısı leke görülür. Nedeni çoğunlukla karotis ya da kalp kaynaklı embolidir; yaşlılarda dev hücreli arterit dışlanmalıdır. Geçici tek taraflı görme kaybı (amaurosis fugax) çoğunlukla retinal geçici iskemik ataktır ve acil değerlendirme gerektirir; panoramik radyografide karotis kalsifikasyonu görülen hastada bu yakınma sorgulanmalıdır."
+     "tr": "Uç dallarının emboliyle tıkanması genellikle yaşlılarda, tek taraflı ani ve tam görme kaybına yol açar; bir retina dalı tıkandığında ise yalnızca ilgili görme alanı kaybolur. A. carotis interna veya A. carotis communis'in tıkayıcı aterosklerotik hastalığında aynı taraf gözde görme alanının üzerine perde iniyormuş gibi hissedilen geçici görme kaybı (amaurosis fugax) ortaya çıkabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "838, 870"
+     "sayfa": "642, 838, 869–870"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "988, 1000"
+     "sayfa": "988, 990, 1000, 1003–1004, 1006"
     }
    ]
   },
@@ -11400,35 +11488,39 @@
     ]
    },
    "kisaca": {
-    "tr": "A. ophthalmica'nın büyük dallarındandır; N. lacrimalis ile M. rectus lateralis boyunca gözyaşı bezine uzanır; bezi, göz kapaklarının dış bölümünü ve konjonktivayı besler. A. meningea media ile anastomozu, İANB/PSA sonrası nadir geçici görme bozukluğunun olası yoludur."
+    "tr": "A. ophthalmica'nın büyük dallarındandır; N. lacrimalis ile M. rectus lateralis bulbi oculi boyunca gözyaşı bezine uzanır; bezi, göz kapaklarının dış bölümünü ve konjonktivayı besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. ophthalmica'nın büyük dallarındandır; çoğunlukla canalis opticus yakınında optik sinirin dış yanında çıkar, bazen A. meningea media'dan köken alır. N. lacrimalis ile birlikte M. rectus lateralis'in üst kenarı boyunca gözyaşı bezine ilerler."
+     "tr": "A. ophthalmica'nın büyük dallarındandır; çoğunlukla canalis opticus yakınında optik sinirin dış yanında çıkar, bazen A. meningea media'dan köken alır. N. lacrimalis ile birlikte M. rectus lateralis bulbi oculi'nin üst kenarı boyunca gözyaşı bezine ilerler."
     },
     {
      "tur": "dallari",
-     "tr": "Bez dalları, göz kapaklarına Aa. palpebrales laterales, kas dalları ve os zygomaticum'dan temporal çukura ve yanağa geçen zigomatik dallar; A. meningea media ile birleşen anastomoz dalı fissura orbitalis superior'dan ya da orbitanın dış duvarındaki kraniyoorbital delikten geçer."
+     "tr": "Bez dalları, göz kapaklarına Aa. palpebrales laterales, kas dalları ve os zygomaticum'dan temporal çukura ve yanağa geçen zigomatik dallar verir. A. meningea media ile birleşen anastomoz dalı fissura orbitalis superior'dan ya da ayrı bir delikten geçer."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Gözyaşı bezi, göz kapaklarının dış bölümü ve konjonktiva, M. rectus lateralis ve zigoma bölgesi derisi. Zigomatik dallar A. temporalis profunda anterior ve A. transversa faciei ile, Aa. palpebrales laterales ise Aa. palpebrales mediales ile anastomoz yapar."
+     "tr": "Gözyaşı bezi, göz kapaklarının dış bölümü ve konjonktiva, M. rectus lateralis bulbi oculi ve zigoma bölgesi derisi. Zigomatik dallar A. temporalis profunda anterior ve A. transversa faciei ile, Aa. palpebrales laterales ise Aa. palpebrales mediales ile anastomoz yapar."
     },
     {
      "tur": "kesitte",
-     "tr": "Kesitlerde çoğunlukla ayrı seçilemez; M. rectus lateralis'in üst kenarı boyunca gözyaşı bezine uzanan hatta aranır. Bez, aksiyel ve koronal kesitlerde göz küresinin üst-dışında, fossa glandulae lacrimalis'te, BT'de yumuşak doku yoğunluğunda, MR'da kasa yakın sinyalde izlenir."
+     "tr": "Kesitlerde çoğunlukla ayrı seçilemez; M. rectus lateralis bulbi oculi'nin üst kenarı boyunca gözyaşı bezine uzanan hatta aranır. Bez, aksiyel ve koronal kesitlerde göz küresinin üst-dışında, fossa glandulae lacrimalis'te, BT'de yumuşak doku yoğunluğunda, MR'da kasa yakın sinyalde izlenir."
     },
     {
      "tur": "klinik",
-     "tr": "A. meningea media ile bağlantısı eksternal ve internal karotis sistemleri arasındaki önemli anastomozlardandır; A. maxillaris dallarının embolizasyonunda embolizan madde bu yolla retinaya ulaşabilir. İANB ve PSA bloğundan sonra nadir görülen diplopi ve geçici görme kaybının olası mekanizmalarından biri, damar içine verilen çözeltinin bu yolla orbitaya ulaşmasıdır."
+     "tr": "A. meningea media ile bağlantısı eksternal ve internal karotis sistemleri arasındaki önemli anastomozlardandır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "684, 838"
+     "sayfa": "627, 684, 735, 828, 831, 834, 838–840, 847"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "984, 986, 999–1000"
     }
    ]
   },
@@ -11445,7 +11537,7 @@
     ]
    },
    "kisaca": {
-    "tr": "A. ophthalmica'nın dalıdır; orbita tavanında öne ilerleyip incisura ya da foramen supraorbitale'den alına çıkar; üst göz kapağı, alın ve kafa derisinin ön bölümünü besler. Alın dolgu enjeksiyonlarında damara kaçan madde A. ophthalmica'ya ulaşıp görme kaybı yapabilir."
+    "tr": "A. ophthalmica'nın dalıdır; orbita tavanında öne ilerleyip incisura ya da foramen supraorbitale'den alına çıkar; üst göz kapağı, alın ve kafa derisinin ön bölümünü besler."
    },
    "bolumler": [
     {
@@ -11462,22 +11554,18 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Orbita içinde ayrı seçilemez; çıkış yeri olan incisura ya da foramen supraorbitale, margo supraorbitalis'in iç üçte biri ile dış üçte ikisinin birleşiminde koronal ve 3B kemik görüntülerinde izlenir."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Supraorbital sinir bloğunda damar ve sinir çentikte birlikte bulunduğundan aspirasyon yapılmalıdır. Frontal sinüs ve orbita üst kenarı kırıklarına koronal fleple yaklaşımda demet çentikten serbestleştirilir, foramen varsa küçük bir osteotomiyle açılır. Alın ve kaş bölgesindeki dolgu enjeksiyonlarında damar içine kaçan madde akıma ters yönde A. ophthalmica'ya ulaşarak görme kaybı yapabilir."
+     "tr": "Orbita içinde ayrı seçilemez; çıkış yeri olan incisura ya da foramen supraorbitale, pars frontalis marginis orbitalis'in iç üçte biri ile dış üçte ikisinin birleşiminde koronal ve 3B kemik görüntülerinde izlenir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "684, 839"
+     "sayfa": "667, 684, 753, 839"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "948"
+     "sayfa": "948–949, 997, 999–1000"
     }
    ]
   },
@@ -11495,16 +11583,16 @@
     ]
    },
    "kisaca": {
-    "tr": "A. ophthalmica'nın uç dallarından biridir; trochlea'nın üstünden orbitayı terk edip alnın iç bölümünü, glabellayı ve üst göz kapağının iç kısmını besler. Glabella dolgu enjeksiyonlarında retrograd emboli ile görme kaybına yol açabilir."
+    "tr": "A. ophthalmica'nın uç dallarından biridir; orbitanın üst-iç köşesinden çıkıp alnın iç bölümünü ve üst göz kapağının iç kısmını besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. ophthalmica'nın A. dorsalis nasi ile birlikte iki uç dalından biridir. Orbitanın üst-iç köşesinde trochlea'nın üstünden N. supratrochlearis ile birlikte orbitadan çıkar, incisura frontalis bölgesinden alına geçer ve orta hatta yakın, dikey seyirle yukarı uzanır."
+     "tr": "A. ophthalmica'nın A. dorsalis nasi ile birlikte iki uç dalından biridir. Orbitanın üst-iç köşesinden N. supratrochlearis ile birlikte çıkar, incisura frontalis bölgesinden alına geçer ve orta hatta yakın, dikey seyirle yukarı uzanır."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Alnın iç bölümünün ve glabellanın derisi, kasları ve perikranyumu ile üst göz kapağının iç kısmı. A. supraorbitalis ve karşı taraf arterle anastomoz yapar; göz iç açısı çevresinde A. dorsalis nasi üzerinden A. angularis ile de bağlantılıdır."
+     "tr": "Alnın iç bölümünün derisi, kasları ve perikranyumu ile üst göz kapağının iç kısmı. A. supraorbitalis ve karşı taraf arterle anastomoz yapar."
     },
     {
      "tur": "kesitte",
@@ -11512,14 +11600,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Burun rekonstrüksiyonunda kullanılan paramedian alın flebi bu arter üzerine planlanan aksiyel patern bir fleptir. Glabella, dolgu enjeksiyonlarına bağlı görme kaybının en sık bildirildiği bölgelerdendir: damar içine verilen madde bu arterden geriye A. ophthalmica'ya, oradan retinal arterlere ulaşabilir."
+     "tr": "Burun yumuşak doku kayıplarının onarımında, bu damar üzerine planlanarak aşağıya döndürülen aksiyel yerel bir deri flebi kullanılabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "838, 840"
+     "sayfa": "171, 598, 664, 667, 684, 686, 838, 840, 842"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "948–949, 1000"
     }
    ]
   },
@@ -11538,16 +11630,16 @@
     ]
    },
    "kisaca": {
-    "tr": "A. ophthalmica'nın dalıdır; foramen ethmoidale anterius'tan ön kafa çukuruna, oradan burun boşluğuna iner. Ön-orta etmoid hücreleri, sinus frontalis'i ve septumun ön-üst bölümünü besler; inatçı burun kanamasında bağlanır, endoskopik cerrahide yaralanması orbita hematomuna yol açabilir."
+    "tr": "A. ophthalmica'nın dalıdır; foramen ethmoidale anterius'tan ön kafa çukuruna girer, oradan burun boşluğuna iner. Ön-orta etmoid hücreleri, sinus frontalis'i ve septumun ön-üst bölümünü besler; inatçı burun kanamasında bağlanır, endoskopik cerrahide yaralanması orbita hematomuna yol açabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. ophthalmica'dan orbitanın iç duvarında, M. obliquus superior ile M. rectus medialis arasında çıkar. N. ethmoidalis anterior ile foramen ethmoidale anterius'tan geçer, etmoid tavanını aşarak ön kafa çukuruna girer ve crista galli yanındaki yarıktan burun boşluğuna iner."
+     "tr": "A. ophthalmica'dan orbitanın iç duvarında, M. obliquus superior bulbi oculi ile M. rectus medialis arasında çıkar. N. ethmoidalis anterior ile foramen ethmoidale anterius'tan geçer, etmoid tavanını aşarak ön kafa çukuruna girer ve crista galli yanındaki yarıktan burun boşluğuna iner."
     },
     {
      "tur": "dallari",
-     "tr": "Ön kafa çukuru dura'sına ve falx cerebri'nin ön bölümüne R. meningeus anterior; burunda septumun ön-üst bölümüne Rr. septales anteriores ve yan duvara nazal dallar. Uç dalı burun kemiğinin alt kenarından çıkarak burun sırtı derisine dağılır."
+     "tr": "Ön kafa çukuru dura'sına R. meningeus anterior dalını, burun boşluğunda ise septumun ön-üst bölümüne Rr. septales anteriores ve yan duvara nazal dallar verir. Uç dalı burun kemiğinin alt kenarından çıkarak burun sırtı derisine dağılır."
     },
     {
      "tur": "besledigiAlan",
@@ -11555,18 +11647,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Damar çoğunlukla ayrı seçilemez; koronal BT'de M. obliquus superior ile M. rectus medialis düzeyinde orbita iç duvarındaki sivri çentik ön etmoidal kanalın girişidir. Arter etmoid tavanına gömülü ya da tavanın altında bir mezenter içinde seyredebilir."
+     "tr": "Damar çoğunlukla ayrı seçilemez; koronal BT'de M. obliquus superior bulbi oculi ile M. rectus medialis düzeyinde orbita iç duvarındaki sivri çentik ön etmoidal kanalın girişidir. Arter etmoid tavanına gömülü ya da tavanın altında bir mezenter içinde seyredebilir."
     },
     {
      "tur": "klinik",
-     "tr": "İnternal karotis sisteminden geldiğinden embolizasyonu görme kaybı riski taşır; inatçı burun kanamasında bağlanır ya da koterize edilir. Endoskopik sinüs cerrahisinde kesilirse orbitaya çekilerek orbita hematomu yapabilir; kafa içine girdiği yerde lamina cribrosa'nın lateral lamellası BOS kaçağına en yatkın bölgelerdendir. Ağız ve çene cerrahisinde sık kullanılan nazotrakeal entübasyonda Kiesselbach alanı travmaya açıktır."
+     "tr": "Şiddetli veya inatçı burun kanamalarında orbita içinden bağlanabilir. Endoskopik sinüs cerrahisinde kesilirse orbitaya çekilerek orbita hematomu yapabilir; kafa içine girdiği yerde lamina cribrosa'nın lateral lamellası BOS kaçağına en yatkın bölgelerdendir. Katıldığı Kiesselbach alanı, travmaya bağlı burun kanamalarının en sık kaynaklandığı bölgedir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "684, 840"
+     "sayfa": "598, 613, 626, 668, 684, 749–750, 753, 755, 828–829, 834, 838–840, 842"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "980, 997, 999–1000, 1052, 1057"
     }
    ]
   },
@@ -11584,35 +11680,39 @@
     ]
    },
    "kisaca": {
-    "tr": "A. ophthalmica'nın orbita iç duvarında, ön etmoidal arterin arkasında verdiği ince, bazen bulunmayan dalıdır; arka etmoid hücreleri ve burun boşluğunun üst-arka bölümünü besler. Deliği canalis opticus'a yakın olduğundan cerrahide optik sinir için yer işaretidir."
+    "tr": "A. ophthalmica'nın orbita iç duvarında, ön etmoidal arterin arkasında verdiği dalıdır; arka etmoid hücreleri ve burun boşluğunun tavanı ile üst bölümünü besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. ophthalmica'dan orbitanın iç duvarında, anterior etmoidal arterin arkasında çıkar; ondan incedir ve bazen bulunmaz. Foramen ethmoidale posterius'tan geçerek arka etmoid hücrelere ulaşır, ön kafa çukuruna girer ve lamina cribrosa'dan burun boşluğunun üst bölümüne iner."
+     "tr": "A. ophthalmica'dan orbitanın iç duvarında, ön etmoidal arterin arkasında çıkar. Foramen ethmoidale posterius'tan geçerek arka etmoid hücrelere ulaşır, ön kafa çukuruna girer ve lamina cribrosa'dan burun boşluğunun üst bölümüne iner."
     },
     {
      "tur": "dallari",
-     "tr": "Ön kafa çukuru dura'sına meningeal dal; burun boşluğunda septumun üst-arka bölümüne septal dallar ve üst konka bölgesine yan duvar dalları."
+     "tr": "Ön kafa çukuru dura'sına meningeal dal; burun boşluğunda septuma giden septal dallar ve yan duvara giden lateral dallar."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Arka etmoid hücreler ve kısmen sinus sphenoidalis, ön kafa çukurunun arka bölümünün dura'sı, burun septumu ile yan duvarının üst-arka bölümü; burun boşluğunda A. sphenopalatina dallarıyla anastomoz yapar."
+     "tr": "Arka etmoid hücreler ve kısmen sinus sphenoidalis, ön kafa çukurunun dura'sı, burun boşluğunun tavanı ile septum ve yan duvarının üst bölümü; burun boşluğunda A. sphenopalatina dallarıyla anastomoz yapar."
     },
     {
      "tur": "kesitte",
-     "tr": "Damar çoğunlukla ayrı seçilemez; koronal BT'de orbita iç duvarı ile tavanının birleşiminde, ön etmoidal kanalın arkasında ve canalis opticus'un hemen önünde küçük bir kanal olarak aranır. Genellikle kafa tabanı kemiği içinde seyreder."
+     "tr": "Damar çoğunlukla ayrı seçilemez; koronal BT'de orbita iç duvarı ile tavanının birleşiminde, ön etmoidal kanalın arkasında ve canalis opticus'un hemen önünde küçük bir kanal olarak aranır."
     },
     {
      "tur": "klinik",
-     "tr": "Foramen ethmoidale posterius canalis opticus'un yalnızca birkaç milimetre önünde bulunduğundan, orbita iç duvarı ve naso-orbito-etmoid kırıklarının onarımında optik sinire yaklaşıldığını gösteren yer işaretidir. Burun kanamalarına katkısı sınırlıdır; endoskopik sinüs cerrahisinde arka etmoid tavanında yaralanabilir."
+     "tr": "Burun boşluğunun başlıca arterleri A. sphenopalatina ile ön etmoidal arter olup burun kanamaları çoğunlukla ön septumdaki Kiesselbach bölgesinden kaynaklanır; üst yerleşimli kanamaların kontrolünde genellikle ön etmoidal arter bağlanır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "451, 840"
+     "sayfa": "451, 598, 613, 626, 668, 670, 738, 749, 754–755, 829–830, 838, 840"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "982, 997, 999–1000, 1052, 1054, 1057–1058"
     }
    ]
   },
@@ -11632,20 +11732,20 @@
     ]
    },
    "kisaca": {
-    "tr": "İki A. vertebralis'in birleşmesiyle oluşur; clivus ile pons arasında prepontin sisternde yükselir ve iki A. cerebri posterior'a ayrılır. Pons, beyincik ve iç kulağı besler; dolikoektazisi trigeminal nevraljiye yol açarak diş ağrısıyla karışabilir."
+    "tr": "İki A. vertebralis'in birleşmesiyle oluşur; clivus ile pons arasında prepontin sisternde yükselir ve iki A. posterior cerebri'ye ayrılır. Pons, beyincik ve iç kulağı besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "İki A. vertebralis'in pons'un alt kenarında birleşmesiyle oluşan tek arterdir. Clivus'un arkasında, pons'un ön yüzündeki sulcus basilaris boyunca yükselir ve pons'un üst kenarında, interpedünküler sisternde iki A. cerebri posterior'a ayrılarak sonlanır."
+     "tr": "İki A. vertebralis'in pons'un alt kenarında birleşmesiyle oluşan tek arterdir. Clivus'un arkasında, pons'un ön yüzündeki sulcus basilaris boyunca yükselir ve pons'un üst kenarında, interpedünküler sisternde iki A. posterior cerebri'ye ayrılarak sonlanır."
     },
     {
      "tur": "dallari",
-     "tr": "Pons'a giren çok sayıda ince Aa. pontis; alt bölümünden A. inferior anterior cerebelli (AICA), bazen doğrudan A. labyrinthi; tepesine yakın A. superior cerebelli ve uç dalları olan iki A. cerebri posterior."
+     "tr": "Pons'a giren çok sayıda ince Aa. pontis; A. inferior anterior cerebelli (AICA) ve bazen alt bölümünden doğrudan çıkan A. labyrinthi; tepesine yakın A. superior cerebelli ve uç dalları olan iki A. posterior cerebri."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Pons, beyinciğin ön-alt ve üst bölümleri, iç kulak ve mesencephalon; A. cerebri posterior aracılığıyla talamus, oksipital lob ve temporal lobun alt-iç yüzü (arka dolaşım)."
+     "tr": "Pons, beyinciğin ön-alt ve üst bölümleri, iç kulak ve mesencephalon; A. posterior cerebri aracılığıyla talamus, oksipital lob ve temporal lobun alt-iç yüzü (arka dolaşım)."
     },
     {
      "tur": "kesitte",
@@ -11653,18 +11753,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Tıkanması pons'un ön bölümünde enfarkta, bilinç korunurken dört ekstremite felci ve konuşamamaya (yalnız dikey göz hareketleri ve göz kırpmanın kaldığı locked-in sendromu) ya da komaya yol açabilir. Tepe bölümü arka dolaşım anevrizmalarının en sık yeridir. Kıvrımlı ve genişlemiş (dolikoektatik) arter N. trigeminus köküne basarak diş ağrısıyla karışabilen trigeminal nevraljiye, N. facialis köküne basarak hemifasiyal spazma yol açabilir."
+     "tr": "Tıkanması pons'un ön bölümünde enfarkta, bilinç korunurken dört ekstremite felci ve konuşamamaya (locked-in sendromu) ya da komaya yol açabilir. A. posterior cerebri'lere ayrıldığı tepe bölümünde gelişen anevrizmalar N. oculomotorius'a bası yapabilir ya da yırtılarak subaraknoid kanamaya yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "446, 455–456, 644"
+     "sayfa": "446, 455–458, 484, 491, 644, 819"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "877, 975"
+     "sayfa": "877, 975, 977–978, 980"
     }
    ]
   },
@@ -11685,16 +11785,16 @@
     ]
    },
    "kisaca": {
-    "tr": "A. carotis interna'nın küçük uç dalıdır; A. communicans anterior ile karşı taraftakine bağlanıp corpus callosum'u dolanarak frontal ve parietal lobların iç yüzünü besler. Tıkanması karşı bacakta güçsüzlük ve abuli yapar."
+    "tr": "A. carotis interna'nın küçük uç dalıdır; A. communicans anterior ile karşı taraftakine bağlanıp corpus callosum'u dolanarak frontal ve parietal lobların iç yüzünü besler. Tıkanması karşı bacakta güçsüzlük yapar."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. carotis interna'nın küçük uç dalıdır. Optik sinir ya da kiazmanın üstünden öne-içe fissura longitudinalis cerebri'ye uzanır ve A. communicans anterior ile karşı taraftakine bağlanır (A1 segmenti); ardından fissürde yükselip corpus callosum'un genu'sunu dolanır ve üst yüzünde arkaya seyreder."
+     "tr": "A. carotis interna'nın küçük uç dalıdır. Optik sinirin üstünden öne-içe fissura longitudinalis cerebri'ye uzanır ve A. communicans anterior ile karşı taraftakine bağlanır (A1 segmenti); ardından fissürde yükselip corpus callosum'un genu'sunu dolanır ve üst yüzünde arkaya seyreder."
     },
     {
      "tur": "dallari",
-     "tr": "A1'den ince santral dallar; A. communicans anterior yakınında çıkıp nucleus caudatus başı ile capsula interna'nın ön bacağını besleyen Heubner'in rekürren arteri (A. striata medialis distalis); kortikal dallar başlıca A. frontobasalis medialis, A. callosomarginalis ve A. pericallosa."
+     "tr": "A1'den ince santral dallar; A. communicans anterior yakınında çıkıp nucleus caudatus başı ile capsula interna'nın ön bacağını besleyen Heubner'in rekürren arteri (A. striata medialis distalis); kortikal dallar başlıca Rami orbitofrontales, A. callosomarginalis ve A. pericallosa."
     },
     {
      "tur": "besledigiAlan",
@@ -11706,14 +11806,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Tıkanmasında karşı tarafta bacakta belirgin güçsüzlük ve duyu kaybı, idrar tutamama ve isteksizlik (abuli) gibi frontal lob bulguları görülür. A1 segmentleri arasında çap farkı sıktır; bir taraf hipoplazikse iki distal bölüm büyük ölçüde tek karotisten beslenir ve bu asimetri A. communicans anterior anevrizmalarıyla ilişkilidir."
+     "tr": "Tıkanmasında karşı tarafta bacakta belirgin güçsüzlük ve duyu kaybı görülür. A1 segmentleri arasında çap farkı sıktır; bir taraf hipoplazikse A. communicans anterior genellikle daha geniştir ve iki distal bölüm büyük ölçüde tek karotisten beslenir. A. communicans anterior ve arter halkasının birleşim yerleri sakküler anevrizmaların sık geliştiği bölgelerdendir; yırtılmaları subaraknoid kanamaya yol açar."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "452, 457"
+     "sayfa": "441–442, 450, 452–453, 456–458, 567, 578"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "975, 977–978, 980–981"
     }
    ]
   },
@@ -11734,12 +11838,12 @@
     ]
    },
    "kisaca": {
-    "tr": "İki A. cerebri anterior'u optik kiazmanın üstünde birleştiren kısa, enine arterdir; Willis poligonunun ön bölümünü tamamlar ve karotis sistemleri arasında kollateral akım sağlayabilir. İntrakraniyal sakküler anevrizmaların en sık yerlerindendir."
+    "tr": "İki A. anterior cerebri'yi optik kiazmanın üstünde birleştiren kısa, enine arterdir; Willis poligonunun ön bölümünü tamamlar ve karotis sistemleri arasında kollateral akım sağlayabilir. Serebral arter halkası düzeyinde sakküler anevrizmaların gelişebildiği bağlantı damarlarındandır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Fissura longitudinalis cerebri'nin başlangıcında, optik kiazmanın (bazen optik sinirlerin) üstünde ve lamina terminalis'in önünde iki A. cerebri anterior'u birbirine bağlayan kısa, enine arterdir. Willis poligonunun (circulus arteriosus cerebri) ön bölümünü tamamlar; ikili, pencereli ya da ağ biçimli olabilir."
+     "tr": "Fissura longitudinalis cerebri'nin başlangıcında, optik kiazmanın üstünde ve lamina terminalis'in önünde iki A. anterior cerebri'yi birbirine bağlayan kısa, enine arterdir. Willis poligonunun (circulus arteriosus cerebri) ön bölümünü tamamlar; ikili ya da üçlü olabilir; hipoplastik kalabilir veya bulunmayabilir."
     },
     {
      "tur": "dallari",
@@ -11755,14 +11859,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "A. cerebri anterior ile birleşim yeri intrakraniyal sakküler (berry) anevrizmaların en sık görüldüğü yerlerdendir; yırtılma subaraknoid kanamaya, büyük anevrizmanın optik kiazmaya basısı görme alanı kaybına, perforan dal hasarı bellek ve kişilik değişikliğine yol açabilir. Diş koltuğunda aniden başlayan, hastanın hayatının en şiddetlisi diye tanımladığı baş ağrısı, kusma ya da bilinç bulanıklığı subaraknoid kanamayı düşündürür; işlem durdurulur ve acil yardım çağrılır."
+     "tr": "A. anterior cerebri ile birleşim yeri serebral arter halkası düzeyinde sakküler (berry) anevrizmaların gelişebildiği damar bağlantılarındandır; yırtılma subaraknoid kanamaya ve ince lamina terminalis yoluyla ventrikül içi kanamaya yol açabilir. Ani başlayan ve hastanın yaşamının en şiddetlisi olarak tanımladığı baş ağrısı, ense sertliği ve bilinç kaybı subaraknoid kanamayı düşündürür."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "456"
+     "sayfa": "442, 452–453, 456–458"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "970, 975–978, 980–981"
     }
    ]
   },
@@ -11782,7 +11890,7 @@
     ]
    },
    "kisaca": {
-    "tr": "A. basilaris'in uç dalıdır; mesencephalon'u dolanarak temporal lobun alt-iç yüzü ile oksipital lobu besler. Tıkanmasında karşı tarafta homonim hemianopsi gelişir; diş koltuğunda ani görme kaybı acil değerlendirme gerektirir."
+    "tr": "A. basilaris'in uç dalıdır; mesencephalon'u dolanarak temporal lobun alt-iç yüzü ile oksipital lobu besler. Tıkanmasında karşı tarafta homonim hemianopsi gelişir."
    },
    "bolumler": [
     {
@@ -11791,11 +11899,11 @@
     },
     {
      "tur": "dallari",
-     "tr": "P1'den talamus ve mesencephalon'a talamoperforan dallar (Aa. centrales posteromediales); daha distalde talamogenikülat dallar, Rr. choroidei posteriores mediales ve laterales, temporal dallar ile R. calcarinus ve R. parietooccipitalis."
+     "tr": "P1'den talamus ve mesencephalon'a talamoperforan dallar (Aa. centrales posteromediales); daha distalde talamogenikülat dallar, Rr. choroidei posteriores mediales ve laterales, temporal dallar ile R. calcarinus ve A. parietooccipitalis."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Oksipital lob (görme korteksi), temporal lobun alt-iç yüzü (gyrus parahippocampalis ve hipokampus dâhil), corpus callosum'un splenium'u, talamus, mesencephalon ile üçüncü ve yan ventriküllerin plexus choroideus'u."
+     "tr": "Oksipital lob (görme korteksi), temporal lobun alt-iç yüzü (gyrus parahippocampalis dâhil), corpus callosum'un splenium'u, talamus, mesencephalon ile üçüncü ve yan ventriküllerin plexus chorioideus'u."
     },
     {
      "tur": "kesitte",
@@ -11803,14 +11911,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Tıkanmasında karşı tarafta homonim hemianopsi gelişir; merkezi görmenin sıklıkla korunması (makula korunması), oksipital kutuptaki makula alanının orta serebral arterden de kollateral almasına bağlanır. Talamus dallarının tutulumu karşı tarafta duyu kaybı ve talamik ağrı yapabilir. Arka dolaşım inmeleri yüz-kol-konuşma belirtileri olmadan ani görme kaybı, baş dönmesi ve dengesizlikle başlayabilir; diş koltuğunda bu belirtiler de acil değerlendirme gerektirir."
+     "tr": "Tıkanmasında karşı tarafta homonim hemianopsi gelişir; merkezi görmenin sıklıkla korunması (makula korunması), oksipital kutuptaki makula alanının orta serebral arterden de kollateral almasına bağlanır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "446, 455, 457"
+     "sayfa": "446, 453–457, 496, 872–873"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "974–975, 977–978, 1102–1103"
     }
    ]
   },
@@ -11831,35 +11943,39 @@
     ]
    },
    "kisaca": {
-    "tr": "A. carotis interna'nın supraklinoid bölümünden çıkıp A. cerebri posterior'a katılan ince damardır; ön ve arka beyin dolaşımını Willis poligonunda birleştirir. Karotisle birleşim yeri sık anevrizma yeridir; anevrizması N. oculomotorius'a bası yapabilir."
+    "tr": "A. carotis interna'nın supraklinoid bölümünden çıkıp A. posterior cerebri'ye katılan ince damardır; ön ve arka beyin dolaşımını Willis poligonunda birleştirir. Damar birleşim yerleri başta olmak üzere Willis poligonunda sık görülen anevrizmalar bu arterde de gelişebilir; anevrizması N. oculomotorius'a bası yapabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. carotis interna'nın serebral (supraklinoid) bölümünün arka duvarından, A. ophthalmica'nın distalinde ve A. choroidea anterior'un proksimalinde çıkar. N. oculomotorius'un üst-iç yanından arkaya uzanarak A. cerebri posterior'a katılır; P1 ve P2 segmentlerinin sınırı bu birleşim yeridir. Çapı çok değişkendir ve sıklıkla bir ya da iki tarafta incedir."
+     "tr": "A. carotis interna'nın serebral (supraklinoid) bölümünün arka duvarından, A. ophthalmica'nın distalinde ve A. choroidea anterior'un proksimalinde çıkar. N. oculomotorius'un üst-iç yanından arkaya uzanarak A. posterior cerebri'ye katılır; P1 ve P2 segmentlerinin sınırı bu birleşim yeridir. Çapı çok değişkendir ve sıklıkla bir ya da iki tarafta incedir."
     },
     {
      "tur": "dallari",
-     "tr": "Hipotalamus, talamusun ön bölümü, subtalamus ve tractus opticus'a giden ince perforan dallar; en büyüğü premamiller (talamotuberal) arterdir."
+     "tr": "Hipotalamus, talamusun ön bölümü, subtalamus ve tractus opticus'a giden ince perforan dallar verir."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Perforan dallarının küçük alanı dışında asıl önemi ön (karotis) ve arka (vertebrobaziler) dolaşımı Willis poligonunda birleştirmesidir. P1 segmenti ince ya da yoksa A. cerebri posterior esas olarak bu arter aracılığıyla internal karotisten beslenir (fetal tip)."
+     "tr": "Perforan dallarının küçük alanı dışında asıl önemi ön (karotis) ve arka (vertebrobaziler) dolaşımı Willis poligonunda birleştirmesidir. P1 segmenti ince ya da yoksa A. posterior cerebri esas olarak bu arter aracılığıyla internal karotisten beslenir (fetal tip)."
     },
     {
      "tur": "kesitte",
-     "tr": "İnce olduğundan kesitlerde her zaman seçilemez; BT anjiyografide suprasellar sisternde karotisin arka duvarından çıkıp hipofiz sapının yanından arkaya uzanan ince damar olarak aksiyel MIP ve 3B görüntülerde izlenir. Çıkışındaki küçük, huni biçimli genişleme (infundibulum) normal varyanttır ve anevrizmayla karıştırılmamalıdır."
+     "tr": "İnce olduğundan kesitlerde her zaman seçilemez; BT anjiyografide suprasellar sisternde karotisin arka duvarından çıkıp hipofiz sapının yanından arkaya uzanan ince damar olarak aksiyel MIP ve 3B görüntülerde izlenir."
     },
     {
      "tur": "klinik",
-     "tr": "İnternal karotis ile birleşim yeri intrakraniyal anevrizmaların en sık yerlerindendir; bu anevrizma komşu N. oculomotorius'a basarak pupillanın genişlediği, pitoz ve göz hareket kısıtlılığıyla seyreden ağrılı okülomotor felce yol açabilir. Bir karotis ya da vertebrobaziler segment tıkandığında kollateral akım bu yoldan sağlanabilir."
+     "tr": "Willis poligonu damarlarında ve damar birleşim yerlerinde sık görülen serebral anevrizmalar bu arterde de oluşabilir; buradaki bir anevrizma komşu N. oculomotorius'a basarak pupillanın genişlediği, pitoz ve göz hareket kısıtlılığıyla seyreden okülomotor felce yol açabilir. Bir karotis ya da vertebrobaziler segment tıkandığında kollateral akım bu yoldan sağlanabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "451–452, 456"
+     "sayfa": "446, 450–453, 455–456, 458, 496, 622–623, 841"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "975–978, 980, 1006, 1101"
     }
    ]
   },
@@ -11878,35 +11994,39 @@
     ]
    },
    "kisaca": {
-    "tr": "A. basilaris'in çatallanmasının altından çıkan son dalıdır; N. oculomotorius'un altından geçerek beyinciğin üst yüzünü, nucleus dentatus'u ve üst pons'u besler. Trigeminal nevraljide N. trigeminus'a bası yapan damar sıklıkla bu arterdir; ağrı diş ağrısıyla karışabilir."
+    "tr": "A. basilaris'in çatallanmasının hemen altından çıkan dalıdır; N. oculomotorius'un altından geçerek beyinciğin üst yüzünü, pons'u ve mesencephalon'u besler. Trigeminal nevraljide N. trigeminus'a bası yapan damar sıklıkla bu arterdir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. basilaris'in uç çatallanmasının hemen altında çıkan son dalıdır; bazen iki gövdelidir. N. oculomotorius'un altından dışa geçer (sinir onu A. cerebri posterior'dan ayırır), N. trochlearis'e yakın seyirle pedunculus cerebri'yi dolanır ve tentorium cerebelli'nin altında beyinciğin üst yüzüne ulaşır."
+     "tr": "A. basilaris'in uç çatallanmasının hemen altından çıkan dalıdır; her iki tarafta 1-3 dal hâlinde çıkabilir. N. oculomotorius'un altından dışa geçer (sinir onu A. posterior cerebri'den ayırır), N. trochlearis'e yakın seyirle pedunculus cerebri'yi dolanır ve tentorium cerebelli'nin altında beyinciğin üst yüzüne ulaşır."
     },
     {
      "tur": "dallari",
-     "tr": "Vermis'e giden medial ve hemisfere giden lateral dallar; pons'un üst bölümüne, mesencephalon'a ve pedunculus cerebellaris superior'a ince dallar. Beyincik yüzeyinde alt serebellar arterlerin dallarıyla anastomoz yapar."
+     "tr": "Beyinciğin üst yüzünde pia mater içinde dağılan medial ve lateral dallar; pons'a, mesencephalon'a, glandula pinealis'e, velum medullare superius'a ve üçüncü ventrikülün tela choroidea'sına giden dallar. Beyincik yüzeyinde alt serebellar arterlerin dallarıyla anastomoz yapar."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Beyinciğin üst yüzü (vermis'in üst bölümü ve hemisferler), derin beyincik çekirdeklerinin çoğu (özellikle nucleus dentatus), pedunculus cerebellaris superior, pons'un üst bölümü ve mesencephalon'un alt bölümü."
+     "tr": "Beyinciğin üst yüzü (vermis'in üst bölümü ve hemisferler), pons, mesencephalon, glandula pinealis, velum medullare superius ve üçüncü ventrikülün tela choroidea'sı."
     },
     {
      "tur": "kesitte",
-     "tr": "BT anjiyografide baziler tepenin hemen altından A. cerebri posterior'a paralel çıkar; aksiyel kesitlerde pons ile mesencephalon'un birleştiği düzeyde beyin sapını tentoriumun altında saran ince parlak damar olarak izlenir. Sinir köküyle temasın değerlendirilmesinde ince kesitli MR kullanılır."
+     "tr": "BT anjiyografide baziler tepenin hemen altından A. posterior cerebri'ye paralel çıkar; aksiyel kesitlerde pons ile mesencephalon'un birleştiği düzeyde beyin sapını tentoriumun altında saran ince parlak damar olarak izlenir. Sinir köküyle temasın değerlendirilmesinde ince kesitli MR kullanılır."
     },
     {
      "tur": "klinik",
-     "tr": "Klasik trigeminal nevraljide N. trigeminus'un pons'a giriş bölgesine bası yapan damar sıklıkla bu arterdir; ağrı diş ağrısı sanılıp gereksiz kanal tedavisi ya da çekime yol açabilir, ilaca yanıtsız olgularda arter mikrovasküler dekompresyonla kökten ayrılır. Tıkanmasında aynı tarafta ekstremite ataksisi, dizartri, baş dönmesi ve bulantı görülür."
+     "tr": "Trigeminal nevraljide N. trigeminus'un duyu köküne bası yapan damar sıklıkla bu arterdir; arterin sinir kökünden uzaklaştırılmasıyla belirtiler ortadan kalkabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "446, 455, 496"
+     "sayfa": "446, 455–456, 496, 506"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "955, 975, 977"
     }
    ]
   },
@@ -11926,35 +12046,39 @@
     ]
    },
    "kisaca": {
-    "tr": "A. basilaris'in alt bölümünden çıkıp pontoserebellar köşeye uzanır; beyinciğin ön-alt yüzünü, pons'un alt-yan bölümünü ve çoğunlukla A. labyrinthi ile iç kulağı besler. N. facialis'e eşlik eder; tıkanması ani işitme kaybı ve yüz felci yapabilir."
+    "tr": "A. basilaris'ten çıkıp pontoserebellar köşeye uzanır; beyinciğin alt yüzünün ön-yan bölümünü, pons'un alt-yan bölümünü ve çoğunlukla A. labyrinthi ile iç kulağı besler. Genellikle N. abducens, N. facialis ve N. vestibulocochlearis'in önünden geçer ve sıklıkla meatus acusticus internus içine doğru bir ilmek yapar."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. basilaris'in alt bölümünden çıkar; pons'un ön-yan yüzünde arkaya ve dışa, pontoserebellar (serebellopontin) köşeye uzanır. Yolu üzerinde N. abducens ile çaprazlaşır, N. facialis ve N. vestibulocochlearis'e komşu olarak sıklıkla meatus acusticus internus'a doğru bir ilmek yapar, ardından beyinciğin ön-alt yüzüne dağılır."
+     "tr": "A. basilaris'ten çıkar; pons'un ön-yan yüzünde arkaya ve dışa, pontoserebellar (serebellopontin) köşeye uzanır. Yolu üzerinde N. abducens ile çaprazlaşır, N. facialis ve N. vestibulocochlearis'e komşu olarak sıklıkla meatus acusticus internus'a doğru bir ilmek yapar, ardından beyinciğin alt yüzünün ön-yan bölümüne dağılır."
     },
     {
      "tur": "dallari",
-     "tr": "İç kulağa giden A. labyrinthi çoğunlukla bu arterden çıkar; ayrıca pons'un alt-yan bölümüne ve beyincik yüzeyine dallar verir. PICA ile büyüklükleri karşılıklı dengelenir; ikisi ortak gövdeden çıkabilir."
+     "tr": "İç kulağa giden A. labyrinthi çoğunlukla bu arterden çıkar; ayrıca pons'un alt-yan bölümüne ve beyincik yüzeyine dallar verir. A. inferior posterior cerebelli ile anastomoz yapar."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Beyinciğin ön-alt yüzü (flocculus dâhil), pedunculus cerebellaris medius, pons'un alt-yan bölümü ve A. labyrinthi aracılığıyla iç kulak."
+     "tr": "Beyinciğin alt yüzünün ön-yan bölümü, pons'un alt-yan bölümü ve A. labyrinthi aracılığıyla iç kulak."
     },
     {
      "tur": "kesitte",
-     "tr": "İnce olduğundan BT kesitlerinde çoğunlukla güç seçilir; pontoserebellar köşe sisterninde N. facialis ve N. vestibulocochlearis'e eşlik ederek meatus acusticus internus'a uzanan ince damar olarak aranır. İnce kesitli T2 ağırlıklı MR'da sinir demetiyle ilişkisi ve meatus içine giren ilmeği izlenebilir."
+     "tr": "İnce olduğundan BT kesitlerinde çoğunlukla güç seçilir; pontoserebellar köşe sisterninde N. facialis ve N. vestibulocochlearis'in yakınında meatus acusticus internus'a doğru uzanan ince damar olarak aranır. İnce kesitli T2 ağırlıklı MR'da sinir demetiyle ilişkisi ve meatus içine giren ilmeği izlenebilir."
     },
     {
      "tur": "klinik",
-     "tr": "Tıkanmasında baş dönmesi, aynı tarafta ani işitme kaybı ve çınlama, periferik tipte yüz felci, yüzde ağrı ve ısı duyusu kaybı ve ataksi, karşı vücut yarısında ağrı ve ısı duyusu kaybı görülebilir. N. facialis'in beyin sapından çıkış bölgesine basısı, PICA'nınki ile birlikte hemifasiyal spazmın sık nedenidir; pontoserebellar köşe cerrahisinde korunması gerekir."
+     "tr": "Meatus acusticus internus içine uzanan arter ilmeklerinin pulsatil kulak çınlamasına yol açabileceği öne sürülmüştür; ancak bu ilmekler yakınması olmayan kişilerde de aynı sıklıkta görülür."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "455"
+     "sayfa": "446, 455–456, 813"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "977–978"
     }
    ]
   },
@@ -11973,35 +12097,35 @@
     ]
    },
    "kisaca": {
-    "tr": "A. vertebralis'in en büyük dalıdır; medulla oblongata'yı dolanarak tonsilla çevresinde ilmek yapar ve beyinciğin alt yüzünü, dördüncü ventrikül koroid pleksusunu ve medulla'nın arka-yan bölümünü besler. Tıkanması Wallenberg sendromuna yol açabilir."
+    "tr": "A. vertebralis'in kafa içi bölümünün en büyük dalıdır; N. glossopharyngeus ve N. vagus köklerinin arkasından yükselip dördüncü ventrikül kenarına kıvrılarak beyinciğin alt yüzünü, dördüncü ventrikül koroid pleksusunu ve medulla oblongata'nın arka-yan bölümünü besler."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "A. vertebralis'in en büyük dalıdır; çoğunlukla kafa içi bölümünden, oliva'nın alt ucu hizasında çıkar. Medulla oblongata'yı arkaya doğru dolanıp alt kraniyal sinir (IX–XII) köklerinin arasından ya da yakınından geçer, beyincik tonsillası çevresinde ilmek yaparak beyinciğin alt yüzüne dağılır. Foramen magnum'un altından çıkabilir, AICA ile ortak gövdeli olabilir ya da bulunmayabilir."
+     "tr": "A. vertebralis'in kafa içi bölümünün en büyük dalıdır; oliva'nın alt ucu yakınından çıkar. N. glossopharyngeus ve N. vagus köklerinin arkasından pons'un alt kenarına kadar yükselir; burada kıvrılıp dördüncü ventrikülün alt-yan kenarı boyunca aşağı iner ve beyincik hemisferleri arasına dönerek beyinciğin alt yüzüne dağılır. Bazen bulunmayabilir."
     },
     {
      "tur": "dallari",
-     "tr": "Medulla oblongata'ya giden ince perforan dallar, dördüncü ventrikülün plexus choroideus'una ve tonsilla cerebelli'ye dallar, vermis'e giden medial ve hemisfere giden lateral uç dalları; A. spinalis posterior bu arterden ya da doğrudan A. vertebralis'ten çıkar."
+     "tr": "Medulla oblongata'ya giden ince dallar, dördüncü ventrikülün plexus chorioideus'una dallar, tonsilla cerebelli'nin lateralinden nucleus dentatus'a giden dal, hemisfer ile alt vermis'i besleyen medial ve beyinciğin alt yüzüne dağılan lateral uç dalları; A. spinalis posterior bu arterden ya da doğrudan A. vertebralis'ten çıkar."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Medulla oblongata'nın arka-yan bölümü, dördüncü ventrikülün plexus choroideus'u, vermis'in alt bölümü, tonsilla cerebelli ve beyincik hemisferlerinin alt (suboksipital) yüzü."
+     "tr": "Medulla oblongata'nın arka-yan bölümü, dördüncü ventrikülün plexus chorioideus'u, vermis'in alt bölümü, nucleus dentatus ve beyincik hemisferlerinin alt yüzü."
     },
     {
      "tur": "kesitte",
-     "tr": "BT anjiyografide medulla oblongata'nın yanından arkaya kıvrılan ve tonsillanın çevresinde ilmek yapan ince parlak damar olarak izlenir; kıvrımlı seyri nedeniyle bütünü en iyi 3B ve MIP görüntülerde görülür."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Lateral medüller (Wallenberg) sendrom PICA ya da daha sık A. vertebralis tıkanmasında gelişir: baş dönmesi, nistagmus, aynı tarafta yüzde ağrı ve ısı duyusu kaybı, Horner sendromu, ataksi, ses kısıklığı ve yutma güçlüğü; karşı tarafta gövde ve ekstremitelerde ağrı ve ısı duyusu kaybı. A. vertebralis ile birleşim yeri arka dolaşım anevrizmalarının görüldüğü yerlerdendir."
+     "tr": "BT anjiyografide medulla oblongata'nın yanından arkaya kıvrılan ve dördüncü ventrikülün alt-yan kenarı boyunca beyinciğin alt yüzüne yönelen ince parlak damar olarak izlenir; kıvrımlı seyri nedeniyle bütünü en iyi 3B ve MIP görüntülerde görülür."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "454"
+     "sayfa": "454–456, 929"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "137–138, 977–978"
     }
    ]
   },
@@ -12019,20 +12143,20 @@
     ]
    },
    "kisaca": {
-    "tr": "İki A. vertebralis'ten çıkan dalların medulla oblongata önünde birleşmesiyle oluşur; fissura mediana anterior boyunca conus medullaris'e iner. Omuriliğin ön üçte ikisini ve medulla oblongata'nın medial bölümünü besler; tıkanması medial medüller sendroma yol açar."
+    "tr": "İki A. vertebralis'ten çıkan dalların medulla oblongata önünde birleşmesiyle oluşur; fissura mediana anterior boyunca conus medullaris'e iner. Omuriliğin ön üçte ikisini ve medulla oblongata'yı besler; zedelenmesi omuriliğin ön üçte ikisinde işlev kaybına yol açar."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Her iki A. vertebralis'in, A. basilaris'i oluşturmadan hemen önce verdiği birer ince dalın medulla oblongata'nın ön yüzünde, çoğunlukla foramen magnum düzeyine yakın birleşmesiyle oluşur. Omuriliğin fissura mediana anterior'u boyunca conus medullaris'e kadar iner ve yol boyunca segmental medüller (radikülomedüller) arterlerle beslenir; bunların en büyüğü A. radicularis magna'dır (Adamkiewicz arteri)."
+     "tr": "Her iki A. vertebralis'in, A. basilaris'i oluşturmadan hemen önce verdiği birer ince dalın medulla oblongata'nın ön yüzünde orta düzeyde birleşmesiyle oluşur. Omuriliğin fissura mediana anterior'u boyunca conus medullaris'e kadar iner ve yol boyunca segmental medüller (radikülomedüller) arterlerle beslenir; bunların en büyüğü A. radicularis magna'dır (Adamkiewicz arteri)."
     },
     {
      "tur": "dallari",
-     "tr": "Medulla oblongata'nın orta hat bölümüne giden dallar ve fissura mediana anterior'a girerek omuriliğin sağ ya da sol yarısına dağılan sulkal (santral) arterler."
+     "tr": "Medulla oblongata'ya giden dallar ve fissura mediana anterior'a girerek omuriliğin sağ ya da sol yarısına dağılan sulkal (santral) arterler."
     },
     {
      "tur": "besledigiAlan",
-     "tr": "Omuriliğin ön üçte ikisi (ön boynuzlar, ön ve yan kordonların büyük bölümü) ile medulla oblongata'da piramit, lemniscus medialis ve N. hypoglossus çekirdeği; arka kordonlar arka spinal arterlerle beslenir."
+     "tr": "Omuriliğin ön üçte ikisi (ön boynuzlar, ön ve yan kordonların büyük bölümü) ve medulla oblongata; arka kordonlar arka spinal arterlerle beslenir."
     },
     {
      "tur": "kesitte",
@@ -12040,18 +12164,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Medulla oblongata'ya giden dallarının ya da A. vertebralis'in tıkanması medial medüller sendroma yol açar: karşı tarafta hemiparezi ve derin duyu kaybı, aynı tarafta dil felci; dil dışarı çıkarıldığında lezyon tarafına sapar. Omurilik düzeyindeki iskemide (anterior spinal arter sendromu) lezyon altında motor felç ile ağrı ve ısı duyusu kaybı olur, arka kordonlarla taşınan eklem pozisyon ve titreşim duyusu korunur."
+     "tr": "Hasarı omuriliğin ön üçte ikisinde işlev kaybına yol açabilir. Aort cerrahisi sırasında aortun klemplenmesi, aort anevrizması rüptürü veya başta A. radicularis magna (Adamkiewicz arteri) olmak üzere segmental medüller arterlerin daralması ya da tıkanması A. spinalis anterior sulama alanında iskemiye neden olarak lezyon düzeyinin altında duyu ve istemli hareket kaybına (parapleji) yol açabilir. Ana besleyici dallara uzak olan T4–T9 orta torakal bölge, şiddetli hipotansiyona bağlı iskemiye en duyarlı alandır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "454, 929"
+     "sayfa": "454, 456, 484, 928–929"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "137"
+     "sayfa": "137, 140–141"
     }
    ]
   },
@@ -12075,11 +12199,11 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Parotis bezinin alt ucunda, mandibula açısı düzeyinde V. retromandibularis'in arka dalı ile V. auricularis posterior'un birleşmesiyle oluşur. Platysma'nın derininde M. sternocleidomastoideus'u oblik çaprazlayarak klavikulanın ortasına iner; arka üçgenin alt bölümünde fascia cervicalis'in lamina superficialis'ini deler ve çoğunlukla M. scalenus anterior'un dışında ya da önünde V. subclavia'ya dökülür."
+     "tr": "Parotis bezinin alt ucunda, mandibula açısı düzeyinde V. retromandibularis'in arka dalı ile V. auricularis posterior'un birleşmesiyle oluşur. Platysma'nın derininde M. sternocleidomastoideus'u oblik çaprazlayarak klavikulanın ortasına iner; arka üçgenin alt bölümünde Fascia investiens superficialis colli'yi deler ve çoğunlukla M. scalenus anterior'un dışında ya da önünde V. subclavia'ya dökülür."
     },
     {
      "tur": "drenaj",
-     "tr": "Kafa derisinin yan ve arka bölümü, V. retromandibularis'in arka dalı aracılığıyla yüzün derin bölgesinin bir kısmı; sonlanmasına yakın V. suprascapularis, Vv. transversae cervicis ve V. jugularis anterior'u alır."
+     "tr": "Kafa derisinin yan ve arka bölümü ile V. retromandibularis'in arka dalı aracılığıyla yüzün derin bölgesinin bir kısmının venöz kanını toplar; sonlanmasına yakın V. suprascapularis, Vv. transversae cervicis ve V. jugularis anterior'u alır."
     },
     {
      "tur": "baglantilar",
@@ -12087,22 +12211,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Aksiyel kesitlerde platysma'nın derininde, M. sternocleidomastoideus'un dış yüzünde küçük yuvarlak damar kesiti olarak izlenir; aşağıda kasın arka kenarından klavikula üstündeki arka üçgen yağına geçer. Çapı boynun diğer venleriyle ters orantılıdır ve taraflar arasında sıklıkla farklıdır."
+     "tr": "Aksiyel kesitlerde Platysma'nın derininde, M. sternocleidomastoideus'un dış yüzünde küçük yuvarlak damar kesiti olarak izlenir; aşağıda kasın arka kenarından klavikula üstündeki arka üçgen yağına geçer. Çapı boynun diğer venleriyle ters orantılıdır."
     },
     {
      "tur": "klinik",
-     "tr": "Üst yarısında N. auricularis magnus venin arkasında ve ona paralel seyrettiğinden parotidektomi ve boyun diseksiyonunda siniri bulmada yer işaretidir; ağız kanseri sonrası serbest flep rekonstrüksiyonunda alıcı ven olarak kullanılabilir. Diş ünitinde yarı oturan hastada venin belirgin dolgunluğu sağ kalp yetmezliği gibi santral venöz basınç artışını ya da V. cava superior tıkanıklığını düşündürebilir."
+     "tr": "Fizik muayenede venin belirgin dolgunluğu sağ kalp yetmezliği gibi santral venöz basınç artışını ya da V. cava superior tıkanıklığını düşündürebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "646, 685, 689"
+     "sayfa": "601–602, 631, 634, 646, 685, 689"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "855, 870, 951"
+     "sayfa": "847, 855, 857, 867, 870, 945, 951"
     }
    ]
   },
@@ -12122,7 +12246,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Hyoid yakınında yüzeyel submental venlerden başlayıp orta hat yanında hyoid altı kasların yüzeyelinde inen, V. jugularis externa'ya ya da V. subclavia'ya dökülen yüzeyel boyun venidir. Krikotirotomi ve trakeotomide kanama kaynağı olabilir."
+    "tr": "Hyoid yakınında submental ve yüzeyel submandibular venlerden başlayıp orta hat yanında hyoid altı kasların yüzeyelinde inen, V. jugularis externa'ya ya da V. subclavia'ya dökülen yüzeyel boyun venidir. Trakeotomi sırasında kanama kaynağı olabilir."
    },
    "bolumler": [
     {
@@ -12131,11 +12255,11 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Çene altı ve boynun ön bölümünün derisi ve yüzeyel dokuları; bazı larinks venlerini ve bazen küçük bir tiroid venini alır."
+     "tr": "Çene altı ve boynun ön bölümünün derisi ile yüzeyel dokularından kan toplar; bazı larinks venlerini ve bazen küçük bir tiroid venini alır."
     },
     {
      "tur": "baglantilar",
-     "tr": "Suprasternal aralıkta iki taraf, Vv. thyroideae inferiores'ten kol alan arcus venosus jugularis ile birleşir; başlangıçta V. submentalis, seyri boyunca V. jugularis interna ile bağlantılıdır. Bazen tek ve orta hatta bulunur; çapı çoğunlukla V. jugularis externa ile ters orantılıdır."
+     "tr": "Suprasternal aralıkta iki taraf, Vv. thyroideae inferiores'ten kol alan arcus venosus jugularis ile birleşir; V. jugularis interna ile bağlantılıdır. Bazen tek ve orta hatta bulunur; çapı çoğunlukla V. jugularis externa ile ters orantılıdır."
     },
     {
      "tur": "kesitte",
@@ -12143,18 +12267,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Orta hattın hemen yanında dikey seyrettiğinden krikotirotomi ve trakeotomide, suprasternal aralıktaki arcus venosus jugularis ise alçak trakeotomide kanama kaynağıdır. Acil krikotirotomide dikey orta hat cilt kesisi bu venlerden kaçınmaya yardım eder."
+     "tr": "Cerrahi hava yolu açılırken orta hattan yana kayıldığında V. jugularis anterior ile karşılaşılabilir; suprasternal aralıktaki arcus venosus jugularis ise trakeotomide, özellikle bebek ve çocuklarda kanama riski oluşturabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "601, 646–647"
+     "sayfa": "601, 628, 631, 633–634, 646–647, 657–658, 661"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "849, 852"
+     "sayfa": "849, 852, 861–862, 877, 908"
     }
    ]
   },
@@ -12176,15 +12300,15 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Oksipital bölge kafa derisinde, protuberantia occipitalis externa ve linea nuchalis superior çevresindeki venöz ağdan başlar; M. trapezius'un kafatasına tutunma yerini delerek derine, suboksipital üçgendeki venöz pleksusa ilerler. Sonlanması değişkendir: bu pleksus aracılığıyla V. vertebralis ve V. cervicalis profunda'ya, A. occipitalis'e eşlik ederek V. jugularis interna'ya ya da V. auricularis posterior ile birleşerek V. jugularis externa'ya dökülebilir."
+     "tr": "Oksipital bölge kafa derisindeki venöz ağdan başlar; M. trapezius'un kafatasına tutunma yerini delerek derine, suboksipital üçgendeki venöz pleksusa ilerler. Sonlanması değişkendir: bu pleksus aracılığıyla V. vertebralis ve V. cervicalis profunda'ya boşalabildiği gibi V. jugularis interna'ya, V. auricularis posterior'a ya da V. jugularis externa'ya da dökülebilir."
     },
     {
      "tur": "drenaj",
-     "tr": "Oksipital bölgenin kafa derisi ve yüzeyel kasları; bazen oksipital kemiğin diploe'sinden gelen V. diploica occipitalis'i alır."
+     "tr": "Oksipital bölgenin kafa derisi; bazen oksipital kemiğin diploe'sinden gelen V. diploica occipitalis'i alır."
     },
     {
      "tur": "baglantilar",
-     "tr": "V. emissaria parietalis ile sinus sagittalis superior'a, processus mastoideus üzerinden geçerken aldığı V. emissaria mastoidea ile sinus sigmoideus'a bağlanır; kafa derisindeki ağ yoluyla V. auricularis posterior ve Vv. temporales superficiales ile bağlantılıdır."
+     "tr": "V. emissaria parietalis ile sinus sagittalis superior'a, V. emissaria mastoidea ile sinus sigmoideus'a bağlanır; kafa derisindeki ağ yoluyla V. auricularis posterior ve Vv. temporales superficiales ile bağlantılıdır."
     },
     {
      "tur": "kesitte",
@@ -12192,14 +12316,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kafa derisinin gevşek bağ dokusu tabakasındaki enfeksiyonlar emisser venler aracılığıyla dural sinüslere yayılabilir; bu nedenle bu tabaka kafa derisinin tehlikeli tabakası olarak anılır. Oksipital nevraljide yapılan N. occipitalis major bloğunda komşu oksipital damarlara enjeksiyondan kaçınmak için aspirasyon yapılır."
+     "tr": "Kafa derisinin gevşek bağ dokusu tabakasındaki enfeksiyonlar emisser venler aracılığıyla dural sinüslere yayılabilir; bu nedenle bu tabaka kafa derisinin tehlikeli tabakası olarak anılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "625, 685"
+     "sayfa": "625, 627, 646–648, 663, 684–685, 795"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "866, 927, 936, 950–951, 953, 958, 963, 965"
     }
    ]
   },
@@ -12226,7 +12354,7 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Kulak arkasındaki kafa derisi ve kulak kepçesinin kraniyal (arka) yüzü; foramen stylomastoideum'dan çıkan V. stylomastoidea'yı da alır."
+     "tr": "Kulak arkasındaki kafa derisi ve kulak kepçesinin kraniyal (arka) yüzü; V. stylomastoidea'yı da alır."
     },
     {
      "tur": "baglantilar",
@@ -12238,18 +12366,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kulak arkası ve mastoid bölgesindeki cerrahi insizyonlarda A. auricularis posterior ile birlikte karşılaşılan yüzeyel bir kanama kaynağıdır. V. emissaria mastoidea ile bağlantısı nedeniyle bu bölgenin yüzeyel enfeksiyonları nadiren sinus sigmoideus'a ulaşarak sinüs trombozuna yol açabilir."
+     "tr": "V. emissaria mastoidea ile bağlantısı nedeniyle bu bölgenin yüzeyel enfeksiyonları nadiren sinus sigmoideus'a ulaşarak sinüs trombozuna yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "685"
+     "sayfa": "462, 625, 646, 684–685, 689"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "951"
+     "sayfa": "857, 949, 951, 958, 963"
     }
    ]
   },
@@ -12268,7 +12396,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Kafa derisinin yan bölümünden frontal ve parietal kollarla başlayıp tragusun önünde parotis bezine giren ven; mandibula boynunun arkasında Vv. maxillares ile birleşerek V. retromandibularis'i oluşturur. Preauriküler TME yaklaşımında ve Gillies yaklaşımında kesiye yakındır."
+    "tr": "Kafa derisinin yan bölümünden frontal ve parietal kollarla başlayıp tragusun önünde parotis bezine giren ven; mandibula boynunun arkasında Vv. maxillares ile birleşerek V. retromandibularis'i oluşturur."
    },
    "bolumler": [
     {
@@ -12277,7 +12405,7 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Temporal ve parietal bölgenin kafa derisi; yolda Vv. parotideae, TME'den Vv. articulares, kulak kepçesinin ön yüzünden Vv. auriculares anteriores, V. transversa faciei ve arcus zygomaticus'un hemen üstünde fascia temporalis yaprakları arasından gelen V. temporalis media'yı alır."
+     "tr": "Temporal ve parietal bölgenin kafa derisini drene eder; yolda Vv. parotideae, temporomandibular eklemden Vv. articulares, kulak kepçesinin ön yüzünden Vv. auriculares anteriores, V. transversa faciei ve arcus zygomaticus'un hemen üstünde fascia temporalis yaprakları arasından gelen V. temporalis media'yı alır."
     },
     {
      "tur": "baglantilar",
@@ -12289,10 +12417,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Preauriküler TME yaklaşımında ve arcus zygomaticus kırıklarının temporal (Gillies) yaklaşımla redüksiyonunda insizyon hattına yakındır; kesi damarlardan kaçınacak biçimde planlanır, gerekirse damarlar bağlanır. Boyun damarlarının kullanılamadığı durumlarda yüz ve kafa derisi rekonstrüksiyonunda serbest flepler için alıcı ven olarak kullanılabilir."
+     "tr": "Yenidoğanlarda ince santral venöz kateterlerin sağ atriyum girişine ilerletilmesinde kafa derisinden erişim damarlarından biri olarak kullanılabilir. Kafa derisindeki dalları zengin anastomozlar kurarak geçici basıda alternatif venöz dönüş sağlar; ancak bu tabakadaki damarlar alttaki galea aponeurotica nedeniyle kesilerde büzülüp geri çekilemediğinden kanama yoğun olur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "246, 592, 599, 663, 665, 684–685, 689, 735, 798"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "948, 950–951, 953, 958, 1061"
+    }
+   ]
   },
   {
    "id": "vena_thyreoidea_superior",
@@ -12317,11 +12455,11 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Tiroid bezinin üst bölümü; V. laryngea superior aracılığıyla glottis üstü larinks, krikotiroid venler aracılığıyla krikotiroid bölge. Bazen M. sternocleidomastoideus'tan gelen V. sternocleidomastoidea'yı alır."
+     "tr": "Tiroid bezinin üst bölümü; V. laryngea superior aracılığıyla glottis üstü larinks, krikotiroid venler aracılığıyla krikotiroid bölge."
     },
     {
      "tur": "baglantilar",
-     "tr": "Bez yüzeyindeki venöz pleksus aracılığıyla Vv. thyroideae mediae ve Vv. thyroideae inferiores ile, istmus üzerinden karşı taraf venleriyle bağlantılıdır."
+     "tr": "Tiroid bezinin ön yüzündeki ve trakea önündeki venöz pleksus aracılığıyla Vv. thyroideae mediae, Vv. thyroideae inferiores ve karşı taraf tiroid venleriyle bağlantılıdır."
     },
     {
      "tur": "kesitte",
@@ -12329,18 +12467,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "A. thyroidea superior ile birlikte tiroidin üst kutup pedikülünü oluşturur; N. laryngeus superior'un dış dalı pediküle yakın seyrettiğinden tiroidektomide damarlar bez kapsülüne yakın ve tek tek bağlanır, dalın hasarı M. cricothyroideus felciyle tiz ses çıkarmayı güçleştirir. Ağız kanserinde boyun diseksiyonu sırasında V. jugularis interna korunurken bağlanan kollarındandır."
+     "tr": "A. thyroidea superior ile birlikte tiroidin üst kutup pedikülünü oluşturur; N. laryngeus superior'un dış dalı pediküle yakın seyrettiğinden tiroidektomide damarlar beze yakın ya da daha yukarıdan bağlanır, dalın hasarı M. cricothyreoideus felciyle tiz ses çıkarmayı güçleştirir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "648, 657"
+     "sayfa": "639, 641, 647–648, 657–658, 778, 786, 789–791"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "882"
+     "sayfa": "866, 882, 890–892, 909, 950"
     }
    ]
   },
@@ -12358,20 +12496,20 @@
     ]
    },
    "kisaca": {
-    "tr": "Suboksipital üçgende oluşup A. vertebralis'i saran pleksus olarak foramina transversaria içinde iner; çoğunlukla C6'dan tek gövde hâlinde çıkıp V. brachiocephalica'ya dökülür. Kapakçıksız vertebral pleksuslarla bağlantısı enfeksiyon ve metastaz yayılımına yol açabilir."
+    "tr": "Suboksipital üçgende oluşup A. vertebralis'i saran pleksus olarak foramina transversaria içinde iner; C6'dan tek gövde hâlinde çıkıp V. brachiocephalica'ya dökülür. Kapakçıksız vertebral pleksuslarla bağlantısı enfeksiyon ve metastaz yayılımına yol açabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Suboksipital üçgende, iç vertebral pleksustan gelen kollar ile ense derin kaslarının venlerinin birleşmesiyle oluşur. Atlasın foramen transversarium'una girer, A. vertebralis'i saran bir pleksus olarak foramina transversaria içinde iner ve çoğunlukla C6'dan tek gövde hâlinde çıkar; arterin önünden inerek V. brachiocephalica'nın arka-üst yüzüne dökülür. Küçük bir aksesuar vertebral ven C7 foramen transversarium'undan geçebilir."
+     "tr": "Suboksipital üçgende, iç vertebral pleksustan gelen kollar ile ense derin kaslarının venlerinin birleşmesiyle oluşur. Atlasın foramen transversarium'una girer, A. vertebralis'i saran bir pleksus olarak foramina transversaria içinde iner ve C6'dan tek gövde hâlinde çıkar; arterin önünden inerek V. brachiocephalica'nın arka-üst yüzüne dökülür. Küçük bir aksesuar vertebral ven C7 foramen transversarium'undan geçebilir."
     },
     {
      "tur": "drenaj",
-     "tr": "İç ve dış vertebral pleksuslar aracılığıyla servikal omurga, omurilik ve zarları; ense derin kasları ve prevertebral kaslar. Boyun kökünde V. vertebralis anterior ve V. cervicalis profunda'yı alır."
+     "tr": "İç ve dış vertebral pleksuslar aracılığıyla servikal omurga ve omurilik; ense derin kasları ve prevertebral kaslar. Boyun kökünde V. vertebralis anterior ve V. cervicalis profunda'yı alır."
     },
     {
      "tur": "baglantilar",
-     "tr": "Suboksipital pleksusla V. occipitalis'e, varsa V. emissaria condylaris aracılığıyla sinus sigmoideus'a bağlanır; vertebral venöz pleksuslar foramen magnum çevresinde dural sinüslerle süreklidir. Bu sistem, dik duruşta ve juguler venler tıkandığında beyin venöz kanına alternatif çıkış yolu sağlar."
+     "tr": "Suboksipital pleksusla V. occipitalis'e, varsa V. emissaria condylaris aracılığıyla sinus sigmoideus'a bağlanır; vertebral venöz pleksuslar foramen magnum çevresinde dural sinüslerle süreklidir. Bu sistem, juguler venler tıkandığında beyin venöz kanına alternatif çıkış yolu sağlar."
     },
     {
      "tur": "kesitte",
@@ -12379,18 +12517,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Bağlandığı kapakçıksız vertebral venöz pleksuslar (Batson pleksusu) tümör metastazları ve enfeksiyonların omurgaya ve kafa tabanına yayılmasında yol oluşturabilir. MR'da arteri saran pleksustaki yavaş akım, A. vertebralis diseksiyonundaki duvar içi hematomu taklit edebilir."
+     "tr": "Bağlandığı kapakçıksız vertebral venöz pleksuslar (Batson pleksusu) tümör metastazları ve enfeksiyonların omurgaya ve beyne yayılmasında yol oluşturabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "648, 885"
+     "sayfa": "625, 648, 658, 685, 885–886, 914"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "81, 106"
+     "sayfa": "81, 106, 117, 137, 846, 866, 927, 963, 965, 969"
     }
    ]
   },
@@ -12409,16 +12547,16 @@
     ]
    },
    "kisaca": {
-    "tr": "Orbitanın üst bölümünde, M. rectus superior'un altında N. opticus'u çaprazlayarak fissura orbitalis superior'dan sinus cavernosus'a açılan ana orbital vendir. Üst dudak ve kanin boşluğu enfeksiyonlarını V. angularis üzerinden kavernöz sinüse taşıyabilir."
+    "tr": "Orbitanın üst bölümünde, M. rectus superior'un altında N. opticus'u çaprazlayarak fissura orbitalis superior'dan sinus cavernosus'a açılan ana orbital vendir. Üst dudak ve kanin boşluğu enfeksiyonlarını V. angularis üzerinden sinus cavernosus'a taşıyabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Orbitanın üst-iç köşesinde, V. angularis ve V. supraorbitalis ile bağlantılı kolların birleşmesiyle oluşur. A. ophthalmica'ya eşlik ederek M. rectus superior'un altında, N. opticus'un üstünden içten dışa çaprazlayarak arkaya ilerler; fissura orbitalis superior'dan, çoğunlukla anulus tendineus communis'in üstünden geçerek sinus cavernosus'un ön bölümüne açılır."
+     "tr": "Orbitanın üst-iç köşesinde, V. angularis ve V. supraorbitalis ile bağlantılı kolların birleşmesiyle oluşur. A. ophthalmica'ya eşlik ederek M. rectus superior'un altında, N. opticus'u üstten içten dışa çaprazlayarak arkaya ilerler; fissura orbitalis superior'dan, çoğunlukla anulus tendineus communis'in üstünden geçerek sinus cavernosus'un ön bölümüne açılır."
     },
     {
      "tur": "drenaj",
-     "tr": "Orbitanın üst bölümü: göz kası venleri, V. lacrimalis, Vv. ethmoidales ve göz küresinin üst yarısını boşaltan Vv. vorticosae. V. centralis retinae çoğunlukla doğrudan sinus cavernosus'a, bazen bu vene açılır."
+     "tr": "Orbitanın üst bölümü: göz kası venleri, V. lacrimalis, Vv. ethmoidales ve göz küresinin üst yarısını boşaltan Vv. vorticosae. V. centralis retinae genellikle bu vene, bazen de doğrudan sinus cavernosus'a açılır."
     },
     {
      "tur": "baglantilar",
@@ -12430,18 +12568,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Üst dudak, burun ve kanin aralığı enfeksiyonları V. angularis üzerinden bu vene, oradan sinus cavernosus'a ulaşarak kavernöz sinüs trombozuna yol açabilir (ön yol); göz kapağı ödemi, kemozis, proptozis ve oftalmopleji acil sevk gerektirir. Karotikokavernöz fistülde ven arteriyelleşerek genişler; pulsatil proptozis ve orbital üfürüm görülür."
+     "tr": "Üst dudak, burun ve kanin boşluğu enfeksiyonları V. angularis üzerinden bu vene, oradan sinus cavernosus'a ulaşarak kavernöz sinüs trombozuna yol açabilir; kraniyal sinir felçleri, serebrit ve akut menenjit riski taşıyan kritik bir tıbbi acildir. Karotikokavernöz fistülde arteriyel kan sinüsten oftalmik venlere geri akarak venin genişlemesine yol açar; pulsatil proptozis (ekzoftalmus), kemozis, periorbital ödem, pitozis ve oftalmopleji görülebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "685, 840"
+     "sayfa": "622–625, 685, 716, 718, 744, 749, 753–754, 829, 831–832, 838, 840, 847, 855"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1000"
+     "sayfa": "950–951, 962, 968–969, 983, 999–1000, 1007"
     }
    ]
   },
@@ -12468,7 +12606,7 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Orbitanın alt bölümü: M. rectus inferior ve M. obliquus inferior, saccus lacrimalis ve alt göz kapağı ile göz küresinin alt yarısını boşaltan Vv. vorticosae."
+     "tr": "Orbitanın alt bölümü: M. rectus inferior ve M. obliquus inferior bulbi oculi, saccus lacrimalis ve göz kapakları ile göz küresinin alt yarısını boşaltan Vv. vorticosae."
     },
     {
      "tur": "baglantilar",
@@ -12480,14 +12618,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Pterigoid pleksusla bağlantısı, üst molar bölge ile fossa infratemporalis ve pterygopalatina enfeksiyonlarının orbitaya ve sinus cavernosus'a ulaştığı arka yolun bir parçasıdır; orbital selülit ve kavernöz sinüs trombozu bu yolla da gelişebilir. Karotikokavernöz fistülde V. ophthalmica superior ile birlikte genişleyebilir."
+     "tr": "Pterigoid pleksusla bağlantısı, üst molar bölge ile fossa infratemporalis ve pterygopalatina enfeksiyonlarının orbitaya ve sinus cavernosus'a ulaştığı arka yolun bir parçasıdır; kavernöz sinüs trombozu bu yolla da gelişebilir. Karotikokavernöz fistülde V. ophthalmica superior ile birlikte retrograd kan akımı alabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "735, 840"
+     "sayfa": "615, 623–624, 711, 716, 735, 737, 829, 833, 840, 844"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "961–962, 968–969, 1000, 1007, 1021"
     }
    ]
   },
@@ -12508,7 +12650,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Falx cerebri'nin üst kenarında, orta hatta seyreden tek, üçgen kesitli dural venöz sinüstür; crista galli yakınından confluens sinuum'a uzanır. Köprü venleri ve BOS'u alır; kalvaryal greft orta hattan uzakta alınarak korunur."
+    "tr": "Falx cerebri'nin üst kenarında, orta hatta seyreden tek, üçgen kesitli dural venöz sinüstür; crista galli yakınından confluens sinuum'a uzanır. Köprü venleri ve BOS'u alır."
    },
    "bolumler": [
     {
@@ -12529,18 +12671,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Sinüse açılan köprü venlerin ani ivmelenme-yavaşlama travmalarında yırtılması, özellikle yaşlılarda subdural hematoma yol açar. Trombozu baş ağrısı, kafa içi basınç artışı ve nöbetlerle seyredebilir. Alveol kreti ve çene rekonstrüksiyonu için kullanılan kalvaryal greft, sinüsü korumak amacıyla orta hattan uzakta, parietal kemiğin lamina externa'sından alınır."
+     "tr": "Sinüse açılan köprü venlerin beyni kafatası içinde sarsan darbeler veya gerilme kuvvetleriyle yırtılması subdural hematoma yol açar. Trombozu baş ağrısı ve kafa içi basınç artışı ile seyredebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "617, 620"
+     "sayfa": "279, 445, 459, 461–462, 596, 617–618, 620–622, 625, 627"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "960, 963"
+     "sayfa": "929, 958, 960–961, 963, 967, 969–970, 981"
     }
    ]
   },
@@ -12558,12 +12700,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Falx cerebri'nin serbest alt kenarının arka bölümünde, corpus callosum'un üstünde seyreden ince, tek sinüstür; V. magna cerebri ile birleşerek sinus rectus'u oluşturur. Rutin kesitlerde çoğu kez ayrı seçilemez; diş hekimliğiyle doğrudan ilişkisi yoktur."
+    "tr": "Falx cerebri'nin serbest alt kenarının arka bölümünde seyreden ince, tek sinüstür; V. magna cerebri ile birleşerek sinus rectus'u oluşturur."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Falx cerebri'nin içbükey serbest alt kenarının arka bölümünde, corpus callosum'un üstünde seyreden ince, tek sinüstür. Arkaya doğru genişler ve falx cerebri ile tentorium cerebelli'nin birleşim yerinin ön ucunda V. magna cerebri ile birleşerek sinus rectus'u oluşturur."
+     "tr": "Falx cerebri'nin içbükey serbest alt kenarının arka bölümünde seyreden ince, tek sinüstür. Arkaya doğru genişler ve falx cerebri ile tentorium cerebelli'nin birleşim yerinin ön ucunda V. magna cerebri ile birleşerek sinus rectus'u oluşturur."
     },
     {
      "tur": "drenaj",
@@ -12575,18 +12717,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Diş hekimliğiyle doğrudan ilişkisi yoktur. Falx menenjiyomlarında ve hemisferler arası cerrahi yaklaşımlarda karşılaşılan yapılardandır; tek başına trombozu nadirdir, genellikle diğer sinüslerin ya da derin venlerin trombozuna eşlik eder."
+     "tr": "Dural venöz sinüsler pıhtı, tromboflebit ya da menenjiyom gibi tümörlerle tıkanabilir; ancak tromboz en sık sinus transversus, sinus cavernosus ve sinus sagittalis superior'da görülür. İntrakraniyal venöz sinüs trombozunda yüzeyel ve derin venöz sistemler ayrı ayrı ya da birlikte etkilenebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "620"
+     "sayfa": "460–462, 618, 620"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "960–961"
+     "sayfa": "960–961, 964, 969, 976"
     }
    ]
   },
@@ -12604,12 +12746,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Falx cerebri ile tentorium cerebelli'nin birleşiminde uzanan, çift olmayan venöz sinüstür; V. magna cerebri ile sinus sagittalis inferior'un birleşmesiyle başlar ve çoğunlukla sol sinus transversus'a akar. Derin venöz kanı taşır; diş hekimliğiyle doğrudan ilişkisi yoktur."
+    "tr": "Falx cerebri ile tentorium cerebelli'nin birleşiminde uzanan, çift olmayan venöz sinüstür; V. magna cerebri ile sinus sagittalis inferior'un birleşmesiyle başlar ve çoğunlukla sol sinus transversus'a akar. Derin venöz kanı taşır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Falx cerebri ile tentorium cerebelli'nin birleşim çizgisinde yer alan, kesiti üçgen biçimli tek sinüstür. Tentoryal çentik yakınında sinus sagittalis inferior ile V. magna cerebri'nin (Galen veni) birleşmesiyle başlar, arkaya ve aşağıya inerek protuberantia occipitalis interna'ya ulaşır ve çoğunlukla sol sinus transversus olarak devam eder."
+     "tr": "Falx cerebri ile tentorium cerebelli'nin birleşim çizgisinde yer alan tek sinüstür. Tentoryal çentik yakınında sinus sagittalis inferior ile V. magna cerebri'nin (Galen veni) birleşmesiyle başlar, arkaya ve aşağıya inerek protuberantia occipitalis interna'ya ulaşır ve çoğunlukla sol sinus transversus olarak devam eder."
     },
     {
      "tur": "drenaj",
@@ -12617,18 +12759,28 @@
     },
     {
      "tur": "baglantilar",
-     "tr": "Confluens sinuum aracılığıyla sinus sagittalis superior ve her iki sinus transversus ile bağlantılıdır."
+     "tr": "Confluens sinuum düzeyinde genellikle sol sinus transversus ile devam eder; bu kavşaktaki bağlantılar değişken olmakla birlikte sinus sagittalis superior ile devamlılığı yoktur ya da yalnızca zayıf bir bağlantısı bulunur."
     },
     {
      "tur": "kesitte",
-     "tr": "En iyi orta hat sagittal kesitte, splenium corporis callosi'nin arkasından protuberantia occipitalis interna'ya oblik inen bant olarak görülür; aksiyel kesitlerde tentoryal çentiğin arkasında, falx ile tentoryumun birleştiği orta hatta nokta ya da üçgen kesit verir (kontrastlı BT'de parlak, kontrastsız MR'da çoğunlukla koyu)."
+     "tr": "En iyi orta hat sagittal kesitte, splenium corporis callosi'nin arkasından protuberantia occipitalis interna'ya oblik inen bant olarak görülür; aksiyel kesitlerde tentoryal çentiğin arkasında, falx cerebri ile tentorium cerebelli'nin birleştiği orta hatta nokta ya da üçgen kesit verir (kontrastlı BT'de parlak, kontrastsız MR'da çoğunlukla koyu)."
     },
     {
      "tur": "klinik",
-     "tr": "Diş hekimliğiyle doğrudan ilişkisi yoktur. Düz sinüs ve derin venlerin trombozu iki taraflı talamus ödemi ya da kanamalı venöz enfarkt ve bilinç bozukluğuyla seyredebilen ağır bir tablodur."
+     "tr": "Sinus rectus ve derin venlerin trombozu, talamuslar ile bazal çekirdekleri genellikle iki taraflı etkileyerek venöz enfarkta ve sıklıkla büyük kanamalara yol açabilen yaşamı tehdit edici bir tablodur."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "279, 460–462, 618, 620–621, 881"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "960–961, 963, 976"
+    }
+   ]
   },
   {
    "id": "sinus_transversus",
@@ -12666,18 +12818,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Orta kulak ve mastoid enfeksiyonlarından gelişen septik tromboz sigmoid sinüsten bu sinüse uzanabilir (lateral sinüs trombozu); baş ağrısı, papil ödemi ve kafa içi basınç artışı görülür. V. anastomotica inferior'un tıkanması temporal lobda kanamalı venöz enfarkta yol açabilir; idiyopatik intrakraniyal hipertansiyonda iki taraflı transvers sinüs darlığı sıktır."
+     "tr": "Orta kulak ve mastoid enfeksiyonlarından gelişen septik tromboz sigmoid sinüsten bu sinüse uzanabilir; baş ağrısı, papil ödemi ve kafa içi basınç artışı görülür. V. anastomotica inferior'un tıkanması temporal lobda kanamalı venöz enfarkta yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "620–621"
+     "sayfa": "446–447, 461–462, 617, 620–621, 625, 627, 804–805"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "960–961"
+     "sayfa": "960–962, 969, 976, 1004, 1072"
     }
    ]
   },
@@ -12703,7 +12855,7 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Sinus transversus aracılığıyla kafa içi venöz kanın büyük bölümünü V. jugularis interna'ya iletir; beyincik ve mastoid bölgesinden küçük venler alır."
+     "tr": "Sinus transversus'tan aldığı kafa içi venöz kanın büyük bölümünü V. jugularis interna'ya iletir; beyincikten küçük venler alır."
     },
     {
      "tur": "baglantilar",
@@ -12715,18 +12867,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Orta kulak iltihabı ve mastoiditte enfeksiyon ince kemik plağı aşarak septik sinüs trombozuna yol açabilir; mastoid cerrahisinde sinüs ve V. emissaria mastoidea kanama kaynağıdır. Ağız kanserinde iki taraflı boyun diseksiyonunda iki V. jugularis interna aynı seansta bağlanırsa kafa içi venöz dönüş emisser venlere ve vertebral venöz pleksuslara kalır; yüz ödemi ve kafa içi basınç artışı gelişebileceğinden bir ven korunur ya da işlem aşamalı yapılır."
+     "tr": "Orta kulak iltihabı ve mastoiditte enfeksiyon ince kemik plağı aşarak septik sinüs trombozuna yol açabilir; retrosigmoid ve uzak lateral kafa tabanı yaklaşımlarında V. emissaria mastoidea önemli bir kanama kaynağı olabilir. Sinüs trombozunda emisser venler, V. jugularis interna'nın tıkanması veya bağlanmasında ise foramen magnum çevresindeki venöz bağlantılar aracılığıyla vertebral venöz pleksuslar alternatif drenaj yolu sağlar."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "460, 617, 621"
+     "sayfa": "460–462, 506, 609, 617, 621, 625, 647–648, 653, 795, 803–805, 885"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "961"
+     "sayfa": "866, 927, 929, 951, 961, 963, 965, 976, 1072"
     }
    ]
   },
@@ -12742,7 +12894,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Dural sinüslerin en küçüğüdür; falx cerebelli'nin tutunma kenarında crista occipitalis interna boyunca uzanır ve confluens sinuum'a boşalır. Sinus marginalis yoluyla vertebral venöz pleksuslarla bağlantılıdır; arka kafa çukuru cerrahisinde kanama kaynağı olabilir."
+    "tr": "Dural sinüslerin en küçüğüdür; falx cerebelli'nin tutunma kenarında crista occipitalis interna boyunca uzanır ve confluens sinuum'a boşalır. Sinus marginalis yoluyla vertebral venöz pleksuslarla bağlantılıdır."
    },
    "bolumler": [
     {
@@ -12751,7 +12903,7 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Falx cerebelli çevresindeki dura ve komşu kemiğin venlerini alır ve confluens sinuum'a boşalır."
+     "tr": "Medulla oblongata'dan gelen bazı venler ile alt serebellar venlerin yanlara uzanan dallarını alır ve confluens sinuum'a boşalır."
     },
     {
      "tur": "baglantilar",
@@ -12763,18 +12915,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Foramen magnum ve arka kafa çukuruna orta hattan yapılan cerrahide geniş bir oksipital sinüs ciddi kanama kaynağı olabilir. Vertebral pleksuslarla bağlantısı, iki V. jugularis interna'nın tıkandığı ya da bağlandığı durumlarda kafa içi venöz kanın boşalmasına katkı verir."
+     "tr": "Vertebral pleksuslarla bağlantısı, iki V. jugularis interna'nın tıkandığı ya da bağlandığı durumlarda kafa içi venöz kanın boşalmasına katkı verir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "617, 625"
+     "sayfa": "460–461, 617–618, 620, 625, 881"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "961"
+     "sayfa": "929, 960–961, 969"
     }
    ]
   },
@@ -12792,7 +12944,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Sinus cavernosus'tan sinus transversus–sigmoideus birleşimine, pars petrosa'nın üst kenarındaki olukta uzanan dar dural sinüstür; N. trigeminus kökünün üstünden geçer. Trigeminal nevralji cerrahisinde karşılaşılan superior petrozal ven buraya açılır."
+    "tr": "Sinus cavernosus'tan sinus transversus–sigmoideus birleşimine, pars petrosa'nın üst kenarındaki olukta uzanan dar dural sinüstür; N. trigeminus kökünün üstünden geçer. Superior petrozal ven de bu sinüse açılabilir."
    },
    "bolumler": [
     {
@@ -12801,11 +12953,11 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Sinus cavernosus'un kanının bir bölümünü sinus transversus'a iletir; beyincik venlerini, Vv. inferiores cerebri'yi ve cavitas tympani'den gelen venleri alır. Pontoserebellar köşenin venlerini toplayan superior petrozal ven (Dandy veni) de buraya açılır."
+     "tr": "Sinus cavernosus'un kanının bir bölümünü sinus transversus'a iletir; beyincik venlerini, Vv. inferiores cerebri'yi ve cavitas tympani'den gelen venleri alır. Beyin sapı venleri ve pontoserebellar sisternadan geçen superior petrozal ven de bu sinüse açılabilir."
     },
     {
      "tur": "baglantilar",
-     "tr": "Sinus cavernosus ile sinus transversus-sinus sigmoideus birleşimi arasında köprü oluşturur; kavernöz sinüs trombozu bu yolla arkaya doğru lateral sinüslere uzanabilir."
+     "tr": "Sinus cavernosus ile sinus transversus-sinus sigmoideus birleşimi arasında köprü oluşturur; ayrıca sinus petrosus inferior ve plexus venosus basilaris ile de bağlantılıdır."
     },
     {
      "tur": "kesitte",
@@ -12813,18 +12965,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Diş ağrısıyla karışabilen trigeminal nevraljide sinir kökünü sıkıştıran damar çoğunlukla A. superior cerebelli'dir; mikrovasküler dekompresyon sırasında bu sinüse açılan superior petrozal ven ve dallarıyla karşılaşılır ve venöz bası da nevraljiye yol açabilir."
+     "tr": "Trigeminal nevraljili hastaların önemli bir bölümünde N. trigeminus'a bası yapan damar A. superior cerebelli'dir; bu sinüse açılan superior petrozal venler de pontoserebellar sisternada N. trigeminus'a komşu seyreder."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "461, 615, 621, 807"
+     "sayfa": "446, 455, 461, 615, 621, 795, 807"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "962, 976"
+     "sayfa": "955, 962, 976"
     }
    ]
   },
@@ -12843,7 +12995,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Sinus cavernosus'tan foramen jugulare'ye, clivus ile pars petrosa arasındaki olukta uzanan dural venöz sinüstür; hipofizin venöz kanının önemli bölümünü V. jugularis interna'ya iletir. ACTH bağımlı Cushing sendromunda kan örneklemesi (IPSS) için kateterize edilir."
+    "tr": "Clivus ile pars petrosa arasındaki olukta uzanan dural venöz sinüstür; sinus cavernosus'un venöz kanını foramen jugulare aracılığıyla V. jugularis interna'ya iletir."
    },
    "bolumler": [
     {
@@ -12852,30 +13004,26 @@
     },
     {
      "tur": "drenaj",
-     "tr": "Sinus cavernosus'un, dolayısıyla hipofizin venöz kanının önemli bir bölümünü V. jugularis interna'ya iletir; Vv. labyrinthi ile iç kulağın, ayrıca medulla oblongata, pons ve beyincik alt yüzünün venlerini alır."
+     "tr": "Sinus cavernosus'un venöz kanını V. jugularis interna'ya iletir; Vv. labyrinthi ile iç kulağın, ayrıca medulla oblongata, pons ve beyincik alt yüzünün venlerini alır."
     },
     {
      "tur": "baglantilar",
-     "tr": "Clivus üzerindeki plexus basilaris aracılığıyla karşı taraf sinüs, iki sinus cavernosus ve plexus venosus vertebralis internus ile bağlantılıdır."
+     "tr": "Clivus üzerindeki plexus venosus basilaris aracılığıyla karşı taraf sinüs, iki sinus cavernosus ve plexus venosus vertebralis internus ile bağlantılıdır."
     },
     {
      "tur": "kesitte",
      "tr": "Aksiyel kesitlerde clivus ile pars petrosa arasındaki fissura petrooccipitalis boyunca uzanan ince kanal olarak foramen jugulare'nin ön-iç bölümüne ulaşır; rutin kesitlerde ayrı seçilemeyebilir, kontrastlı BT ve MR venografide daha iyi izlenir."
-    },
-    {
-     "tur": "klinik",
-     "tr": "Hipofiz venöz kanını taşıdığından, ACTH bağımlı Cushing sendromunda hipofiz kaynaklı salgıyı ektopik kaynaktan ayırmak için iki taraflı kateterle bu sinüslerden kan örneği alınır (IPSS). Karotikokavernöz fistüllerin transvenöz endovasküler tedavisinde kavernöz sinüse en sık bu sinüs üzerinden ulaşılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "622, 647"
+     "sayfa": "616–617, 621–622, 624, 647"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "866"
+     "sayfa": "866, 922, 962, 964"
     }
    ]
   },
@@ -12894,12 +13042,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Sella turcica'nın iki yanındaki venöz sinüstür; içinden A. carotis interna ve N. abducens, yan duvarından N. oculomotorius, N. trochlearis, V1 ve V2 geçer. Üst diş enfeksiyonları buraya yayılıp nadir ama ağır tromboza yol açabilir."
+    "tr": "Sella turcica'nın iki yanındaki venöz sinüstür; içinden A. carotis interna ve N. abducens, yan duvarından N. oculomotorius, N. trochlearis ve N. ophthalmicus (V1) geçer. Üst diş enfeksiyonları buraya yayılıp nadir ama ağır tromboza yol açabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Sella turcica'nın iki yanında, fissura orbitalis superior'dan pars petrosa tepesine uzanan çift sinüstür. İçinden sempatik pleksusuyla A. carotis interna ve dış-alt yanında N. abducens geçer; yan duvarında yukarıdan aşağıya N. oculomotorius, N. trochlearis, N. ophthalmicus ve N. maxillaris bulunur."
+     "tr": "Sella turcica'nın iki yanında, fissura orbitalis superior'dan pars petrosa tepesine uzanan çift sinüstür. İçinden sempatik pleksusuyla A. carotis interna ve dış-alt yanında N. abducens geçer; yan duvarında N. oculomotorius, N. trochlearis ve N. ophthalmicus bulunur; N. maxillaris ise sinüs düzeyinin altında seyreder."
     },
     {
      "tur": "drenaj",
@@ -12911,22 +13059,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Koronal kesitte hipofizin iki yanında kontrastla belirgin tutulan yumuşak dokudur; içinde A. carotis interna (BT anjiyografide parlak, MR'da akım boşluğu) seçilir. Trombozda dolum defektleri ve V. ophthalmica superior genişlemesi görülür."
+     "tr": "Koronal kesitte hipofizin iki yanında belirgin kontrast tutan yumuşak dokudur; içinde A. carotis interna (BT anjiyografide parlak, MR'da akım boşluğu) seçilir. Trombozda dolum defektleri ve V. ophthalmica superior genişlemesi görülür."
     },
     {
      "tur": "klinik",
-     "tr": "Tehlike üçgenindeki (burun kökü–ağız köşeleri) ve üst ön dişlerden kanin boşluğuna (fossa canina bölgesi) yayılan enfeksiyonlar V. angularis ve oftalmik venler, üst molarlardan fossa infratemporalis'e geçenler pterigoid pleksus yoluyla sinüse ulaşıp nadir ama ağır septik tromboza yol açabilir. Periorbital ödem, kemozis, proptozis, oftalmopleji (sıklıkla önce lateral bakış kısıtlılığı), V1 alanında duyu azalması ve yüksek ateş tipiktir; tablo karşı tarafa geçebilir, acil sevk gerekir."
+     "tr": "Tehlike üçgenindeki (burun kökü–ağız köşeleri) ve üst ön dişlerden kanin boşluğuna (fossa canina bölgesi) yayılan enfeksiyonlar V. angularis ve oftalmik venler, üst molarlardan fossa infratemporalis'e geçenler pterigoid pleksus yoluyla sinüse ulaşıp nadir ama ağır septik tromboza yol açabilir. Periorbital ödem, kemozis, proptozis, oftalmopleji (özellikle lateral bakış kısıtlılığı) ve V1 alanında duyu azalması tipiktir; tablo karşı tarafa geçebilir, acil sevk gerekir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "623–624"
+     "sayfa": "451, 461, 541, 615, 621–625, 647, 685, 716, 718, 735, 737, 744, 840–841"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "961, 969"
+     "sayfa": "950–951, 960–963, 968–969, 1007, 1014, 1078, 1086–1089, 1100–1101, 1104"
     }
    ]
   },
