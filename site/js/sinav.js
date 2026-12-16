@@ -4,7 +4,8 @@
 // işaretleri, eklem hareket açıklıkları) deterministik sorular türetir; metin ya da
 // bilgi uydurmaz. DOM'a dokunmaz; sinama/sinav.test.mjs içinde sınanır.
 
-import { yapiAdi } from './veri.js';
+import { isaretAdi } from './isaret.js';
+import { klinikOzetle, yapiAdi } from './veri.js';
 
 /**
  * @typedef {import('./veri.js').Yapi} Yapi
@@ -66,6 +67,81 @@ const HAREKET_YAPISI = Object.freeze(/** @type {Record<string, string>} */ ({
 }));
 
 const ACI_HAVUZU = Object.freeze([10, 15, 20, 30, 35, 40, 45, 60, 75, 85, 90, 110, 120, 135, 150, 165, 180]);
+
+const SINIR_UST = Object.freeze(/** @type {Record<string, string>} */ ({
+  n_interosseus_antebrachii_anterior: 'n_medianus',
+  n_medianus_r_recurrens: 'n_medianus',
+  n_ulnaris_r_profundus: 'n_ulnaris',
+  n_ulnaris_r_superficialis: 'n_ulnaris',
+  n_radialis_r_profundus: 'n_radialis',
+  n_interosseus_antebrachii_posterior: 'n_radialis_r_profundus',
+  n_obturatorius_r_anterior: 'n_obturatorius',
+  n_obturatorius_r_posterior: 'n_obturatorius',
+  n_tibialis: 'n_ischiadicus_pars_tibialis',
+  n_fibularis_profundus: 'n_ischiadicus_pars_fibularis',
+  n_fibularis_superficialis: 'n_ischiadicus_pars_fibularis',
+  n_plantaris_medialis: 'n_tibialis',
+  n_plantaris_lateralis: 'n_tibialis',
+  n_plantaris_lateralis_r_profundus: 'n_plantaris_lateralis',
+  n_plantaris_lateralis_r_superficialis: 'n_plantaris_lateralis',
+}));
+
+const SINIR_ALTLARI = (() => {
+  /** @type {Map<string, string[]>} */
+  const m = new Map();
+  for (const [alt, ust] of Object.entries(SINIR_UST)) {
+    const l = m.get(ust);
+    if (l) l.push(alt);
+    else m.set(ust, [alt]);
+  }
+  return m;
+})();
+
+const EKLEM_AILESI = Object.freeze(/** @type {Record<string, string>} */ ({
+  omuz: 'omuz-kusagi',
+  skapula: 'omuz-kusagi',
+  klavikula: 'omuz-kusagi',
+  dirsek: 'dirsek-onkol',
+  'on-kol': 'dirsek-onkol',
+  'el-bilegi': 'el-bilegi-el',
+  el: 'el-bilegi-el',
+  'parmak-kmk': 'el-bilegi-el',
+  'parmak-mkp': 'el-bilegi-el',
+  'parmak-pip': 'el-bilegi-el',
+  'parmak-dip': 'el-bilegi-el',
+  'basparmak-kmk': 'el-bilegi-el',
+  'basparmak-mkp': 'el-bilegi-el',
+  'basparmak-ip': 'el-bilegi-el',
+  kalca: 'kalca-pelvis',
+  pelvis: 'kalca-pelvis',
+  diz: 'diz',
+  'ayak-bilegi': 'ayak-bilegi-ayak',
+  ayak: 'ayak-bilegi-ayak',
+  'ayak-parmak-mtp': 'ayak-bilegi-ayak',
+  'ayak-parmak-pip': 'ayak-bilegi-ayak',
+  'ayak-parmak-ip': 'ayak-bilegi-ayak',
+  'halluks-mtp': 'ayak-bilegi-ayak',
+  'halluks-ip': 'ayak-bilegi-ayak',
+}));
+
+const EXEMPLAR_SERI_KEMIK = new Set([
+  'vertebra_c5', 'vertebra_c6', 'vertebra_t1', 'vertebra_t6', 'vertebra_t11', 'vertebra_l3',
+  'costa_1', 'costa_2', 'costa_6',
+  'os_metacarpi_3', 'os_metatarsi_1', 'os_metatarsi_2', 'os_metatarsi_5',
+  'phalanx_proximalis_manus_3', 'phalanx_distalis_manus_3',
+  'phalanx_proximalis_pedis_3', 'phalanx_distalis_pedis_3',
+]);
+
+const ALLOWED_SERI_ISARET = new Set([
+  'tuberculum_caroticum',
+  'tuberculum_musculi_scaleni_anterioris',
+  'sulcus_arteriae_subclaviae',
+  'sulcus_venae_subclaviae',
+  'tuberositas_musculi_serrati_anterioris',
+  'processus_styloideus_ossis_tertii_metacarpi',
+  'tuberositas_ossis_primi_metatarsi',
+  'tuberositas_ossis_quinti_metatarsi',
+]);
 
 /**
  * Diziyi yinelemesiz karıştırır (Fisher–Yates).
@@ -141,26 +217,159 @@ function kartEkleri(kart, dil) {
   if (!kart || kart.dogrulandi !== true) return {};
   const kanca = dil === 'tr' ? kart.kanca?.tr?.trim() : undefined;
   const hamKlinik = (dil === 'en' ? kart.klinik?.en : kart.klinik?.tr)?.trim();
-  let klinik;
-  if (hamKlinik) {
-    const cumleler = hamKlinik.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ').trim();
-    klinik = cumleler.length > 260 ? `${cumleler.slice(0, 257).trimEnd()}…` : cumleler;
-  }
+  const klinik = klinikOzetle(hamKlinik);
+  const sayfaEtiketi = dil === 'en' ? 'p.' : 's.';
   const kaynak = (kart.kaynak ?? [])
-    .map((k) => (k.sayfa ? `${k.eser}, s. ${k.sayfa}` : k.eser))
+    .map((k) => (k.sayfa ? `${k.eser}, ${sayfaEtiketi} ${k.sayfa}` : k.eser))
     .join(' · ') || undefined;
   return { ...(kanca ? { kanca } : {}), ...(klinik ? { klinik } : {}), ...(kaynak ? { kaynak } : {}) };
 }
 
-/** @param {{ eser: string, sayfa?: string } | undefined} k */
-function tekKaynak(k) {
+/** @param {{ eser: string, sayfa?: string } | undefined} k @param {ArayuzDili} dil */
+function tekKaynak(k, dil) {
   if (!k) return undefined;
-  return k.sayfa ? `${k.eser}, s. ${k.sayfa}` : k.eser;
+  const sayfaEtiketi = dil === 'en' ? 'p.' : 's.';
+  return k.sayfa ? `${k.eser}, ${sayfaEtiketi} ${k.sayfa}` : k.eser;
 }
 
 /** @param {string | undefined} aciklama */
 function duyusalSinirMi(aciklama) {
   return Boolean(aciklama && /^propriyoseptif/i.test(aciklama.trim()));
+}
+
+/** @param {{ aciklama?: string } | undefined} s */
+function degiskenSinirMi(s) {
+  return Boolean(s?.aciklama && /değişken|bazen|seyrek|ek dal|bildirilmiştir|bu siniri de sayar|dual|variable|sometimes/i.test(s.aciklama));
+}
+
+/**
+ * Bir sinir kimliğinin gövde–dal hiyerarşisindeki ilişkili tüm kimliklerini döndürür.
+ * @param {string} sinirId
+ * @returns {Set<string>}
+ */
+function iliskiliSinirIdleri(sinirId) {
+  const sonuc = new Set([sinirId]);
+  let cur = sinirId;
+  while (SINIR_UST[cur] && !sonuc.has(SINIR_UST[cur])) {
+    cur = SINIR_UST[cur];
+    sonuc.add(cur);
+  }
+  const kuyruk = [sinirId];
+  while (kuyruk.length) {
+    const u = /** @type {string} */ (kuyruk.pop());
+    for (const alt of SINIR_ALTLARI.get(u) ?? []) {
+      if (!sonuc.has(alt)) {
+        sonuc.add(alt);
+        kuyruk.push(alt);
+      }
+    }
+  }
+  return sonuc;
+}
+
+/** @param {string} eklem */
+function eklemAilesi(eklem) {
+  return EKLEM_AILESI[eklem] ?? eklem;
+}
+
+/** @param {string} metin */
+function tutunmaTabani(metin) {
+  return sade(metin.replace(/\([^)]*\)/g, '').replace(/[,:;].*$/, ''));
+}
+
+/**
+ * Kemik işaretinin adı, ait olduğu kemiğin adını veya ayırt edici kökünü içeriyorsa
+ * "hangi kemik üzerindedir?" kökünü kendi cevabını ele verdiği için eler.
+ * @param {string} isaretMetni
+ * @param {string} kemikAdi
+ * @param {string} kemikId
+ */
+function kendiniEleVerenIsaret(isaretMetni, kemikAdi, kemikId) {
+  const temizIsaret = sade(isaretMetni);
+  const temizKemik = sade(kemikAdi.replace(/\([^)]*\)/g, ''));
+  if (!temizIsaret || !temizKemik) return false;
+  const genel = new Set([
+    'os', 'ossa', 'bone', 'bones', 'vertebra', 'costa', 'rib', 'phalanx',
+    'proximalis', 'proximal', 'distalis', 'distal', 'media', 'middle',
+    'manus', 'hand', 'pedis', 'foot', 'cervicalis', 'cervical', 'thoracica', 'thoracic', 'lumbalis', 'lumbar',
+    'primus', 'first', 'secundus', 'second', 'tertius', 'third', 'quartus', 'fourth', 'quintus', 'fifth',
+    'right', 'left', 'sag', 'sol', 'girdle', 'arch',
+  ]);
+  /** @type {Record<string, string[]>} */
+  const duzensizKokler = {
+    femur: ['femor'],
+    talus: ['talar', 'tali'],
+    ilium: ['iliac', 'ilii'],
+    ischium: ['ischi'],
+    pubis: ['pubic', 'pubis'],
+    os_metatarsi_1: ['primi metatarsi', 'first metatarsal'],
+    os_metatarsi_5: ['quinti metatarsi', 'fifth metatarsal'],
+    os_metacarpi_3: ['tertii metacarpi', 'third metacarpal'],
+    os_coxae: ['coxae', 'hip bone'],
+    os_sacrum: ['sacr'],
+    os_coccygis: ['coccyg'],
+  };
+  for (const r of duzensizKokler[kemikId] ?? []) {
+    if (temizIsaret.includes(r)) return true;
+  }
+  const sozcukler = temizKemik.split(/[\s-]+/).filter((w) => w.length >= 4 && !genel.has(w));
+  for (const w of sozcukler) {
+    const kok = w.slice(0, Math.max(4, w.length - 2));
+    if (temizIsaret.includes(w) || temizIsaret.includes(kok)) return true;
+  }
+  return false;
+}
+
+/**
+ * 2C eklem hareket açıklığı sorularında koşul gerektiren ölçümleri klinik olarak açık sorar.
+ * @param {string} eklemId
+ * @param {string} hareketId
+ * @param {string} eklemAd
+ * @param {string} hareketAd
+ * @param {ArayuzDili} dil
+ */
+function romSoruKoku(eklemId, hareketId, eklemAd, hareketAd, dil) {
+  const anahtar = `${eklemId}:${hareketId}`;
+  if (dil === 'en') {
+    if (anahtar === 'omuz:fleksiyon' || anahtar === 'omuz:abduksiyon') {
+      return `Isolated to the glenohumeral joint (excluding scapulothoracic motion), approximately how many degrees is the range of ${hareketAd}?`;
+    }
+    if (anahtar === 'dirsek:fleksiyon') {
+      return `Measured from full extension at the ${eklemAd}, approximately how many degrees is the total range of ${hareketAd}–extension?`;
+    }
+    if (anahtar === 'on-kol:pronasyon') {
+      return `Between full supination and full pronation at the forearm, approximately how many degrees is the total pronation–supination arc?`;
+    }
+    if (anahtar === 'kalca:dis-rotasyon') {
+      return `With the hip in extension, approximately how many degrees is the range of ${hareketAd} at the ${eklemAd}?`;
+    }
+    if (anahtar === 'diz:fleksiyon') {
+      return `With the hip in extension, approximately how many degrees is the active range of ${hareketAd} at the ${eklemAd}?`;
+    }
+    if (anahtar === 'ayak-bilegi:dorsifleksiyon') {
+      return `With the knee extended (taut calcaneal tendon), approximately how many degrees is the range of ${hareketAd} at the ${eklemAd}?`;
+    }
+    return `In the neutral anatomical frame, approximately how many degrees is the range of ${hareketAd} at the ${eklemAd}?`;
+  }
+  if (anahtar === 'omuz:fleksiyon' || anahtar === 'omuz:abduksiyon') {
+    return `Skapulotorasik katkı hariç yalnızca glenohumeral eklemde ${hareketAd} hareketinin yaklaşık açıklığı kaç derecedir?`;
+  }
+  if (anahtar === 'dirsek:fleksiyon') {
+    return `Tam ekstansiyondan ölçülerek ${eklemAd} düzeyinde toplam ${hareketAd}–ekstansiyon yayı yaklaşık kaç derecedir?`;
+  }
+  if (anahtar === 'on-kol:pronasyon') {
+    return `Tam supinasyondan ölçülerek ön kolda toplam pronasyon–supinasyon yayı yaklaşık kaç derecedir?`;
+  }
+  if (anahtar === 'kalca:dis-rotasyon') {
+    return `Kalça ekstansiyondayken ${eklemAd} düzeyinde ${hareketAd} hareketinin yaklaşık açıklığı kaç derecedir?`;
+  }
+  if (anahtar === 'diz:fleksiyon') {
+    return `Kalça ekstansiyondayken ${eklemAd} düzeyinde aktif ${hareketAd} hareketinin yaklaşık açıklığı kaç derecedir?`;
+  }
+  if (anahtar === 'ayak-bilegi:dorsifleksiyon') {
+    return `Diz düzken (kalkaneal tendon gerginken) ${eklemAd} düzeyinde ${hareketAd} hareketinin yaklaşık açıklığı kaç derecedir?`;
+  }
+  return `Normal anatomik değerlendirmede ${eklemAd} düzeyinde ${hareketAd} hareketinin yaklaşık açıklığı kaç derecedir?`;
 }
 
 /**
@@ -233,19 +442,24 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
     if (!kas) continue;
     const bolge = bolgeGrubu(y.bolge);
     const motorlar = kas.sinir.filter((s) => !duyusalSinirMi(s.aciklama));
+    const tekSabitMotor = new Set(motorlar.map((m) => m.id)).size === 1;
     for (const s of motorlar) {
       if (!sinirTablosu[s.id]) continue;
       if (!motorSinirHavuzu.has(bolge)) motorSinirHavuzu.set(bolge, new Set());
       motorSinirHavuzu.get(bolge).add(s.id);
       tumMotorSinirler.add(s.id);
       if (!sinirKasHaritasi.has(s.id)) sinirKasHaritasi.set(s.id, new Map());
-      if (!/değişken|bazen/i.test(s.aciklama ?? '')) {
+      if (tekSabitMotor && !degiskenSinirMi(s)) {
         const bm = sinirKasHaritasi.get(s.id);
         if (!bm.has(bolge)) bm.set(bolge, []);
         bm.get(bolge).push(y);
       }
     }
-    const kokler = [...new Set(motorlar.map((s) => (s.kok ?? '').trim()).filter((k) => k && !k.startsWith('CN')))];
+    const kokHazir = motorlar.length > 0 && motorlar.every((s) => {
+      const k = (s.kok ?? '').trim();
+      return Boolean(k) && !k.startsWith('CN');
+    });
+    const kokler = kokHazir ? [...new Set(motorlar.map((s) => (s.kok ?? '').trim()))] : [];
     if (kokler.length === 1) {
       if (!kokHavuzu.has(bolge)) kokHavuzu.set(bolge, new Set());
       kokHavuzu.get(bolge).add(kokler[0]);
@@ -257,14 +471,20 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
     const kas = y.kart?.kas;
     if (!kas) continue;
     const bolge = bolgeGrubu(y.bolge);
-    const motorlar = kas.sinir.filter((s) => !duyusalSinirMi(s.aciklama) && Boolean(sinirTablosu[s.id]));
-    const tumSinirIdleri = new Set(kas.sinir.map((s) => s.id));
+    const tumMotorlar = kas.sinir.filter((s) => !duyusalSinirMi(s.aciklama));
+    const tabloTam = tumMotorlar.length > 0 && tumMotorlar.every((s) => Boolean(sinirTablosu[s.id]));
+    const motorlar = tabloTam ? tumMotorlar : [];
+    const tumSinirIdleri = new Set();
+    for (const s of kas.sinir) {
+      for (const rel of iliskiliSinirIdleri(s.id)) tumSinirIdleri.add(rel);
+    }
     const benzersizMotor = [...new Set(motorlar.map((s) => s.id))];
+    const degiskenMotor = motorlar.some((s) => degiskenSinirMi(s));
     const ek = kartEkleri(y.kart, dil);
     const kasAdi = adAl(y, dil);
 
-    // 1A: Tek motor sinirli kas → siniri sor
-    if (benzersizMotor.length === 1) {
+    // 1A: Tek ve sabit motor sinirli kas → siniri sor
+    if (benzersizMotor.length === 1 && !degiskenMotor) {
       const dogruId = benzersizMotor[0];
       const dogruMetin = sinirAdi(dogruId);
       const bolgeAday = karistir([...(motorSinirHavuzu.get(bolge) ?? [])], rastgele);
@@ -294,8 +514,12 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
       }
     }
 
-    // 1C: Tek spinal kök aralığı olan kas → kök düzeyini sor
-    const kokler = [...new Set(motorlar.map((s) => (s.kok ?? '').trim()).filter((k) => k && !k.startsWith('CN')))];
+    // 1C: Tüm motor girişleri geçerli spinal köklü ve tek kök aralığına oturan kas → kök düzeyini sor
+    const kokHazir = motorlar.length > 0 && motorlar.every((s) => {
+      const k = (s.kok ?? '').trim();
+      return Boolean(k) && !k.startsWith('CN');
+    });
+    const kokler = kokHazir ? [...new Set(motorlar.map((s) => (s.kok ?? '').trim()))] : [];
     if (kokler.length === 1) {
       const dogruKok = kokler[0];
       const adayKokler = [
@@ -326,11 +550,12 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
 
   // 1B: Olumsuz sinir sorusu ("Aşağıdaki kaslardan hangisi <Sinir> tarafından uyarılmaz?")
   for (const [sinirId, bolgeHaritasi] of sinirKasHaritasi) {
+    const sinirAilesi = iliskiliSinirIdleri(sinirId);
     for (const [bolge, liste] of bolgeHaritasi) {
       if (liste.length < 4) continue;
       const uyaranlar = karistir(liste, rastgele).slice(0, 4);
       const uyarmayanAday = karistir(
-        kasKayitlari.filter((k) => bolgeGrubu(k.bolge) === bolge && !k.kart?.kas?.sinir.some((s) => s.id === sinirId)),
+        kasKayitlari.filter((k) => bolgeGrubu(k.bolge) === bolge && !k.kart?.kas?.sinir.some((s) => sinirAilesi.has(s.id))),
         rastgele,
       )[0];
       if (!uyarmayanAday) continue;
@@ -381,9 +606,12 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
     for (const g of hareketGruplari.values()) {
       const eklemAd = terimler.eklemler[g.eklem]?.[dilKodu] ?? g.eklem;
       const hareketAd = terimler.hareketler[g.hareket]?.[dilKodu] ?? g.hareket;
+      const aile = eklemAilesi(g.eklem);
       const katilmayanlar = kasKayitlari.filter((k) => {
         if (bolgeGrubu(k.bolge) !== g.bolge) return false;
-        return !k.kart?.kas?.hareket.some((h) => h.eklem === g.eklem && h.hareket === g.hareket);
+        return !k.kart?.kas?.hareket.some(
+          (h) => (h.eklem === g.eklem || eklemAilesi(h.eklem) === aile) && h.hareket === g.hareket,
+        );
       });
       if (katilmayanlar.length < 4) continue;
 
@@ -447,8 +675,14 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
       for (const h of e.hareketler) {
         const hareketAd = terimler.hareketler[h.hareket]?.[dilKodu] ?? h.hareket;
         const dogruMetin = `${h.aci}°`;
+        const haricAcilar = new Set(
+          e.id === 'on-kol' && h.hareket === 'pronasyon' ? [85, 90]
+            : e.id === 'omuz' && (h.hareket === 'fleksiyon' || h.hareket === 'abduksiyon') ? [180]
+              : e.id === 'diz' && h.hareket === 'fleksiyon' ? [135, 150, 165]
+                : e.id === 'ayak-bilegi' && h.hareket === 'dorsifleksiyon' ? [30] : [],
+        );
         const adayAcilar = karistir(
-          ACI_HAVUZU.filter((a) => Math.abs(a - h.aci) >= 15),
+          ACI_HAVUZU.filter((a) => Math.abs(a - h.aci) >= 15 && !haricAcilar.has(a)),
           rastgele,
         ).map((a) => `${a}°`);
         const sik = besSikKur(dogruMetin, adayAcilar, rastgele);
@@ -459,16 +693,14 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
           konu: 'hareket',
           bolge,
           olumsuz: false,
-          kok: dil === 'en'
-            ? `In the neutral anatomical frame, approximately how many degrees is the range of ${hareketAd} at the ${eklemAd}?`
-            : `Normal anatomik değerlendirmede ${eklemAd} düzeyinde ${hareketAd} hareketinin yaklaşık açıklığı kaç derecedir?`,
+          kok: romSoruKoku(e.id, h.hareket, eklemAd, hareketAd, dil),
           vurgu: '',
           ...sik,
           yapiId,
           aciklama: aciklamaNot
             ? `${dogruMetin} — ${aciklamaNot}`
             : (dil === 'en' ? `Approximate range: ${dogruMetin}.` : `Yaklaşık açıklık: ${dogruMetin}.`),
-          kaynak: tekKaynak(h.kaynak),
+          kaynak: tekKaynak(h.kaynak, dil),
         });
       }
     }
@@ -479,23 +711,25 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
   // ---------------------------------------------------------------------------
   /** @param {import('./veri.js').KasYeri} yer */
   const yerMetni = (yer) => {
-    if (dil === 'en') {
-      if (yer.enLatinceYok || !yer.en) return null;
-      return yer.en;
-    }
-    return yer.la;
+    if (dil === 'en') return yer.en?.trim() || null;
+    return yer.la?.trim() || null;
   };
 
-  /** @param {Yapi} y @returns {Set<string>} */
+  /** @param {Yapi} y @returns {{ tam: Set<string>, tabanlar: string[] }} */
   const tumTutunmalar = (y) => {
-    const out = new Set();
+    const tam = new Set();
+    /** @type {string[]} */
+    const tabanlar = [];
     const kas = y.kart?.kas;
-    if (!kas) return out;
+    if (!kas) return { tam, tabanlar };
     for (const item of [...kas.origo, ...kas.insersiyo]) {
       const m = yerMetni(item);
-      if (m) out.add(sade(m));
+      if (!m) continue;
+      tam.add(sade(m));
+      const t = tutunmaTabani(m);
+      if (t) tabanlar.push(t);
     }
-    return out;
+    return { tam, tabanlar };
   };
 
   /** @type {{ origo: Map<SoruBolgesi, string[]>, insersiyo: Map<SoruBolgesi, string[]>, tumOrigo: string[], tumInsersiyo: string[] }} */
@@ -526,7 +760,7 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
     const kas = y.kart?.kas;
     if (!kas) continue;
     const bolge = bolgeGrubu(y.bolge);
-    const haric = tumTutunmalar(y);
+      const haric = tumTutunmalar(y);
     const ek = kartEkleri(y.kart, dil);
     const kasAdi = adAl(y, dil);
 
@@ -539,7 +773,12 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
         ...karistir(yapismaHavuzu[tur].get(bolge) ?? [], rastgele),
         ...karistir(digerListe, rastgele),
       ]
-        .filter((m) => !haric.has(sade(m)))
+        .filter((m) => {
+          if (haric.tam.has(sade(m))) return false;
+          const t = tutunmaTabani(m);
+          if (!t) return true;
+          return !haric.tabanlar.some((ht) => ht === t || (ht.length >= 6 && t.length >= 6 && (t.includes(ht) || ht.includes(t))));
+        })
         .map((m) => basBuyuk(m));
       const sik = besSikKur(dogruYer, adaylar, rastgele);
       if (!sik) continue;
@@ -575,12 +814,13 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
     for (const [kemikId, liste] of isaretDizini.kemikten) {
       const kemik = kimlikten.get(kemikId);
       if (!kemik || (!taslak && !kemik.adYayinda)) continue;
+      if (kemik.tur !== 'kemik' && kemik.tur !== 'kemik-bolumu') continue;
       const bolge = bolgeGrubu(kemik.bolge);
       const secili = liste.filter((i) => !i.degisken && !i.kalip && (taslak || i.denetlendi === true));
       if (!secili.length) continue;
       kemikIsaretleri.set(kemikId, { yapi: kemik, bolge, isaretler: secili });
       for (const i of secili) {
-        const ad = dil === 'en' ? i.ad.en : i.ad.la;
+        const ad = isaretAdi(i, dil).ad;
         const anahtar = sade(ad);
         if (!isaretKemikleri.has(anahtar)) isaretKemikleri.set(anahtar, new Set());
         isaretKemikleri.get(anahtar)?.add(kemikId);
@@ -598,11 +838,14 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
     for (const [kemikId, { yapi, bolge, isaretler }] of kemikIsaretleri) {
       const ek = kartEkleri(yapi.kart, dil);
       const kemikAdi = adAl(yapi, dil);
+      const seriKemik = EXEMPLAR_SERI_KEMIK.has(kemikId);
 
-      // 4A: Yalnız bu kemikte geçen tekil oluşumları topla, kemik başına en fazla 2 soru ekle
+      // 4A: Yalnız bu kemikte geçen, kendini ele vermeyen tekil oluşumları topla, kemik başına en fazla 2 soru ekle
       const tekiller = karistir(
         isaretler.filter((i) => {
-          const ad = dil === 'en' ? i.ad.en : i.ad.la;
+          if (seriKemik && !ALLOWED_SERI_ISARET.has(i.id)) return false;
+          const ad = isaretAdi(i, dil).ad;
+          if (kendiniEleVerenIsaret(ad, kemikAdi, kemikId)) return false;
           return isaretKemikleri.get(sade(ad))?.size === 1;
         }),
         rastgele,
@@ -616,7 +859,7 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
         if (tekilSayisi >= 2) break;
         const sik = besSikKur(kemikAdi, digerKemikler.map((k) => adAl(k, dil)), rastgele);
         if (!sik) continue;
-        const isaretMetni = dil === 'en' ? i.ad.en : i.ad.la;
+        const isaretMetni = isaretAdi(i, dil).ad;
         sorular.push({
           id: `isaret-kemik:${kemikId}:${i.id}`,
           konu: 'isaret',
@@ -637,17 +880,19 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
       }
 
       // 4B: Olumsuz ("Aşağıdaki anatomik oluşumlardan hangisi <Kemik> üzerinde yer almaz?")
-      if (isaretler.length >= 4) {
-        const kendiAdSet = new Set(isaretler.map((i) => sade(dil === 'en' ? i.ad.en : i.ad.la)));
+      if (!seriKemik && isaretler.length >= 4) {
+        const kendiAdSet = new Set(isaretler.map((i) => sade(isaretAdi(i, dil).ad)));
         const komsuIsaret = karistir(
           [...kemikIsaretleri.values()]
             .filter((v) => v.yapi.id !== kemikId && v.bolge === bolge)
-            .flatMap((v) => v.isaretler.map((i) => ({ kemik: v.yapi, i }))),
+            .flatMap((v) => v.isaretler
+              .filter((i) => !EXEMPLAR_SERI_KEMIK.has(v.yapi.id) || ALLOWED_SERI_ISARET.has(i.id))
+              .map((i) => ({ kemik: v.yapi, i }))),
           rastgele,
-        ).find(({ i }) => !kendiAdSet.has(sade(dil === 'en' ? i.ad.en : i.ad.la)));
+        ).find(({ i }) => !kendiAdSet.has(sade(isaretAdi(i, dil).ad)));
         if (komsuIsaret) {
-          const dogruIsaret = dil === 'en' ? komsuIsaret.i.ad.en : komsuIsaret.i.ad.la;
-          const kendiDort = karistir(isaretler, rastgele).slice(0, 4).map((i) => (dil === 'en' ? i.ad.en : i.ad.la));
+          const dogruIsaret = isaretAdi(komsuIsaret.i, dil).ad;
+          const kendiDort = karistir(isaretler, rastgele).slice(0, 4).map((i) => isaretAdi(i, dil).ad);
           const sik = besSikKur(dogruIsaret, kendiDort, rastgele);
           if (sik) {
             sorular.push({
@@ -664,7 +909,7 @@ export function sinavHavuzuKur({ yapilar, tablolar, isaretDizini, hareketDosyasi
               aciklama: dil === 'en'
                 ? `${dogruIsaret} is located on ${aciklamaAdi(komsuIsaret.kemik, dil)}; the other four landmarks belong to ${aciklamaAdi(yapi, dil)}.`
                 : `${dogruIsaret}, ${aciklamaAdi(komsuIsaret.kemik, dil)} üzerindedir; öbür dört oluşum ${aciklamaAdi(yapi, dil)} kemik işaretleridir.`,
-              ...ek,
+              ...kartEkleri(komsuIsaret.kemik.kart, dil),
             });
           }
         }
@@ -701,6 +946,7 @@ export function sinavBaslat(
   /** @type {SinavSorusu[]} */
   const secilen = [];
   const gorulenId = new Set();
+  const gorulenYapi = new Set();
 
   if (konu === 'karma') {
     const konuGruplari = /** @type {SoruKonusu[]} */ (['sinir', 'hareket', 'yapisma', 'isaret'])
@@ -709,12 +955,27 @@ export function sinavBaslat(
     while (secilen.length < sayi && konuGruplari.some((g) => g.length > 0)) {
       const g = konuGruplari[turSayaci % konuGruplari.length];
       turSayaci++;
-      const s = g.shift();
-      if (!s || gorulenId.has(s.id)) continue;
+      const idx = g.findIndex((x) => !gorulenId.has(x.id) && !gorulenYapi.has(x.yapiId));
+      if (idx < 0) {
+        g.length = 0;
+        continue;
+      }
+      const [s] = g.splice(idx, 1);
       gorulenId.add(s.id);
+      gorulenYapi.add(s.yapiId);
       secilen.push(s);
     }
   } else {
+    for (const s of adaylar) {
+      if (secilen.length >= sayi) break;
+      if (gorulenId.has(s.id) || gorulenYapi.has(s.yapiId)) continue;
+      gorulenId.add(s.id);
+      gorulenYapi.add(s.yapiId);
+      secilen.push(s);
+    }
+  }
+
+  if (secilen.length < sayi) {
     for (const s of adaylar) {
       if (secilen.length >= sayi) break;
       if (gorulenId.has(s.id)) continue;
@@ -723,7 +984,21 @@ export function sinavBaslat(
     }
   }
 
-  const karisik = karistir(secilen, rastgele);
+  const sirali = karistir(secilen, rastgele);
+  for (let i = 1; i < sirali.length; i++) {
+    if (sirali[i].yapiId === sirali[i - 1].yapiId) {
+      const altIdx = sirali.findIndex((s, j) => j > i && s.yapiId !== sirali[i - 1].yapiId);
+      if (altIdx > i) [sirali[i], sirali[altIdx]] = [sirali[altIdx], sirali[i]];
+    }
+  }
+  const karisik = sirali.map((s) => {
+    const indeksler = karistir(s.secenekler.map((_, i) => i), rastgele);
+    return {
+      ...s,
+      secenekler: indeksler.map((i) => s.secenekler[i]),
+      dogruIndeks: indeksler.indexOf(s.dogruIndeks),
+    };
+  });
   return {
     surum: 1,
     bicim,

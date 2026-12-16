@@ -22,7 +22,7 @@ import {
   sinavSec,
   tohumlu,
 } from '../site/js/sinav.js';
-import { dizinKur, kartlariBagla, yapilariBirlestir } from '../site/js/veri.js';
+import { dizinKur, kartlariBagla, klinikOzetle, yapilariBirlestir } from '../site/js/veri.js';
 
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const oku = (/** @type {string} */ goreli) => JSON.parse(readFileSync(path.join(kok, goreli), 'utf8'));
@@ -187,4 +187,52 @@ test('sinavBaslat, sinavSec ve sinavOzeti: çalışma ve deneme kiplerinin durum
   assert.equal(dOzet.bos, 8);
   assert.equal(dOzet.net, 0.75);
   assert.equal(dOzet.puan, 10);
+});
+
+test('sinavHavuzuKur ve sinavBaslat: hiyerarşi, seri kemik, kendini ele veren kök ve yinelemesiz yapiId güvenceleri', () => {
+  const trHavuz = sinavHavuzuKur({
+    yapilar: dizin.gorunur,
+    tablolar,
+    isaretDizini: idz,
+    hareketDosyasi,
+    dil: 'tr',
+    rastgele: tohumlu(55),
+  });
+  const enHavuz = sinavHavuzuKur({
+    yapilar: dizin.gorunur,
+    tablolar,
+    isaretDizini: idz,
+    hareketDosyasi,
+    dil: 'en',
+    rastgele: tohumlu(55),
+  });
+
+  // 1C kök soruları kraniyal sinir veya eksik kök içeren kasları sormaz
+  assert.equal(trHavuz.some((s) => s.id === 'sinir-kok:musculus_trapezius'), false);
+
+  // 4A/4B kemik dışı türler, seri omur/kaburga/falanks genel oluşumları ve kendini ele veren kökler elenir
+  const yasakKemik = new Set(['dens_molaris_primus_inferior', 'cartilago_arytenoidea', 'vertebra_l3', 'costa_6']);
+  for (const s of [...trHavuz, ...enHavuz].filter((x) => x.konu === 'isaret')) {
+    assert.equal(yasakKemik.has(s.yapiId), false, `${s.id}: seri/kemik-dışı kayıt (${s.yapiId}) sorulmamalı`);
+    if (s.id.startsWith('isaret-kemik:')) {
+      assert.equal(/caput femoris|femoral head/i.test(s.kok), false, `${s.id}: kendini ele veren kök elenmeli`);
+    }
+  }
+
+  // İngilizce sayfa etiketi "p.", Türkçe "s." kullanılır
+  assert.equal(enHavuz.some((s) => s.kaynak?.includes(', s. ')), false);
+
+  // Aynı sınav turunda aynı yapiId birden çok kez sorulmaz
+  const tur = sinavBaslat(trHavuz, { bicim: 'deneme', sayi: 20, rastgele: tohumlu(77) });
+  const yapilar = tur.sorular.map((s) => s.yapiId);
+  assert.equal(new Set(yapilar).size, yapilar.length, 'bir turda aynı yapı birden çok sorulmamalı');
+
+  // Kısaltma noktaları (M., N., A.) cümle ortasında bölünmez
+  const ozet = klinikOzetle('M. biceps brachii ve N. musculocutaneus etkilenir. İkinci cümle budur. Üçüncü cümle alınmaz.');
+  assert.equal(ozet, 'M. biceps brachii ve N. musculocutaneus etkilenir. İkinci cümle budur.');
+
+  // N. interosseus antebrachii posterior ile N. radialis r. profundus aynı hiyerarşidedir (çeldirici olarak eşleşmez)
+  const radSorular = trHavuz.filter((s) => s.id === 'sinir-motor:extensor_indicis');
+  assert.equal(radSorular.length, 1);
+  assert.equal(radSorular[0].secenekler.some((x) => /radialis.*profund/i.test(x)), false);
 });

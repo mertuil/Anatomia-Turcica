@@ -98,13 +98,24 @@ export class SinavEkrani {
     /** @type {SinavTuru | null} */
     this.tur = null;
     this.yanlisFiltre = false;
+    this.etkin = false;
+    /** @type {ArayuzDili | null} */
+    this.havuzDili = null;
     this.dinleyiciBagli = false;
     this.tusDinleyici = (/** @type {KeyboardEvent} */ e) => this.tus(e);
   }
 
-  ac() {
-    this.tur = null;
-    this.yanlisFiltre = false;
+  /** @param {{ koru?: boolean }} [secenek] */
+  ac({ koru = false } = {}) {
+    this.etkin = true;
+    if (this.havuzDili && this.havuzDili !== this.g.arayuzDili) {
+      this.havuz = null;
+      this.tur = null;
+    }
+    if (!koru) {
+      this.tur = null;
+      this.yanlisFiltre = false;
+    }
     this.hata = false;
     this.g.vurgula(null);
     if (!this.havuz && !this.yukleniyor) {
@@ -113,24 +124,38 @@ export class SinavEkrani {
       this.g.veriAl().then(
         (v) => {
           this.havuz = sinavHavuzuKur({ ...v, dil: this.g.arayuzDili });
+          this.havuzDili = this.g.arayuzDili;
           this.yukleniyor = false;
           this.hata = false;
+          if (!this.etkin) return;
           this.ciz();
         },
         () => {
           this.yukleniyor = false;
           this.hata = true;
+          if (!this.etkin) return;
           this.ciz();
         },
       );
       return;
     }
+    if (koru && this.tur) {
+      if (!this.tur.bitti) this.tusBagla();
+      this.ciz(false);
+      return;
+    }
     this.ciz();
   }
 
-  birak() {
-    this.tusKaldir();
+  sifirla() {
     this.tur = null;
+    this.yanlisFiltre = false;
+    this.birak();
+  }
+
+  birak() {
+    this.etkin = false;
+    this.tusKaldir();
     this.g.vurgula(null);
   }
 
@@ -148,9 +173,10 @@ export class SinavEkrani {
 
   /** @param {KeyboardEvent} e */
   tus(e) {
-    if (!this.tur || this.tur.bitti) return;
+    if (!this.etkin || !this.tur || this.tur.bitti) return;
+    if (document.querySelector('#digerMenu[open], dialog[open]')) return;
     const aktif = document.activeElement;
-    if (aktif && (aktif.tagName === 'INPUT' || aktif.tagName === 'TEXTAREA' || aktif.tagName === 'SELECT')) return;
+    if (aktif && aktif.closest('input, textarea, select, [contenteditable], #digerMenu')) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toUpperCase();
     const harfIdx = SINAV_HARFLERI.indexOf(k);
@@ -161,7 +187,8 @@ export class SinavEkrani {
       this.sec(secIdx);
       return;
     }
-    if (e.key === 'ArrowRight' || (e.key === 'Enter' && this.tur.bicim === 'calisma' && this.tur.secimler[this.tur.sira] !== null)) {
+    const dugmeVeyaBag = aktif && (aktif.tagName === 'BUTTON' || aktif.tagName === 'A' || aktif.tagName === 'SUMMARY');
+    if (e.key === 'ArrowRight' || (e.key === 'Enter' && !dugmeVeyaBag && this.tur.bicim === 'calisma' && this.tur.secimler[this.tur.sira] !== null)) {
       e.preventDefault();
       this.ileri();
       return;
@@ -176,12 +203,13 @@ export class SinavEkrani {
     if (!this.havuz) return;
     const aday = sinavAdaylari(this.havuz, this.bolge, this.konu);
     if (!aday.length) return;
+    const sayi = aday.length < this.sayi ? (SINAV_SAYILARI.find((n) => n <= aday.length) ?? SINAV_SAYILARI[0]) : this.sayi;
     this.yanlisFiltre = false;
     this.tur = sinavBaslat(this.havuz, {
       bolge: this.bolge,
       konu: this.konu,
       bicim: this.bicim,
-      sayi: this.sayi,
+      sayi,
       dil: this.g.arayuzDili,
     });
     this.tusBagla();
@@ -199,7 +227,7 @@ export class SinavEkrani {
       this.g.puanIsle([{ yapiId: soru.yapiId, dogru: Boolean(sonuc.dogru), puan: sonuc.dogru ? SINAV_DOGRU_PUANI : 0 }]);
       this.g.vurgula(soru.yapiId);
     }
-    this.ciz();
+    this.ciz(false);
   }
 
   /** @param {number} sira */
@@ -233,21 +261,31 @@ export class SinavEkrani {
     if (!this.tur) return;
     this.tusKaldir();
     if (this.tur.bicim === 'deneme') {
-      const kayitlar = this.tur.sorular.map((s, i) => {
+      const kayitlar = this.tur.sorular.flatMap((s, i) => {
         const secim = this.tur?.secimler[i];
-        const dogru = secim !== null && secim === s.dogruIndeks;
-        return { yapiId: s.yapiId, dogru, puan: dogru ? SINAV_DOGRU_PUANI : 0 };
+        if (secim === null || secim === undefined) return [];
+        const dogru = secim === s.dogruIndeks;
+        return [{ yapiId: s.yapiId, dogru, puan: dogru ? SINAV_DOGRU_PUANI : 0 }];
       });
-      this.g.puanIsle(kayitlar);
+      if (kayitlar.length) this.g.puanIsle(kayitlar);
     }
     this.g.vurgula(null);
     this.ciz();
   }
 
-  ciz() {
+  /** @param {boolean} [basaSar] */
+  ciz(basaSar = true) {
     this.g.kap.classList.add('quizYolPaneli');
+    const korunanKaydirma = basaSar ? 0 : this.g.kap.scrollTop;
     if (this.yukleniyor) {
-      doldur(this.g.kap, el('div', { sinif: 'quiz' }, el('p', { sinif: 'quizEtiket' }, this.g.t('sinav.baslik')), el('p', { role: 'status' }, this.g.t('quiz.hazirlaniyor'))));
+      doldur(
+        this.g.kap,
+        el('div', { sinif: 'quiz' },
+          el('p', { sinif: 'quizEtiket' }, this.g.t('sinav.baslik')),
+          el('p', { role: 'status' }, this.g.t('quiz.hazirlaniyor')),
+          el('div', { sinif: 'quizEylem' },
+            el('button', { type: 'button', sinif: 'dugme', onclick: () => { this.sifirla(); this.g.cik(); } }, this.g.t('quiz.anaSayfa')))),
+      );
       this.g.degisti();
       return;
     }
@@ -268,7 +306,14 @@ export class SinavEkrani {
     } else {
       this.soruCiz();
     }
-    this.g.kap.scrollTop = 0;
+    this.g.kap.scrollTop = korunanKaydirma;
+    if (basaSar) {
+      const baslik = /** @type {HTMLElement | null} */ (this.g.kap.querySelector('h2.sinavBaslik, h2.sinavKok, h2.quizPuan'));
+      if (baslik) {
+        baslik.tabIndex = -1;
+        baslik.focus({ preventScroll: true });
+      }
+    }
     this.g.degisti();
   }
 
@@ -276,6 +321,9 @@ export class SinavEkrani {
     const { t } = this.g;
     const havuz = this.havuz ?? /** @type {SinavSorusu[]} */ ([]);
     const uygun = sinavAdaylari(havuz, this.bolge, this.konu).length;
+    if (uygun > 0 && uygun < this.sayi) {
+      this.sayi = SINAV_SAYILARI.find((n) => n <= uygun) ?? SINAV_SAYILARI[0];
+    }
     const hapGrubu = (/** @type {string} */ baslik, /** @type {HTMLElement[]} */ dugmeler) =>
       el('div', { sinif: 'sinavGrup' }, el('p', { sinif: 'sinavGrupBaslik' }, baslik), el('div', { sinif: 'sinavHaplar', role: 'group', 'aria-label': baslik }, ...dugmeler));
 
@@ -283,29 +331,34 @@ export class SinavEkrani {
       type: 'button',
       sinif: `sinavHap${this.bolge === b ? ' secili' : ''}`,
       'aria-pressed': String(this.bolge === b),
-      onclick: () => { this.bolge = b; this.ciz(); },
+      onclick: () => { this.bolge = b; this.ciz(false); },
     }, t(`sinav.bolge.${b}`)));
 
     const konuDugmeleri = SINAV_KONULARI.map((k) => el('button', {
       type: 'button',
       sinif: `sinavHap${this.konu === k ? ' secili' : ''}`,
       'aria-pressed': String(this.konu === k),
-      onclick: () => { this.konu = k; this.ciz(); },
+      onclick: () => { this.konu = k; this.ciz(false); },
     }, t(`sinav.konu.${k}`)));
 
     const bicimDugmeleri = SINAV_BICIMLERI.map((bi) => el('button', {
       type: 'button',
       sinif: `sinavHap${this.bicim === bi ? ' secili' : ''}`,
       'aria-pressed': String(this.bicim === bi),
-      onclick: () => { this.bicim = bi; this.ciz(); },
+      onclick: () => { this.bicim = bi; this.ciz(false); },
     }, t(`sinav.bicim.${bi}`)));
 
-    const sayiDugmeleri = SINAV_SAYILARI.map((n) => el('button', {
-      type: 'button',
-      sinif: `sinavHap${this.sayi === n ? ' secili' : ''}`,
-      'aria-pressed': String(this.sayi === n),
-      onclick: () => { this.sayi = n; this.ciz(); },
-    }, String(n)));
+    const sayiDugmeleri = SINAV_SAYILARI.map((n) => {
+      const devreDisi = uygun < n;
+      return el('button', {
+        type: 'button',
+        sinif: `sinavHap${!devreDisi && this.sayi === n ? ' secili' : ''}`,
+        disabled: devreDisi,
+        'aria-disabled': String(devreDisi),
+        'aria-pressed': String(!devreDisi && this.sayi === n),
+        onclick: () => { this.sayi = n; this.ciz(false); },
+      }, String(n));
+    });
 
     const govde = el('div', { sinif: 'quiz sinavKurulum' },
       el('p', { sinif: 'quizEtiket' }, t('sinav.baslik')),
@@ -319,7 +372,7 @@ export class SinavEkrani {
       el('p', { sinif: 'kucuk' }, t('sinav.havuzSayisi', { n: uygun })),
       el('div', { sinif: 'quizEylem' },
         el('button', { type: 'button', sinif: 'dugme birincil', disabled: uygun === 0, onclick: () => this.baslat() }, t('sinav.basla')),
-        el('button', { type: 'button', sinif: 'dugme', onclick: () => this.g.cik() }, t('quiz.anaSayfa'))));
+        el('button', { type: 'button', sinif: 'dugme', onclick: () => { this.sifirla(); this.g.cik(); } }, t('quiz.anaSayfa'))));
 
     doldur(this.g.kap, govde);
   }
@@ -387,7 +440,7 @@ export class SinavEkrani {
       eylem.append(el('button', { type: 'button', sinif: 'dugme birincil', onclick: () => this.ileri() },
         tur.sira + 1 >= tur.sorular.length ? t('quiz.sonucuGor') : t('quiz.sonraki')));
     }
-    eylem.append(el('button', { type: 'button', sinif: 'dugme', onclick: () => { this.birak(); this.g.cik(); } }, t('quiz.anaSayfa')));
+    eylem.append(el('button', { type: 'button', sinif: 'dugme', onclick: () => { this.sifirla(); this.g.cik(); } }, t('quiz.anaSayfa')));
 
     const govde = el('div', { sinif: 'quiz sinavEkrani' },
       el('div', { sinif: 'quizUst' },
@@ -421,9 +474,9 @@ export class SinavEkrani {
       .map((s, i) => ({ s, i, secim: tur.secimler[i] }))
       .filter(({ s, secim }) => !this.yanlisFiltre || secim === null || secim !== s.dogruIndeks);
 
-    const filtreDugmeleri = el('div', { sinif: 'sinavHaplar' },
-      el('button', { type: 'button', sinif: `sinavHap${!this.yanlisFiltre ? ' secili' : ''}`, onclick: () => { this.yanlisFiltre = false; this.ciz(); } }, t('sinav.cozumTumu')),
-      el('button', { type: 'button', sinif: `sinavHap${this.yanlisFiltre ? ' secili' : ''}`, onclick: () => { this.yanlisFiltre = true; this.ciz(); } }, t('sinav.cozumYanlis')));
+    const filtreDugmeleri = el('div', { sinif: 'sinavHaplar', role: 'group', 'aria-label': t('sinav.cozumler') },
+      el('button', { type: 'button', sinif: `sinavHap${!this.yanlisFiltre ? ' secili' : ''}`, 'aria-pressed': String(!this.yanlisFiltre), onclick: () => { this.yanlisFiltre = false; this.ciz(false); } }, t('sinav.cozumTumu')),
+      el('button', { type: 'button', sinif: `sinavHap${this.yanlisFiltre ? ' secili' : ''}`, 'aria-pressed': String(this.yanlisFiltre), onclick: () => { this.yanlisFiltre = true; this.ciz(false); } }, t('sinav.cozumYanlis')));
 
     const cozumListesi = el('ul', { sinif: 'sinavCozumListesi' },
       ...listelenecek.map(({ s, i, secim }) => {
@@ -453,7 +506,7 @@ export class SinavEkrani {
       cozumListesi,
       el('div', { sinif: 'quizEylem' },
         el('button', { type: 'button', sinif: 'dugme birincil', onclick: () => this.ac() }, t('sinav.yeniSinav')),
-        el('button', { type: 'button', sinif: 'dugme', onclick: () => { this.birak(); this.g.cik(); } }, t('quiz.anaSayfa'))));
+        el('button', { type: 'button', sinif: 'dugme', onclick: () => { this.sifirla(); this.g.cik(); } }, t('quiz.anaSayfa'))));
 
     doldur(this.g.kap, govde);
   }

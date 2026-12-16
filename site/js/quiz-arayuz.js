@@ -156,7 +156,12 @@ export class QuizArayuz {
     this.g.gorunum.isaretle(new Map(), false);
     this.ilerleme = ilerlemeOku(depoOku(DEPO_ILERLEME, null));
     this.oyun = oyunOku(depoOku(DEPO_OYUN, null));
-    this.anaSayfa();
+    if (this.sinav?.tur) {
+      this.ekran = 'sinav';
+      this.sinav.ac({ koru: true });
+    } else {
+      this.anaSayfa();
+    }
     if (!this.yol) {
       this.g.yolYukle().then(
         (yol) => {
@@ -767,7 +772,7 @@ export class QuizArayuz {
           const aglar = y ? this.g.kapsanan(y) : [];
           this.g.gorunum.isaretle(new Map(aglar.map((ag) => [ag, /** @type {const} */ ('secili')])), false);
         },
-        kartAdresi: (yapiId) => (this.g.kartAdresi ? this.g.kartAdresi(yapiId) : `#/yapi=${encodeURIComponent(yapiId)}`),
+        kartAdresi: (yapiId) => (this.g.kartAdresi ? this.g.kartAdresi(yapiId) : `#/yapi/${encodeURIComponent(yapiId)}`),
         cik: () => this.anaSayfa(),
         degisti: () => this.g.degisti(),
       });

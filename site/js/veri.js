@@ -630,6 +630,42 @@ export function kartlariBagla(yapilar, dosya, taslak) {
   return { kasTerimleri: dosya.kasTerimleri, sinirler: dosya.sinirler };
 }
 
+const KISALTMA_SONU = /\b(?:M|Mm|N|Nn|A|Aa|V|Vv|R|Rr|Lig|Ligg|Art|Artt|Proc|For|Gl|Gll|Gangl|Fasc|Tr|Sulc|Can|Inc|Tub|vb|ör|bkz|yakl|ort|s|p|fig|no|[A-ZÇĞİÖŞÜ]|\d+)\.$/i;
+
+/**
+ * Klinik önemi kısaltma noktalarını bölmeden en fazla iki cümle ve azami karakter sınırında özetler.
+ * @param {string | undefined} metin
+ * @param {number} [azami]
+ * @returns {string | undefined}
+ */
+export function klinikOzetle(metin, azami = 260) {
+  const temiz = metin?.trim();
+  if (!temiz) return undefined;
+  const cumleler = [];
+  let bas = 0;
+  for (let i = 0; i < temiz.length; i++) {
+    const ch = temiz[i];
+    if ((ch === '.' || ch === '!' || ch === '?') && (i + 1 === temiz.length || /\s/.test(temiz[i + 1]))) {
+      const parca = temiz.slice(bas, i + 1);
+      if (ch === '.' && KISALTMA_SONU.test(parca)) continue;
+      cumleler.push(parca.trim());
+      while (i + 1 < temiz.length && /\s/.test(temiz[i + 1])) i++;
+      bas = i + 1;
+      if (cumleler.length === 2) break;
+    }
+  }
+  if (cumleler.length < 2 && bas < temiz.length) {
+    const kalan = temiz.slice(bas).trim();
+    if (kalan) cumleler.push(kalan);
+  }
+  const ozet = cumleler.join(' ').trim();
+  if (ozet.length <= azami) return ozet;
+  const sinir = azami - 3;
+  const bosluk = ozet.lastIndexOf(' ', sinir);
+  const kesim = bosluk > Math.floor(sinir / 2) ? bosluk : sinir;
+  return `${ozet.slice(0, kesim).trimEnd()}…`;
+}
+
 /**
  * Görüntüleme hacmini (gzip) ilerleme bildirerek indirir ve açar (tarayıcının DecompressionStream'i;
  * goruntu-arayuz.js). Adres ayarlardaki görüntü tabanından gelir.
