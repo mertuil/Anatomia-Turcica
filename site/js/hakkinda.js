@@ -2,6 +2,7 @@
 // "Hakkında" sayfası (belgeler/KARARLAR.md, 307 ve 314): platformun ne olduğu, ekranlar,
 // terimlerin nasıl denetlendiği, hesap ve saklama, ana ekrana ekleme. Metinler taslaktır;
 // yayından önce sahibine okutulur.
+import { AYAR } from './ayar.js';
 import { el } from './dom.js';
 
 /** @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri */
@@ -31,7 +32,13 @@ const METIN = {
       'Bilgisayar: Chrome ya da Edge\'in adres çubuğundaki yükle simgesine tıklayın.',
     ],
     yazarBaslik: 'Yazar',
-    yazar: 'Doç. Dr. Mert Ocak\'ın kişisel çalışmasıdır.',
+    yazarAd: 'Doç. Dr. Mert Ocak',
+    yazarKurum: 'Ankara Üniversitesi · Diş Hekimliği Fakültesi · Temel Tıp Bilimleri Bölümü (Anatomi)',
+    yazarOzgecmis: [
+      'Ankara Üniversitesi Veteriner Fakültesi mezuniyetinin ardından Hacettepe Üniversitesi\'nde anatomi doktorasını tamamladı; tezinde temporomandibular eklemin anatomik ölçümlerini konik ışınlı bilgisayarlı tomografi ile değerlendirdi. TÜBİTAK 2219 bursuyla Case Western Reserve University\'de doktora sonrası araştırmacı olarak çalıştı.',
+      'Araştırmaları kemik ve diş dokularının mikro-BT ile üç boyutlu mikromimarisi, klinik anatomi ve adli bilimler üzerinde yoğunlaşır. Anatomia Turcica, yazarın tıp, diş hekimliği ve sağlık bilimleri öğrencileri için geliştirdiği bağımsız ve ücretsiz bir eğitim çalışmasıdır.',
+    ],
+    yazarBag: 'mertocak.com · Yayınlar, özgeçmiş ve diğer araçlar',
     son: ['Modellerin, verilerin ve kodun lisansları ', ' sayfasındadır. Yanlış bir ad ya da bilgi görürseniz {menu} menüsündeki "{hata}" ile yazabilirsiniz.'],
   },
   en: {
@@ -58,7 +65,13 @@ const METIN = {
       'Computer: click the install icon in the address bar of Chrome or Edge.',
     ],
     yazarBaslik: 'Author',
-    yazar: 'A personal project of Assoc. Prof. Dr. Mert Ocak.',
+    yazarAd: 'Assoc. Prof. Dr. Mert Ocak',
+    yazarKurum: 'Ankara University · Faculty of Dentistry · Department of Basic Medical Sciences (Anatomy)',
+    yazarOzgecmis: [
+      'After graduating from Ankara University\'s Faculty of Veterinary Medicine, he completed his PhD in anatomy at Hacettepe University with a thesis on cone-beam CT measurements of the temporomandibular joint, and carried out postdoctoral research at Case Western Reserve University as a TÜBİTAK 2219 fellow.',
+      'His research focuses on the three-dimensional microarchitecture of bone and dental tissues measured with micro-CT, clinical anatomy and forensic sciences. Anatomia Turcica is an independent, free educational project developed for medical, dental and health-sciences students.',
+    ],
+    yazarBag: 'mertocak.com · Publications, CV and other tools',
     son: ['The licences of the models, data and code are on the ', ' page. If you see a wrong name or fact, you can write to us with "{hata}" in the {menu} menu.'],
   },
 };
@@ -96,7 +109,17 @@ export function hakkindaSayfasi(dil, t, k) {
             ? el('button', { type: 'button', sinif: 'dugme birincil', onclick: () => k.kur() }, m.kurDugme)
             : el('ul', {}, ...m.kurYollar.map((x) => el('li', {}, x))))),
     el('h2', {}, m.yazarBaslik),
-    el('p', {}, m.yazar),
+    el('div', { sinif: 'hakkindaYazar' },
+      el('p', { sinif: 'hakkindaYazarBas' },
+        el('strong', { sinif: 'hakkindaYazarAd' }, m.yazarAd),
+        el('span', { sinif: 'hakkindaYazarKurum' }, m.yazarKurum),
+      ),
+      ...m.yazarOzgecmis.map((p) => el('p', {}, p)),
+      AYAR.yazarAdresi
+        ? el('p', { sinif: 'hakkindaYazarBag' },
+          el('a', { href: AYAR.yazarAdresi, target: '_blank', rel: 'noopener noreferrer', sinif: 'dugme' }, `${m.yazarBag} ↗`))
+        : null,
+    ),
     el('p', { sinif: 'soluk' }, m.son[0], el('a', { href: '#/kaynaklar' }, t('kaynak.baslik')),
       m.son[1].replace('{menu}', t('gezinme.diger')).replace('{hata}', t('hata.bildir'))),
   );

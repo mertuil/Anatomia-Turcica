@@ -108,6 +108,8 @@ export const AYAR = Object.freeze({
    * bağlantı gösterilmez.
    */
   hataBildirimAdresi: 'mailto:mocak@ankara.edu.tr',
+  /** Hakkında sayfasındaki yazar bağlantısı (KARARLAR.md, 517). */
+  yazarAdresi: 'https://mertocak.com/',
 });
 
 /**

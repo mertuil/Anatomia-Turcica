@@ -1781,6 +1781,13 @@ a.yuvarlak { display: inline-grid; place-items: center; color: inherit; text-dec
 .hakkindaKur img { flex: none; border-radius: 12px; }
 .hakkindaKur p { margin: 0 0 8px; }
 .hakkindaKur ul { margin: 0; }
+.hakkindaYazar { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--cizgi); border-radius: 14px; background: var(--zemin-2); }
+.hakkindaYazar p { margin: 0; }
+.hakkindaYazarBas { display: flex; flex-direction: column; gap: 3px; }
+.hakkindaYazarAd { font-size: 16px; color: var(--metin); }
+.hakkindaYazarKurum { font-size: 13px; color: var(--vurgu-acik); font-weight: 500; }
+.hakkindaYazarBag { padding-top: 4px; }
+.hakkindaYazarBag .dugme { display: inline-flex; max-width: 100%; white-space: normal; text-align: left; }
 /* Telefonda üst çubukta bilgi düğmesine yer yok: "Hakkında" Diğer menüsüne geçer. */
 .hakkindaSatiri { display: none; }
 @media (max-width: 479px) {

@@ -134,6 +134,7 @@ test('kendi dosyalarımızdaki tam adresler yalnız tıklanınca açılan bağla
     'https://github.com/Z-Anatomy/Models-of-human-anatomy',
     'https://github.com/mertuil/Anatomia-Turcica',
     'https://github.com/mertuil/Anatomia-Turcica/issues/new',
+    'https://mertocak.com/',
   ]);
   for (const dosya of kendi) {
     // Veri dosyaları (veri/ ve görüntüleme setlerinin kayıtları) kaynak adresini bağlantı olarak taşır
