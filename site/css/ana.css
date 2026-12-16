@@ -1077,7 +1077,7 @@ ul { padding: 0; list-style: none; }
 /* ---------- Kaynaklar sayfası ---------- */
 
 /* Sayfa ekranları üst çubuğun altından başlar. */
-.sayfa { position: absolute; inset: var(--ust-h) 0 0; z-index: 20; overflow: auto; background: var(--zemin); }
+.sayfa { position: absolute; inset: var(--ust-h) 0 0; z-index: 20; overflow-y: auto; overflow-x: clip; background: var(--zemin); }
 .sayfaIc { max-width: 720px; margin: 0 auto; padding: 22px max(18px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); display: grid; gap: 12px; }
 /* Başlık öbür ekranlardaki gibi kalın ve düz yazı tipiyle (313). */
 .sayfaIc h1 { font-family: var(--yazi); font-weight: 700; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.01em; }
@@ -1132,20 +1132,21 @@ ul { padding: 0; list-style: none; }
 .sekme { min-height: 34px; padding: 0 16px; background: var(--zemin-3); color: var(--metin-2); }
 .sekme.secili { background: var(--vurgu); color: var(--vurgu-ustu); font-weight: 600; }
 .goruntuIc {
-  --sahne-boy: clamp(320px, calc(100dvh - 330px), 880px);
+  --sahne-boy: clamp(260px, calc(100dvh - 365px), 880px);
   max-width: 1480px; margin: 0 auto;
   padding: 14px max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr);
 }
 .goruntuUst { display: flex; justify-content: center; }
 .goruntuTurler, .goruntuHap {
-  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
-  background: var(--yuzen); border: 1px solid var(--cizgi); border-radius: 999px;
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 3px;
+  max-width: 100%; min-width: 0;
+  background: var(--yuzen); border: 1px solid var(--cizgi); border-radius: 20px;
 }
-.goruntuTurler { padding: 4px; }
+.goruntuTurler { padding: 4px; border-radius: 23px; justify-content: center; }
 .goruntuTurler button:disabled { opacity: 0.4; cursor: default; }
 /* Taslak görünümünün üst şeridi varken kutu biraz kısalır ki kaydırıcı ekranda kalsın. */
-.uygulama:has(> .bant:not([hidden])) .goruntuIc { --sahne-boy: clamp(320px, calc(100dvh - 375px), 880px); }
+.uygulama:has(> .bant:not([hidden])) .goruntuIc { --sahne-boy: clamp(260px, calc(100dvh - 410px), 880px); }
 .goruntuTurler button, .goruntuHap button, .goruntuTek {
   min-height: 32px; padding: 0 13px; border: 0; border-radius: 999px; background: none;
   font: 500 13.5px var(--yazi); color: var(--metin-2); white-space: nowrap; cursor: pointer;
@@ -1169,11 +1170,10 @@ ul { padding: 0; list-style: none; }
 .goruntuIc h1 { margin: 0; font-family: var(--yazi); font-weight: 700; font-size: clamp(24px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.01em; }
 .goruntuIc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--metin-3); font-weight: 600; }
 .goruntuGovde { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.goruntuSol { display: grid; gap: 12px; min-width: 0; }
-/* Denetimler tek satırdır (kutu boyu sabit kalsın); sığmazsa yana kayar. */
-.goruntuDenetim { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
-.goruntuDenetim::-webkit-scrollbar { display: none; }
-.goruntuDenetim > * { flex: none; }
+.goruntuSol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+/* Denetimler sığmadığında görünür biçimde alt satıra sarılır; kesilme ve yatay taşma önlenir. */
+.goruntuDenetim { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.goruntuDenetim > * { flex: 0 1 auto; min-width: 0; max-width: 100%; }
 /* Siyah görüntü kutusu */
 .goruntuSahne {
   position: relative; height: var(--sahne-boy);
@@ -1217,7 +1217,7 @@ ul { padding: 0; list-style: none; }
 .goruntuInis span { display: block; height: 100%; width: 0; background: var(--renk-goruntu-yon); opacity: 0.7; transition: width 0.2s; }
 .goruntuDurum .cubuk { width: min(320px, 80vw); }
 /* Kesit kaydırıcısı */
-.goruntuDilimSatiri { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.goruntuDilimSatiri { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
 .goruntuFuzyon { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .goruntuFuzyon[hidden] { display: none; }
 .goruntuFuzyon > * { flex: none; }
@@ -1225,12 +1225,12 @@ ul { padding: 0; list-style: none; }
 .goruntuFuzyonOran input[type="range"] { flex: 1 1 auto; min-width: 80px; accent-color: var(--kehribar); }
 .goruntuFuzyon kbd { font-size: 11px; }
 .goruntuDilimSatiri:empty { display: none; }
-.goruntuDilimSatiri input[type="range"] { flex: 1 1 160px; min-width: 120px; accent-color: var(--kehribar); }
+.goruntuDilimSatiri input[type="range"] { flex: 1 1 140px; min-width: 90px; accent-color: var(--kehribar); }
 .goruntuAdim { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--cizgi); border-radius: 50%; background: none; color: var(--metin-2); cursor: pointer; }
 .goruntuAdim:hover:not(:disabled) { color: var(--metin); border-color: var(--metin-3); }
 .goruntuAdim:disabled { opacity: 0.4; cursor: default; }
 .goruntuAdim .simge { width: 18px; height: 18px; }
-.dilimYazi { flex: none; min-width: 9em; text-align: right; font-size: 13.5px; color: var(--metin-2); font-variant-numeric: tabular-nums; }
+.dilimYazi { flex: 0 1 auto; min-width: 0; text-align: right; font-size: 13.5px; color: var(--metin-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .goruntuVokselEylem { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
 .goruntuYanDugmesi { display: none; }
 .goruntuYanDugmesi[hidden] { display: none !important; }
@@ -1297,33 +1297,34 @@ ul { padding: 0; list-style: none; }
 .goruntuKaynak summary { cursor: pointer; text-align: right; }
 .goruntuKaynak p { margin: 6px 0 0; }
 .goruntuKaynak a { overflow-wrap: anywhere; }
-/* Geniş düzen: yan panel sağda, kutuyla aynı boyda kaydırılır. */
+/* Geniş düzen: yan panel sağda, kapatılabilir; kutuyla aynı boyda kaydırılır. */
 @media (min-width: 960px) {
-  .goruntuGovde { grid-template-columns: minmax(0, 1fr) 340px; }
-  .goruntuGovde.yanYok { grid-template-columns: minmax(0, 1fr); }
+  .goruntuGovde { grid-template-columns: minmax(0, 1fr) clamp(280px, 24vw, 340px); }
+  .goruntuGovde.yanYok, .goruntuGovde.yanKapali { grid-template-columns: minmax(0, 1fr); }
+  .goruntuGovde.yanKapali > .goruntuYan { display: none; }
   .goruntuYan { position: sticky; top: 12px; max-height: calc(var(--sahne-boy) + 104px); overflow: auto; }
 }
 /* Dar düzen: her şey alt alta; yan panel "Yapılar" düğmesiyle açılır, quizde hep açıktır. */
 @media (max-width: 959px) {
-  .goruntuIc { --sahne-boy: min(108vw, 62dvh); gap: 12px; padding-top: 10px; }
+  .goruntuIc { --sahne-boy: clamp(220px, min(92vw, 48dvh), 480px); gap: 12px; padding-top: 10px; }
   .goruntuUst { justify-content: stretch; }
-  .goruntuTurler { width: 100%; justify-content: space-between; overflow-x: auto; }
-  .goruntuTurler button { flex: 1 0 auto; min-height: 34px; padding: 0 9px; font-size: 13px; }
-  .goruntuTurler .goruntuAyrac { margin: 0 1px; }
+  .goruntuTurler { width: 100%; justify-content: center; gap: 4px; }
+  .goruntuTurler button { flex: 0 1 auto; min-height: 34px; padding: 0 10px; font-size: 13px; }
+  .goruntuTurler .goruntuAyrac { display: none; }
+  .goruntuYanUstDugme { display: none; }
   .goruntuYanDugmesi { display: block; width: 100%; min-height: 46px; border: 1px solid var(--cizgi); border-radius: 999px; background: var(--zemin-2); color: var(--metin); font: 500 15px var(--yazi); cursor: pointer; }
   .goruntuYanDugmesi[aria-expanded="true"] { background: var(--zemin-4); }
   .goruntuYan:not(.acik):not(.quizde) { display: none; }
   .goruntuKonum { transform: scale(0.8); transform-origin: left bottom; }
   /* EasyAnat'taki gibi telefonda tür ve set başlığı gösterilmez (set adı düğmelerde yazar). */
   .goruntuBaslik { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  /* EasyAnat'taki gibi denetimler yana kaymaz, ortalanmış satırlara sarılır. */
+  /* Denetimler yana taşmaz, ortalanmış satırlara sarılır. */
   .goruntuDenetim { flex-wrap: wrap; justify-content: center; overflow: visible; }
-  .goruntuDenetim .goruntuHap { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-  /* Kaydırıcı ve sayaç tek satırda */
-  .goruntuDilimSatiri { flex-wrap: nowrap; gap: 8px; }
-  .goruntuDilimSatiri:has(.goruntuVokselEylem) { flex-wrap: wrap; }
-  .goruntuDilimSatiri input[type="range"] { flex: 1 1 auto; min-width: 60px; }
-  .goruntuDilimSatiri .dilimYazi { flex: none; font-size: 13px; white-space: nowrap; }
+  .goruntuHap button { flex: 0 1 auto; max-width: 100%; white-space: normal; text-align: center; line-height: 1.25; padding: 6px 12px; }
+  /* Kaydırıcı ve sayaç kullanılabilir alan içinde kalır; çok dar ekranda sayaç alt satıra düşer. */
+  .goruntuDilimSatiri { flex-wrap: wrap; gap: 8px; }
+  .goruntuDilimSatiri input[type="range"] { flex: 1 1 120px; min-width: 80px; }
+  .goruntuDilimSatiri .dilimYazi { flex: 0 1 auto; margin-left: auto; font-size: 13px; white-space: nowrap; }
 }
 
 /* Levha ekranı (7. faz; js/levha-arayuz.js) */

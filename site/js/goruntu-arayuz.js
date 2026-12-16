@@ -175,6 +175,10 @@ export function goruntuEkraniKur(g) {
   let yakin = 1;
   let kaymaX = 0;
   let kaymaY = 0;
+  let sonCssEn = 0;
+  let sonCssBoy = 0;
+  /** Etiket balonunun anatomik (0-1) konumu ve piksel kayması; yerleşim değişince yeniden hizalanır. @type {{ u: number, v: number, dx: number, dy: number } | null} */
+  let balonHedefi = null;
   let kip = /** @type {GoruntuKipi} */ ('gezin');
   /** @type {ReturnType<typeof quizSorulari>} */
   let sorular = [];
@@ -233,6 +237,8 @@ export function goruntuEkraniKur(g) {
   // Gerçek kesitte "BT / MR füzyonu" açılınca kesit kaydırıcısının altında çıkan satır
   const fuzyonSatiri = el('div', { sinif: 'goruntuFuzyon', hidden: true });
   const yan = el('aside', { sinif: 'goruntuYan', 'aria-label': m('yapilar') });
+  // Geniş düzende sağ panel üst düğmeyle kapatılıp açılabilir; dar düzende alttaki düğme kullanılır.
+  let genisYanAcik = true;
   // Dar düzende yan panel bu düğmeyle açılır (geniş düzende hep açıktır)
   let yanAcik = false;
   const yanDugmesi = el('button', { type: 'button', sinif: 'goruntuYanDugmesi', 'aria-expanded': 'false', onclick: () => yanAc(!yanAcik) }, m('yapilar'));
@@ -241,6 +247,16 @@ export function goruntuEkraniKur(g) {
   const baslikKabi = el('header', { sinif: 'goruntuBaslik' });
   const kaynak = el('footer', { sinif: 'goruntuKaynak' });
   const makale = el('article', { sinif: 'goruntuIc' }, ust, baslikKabi, govde, kaynak);
+
+  function genisYanGuncelle() {
+    const kilitli = kip === 'quiz';
+    const izin = kip === 'voksel' || !set.foto || adlarAcik;
+    const goster = kilitli || (izin && genisYanAcik);
+    yan.hidden = !izin;
+    govde.classList.toggle('yanKapali', !goster);
+    govde.classList.toggle('yanYok', !izin);
+    yanDugmesi.hidden = kilitli || !izin;
+  }
 
   /** @param {boolean} ac */
   function yanAc(ac) {
@@ -591,6 +607,12 @@ export function goruntuEkraniKur(g) {
     const olcek = Math.min(kapEn / genislikMm, kapBoy / yukseklikMm);
     const cssEn = Math.round(genislikMm * olcek);
     const cssBoy = Math.round(yukseklikMm * olcek);
+    if (yakin > 1 && sonCssEn > 0 && sonCssBoy > 0 && (sonCssEn !== cssEn || sonCssBoy !== cssBoy)) {
+      kaymaX *= cssEn / sonCssEn;
+      kaymaY *= cssBoy / sonCssBoy;
+    }
+    sonCssEn = cssEn;
+    sonCssBoy = cssBoy;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     tuval.style.width = `${cssEn}px`;
     tuval.style.height = `${cssBoy}px`;
@@ -695,6 +717,7 @@ export function goruntuEkraniKur(g) {
     ustCiz();
     kaynakCiz();
     yan.classList.toggle('quizde', kip === 'quiz');
+    genisYanGuncelle();
     tamEkranDugmesi.hidden = false;
     if (!veri) {
       // İlk blok inene dek denetimler görünür, kutuda "Yükleniyor" yazar.
@@ -713,7 +736,6 @@ export function goruntuEkraniKur(g) {
       }
       return;
     }
-    yanDugmesi.hidden = kip === 'quiz';
     if (kip !== 'gezin' && !veri.tamam) {
       doldur(denetimler, ...setDenetimleri());
       doldur(dilimSatiri);
@@ -826,6 +848,8 @@ export function goruntuEkraniKur(g) {
   function duzlemSec(d) {
     if (d === duzlem || !uygunDuzlemler(set).includes(d)) return;
     duzlem = d;
+    balonHedefi = null;
+    balon.hidden = true;
     yakinSifirla();
     // Aksiyel dışındaki düzlemler bütün kesitleri ister (veri tasarrufunda da)
     if (d !== 'aksiyel') bellek.get(set.ad)?.tumunuIste();
@@ -848,6 +872,12 @@ export function goruntuEkraniKur(g) {
       !set.foto || adlarAcik ? el('button', { type: 'button', sinif: 'goruntuTek', 'aria-pressed': String(etiketAcik), onclick: () => { etiketAcik = !etiketAcik; ciz(); } }, m('renkler')) : null,
       set.foto && adlarAcik ? el('button', { type: 'button', sinif: 'goruntuTek', 'aria-pressed': String(cizgilerAcik), title: m('cizgilerIpucu'), onclick: () => { cizgilerAcik = !cizgilerAcik; denetimCiz(); ciz(); } }, m('cizgiler')) : null,
       set.foto ? el('button', { type: 'button', sinif: 'goruntuTek', 'aria-pressed': String(fuzyon), onclick: () => { fuzyon = !fuzyon; ciz(); } }, m('fuzyon')) : null,
+      !set.foto || adlarAcik ? el('button', {
+        type: 'button',
+        sinif: 'goruntuTek goruntuYanUstDugme',
+        'aria-pressed': String(genisYanAcik),
+        onclick: () => { genisYanAcik = !genisYanAcik; genisYanGuncelle(); denetimCiz(); },
+      }, m('yapilar')) : null,
     );
     dilimSatiriCiz();
     fuzyonSatiriCiz();
@@ -859,11 +889,10 @@ export function goruntuEkraniKur(g) {
     if (!ac) {
       secili = null;
       uzerinde = null;
+      balonHedefi = null;
       balon.hidden = true;
     }
-    yan.hidden = !ac;
-    yanDugmesi.hidden = !ac;
-    govde.classList.toggle('yanYok', !ac);
+    genisYanGuncelle();
     denetimCiz();
     ciz();
   }
@@ -997,6 +1026,8 @@ export function goruntuEkraniKur(g) {
   function dilimeGit(n) {
     const { dilim } = duzlemOlcusu(set.boyut, duzlem);
     dilimler[duzlem] = Math.max(0, Math.min(dilim - 1, n));
+    balonHedefi = null;
+    balon.hidden = true;
     if (duzlem === 'aksiyel') bellek.get(set.ad)?.iste(dilimler.aksiyel);
     if (kip === 'voksel') {
       dilimYazisi();
@@ -1044,6 +1075,10 @@ export function goruntuEkraniKur(g) {
    */
   function sec(no, git) {
     secili = no;
+    if (no === null) {
+      balonHedefi = null;
+      balon.hidden = true;
+    }
     const e = no !== null ? etiketler.get(no) : undefined;
     if (e && git) {
       enGenisGit(e);
@@ -1062,7 +1097,10 @@ export function goruntuEkraniKur(g) {
   function uzerindeYap(no, gorselden) {
     if (no === uzerinde) return;
     uzerinde = no;
-    if (!gorselden) balon.hidden = true;
+    if (!gorselden) {
+      balonHedefi = null;
+      balon.hidden = true;
+    }
     if (veri && kip === 'gezin') tuvalCiz();
     for (const b of yan.querySelectorAll('.goruntuSatir')) b.classList.toggle('uzerinde', Number(/** @type {HTMLElement} */ (b).dataset.no) === no);
   }
@@ -1081,9 +1119,31 @@ export function goruntuEkraniKur(g) {
 
   // -- Yakınlaştırma ve kaydırma: Ctrl/⌘ + tekerlek, iki parmak; yakınken sürükleyerek kaydırılır.
 
+  function balonKonumla() {
+    if (!balonHedefi) {
+      balon.hidden = true;
+      return;
+    }
+    const rk = tuvalKabi.getBoundingClientRect();
+    const rt = tuval.getBoundingClientRect();
+    if (!rk.width || !rk.height || !rt.width || !rt.height) {
+      balon.hidden = true;
+      return;
+    }
+    const hedefX = (rt.left - rk.left) + balonHedefi.u * rt.width + balonHedefi.dx;
+    const hedefY = (rt.top - rk.top) + balonHedefi.v * rt.height + balonHedefi.dy;
+    balon.hidden = false;
+    const w = balon.offsetWidth || 120;
+    const h = balon.offsetHeight || 28;
+    const sol = Math.max(8, Math.min(rk.width - w - 8, hedefX));
+    const ust = Math.max(8, Math.min(rk.height - h - 8, hedefY));
+    balon.style.left = `${Math.round(sol)}px`;
+    balon.style.top = `${Math.round(ust)}px`;
+  }
   function donusumUygula() {
     tuval.style.transform = yakin === 1 ? '' : `translate(${kaymaX}px, ${kaymaY}px) scale(${yakin})`;
     tuvalKabi.classList.toggle('yakin', yakin > 1);
+    if (balonHedefi) balonKonumla();
   }
   function yakinSifirla() {
     yakin = 1;
@@ -1155,6 +1215,7 @@ export function goruntuEkraniKur(g) {
       const r = tuval.getBoundingClientRect();
       perdeOynadi = true;
       oranYap(((olay.clientX - r.left) / r.width) * 100);
+      balonHedefi = null;
       balon.hidden = true;
       return;
     }
@@ -1172,8 +1233,9 @@ export function goruntuEkraniKur(g) {
       if (surukle.oynadi) {
         kaymaX = surukle.kx + dx;
         kaymaY = surukle.ky + dy;
-        donusumUygula();
+        balonHedefi = null;
         balon.hidden = true;
+        donusumUygula();
         return;
       }
     }
@@ -1183,17 +1245,23 @@ export function goruntuEkraniKur(g) {
     const e = no ? etiketler.get(no) : undefined;
     uzerindeYap(e ? no : null, true);
     if (!e) {
+      balonHedefi = null;
       balon.hidden = true;
       return;
     }
     balon.textContent = etiketAdi(e);
     balon.lang = etiketDili(e);
-    const r = tuvalKabi.getBoundingClientRect();
-    balon.style.left = `${olay.clientX - r.left + 14}px`;
-    balon.style.top = `${olay.clientY - r.top + 14}px`;
-    balon.hidden = false;
+    const rt = tuval.getBoundingClientRect();
+    balonHedefi = rt.width > 0 && rt.height > 0 ? {
+      u: (olay.clientX - rt.left) / rt.width,
+      v: (olay.clientY - rt.top) / rt.height,
+      dx: 14,
+      dy: 14,
+    } : null;
+    balonKonumla();
   });
   tuval.addEventListener('pointerleave', () => {
+    balonHedefi = null;
     balon.hidden = true;
     uzerindeYap(null, false);
   });
@@ -1206,10 +1274,14 @@ export function goruntuEkraniKur(g) {
     if (e && /** @type {PointerEvent} */ (olay).pointerType === 'touch') {
       balon.textContent = etiketAdi(e);
       balon.lang = etiketDili(e);
-      const r = tuvalKabi.getBoundingClientRect();
-      balon.style.left = `${olay.clientX - r.left + 14}px`;
-      balon.style.top = `${olay.clientY - r.top - 34}px`;
-      balon.hidden = false;
+      const rt = tuval.getBoundingClientRect();
+      balonHedefi = rt.width > 0 && rt.height > 0 ? {
+        u: (olay.clientX - rt.left) / rt.width,
+        v: (olay.clientY - rt.top) / rt.height,
+        dx: 14,
+        dy: -34,
+      } : null;
+      balonKonumla();
     }
   });
   tuval.addEventListener('dblclick', () => yakinSifirla());
@@ -1260,9 +1332,17 @@ export function goruntuEkraniKur(g) {
   document.addEventListener('keyup', (olay) => {
     if (olay.key === ' ' && makale.isConnected && set.foto && fuzyon && kip === 'gezin' && /** @type {HTMLElement | null} */ (olay.target)?.closest('button')) olay.preventDefault();
   });
-  // Kutu boyu değişince (pencere, tam ekran) kesit yeniden çizilir; voksel kipinde çizim kendi gözcüsüyle boyutlanır.
+  // Kutu boyu ya da tarayıcı yakınlaştırması değişince kesit yeniden çizilir; voksel kipinde çizim kendi gözcüsüyle boyutlanır.
   const boyutGozcu = new ResizeObserver(() => { if (veri && kip !== 'voksel') tuvalCiz(); });
   boyutGozcu.observe(sahneKutusu);
+  let sonDpr = window.devicePixelRatio || 1;
+  window.addEventListener('resize', () => {
+    const dpr = window.devicePixelRatio || 1;
+    if (dpr !== sonDpr && makale.isConnected && veri && kip !== 'voksel') {
+      sonDpr = dpr;
+      tuvalCiz();
+    }
+  });
 
   /** @param {string} ad */
   function setSec(ad) {
@@ -1272,6 +1352,10 @@ export function goruntuEkraniKur(g) {
     veri = null;
     secili = null;
     uzerinde = null;
+    balonHedefi = null;
+    balon.hidden = true;
+    sonCssEn = 0;
+    sonCssBoy = 0;
     yakinSifirla();
     setHazirla();
     if (kip === 'quiz') kip = 'gezin';
@@ -1417,6 +1501,12 @@ export function goruntuEkraniKur(g) {
       tek(m('kes'), vokselKes, () => { vokselKes = !vokselKes; vokselDenetimCiz(); vokselGuncelle(vokselKes ? 'kesit' : undefined); }),
       tek(m('kesitGoruntusu'), vokselGoruntu, () => { vokselGoruntu = !vokselGoruntu; vokselDenetimCiz(); vokselGuncelle(); }, !vokselKes),
       hapGrubu(m('duzlem'), DUZLEMLER.map((d) => hapDugme(m(d), d === duzlem, () => { duzlem = d; vokselDenetimCiz(); vokselGuncelle(vokselKes ? 'kesit' : undefined); bildir(); }, !uygun.includes(d)))),
+      el('button', {
+        type: 'button',
+        sinif: 'goruntuTek goruntuYanUstDugme',
+        'aria-pressed': String(genisYanAcik),
+        onclick: () => { genisYanAcik = !genisYanAcik; genisYanGuncelle(); vokselDenetimCiz(); },
+      }, m('yapilar')),
     );
     dilimSatiriCiz(!vokselKes);
     dilimSatiri.append(el('div', { sinif: 'goruntuVokselEylem' },
@@ -1581,6 +1671,7 @@ export function goruntuEkraniKur(g) {
       bildir();
     },
     birak() {
+      balonHedefi = null;
       balon.hidden = true;
       aramaKapat();
       // Voksel sekmesinin çizim bağlamı ekrandan çıkınca bırakılır (3B model sahnesi de bir bağlam kullanır).
