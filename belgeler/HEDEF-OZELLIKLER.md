@@ -2,7 +2,7 @@
 
 Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türkçe içerik, kas verisi ve sınav odaklı çalışma ile geçen bir platformdur. Bu liste, EasyAnat'ın 6 Aralık 2026'da incelenen özelliklerine bakılarak ve üzerine eklemeler yapılarak hazırlandı. Özellik fikirleri örnek alınır; metin, veri, görsel ve kod alınmaz. Arayüzün düzeni, menüleri ve davranışı ise sahibinin kararıyla EasyAnat'takine olabildiğince yakındır; bu düzen kendi kodumuzla ve içeriğimizle kurulur (`CLAUDE.md`, 1. kural; `KARARLAR.md`, 296).
 
-İşaretler: `[x]` var, `[ ]` yok. Durum 16 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. İlk fazlardan sonra yapılan eklemelerle: bütün sistemlerdeki yapılar için **1.487** onaylı kart ve **296** atlas kartı kuruldu (`KARARLAR.md`, 351–492, 505–506); 7 eklemin hareket açıklıkları yayına girdi (496); 7T beyin MR, beyin arterleri MRA, diz MR, bütün omurga MR, yüz iskeleti ve temporal kemik KIBT ile Visible Human kadın kadavra kesitleri + BT/MR T1/MR T2 füzyonu eklendi (319–329, 494, 496); ilk açılıştan sonra internetsiz çalışma kuruldu (493) ve Türkiye'deki sınavlara dönük 5 şıklı (A–E) sınav kipi eklendi (507). Türkçe adlardan **20**'si yayında onaylıdır; kalan **348** taslak Türkçe ad sahibinin onayını bekler. Kaynakta modeli olmayan yapılar için bulunan açık kaynakların bir bölümü eklendi (172–176).
+İşaretler: `[x]` var, `[ ]` yok. Durum 16 Aralık 2026 itibarıyladır; bir özellik bitince burada işaretlenir. İlk fazlardan sonra yapılan eklemelerle: bütün sistemlerdeki yapılar için **1.487** onaylı kart ve **296** atlas kartı kuruldu (`KARARLAR.md`, 351–492, 505–506); **368** Türkçe adın tamamı denetlenip yerel olarak onaylandı (`497`, `500–501`, `509`); 7 eklemin hareket açıklıkları yayına girdi (`496`); 7T beyin MR, beyin arterleri MRA, diz MR, bütün omurga MR, yüz iskeleti ve temporal kemik KIBT ile Visible Human kadın kadavra kesitleri + BT/MR T1/MR T2 füzyonu eklendi (`319–329`, `494`, `496`); ilk açılıştan sonra internetsiz çalışma kuruldu (`493`) ve Türkiye'deki sınavlara dönük 5 şıklı (A–E) sınav kipi eklendi (`507`). Kaynakta modeli olmayan yapılar için bulunan açık kaynakların bir bölümü eklendi (`172–176`).
 
 ## 1. 3B keşif
 
@@ -60,7 +60,7 @@ Hedef, EasyAnat'ın sunduğu özelliklerin tamamını karşılayan ve onu Türk�
 
 ## 7. Bizi öne geçirecekler
 
-- [ ] Onaylı Türkçe adlar ve Türkçe kartlar (Türkçe kartlar **1.487/1.487** onaylandı; Türkçe adlarda **20** onaylı, **348** taslak onay bekliyor)
+- [x] Onaylı Türkçe adlar ve Türkçe kartlar (**368 / 368** Türkçe ad ve **1.487 / 1.487** yapı kartı + **296** atlas kartı onaylandı; `KARARLAR.md`, 497, 500–501, 505–506, 509)
 - [x] Kas kartlarında onaylı origo, insersiyo, sinir ve hareket verisi (sahibinin kas simülatöründen; `KARARLAR.md`, 169)
 - [x] Türkiye'deki sınavlara dönük soru biçimleri (5 şıklı Çalışma ve Deneme kipi; `KARARLAR.md`, 507)
 - [x] İlk açılıştan sonra internetsiz çalışma (`KARARLAR.md`, 493)
