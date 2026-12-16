@@ -208,6 +208,7 @@
       "yapi": "os_sacrum",
       "kategori": "kemik",
       "renk": "#c8a880",
+      "sorulmaz": true,
       "not": "S1 omuru os sacrum'un parçasıdır; ayrı sınıf olarak gelir."
     },
     "humerus": {

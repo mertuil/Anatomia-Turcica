@@ -395,6 +395,17 @@ async function basla() {
         const h = hamKayitlar.get(id);
         return h?.ad?.la ? { metin: h.ad.la, dil: 'la' } : null;
       },
+      aramaMetinleri: (id) => {
+        const y = dizin.kimlikten.get(id);
+        if (y) {
+          const adlar = [y.ad.la, y.ad.en, ...(y.trOnayli && y.ad.tr ? [y.ad.tr] : [])];
+          const es = y.esanlam ? [...(y.esanlam.la ?? []), ...(y.esanlam.en ?? []), ...(y.trOnayli ? (y.esanlam.tr ?? []) : [])] : [];
+          return /** @type {string[]} */ ([...adlar, ...es].filter(Boolean));
+        }
+        hamKayitlar ??= new Map((/** @type {Yapi[]} */ (/** @type {unknown} */ (temel))).map((k) => [k.id, k]));
+        const h = hamKayitlar.get(id);
+        return h?.ad?.la ? [h.ad.la, ...(h.ad.en ? [h.ad.en] : [])] : [];
+      },
       kartAdresi: (yapi, taraf) => adresKur({ kip: 'gezinti', yapi: { id: yapi, taraf } }),
       boyutYaz: (bayt) => boyutYaz(bayt, arayuzDili),
       depoOku,
@@ -619,11 +630,13 @@ async function basla() {
   function goruntuSetleri(yapi, taraf) {
     const k = goruntuYapilari?.get(yapi.id);
     if (!k) return [];
-    return [...k.setler].map(([ad, s]) => ({
-      ad,
-      baslik: s.baslik[arayuzDili] || s.baslik.tr,
-      adres: adresKur({ kip: 'goruntu', set: ad, yapi: { id: yapi.id, taraf: taraf && (s.taraflar.has(taraf) || s.taraflar.has('tek')) ? taraf : null }, quiz: false }),
-    }));
+    return [...k.setler]
+      .filter(([, s]) => !taraf || s.taraflar.has(taraf) || s.taraflar.has('tek'))
+      .map(([ad, s]) => ({
+        ad,
+        baslik: s.baslik[arayuzDili] || s.baslik.tr,
+        adres: adresKur({ kip: 'goruntu', set: ad, yapi: { id: yapi.id, taraf: taraf && (s.taraflar.has(taraf) || s.taraflar.has('tek')) ? taraf : null }, quiz: false }),
+      }));
   }
 
   // Katmanlar: sistemler ve alt katmanları. Adı yayınlanmayan yapıların ağları da
@@ -2541,8 +2554,8 @@ async function basla() {
       if (kabuk.kapat()) {
         // Açık menü kapandı; başka ekranlar (çizimler) bu basışla ayrıca bir şey kapatmasın.
         e.preventDefault();
-      } else if (kip === 'levha') {
-        // Çizimler ekranı Esc'i kendisi karşılar (seçimi kaldırır; levha-arayuz.js).
+      } else if (kip === 'levha' || kip === 'goruntu') {
+        // Çizimler ve görüntüleme ekranı Esc'i kendisi karşılar.
       } else if (yan && (yanPaneller[yan].kap.contains(hedef) || !secim)) {
         if (yan === 'sistem') sistemAcikTercih = false;
         yanPanelAc(yan, false);

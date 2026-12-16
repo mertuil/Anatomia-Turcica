@@ -159,7 +159,11 @@ test('quiz: yaklaşık ve sorulmaz etiketler soru olmaz; sorulmaz etiketler seç
 });
 
 test('veri: omurilik etiketi yaklaşık ve Cauda equina\'yı da kapsar; tek tek omur ve kaburgalar sorulmaz; kaynak iki dilli', () => {
-  for (const set of dosya.setler) {
+  const tumSetler = [
+    ...dosya.setler,
+    ...(dosya.ekSetler ?? []).map((/** @type {string} */ d) => JSON.parse(readFileSync(new URL(`site/goruntuleme/${d}`, kok), 'utf8')).set),
+  ];
+  for (const set of tumSetler) {
     const omurilik = set.etiketler.find((/** @type {any} */ e) => e.sinif === 'spinal_cord');
     // TotalSegmentator veri setlerinden gelen her sette omurilik vardır (yüz iskeleti KIBT'sinde yoktur).
     if (set.kaynak.ad.en.startsWith('TotalSegmentator')) assert.ok(omurilik, `${set.ad}: spinal_cord etiketi yok`);
@@ -169,8 +173,8 @@ test('veri: omurilik etiketi yaklaşık ve Cauda equina\'yı da kapsar; tek tek 
       assert.equal(omurilik.yaklasik, true);
     }
     for (const e of set.etiketler) {
-      // BoneHub: parmak başına bir phalanx etiketi ve Visible Human kadının altıncı bel omuru da sorulmaz; tek tek diskler de
-      const tek = /^(rib_(left|right)_\d+|vertebrae_(C[3-7]|T\d+|L[1-6])|phalanges_(hand|foot)_[1-5]_(left|right)|intervertebral_disc_[CTL]\d+_[CTL]\d+)$/.test(e.sinif);
+      // BoneHub: parmak başına bir phalanx etiketi, Visible Human S1 / altıncı bel omuru, diskler ve OAIZIB-CM alt kıkırdakları sorulmaz
+      const tek = /^(rib_(left|right)_\d+|vertebrae_(C[3-7]|T\d+|L[1-6]|S1)|phalanges_(hand|foot)_[1-5]_(left|right)|intervertebral_disc_[CTL]\d+_[CTL]\d+|(femoral|(lateral|medial)_tibial)_cartilage_(left|right))$/.test(e.sinif);
       // bütün omurga MR'ında omur ve disk düzeyleri sorulur (329. karar)
       assert.equal(e.sorulmaz === true, tek && set.ad !== 'mr-omurga', `${set.ad}: ${e.sinif}`);
     }

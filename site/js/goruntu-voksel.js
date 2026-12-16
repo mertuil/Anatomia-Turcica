@@ -208,7 +208,7 @@ export function vokselGorunumuKur(g) {
     if (!c) return;
     const en = Math.max(200, kap.clientWidth || 600);
     // Kap (görüntüleme ekranının siyah kutusu) yüksekliğini CSS'ten alır; yoksa pencereye göre.
-    const boy = Math.round(Math.max(240, kap.clientHeight || Math.min(window.innerHeight * 0.68, 900)));
+    const boy = Math.round(Math.max(160, kap.clientHeight || Math.min(window.innerHeight * 0.68, 900)));
     c.cizici.setSize(en, boy, false);
     c.tuval.style.height = `${boy}px`;
     c.kamera.aspect = en / boy;
@@ -456,8 +456,10 @@ export function vokselGorunumuKur(g) {
       balon.textContent = ad.metin;
       balon.lang = ad.dil;
       const r = kap.getBoundingClientRect();
-      balon.style.left = `${sonOlay.clientX - r.left + 12}px`;
-      balon.style.top = `${sonOlay.clientY - r.top + 12}px`;
+      const w = balon.offsetWidth || 120;
+      const h = balon.offsetHeight || 28;
+      balon.style.left = `${Math.max(8, Math.min(r.width - w - 8, sonOlay.clientX - r.left + 12))}px`;
+      balon.style.top = `${Math.max(8, Math.min(r.height - h - 8, sonOlay.clientY - r.top + 12))}px`;
       balon.hidden = false;
     };
     tuval.addEventListener('pointermove', (olay) => {

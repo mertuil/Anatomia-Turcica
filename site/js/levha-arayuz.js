@@ -561,7 +561,7 @@ export function levhaEkraniKur(g) {
   /** Katalogda açık sistem (levhanın asıl sistemi; düğmeyle başkası seçilebilir). @type {LevhaSistemi | null} */
   let katalogSistemi = null;
 
-  const tuval = /** @type {HTMLCanvasElement} */ (el('canvas', { sinif: 'levhaTuval' }));
+  const tuval = /** @type {HTMLCanvasElement} */ (el('canvas', { sinif: 'levhaTuval', role: 'img', 'aria-label': m('baslik') }));
   const ortu = /** @type {HTMLCanvasElement} */ (document.createElement('canvas'));
   /** @type {ImageData | null} */
   let ortuVerisi = null;
@@ -696,6 +696,7 @@ export function levhaEkraniKur(g) {
     govde.hidden = true;
     doldur(kaynak);
     doldur(lejant);
+    doldur(yan);
     durumYaz(m('modelIniyor'));
     try {
       const s = await g.sahneHazirla(l.sahne, {
@@ -888,7 +889,8 @@ export function levhaEkraniKur(g) {
     const acik = adlarAcik();
     const yanda = acik && alanEn >= GENIS_CERCEVE;
     const yanPay = yanda ? Math.min(250, Math.max(150, Math.round(alanEn * 0.24))) : 0;
-    const enYuksek = Math.max(320, window.innerHeight - 300);
+    const etiketBoy = yanda ? Math.min(580, Math.ceil((c.gorunenler.length / 2) * 22)) : 0;
+    const enYuksek = Math.max(yanda ? Math.max(320, etiketBoy) : 320, window.innerHeight - 300);
     const sigdir = Math.min((alanEn - 2 * yanPay) / c.en, enYuksek / c.boy);
     const gEn = Math.max(1, Math.round(c.en * sigdir));
     const gBoy = Math.max(1, Math.round(c.boy * sigdir));
@@ -918,8 +920,10 @@ export function levhaEkraniKur(g) {
       tuval.height = tBoy;
     }
     tuvalCiz();
-    yonSol.style.left = `${sol}px`;
-    yonSag.style.right = `${Math.max(0, alanEn - sol - gEn)}px`;
+    const minPay = (yonSol.offsetWidth || 76) + (yonSag.offsetWidth || 76) + 16;
+    const fazla = gEn < minPay ? Math.ceil((minPay - gEn) / 2) : 0;
+    yonSol.style.left = `${Math.max(0, sol - fazla)}px`;
+    yonSag.style.right = `${Math.max(0, alanEn - sol - gEn - fazla)}px`;
     cizgiler.setAttribute('width', String(alanEn));
     cizgiler.setAttribute('height', String(gBoy));
     cizgiler.setAttribute('viewBox', `0 0 ${alanEn} ${gBoy}`);
@@ -964,12 +968,14 @@ export function levhaEkraniKur(g) {
      */
     const etiket = (y, tur, stil, metin) => {
       const ad = tur === 'levhaAd';
-      const gizliAd = ad && kip === 'gizli' && !acilan.has(y.kimlik);
+      const gizliOge = kip === 'gizli' && !acilan.has(y.kimlik);
+      const gizliAd = ad && gizliOge;
       const sinif = [tur, y.tur ? `alan ${y.tur}` : '', y.kimlik === ana ? 'secili' : '', gizliAd ? 'gizli' : ''].filter(Boolean).join(' ');
       // Adın dili ve yazı tipi içteki yazıdadır: bulanık ad açılınca kutusu aynı boyda kalır.
       return el('button', {
-        type: 'button', sinif, style: stil, title: gizliAd ? null : tamAd(y),
-        'aria-label': gizliAd ? m('gizliAd') : null,
+        type: 'button', sinif, style: stil, title: gizliOge ? null : tamAd(y),
+        'aria-label': gizliOge ? (ad ? m('gizliAd') : `${metin}, ${m('gizliAd')}`) : null,
+        'aria-pressed': kip === 'kesfet' ? String(y.kimlik === ana) : null,
         onclick: () => etiketeBas(y.kimlik),
         onpointerenter: () => uzerindeYap(y.kimlik),
         onpointerleave: () => uzerindeYap(null),
@@ -1282,9 +1288,11 @@ export function levhaEkraniKur(g) {
     const r = cerceve.getBoundingClientRect();
     balon.textContent = tamAd(y);
     balon.setAttribute('lang', y.dil);
-    balon.style.left = `${olay.clientX - r.left + 12}px`;
-    balon.style.top = `${olay.clientY - r.top + 12}px`;
     balon.hidden = false;
+    const w = balon.offsetWidth || 120;
+    const h = balon.offsetHeight || 28;
+    balon.style.left = `${Math.max(8, Math.min(Math.max(8, r.width - w - 8), olay.clientX - r.left + 12))}px`;
+    balon.style.top = `${Math.max(8, Math.min(Math.max(8, r.height - h - 8), olay.clientY - r.top + 12))}px`;
   });
   /** @param {PointerEvent} olay */
   const birak = (olay) => {
@@ -1412,6 +1420,7 @@ export function levhaEkraniKur(g) {
             const [konu, bakis] = adParcalari(l);
             return el('li', {}, el('button', {
               type: 'button', sinif: l === levha ? 'levhaKalem secili' : 'levhaKalem', 'aria-current': l === levha ? 'true' : null,
+              'aria-label': dilde(l.ad),
               onclick: () => levhaSec(l.id),
             }, kalemResmi(l), el('span', { sinif: 'levhaKalemMetin' },
               el('span', { sinif: 'levhaKalemAd' }, konu), bakis ? el('span', { sinif: 'levhaKalemAlt' }, bakis) : null)));
@@ -1439,6 +1448,7 @@ export function levhaEkraniKur(g) {
         onclick: () => { etiketlerAcik = !adlarAcik(); yerlestir(); ustCiz(); yanCiz(); },
       }, m('adlar'))
       : null;
+    tuval.setAttribute('aria-label', dilde(levha.ad));
     doldur(bas, el('div', {}, el('h2', {}, konu), alt ? el('p', { sinif: 'soluk' }, alt) : null), adlarDugmesi);
 
     const yonler = kenarYonleri(levha.yon, taraf);
@@ -1476,6 +1486,7 @@ export function levhaEkraniKur(g) {
       return el('li', {}, el('button', {
         type: 'button', sinif: `levhaSatir${x.kimlik === ana ? ' secili' : ''}${gizliAd ? ' gizli' : ''}`,
         'aria-label': gizliAd ? (numarali ? `${no}. ${m('gizliAd')}` : m('gizliAd')) : null,
+        'aria-pressed': kip === 'kesfet' ? String(x.kimlik === ana) : null,
         onclick: () => (kip === 'gizli' ? ac(x.kimlik) : sec(x.kimlik === secili ? null : x.kimlik, { goster: true })),
         onpointerenter: () => uzerindeYap(x.kimlik),
         onpointerleave: () => uzerindeYap(null),
@@ -1525,6 +1536,7 @@ export function levhaEkraniKur(g) {
 
   function gizliCiz() {
     if (!cizim) return;
+    const odakta = yan.contains(document.activeElement);
     const n = cizim.gorunenler.length;
     const bitti = n > 0 && acilan.size >= n;
     doldur(yan,
@@ -1541,6 +1553,7 @@ export function levhaEkraniKur(g) {
         el('p', { sinif: 'soluk kucuk' }, m('gizliIpucu')),
         el('p', { sinif: 'soluk kucuk levhaKlavye' }, m('gizliKlavye'))),
       listeBolumu());
+    if (odakta) /** @type {HTMLElement | null} */ (yan.querySelector('.dugme.birincil:not([disabled])'))?.focus({ preventScroll: true });
   }
 
   // ---------------------------------------------------------------------------------------
@@ -1567,12 +1580,14 @@ export function levhaEkraniKur(g) {
   function sonraki() {
     soruNo++;
     yanit = null;
+    if (kip === 'adlandir' && sorular[soruNo]) gorunurYap(sorular[soruNo].dogru);
     yerlestir();
     yanCiz();
   }
 
   function quizCiz() {
     if (!cizim) return;
+    const odakta = yan.contains(document.activeElement);
     if (sorular.length < 2) {
       doldur(yan, el('p', {}, m('soruYok')));
       return;
@@ -1585,6 +1600,7 @@ export function levhaEkraniKur(g) {
         el('p', { sinif: 'quizSonuc' }, m('bitti', { dogru: dogruSayisi, n: sorular.length })),
         el('p', { sinif: 'soluk' }, m('enIyi', { dogru: Math.max(onceki, dogruSayisi), n: sorular.length })),
         el('button', { type: 'button', sinif: 'dugme birincil', onclick: () => { turHazirla(); yerlestir(); yanCiz(); } }, m('yeniTur'))));
+      if (odakta) /** @type {HTMLElement | null} */ (yan.querySelector('.dugme.birincil'))?.focus({ preventScroll: true });
       return;
     }
     const s = sorular[soruNo];
@@ -1618,6 +1634,10 @@ export function levhaEkraniKur(g) {
     doldur(yan, el('section', { sinif: 'levhaQuiz' },
       el('p', { sinif: 'soluk' }, m('soruSayaci', { i: soruNo + 1, n: sorular.length })),
       ...govdeOgeleri));
+    if (odakta) {
+      const hedefOdak = yanit === null ? yan.querySelector('.secenek') : yan.querySelector('.dugme.birincil');
+      /** @type {HTMLElement | null} */ (hedefOdak)?.focus({ preventScroll: true });
+    }
   }
 
   // ---------------------------------------------------------------------------------------
@@ -1631,6 +1651,7 @@ export function levhaEkraniKur(g) {
     secili = null;
     uzerinde = null;
     balon.hidden = true;
+    if (k === 'bul' || k === 'adlandir' || k === 'gizli') gorus = { z: 1, x: 0, y: 0 };
     if (k === 'bul' || k === 'adlandir') turHazirla();
     if (k === 'gizli') gizliHazirla();
     ciz();
@@ -1688,6 +1709,7 @@ export function levhaEkraniKur(g) {
       ortuVerisi = null;
       kesikKimligi = null;
       balon.hidden = true;
+      doldur(yan);
       govde.hidden = true;
     },
   };
