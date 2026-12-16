@@ -2330,12 +2330,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Orofarinks yan duvarında, arcus palatoglossus ile arcus palatopharyngeus arasındaki fossa tonsillaris'te yer alan lenfoid organdır. Peritonsiller apse trismus ve uvula deviasyonuyla seyreder; odontojenik aralık enfeksiyonlarıyla karıştırılabilir."
+    "tr": "Orofarinks yan duvarında, arcus palatoglossus ile arcus palatopharyngeus arasındaki fossa tonsillaris'te yer alan lenfoid organdır. Peritonsiller apse uvulanın karşı tarafa itilmesine yol açar; parafaringeal aralığa yayılımında trismus ve yutma güçlüğü gelişebilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Orofarinksin yan duvarında, arcus palatoglossus ile arcus palatopharyngeus arasındaki fossa tonsillaris'te yer alan lenfoid organdır. Yatağını M. constrictor pharyngis superior oluşturur; kasın dışında N. glossopharyngeus ve parafaringeal aralık bulunur."
+     "tr": "Orofarinksin yan duvarında, arcus palatoglossus ile arcus palatopharyngeus arasındaki fossa tonsillaris'te yer alan lenfoid organdır. Yatağını M. constrictor superior pharyngis oluşturur; kasın dışında N. glossopharyngeus ve parafaringeal aralık bulunur."
     },
     {
      "tur": "yapisi",
@@ -2347,7 +2347,7 @@
     },
     {
      "tur": "beslenmeLenf",
-     "tr": "Ana arteri A. facialis'in R. tonsillaris'idir; A. palatina ascendens, A. lingualis'in Rr. dorsales linguae'si ve A. pharyngea ascendens de katılır. Lenf nodus jugulodigastricus'a drene olur."
+     "tr": "Ana arteri A. facialis'in R. tonsillaris'idir; A. palatina ascendens, A. lingualis'in Rr. dorsales linguae'si ve A. pharyngea ascendens de katılır. Lenfi nodus jugulodigastricus'a drene olur."
     },
     {
      "tur": "gorev",
@@ -2355,18 +2355,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Peritonsiller apse trismus, yutma ağrısı ve uvulanın karşı tarafa itilmesiyle seyreder; odontojenik pterigomandibular veya parafaringeal aralık enfeksiyonlarıyla karıştırılabilir. Tonsillit ve tonsillektomi sonrası ağrı N. glossopharyngeus yoluyla kulağa yansıyabilir."
+     "tr": "Peritonsiller apse aynı tarafta tonsil büyümesine ve uvulanın karşı tarafa itilmesine yol açar; enfeksiyon parafaringeal aralığa yayıldığında ağrı, trismus ve yutma güçlüğü ortaya çıkar. Tonsillit ve tonsillektomi sonrası ağrı N. glossopharyngeus yoluyla kulağa yansıyabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "642, 761–763, 771"
+     "sayfa": "84–85, 599, 642, 757, 761–763, 771–772"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "896–898"
+     "sayfa": "896–899, 910"
     }
    ]
   },
@@ -2450,11 +2450,11 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "En kalın kraniyal sinirdir; pons'tan çıkıp pars petrosa tepesindeki dura cebi olan cavum trigeminale'ye (Meckel boşluğu) uzanır. Buradaki yarım ay biçimli ganglion trigeminale'nin (Gasser gangliyonu) medialinde A. carotis interna ve sinus cavernosus'un arka kısmı bulunur."
+     "tr": "En kalın kraniyal sinirdir; pons'tan çıkıp pars petrosa tepesindeki dura cebi olan cavum trigeminale'ye (Meckel boşluğu) uzanır. Buradaki yarım ay biçimli ganglion trigeminale, içinde A. carotis interna'nın bulunduğu sinus cavernosus ile sfenoid kemik gövdesinin lateralinde yer alır."
     },
     {
      "tur": "kokenLif",
-     "tr": "Karma sinirdir: duyusal (GSA) lifler üç bölümde, motor (SVE) lifler yalnızca V3'te bulunur. Ciliare, pterygopalatinum, oticum ve submandibulare gangliyonları dallarıyla ilişkilidir; ancak bunların preganglionik lifleri III., VII. ve IX. kraniyal sinirlerden gelir."
+     "tr": "Karma sinirdir: duyusal (GSA) lifler üç bölümde, motor (SVE) lifler yalnızca V3'te bulunur. Ganglion ciliare, ganglion pterygopalatinum, ganglion oticum ve ganglion submandibulare, sinirin dallarıyla ilişkilidir; ancak bunların preganglionik lifleri III., VII. ve IX. kraniyal sinirlerden gelir."
     },
     {
      "tur": "dallari",
@@ -2462,22 +2462,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "Yüz derisinin büyük bölümü, göz, burun boşluğu ve sinüsler, ağız mukozası, dişler ve diş eti, dilin ön üçte ikisinin genel duyusu ile ön ve orta kafa çukuru dura'sı; V3 ile çiğneme kasları."
+     "tr": "Yüz derisinin büyük bölümü, göz, burun boşluğu ve sinüsler, ağız mukozası, dişler ve diş eti, dilin ön üçte ikisi ile ön ve orta kafa çukuru dura'sının genel duyusunu taşır; V3 ile çiğneme kaslarını innerve eder."
     },
     {
      "tur": "klinik",
-     "tr": "Pulpa kaynaklı ağrı orta hattı nadiren geçer, ancak çeneler arasında veya kulağa yansıyabilir; kaynağın belirlenmesinde seçici test anestezisi yardımcıdır. HSV-1 gangliyonda latent kalır; dental işlem veya travma sonrası herpes labialis tetiklenebilir. Trigeminal nevraljide perkütan gangliyon girişimleri foramen ovale yoluyla yapılır."
+     "tr": "Varicella-zoster virüsü ganglion trigeminale'de sessiz kalabilir; yeniden etkinleşen herpes zoster en sık V1 alanında ağrılı veziküllere ve kornea ülserasyonuna yol açabilir. Trigeminal nevraljide perkütan gangliyon girişimleri foramen ovale yoluyla yapılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "495"
+     "sayfa": "69, 434, 451, 484, 495, 615, 619–620, 622–623, 700, 736, 738, 842"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "946, 955, 1080, 1087, 1089"
+     "sayfa": "942, 946, 955, 960, 962, 964, 1078, 1080, 1082, 1087–1090"
     }
    ]
   },
@@ -2495,7 +2495,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Trigeminal sinirin yalnızca duyusal, en küçük bölümüdür; sinus cavernosus'un yan duvarından fissura orbitalis superior'a uzanır ve N. lacrimalis, N. frontalis, N. nasociliaris dallarına ayrılır. Kornea refleksinin afferent kolunu oluşturur; dental anestezinin doğrudan hedefi değildir."
+    "tr": "Trigeminal sinirin yalnızca duyusal, en küçük bölümüdür; sinus cavernosus'un yan duvarından fissura orbitalis superior'a uzanır ve N. lacrimalis, N. frontalis, N. nasociliaris dallarına ayrılır. Kornea refleksinin afferent kolunu oluşturur."
    },
    "bolumler": [
     {
@@ -2508,7 +2508,7 @@
     },
     {
      "tur": "dallari",
-     "tr": "N. lacrimalis, N. frontalis (N. supraorbitalis ve N. supratrochlearis), N. nasociliaris (Nn. ciliares longi, ethmoidal dallar, N. infratrochlearis) ve tentoryuma giden meningeal dal."
+     "tr": "N. lacrimalis, N. frontalis (N. supraorbitalis ve N. supratrochlearis), N. nasociliaris (Nn. ciliares longi, etmoidal dallar, N. infratrochlearis) ve tentoryuma giden meningeal dal."
     },
     {
      "tur": "gorev",
@@ -2516,18 +2516,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kornea refleksinin afferent koludur (efferent kol N. facialis). Herpes zoster oftalmikusta burun ucunda veya yanında lezyon bulunması (Hutchinson bulgusu) göz tutulumu riskini düşündürür. Dental anestezi tekniklerinin doğrudan hedefi değildir."
+     "tr": "Kornea refleksinin afferent koludur (efferent kol N. facialis). Herpes zoster enfeksiyonunun ganglion trigeminale'yi tuttuğu olgularda en sık oftalmik dal etkilenir; sinir dağılımı boyunca veziküler döküntü görülür ve sıklıkla kornea tutularak ağrılı ülserasyona ve nedbeleşmeye yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "619, 686"
+     "sayfa": "69, 434, 496, 594, 619–620, 623–624, 686, 750, 753–755, 841–843"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "945, 966, 998, 1088"
+     "sayfa": "944–946, 955, 963–964, 966, 986–987, 998, 1005, 1052, 1054, 1088–1090"
     }
    ]
   },
@@ -2552,11 +2552,11 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Ganglion trigeminale'den çıkar, sinus cavernosus'un yan duvarının alt kısmında öne seyreder; meningeal dalını kafatası içinde verip foramen rotundum'dan fossa pterygopalatina'ya geçer. Fissura orbitalis inferior'dan orbita alt duvarına girer ve N. infraorbitalis adıyla sulcus ve canalis infraorbitalis'ten geçerek foramen infraorbitale'den yüze çıkar."
+     "tr": "Ganglion trigeminale'den çıkar, sinus cavernosus düzeyinin aşağısında, orta kafa çukuru durası altında öne seyreder; meningeal dalını kafatası içinde verip foramen rotundum'dan fossa pterygopalatina'ya geçer. Fissura orbitalis inferior'dan orbita alt duvarına girer ve N. infraorbitalis adıyla sulcus ve canalis infraorbitalis'ten geçerek foramen infraorbitale'den yüze çıkar."
     },
     {
      "tur": "kokenLif",
-     "tr": "Yalnızca duyusaldır (GSA); ganglion pterygopalatinum'dan gelen otonom lifleri gözyaşı bezine, burun ve damak bezlerine taşır."
+     "tr": "Yalnızca duyusaldır (GSA); ganglion pterygopalatinum'dan gelen otonom lifleri burun ve damak bezlerine taşır. Gözyaşı bezine giden parasempatik lifler ise çoğunlukla gangliyondan doğrudan orbital dallarla, kısmen de N. zygomaticus üzerinden ulaşır."
     },
     {
      "tur": "dallari",
@@ -2568,18 +2568,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Maksiller blok (yüksek tüber veya canalis palatinus major yolu) yarım maksillayı anestezi eder; PSA, MSA, ASA, büyük palatin ve nazopalatin bloklar bu dallara yöneliktir. MSA siniri her bireyde bulunmaz; yokluğunda premolarlar ve birinci molar mezyobukkal kökü ASA ve/veya PSA dallarınca innerve edilir. Zigomatikomaksiller kırıklarda infraorbital uyuşukluk sıktır."
+     "tr": "Üst çenede uygulanan N. infraorbitalis, N. palatinus major, N. nasopalatinus ve tüber maksilla düzeyindeki R. alveolaris superior posterior blokları ile diş kökleri çevresine yapılan infiltrasyon anestezisi bu sinirin dallarını hedefler. R. alveolaris superior medius değişken bir daldır; çift ya da üçlü olabileceği gibi hiç bulunmayabilir. Orbita tabanı kırıkları (blowout) ve maksillayı tutan orta yüz kırıkları, sulcus veya foramen infraorbitale düzeyinde N. infraorbitalis'i zedeleyerek orta yüz derisinde duyu kaybına ya da paresteziye yol açabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "687, 738"
+     "sayfa": "434, 495, 594, 615, 620, 623, 675, 687, 692, 694, 710–711, 738–739, 750, 755, 828, 843, 847"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "946, 1045"
+     "sayfa": "931, 944, 946, 954, 1002, 1024, 1027, 1030, 1041–1042, 1044–1045, 1047, 1053, 1057, 1082, 1088, 1090, 1101, 1104"
     }
    ]
   },
@@ -2600,7 +2600,7 @@
     ]
    },
    "kisaca": {
-    "tr": "V3'ün foramen ovale'nin altında ayrılan küçük, çoğunlukla motor bölümüdür; masseter, temporal ve lateral pterigoid kasları innerve eder. Duyusal dalı N. buccalis alt molarların bukkal diş etinin duyusunu taşır; İANB bu alanı etkilemez."
+    "tr": "V3'ün foramen ovale'nin altında ayrılan küçük, çoğunlukla motor bölümüdür; masseter, temporal ve lateral pterigoid kasları innerve eder. Duyusal dalı N. buccalis alt molarların bukkal diş etinin duyusunu taşır; N. alveolaris inferior bloğu bu alanı etkilemez."
    },
    "bolumler": [
     {
@@ -2609,7 +2609,7 @@
     },
     {
      "tur": "kokenLif",
-     "tr": "Büyük ölçüde motor (SVE) liflerden oluşur; saf duyusal (GSA) tek dalı N. buccalis'tir. Bölünmeden önce ana gövdeden R. meningeus (N. spinosus) ve N. pterygoideus medialis çıkar; ikincisi ganglion oticum'dan sinaps yapmadan geçen liflerle M. tensor veli palatini ve M. tensor tympani'yi de innerve eder."
+     "tr": "Büyük ölçüde motor (SVE) liflerden oluşur; duyusal (GSA) dalı N. buccalis olmakla birlikte, bu dal seyri sırasında M. pterygoideus lateralis'e motor lifler de taşır. Bölünmeden önce ana gövdeden R. meningeus (N. spinosus) ve N. pterygoideus medialis çıkar; ikincisi ganglion oticum'dan sinaps yapmadan geçen liflerle M. tensor veli palatini ve M. tensor tympani'yi de innerve eder."
     },
     {
      "tur": "dallari",
@@ -2617,18 +2617,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "M. masseter, M. temporalis ve M. pterygoideus lateralis'in motor innervasyonu; N. buccalis ile yanak derisi, mukozası ve alt molarların bukkal diş eti."
+     "tr": "M. masseter, M. temporalis ve M. pterygoideus lateralis'in motor innervasyonu; N. buccalis ile yanak derisi, yanak mukozası ve alt molarların bukkal diş etinin duyusal innervasyonu."
     },
     {
      "tur": "klinik",
-     "tr": "İANB bu dalları etkilemez; alt molarların bukkal yumuşak dokusu için uzun bukkal blok gerekir. N. massetericus, yüz felcinde fasiyal sinire aktarım (reanimasyon) cerrahisinde sık kullanılan bir donördür ve TME'nin duyusal innervasyonuna da katılır."
+     "tr": "N. alveolaris inferior bloğu bu dalları etkilemediğinden, alt molarların bukkal diş eti ve yanak bölgesi için ayrıca N. buccalis bloğu gerekir. N. massetericus, TME'nin duyusal innervasyonuna da katılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "736"
+     "sayfa": "434, 687, 691, 711, 719, 729, 731–732, 736"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "945, 955, 1014, 1016, 1018, 1020, 1022, 1024, 1076, 1090–1091"
     }
    ]
   },
@@ -2648,7 +2652,7 @@
     ]
    },
    "kisaca": {
-    "tr": "V3'ün büyük, ağırlıklı duyusal bölümüdür; M. pterygoideus lateralis'in derininde N. auriculotemporalis, N. lingualis ve N. alveolaris inferior'a ayrılır. İANB son ikisini birlikte uyuşturur; N. auriculotemporalis TME duyusunu taşır."
+    "tr": "V3'ün büyük, ağırlıklı duyusal bölümüdür; M. pterygoideus lateralis'in derininde N. auriculotemporalis, N. lingualis ve N. alveolaris inferior'a ayrılır. N. alveolaris inferior bloğu (İANB) son ikisini birlikte uyuşturur; N. auriculotemporalis TME duyusunu taşır."
    },
    "bolumler": [
     {
@@ -2669,14 +2673,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "İANB, pterigomandibular aralıkta N. alveolaris inferior ve N. lingualis'i birlikte hedefler. N. auriculotemporalis TME'nin başlıca duyu siniridir; TME ağrısının kulak önüne yansıması bununla ilişkilidir. Parotidektomi sonrası Frey sendromu (yemekle yüzde terleme ve kızarma) bu sinirin parasempatik liflerinin ter bezlerine yanlış rejenerasyonuyla oluşur."
+     "tr": "İANB, pterigomandibular aralıkta N. alveolaris inferior ve N. lingualis'i birlikte hedefler. N. auriculotemporalis TME'nin başlıca duyu siniridir. Parotidektomi sonrası Frey sendromu (yemekle yüzde terleme ve kızarma) bu sinirin parasempatik liflerinin ter bezlerine yanlış rejenerasyonuyla oluşur."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "736"
+     "sayfa": "434, 594, 629, 687, 689–692, 700–701, 711–712, 716, 724, 729, 732–733, 736–737, 798–799"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "945, 1008–1009, 1014, 1020, 1024, 1060, 1090–1091"
     }
    ]
   },
@@ -2695,31 +2703,35 @@
     ]
    },
    "kisaca": {
-    "tr": "N. mandibularis'in ön bölümünün tek duyusal dalıdır; M. pterygoideus lateralis'in başları arasından geçip yanak derisi, mukozası ve alt molarların bukkal diş etinin duyusunu taşır. Standart İANB ile anestezi olmaz; gerektiğinde uzun bukkal blok eklenir."
+    "tr": "N. mandibularis'in ön bölümünün tek duyusal dalıdır; M. pterygoideus lateralis'in başları arasından geçip yanak derisi, mukozası ve alt molarların bukkal diş etinin duyusunu taşır. N. alveolaris inferior bloğu bu siniri uyuşturmaz; gerektiğinde N. buccalis bloğu ayrıca uygulanır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "N. mandibularis'in ön bölümünden çıkar; M. pterygoideus lateralis'in iki başı arasından geçip M. temporalis'in alt kısmının derininden veya içinden ramusun ön kenarına ulaşır. Bu kenarı yaklaşık alt molarların oklüzal düzlemi hizasında çaprazlar, M. buccinator'un dış yüzüne dağılır ve kası delerek mukozaya ulaşır."
+     "tr": "N. mandibularis'in ön bölümünden çıkar; M. pterygoideus lateralis'in iki başı arasından geçip M. temporalis tendonunun derininden aşağı iner. Ramus mandibulae'nin derininden ve M. masseter'in önünden dış yana doğru yüze çıkar; M. bucinator'un dış yüzüne dağılıp N. facialis'in bukkal dallarıyla birleşir."
     },
     {
      "tur": "kokenLif",
-     "tr": "Ön bölümün tek duyusal (GSA) dalıdır. M. buccinator'u innerve etmez; bu kasın motor siniri N. facialis'in bukkal dallarıdır, bukkal sinir kası yalnızca mukozaya ulaşmak için deler."
+     "tr": "Ön bölümün tek duyusal (GSA) dalıdır. M. bucinator'u innerve etmez; bu kasın motor siniri N. facialis'in bukkal dallarıdır."
     },
     {
      "tur": "gorev",
-     "tr": "Yanak derisi ve mukozasının, alt molarların (bazen premolarların da) bukkal diş eti ve mukoperiostunun genel duyusunu taşır."
+     "tr": "Yanak derisi ve mukozasının, alt molarların bukkal diş etinin genel duyusunu taşır."
     },
     {
      "tur": "klinik",
-     "tr": "Standart İANB bu siniri anestezi etmez; alt molar çekimi veya bukkal flep için uzun bukkal blok, son moların distal-bukkalindeki mukozaya oklüzal düzlem hizasında yapılır. Gow-Gates tekniğinde çoğunlukla birlikte anestezi olur. N. facialis'in bukkal dallarıyla karıştırılmamalıdır."
+     "tr": "Standart N. alveolaris inferior bloğu alt molarların bukkal diş etini uyuşturmaz; yanak derisi ve mukozasını anestezi etmek için N. buccalis bloğu, üçüncü alt moların arkasındaki Fossa retromolaris'i örten mukozaya uygulanır. Ekstraoral N. mandibularis bloğunda ise N. mandibularis'in diğer dallarıyla birlikte genellikle bloke olur. N. facialis'in bukkal dallarıyla karıştırılmamalıdır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "711, 736"
+     "sayfa": "434, 680, 687, 691–692, 711, 732, 736"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "945, 948, 955, 1014, 1020, 1024, 1090"
     }
    ]
   },
@@ -2736,7 +2748,7 @@
     ]
    },
    "kisaca": {
-    "tr": "N. mandibularis'in duyu dalıdır; üçüncü molar lingualinde mukoza altından geçip ağız döşemesinde dile ulaşır. Dilin ön üçte ikisinin genel duyusunu ve chorda tympani ile tadını taşır; yirmi yaş dişi cerrahisinde ve İANB'de hasarlanabilir."
+    "tr": "N. mandibularis'in duyu dalıdır; üçüncü molar lingualinde mukoza altından geçip ağız döşemesinde dile ulaşır. Dilin ön üçte ikisinin genel duyusunu ve chorda tympani ile tadını taşır; yirmi yaş dişi cerrahisinde hasarlanabilir."
    },
    "bolumler": [
     {
@@ -2753,22 +2765,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "Dilin ön üçte ikisinin genel duyusu ve (chorda tympani lifleriyle) tadı, ağız döşemesi ve alt dişlerin lingual diş eti; submandibular ve sublingual bez salgısı."
+     "tr": "Dilin ön üçte ikisi, ağız döşemesi ve alt çene lingual diş etinin genel duyusu; dilin ön üçte ikisinin (chorda tympani lifleriyle) tadı; submandibular ve sublingual bez salgısı."
     },
     {
      "tur": "klinik",
-     "tr": "Üçüncü molar bölgesinde sinir bazı bireylerde alveol kreti hizasında veya üzerindedir; distal insizyon bukkale yönlendirilir, lingual flep dikkatle korunur. Hasarında aynı taraf dilin ön kısmında uyuşma ve tat kaybı olur; İANB ile ilişkili kalıcı parestezilerde en sık etkilenen sinirdir. Wharton kanalı taşlarının (sialolit) cerrahisinde kanalla çaprazlaştığı yer korunmalıdır."
+     "tr": "Üçüncü molar bölgesinde lingual kemik incedir ve sinir bazı bireylerde alveol kretinin üzerinde yer alabilir; bu nedenle diş çekimi sırasında yaralanmaya açıktır. Hasarında aynı taraf dilin ön kısmında uyuşma ve tat kaybı olur. Wharton kanalı taşlarının (sialolit) cerrahisinde kanalla çaprazlaştığı yer korunmalıdır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "700, 714, 736"
+     "sayfa": "434, 699–701, 710, 713–714, 736–737"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1014, 1038–1039, 1082"
+     "sayfa": "55, 1014, 1034, 1038–1039, 1041, 1043, 1082, 1090–1091"
     }
    ]
   },
@@ -2789,12 +2801,12 @@
     ]
    },
    "kisaca": {
-    "tr": "N. mandibularis'in arka bölümünün en büyük dalıdır; foramen mandibulae'den canalis mandibulae'ye girerek alt dişlerin, alt dudak ve çene derisinin duyusunu taşır. İANB'nin hedefidir; üçüncü molar cerrahisi ve implantta yaralanabilir."
+    "tr": "N. mandibularis'in arka bölümünün üç ana dalından biridir; foramen alveolare inferius'tan canalis mandibulae'ye girerek alt dişlerin, alt dudak ve çene derisinin duyusunu taşır. İnferior alveolar sinir bloğunun hedefidir; üçüncü molar cerrahisi ve implantta yaralanabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "N. mandibularis arka bölümünün en büyük dalıdır; M. pterygoideus lateralis'in derininden iner, Lig. sphenomandibulare ile ramus arasından (pterigomandibular aralık) ramus iç yüzünün ortasındaki foramen mandibulae'ye girer; foramenin ön-iç kenarında lingula bulunur. Canalis mandibulae'de arter ve venle birlikte molar köklerinin altında ilerler, premolarlar hizasında N. mentalis ve insiziv dala ayrılır."
+     "tr": "N. mandibularis'in arka bölümünün üç ana dalından biridir; M. pterygoideus lateralis'in derininden iner, pterigomandibular aralıkta Lig. sphenomandibulare ile ramus arasından geçerek ramus iç yüzünün ortasındaki foramen alveolare inferius'a girer; foramenin ön-iç kenarında lingula bulunur. Canalis mandibulae'de arter ve venle birlikte molar köklerinin altında ilerler, premolarlar hizasında N. mentalis ve insiziv dala ayrılır."
     },
     {
      "tur": "kokenLif",
@@ -2806,22 +2818,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "Tüm alt çene dişlerinin pulpası ve periodonsiyumu, kesici–premolar bölgesinin labial ve bukkal diş eti, alt dudak ve çene derisi; M. mylohyoideus ve M. digastricus ön karnı."
+     "tr": "Tüm alt çene dişlerinin pulpası ve periodonsiyumu, kesici–premolar bölgesinin labial ve bukkal diş eti, alt dudak ve çene derisi; M. mylohyoideus ve M. digastricus'un ön karnı."
     },
     {
      "tur": "klinik",
-     "tr": "İANB'de iğne raphe pterygomandibularis'in dışından, koronoid çentik yüksekliğinde ve karşı taraf premolarlar üzerinden ilerletilir; yaklaşık 20–25 mm derinlikte lingulanın üzerinde kemiğe temas edilir, pozitif aspirasyon sıklığı yaklaşık %10–15'tir. Üçüncü molar cerrahisi ve implant hazırlığında kanal yaralanması alt dudak ve çene parestezisine yol açabilir; implant ile kanal arasında yaklaşık 2 mm güvenlik mesafesi önerilir, panoramikte yakınlık bulgusu varsa KIBT (CBCT) istenir. Bifid kanallar ve yardımcı foramenler blok başarısızlığını açıklayabilir."
+     "tr": "İnferior alveolar sinir bloğunda enjeksiyon, raphe pterygomandibularis'i içeren mukozal kıvrımın dışından ve ramus ön kenarının içinden lingula komşuluğundaki foramen alveolare inferius çevresine yapılır. Üçüncü molar cerrahisi ve implant hazırlığında kanal yaralanması alt dudak ve çene parestezisine yol açabilir. Bifid kanallar ve yardımcı foramenler blok başarısızlığını açıklayabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "712, 724, 736"
+     "sayfa": "262, 309, 635, 680, 687, 691, 703, 710–712, 716, 724, 732, 734, 736, 761"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1014, 1020"
+     "sayfa": "55, 864, 945, 957, 1014, 1018, 1020, 1024, 1041, 1080, 1088, 1091"
     }
    ]
   },
@@ -2838,12 +2850,12 @@
     ]
    },
    "kisaca": {
-    "tr": "N. alveolaris inferior'dan foramen mandibulae'ye girmeden hemen önce ayrılan, sulcus mylohyoideus'ta inen motor daldır; M. mylohyoideus ve M. digastricus ön karnını innerve eder. Alt dişlere olası yardımcı duyusal katkısı, blok başarısızlığında akılda tutulur."
+    "tr": "N. alveolaris inferior'dan foramen alveolare inferius'a girmeden hemen önce ayrılan, sulcus mylohyoideus'ta inen motor daldır; M. mylohyoideus'u ve M. digastricus'un ön karnını innerve eder. Alt dişlere olası yardımcı lif katkısı, diş anestezisindeki sinir bloğu teknikleri açısından önem taşır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "N. alveolaris inferior'dan foramen mandibulae'ye girmeden hemen önce ayrılır; çoğunlukla Lig. sphenomandibulare'yi delerek ramus iç yüzündeki sulcus mylohyoideus'ta, aynı adlı arter dalıyla birlikte aşağı-öne iner ve M. mylohyoideus'un alt yüzüne ulaşır."
+     "tr": "N. alveolaris inferior'dan foramen alveolare inferius'a girmeden hemen önce ayrılır; Lig. sphenomandibulare'yi delerek ramus mandibulae'nin iç yüzündeki sulcus mylohyoideus'ta, aynı adlı arter dalıyla birlikte aşağı-öne iner ve M. mylohyoideus'un alt yüzüne ulaşır."
     },
     {
      "tur": "kokenLif",
@@ -2851,22 +2863,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "M. mylohyoideus ve M. digastricus ön karnını innerve eder. Bazı bireylerde submental deriye ve lingual foramenler yoluyla alt dişlere yardımcı duyusal dallar verdiği bildirilmiştir; bu katkının önemi tartışmalıdır."
+     "tr": "M. mylohyoideus'u ve M. digastricus'un ön karnını innerve eder. Çene ucu derisine ince dallar verir; ayrıca mandibuladaki aksesuar foramenler aracılığıyla alt dişlere yardımcı lifler gönderebilir."
     },
     {
      "tur": "klinik",
-     "tr": "Alt dudakta uyuşukluk olmasına karşın alt molar veya kesicilerde duyarlılık sürüyorsa yardımcı innervasyon düşünülebilir; dişin apeksi hizasında lingual ek infiltrasyon veya sinir ayrılmadan önceki düzeyi hedefleyen Gow-Gates tekniği uygulanabilir. Submandibular bölge cerrahisinde M. mylohyoideus'un alt yüzünde bulunur."
+     "tr": "Mandibuladaki aksesuar foramenler aracılığıyla alt dişlere yardımcı sinir lifleri taşıyabilmesi, diş anestezisinde uygulanan sinir bloğu teknikleri açısından önem taşır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "711–712, 736"
+     "sayfa": "434, 495, 635, 693–694, 711–712, 724, 727, 736"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "864, 1091"
+     "sayfa": "861, 864, 1018–1019, 1038, 1080, 1088, 1091"
     }
    ]
   },
@@ -2886,12 +2898,12 @@
     ]
    },
    "kisaca": {
-    "tr": "N. alveolaris inferior'un foramen mentale'den çıkan uç dalıdır; çene derisi, alt dudak ve ön bölge labial diş etinin duyusunu taşır. Foramen çoğunlukla premolarlar altındadır; implant planlamasında ön döngü KIBT ile incelenmelidir."
+    "tr": "N. alveolaris inferior'un foramen mentale'den çıkan uç dalıdır; çene derisi, alt dudak ve ön bölge labial diş etinin duyusunu taşır. Foramen çoğunlukla premolarlar altındadır; implant cerrahisinde sinirin ön döngüsü ve üç boyutlu seyri dikkate alınmalıdır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "N. alveolaris inferior'un uç dalıdır; foramen mentale'den çıkar ve M. depressor anguli oris'in altında dallarına ayrılır. Foramen çoğunlukla ikinci premoların altında veya iki premolar arasında, dişli erişkinde alveol kreti ile mandibula alt kenarının ortasına yakın düzeydedir; konumu topluma göre değişir ve açıklığı yukarı-arkaya bakar."
+     "tr": "N. alveolaris inferior'un uç dalıdır; foramen mentale'den yukarı, arkaya ve dışa doğru çıkar çıkmaz üç dala ayrılır ve dalları M. depressor anguli oris ile platysma lifleri arasından geçer. Foramen çoğunlukla ikinci premoların altında veya iki premolar arasında, dişli erişkinde alveol kreti ile mandibula alt kenarının ortasına yakın düzeydedir; konumu kanin ile birinci molar düzeyi arasında değişebilir ve açıklığı arkaya bakar."
     },
     {
      "tur": "kokenLif",
@@ -2907,14 +2919,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Mental blok yumuşak dokuyu anestezi eder; çözelti, iğne foramene sokulmadan foramen ağzına yavaşça bırakılıp bölgeye yaklaşık 2 dakika parmakla bastırılarak foramene girmesi sağlanırsa (insiziv blok) premolar, kanin ve kesicilerin pulpası da anestezi olur. Kanal foramene açılmadan önce öne uzanıp geri dönebilir (ön döngü); uzunluğu bireyseldir ve panoramikte güvenilir değerlendirilemez, foramen önüne implant planlanırken KIBT (CBCT) ile incelenmelidir. İleri rezorbe dişsiz mandibulada foramen krete yaklaşır; protez basısı ve kret insizyonları sinire zarar verebilir."
+     "tr": "Foramen mentale'ye yapılan anestezik enjeksiyon (mental sinir bloğu), foramen düzeyinden orta hatta kadar alt dudağın deri ve mukozası ile çene derisini uyuşturur; bu blok dudak ve çene yaralanmalarının onarımında kullanılabilir. Sinir, foramen mentale'den çıkmadan önce mandibula içinde 2–3 mm öne uzanıp geriye kıvrılarak ön döngü oluşturabilir; kanal özellikle foramen önünde düz radyografilerde her zaman kolayca seçilemediğinden dental implant ve mandibula cerrahisinde üç boyutlu seyrinin dikkate alınması gerekir. Dişsiz mandibulada alveol kemiğinin rezorpsiyonuyla foramen ve sinir kemik kretine yaklaşır, hatta açığa çıkabilir; bu durum protez basısıyla çiğneme sırasında ağrıya yol açabilir ve bu bölgedeki cerrahi girişimlerde sinirin korunmasını gerektirir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "687, 712"
+     "sayfa": "434, 597, 687, 692, 703, 711–712, 718, 722, 724–725"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "922, 932, 945, 955, 1014, 1020, 1022, 1024, 1090–1091"
     }
    ]
   },
@@ -2932,7 +2948,7 @@
     ]
    },
    "kisaca": {
-    "tr": "N. facialis'in orta kulaktan geçip fossa infratemporalis'te N. lingualis'e katılan dalıdır; dilin ön üçte ikisinin tat duyusunu taşır ve submandibular ile sublingual bezlere parasempatik lif verir. Üçüncü molar bölgesi N. lingualis hasarında tat da kaybolur."
+    "tr": "N. facialis'in orta kulaktan geçip fossa infratemporalis'te N. lingualis'e katılan dalıdır; dilin ön üçte ikisinin tat duyusunu taşır ve submandibular ile sublingual bezlere parasempatik lif verir."
    },
    "bolumler": [
     {
@@ -2949,18 +2965,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Üçüncü molar bölgesindeki N. lingualis hasarı birleşme yerinin distalinde olduğundan genel duyu kaybına tat kaybı da eşlik eder. Orta kulak cerrahisi veya kronik otit tat bozukluğu yapabilir; Bell paralizisinde tat kaybı, lezyonun chorda tympani'nin ayrıldığı yerin proksimalinde olduğunu gösterir."
+     "tr": "Üçüncü molar bölgesindeki N. lingualis hasarı birleşme yerinin distalinde olduğundan genel duyu kaybına tat kaybı da eşlik eder. Orta kulak cerrahisi tat bozukluğu yapabilir; Bell paralizisinde tat kaybı, lezyonun chorda tympani'nin ayrıldığı yerin proksimalinde olduğunu gösterir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "808"
+     "sayfa": "434, 494, 699–701, 714, 736–737, 802, 804, 808"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1014, 1034, 1039"
+     "sayfa": "956, 1014, 1034, 1039, 1041, 1060, 1064–1065, 1072, 1083, 1091–1092, 1104–1105"
     }
    ]
   },
@@ -2980,7 +2996,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Pons–medulla sınırından çıkıp canalis nervi facialis'ten geçerek foramen stylomastoideum'dan kafatasını terk eden, mimik kaslarını innerve eden karma sinirdir; parotis içinde dallanır. İANB'de parotise verilen anestezik geçici yüz felcine yol açabilir."
+    "tr": "Pons–medulla sınırından çıkıp canalis nervi facialis'ten geçerek foramen stylomastoideum'dan kafatasını terk eden, mimik kaslarını innerve eden karma sinirdir; parotis içinde dallanır."
    },
    "bolumler": [
     {
@@ -2997,22 +3013,22 @@
     },
     {
      "tur": "gorev",
-     "tr": "Mimik kasları, M. buccinator, platysma, M. digastricus arka karnı, M. stylohyoideus ve M. stapedius; dilin ön üçte ikisinin tadı; gözyaşı, burun-damak, submandibular ve sublingual bez salgısı."
+     "tr": "Mimik kasları, M. bucinator, platysma, M. digastricus arka karnı, M. stylohyoideus ve M. stapedius; dilin ön üçte ikisinin tadı; gözyaşı, burun-damak, submandibular ve sublingual bez salgısı."
     },
     {
      "tur": "klinik",
-     "tr": "İANB'de iğne ramusa temas etmeden fazla arkaya ilerlerse anestezik parotise verilebilir ve anestezi süresince geçici yüz felci gelişir; göz kapanamadığından kornea korunmalı, kemik teması sağlanmadan enjeksiyon yapılmamalıdır. Marjinal mandibular dal mandibula kenarında fasiyal damarların yüzeyelinden geçer; submandibular insizyon kenarın yaklaşık 1,5–2 cm altından yapılır."
+     "tr": "Sinir hasarında M. orbicularis oculi felcine bağlı olarak göz kapakları tam kapanamaz ve alt kapak dışa döner; gözyaşı göz yüzeyine dağılamadığı için kornea kurur ve ülserasyona açık hâle gelir. Marjinal mandibular dal, mandibula alt kenarında fasiyal damarların yüzeyelinden geçer; bu dal kenarın altında (ortalama 1,2 cm, kimi zaman 3,6 cm'ye dek) seyredebildiğinden bölgedeki kesiler mandibula alt kenarının en az iki parmak eni veya 4 cm altından yapılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "687, 808"
+     "sayfa": "306, 434, 491, 599, 636, 680, 687–690, 808"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1091"
+     "sayfa": "947–948, 951, 954, 1002, 1008, 1019, 1080, 1091, 1093"
     }
    ]
   },
@@ -3051,18 +3067,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Öğürme refleksinin afferent koludur (efferent kol N. vagus); refleksi güçlü hastalarda ölçü alma ve intraoral radyografide önem taşır. Glossofaringeal nevraljide yutkunmayla tetiklenen boğaz ve kulak ağrısı diş veya TME ağrısıyla karışabilir. Tonsillektomi sonrası kulağa yansıyan ağrı N. tympanicus ile açıklanır."
+     "tr": "Öğürme refleksinin afferent koludur (efferent kol N. vagus). Glossofaringeal nevraljide yutkunmayla tetiklenen kısa süreli şiddetli ağrı boğazda, çene köşesinin arkasında ve kulakta hissedilir. Tonsillektomi sonrası kulağa yansıyan ağrı N. tympanicus ile açıklanır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "280, 309, 652–653"
+     "sayfa": "434, 438, 485, 594, 642–643, 652–653, 690, 700, 761, 763, 766, 807–808"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1077, 1093, 1095"
+     "sayfa": "862–863, 898–899, 910, 1034, 1042, 1077, 1081–1082, 1093–1096, 1105–1106"
     }
    ]
   },
@@ -3080,35 +3096,35 @@
     ]
    },
    "kisaca": {
-    "tr": "Pyramis ile oliva arasından çıkıp canalis nervi hypoglossi'den geçen ve M. hyoglossus'un dış yüzünde ilerleyen sinirdir; M. palatoglossus dışındaki tüm dil kaslarını innerve eder. Tek taraflı lezyonda dil etkilenen tarafa sapar; ağız döşemesi cerrahisinde yaralanabilir."
+    "tr": "Pyramis ile oliva arasından çıkıp canalis hypoglossus'tan geçen ve M. hyoglossus'un dış yüzünde ilerleyen sinirdir; M. palatoglossus dışındaki tüm dil kaslarını innerve eder. Tek taraflı lezyonda dil etkilenen tarafa sapar; boyun diseksiyonu ve karotis endarterektomisi gibi girişimlerde yaralanabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Medulla oblongata'da pyramis ile oliva arasındaki oluktan çıkar ve canalis nervi hypoglossi'den geçer. A. carotis interna ile V. jugularis interna arasında iner, M. digastricus arka karnının altında öne kıvrılarak iç ve dış karotis arterleri ile A. lingualis'in dışından geçer. M. hyoglossus'un dış yüzünde, N. lingualis ve Wharton kanalının altında öne ilerleyerek dil kaslarına dağılır."
+     "tr": "Medulla oblongata'da pyramis ile oliva arasındaki oluktan çıkar ve canalis hypoglossus'tan geçer. A. carotis interna ile V. jugularis interna arasında iner, M. digastricus arka karnının altında öne kıvrılarak A. carotis interna ve A. carotis externa ile A. lingualis'in dışından geçer. M. hyoglossus'un dış yüzünde, N. lingualis ve ductus submandibularis'in altında öne ilerleyerek dil kaslarına dağılır."
     },
     {
      "tur": "kokenLif",
-     "tr": "Somatik motor (GSE) lifler nucleus nervi hypoglossi'den gelir. Sinire katılan C1 lifleri ansa cervicalis'in üst kökünü ve M. geniohyoideus ile M. thyrohyoideus dallarını oluşturur."
+     "tr": "Somatik motor (GSE) lifler nucleus nervi hypoglossi'den gelir. Sinire katılan C1 lifleri ansa cervicalis'in üst kökünü ve M. geniohyoideus ile M. thyreohyoideus dallarını oluşturur."
     },
     {
      "tur": "gorev",
-     "tr": "M. palatoglossus (N. vagus) dışındaki tüm dil içi ve dil dışı kasları innerve eder; konuşma, çiğneme ve yutmada lokmanın yönlendirilmesini sağlar."
+     "tr": "M. palatoglossus (N. vagus) dışındaki tüm dil içi ve dil dışı kasları innerve eder; konuşmada görev alır, çiğneme ve yutmada lokmanın yönlendirilmesini sağlar."
     },
     {
      "tur": "klinik",
-     "tr": "Tek taraflı alt motor nöron lezyonunda dil dışarı çıkarılırken etkilenen tarafa sapar; o tarafta atrofi ve fasikülasyon görülür. Submandibular bez eksizyonu ve ağız döşemesi cerrahisinde M. hyoglossus üzerindeki konumu nedeniyle yaralanma riski taşır."
+     "tr": "Tek taraflı alt motor nöron lezyonunda dil dışarı çıkarılırken etkilenen tarafa sapar; o tarafta atrofi ve fasikülasyon görülür. Boyun diseksiyonu, karotis endarterektomisi ve entübasyon gibi girişimlerde iyatrojenik olarak; ayrıca mandibula veya kafa tabanı kırıkları ile boyun kesilerinde yaralanabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "262, 309, 484, 651, 655, 699"
+     "sayfa": "262, 309, 432, 434, 484, 488–489, 651, 655, 696, 699, 713, 764, 772"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "864, 1099"
+     "sayfa": "864, 866–867, 896, 1022, 1034, 1036, 1042, 1044, 1081, 1083, 1099, 1101, 1106"
     }
    ]
   },
@@ -5295,7 +5311,7 @@
     },
     {
      "tur": "drenajAlani",
-     "tr": "Çene ucu cildi, alt dudağın orta bölümü, ağız döşemesinin ön kısmı, dil ucu ve alt kesici dişlerle bunların diş eti ve periodonsiyumu."
+     "tr": "Çene ucu cildi, alt dudağın orta bölümü, ağız döşemesi, dil ucu ve alt kesici dişlerle bu dişlerin labiyal diş eti."
     },
     {
      "tur": "akisYonu",
@@ -5303,18 +5319,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Alt kesicilerin periapikal ve periodontal enfeksiyonlarında ilk büyüyen düğümlerdir. Alt dudak orta bölümü, dil ucu ve ön ağız döşemesi kanserlerinde erken metastaz yeridir; orta hat lezyonlarında boynun iki tarafı da değerlendirilir ve ağız kanserinde elektif (supraomohyoid) boyun diseksiyonu seviye I–III'ü kapsar."
+     "tr": "Alt dudak orta bölümü, dil ucu ve ağız döşemesi kanserlerinde metastaz yeridir; orta hat lezyonlarında boynun iki tarafı da değerlendirilir ve seçici (supraomohyoid) boyun diseksiyonu seviye I–III'ü kapsar."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "649, 685"
+     "sayfa": "631, 649, 685, 692, 699, 711"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "861"
+     "sayfa": "861, 951, 957, 1022, 1036"
     }
    ]
   },
@@ -5333,7 +5349,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Submandibular üçgende, çoğu bezin yüzeyinde, A. ve V. facialis çevresindeki seviye IB düğümleridir. Alt kesiciler dışındaki dişlerin çoğunu, üst dudağı, alt dudağın yan bölümlerini, ağız döşemesini drene eder; premolar–molar kaynaklı odontojenik enfeksiyonlarda en sık büyür."
+    "tr": "Submandibular üçgende, çoğu bezin yüzeyinde, A. ve V. facialis çevresindeki seviye IB düğümleridir. Alt kesiciler dışındaki dişlerin çoğunu, üst dudağı ve alt dudağın yan bölümlerini drene eder."
    },
    "bolumler": [
     {
@@ -5342,7 +5358,7 @@
     },
     {
      "tur": "drenajAlani",
-     "tr": "Alt kesiciler dışındaki dişlerin çoğu ve diş etleri, üst dudak ve alt dudağın yan bölümleri, yanak, burnun yan tarafı, sert damağın ön kısmı, dilin ön bölümünün kenarları, ağız döşemesi ile submandibular ve sublingual bezler; submental düğümlerin eferentlerini de alır."
+     "tr": "Alt kesiciler dışındaki dişlerin çoğu ve diş etleri, üst dudak ve alt dudağın yan bölümleri, yanak, burnun yan tarafı, dilin ön bölümünün kenarları ile submandibular bez; submental düğümlerin eferentlerini de alır."
     },
     {
      "tur": "akisYonu",
@@ -5350,10 +5366,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Premolar ve molar dişlerden kaynaklanan odontojenik enfeksiyonlarda en sık büyüyen düğümlerdir; ağrılı, hassas ve hareketli düğüm akut iltihabı, sert, ağrısız ve fikse düğüm metastazı düşündürür. Dil kenarı, ağız döşemesi, yanak, alveol ve dudak kanserlerinde sık tutulur ve N evrelemesinde değerlendirilir; palpasyonda baş hafifçe öne ve muayene edilen tarafa eğilir, düğümler submandibular bezden ayırt edilir."
+     "tr": "Enfeksiyonlarda ağrılı ve hassas biçimde büyüyebilir; buna karşılık kanser metastazına bağlı büyüyen düğümler basıyla genellikle ağrısızdır. Alt dudağın yan bölümü ile dil gövdesinin yan kısımlarından ve ağız boşluğu tümörlerinden kaynaklanan metastazlar bu düğümlere (seviye IB) yayılabilir; yayılım düzeninin bilinmesi cerrahi düğüm temizliği ve evreleme için yol göstericidir. Normalde ele gelmeyen bu düğümler büyüdüklerinde mandibula köşesinden alt kenar boyunca ya da mandibula alt kenarının medial ve derininde palpe edilebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "594, 601, 630, 649, 685, 692, 699, 711–713, 744"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "45–46, 204, 852, 860–861, 869, 951–952, 957, 1022, 1027, 1036–1037, 1043"
+    }
+   ]
   },
   {
    "id": "nodus_jugulodigastricus",
@@ -5371,27 +5397,37 @@
     ]
    },
    "kisaca": {
-    "tr": "Derin servikal zincirin üst grubunda, M. digastricus arka karnının V. jugularis interna'yı çaprazladığı yerin hemen altındaki büyük düğümdür (seviye IIA). Palatin tonsil, dilin arka üçte biri ve orofarinksi drene eder; tonsillitte en sık büyüyen düğümdür."
+    "tr": "Derin servikal zincirin üst grubunda, M. digastricus arka karnının V. jugularis interna'yı çaprazladığı yerin hemen altındaki büyük düğümdür (seviye II). Palatin tonsil, dilin arka üçte biri ve orofarinksi drene eder; tonsillitte en sık büyüyen düğümdür."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Derin servikal düğümlerin üst grubunda, M. digastricus arka karnının V. jugularis interna'yı çaprazladığı yerin hemen altında, angulus mandibulae'nin arka-altında bulunan büyük düğümdür; boyun seviye sınıflamasında seviye II (IIA) içindedir."
+     "tr": "Derin servikal düğümlerin üst grubunda, M. digastricus arka karnının V. jugularis interna'yı çaprazladığı yerin hemen altında, angulus mandibulae'nin arka-altında bulunan büyük düğümdür; boyun seviye sınıflamasında seviye II içindedir."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Palatin tonsil, dilin arka üçte biri, dil kenarının arka bölümü ve orofarinks; ayrıca submental ve submandibular düğümler aracılığıyla dişler, diş etleri, dudaklar ve dilin ön bölümünden gelen lenfi alır."
+     "tr": "Palatin tonsil, dilin arka üçte biri, dil kenarının arka bölümü ve orofarinksi drene eder; ayrıca submental ve submandibular düğümler aracılığıyla dişler, diş etleri, dudaklar ve dilin ön bölümünden gelen lenfi alır."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri aşağıdaki derin servikal düğümlere (nodus juguloomohyoideus dâhil) gider; lenf truncus jugularis ile solda ductus thoracicus, sağda ductus lymphaticus dexter aracılığıyla venöz açıya ulaşır."
+     "tr": "Eferentleri aşağıdaki derin servikal düğümlere (nodus juguloomohyoideus dâhil) ya da doğrudan truncus jugularis'e gider; bu lenf solda çoğunlukla ductus thoracicus aracılığıyla, sağda ise genellikle doğrudan ya da kısa bir ductus lymphaticus dexter yoluyla venöz açıya ulaşır."
     },
     {
      "tur": "klinik",
-     "tr": "Tonsillit ve farenjitte angulus mandibulae altında en sık palpe edilen büyümüş düğümdür; alt üçüncü molar perikoronitinde submandibular düğümlerle birlikte büyüyebilir. Dil, ağız döşemesi ve orofarinks kanserlerinde en sık metastaz alan düğümlerdendir; dil kanserinde metastaz seviye I'i atlayarak doğrudan seviye II–III'e ulaşabileceğinden bu bölge mutlaka değerlendirilir."
+     "tr": "Tonsillitte angulus mandibulae altında en sık palpe edilen büyümüş düğümdür. Dil (özellikle arka bölümü) ve tonsil/orofarinks kanserlerinde üst derin servikal düğümlere metastaz görülebilir; dilin arka bölümü ile orta hatta yakın kesimlerinin lenf drenajı iki taraflı olabildiğinden her iki boyun zinciri de tutulabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "601, 647–650, 685, 692, 699, 711, 757, 763"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "899, 902–903, 951–952, 1027, 1034, 1036–1037, 1043"
+    }
+   ]
   },
   {
    "id": "gingiva",
@@ -6969,7 +7005,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Kafatası boşluğunda meninkslerle sarılı, foramen magnum'da omurilikle devam eden merkezî sinir sistemi bölümüdür; büyük beyin, ara beyin, beyin sapı ve beyincikten oluşur. N. trigeminus pons'tan çıkar; nevraljisi diş ağrısını taklit edebilir."
+    "tr": "Kafatası boşluğunda meninkslerle sarılı, foramen magnum'da omurilikle devam eden merkezî sinir sistemi bölümüdür; büyük beyin, ara beyin, beyin sapı ve beyincikten oluşur. N. trigeminus pons'tan çıkar."
    },
    "bolumler": [
     {
@@ -6990,18 +7026,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Klasik trigeminus nevraljisinde sinir kökü pons'a girdiği bölgede sıklıkla bir arterin (çoğunlukla A. superior cerebelli) basısı altındadır; ağrı diş ağrısıyla karışarak gereksiz diş tedavilerine yol açabilir. Odontojenik enfeksiyonlar nadiren hematojen yolla ya da komşuluk yoluyla beyin apsesine neden olabilir."
+     "tr": "Klasik trigeminus nevraljisinde sinir kökü pons'a girdiği bölgede sıklıkla bir arterin (%50'ye varan oranda A. superior cerebelli) basısı altındadır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "430"
+     "sayfa": "430, 455, 484, 491, 495, 613–614, 616, 618"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "971"
+     "sayfa": "926, 928, 955, 960, 967, 971, 973–975, 978, 1077, 1087"
     }
    ]
   },
@@ -7020,7 +7056,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Foramen magnum'dan canalis vertebralis içinde inen ve erişkinde çoğunlukla L1–L2'de conus medullaris ile sonlanan merkezî sinir sistemi parçasıdır. Yüksek enerjili yüz travmasında servikal yaralanma eşlik edebilir; atlantoaksiyel instabilitede boyun zorlanmamalıdır."
+    "tr": "Foramen magnum'dan canalis vertebralis içinde inen ve erişkinde çoğunlukla L1–L2'de conus medullaris ile sonlanan merkezî sinir sistemi parçasıdır. Servikal omurga travmaları ve atlantoaksiyel instabilite omurilik basısı ve yaralanmasına yol açabileceğinden ani ve zorlu boyun hareketlerinden kaçınılmalıdır."
    },
    "bolumler": [
     {
@@ -7041,18 +7077,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Yüz ve çene kırıklarında, özellikle yüksek enerjili travmada, servikal omurga ve omurilik yaralanması eşlik edebileceğinden boyun aksi kanıtlanana dek korunur. Atlantoaksiyel instabilite olasılığı bulunan hastalarda (ör. Down sendromu, romatoid artrit) omurilik basısı riski nedeniyle diş tedavisi sırasında boynun zorlu fleksiyon ve ekstansiyonundan kaçınılır."
+     "tr": "Servikal omurga kırık ve çıkıkları ile boynun şiddetli hiperekstansiyon veya hiperfleksiyon yaralanmaları omurilik zedelenmesine ve tetraplejiye yol açabilir. Atlantoaksiyel instabilite olasılığı bulunan hastalarda (ör. Down sendromu, romatoid artrit) omurilik basısı riski nedeniyle ani ve zorlu boyun hareketlerinden kaçınılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "920"
+     "sayfa": "464, 900, 906, 914–915, 919–920, 922–924, 930, 940, 1116"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "130, 132"
+     "sayfa": "47, 50–51, 55, 77, 91–92, 112, 114, 130–132, 134–136, 141, 196, 200"
     }
    ]
   },
@@ -7281,7 +7317,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Retina ganglion hücrelerinin aksonlarından oluşan, orbitada kas konisi içinde canalis opticus'a uzanan merkezi sinir sistemi yoludur; görme duyusunu taşır. Orbitaya yayılan odontojenik enfeksiyonlar kalıcı görme kaybına yol açabilir."
+    "tr": "Retina ganglion hücrelerinin aksonlarından oluşan, orbitada kas konisi içinde canalis opticus'a uzanan merkezi sinir sistemi yoludur; görme duyusunu taşır."
    },
    "bolumler": [
     {
@@ -7298,22 +7334,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Orbita yağı içinde, yağdan ayrışan (BT'de daha yoğun, T1 MR'da daha koyu) bir yapı olarak izlenir; aksiyel kesitte göz küresinden orbita tepesine uzanan şerit, koronal kesitte rektus kaslarıyla çevrili yuvarlak bir kesittir. Kontrastlı BT'de A. ophthalmica çoğunlukla sinirin üstünden dıştan içe çaprazlayan ince parlak bir damar olarak görülebilir."
+     "tr": "Orbita yağı içinde, yağdan ayrışan (BT'de daha yoğun, T1 MR'da daha koyu) bir yapı olarak izlenir; aksiyel kesitte göz küresinden orbita tepesine uzanan şerit, koronal kesitte rektus kaslarıyla çevrili yuvarlak bir kesittir. Kontrastlı BT'de A. ophthalmica, siniri genellikle üstünden ya da altından dıştan içe çaprazlayan ince parlak bir damar olarak görülebilir."
     },
     {
      "tur": "klinik",
-     "tr": "Orbitaya yayılan odontojenik enfeksiyonlar orbita apsesi, orbita tepesi sendromu ya da kavernöz sinüs trombozu yoluyla siniri etkileyerek kalıcı görme kaybına yol açabilir. Yüz ve kafa travmalarında, özellikle optik kanalı tutan kırıklarda travmatik optik nöropati gelişebilir; görme azalması ve rölatif afferent pupil defekti acil değerlendirme gerektirir. Dental lokal anesteziden sonra nadiren geçici görme kaybı bildirilmiştir."
+     "tr": "Diş kaynaklı enfeksiyonlar nadir olarak doku planları ya da venöz bağlantılar yoluyla orbitaya ve kavernöz sinüse yayılabilir; kavernöz sinüs trombozu ya da özellikle arka etmoidal hücreler gibi paranazal sinüslerden yayılan enfeksiyonlar siniri ve retina damarlarını etkileyerek görme kaybına yol açabilir. Orbita veya göz küresine doğrudan travma ile canalis opticus'u tutan kırıklar sinire zarar vererek aynı tarafta görme kaybına ve ışık refleksinde pupilla daralmasının kaybolmasına yol açabilir; orbita tepesindeki lezyonlar da optik nöropatiye bağlı görme kaybı oluşturabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "841"
+     "sayfa": "294, 434, 624, 737, 756, 829, 838, 841, 859, 871"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "997, 1085"
+     "sayfa": "927, 984, 992, 997, 1004, 1006, 1057, 1085–1086, 1101–1102"
     }
    ]
   },
@@ -12924,26 +12960,26 @@
     },
     {
      "tur": "gorev",
-     "tr": "Koku duyusunu iletir; ağızdan nazofarinkse yükselen kokular (retronazal koku) yiyeceklerin aromasının ve lezzet algısının temelini oluşturur."
+     "tr": "Koku duyusunu iletir; ağızdan nazofarinkse yükselen kokular yiyeceklerin aromasının ve lezzet algısının temelini oluşturur."
     },
     {
      "tur": "kesitte",
-     "tr": "Fila olfactoria seçilemez; koronal BT'de kemik penceresinde crista galli'nin iki yanındaki ince lamina cribrosa izlenir. Bulbus ve tractus en iyi koronal T2 ağırlıklı MR'da gyrus rectus'un altında, sulcus olfactorius hizasında küçük oval yapılar olarak görülür."
+     "tr": "Fila olfactoria seçilemez; koronal BT'de kemik penceresinde crista galli'nin iki yanındaki ince lamina cribrosa izlenir. Bulbus ve tractus en iyi koronal T2 ağırlıklı MR'da gyrus rectus'un yanında, sulcus olfactorius'un altında küçük oval yapılar olarak görülür."
     },
     {
      "tur": "klinik",
-     "tr": "Başa gelen darbelerde, ön kafa tabanı ve nazoorbitoetmoid kırıklarında fila olfactoria kopabilir; koku kaybına BOS rinoresi eşlik edebilir. Koku kaybı olan hastalar yakınmalarını çoğu kez tat kaybı olarak tanımlar; tat bozukluğunda koku da değerlendirilmelidir. Muayene her burun deliğinde ayrı, tahriş etmeyen kokularla yapılır; amonyak trigeminal uçları uyardığından kullanılmaz."
+     "tr": "Başa gelen darbelerde, ön kafa tabanı ve lamina cribrosa kırıklarında fila olfactoria kopabilir; koku kaybına BOS rinoresi eşlik edebilir. Koku kaybı olan hastalar yakınmalarını çoğu kez tat kaybı olarak tanımlar; tat bozukluğunda koku da değerlendirilmelidir. Muayene her burun deliğinde ayrı ayrı, kahve gibi bilinen kokularla yapılır; amonyak gibi tahriş edici kimyasallar ise burun mukozasındaki trigeminal uçları uyarır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "433, 558, 750"
+     "sayfa": "68, 433, 557–559, 569, 668, 701, 748, 750, 752"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1053, 1077, 1083, 1100"
+     "sayfa": "58, 926, 980, 1034, 1053, 1056, 1077, 1083–1085, 1100–1101"
     }
    ]
   },
@@ -12968,15 +13004,15 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Mesencephalon'un ön yüzündeki fossa interpeduncularis'ten çıkar; A. cerebri posterior ile A. superior cerebelli arasından geçip A. communicans posterior'un yanından öne ilerler. Sinus cavernosus'un yan duvarında en üstte seyreder ve fissura orbitalis superior'dan, anulus tendineus communis içinden orbitaya girer."
+     "tr": "Mesencephalon'un ön yüzündeki fossa interpeduncularis'ten çıkar; A. posterior cerebri ile A. superior cerebelli arasından geçip A. communicans posterior'un yanından öne ilerler. Sinus cavernosus'un yan duvarında başlangıçta N. trochlearis'in üstünde seyreder; ön kesimde dallara ayrılarak N. trochlearis ve N. ophthalmicus'un altına geçer ve fissura orbitalis superior'dan, anulus tendineus communis içinden orbitaya girer."
     },
     {
      "tur": "kokenLif",
-     "tr": "Somatik motor (GSE) lifler nucleus nervi oculomotorii'den, preganglionik parasempatik (GVE) lifler Edinger–Westphal çekirdeğinden gelir; parasempatik lifler ganglion ciliare'de sinaps yapar, Nn. ciliares breves ile göze ulaşır."
+     "tr": "Somatik motor (GSE) lifler nucleus nervi oculomotorius'tan, preganglionik parasempatik (GVE) lifler Edinger–Westphal çekirdeğinden gelir; parasempatik lifler ganglion ciliare'de sinaps yapar, Nn. ciliares breves ile göze ulaşır."
     },
     {
      "tur": "dallari",
-     "tr": "R. superior M. rectus superior ile M. levator palpebrae superioris'e; R. inferior M. rectus medialis, M. rectus inferior ve M. obliquus inferior'a gider, ganglion ciliare'ye parasempatik kök verir."
+     "tr": "R. superior M. rectus superior ile M. levator palpebrae superioris'e; R. inferior M. rectus medialis, M. rectus inferior ve M. obliquus inferior bulbi oculi'ye gider, ganglion ciliare'ye parasempatik kök verir."
     },
     {
      "tur": "gorev",
@@ -12984,22 +13020,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "BT'de seçilemez; ince kesitli T2 ağırlıklı MR'da fossa interpeduncularis'ten öne, A. cerebri posterior ile A. superior cerebelli arasından uzanan ince çizgi olarak, koronal kesitte sinus cavernosus yan duvarının üst köşesinde izlenir."
+     "tr": "BT'de seçilemez; ince kesitli T2 ağırlıklı MR'da fossa interpeduncularis'ten öne, A. posterior cerebri ile A. superior cerebelli arasından uzanan ince çizgi olarak, koronal kesitte sinus cavernosus yan duvarının üst köşesinde izlenir."
     },
     {
      "tur": "klinik",
-     "tr": "Tam felcinde pitozis, gözün aşağı-dışa sapması ve ışığa yanıtsız geniş pupilla görülür; pupillayı tutan ağrılı felç A. communicans posterior anevrizmasını düşündürür. Çene-yüz travmalı hastada tek taraflı pupilla genişlemesi tentoryal herniasyonla sinirin basısını gösterebilir. Odontojenik kaynaklı kavernöz sinüs trombozunda diğer göz sinirleriyle birlikte etkilenebilir."
+     "tr": "Tam felcinde pitozis, gözün aşağı-dışa sapması ve ışığa yanıtsız geniş pupilla görülür; pupillayı tutan felç A. communicans posterior anevrizmasını düşündürür. Kafa içi basınç artışı veya kitle etkisine bağlı tentoryal unkal herniasyonda sinirin basıya uğraması tek taraflı pupilla genişlemesine yol açabilir. Odontojenik kavernöz sinüs trombozunda diğer göz sinirleriyle birlikte etkilenebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "499, 841"
+     "sayfa": "434, 451, 455, 458, 496, 499, 594, 619, 623–624, 829, 835–836, 841, 843, 857"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "994, 998, 1004, 1086"
+     "sayfa": "962–963, 968, 994–996, 998, 1004, 1006, 1086, 1100–1101, 1103"
     }
    ]
   },
@@ -13018,16 +13054,16 @@
     ]
    },
    "kisaca": {
-    "tr": "Colliculus inferior'un altından, beyin sapının arka yüzünden çıkan en ince kraniyal sinirdir; yalnızca M. obliquus superior'u innerve eder. Felcinde aşağı bakışta dikey çift görme ve karşı omza baş eğikliği görülür."
+    "tr": "Colliculus inferior'un altından, beyin sapının arka yüzünden çıkan en ince kraniyal sinirdir; yalnızca M. obliquus superior'u innerve eder. Felcinde aşağı bakışta çift görme ve karşı tarafa baş eğikliği görülür."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Beyin sapının arka yüzünden, colliculus inferior'un hemen altından çıkan tek kraniyal sinirdir. Pedunculus cerebri'yi dolanarak öne gelir, A. cerebri posterior ile A. superior cerebelli arasından geçer, tentorium cerebelli'nin serbest kenarı boyunca ilerler ve sinus cavernosus'un yan duvarında N. oculomotorius'un altında seyreder. Fissura orbitalis superior'dan anulus tendineus communis'in dışından orbitaya girer ve orbita tavanı boyunca M. obliquus superior'a ulaşır."
+     "tr": "Beyin sapının arka yüzünden, colliculus inferior'un hemen altından çıkan tek kraniyal sinirdir. Pedunculus cerebri'yi dolanarak öne gelir, A. posterior cerebri ile A. superior cerebelli arasından geçer, tentorium cerebelli'nin serbest kenarı boyunca ilerler ve sinus cavernosus'un yan duvarında N. oculomotorius'un altında seyreder. Fissura orbitalis superior'dan anulus tendineus communis'in dışından orbitaya girer ve M. levator palpebrae superioris ile M. rectus superior'un üstünden içe doğru geçerek M. obliquus superior'a ulaşır."
     },
     {
      "tur": "kokenLif",
-     "tr": "Somatik motor (GSE) liflerdir; mezensefalondaki nucleus nervi trochlearis'ten çıkan lifler velum medullare superius'ta tümüyle çaprazlaşır. Akson sayısı en az olan en ince kraniyal sinirdir ve kafa içi seyri en uzun olandır."
+     "tr": "Somatik motor (GSE) liflerdir; mezensefalondaki nucleus nervi trochlearis'ten çıkan lifler velum medullare superius'ta çaprazlaşır, ancak az sayıda lif aynı tarafta kalabilir. En ince kraniyal sinirdir ve kafa içi seyri en uzun olandır."
     },
     {
      "tur": "gorev",
@@ -13039,18 +13075,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Felcinde etkilenen göz yukarı sapar; aşağı bakışta, özellikle okurken ve merdiven inerken dikey çift görme olur ve hasta başını karşı omza eğerek çift görmeyi azaltır. İnce yapısı ve uzun seyri nedeniyle kafa travmalarında kolay yaralanır; kavernöz sinüs trombozunda da etkilenebilir."
+     "tr": "Felcinde etkilenen göz aşağı-içe döndürülemez ve özellikle aşağı ile aşağı-içe bakışta (örneğin okurken) çift görme gelişir; hasta başını öne ve karşı tarafa (sağlam göz yönüne) eğerek çift görmeyi azaltabilir. İnce yapısı ve uzun seyri nedeniyle kafa travmalarında kolay yaralanır; kavernöz sinüs trombozunda da etkilenebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "499, 841"
+     "sayfa": "455, 498–499, 619, 623–624, 829, 832, 834, 841"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "994, 996, 1087"
+     "sayfa": "962–963, 968–969, 992, 994–996, 1078, 1087, 1100–1101, 1103"
     }
    ]
   },
@@ -13069,7 +13105,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Pons–medulla oluğundan çıkıp clivus boyunca ilerleyen, Dorello kanalından sinus cavernosus'a giren ve M. rectus lateralis'i innerve eden somatik motor sinirdir. Kafa içi basınç artışında sık etkilenir; odontojenik dâhil kavernöz sinüs trombozunda çoğunlukla ilk etkilenen sinirdir."
+    "tr": "Pons–medulla oluğundan çıkıp clivus boyunca ilerleyen, Dorello kanalından sinus cavernosus'a giren ve M. rectus lateralis'i innerve eden somatik motor sinirdir. Kafa içi basınç artışında sık etkilenir; odontojenik kaynaklı olanlar dâhil kavernöz sinüs trombozunda özellikle etkilenmeye yatkındır."
    },
    "bolumler": [
     {
@@ -13078,7 +13114,7 @@
     },
     {
      "tur": "kokenLif",
-     "tr": "Somatik motor (GSE) liflerdir; pons'ta colliculus facialis'in altındaki nucleus nervi abducentis'ten çıkar. N. facialis'in lifleri bu çekirdeği dolandığından pons lezyonlarında iki sinir birlikte etkilenebilir."
+     "tr": "Somatik motor (GSE) liflerdir; pons'ta colliculus facialis'in altındaki nucleus nervi abducentis'ten çıkar. N. facialis'in motor lifleri bu çekirdeğin üzerinden dolanarak colliculus facialis kabartısını oluşturur."
     },
     {
      "tur": "gorev",
@@ -13086,22 +13122,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "BT'de ayrı seçilemez; ince kesitli T2 ağırlıklı MR'da prepontin sisternde pons'un ön yüzünden clivus'a doğru yukarı uzanan ince bir çizgi olarak izlenir. Sinus cavernosus'ta A. carotis interna'nın dış yanında aranır; kontrastlı MR'da boyanan sinüs içinde boyanmayan ince bir nokta olarak seçilebilir."
+     "tr": "BT'de ayrı seçilemez; ince kesitli T2 ağırlıklı MR'da prepontin sisternde pons–medulla bileşkesinin ön yüzünden clivus'a doğru yukarı uzanan ince bir çizgi olarak izlenir. Sinus cavernosus'ta A. carotis interna'nın dış yanında aranır; kontrastlı MR'da boyanan sinüs içinde boyanmayan ince bir nokta olarak seçilebilir."
     },
     {
      "tur": "klinik",
-     "tr": "Uzun kafa içi seyri ve pars petrosa tepesindeki kıvrımı nedeniyle kafa içi basınç artışında sık etkilenir; felcinde göz içe kayar ve etkilenen tarafa bakışta artan yatay çift görme olur. Sinüs içinde serbest seyrettiğinden kavernöz sinüs trombozunda (odontojenik kaynaklılar dâhil) çoğunlukla ilk etkilenen göz hareket siniridir. Dental lokal anesteziden sonra nadiren gelişen geçici çift görme genellikle bu sinirin etkilenmesine bağlanır ve anestezinin etkisi geçince düzelir."
+     "tr": "Uzun kafa içi seyri ve pars petrosa tepesindeki kıvrımı nedeniyle kafa içi basınç artışında sık etkilenir; felcinde göz içe kayar ve etkilenen tarafa bakışta artan yatay çift görme olur. Sinüs içinde seyrettiğinden kavernöz sinüs trombozunda (odontojenik kaynaklılar dâhil) özellikle etkilenmeye yatkındır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "494, 841"
+     "sayfa": "446, 451, 484, 491, 494, 615, 623–624, 718, 829, 834, 841"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "994, 1089"
+     "sayfa": "962, 969, 994, 1006, 1089, 1091, 1100–1101, 1104"
     }
    ]
   },
@@ -13123,7 +13159,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Pontoserebellar köşeden çıkıp N. facialis ile birlikte meatus acusticus internus'a giren işitme ve denge siniridir. Vestibüler schwannoma en sık pontoserebellar köşe tümörüdür; tek taraflı işitme kaybı ya da çınlamada KBB değerlendirmesi istenmelidir."
+    "tr": "Pontoserebellar köşeden çıkıp N. facialis ile birlikte meatus acusticus internus'a giren işitme ve denge siniridir. Vestibüler sinirden köken alan akustik nörinom, tek taraflı ilerleyici işitme kaybı, çınlama ve denge bozukluğuna yol açabilir."
    },
    "bolumler": [
     {
@@ -13144,18 +13180,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Vestibüler schwannoma (yaygın ama hatalı adıyla akustik nörinom) en sık pontoserebellar köşe tümörüdür; tek taraflı ilerleyici işitme kaybı, çınlama ve dengesizlikle başlar, büyüdükçe N. trigeminus'a basarak yüz uyuşukluğu ve kornea refleksi kaybı yapabilir. Çınlama ve kulakta dolgunluk TME bozukluklarında da görülebilir; tek taraflı işitme kaybı ya da çınlamada kulak burun boğaz değerlendirmesi istenmelidir."
+     "tr": "Akustik nörinom, vestibüler sinirin Schwann hücrelerinden meatus acusticus internus içinde gelişen yavaş büyüyen iyi huylu bir tümördür; erken dönemde tek taraflı ilerleyici işitme kaybına, ayrıca olguların yaklaşık %70'inde çınlama ve denge bozukluğuna yol açar."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "493, 819"
+     "sayfa": "434, 446, 484, 486, 493, 617, 793, 812–813, 819–822, 837–838"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "1069–1070, 1077, 1092"
+     "sayfa": "1069–1070, 1077, 1081, 1092–1093, 1101, 1105"
     }
    ]
   },
@@ -13176,7 +13212,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Foramen jugulare'den çıkıp vagina carotica içinde inen karma kraniyal sinirdir; farinks, larinks ve damak kaslarının çoğunu innerve eder. Öğürme refleksinin efferent koludur; vazovagal senkopta artan vagal etkinlik bradikardiye yol açar."
+    "tr": "Foramen jugulare'den çıkıp vagina carotica içinde inen karma kraniyal sinirdir; farinks, larinks ve damak kaslarının çoğunu innerve eder. Öğürme refleksinin efferent koludur; vagal uyarı kalp hızını yavaşlatarak refleks bradikardiye yol açabilir."
    },
    "bolumler": [
     {
@@ -13185,11 +13221,11 @@
     },
     {
      "tur": "kokenLif",
-     "tr": "Karma sinirdir: motor (SVE, nucleus ambiguus), parasempatik (GVE, nucleus dorsalis nervi vagi), organlardan visseral duyu, epiglottis çevresinden tat ve dış kulak yolundan genel duyu lifleri taşır."
+     "tr": "Karma sinirdir: motor (SVE, nucleus ambiguus), parasempatik (GVE, nucleus posterior nervi vagi), organlardan visseral duyu, epiglottis çevresinden tat ve dış kulak yolundan genel duyu lifleri taşır."
     },
     {
      "tur": "dallari",
-     "tr": "Ganglion superius'tan R. auricularis (Arnold siniri); boyunda plexus pharyngeus'a Rr. pharyngei, N. laryngeus superior (R. externus M. cricothyroideus'a), Rr. cardiaci cervicales ve N. laryngeus recurrens; recurrens sağda A. subclavia'nın, solda aort kavsinin altından dolanıp trakeoözofageal olukta yükselir ve diğer larinks kaslarını innerve eder."
+     "tr": "Ganglion superius'tan R. auricularis (Arnold siniri); boyunda plexus pharyngeus'a Rr. pharyngei, N. laryngeus superior (R. externus M. cricothyreoideus'a), Rr. cardiaci cervicales ve N. laryngeus recurrens; recurrens sağda A. subclavia'nın, solda aort kavsinin altından dolanıp trakeoözofageal olukta yükselir ve diğer larinks kaslarını innerve eder."
     },
     {
      "tur": "gorev",
@@ -13197,22 +13233,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Çoğunlukla ayrı seçilemez; aksiyel kesitlerde karotis kılıfında, A. carotis ile V. jugularis interna arasındaki arka olukta aranır."
+     "tr": "Çoğunlukla ayrı seçilemez; aksiyel kesitlerde karotis kılıfında, A. carotis communis veya interna ile V. jugularis interna arasındaki arka olukta aranır."
     },
     {
      "tur": "klinik",
-     "tr": "Tek taraflı lezyonunda a sesi çıkarırken uvula sağlam tarafa çekilir, ses kısıklığı ve yutma güçlüğü olur; öğürme refleksinin efferent koludur. Muayenehanede en sık bilinç kaybı nedeni olan vazovagal senkopta artan vagal etkinlik bradikardiye yol açar. N. laryngeus recurrens tiroid cerrahisinde yaralanabilir."
+     "tr": "Tek taraflı lezyonunda uvula sağlam tarafa çekilir, ses kısıklığı ve yutma güçlüğü olur; öğürme refleksinin efferent koludur. Dış kulak yolunun yıkanması gibi vagal uyarılarda refleks bradikardi, visseral periton gerilmesine bağlı vazovagal yanıtta ise kalp hızında yavaşlama ve kan basıncında düşüş görülebilir. N. laryngeus recurrens tiroid cerrahisinde yaralanabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "653, 790–791"
+     "sayfa": "434–435, 484–485, 489, 633, 647, 653–654, 764, 768, 790–791, 803, 1063, 1239"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "877–878, 1097–1098, 1106"
+     "sayfa": "355, 379, 538, 862, 877–878, 899, 1034, 1036, 1060, 1094, 1096–1098, 1101, 1105–1106"
     }
    ]
   },
@@ -13248,22 +13284,22 @@
     },
     {
      "tur": "kesitte",
-     "tr": "Kesitlerde ayrı seçilemez; üst boyunda V. jugularis interna'nın ön-dışında, arka üçgende M. levator scapulae'nin yüzeyindeki yağ dokusunda aranır. Görüntülemede seviye IIA ile IIB lenf düğümlerini ayırmak için sinir yerine V. jugularis interna'nın arka kenarı sınır alınır."
+     "tr": "Kesitlerde ayrı seçilemez; üst boyunda V. jugularis interna'nın ön-dışında, arka üçgende M. levator scapulae'nin yüzeyindeki yağ dokusunda aranır."
     },
     {
      "tur": "klinik",
-     "tr": "Arka üçgendeki yüzeyel seyri nedeniyle lenf düğümü biyopsisinde ve boyun diseksiyonunda (özellikle seviye IIB ve V) yaralanabilir; omuz düşer, kol baş üstüne güç kaldırılır ve omuz ağrısı gelişir. Radikal boyun diseksiyonunda çıkarılır, modifiye radikal diseksiyonda çoğunlukla korunur; işlevi omuz silkme ve başı dirence karşı çevirme ile test edilir."
+     "tr": "Arka üçgendeki yüzeyel seyri nedeniyle lenf düğümü biyopsisinde ve boyun diseksiyonunda (özellikle seviye II ve V) yaralanabilir; omuz düşer, kol baş üstüne güç kaldırılır ve omuz ağrısı gelişir. Radikal boyun diseksiyonunda çıkarılır, modifiye radikal diseksiyonda çoğunlukla korunur; işlevi omuz silkme ve başı dirence karşı çevirme ile test edilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "468, 654, 940"
+     "sayfa": "309, 434, 468, 484, 631, 634–635, 647, 649, 654–655, 940, 969"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "853, 1077, 1097"
+     "sayfa": "176–177, 186, 853, 855, 858, 871, 1076–1077, 1097–1098, 1106"
     }
    ]
   },
@@ -13309,18 +13345,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Sempatik yolun kesintisi aynı tarafta hafif pitozis, miyozis ve lezyon düzeyine göre yüzde terleme azlığıyla Horner sendromu yapar; boyun cerrahisi, karotis arter diseksiyonu ve akciğer tepesi tümörleri başlıca nedenlerdendir. Önden C6 tuberculum caroticum hizasında yapılan ganglion stellatum bloğu sempatik kaynaklı bazı yüz ağrılarında kullanılabilir; başarılı blokta geçici Horner sendromu gelişir."
+     "tr": "Sempatik yolun kesintisi aynı tarafta hafif pitozis, miyozis ve yüzde terleme kaybıyla Horner sendromuna yol açar; boyun cerrahisi ve akciğer tepesi tümörleri bilinen nedenlerindendir. Ganglion cervicothoracicum (stellatum) bloğu baş-boyun ya da üst ekstremitede sempatik iletimi kesmek amacıyla kullanılır; beyin ve üst ekstremite damar spazmlarını azaltabilir ve üst ekstremitede aşırı damar daralması ya da avuç içi terlemesinde cerrahi öncesi değerlendirmede yararlıdır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "602, 655–656, 1063, 1126"
+     "sayfa": "436–437, 594–595, 602, 649, 653, 655–656, 834, 859, 1063, 1126"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "879"
+     "sayfa": "379, 879, 1006"
     }
    ]
   },
@@ -13345,7 +13381,7 @@
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "C5–T1 spinal sinirlerinin ön dallarıdır; foramen intervertebrale'den çıkıp M. scalenus anterior ile M. scalenus medius arasındaki aralığa girer ve burada birleşerek truncus superior (C5–C6), truncus medius (C7) ve truncus inferior'u (C8–T1) oluşturur. Pleksusa C4 (prefikse) ya da T2 (postfikse) de katılabilir."
+     "tr": "C5–T1 spinal sinirlerinin ön dallarıdır; foramen intervertebrale'den çıkıp M. scalenus anterior ile M. scalenus medius arasındaki aralığa girer ve burada birleşerek truncus superior (C5–C6), truncus medius (C7) ve truncus inferior'u (C8–T1) oluşturur. Pleksusa C4 veya T2'den de küçük katkılar gelebilir; kökler C4–C8 düzeyine kayarsa prefikse, C6–T2 düzeyine kayarsa postfikse pleksus olarak adlandırılır."
     },
     {
      "tur": "kokenLif",
@@ -13365,18 +13401,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "C5–C6 kökleri ya da üst gövdenin traksiyon yaralanmasında (Erb–Duchenne) kol yanda, iç rotasyonda sarkar; C8–T1 yaralanmasında (Klumpke) el kasları etkilenir, T1 omuriliğe yakın koparsa Horner sendromu eklenir. İnterskalen blokta N. phrenicus'un yakınlığı nedeniyle aynı taraf diyafram felci sık görülür. Bu kökler, servikal radikülopatide foramen düzeyinde sıkışan spinal sinir kökleriyle (radix) karıştırılmamalıdır."
+     "tr": "C5–C6 kökleri ya da truncus superior'un traksiyon yaralanmasında (Erb–Duchenne) kol yanda, iç rotasyonda sarkar; C8–T1 yaralanmasında (Klumpke) el kasları etkilenir, T1 omuriliğe yakın koparsa Horner sendromu eklenir. İnterskalen blokta N. phrenicus'un yakınlığı nedeniyle aynı taraf diyafram felci sık görülür. Bu kökler, servikal radikülopatide foramen düzeyinde sıkışan spinal sinir kökleriyle (radix) karıştırılmamalıdır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "652, 940"
+     "sayfa": "631, 651–652, 656, 889, 924–925, 940, 942, 946, 952–953"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "197, 200, 204"
+     "sayfa": "51, 53, 60, 110, 197–198, 200, 204–206, 756, 857–858, 871, 879"
     }
    ]
   },
@@ -13393,7 +13429,7 @@
     ]
    },
    "kisaca": {
-    "tr": "C5 ön dalından çıkan, M. scalenus medius'u delip margo medialis scapulae boyunca inen motor sinirdir; romboid kasları ve çoğunlukla M. levator scapulae'yi innerve eder. Arka yaklaşımlı interskalen blokta yaralanabilir."
+    "tr": "C5 ön dalından çıkan, M. scalenus medius'u delip margo medialis scapulae boyunca inen motor sinirdir; romboid kasları ve bazen M. levator scapulae'yi innerve eder."
    },
    "bolumler": [
     {
@@ -13406,22 +13442,26 @@
     },
     {
      "tur": "gorev",
-     "tr": "M. rhomboideus major ve minor'u, çoğunlukla M. levator scapulae'yi de innerve eder; bu kaslar scapula'yı orta hatta çeker, yükseltir, aşağı döndürür ve göğüs duvarına bastırır."
+     "tr": "M. rhomboideus major ve minor'u, bazen (%30-48) M. levator scapulae'yi de innerve eder; bu kaslar scapula'yı orta hatta çeker, yükseltir, aşağı döndürür ve göğüs duvarına bastırır."
     },
     {
      "tur": "kesitte",
-     "tr": "Kesitlerde ayrı seçilemez; alt boyunda M. scalenus medius içinde ve arkasında, sırtta M. rhomboideus'ların derininde margo medialis scapulae boyunca aranır."
+     "tr": "Kesitlerde ayrı seçilemez; alt boyunda M. scalenus medius içinde ve arkasında, sırtta M. rhomboideus major ve minor'un derininde margo medialis scapulae boyunca aranır."
     },
     {
      "tur": "klinik",
-     "tr": "Arka yaklaşımla yapılan interskalen blokta iğne M. scalenus medius'u geçtiğinden yaralanabilir. Hasarında romboid kasların güçsüzlüğüyle scapula'nın iç kenarı göğüs duvarından hafifçe ayrılır ve dışa kayar; tek başına yaralanması nadirdir."
+     "tr": "Hasarında romboid kasların ve M. levator scapulae'nin işlevleri bozulur; tek taraflı romboid felcinde etkilenen taraftaki scapula orta hattan uzaklaşır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "940"
+     "sayfa": "119, 638, 940, 969, 977, 985"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "51, 176–178, 186, 198, 200, 859"
     }
    ]
   },
@@ -13441,12 +13481,12 @@
     ]
    },
    "kisaca": {
-    "tr": "C5–C7 köklerinden çıkıp koltuk altının iç duvarında M. serratus anterior'un dış yüzü boyunca inen motor sinirdir; bu kası innerve eder. Felcinde kanatlı skapula görülür; aksiller cerrahi ve interskalen blokta yaralanabilir."
+    "tr": "C5–C7 köklerinden çıkıp koltuk altının iç duvarında M. serratus anterior'un dış yüzü boyunca inen motor sinirdir; bu kası innerve eder. Felcinde kanatlı skapula görülür; aksiller cerrahide yaralanabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "C5, C6 ve C7 ön dallarının arka yüzünden çıkan köklerle oluşur; C5 ve C6 kökleri M. scalenus medius'u deler, C7 kökü kasın önünden geçer. Sinir plexus brachialis ve A. axillaris'in arkasından 1. kaburgayı aşar, koltuk altının iç duvarında M. serratus anterior'un dış yüzünde yaklaşık orta aksiller çizgi boyunca aşağı iner."
+     "tr": "C5, C6 ve C7 ön dallarının arka yüzünden çıkan köklerle oluşur; C5 ve C6 kökleri M. scalenus medius'u deler. Sinir plexus brachialis ve A. axillaris'in arkasından 1. kaburgayı aşar, koltuk altının iç duvarında M. serratus anterior'un dış yüzünde yaklaşık orta aksiller çizgi boyunca aşağı iner."
     },
     {
      "tur": "kokenLif",
@@ -13462,18 +13502,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Göğüs duvarındaki yüzeyel ve uzun seyri nedeniyle aksiller lenf diseksiyonu, mastektomi, göğüs tüpü uygulaması, omuzda ağır yük taşıma ya da yan göğüs duvarına darbe sonrası yaralanabilir. Felcinde hasta elleriyle duvarı ittiğinde scapula'nın iç kenarı ve alt açısı göğüs duvarından ayrılır (kanatlı skapula) ve kol baş üstüne güç kaldırılır. Arka yaklaşımlı interskalen blokta M. scalenus medius içindeki kökleri risk altındadır."
+     "tr": "Göğüs duvarındaki yüzeyel ve uzun seyri nedeniyle aksiller lenf diseksiyonu, mastektomi ya da kol yukarıdayken göğüs duvarına yönelik kesici ve ateşli silah yaralanmaları sırasında hasar görebilir. Felcinde hasta elleriyle duvarı ittiğinde scapula'nın iç kenarı ve alt açısı göğüs duvarından ayrılır (kanatlı skapula) ve kol baş üstüne güç kaldırılır."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "940, 978"
+     "sayfa": "638, 940, 978, 986, 994–995, 1086"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "174–175, 185–186"
+     "sayfa": "51, 174–175, 178, 185–187, 198, 200, 204, 859"
     }
    ]
   },
@@ -13492,20 +13532,20 @@
     ]
    },
    "kisaca": {
-    "tr": "Plexus brachialis'in truncus superior'undan (C5–C6) çıkan ince motor daldır; A. subclavia'nın önünden inerek M. subclavius'u innerve eder. Bazı bireylerde N. phrenicus'a katılan aksesuar frenik dal verir; supraklaviküler girişimlerde diyafram işlevi açısından önemlidir."
+    "tr": "Plexus brachialis'in truncus superior'undan (C5–C6) çıkan ince bir daldır; A. subclavia'nın önünden inerek M. subclavius'u innerve eder. Bazı bireylerde N. phrenicus'a katılan aksesuar frenik dal verir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Truncus superior'dan çıkan ince bir daldır; plexus brachialis ve A. subclavia'nın 3. kısmının önünden aşağı inerek clavicula'nın arkasındaki M. subclavius'a ulaşır."
+     "tr": "Truncus superior'dan çıkan ince bir daldır; plexus brachialis ve A. subclavia'nın 3. kısmının önünden aşağı inerek clavicula'nın arkasından geçip altındaki M. subclavius'a ulaşır."
     },
     {
      "tur": "kokenLif",
-     "tr": "Başlıca motor sinirdir; lifleri C5 ve C6'dan, bazen C4'ten gelir."
+     "tr": "Lifleri C5 ve C6'dan, sıklıkla da C4'ten gelir."
     },
     {
      "tur": "dallari",
-     "tr": "Bazı bireylerde N. phrenicus'a katılan bir dal verir (aksesuar frenik sinir); bu dal boyun kökünde ya da göğüs girişinde ana sinire katılır."
+     "tr": "Bazı bireylerde N. phrenicus'a katılan bir dal verir (aksesuar frenik sinir); bu dal boyun kökünde ya da göğüs boşluğunda ana sinirle birleşir."
     },
     {
      "tur": "gorev",
@@ -13517,18 +13557,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Tek başına hasarı belirgin işlev kaybı yapmaz ve klinikte nadiren tanınır. Aksesuar frenik dal bulunduğunda supraklaviküler bölgedeki cerrahi girişim ve bloklar diyafram işlevini de etkileyebilir; N. phrenicus hasarında ise bu dal diyaframın kısmen çalışmasını sürdürebilir."
+     "tr": "Aksesuar frenik dal bulunduğunda boyunda ana N. phrenicus kesilse ya da ezilse bile ilgili diyafram yarısında tam felç gelişmeyebilir; tam felç için bu aksesuar dalın da devre dışı bırakılması gerekir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "940"
+     "sayfa": "644, 651, 940, 966, 976, 1118"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "56, 198"
+     "sayfa": "173–174, 198, 272, 552, 859, 871"
     }
    ]
   },
@@ -13547,12 +13587,12 @@
     ]
    },
    "kisaca": {
-    "tr": "İki beyin yarım küresi arasında, crista galli'den tentorium cerebelli'ye uzanan orak biçimli dura katlantısıdır; kenarlarında sinus sagittalis superior ve inferior bulunur. Lameller falks kalsifikasyonu Gorlin–Goltz sendromunun majör ölçütlerindendir."
+    "tr": "İki beyin yarım küresi arasında, crista galli'den tentorium cerebelli'ye uzanan orak biçimli dura katlantısıdır; kenarlarında sinus sagittalis superior ve inferior bulunur."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Dura mater'in iki beyin yarım küresi arasındaki fissura longitudinalis cerebri'ye inen, orak biçimli orta hat katlantısıdır. Dar ön ucu crista galli'ye, geniş arka bölümü tentorium cerebelli'nin üst yüzüne tutunur."
+     "tr": "Dura'nın iki beyin yarım küresi arasındaki fissura longitudinalis cerebri'ye inen, orak biçimli orta hat katlantısıdır. Dar ön ucu crista galli'ye, geniş arka bölümü tentorium cerebelli'nin üst yüzüne tutunur."
     },
     {
      "tur": "yapisi",
@@ -13560,7 +13600,7 @@
     },
     {
      "tur": "gorev",
-     "tr": "Tentorium cerebelli ile birlikte kafatası boşluğunu bölmelere ayırır ve baş hareketlerinde beynin, özellikle dönme yönündeki yer değiştirmesini sınırlar."
+     "tr": "Tentorium cerebelli ile birlikte kafatası boşluğunu bölmelere ayırır ve beynin eylemsizlik kaynaklı yer değiştirmesini önleyerek kafatası içinde dengede kalmasına yardımcı olur."
     },
     {
      "tur": "kesitte",
@@ -13568,18 +13608,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kitle, ödem ya da kanama bir hemisferi ittiğinde gyrus cinguli falksın serbest kenarı altından karşı tarafa fıtıklaşabilir (subfalsin herniasyon); BT'de orta hat kayması bunun göstergesidir. Lameller ya da 20 yaşından önce saptanan falks kalsifikasyonu, çenelerdeki odontojenik keratokistler gibi nevoid bazal hücreli karsinom (Gorlin–Goltz) sendromunun majör tanı ölçütlerindendir; genç yaşta birden çok keratokist saptanan hastada aranmalıdır."
+     "tr": "Kafa içi kitle, kanama ya da lokal beyin ödemi kafa içi basıncı artırdığında beyin dokusu falx cerebri'nin altından fıtıklaşabilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "618"
+     "sayfa": "617–620, 667–668"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "961"
+     "sayfa": "959–961, 967, 970"
     }
    ]
   },
@@ -13623,15 +13663,15 @@
      "tr": "Supratentoryal kitle ya da kanamada uncus incisura tentorii'den aşağı fıtıklaşabilir; serbest kenar yakınındaki N. oculomotorius'un basısı aynı tarafta pupilla genişlemesi yapar ve bilinç bozukluğuyla birlikte acil bulgudur."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "617–619"
+     "sayfa": "483–484, 552, 615, 617–620, 841"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "960, 968"
+     "sayfa": "960–962, 964–965, 968–970, 1090, 1101, 1103"
     }
    ]
   },
@@ -14335,31 +14375,41 @@
     ]
    },
    "kisaca": {
-    "tr": "Yanakta, ağız köşesi hizasında M. buccinator'un dış yüzünde, V. facialis komşuluğunda yer alan küçük, değişken yüz lenf düğümüdür. Yanak ve dudak bölgesini drene eder; submandibular düğümlere akar ve boyun seviyeleri dışında kaldığından ayrıca aranmalıdır."
+    "tr": "Yanakta, M. bucinator'un dış yüzünde, V. facialis komşuluğunda yer alan küçük, değişken yüz lenf düğümüdür. Dış burun, yanak, üst dudak ve alt dudağın yan bölümlerinden gelen lenf damarları bu düğümler üzerinden submandibular düğümlere akar."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Yüz lenf düğümlerinin (nodi faciales) bir üyesidir; yanakta, ağız köşesi hizasında M. buccinator'un dış yüzünde, V. facialis ve A. facialis'in seyrine yakın yağ dokusu içinde yer alır. Tek ya da birkaç küçük düğümdür; varlığı ve sayısı kişiden kişiye değişir."
+     "tr": "Yüz lenf düğümlerinin (nodi faciales) bir üyesidir; yanakta, M. bucinator'un dış yüzünde, V. facialis ve A. facialis'in seyrine yakın yağ dokusu içinde yer alır. Tek ya da birkaç küçük düğümdür; varlığı ve sayısı kişiden kişiye değişir."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Yanak derisi ve mukozası ile dudakların yan bölümleri; burun ve göz kapaklarının iç bölümünden V. facialis boyunca inen lenf damarları da bu düğüme uğrayabilir."
+     "tr": "Dış burun, yanak, üst dudak ve alt dudağın yan bölümlerinden V. facialis komşuluğunda submandibular düğümlere giden lenf damarları bu düğüme uğrayabilir."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri V. facialis boyunca aşağı iner; mandibular düğüm üzerinden ya da doğrudan submandibular düğümlere (seviye IB), oradan derin servikal zincire ulaşır."
+     "tr": "Eferentleri V. facialis boyunca aşağı iner; submandibular düğümlere (seviye IB), oradan da üst ve alt derin servikal düğümlere ulaşır."
     },
     {
      "tur": "kesitte",
-     "tr": "Normal boyutta kesitlerde çoğunlukla ayrı seçilemez; aksiyel kesitte ağız köşesi düzeyinde, M. buccinator'un dış yüzünde ve V. facialis'in komşuluğunda yağ dokusu içinde aranır. Büyüdüğünde yağ içinde oval nodül olarak izlenir (BT'de yumuşak doku yoğunluğunda, T1 MR'da yağdan koyu)."
+     "tr": "Normal boyutta kesitlerde çoğunlukla ayrı seçilemez; aksiyel kesitte yanakta, M. bucinator'un dış yüzünde ve V. facialis'in komşuluğunda yağ dokusu içinde aranır. Büyüdüğünde yağ içinde oval nodül olarak izlenir (BT'de yumuşak doku yoğunluğunda, T1 MR'da yağdan koyu)."
     },
     {
      "tur": "klinik",
-     "tr": "Yanak ve dudak enfeksiyonlarında ve yüz cildi kanserlerinde büyüyebilir; yanak mukozası ve dudak kanserlerinde nadir de olsa metastaz yeri olur ve klasik boyun seviyeleri (I–VI) dışında kaldığından ayrıca aranmalıdır. Yanakta ele gelen küçük, hareketli nodül ağız içi-dışı bimanuel palpasyonla değerlendirilir; odontojenik bukkal aralık enfeksiyonu, minör tükürük bezi tümörü ve lipomdan ayırt edilmelidir."
+     "tr": "Dış burun, yanak, üst dudak ve alt dudağın yan bölümlerinin enfeksiyonlarında (lenfadenit) veya tümör yayılımında (örneğin alt dudağın yan bölümündeki skuamöz hücreli karsinomda) lenf akımı submandibular düğümlere (seviye IB) yönelirken bu düğümler de tutulabilir. Ayrıca M. bucinator'un dış tarafındaki bukkal aralık odontojenik enfeksiyonların yayılımına açık olduğundan, yanakta gelişen şişliklerde enfeksiyon kaynaklı yayılım da göz önünde bulundurulmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "594, 649, 663, 665, 680, 683, 685, 716–718"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "45–46, 902, 951–952, 957, 1022"
+    }
+   ]
   },
   {
    "id": "nodus_nasolabialis",
@@ -14376,20 +14426,20 @@
     ]
    },
    "kisaca": {
-    "tr": "Yüz lenf düğümlerinden küçük, değişken bir düğümdür; nazolabiyal oluk boyunca V. facialis'in komşuluğunda yer alır. Burun, üst dudak ve medial göz kapağı bölgesini drene eder; eferentleri submandibular düğümlere ulaşır."
+    "tr": "Yüz lenf düğümleri (nodi faciales) grubunda sınıflandırılır; bu bölgede dış burun, yanak, üst dudak ve medial göz kapağı lenfi V. facialis boyunca ilerleyerek submandibular düğümlere drene olur. Yüzde bu lenf damarları boyunca ara düğüm olarak buccal düğümler bulunabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Yüz lenf düğümlerinin (nodi lymphoidei faciales) bir üyesidir; burun kanadından ağız köşesine uzanan nazolabiyal oluk (sulcus nasolabialis) boyunca, V. facialis'in komşuluğunda deri altı dokuda yer alır. Küçük ve değişken bir düğümdür; her bireyde bulunmayabilir."
+     "tr": "Yüz lenf düğümlerinin (nodi faciales) bir üyesidir; bu bölgede burun kanadından ağız köşesine uzanan nazolabiyal oluk (sulcus nasolabialis) komşuluğunda V. facialis seyreder ve damar yakınında ara düğüm olarak buccal düğümler bulunabilir."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Burnun yan yüzü ve burun kanadı, üst dudak, yanağın ön bölümü ile göz kapaklarının ve konjonktivanın iç (medial) bölümü."
+     "tr": "Bu bölgede dış burun, yanak, üst dudak ile göz kapaklarının medial bölümü ve konjonktiva lenfi V. facialis boyunca ilerleyerek submandibular düğümlere yönelir."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri V. facialis boyunca aşağı iner; buccinator (nodus buccinatorius) ve mandibular düğümler üzerinden ya da doğrudan submandibular düğümlere (seviye IB) ulaşır."
+     "tr": "Bölgenin yüzeyel lenf damarları V. facialis boyunca ilerleyerek nodus bucinatorius üzerinden ya da doğrudan submandibular düğümlere (seviye IB) ulaşır."
     },
     {
      "tur": "kesitte",
@@ -14397,10 +14447,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Üst dudak, burun ve göz iç açısı bölgesinin enfeksiyonlarında büyüyebilir; bu bölgenin enfeksiyonları V. facialis–V. angularis–V. ophthalmica superior bağlantısı nedeniyle sinus cavernosus trombozu riski taşır. Üst kanin kaynaklı kanin (infraorbital) aralık enfeksiyonunda nazolabiyal oluk silinir; bu şişlik büyümüş düğümden ayırt edilmelidir. Burun ve üst dudak cilt kanserlerinde metastaz istasyonu olabilir ve klasik boyun seviyeleri (I–VI) dışında kalır."
+     "tr": "Üst dudak, burun ve göz iç açısı bölgesinin enfeksiyonları, kapakçık içermeyen V. facialis–V. angularis–V. ophthalmica superior bağlantısı nedeniyle sinus cavernosus trombozu riski taşır. Üst kanin diş apseleri ve ilişkili kanin (infraorbital) aralık enfeksiyonları orbita hemen altında yüz tarafına açılarak V. facialis'in angüler bölümünde drenajı engelleyebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "594, 624, 649, 663, 665, 685, 716, 718, 744, 845–846"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "950–953, 968–969, 1022"
+    }
+   ]
   },
   {
    "id": "nodus_mandibularis",
@@ -14417,31 +14477,41 @@
     ]
    },
    "kisaca": {
-    "tr": "Yüz lenf düğümlerinin en alttakidir; mandibula gövdesinin dış yüzünde, masseter ön kenarı önünde fasiyal damarlara komşu bulunur. Yanak ve dudak enfeksiyonlarında büyüyebilir; eferentleri submandibular düğümlere gider."
+    "tr": "Yüz lenf düğümleri (Nodi faciales) grubu içinde yer alan düğümlerdendir. Yüzün dış burun, yanak, üst dudak ve alt dudağın yan bölümlerinden gelen lenf akımı V. facialis doğrultusunda Nodi submandibulares'e, oradan da derin servikal lenf düğümlerine yönelir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Yüz lenf düğümlerinin (nodi faciales) en alttakidir; mandibula gövdesinin dış yüzünde, M. masseter'in ön kenarının önünde, A. ve V. facialis'in mandibula alt kenarını çaprazladığı yerin hemen üstünde damarlara komşu olarak bulunur. Adı benzese de submandibular üçgendeki submandibular düğümlerden ayrıdır."
+     "tr": "Yüz lenf düğümleri (Nodi faciales) grubu içinde inferior maksiller (mandibular) alt grup olarak sınıflandırılır; yüzde yanak ve bukkal bölgede, V. facialis yakınındaki afferent lenf damarları boyunca yer alan ara düğüm gruplarıyla ilişkilidir. Adı benzese de submandibular üçgende, derin servikal fasyanın derininde ve mandibula alt kenarı boyunca bulunan Nodi submandibulares'ten ayrıdır."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Yanak ve dudakların yan bölümleri ile çevredeki yüz derisi; yukarıdaki yüz düğümlerinden V. facialis boyunca inen lenf de bu düzeyden geçer."
+     "tr": "Dış burun, yanak, üst dudak ve alt dudağın yan bölümlerinden gelen lenf damarları V. facialis doğrultusunda Nodi submandibulares'e yönelir (alt dudağın orta kesimi Nodi submentales'e, yanağın yan bölümü ise parotis lenf düğümlerine drene olur)."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri mandibula alt kenarını aşarak submandibular düğümlere (seviye IB), oradan derin servikal zincire gider."
+     "tr": "Yüz grubu düğümlerinden ve bu bölgeden gelen lenf Nodi submandibulares'e (seviye IB), oradan da üst ve alt derin servikal lenf düğümlerine gider."
     },
     {
      "tur": "kesitte",
-     "tr": "Normal boyutta kesitlerde çoğunlukla ayrı seçilemez; aksiyel ve koronal kesitlerde mandibula gövdesinin dış yüzünde, masseter ön kenarının önünde, A. facialis ve V. facialis'in yanında aranır. Büyüdüğünde kortikal kemiğe komşu, BT'de yumuşak doku yoğunluğunda oval nodül olarak izlenir."
+     "tr": "Normal boyutta kesitlerde çoğunlukla ayrı seçilemez; aksiyel ve koronal kesitlerde M. masseter'in ön kenarının önünde, A. facialis ve V. facialis'in mandibula alt kenarını çaprazladığı düzey çevresinde ve V. facialis komşuluğunda aranır. Büyüdüğünde BT'de yumuşak doku yoğunluğunda oval nodül olarak izlenir ve mandibula alt kenarı düzeyindeki Nodi submandibulares ile karıştırılmamalıdır."
     },
     {
      "tur": "klinik",
-     "tr": "A. facialis nabzının alındığı noktada mandibulaya karşı bastırılarak palpe edilir; yanak ve dudak enfeksiyonlarında büyüyebilir ve submandibular düğüm ile bezden ayırt edilmelidir. Ağız ve yüz cildi kanserlerinde tutulabilir; boyun diseksiyonunda mandibula kenarındaki fasiyal damarlar çevresindeki düğümler temizlenirken damarların yüzeyelinden geçen N. facialis'in R. marginalis mandibularis'i korunmalıdır."
+     "tr": "Baş-boyun lenf düğümleri kural olarak ancak büyüdüklerinde palpe edilebilir; yanak, üst dudak, alt dudağın yan bölümleri ve ağız boşluğunun lenf akımı öncelikle mandibula alt kenarı boyunca uzanan Nodi submandibulares'e (seviye IB) yönelir. Mandibula alt kenarının M. masseter önündeki kesiminde A. facialis nabzı palpe edilir; bu bölgeye ve submandibular üçgene yönelik cerrahi girişimlerde veya seviye I boyun diseksiyonunda, A. facialis ve V. facialis'in yüzeyelinden geçerek mandibula alt kenarını çaprazlayan N. facialis'in R. marginalis mandibularis'i korunmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "594, 599, 601, 649, 683, 685"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "861, 869, 948, 951–952, 956–957, 1022, 1043"
+    }
+   ]
   },
   {
    "id": "nodi_infraauriculares",
@@ -14458,31 +14528,41 @@
     ]
    },
    "kisaca": {
-    "tr": "Parotis bezinin kuyruğunda, kulak memesinin altında yer alan birkaç küçük düğümdür; kulak kepçesi, dış kulak yolu ve çevre deriden lenf alır, başlıca derin servikal seviye II düğümlerine boşalır. Parotis kuyruğu kitleleriyle karışabilir."
+    "tr": "Parotis bezinin alt ucu çevresindeki lenf düğümleridir; parotis lenf düğümleri bezin fasyası üzerinde, derininde veya bez dokusu içinde yer alır ve üst derin servikal lenf düğümlerine boşalır. Kulak memesi, dış kulak yolunun tabanı ve alt parotis bölgesi derisinin lenfi ise yüzeyel veya üst derin servikal düğümlere gider."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Parotis lenf düğümü grubunun alt üyeleridir; kulak memesinin önü-altında, parotis bezinin alt ucunda (kuyruğunda) ve bezin fasyasıyla örtülü olarak, angulus mandibulae ile M. sternocleidomastoideus'un ön kenarı arasında yer alan birkaç küçük düğümdür. Kaynaklara göre yüzeyel ya da derin parotis grubu içinde sınıflandırılır."
+     "tr": "Parotis bezinin alt ucu angulus mandibulae'nin arka-altında, M. sternocleidomastoideus'un ön kenarına komşu konumlanır. Parotis lenf düğümleri parotis fasyasının üzerinde, derininde veya bez dokusunun içinde bulunur; bez içinde genellikle 10 kadar düğüm yer alır."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Kulak kepçesi ve dış kulak yolu, parotis bezinin alt bölümü ve çevre deri; komşu parotis düğümlerinden gelen lenfin bir kısmı da bu düğümlerden geçer."
+     "tr": "Parotis lenf düğümleri parotis bezi dokusu, bez üzerindeki deri, lateral yanak, göz kapakları, şakak bölgesi, burun kökü üzeri dışındaki alın bölgesi, kulak kepçesinin üst-yan yarısı ve dış kulak yolunun ön duvarından lenf alır. Kulak memesi, dış kulak yolu tabanı ile angulus mandibulae ve alt parotis bölgesi derisi ise yüzeyel veya üst derin servikal lenf düğümlerine drene olur."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri derin servikal zincirin üst düğümlerine (seviye II) ve V. jugularis externa boyunca yüzeyel servikal düğümlere gider."
+     "tr": "Parotis lenf düğümlerinin eferentleri üst derin servikal lenf düğümlerine (seviye II–III) boşalır. V. jugularis externa boyunca uzanan yüzeyel servikal düğümler ise alt parotis bölgesi derisi ve kulak memesinden gelen lenfi alarak derin servikal düğümlere aktarır."
     },
     {
      "tur": "kesitte",
-     "tr": "Normal boyutta çoğunlukla ayrı seçilemez; aksiyel kesitte angulus mandibulae düzeyinde parotis kuyruğunda, M. sternocleidomastoideus'un ön kenarı ve V. jugularis externa'nın başlangıcı komşuluğunda aranır. Büyüdüğünde yağdan zengin parotis dokusundan ayrılan oval nodül olarak seçilir (BT'de bezden yoğun, T1 MR'da bezden koyu)."
+     "tr": "Normal boyutta çoğunlukla ayrı seçilemez; aksiyel kesitte angulus mandibulae düzeyinde parotis bezinin alt ucunda, M. sternocleidomastoideus'un ön kenarı ve V. jugularis externa'nın başlangıcı komşuluğunda aranır. Büyüdüğünde yağdan zengin parotis dokusundan ayrılan oval nodül olarak seçilir (BT'de bezden yoğun, T1 MR'da bezden koyu)."
     },
     {
      "tur": "klinik",
-     "tr": "Kulak kepçesi, dış kulak yolu ve kulak çevresi cildinin enfeksiyon ve kanserlerinde tutulabilir; bu bölgenin cilt kanserlerinde diğer parotis düğümleri ve seviye II ile birlikte değerlendirilir. Angulus mandibulae arkasında ele gelen kitlede parotis kuyruğu tümörlerinden (ör. Warthin tümörü) ve jugulodigastrik düğümden ayırt edilmelidir."
+     "tr": "Baş-boyun lenf düğümleri çoğunlukla yalnızca büyüdüklerinde palpe edilebilir; bu bölgedeki enfeksiyon veya kanser yayılımı drenaj yolları boyunca lenf düğümü büyümesine neden olabilir. Angulus mandibulae arkasında ve M. sternocleidomastoideus'un önünde ele gelen bir kitlede parotis bezi tümörleri ile büyümüş jugulodigastrik düğümler birlikte değerlendirilmelidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "83, 594, 599, 601, 646, 649, 685, 689–690, 715, 798, 845"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "45–46, 847, 857, 859, 902, 951, 1007–1008, 1019, 1059"
+    }
+   ]
   },
   {
    "id": "nodi_parotidei_intraglandulares",
@@ -14500,20 +14580,20 @@
     ]
    },
    "kisaca": {
-    "tr": "Parotis parankimine gömülü, çoğunlukla yüzeyel lobda ve V. retromandibularis boyunca yer alan derin parotis düğümleridir; alın, şakak, kulak ve kafa derisini drene eder. Bu bölgelerin cilt kanserleri için önemli metastaz istasyonudur."
+    "tr": "Parotis parankimi içinde yer alan ve çoğunlukla bezin yüzeyel bölümünde, N. facialis düzleminin üzerinde bulunan derin parotis düğümleridir; parotis bezinin, göz kapaklarının lateral bölümünün ve orta kulağın lenfini üst derin servikal düğümlere drene eder."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Parotis parankimine gömülü, derin parotis düğümleri (nodi parotidei profundi) grubundaki düğümlerdir; çoğu yüzeyel lobda, N. facialis dallarına yakın ve V. retromandibularis boyunca bulunur, derin lobda azdır. Parotis, lenf düğümleri geliştikten sonra kapsülleştiğinden parankiminde düzenli olarak lenf düğümü bulunan tek büyük tükürük bezidir."
+     "tr": "Parotis parankimi içinde yer alan derin parotis düğümleri (Nodi parotidei profundi) grubundaki düğümlerdir; bezde genellikle yaklaşık 10 düğüm bulunur ve bunların çoğu N. facialis düzleminin yüzeyelinde, bezin yüzeyel bölümünde yer alır. Parotis, parankiminde lenf düğümü bulunan tek tükürük bezidir."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Parotis bezi, alın, şakak ve kafa derisinin ön-yan bölümü, göz kapaklarının lateral bölümü, kulak kepçesi, dış kulak yolu ve orta kulak; yüzeyel parotis düğümlerinin eferentlerinin bir kısmını da alır."
+     "tr": "Parotis bezi, göz kapaklarının lateral bölümü ve orta kulak mukozası."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri V. retromandibularis boyunca bezin alt ucuna iner ve üst derin servikal düğümlere (seviye II), bir kısmı da V. jugularis externa boyunca yüzeyel servikal düğümlere ulaşır."
+     "tr": "Eferent damarları üst derin servikal lenf düğümlerine drene olur."
     },
     {
      "tur": "kesitte",
@@ -14521,10 +14601,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Şakak, alın, kulak ve kafa derisi cilt kanserleri (özellikle yassı hücreli karsinom ve melanom) için önemli metastaz istasyonudur; tutulumda N. facialis korunarak parotidektomi yapılır. Büyümüş düğüm primer parotis tümörünü taklit edebilir; düğüm içindeki tükürük bezi kanal artıklarından Warthin tümörünün geliştiği düşünülür."
+     "tr": "Parotis bezi tümörleri nedeniyle yapılan parotidektomide bez parankimine gömülü N. facialis pleksusunun ve dallarının korunması gerekir; bu bölgedeki cerrahi girişimler iyatrojenik N. facialis hasarının önemli nedenlerindendir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "594, 687, 689–690, 715–716, 729, 807, 845"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "951, 956, 1008, 1012, 1019"
+    }
+   ]
   },
   {
    "id": "nodi_parotidei_superficiales",
@@ -14541,31 +14631,41 @@
     ]
    },
    "kisaca": {
-    "tr": "Parotis bezinin lateral yüzünde, fasyayla ilişkili küçük düğümlerdir; alın, şakak, göz kapakları, kulak ve yanak derisinden lenf alır. Üst derin servikal düğümlere boşalır; yüz cilt kanserlerinin erken metastaz istasyonlarındandır."
+    "tr": "Parotis bezinin lateral yüzünde, fasyayla ilişkili küçük düğümlerdir; alın, şakak, göz kapakları, kulak ve yanak derisinden lenf alır. Üst derin servikal düğümlere boşalır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Parotis bezinin dış (lateral) yüzünde, parotis fasyasıyla yakın ilişkide, fasyanın yüzeyelinde ya da içinde yer alan, sayısı değişken küçük düğümlerdir. Tragus önündeki preauriküler ve bezin alt ucundaki infraauriküler düğümler bazı kaynaklarda bu grubun alt grupları olarak sayılır."
+     "tr": "Parotis bezinin dış (lateral) yüzünde, yüzeyel fasya içinde ve parotis fasyasının üzerinde ya da hemen derininde yer alan küçük lenf düğümleridir. Tragusun hemen önünde yer alan bu düğümler preauriküler düğümler olarak da adlandırılır."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Alın ve şakak bölgesi derisi ile kafa derisinin ön-yan bölümü, göz kapaklarının ve konjonktivanın lateral bölümü, kulak kepçesinin dış yüzü, dış kulak yolunun ön bölümü ve yanağın arka bölümü."
+     "tr": "Alın ve şakak bölgesi derisi ile kafa derisinin ön-yan bölümü, göz kapaklarının ve konjonktivanın lateral bölümü, kulak kepçesinin dış yüzünün üst yarısı, dış kulak yolunun ön bölümü ve yanağın arka bölümü."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri derin (intraglandüler) parotis düğümlerine ve derin servikal zincirin üst düğümlerine (seviye II) gider; bir kısmı V. jugularis externa boyunca yüzeyel servikal düğümlere ulaşır."
+     "tr": "Eferent damarları üst derin servikal lenf düğümlerine boşalır."
     },
     {
      "tur": "kesitte",
-     "tr": "Normal boyutta çoğunlukla ayrı seçilemez; aksiyel kesitte ramus ve masseter arka kenarı düzeyinde, parotis bezinin lateral yüzü ile deri arasındaki ince yağ tabakasında aranır. Büyüdüğünde bezin yüzeyinde, yağdan ve parotis dokusundan (BT'de düşük yoğunluklu, T1 MR'da parlak) ayrılan oval nodül olarak izlenir."
+     "tr": "Normal boyutta çoğunlukla ayrı seçilemez; aksiyel kesitte ramus mandibulae ve M. masseter'in arka kenarı düzeyinde, parotis bezinin lateral yüzü ile deri arasındaki ince yağ tabakasında aranır. Büyüdüğünde bezin yüzeyinde, yağdan ve parotis dokusundan (BT'de düşük yoğunluklu, T1 MR'da parlak) ayrılan oval nodül olarak izlenir."
     },
     {
      "tur": "klinik",
-     "tr": "Alın, şakak, kulak ve göz kapağı cilt kanserlerinin (yassı hücreli karsinom, melanom, sebase karsinom) ilk metastaz istasyonlarındandır; tutulumda N. facialis korunarak parotidektomi yapılır. Klasik boyun seviyeleri (I–VI) dışında kaldığından muayenede parotis bölgesi ayrıca palpe edilir; yüzeyel düğüm bez içi kitleden ayırt edilmelidir."
+     "tr": "Baş-boyun lenf düğümlerinin çoğu gibi yalnızca büyüdüklerinde palpe edilebilir ve bu durumda kulak kepçesi önünde ele gelir. Alın, şakak, göz kapağı, yanak ve dış kulaktaki enfeksiyonlar ile saçlı deri veya baş-boyun yumuşak doku tümörleri, derin servikal düğümlere yayılmadan önce bu düğümlerde büyümeye neden olabilir; enfeksiyöz büyüme genellikle ağrılıyken metastatik büyüme çoğu zaman ağrısızdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "592, 599, 601, 685, 689–690, 798, 845–846"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "45–46, 847, 951–952, 958, 1008, 1059"
+    }
+   ]
   },
   {
    "id": "nodi_preauriculares",
@@ -14582,16 +14682,16 @@
     ]
    },
    "kisaca": {
-    "tr": "Tragusun hemen önünde, parotis bezinin üst bölümü üzerinde yer alan birkaç küçük düğümdür; şakak, kulak ve göz kapağı derisinin lenfini toplar. Adenoviral konjonktivitte tipik olarak büyür; tragus önündeki şişlik TME ağrısıyla karışabilir."
+    "tr": "Tragusun hemen önünde, parotis bezinin üst bölümü üzerinde yer alan birkaç küçük düğümdür; şakak, kulak ve göz kapağı derisinin lenfini toplar."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Tragusun hemen önünde, parotis bezinin üst bölümü üzerinde, A. ve V. temporalis superficialis ile N. auriculotemporalis'in komşuluğunda yer alan birkaç küçük düğümdür. Parotis lenf düğümü grubunun üst üyeleridir; kaynaklara göre yüzeyel ya da derin parotis grubu içinde sınıflandırılır."
+     "tr": "Tragusun hemen önünde, parotis bezinin üst bölümü üzerinde, A. ve V. temporalis superficialis ile N. auriculotemporalis'in komşuluğunda yer alan birkaç küçük düğümdür. Parotis lenf düğümü grubunun üst üyeleridir; yüzeyel parotis düğümleri arasında yer alır ve parotis fasyasının üzerinde ya da derininde bulunabilir."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Kulak kepçesinin dış yüzü ve tragus, dış kulak yolunun ön duvarı, şakak bölgesi ile kafa derisinin ön-yan bölümü, göz kapaklarının ve konjonktivanın lateral bölümü."
+     "tr": "Kulak kepçesinin dış yüzünün üst yarısı ve tragus, dış kulak yolunun ön duvarı, şakak bölgesi ile kafa derisinin ön-yan bölümü, göz kapaklarının ve konjonktivanın lateral bölümü."
     },
     {
      "tur": "akisYonu",
@@ -14603,10 +14703,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Adenoviral konjonktivit (epidemik keratokonjonktivit) ve Parinaud okülo-glandüler sendromunda tipik olarak büyür ve hassaslaşır; şakak, kulak ve göz kapağı cilt kanserlerinde metastaz yeridir. Tragus önündeki hassas şişlik TME kapsüliti ve sinoviti, parotit ve enfekte preauriküler sinüsle karışabilir; TME muayenesinde eklem kaynaklı ağrı düğüm hassasiyetinden ayırt edilmelidir."
+     "tr": "Göz kapakları, konjonktiva, şakak ve dış kulak enfeksiyonlarında büyüyüp ağrılı hâle gelebilir; şakak, kulak ve göz kapağı cilt kanserlerinde metastaz yeridir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "592, 649, 683, 685, 687, 689–690, 798–799, 844–846"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "45–46, 951, 1008, 1011–1012, 1059, 1061"
+    }
+   ]
   },
   {
    "id": "nodi_mastoidei",
@@ -14624,7 +14734,7 @@
     ]
    },
    "kisaca": {
-    "tr": "Kulak kepçesinin arkasında, processus mastoideus üzerindeki birkaç küçük lenf düğümüdür; kulak kepçesi arka yüzü, dış kulak yolu arka duvarı ile temporoparietal kafa derisinin lenfini alır. Kafa derisi enfeksiyonu ve kızamıkçıkta büyür; şişlik mastoiditten ayırt edilmelidir."
+    "tr": "Kulak kepçesinin arkasında, processus mastoideus üzerindeki birkaç küçük lenf düğümüdür; kulak kepçesi arka yüzünün üst bölümü, dış kulak yolu arka duvarı ile kulak kepçesi üzerindeki kafa derisi şeridinin lenfini alır. Normalde ele gelmez; drenaj alanındaki enfeksiyonlarda veya lenfojen tümör yayılımında büyüyebilir."
    },
    "bolumler": [
     {
@@ -14633,11 +14743,11 @@
     },
     {
      "tur": "drenajAlani",
-     "tr": "Kulak kepçesinin kraniyal (arka) yüzünün üst bölümü, dış kulak yolunun arka duvarı ve temporoparietal kafa derisinin arka bölümü."
+     "tr": "Kulak kepçesinin kraniyal (arka) yüzünün üst bölümü, dış kulak yolunun arka duvarı ve kulak kepçesinin üzerindeki kafa derisi şeridi."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri derin servikal zincirin üst düğümlerine (seviye II) gider; lenf oradan juguler gövde yoluyla venöz açıya ulaşır."
+     "tr": "Eferentleri üst derin servikal düğümlere (seviye II ve III) gider; lenf buradan alt derin servikal düğümler üzerinden ya da doğrudan juguler gövdeye geçerek venöz açıya (solda genellikle torasik kanal aracılığıyla, sağda doğrudan veya sağ lenfatik kanal yoluyla) ulaşır."
     },
     {
      "tur": "kesitte",
@@ -14645,10 +14755,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kafa derisi enfeksiyonları, dış otit ve kızamıkçıkta (rubella; oksipital düğümlerle birlikte) büyür; kulak arkası ve kafa derisi cilt kanserlerinde metastaz yeridir ve klasik I–VI seviyeleri dışında kaldığından posterolateral boyun diseksiyonuyla ayrıca çıkarılır. Kulak arkası şişliği akut mastoiditten ayırt edilmelidir; mastoidite bağlı subperiostal apsede kulak arkası oluğu silinir ve kulak kepçesi dışa itilir."
+     "tr": "Baş-boyundaki diğer lenf düğümleri gibi normalde ele gelmez; drenaj alanındaki (kulak kepçesi arka üst yüzü, dış kulak yolu arka duvarı ve kulak üzerindeki kafa derisi) enfeksiyonlarda ağrılı biçimde, karsinomların lenfojen yayılımında ise genellikle ağrısız metastaz odağı olarak büyür. Öte yandan orta kulak enfeksiyonlarının mastoid hava hücrelerine yayılmasıyla gelişen mastoiditte de processus mastoideus'un dış yüzünden ilerleyen bir postauriküler (retroauriküler) subperiostal apse kulak arkasında şişliğe yol açabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "601, 634, 648–650, 685, 798–799, 805"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "43, 45–46, 903, 947, 951–952, 1059, 1061, 1072"
+    }
+   ]
   },
   {
    "id": "nodi_occipitales",
@@ -14665,12 +14785,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Linea nuchalis superior hizasında, M. trapezius kenarına yakın, A. occipitalis boyunca deri altındaki birkaç düğümdür; oksipital kafa derisi ve ensenin üst derisini drene eder. Kafa derisi enfeksiyonları ve kızamıkçıkta büyür; ekstraoral muayenede palpe edilir."
+    "tr": "Linea nuchalis superior hizasında, genellikle M. trapezius'un üst tutunmasının yüzeyelinde yer alan lenf düğümleridir; oksipital kafa derisi ve ense derisini drene eder. Bu bölgelerin enfeksiyonları veya malign tümörlerinde büyüyerek palpe edilebilir hâle gelir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Başın arkasında, linea nuchalis superior hizasında, M. trapezius'un kafatası tutunma kenarına yakın ve M. semispinalis capitis tutunması üzerinde, A. occipitalis'in seyri boyunca deri altında yer alan birkaç küçük düğümdür."
+     "tr": "Baş-boyun bileşkesinde, linea nuchalis superior hizasında deri altında yer alır; genellikle M. trapezius'un üst tutunmasının yüzeyelinde, bazen de arka boyun üçgeninin üst köşesinde bulunur."
     },
     {
      "tur": "drenajAlani",
@@ -14678,7 +14798,7 @@
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri üst derin servikal düğümlere (seviye II) ve N. accessorius boyunca uzanan arka üçgen düğümlerine (seviye V) gider."
+     "tr": "Eferentleri derin servikal lenf düğümlerine gider."
     },
     {
      "tur": "kesitte",
@@ -14686,10 +14806,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kafa derisi enfeksiyonları (pedikülozis, tinea capitis, impetigo) ve kızamıkçıkta (rubella) büyür; ense düğümlerinin ağrılı büyümesi çoğunlukla reaktiftir. Kafa derisinin arka bölümündeki cilt kanserlerinde (melanom, yassı hücreli karsinom) metastaz istasyonudur; klasik I–VI seviyeleri dışında kaldığından posterolateral boyun diseksiyonunda suboksipital düğümler olarak ayrıca çıkarılır. Diş hekiminin ekstraoral baş-boyun muayenesinde palpasyon sırasına dâhildir."
+     "tr": "Baş-boyun lenf düğümlerinin çoğu gibi yalnızca büyüdüğünde klinik olarak palpe edilebilir. Arka kafa derisi ve ense derisi enfeksiyonlarına bağlı lenfadenitte düğümler ağrılı biçimde şişerken, bu bölgelerin malign tümörlerinden kaynaklanan metastatik tutulma genellikle basıyla ağrısızdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "592, 601, 628, 642, 648, 684–685, 878, 881"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "45–46, 847, 855–856, 951–952"
+    }
+   ]
   },
   {
    "id": "nodi_retropharyngei",
@@ -14708,20 +14838,20 @@
     ]
    },
    "kisaca": {
-    "tr": "Farinks arka duvarı ile alar fasya arasındaki retrofaringeal aralıkta yer alan, palpe edilemeyen derin düğümlerdir; nazofarinks, orta kulak ve yumuşak damağı drene eder. Çocukta belirgindir; süpürasyonu retrofaringeal apseye yol açabilir."
+    "tr": "Farinks arka duvarı ile alar fasya arasındaki retrofaringeal aralıkta yer alan derin düğümlerdir; nazofarinks, tuba auditiva, burun boşluğunun arka bölümü ve arka paranazal sinüsleri drene eder. Bulunduğu aralıktaki enfeksiyonlar yutma güçlüğü ve hava yolu tıkanıklığına yol açabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Farinksin üst bölümünün arkasında, viseral (bukkofaringeal) fasya ile alar fasya arasındaki retrofaringeal aralıkta yer alır. Lateral grup çoğunlukla C1–C2 düzeyinde prevertebral kasların dış kenarının önündedir, en üstteki düğümü Rouvière düğümüdür; daha seyrek bulunan medial grup orta hatta yakındır. Boyun seviye sınıflamasının (I–VI) dışında kalır."
+     "tr": "Farinksin üst bölümünün arkasında, viseral (bukkofaringeal) fasya ile alar fasya arasındaki retrofaringeal aralıkta yer alır. Bir medyan (medial) ve iki lateral gruptan oluşur; lateral grup atlas'ın (C1) yan kitlelerinin (Massa lateralis atlantis) önünde ve M. longus capitis'in dış kenarı boyunca bulunur."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Nazofarinks ve adenoid, burun boşluğunun arka bölümü ve arka paranazal sinüsler (sinus sphenoidalis, arka etmoid hücreler), tuba auditiva ve orta kulak, yumuşak damak, orofarinks ve farinksin arka duvarı."
+     "tr": "Nazofarinks ve adenoid, burun boşluğunun arka bölümü ve arka paranazal sinüsler (sinus sphenoidalis, arka etmoid hücreler), tuba auditiva, orofarinks ve farinksin arka duvarı."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri üst derin servikal düğümlere (seviye II) gider."
+     "tr": "Eferentleri üst derin servikal düğümlere (seviye II ve III) gider."
     },
     {
      "tur": "kesitte",
@@ -14729,10 +14859,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Boyundan palpe edilemez; BT ve MR ile değerlendirilir. Çocuklukta belirgindir ve yaşla küçülür; bu nedenle süpüratif lenfadenite bağlı retrofaringeal apse çoğunlukla küçük çocuklarda görülür, yutma güçlüğü, boyun hareket kısıtlılığı ve hava yolu daralması yapar. Nazofarinks karsinomunda erken ve sık tutulur; erişkinde aralığın enfeksiyonu travmadan ya da parafaringeal aralıktan yayılan odontojenik enfeksiyonlardan gelişebilir."
+     "tr": "Retrofaringeal aralık enfeksiyonu ve apsesi; parafaringeal veya prevertebral aralıktan ya da diş kökenli (odontojenik) enfeksiyonların ve penetran yaralanmaların yayılmasıyla gelişebilir. Farinks arka duvarında kabarıklığa yol açarak yutma güçlüğü, konuşma güçlüğü, boyun sertliği ve hava yolu tıkanıklığına neden olabilir; enfeksiyon aşağı doğru mediastinuma ilerleyebilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "594, 633, 641, 648–649, 698, 737, 749–750, 754–755, 757–759, 763, 771"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "850–851, 874, 896, 899, 902–903"
+    }
+   ]
   },
   {
    "id": "nodus_jugularis_superior_lateralis",
@@ -14751,16 +14891,16 @@
     ]
    },
    "kisaca": {
-    "tr": "Derin lateral servikal düğümlerin üst grubunda, V. jugularis interna'nın dış yanında, M. sternocleidomastoideus'un derininde yer alır (seviye II–III). Ağız boşluğu ve farinks lenfini toplar; ağız kanserinde sık tutulur, diseksiyonunda N. accessorius korunmalıdır."
+    "tr": "Derin lateral servikal düğümlerin üst grubunda, V. jugularis interna'nın dış yanında, M. sternocleidomastoideus'un derininde yer alır (seviye II–III). Ağız boşluğu ve farinks lenfini toplar; baş-boyun kanserlerinin lenfojen yayılımında tutulabilir, diseksiyonunda N. accessorius korunmalıdır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Derin lateral servikal düğümlerin üst grubunda, V. jugularis interna'nın dış yanında ve M. sternocleidomastoideus'un derininde yer alır; aynı grupta nodus jugulodigastricus ile venin önündeki ön üst juguler düğüm de bulunur. Üst grup kafa tabanından yaklaşık M. omohyoideus'un veni çaprazladığı düzeye uzandığından seviye II–III bölgesindedir."
+     "tr": "Derin lateral servikal düğümlerin üst grubunda, V. jugularis interna'nın dış yanında ve M. sternocleidomastoideus'un derininde yer alır; bu üst grupta nodus jugulodigastricus da yer alır. Üst grup kafa tabanından yaklaşık M. omohyoideus'un veni çaprazladığı düzeye uzandığından seviye II–III bölgesindedir."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Üst derin servikal grubun drenaj alanını paylaşır: oksipital, mastoid, parotis, submandibular, yüzeyel lateral servikal ve retrofaringeal düğümlerin eferentleri ile farinks, larinksin üst bölümü ve dil kökünden doğrudan gelen lenf."
+     "tr": "Üst derin servikal grubun drenaj alanını paylaşır: mastoid, parotis, submandibular, yüzeyel lateral servikal ve retrofaringeal düğümlerin eferentleri ile farinks, larinksin üst bölümü ve dil kökünden doğrudan gelen lenf."
     },
     {
      "tur": "akisYonu",
@@ -14772,18 +14912,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Seviye II ve III, ağız boşluğu, orofarinks ve nazofarinks kanserlerinde en sık tutulan bölgelerdendir; ağız kanserinde supraomohyoid boyun diseksiyonuyla çıkarılır. Bölgenin üst kısmındaki diseksiyon ve biyopsilerde N. accessorius korunmalıdır; hasarında omuz düşer, kol baş üstüne güç kaldırılır. Odontojenik ve tonsiller enfeksiyonlarda reaktif olarak büyüyebilir."
+     "tr": "Ağız boşluğu, orofarinks, nazofarinks ve larinks gibi baş-boyun bölgesi kanserleri bu düğüm zincirlerine öngörülebilir yollarla yayılır; seçici boyun diseksiyonlarından supraomohyoid (seviye I–III) ya da lateral (seviye II–IV) diseksiyonla çıkarılır. Bölgenin üst kısmındaki diseksiyon ve biyopsilerde N. accessorius korunmalıdır; hasarında omuz düşer, kol baş üstüne güç kaldırılır. Tonsiller enfeksiyonlarda özellikle bu gruptaki nodus jugulodigastricus büyüyebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "649"
+     "sayfa": "83, 601, 636, 647–650, 655, 685, 690, 699, 749, 757, 763, 789"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "903"
+     "sayfa": "186, 848, 871, 892, 899, 902–903, 1034, 1037"
     }
    ]
   },
@@ -14804,12 +14944,12 @@
     ]
    },
    "kisaca": {
-    "tr": "Derin servikal zincirin M. omohyoideus düzeyinden klavikulaya uzanan alt bölümüdür (çoğunlukla seviye IV); dilin ön bölümü, tiroid ve alt larinks lenfini alır. Dil kanserinde atlama metastazı nedeniyle seviye IV diseksiyona eklenebilir."
+    "tr": "Derin servikal zincirin M. omohyoideus düzeyinden klavikulaya uzanan alt bölümüdür (seviye IV); dilin ön bölümü, tiroid ve alt larinks lenfini alır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Derin servikal zincirin alt bölümüdür: yaklaşık M. omohyoideus'un V. jugularis interna'yı çaprazladığı düzeyden klavikulaya dek M. sternocleidomastoideus'un derininde uzanır; kasın arka kenarını aşan düğümleri plexus brachialis ve V. subclavia ile komşudur. Nodus juguloomohyoideus (seviye III) ile lateral ve ön alt juguler düğümleri kapsar; büyük bölümü seviye IV'tedir."
+     "tr": "Derin servikal zincirin alt bölümüdür: yaklaşık M. omohyoideus'un V. jugularis interna'yı çaprazladığı düzeyden klavikulaya dek M. sternocleidomastoideus'un derininde uzanır; kasın arka kenarını aşan düğümleri plexus brachialis ve V. subclavia ile komşudur. Klinik sınıflamada seviye IV düğümlerine karşılık gelir; M. omohyoideus'un ara tendonu üzerinde veya hemen üstünde yer alan nodus juguloomohyoideus da bu grupta yer alır."
     },
     {
      "tur": "drenajAlani",
@@ -14825,10 +14965,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Tiroid, larinks, hipofarinks ve servikal özofagus kanserlerinin sık metastaz yeridir. Ağız kanserinde elektif supraomohyoid diseksiyon (seviye I–III) bu grubun çoğunu kapsamaz; dil kanserinde atlama metastazı olasılığı nedeniyle seviye IV de çıkarılabilir. Diseksiyonda N. phrenicus, plexus brachialis ve solda ductus thoracicus korunmalıdır."
+     "tr": "Tiroid, alt larinks ve servikal özofagus kanserlerinin metastaz yeridir. Seçici boyun diseksiyonlarından supraomohyoid diseksiyon seviye I–III düğümlerini çıkarır; seviye IV ise lateral ve radikal boyun diseksiyonlarının kapsamındadır. Diseksiyonda N. phrenicus, plexus brachialis ve solda ductus thoracicus korunmalıdır."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "636, 638–639, 647–650, 657–658, 661–662, 685, 699, 789"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "882–883, 892, 901–903, 912–913, 1034, 1036–1037, 1043"
+    }
+   ]
   },
   {
    "id": "nodi_cervicales_laterales_superficiales",
@@ -14845,20 +14995,20 @@
     ]
    },
    "kisaca": {
-    "tr": "V. jugularis externa boyunca, M. sternocleidomastoideus'un yüzeyinde ve platysma'nın derininde dizilen küçük düğümlerdir; kulak memesi ve alt parotis bölgesini drene eder. Kulak memesi enfeksiyonlarında büyüyebilir; derin servikal düğümlerden ayırt edilmelidir."
+    "tr": "V. jugularis externa boyunca, M. sternocleidomastoideus'un yüzeyinde ve platysma'nın derininde dizilen küçük düğümlerdir; kulak memesi ve alt parotis bölgesi derisini drene eder. Drene ettikleri dokuların iltihaplarında ya da tümörlerinde büyüyebilir ve V. jugularis externa boyunca palpe edilebilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Boynun yan yüzünde, platysma'nın derininde ve M. sternocleidomastoideus'un yüzeyinde, V. jugularis externa boyunca dizilen küçük düğümlerdir; çoğu venin parotis bezinden çıktığı angulus mandibulae'nin arka-altındaki bölümdedir. Fascia cervicalis'in lamina superficialis'inin yüzeyelinde yer aldıklarından derin servikal zincirden ayrı bir grup oluşturur."
+     "tr": "Boynun yan yüzünde, platysma'nın derininde ve M. sternocleidomastoideus'un yüzeyinde, V. jugularis externa boyunca dizilen küçük düğümlerdir. Fascia investiens superficialis colli'nin yüzeyelinde yer aldıklarından derin servikal zincirden ayrı bir grup oluşturur."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Kulak memesi (lobulus auriculae), dış kulak yolunun tabanı ve parotis bölgesinin alt kısmı."
+     "tr": "Kulak memesi (lobulus auriculae), dış kulak yolunun tabanı ve angulus mandibulae üzeri ile alt parotis bölgesi derisi."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri M. sternocleidomastoideus'un ön kenarını dolanarak üst derin servikal düğümlere ya da V. jugularis externa boyunca inerek supraklaviküler ve alt derin servikal düğümlere gider."
+     "tr": "Eferentleri M. sternocleidomastoideus'un ön kenarını dolanarak üst derin servikal düğümlere ya da V. jugularis externa boyunca inerek subklavian üçgendeki alt derin servikal düğümlere gider."
     },
     {
      "tur": "kesitte",
@@ -14866,14 +15016,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "Kulak memesi ve dış kulak yolu enfeksiyonlarında (ör. küpe deliği enfeksiyonu) ve bu bölge derisinin tümörlerinde büyüyebilir; M. sternocleidomastoideus üzerinde deri altında yüzeyel ve hareketli düğüm olarak palpe edilir. Muayenede kasın derinindeki derin servikal düğümlerden ve angulus mandibulae'nin arkasındaki parotis alt kutbu kitlelerinden ayırt edilmelidir."
+     "tr": "Baş-boyun bölgesindeki çoğu lenf düğümü gibi normalde ele gelmez; drene ettiği kulak memesi, dış kulak yolu tabanı ve alt parotis bölgesi derisinin iltihaplarında ya da tümörlerinde büyüdüğünde M. sternocleidomastoideus üzerinde, V. jugularis externa boyunca yüzeyel olarak palpe edilebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "685"
+     "sayfa": "601, 634, 646, 648, 685, 940"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "847, 857, 859, 902, 1059"
     }
    ]
   },
@@ -14894,31 +15048,41 @@
     ]
    },
    "kisaca": {
-    "tr": "Hyoidin altında, V. jugularis anterior boyunca hyoid altı kasların önünde dizilen küçük, değişken bir lenf düğümü grubudur; boynun ön yüzünün derisini ve yüzeyel dokularını drene eder. Ön boyun kitlelerinin ayırıcı tanısında akılda tutulur."
+    "tr": "Hyoidin altında, V. jugularis anterior boyunca hyoid altı kasların önünde dizilen küçük bir lenf düğümü grubudur; boynun ön yüzünün derisini drene eder. Ön boyun kitlelerinin ayırıcı tanısında akılda tutulur."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Boynun ön yüzünde, hyoid kemiğin altında ve orta hattın iki yanında, V. jugularis anterior boyunca hyoid altı kasların önünde dizilen küçük düğümlerdir; düzensiz bir gruptur ve her bireyde bulunmayabilir. Ön juguler düğümler (nodi jugulares anteriores) adıyla da anılır; radyoterapi planlamasında kullanılan uzlaşı sınıflamasında seviye VI'nın yüzeyel alt grubu (VIa) olarak ayrılır."
+     "tr": "Boynun ön yüzünde, hyoid kemiğin altında ve orta hattın iki yanında, V. jugularis anterior boyunca hyoid altı kasların önünde dizilen küçük düğümlerdir. Ön juguler düğümler (nodi jugulares anteriores) adıyla da anılır."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Hyoidin altında boynun ön yüzünün derisi ve yüzeyel dokuları ile hyoid altı kaslar."
+     "tr": "Hyoidin altında boynun ön yüzünün derisi."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri alt derin servikal düğümlere, bir kısmı doğrudan supraklaviküler düğümlere gider. Orta hatta yakın bölgelerden gelen lenf iki taraflı drene olabilir."
+     "tr": "Eferentleri infrahyoid, prelaringeal ve pretrakeal gruplar da dâhil olmak üzere her iki tarafın derin servikal düğümlerine gider."
     },
     {
      "tur": "kesitte",
-     "tr": "Aksiyel kesitlerde hyoid ile juguler çentik arasında, hyoid altı kasların önündeki ince yağ planında V. jugularis anterior komşuluğunda aranır; normal boyutta çoğunlukla ayrı seçilemez. Hyoid altı kaslar onları derindeki pretrakeal ve tiroid düğümlerinden ayırır."
+     "tr": "Aksiyel kesitlerde hyoid ile juguler çentik arasında, hyoid altı kasların önündeki ince yağ planında V. jugularis anterior komşuluğunda aranır; normal boyutta çoğunlukla ayrı seçilemez. Hyoid altı kaslar onları derindeki pretrakeal ve prelaringeal düğümlerden ayırır."
     },
     {
      "tur": "klinik",
-     "tr": "Boynun ön yüzündeki deri enfeksiyonları ve tümörlerinde, ayrıca ön boyun yumuşak dokularına yayılan larinks ve tiroid tümörlerinde tutulabilir. Ön boyunda yüzeyel olarak ele gelen düğüm, tiroglossal kanal kisti ve dermoid kist gibi orta hat kitlelerinden ayırt edilmelidir; tiroglossal kanal kisti dil dışarı çıkarılınca ve yutkunmayla yukarı hareket eder."
+     "tr": "Normalde palpe edilemeyen bu düğümler, hyoid altındaki ön boyun derisinin enfeksiyonlarında ve tümörlerinde büyüyerek ele gelebilir. Ön boyunda yüzeyel olarak ele gelen bir düğüm, genellikle hyoid kemik gövdesi yakınında ya da hemen altında şişlik oluşturan tiroglossal kanal kisti gibi ön boyun kitlelerinden ayırt edilmelidir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "594, 601, 628, 634, 646–649, 657–658"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "45–46, 867, 877, 904"
+    }
+   ]
   },
   {
    "id": "nodi_supraclaviculares",
@@ -14937,16 +15101,16 @@
     ]
    },
    "kisaca": {
-    "tr": "Omoklaviküler üçgende, klavikulanın üstünde A. transversa cervicis boyunca dizilen lenf düğümleridir (çoğu seviye VB). Sert, ağrısız, fikse büyüme toraks ve karın tümörü metastazını düşündürür; solda Virchow düğümü."
+    "tr": "Omoklaviküler üçgende, klavikulanın üstünde A. transversa colli boyunca dizilen lenf düğümleridir (seviye Vb). Büyümeleri toraks veya karın organı tümörlerinin metastazına işaret edebilir; üst sindirim yolu tümörleri özellikle sol tarafa yayılır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Klavikulanın üstünde, M. sternocleidomastoideus'un arka kenarı, M. omohyoideus'un alt karnı ve klavikula arasındaki omoklaviküler üçgende, A. transversa cervicis boyunca uzanır; derinlerinde prevertebral fasyayla örtülü M. scalenus anterior, N. phrenicus ve plexus brachialis bulunur. Çoğu seviye VB'de, solda venöz açıya yakın Virchow düğümü ise seviye IV'tedir."
+     "tr": "Klavikulanın üstünde, M. sternocleidomastoideus'un arka kenarı, M. omohyoideus'un alt karnı ve klavikula arasındaki omoklaviküler üçgende, A. transversa colli boyunca uzanır; derinlerinde prevertebral fasyayla örtülü M. scalenus anterior, N. phrenicus ve plexus brachialis bulunur. Boyun lenf düğümü düzeylerinden seviye Vb içinde yer alır."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Ense ve boynun arka-yan bölümünden aksesuar düğümler (N. accessorius boyunca) aracılığıyla gelen lenfi ve derin servikal düğümlerin eferentlerinin bir kısmını alır. Büyük lenf kanallarının sonlanma yerine komşu olduklarından toraks ve karın organı tümörleri de buraya metastaz yapabilir."
+     "tr": "Boynun arka-yan bölümünden ve yüzeyel dokularından, N. accessorius boyunca uzanan düğümler aracılığıyla gelen lenfi alır. Toraks ve karın organı tümörleri de bu düğümlere metastaz yapabilir."
     },
     {
      "tur": "akisYonu",
@@ -14958,10 +15122,20 @@
     },
     {
      "tur": "klinik",
-     "tr": "Baş-boyun muayenesinde klavikula üstü çukurlar iki taraflı palpe edilmelidir; burada ele gelen sert, ağrısız ve fikse düğüm erişkinde yüksek malignite olasılığı taşır. Sağda büyüme daha çok akciğer, mediasten ve özofagus, solda ayrıca karın organı tümörlerini düşündürür (Virchow düğümü; Troisier belirtisi). Lenfomalar ve nazofarinks karsinomu da bu bölgeyi tutabilir."
+     "tr": "Baş-boyun lenf düğümleri kural olarak yalnızca büyüdüklerinde palpe edilir; büyük supraklaviküler çukur önden bakı ve arkadan palpasyonla değerlendirilir. Bu düğümlerdeki büyüme toraks veya karın organlarındaki malignitelerin ilk ipucunu verebildiğinden servikal sentinel lenf düğümleri olarak da adlandırılır. Akciğer kanserleri sağ veya sol supraklaviküler düğümlere, özofagus tümörleri bu düğümlere, üst gastrointestinal sistem kanserleri ise sol supraklaviküler düğümlere yayılabilir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "594, 601, 628, 631, 637, 645, 648–651, 1133"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "196, 326, 352, 852, 855–856, 858–859, 902–903, 913"
+    }
+   ]
   },
   {
    "id": "nodi_pretracheales",
@@ -14980,31 +15154,41 @@
     ]
    },
    "kisaca": {
-    "tr": "Trakeanın servikal bölümünün önünde, çoğunlukla tiroid istmusu ile juguler çentik arasında yer alan küçük santral (seviye VI) boyun düğümleridir; tiroid, trakea ve subglottik larinksi drene eder, tiroid kanserinde tutulabilir."
+    "tr": "Trakeanın servikal bölümünün önünde, inferior tiroid venlerin yakınında yer alan santral (seviye VI) boyun düğümleridir; tiroid, trakea ve subglottik larinksi drene eder, tiroid kanserinde tutulabilir."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Boynun ön (santral) bölümünde, trakeanın servikal bölümünün ön yüzünde, çoğunlukla tiroid istmusu ile juguler çentik arasında ve hyoid altı kasların derininde yer alan küçük düğümlerdir. Prelaringeal, tiroid ve paratrakeal düğümlerle birlikte ön derin servikal grubu oluşturur; seviye VI'dadır."
+     "tr": "Boynun ön (santral) bölümünde, trakeanın servikal bölümünün ön yüzünde, tiroid istmusunun altında, inferior tiroid venlerin yakınında ve hyoid altı kasların derininde yer alan düğümlerdir. İnfrahyoid, prelaringeal ve paratrakeal düğümlerle birlikte ön derin servikal grubu oluşturur; pretrakeal düğümler seviye VI'dadır."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Tiroid bezinin istmusu ve alt bölümleri, trakeanın servikal bölümü ve larinksin alt (subglottik) bölümü; tiroid düğümlerinin eferentlerinin bir kısmını da alır."
+     "tr": "Tiroid bezi, trakeanın servikal bölümü ve larinksin alt (subglottik) bölümü; hyoid altı ön boyun derisinden gelen anterior servikal düğümlerin ve prelaringeal düğümlerin eferentlerini de alır."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri paratrakeal ve alt derin servikal düğümlere gider; bir kısmı aşağıda üst mediastendeki düğümlere iner."
+     "tr": "Eferentleri derin servikal düğümlere, özellikle alt derin servikal lenf düğümlerine dökülür."
     },
     {
      "tur": "kesitte",
-     "tr": "Aksiyel kesitlerde tiroid istmusunun altında, trakeanın önü ile M. sternothyroideus arasındaki yağ dokusunda, Vv. thyroideae inferiores'in komşuluğunda aranır; normal boyutta çoğunlukla ayrı seçilemez."
+     "tr": "Aksiyel kesitlerde tiroid istmusunun altında, trakeanın önü ile M. sternothyreoideus arasındaki yağ dokusunda, Vv. thyroideae inferiores'in komşuluğunda aranır; normal boyutta çoğunlukla ayrı seçilemez."
     },
     {
      "tur": "klinik",
-     "tr": "Tiroid kanserinde (özellikle papiller karsinom) ve subglottik larinks kanserinde tutulabilen santral boyun düğümlerindendir ve santral boyun diseksiyonunda çıkarılır. Trakeostomi ve tiroid cerrahisinde bu bölgedeki Vv. thyroideae inferiores kanama kaynağıdır. Düğümlerin bulunduğu pretrakeal aralık, derin boyun enfeksiyonlarının üst mediastene inebildiği yollardan biridir."
+     "tr": "Tiroid kanserinde ve subglottik larinks kanserinde tutulabilen seviye VI (santral) boyun düğümlerindendir ve seviye VI lenf düğümü diseksiyonlarında çıkarılır. Trakeostomi sırasında bu bölgede trakea önünde seyreden Vv. thyroideae inferiores olası komplikasyonlardan kaçınmak için önem taşır. Düğümlerin bulunduğu pretrakeal aralık, derin boyun enfeksiyonlarının üst mediastene inebildiği yollardan biridir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "628, 632–633, 648–649, 657–658, 661–662, 781, 789–790, 1133"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "848, 850–851, 880–883, 891–892, 902–903, 908–909"
+    }
+   ]
   },
   {
    "id": "nodi_paratracheales_colli",
@@ -15032,7 +15216,7 @@
     },
     {
      "tur": "drenajAlani",
-     "tr": "Tiroid bezi, larinksin alt (subglottik) bölümü, trakea, servikal özofagus ve hipofarinksin alt bölümü; pretrakeal düğümlerin eferentlerini de alır."
+     "tr": "Tiroid bezi, larinksin alt (subglottik) bölümü, trakea, servikal özofagus ve farinks."
     },
     {
      "tur": "akisYonu",
@@ -15044,18 +15228,18 @@
     },
     {
      "tur": "klinik",
-     "tr": "N. laryngeus recurrens ile aynı olukta bulunduklarından santral boyun diseksiyonu ve tiroidektomide sinir hasarı ses kısıklığına yol açabilir; büyümüş metastatik düğümler de siniri tutarak ses kısıklığı yapabilir. Tiroid, hipofarinks, servikal özofagus ve subglottik larinks kanserlerinde tutulur. Diseksiyonda paratiroid bezleri ve kan desteği korunmazsa hipoparatiroidi gelişebilir."
+     "tr": "N. laryngeus recurrens ile aynı olukta bulunduklarından santral boyun diseksiyonu ve tiroidektomide sinir hasarı ses kısıklığına yol açabilir. Tiroid, servikal özofagus ve subglottik larinks kanserlerinde tutulur. Diseksiyonda paratiroid bezleri ve kan desteği korunmazsa hipokalsemi gelişebilir."
     }
    ],
-   "dogrulandi": false,
+   "dogrulandi": true,
    "kaynak": [
     {
      "eser": "Gray's Anatomy, 43. baskı (2026)",
-     "sayfa": "649, 657, 662, 789"
+     "sayfa": "639, 648–649, 657–658, 660–662, 757, 789–791, 1104, 1123–1124, 1133"
     },
     {
      "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
-     "sayfa": "901"
+     "sayfa": "344, 881–884, 892, 899, 901–903, 906–907, 909"
     }
    ]
   },
@@ -15075,31 +15259,41 @@
     ]
    },
    "kisaca": {
-    "tr": "Tiroid bezinin kapsülüne komşu, loblar ve istmus çevresindeki küçük düğümlerdir; seviye VI'daki ön derin servikal grupta yer alır. Papiller tiroid karsinomu çoğunlukla önce bu santral düğümlere metastaz yapar; N. laryngeus recurrens'e komşudurlar."
+    "tr": "Tiroid bezinin lenfatik drenajıyla ilişkili, seviye VI'da yer alan prelaringeal, pretrakeal ve paratrakeal düğümlerle birlikte değerlendirilen ön derin servikal lenf düğümleridir. Tiroid kanserinin lenf yoluyla yayılımında önem taşır; tiroid cerrahisi ve seviye VI düğüm diseksiyonlarında N. laryngeus recurrens yaralanma riski altındadır."
    },
    "bolumler": [
     {
      "tur": "konum",
-     "tr": "Tiroid bezinin yüzeyinde, kapsülüne komşu olarak loblar ve istmus çevresinde yer alan küçük düğümlerdir (peritiroidal düğümler). Prelaringeal, pretrakeal ve paratrakeal düğümlerle birlikte ön derin servikal grubu oluşturur; seviye VI'dadır."
+     "tr": "Derin servikal fasyanın altında, seviye VI'da yer alan ön derin servikal düğümler kapsamındadır; tiroid bezinin lenfatik drenajı tiroid istmusunun hemen üstündeki (krikovokal membran üzerindeki) prelaringeal, trakeanın önünde alt tiroid venlerinin yakınındaki pretrakeal ve trakea ile özofagus yanlarında N. laryngeus recurrens boyunca uzanan paratrakeal düğümler üzerinden sağlanır."
     },
     {
      "tur": "drenajAlani",
-     "tr": "Tiroid bezi; lobüller arası bağ dokusunda seyreden lenf damarları kapsüldeki lenf ağında toplanarak bu düğümlere ve komşu gruplara ulaşır."
+     "tr": "Tiroid bezinin lobüller arası bağ dokusunda seyreden lenf damarları kapsüldeki lenf ağıyla birleşir ve buradan başlangıçta prelaringeal, pretrakeal ve paratrakeal düğümlere ulaşır."
     },
     {
      "tur": "akisYonu",
-     "tr": "Eferentleri prelaringeal, pretrakeal ve paratrakeal düğümlere ve tiroid damarları boyunca derin lateral servikal düğümlere gider; bir kısmı üst mediastendeki brakiyosefalik düğümlere ulaşır."
+     "tr": "Prelaringeal düğümler üst derin servikal düğümlere, pretrakeal ve paratrakeal düğümler ise alt derin servikal düğümlere boşalır. Yanlarda V. thyreoidea superior boyunca seyreden lenf damarları doğrudan derin servikal düğümlere (seviye IV) gider; bir kısmı da üst mediastendeki brakiyosefalik düğümlere (seviye VII) ulaşır."
     },
     {
      "tur": "kesitte",
-     "tr": "Normal boyutta kesitlerde ayrı seçilemez; aksiyel kesitlerde trakeanın önünde ve yanlarında at nalı biçiminde, kontrastlı BT'de belirgin boyanan tiroid bezinin yüzeyinde, bez ile hyoid altı kaslar arasında aranır."
+     "tr": "Normal boyutta kesitlerde ayrı seçilemez; aksiyel kesitlerde trakeanın önünde ve yanlarında at nalı biçiminde, kontrastlı BT'de belirgin boyanan tiroid bezinin komşuluğunda, istmusun üstü ile trakeanın ön ve yan yüzleri boyunca hyoid altı kasların derininde aranır."
     },
     {
      "tur": "klinik",
-     "tr": "Tiroid kanserinin lenf yoluyla yayılımında ilk duraklardandır; papiller karsinom lenfatik yayılıma eğilimlidir ve çoğunlukla önce santral (seviye VI), ardından lateral boyun düğümlerine metastaz yapar. Tiroid cerrahisinde düğümler N. laryngeus recurrens ve paratiroid bezlerine komşu olduğundan diseksiyon dikkat ister."
+     "tr": "Tiroid kanserinin lenf yoluyla yayılımında seviye VI'daki prelaringeal, pretrakeal ve paratrakeal düğümler ile özellikle seviye III, IV ve Vb'deki boyun lenf düğümleri önem taşır. Tiroid cerrahisi ve seviye VI lenf düğümü diseksiyonları sırasında N. laryngeus recurrens en yüksek iyatrojenik yaralanma riski altındaki yapıdır; ayrıca tiroid loblarının arka yüzüne komşu paratiroid bezlerinin de cerrahi sırasında korunması gerekir."
     }
    ],
-   "dogrulandi": false
+   "dogrulandi": true,
+   "kaynak": [
+    {
+     "eser": "Gray's Anatomy, 43. baskı (2026)",
+     "sayfa": "649, 657–660, 790, 1133"
+    },
+    {
+     "eser": "Moore, Clinically Oriented Anatomy, 10. baskı",
+     "sayfa": "880–883, 903, 906–907, 913"
+    }
+   ]
   }
  ]
 }
