@@ -4,7 +4,7 @@
 // modelTabani değişir.
 
 export const AYAR = Object.freeze({
-  surum: '0.1.0',
+  surum: '0.1.1',
   /** Veri dosyalarının klasörü: sayfaya göreli yol ya da tam adres. */
   veriTabani: 'veri/',
   /**
