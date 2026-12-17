@@ -1,0 +1,29 @@
+{
+  "title": "Anatomia Turcica: Open-Source Bilingual (Turkish/Latin/English) 3D Interactive Anatomy, Cross-Sectional Imaging, and TA2 Atlas Platform",
+  "upload_type": "software",
+  "version": "0.1.2",
+  "creators": [
+    {
+      "name": "Ocak, Mert",
+      "affiliation": "Ankara Üniversitesi, Diş Hekimliği Fakültesi",
+      "orcid": "0000-0001-6832-6208"
+    }
+  ],
+  "description": "Anatomia Turcica is an open-source, browser-based interactive 3D anatomy atlas, cross-sectional CT/MRI/cryosection viewer, and Terminologia Anatomica 2 (TA2) terminology platform built for medical and dental education in Turkish, Latin, and English. The platform integrates 2,016 catalogued anatomical entries (1,617 structures and 399 anatomical groups), 1,487 verified structure cards alongside 296 head-and-neck atlas cards reviewed against Gray's Anatomy (43rd ed.) and Moore's Clinically Oriented Anatomy (10th ed.), 508 bony landmarks (859 anatomical points across 52 bones), 704 muscle-bone attachment records, 7 joint range-of-motion profiles, 86 interactive 2D plates, and 11 multiplanar cross-sectional imaging volumes (628 labels). Live platform: https://turcica.mertocak.com",
+  "keywords": [
+    "anatomy",
+    "anatomi",
+    "Terminologia Anatomica 2",
+    "TA2",
+    "3D anatomy atlas",
+    "Turkish medical terminology",
+    "cross-sectional anatomy",
+    "Visible Human Project",
+    "dental education",
+    "medical education",
+    "open educational resource"
+  ],
+  "license": "cc-by-nc-sa-4.0",
+  "access_right": "open",
+  "language": "tur"
+}

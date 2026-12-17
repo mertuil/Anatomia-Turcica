@@ -2,7 +2,7 @@
 // Çevrimdışı çalışma (9. faz): açılıştan sonra Service Worker kaydı, önbellek kuralları
 // ve çevrimdışı/güncelleme bildirimleri. Dış sunucuya istek atmaz.
 
-export const ONBELLEK_SURUMU = 'v2';
+export const ONBELLEK_SURUMU = 'v3';
 export const ONBELLEK_ONEKI = 'anatomia-turcica-';
 export const CEKIRDEK_ONBELLEK = `${ONBELLEK_ONEKI}cekirdek-${ONBELLEK_SURUMU}`;
 export const GORUNTU_ONBELLEK = `${ONBELLEK_ONEKI}goruntu-${ONBELLEK_SURUMU}`;
