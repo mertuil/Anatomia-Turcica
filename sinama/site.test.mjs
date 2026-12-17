@@ -135,6 +135,7 @@ test('kendi dosyalarımızdaki tam adresler yalnız tıklanınca açılan bağla
     'https://github.com/mertuil/Anatomia-Turcica',
     'https://github.com/mertuil/Anatomia-Turcica/issues/new',
     'https://mertocak.com/',
+    'https://griujllywplokwbgprjk.supabase.co',
   ]);
   for (const dosya of kendi) {
     // Veri dosyaları (veri/ ve görüntüleme setlerinin kayıtları) kaynak adresini bağlantı olarak taşır
@@ -186,7 +187,7 @@ test('veri ve model yalnız ayarlardaki taban adresinden indirilir', () => {
   for (const dosya of kendiJs) {
     const kaynak = oku(dosya);
     for (const m of kaynak.matchAll(/\bfetch\(\s*([^),]*)/g)) {
-      assert.ok(['js/veri.js', 'js/model.js', 'sw.js'].includes(dosya), `${dosya}: beklenmeyen fetch`);
+      assert.ok(['js/veri.js', 'js/model.js', 'js/bulut.js', 'sw.js'].includes(dosya), `${dosya}: beklenmeyen fetch`);
       assert.ok(!/['"`]/.test(m[1]), `${dosya}: fetch adresi sabit yazılmamalı: ${m[1]}`);
     }
     assert.ok(!/\b(XMLHttpRequest|WebSocket|EventSource|sendBeacon)\b/.test(kaynak), `${dosya}: beklenmeyen ağ çağrısı`);

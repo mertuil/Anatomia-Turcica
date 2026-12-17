@@ -21,7 +21,7 @@
  * @typedef {{ kip: 'gezinti', yapi: AdresYapisi | null }
  *   | { kip: 'karsilastir', a: AdresYapisi, b: AdresYapisi | null }
  *   | { kip: 'sahne', sahne: SahneKimligi }
- *   | { kip: 'quiz' } | { kip: 'kaynaklar' } | { kip: 'hakkinda' }
+ *   | { kip: 'quiz' } | { kip: 'kaynaklar' } | { kip: 'hakkinda' } | { kip: 'hesap' }
  *   | { kip: 'goruntu', set: string | null, yapi: AdresYapisi | null, quiz: boolean, voksel?: boolean }
  *   | { kip: 'levha', levha: string | null, levhaKipi: LevhaKipi }} AdresDurumu
  */
@@ -85,6 +85,7 @@ export function adresCoz(hash) {
   if (bolum === 'quiz') return { kip: 'quiz' };
   if (bolum === 'kaynaklar') return { kip: 'kaynaklar' };
   if (bolum === 'hakkinda') return { kip: 'hakkinda' };
+  if (bolum === 'hesap') return { kip: 'hesap' };
   if (bolum === 'goruntu') {
     const set = a && SAHNE_PARCASI.test(a) ? a : null;
     const [, c, d] = parcalar;
@@ -117,6 +118,7 @@ export function adresKur(d) {
   if (d.kip === 'quiz') return '#/quiz';
   if (d.kip === 'kaynaklar') return '#/kaynaklar';
   if (d.kip === 'hakkinda') return '#/hakkinda';
+  if (d.kip === 'hesap') return '#/hesap';
   if (d.kip === 'goruntu') {
     if (!d.set) return '#/goruntu';
     if (d.quiz) return `#/goruntu/${encodeURIComponent(d.set)}/quiz`;

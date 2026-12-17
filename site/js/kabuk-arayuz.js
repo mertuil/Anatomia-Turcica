@@ -11,7 +11,7 @@ import { doldur, el, simge } from './dom.js';
 
 /**
  * @typedef {import('./dil.js').ArayuzDili} ArayuzDili
- * @typedef {'gezinti' | 'quiz' | 'kaynaklar' | 'hakkinda' | 'goruntu' | 'levha'} Kip
+ * @typedef {'gezinti' | 'quiz' | 'kaynaklar' | 'hakkinda' | 'goruntu' | 'levha' | 'hesap'} Kip
  * @typedef {(anahtar: string, degiskenler?: Record<string, string | number>) => string} Ceviri
  * @typedef {'kesfet' | 'goruntu' | 'quiz' | 'diger'} Bolum
  */
@@ -30,6 +30,7 @@ export function kipBolumu(kip) {
  *   tema: () => 'acik' | 'koyu',
  *   hataBagi: () => { adres: string, hedef: Record<string, string | null> } | null,
  *   kurGoster: () => boolean,
+ *   hesapEtkin?: () => boolean,
  *   olay: {
  *     kesfet: () => void, gorunum: (kesit: boolean) => void, tema: () => void, dil: (dil: ArayuzDili) => void,
  *     voksel: () => void, kur: () => void,
@@ -64,6 +65,7 @@ export function kabukKur(g) {
   const temaDugme = el('button', { type: 'button', sinif: 'yuvarlak', id: 'temaDugme', onclick: () => g.olay.tema() }, simge('tema'));
   // Üst çubukta "Hakkında" (307): yuvarlak bir bilgi düğmesi.
   const hakkindaBag = el('a', { sinif: 'yuvarlak hakkindaBag', id: 'hakkindaBag', href: '#/hakkinda', title: t('menu.hakkinda'), 'aria-label': t('menu.hakkinda') }, simge('bilgi'));
+  const hesapBag = el('a', { sinif: 'yuvarlak hesapBag', id: 'hesapBag', href: '#/hesap', title: t('menu.hesap'), 'aria-label': t('menu.hesap') }, simge('hesap'));
 
   const dilMenu = el('ul', { sinif: 'dilMenu', id: 'dilMenu', hidden: true });
   const dilDugme = el(
@@ -83,7 +85,7 @@ export function kabukKur(g) {
     g.ust,
     el('a', { sinif: 'marka', href: '#/', title: t('ad'), onclick: (/** @type {MouseEvent} */ e) => kesfeteDon(e) }, el('img', { src: 'gorsel/simge.svg', alt: '', width: '28', height: '28' }), el('span', { sinif: 'markaAd' }, t('ad'))),
     secici,
-    el('div', { sinif: 'ustSag' }, ustGezinme, hakkindaBag, temaDugme, el('div', { sinif: 'dilKabi' }, dilDugme, dilMenu)),
+    el('div', { sinif: 'ustSag' }, ustGezinme, hakkindaBag, hesapBag, temaDugme, el('div', { sinif: 'dilKabi' }, dilDugme, dilMenu)),
   );
 
   /** Keşfet ekranındayken ad ve "Keşfet" sayfayı değiştirmez (seçim ve sahne kalır). @param {MouseEvent} e */
@@ -174,6 +176,7 @@ export function kabukKur(g) {
         satir('voksel', t('diger.voksel'), t('diger.vokselAciklama'), { id: 'diger-voksel', onclick: () => { menuAc(false); g.olay.voksel(); } }),
         satir('bilgi', t('menu.kaynaklar'), t('diger.kaynaklarAciklama'), { href: '#/kaynaklar', id: 'diger-kaynaklar' }, durum.kip === 'kaynaklar'),
         hakkindaSatiri(),
+        satir('hesap', t('menu.hesap'), t('diger.hesapAciklama'), { href: '#/hesap', id: 'diger-hesap' }, durum.kip === 'hesap'),
         g.kurGoster() ? satir('arti', t('diger.kur'), t('diger.kurAciklama'), { id: 'diger-kur', onclick: () => { menuAc(false); g.olay.kur(); } }) : null,
         hata ? satir('hata', t('hata.bildir'), t('diger.hataAciklama'), { href: hata.adres, ...hata.hedef, id: 'diger-hata', title: t('hata.ipucu') }) : null,
       ),
@@ -209,6 +212,8 @@ export function kabukKur(g) {
     const temaAdi = t(koyu ? 'menu.acik' : 'menu.koyu');
     temaDugme.title = temaAdi;
     temaDugme.setAttribute('aria-label', temaAdi);
+    hesapBag.classList.toggle('etkin', Boolean(g.hesapEtkin?.()));
+    hesapBag.setAttribute('aria-current', durum.kip === 'hesap' ? 'page' : 'false');
   }
 
   return {

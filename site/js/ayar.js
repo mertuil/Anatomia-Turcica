@@ -4,7 +4,9 @@
 // modelTabani değişir.
 
 export const AYAR = Object.freeze({
-  surum: '0.1.2',
+  surum: '0.2.0',
+  supabaseAdresi: 'https://griujllywplokwbgprjk.supabase.co',
+  supabaseAnahtari: 'sb_publishable_pTMEuDsWlMZYaO3n__By2g_MBaPxsRP',
   /** Veri dosyalarının klasörü: sayfaya göreli yol ya da tam adres. */
   veriTabani: 'veri/',
   /**
@@ -70,7 +72,7 @@ export const AYAR = Object.freeze({
    * İlk açılışta inmeyen kod dosyaları (js/ altında): kesit ve hareket araçları panelleri ilk
    * açılınca import() ile yüklenir. veri-hatti/dogrula.mjs ilk açılış ölçüsünde bunları saymaz.
    */
-  sonradanInenKod: Object.freeze(['arac-dil.js', 'kesit.js', 'kesit-arayuz.js', 'hareket.js', 'hareket-arayuz.js', 'goruntu.js', 'goruntu-arayuz.js', 'goruntu-dil.js', 'levha.js', 'levha-arayuz.js', 'levha-dil.js', 'voksel.js', 'voksel-arayuz.js', 'goruntu-voksel.js', 'sinav.js', 'sinav-arayuz.js']),
+  sonradanInenKod: Object.freeze(['arac-dil.js', 'kesit.js', 'kesit-arayuz.js', 'hareket.js', 'hareket-arayuz.js', 'goruntu.js', 'goruntu-arayuz.js', 'goruntu-dil.js', 'levha.js', 'levha-arayuz.js', 'levha-dil.js', 'voksel.js', 'voksel-arayuz.js', 'goruntu-voksel.js', 'sinav.js', 'sinav-arayuz.js', 'bulut.js', 'hesap-arayuz.js']),
   /**
    * Görüntüleme (6. faz): setlerin listesi ve etiketleri (veri) ile hacim dosyalarının klasörü
    * (taban). Liste ilk kart açılınca (kartlardaki "Kesit görüntüsü" bağlantısı için) ya da ekran

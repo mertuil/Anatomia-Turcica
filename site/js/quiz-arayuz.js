@@ -63,7 +63,8 @@ export class QuizArayuz {
    *   yolYukle: () => Promise<YolDosyasi>,
    *   kartlariYukle?: () => Promise<any>,
    *   sinavVerisiYukle?: () => Promise<{ yapilar: Yapi[], tablolar: import('./veri.js').KartTablolari | null, isaretDizini: import('./isaret.js').IsaretDizini | null, hareketDosyasi: any, taslak: boolean }>,
-   *   kartAdresi?: (yapiId: string) => string
+   *   kartAdresi?: (yapiId: string) => string,
+   *   girisYapildi?: () => boolean
    * }} g
    *   adaylar: o an sahnede sorulabilecek yapılar; kapsanan: yapının modeldeki ağları (bölümleri
    *   ayrı modellenmiş yapıda bölümlerinin ağları); gizliVar: kullanıcının gizlediği yapı var mı;
@@ -187,6 +188,14 @@ export class QuizArayuz {
         },
       );
     }
+  }
+
+  /** Bulut eşitlemesi yeni ilerleme indirdiğinde quiz ana ekranını tazeler. */
+  yenile() {
+    if (!this.etkin || (this.ekran !== 'ana' && this.ekran !== 'yol')) return;
+    this.ilerleme = ilerlemeOku(depoOku(DEPO_ILERLEME, null));
+    this.oyun = oyunOku(depoOku(DEPO_OYUN, null));
+    this.ciz();
   }
 
   /** Quizden çıkarken işaretleri ve sayacı temizler; kurulmakta olan sahne sonuçsuz kalır. */
@@ -875,6 +884,12 @@ export class QuizArayuz {
     const { t } = this.g;
     const gun = this.bugun();
     const govde = el('div', { sinif: 'quiz quizYolu' }, this.durumOgesi());
+    if (!this.g.girisYapildi?.()) {
+      govde.append(el('div', { sinif: 'quizGirisOneri' },
+        el('p', {}, t('quiz.girisOneri')),
+        el('a', { href: '#/hesap', sinif: 'dugme' }, t('quiz.girisOneriDugme')),
+      ));
+    }
     /** @type {HTMLElement | null} */
     let odak = null;
 

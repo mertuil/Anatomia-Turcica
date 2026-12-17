@@ -218,7 +218,7 @@ ul { padding: 0; list-style: none; }
 }
 .ust > * { pointer-events: auto; }
 /* Sayfa ekranlarında (kaynaklar, görüntüleme, levhalar) sayfa çubuğun altından başlar; çubuk zemin rengini alır. */
-.uygulama:is([data-kip="kaynaklar"], [data-kip="goruntu"], [data-kip="levha"], [data-kip="hakkinda"]) > .ust { background: var(--zemin-2); border-bottom: 1px solid var(--cizgi); }
+.uygulama:is([data-kip="kaynaklar"], [data-kip="goruntu"], [data-kip="levha"], [data-kip="hakkinda"], [data-kip="hesap"]) > .ust { background: var(--zemin-2); border-bottom: 1px solid var(--cizgi); }
 
 .marka { display: flex; align-items: center; gap: 8px; color: var(--metin); text-decoration: none; flex: none; border-radius: 8px; }
 .marka img { display: block; border-radius: 7px; }
@@ -2008,4 +2008,75 @@ a.yuvarlak { display: inline-grid; place-items: center; color: inherit; text-dec
   .quizAsamalar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .quizAsama { font-size: 12px; padding: 4px; }
   .dersKutu span { font-size: 10px; letter-spacing: 0.03em; }
+}
+
+/* Üyelik, gelişim senkronizasyonu ve yönetici paneli */
+.hesapBag.etkin { border-color: var(--vurgu-cizgi); background: color-mix(in srgb, var(--vurgu) 18%, var(--zemin-3)); color: var(--vurgu-acik); }
+.quizGirisOneri {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; margin: 10px 0 6px; border: 1px solid var(--vurgu-cizgi); border-radius: 12px;
+  background: color-mix(in srgb, var(--vurgu) 10%, var(--zemin-2)); font-size: 13px;
+}
+.quizGirisOneri p { margin: 0; color: var(--metin-2); flex: 1 1 200px; }
+.hesapSayfa { max-width: 960px; }
+.hesapKart {
+  display: grid; gap: 14px; padding: 18px; border: 1px solid var(--cizgi);
+  border-radius: 16px; background: var(--zemin-2); margin-top: 12px;
+}
+.hesapUstBilgi {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 10px; border-bottom: 1px solid var(--cizgi);
+}
+.hesapUstBilgi p { margin: 2px 0 0; }
+.hesapSekmeler { display: flex; flex-wrap: wrap; gap: 6px; }
+.hesapSekmeler button {
+  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--cizgi);
+  background: var(--zemin-3); color: var(--metin-2); font: inherit; font-size: 13.5px; cursor: pointer;
+}
+.hesapSekmeler button[aria-selected="true"] {
+  border-color: var(--vurgu); background: var(--vurgu); color: var(--vurgu-ustu); font-weight: 600;
+}
+.hesapGoogleSatir { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hesapForm { display: grid; gap: 12px; }
+.hesapGrupBas { margin: 6px 0 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--metin-3); }
+.hesapIzgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.hesapAlan { display: grid; gap: 4px; }
+.hesapEtiket { font-size: 12.5px; color: var(--metin-2); font-weight: 500; }
+.hesapAlan input, .hesapAlan select, .yoneticiAraclar input {
+  width: 100%; box-sizing: border-box; padding: 9px 11px; border-radius: 10px;
+  border: 1px solid var(--cizgi); background: var(--zemin-3); color: var(--metin); font: inherit; font-size: 14px;
+}
+.hesapAlan input[readonly] { opacity: 0.72; }
+.hesapKvkkKutu { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--cizgi); border-radius: 12px; background: var(--zemin-3); }
+.hesapOnaySatir { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; line-height: 1.45; color: var(--metin-2); cursor: pointer; }
+.hesapOnaySatir input { margin-top: 3px; flex: none; }
+.hesapKvkkAyrinti summary { font-size: 12.5px; color: var(--vurgu-acik); cursor: pointer; }
+.hesapKvkkAyrinti p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--metin-2); }
+.hesapEylem { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hesapHata { margin: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--yanlis); background: color-mix(in srgb, var(--yanlis) 14%, var(--zemin-3)); color: var(--metin); font-size: 13.5px; }
+.hesapBilgi { margin: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--dogru); background: color-mix(in srgb, var(--dogru) 14%, var(--zemin-3)); color: var(--metin); font-size: 13.5px; }
+.hesapBolum { display: grid; gap: 14px; }
+.hesapEsitleSatir { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.hesapAltKart { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--cizgi); border-radius: 12px; background: var(--zemin-3); }
+.hesapAltKart h3, .hesapAltKart h4, .hesapAltKart p { margin: 0; }
+.hesapDavetSatir { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.hesapDavetSatir code { padding: 6px 10px; border-radius: 8px; background: var(--zemin-2); border: 1px solid var(--cizgi); overflow-wrap: anywhere; font-size: 12.5px; }
+.hesapPaylasimForm { display: grid; grid-template-columns: 160px 1fr auto; gap: 8px; align-items: end; }
+.hesapPaylasimListe ul, .yoneticiPaylasimListe { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+.hesapDurum { font-weight: 600; }
+.hesapDurum.onaylandi { color: var(--dogru); }
+.hesapDurum.reddedildi { color: var(--yanlis); }
+.hesapDurum.beklemede { color: var(--kehribar); }
+.hesapTehlike { border-color: color-mix(in srgb, var(--yanlis) 55%, var(--cizgi)); }
+.hesapSilDugme { border-color: var(--yanlis); color: var(--yanlis); }
+.yoneticiAraclar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.yoneticiAraclar input { flex: 1 1 220px; }
+.yoneticiTabloKabi { width: 100%; overflow-x: auto; border: 1px solid var(--cizgi); border-radius: 12px; background: var(--zemin-3); }
+.yoneticiTablo { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 720px; }
+.yoneticiTablo th, .yoneticiTablo td { padding: 8px 10px; border-bottom: 1px solid var(--cizgi); text-align: left; vertical-align: top; }
+.yoneticiTablo th { background: var(--zemin-2); color: var(--metin-2); font-weight: 600; white-space: nowrap; }
+.yoneticiPaylasimListe li { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--cizgi); }
+@media (max-width: 640px) {
+  .hesapPaylasimForm { grid-template-columns: 1fr; }
+  .hesapKart { padding: 14px; }
 }

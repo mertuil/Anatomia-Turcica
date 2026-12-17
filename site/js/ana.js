@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { adresCoz, adresKur, sahneMetniCoz } from './adres.js';
 import { AYAR, levhaResmiAdi, modelDosyaAdi, varlikAdresi } from './ayar.js';
 import { ara, aramaDizini } from './arama.js';
-import { depoOku, depoYaz } from './depo.js';
+import { depoDinle, depoOku, depoYaz } from './depo.js';
 import { ARAYUZ_DILLERI, METINLER, adDili, aramaDilleri, arayuzDiliOku, boyutYaz, ceviriOlustur, dilAdresi } from './dil.js';
 import { bul, doldur, el, simge } from './dom.js';
 import { Gorunum } from './gorunum.js';
@@ -43,7 +43,7 @@ import { cevrimdisiKur } from './cevrimdisi.js';
  * @typedef {import('./veri.js').TerimDili} TerimDili
  * @typedef {import('./sahneler.js').SahneKimligi} SahneKimligi
  * @typedef {import('./sahneler.js').Taraf} Taraf
- * @typedef {'gezinti' | 'quiz' | 'kaynaklar' | 'hakkinda' | 'goruntu' | 'levha'} Kip
+ * @typedef {'gezinti' | 'quiz' | 'kaynaklar' | 'hakkinda' | 'goruntu' | 'levha' | 'hesap'} Kip
  * @typedef {import('./yapisma.js').YapismaDizini} YapismaDizini
  * @typedef {import('./kart.js').YapismaBolumu} YapismaBolumu
  * @typedef {import('./isaret.js').IsaretDizini} IsaretDizini
@@ -693,6 +693,51 @@ async function basla() {
     return hakkindaSayfasi(arayuzDili, t, { kurulu: uygulamaOlarakAcik(), kurulabilir: kurmaIstegi !== null, kur: anaEkranaEkle });
   }
 
+  const oturumVarMi = () => Boolean(/** @type {any} */ (depoOku('bulut-oturum', null))?.access_token);
+  /** @type {ReturnType<typeof setTimeout> | null} */
+  let bulutZamanlayici = null;
+  let bulutYaziliyor = false;
+
+  async function bulutEsitleVeTazele() {
+    if (bulutYaziliyor) return;
+    bulutYaziliyor = true;
+    try {
+      const { ilerlemeEsitle } = await import('./bulut.js');
+      const sonuc = await ilerlemeEsitle();
+      if (sonuc?.guncellendi) quiz.yenile();
+    } catch {
+      // Ağ hatasında yerel depo çalışmayı sürdürür.
+    } finally {
+      bulutYaziliyor = false;
+    }
+  }
+
+  depoDinle((anahtar) => {
+    if (bulutYaziliyor || !oturumVarMi()) return;
+    if (anahtar === 'oyun' || anahtar === 'quiz' || anahtar.startsWith('levha:') || anahtar.startsWith('goruntu:')) {
+      if (bulutZamanlayici) clearTimeout(bulutZamanlayici);
+      bulutZamanlayici = setTimeout(() => {
+        bulutZamanlayici = null;
+        void bulutEsitleVeTazele();
+      }, 1500);
+    }
+  });
+
+  function hesapSayfasiAc() {
+    import('./hesap-arayuz.js').then(
+      ({ hesapSayfasi }) => {
+        if (kip !== 'hesap') return;
+        doldur(sayfa, hesapSayfasi(arayuzDili, t, {
+          onOturumDegisti: () => { kabuk.ciz({ kip, kesit: kesitPaneli.acik() }); quiz.yenile(); },
+          onIlerlemeDegisti: () => quiz.yenile(),
+        }));
+      },
+      () => {
+        if (kip === 'hesap') doldur(sayfa, el('article', { sinif: 'sayfaIc' }, el('p', {}, el('a', { href: '#/', sinif: 'geriBag' }, `← ${t('kaynak.geri')}`)), el('p', {}, t('arac.yuklenemedi'))));
+      },
+    );
+  }
+
   const kabuk = kabukKur({
     ust,
     alt: altGezinme,
@@ -703,6 +748,7 @@ async function basla() {
     // dilinde adlandırılır ("Türkçe", "English") ki öbür dili konuşan da bulabilsin.
     diller: ARAYUZ_DILLERI.map((dil) => ({ dil, ad: METINLER[dil][`dil.${dil}`] })),
     tema: () => gecerliTema(),
+    hesapEtkin: oturumVarMi,
     hataBagi: () => {
       const adres = hataBagi(kip === 'gezinti' ? secim : null);
       return adres ? { adres, hedef: hataBagHedefi(adres) } : null;
@@ -2297,6 +2343,7 @@ async function basla() {
       araclariGuncelle();
     },
     terimDili: () => terimDili,
+    girisYapildi: oturumVarMi,
     cik: () => {
       location.hash = '#/';
     },
@@ -2317,7 +2364,7 @@ async function basla() {
       panel.hidden = true;
       doldur(panel);
     }
-    if (kip === 'kaynaklar' || kip === 'hakkinda' || kip === 'goruntu' || kip === 'levha') {
+    if (kip === 'kaynaklar' || kip === 'hakkinda' || kip === 'goruntu' || kip === 'levha' || kip === 'hesap') {
       if (kip === 'goruntu') goruntuEkrani?.then((e) => e.birak(), () => {});
       if (kip === 'levha') levhaEkrani?.then((e) => e.birak(), () => {});
       sayfa.hidden = true;
@@ -2374,6 +2421,12 @@ async function basla() {
       sayfa.scrollTop = 0;
       atlas.inert = true;
       levhaAc();
+    } else if (kip === 'hesap') {
+      doldur(sayfa, el('article', { sinif: 'sayfaIc' }, el('p', { sinif: 'listeBos' }, t('arac.yukleniyor'))));
+      sayfa.hidden = false;
+      sayfa.scrollTop = 0;
+      atlas.inert = true;
+      hesapSayfasiAc();
     }
     bekleyen = null;
     uzerindeTemizle();
@@ -2390,7 +2443,7 @@ async function basla() {
 
   function yonlendir() {
     const d = adresCoz(location.hash);
-    if (d.kip === 'kaynaklar' || d.kip === 'hakkinda' || d.kip === 'quiz') {
+    if (d.kip === 'kaynaklar' || d.kip === 'hakkinda' || d.kip === 'quiz' || d.kip === 'hesap') {
       kipAyarla(d.kip);
     } else if (d.kip === 'goruntu') {
       // "-" seti: yapının bulunduğu ilk set (karttan gelen bağlantı)
@@ -2647,6 +2700,20 @@ async function basla() {
   yonlendir();
   yukleme.hidden = true;
   void cevrimdisiKur({ bildir, t });
+  const refKodu = sorgu.get('ref')?.trim();
+  if (refKodu && /^AT-[A-Z0-9]{4,12}$/i.test(refKodu)) depoYaz('davet-kodu', refKodu.toUpperCase());
+  if (sorgu.has('code') || location.hash.includes('code=')) {
+    import('./bulut.js')
+      .then(async (b) => {
+        await b.oauthKodunuCoz();
+        await bulutEsitleVeTazele();
+        kabuk.ciz({ kip, kesit: kesitPaneli.acik() });
+        yonlendir();
+      })
+      .catch(() => {});
+  } else if (oturumVarMi()) {
+    void bulutEsitleVeTazele();
+  }
   // Geliştirme: "?gelistirme=1" ile sahne ve görünüm tarayıcı konsolundan (window.AT) incelenebilir.
   if (sorgu.get('gelistirme') === '1') /** @type {any} */ (window).AT = { gorunum, sahne, dizin, quizDisi, katmanlar, agKatmani, quiz };
 
