@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Bu platformu akademik çalışmalarınızda atıf göstermek için aşağıdaki künyeyi kullanabilirsiniz. Kod ve uyarlanmış 3B/görüntüleme verileri açık lisanslıdır; Türkçe yapı kartları, adlar ve özgün öğretim içerikleri © 2026 Mert Ocak (tüm hakları saklıdır)."
+title: "Anatomia Turcica"
+type: software
+version: "0.1.1"
+date-released: "2026-12-17"
+url: "https://turcica.mertocak.com"
+repository-code: "https://github.com/mertuil/Anatomia-Turcica"
+license: CC-BY-SA-4.0
+abstract: "Anatomia Turcica, insan vücudunun tamamını kapsayan, üç dilli (Latince TA2, Türkçe ve İngilizce), ücretsiz ve tarayıcı tabanlı bir 3B anatomi, kesitsel radyoloji (BT, MR, kadavra füzyonu, 3B voksel), 2B anatomi levhaları ve etkileşimli sınav platformudur. Kod ve türetilmiş modeller CC BY-SA 4.0 lisanslıdır; özgün Türkçe yapı kartları (1.487 yapı kartı + 296 baş-boyun atlas kartı), 368 Türkçe terim, 86 levha ve sınav/ders kurgusu yazarın telifiyle korunur."
+keywords:
+  - anatomy
+  - 3d-atlas
+  - terminologia-anatomica
+  - sectional-anatomy
+  - medical-education
+  - turkish
+authors:
+  - family-names: "Ocak"
+    given-names: "Mert"
+    orcid: "https://orcid.org/0000-0001-6832-6208"
+    affiliation: "Ankara Üniversitesi, Diş Hekimliği Fakültesi, Temel Tıp Bilimleri Bölümü (Anatomi)"
+    email: "mocak@ankara.edu.tr"
+    website: "https://mertocak.com/"

@@ -42,6 +42,8 @@ export const SUZULEN_DOSYALAR = [
   `veri/${AYAR.hareket.veri}`,
   `veri/${AYAR.yapisma.veri}`,
   `veri/${AYAR.isaret.veri}`,
+  `veri/${AYAR.levhalar}`,
+  `veri/${AYAR.quizYolu}`,
 ];
 
 /**
@@ -71,6 +73,8 @@ export function yayinKopyasi(hedef) {
     [`veri/${AYAR.hareket.veri}`]: yayinHareketleri(oku(`site/veri/${AYAR.hareket.veri}`)),
     [`veri/${AYAR.yapisma.veri}`]: yayinYapismalari(oku(`site/veri/${AYAR.yapisma.veri}`)),
     [`veri/${AYAR.isaret.veri}`]: yayinIsaretleri(oku(`site/veri/${AYAR.isaret.veri}`)),
+    [`veri/${AYAR.levhalar}`]: oku(`site/veri/${AYAR.levhalar}`),
+    [`veri/${AYAR.quizYolu}`]: oku(`site/veri/${AYAR.quizYolu}`),
   };
   const semalar = {
     'veri/yapilar.json': 'sema/yapilar.schema.json',
@@ -80,6 +84,8 @@ export function yayinKopyasi(hedef) {
     [`veri/${AYAR.hareket.veri}`]: 'sema/hareketler.schema.json',
     [`veri/${AYAR.yapisma.veri}`]: 'sema/yapisma.schema.json',
     [`veri/${AYAR.isaret.veri}`]: 'sema/isaretler.schema.json',
+    [`veri/${AYAR.levhalar}`]: 'sema/levhalar.schema.json',
+    [`veri/${AYAR.quizYolu}`]: 'sema/quiz-yolu.schema.json',
   };
   if (Object.keys(semalar).sort().join() !== [...SUZULEN_DOSYALAR].sort().join()) throw new Error('Süzülen her dosyanın şeması olmalı');
   for (const [dosya, sema] of Object.entries(semalar)) {

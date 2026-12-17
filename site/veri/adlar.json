@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "haklar": "Tüm hakları saklıdır (LISANSLAR.md, 1. bölüm).",
+  "haklar": "© 2026 Mert Ocak (turcica.mertocak.com). Tüm hakları saklıdır (LISANSLAR.md, 1. bölüm); yazılı izin olmadan çoğaltılamaz, yeniden yayımlanamaz, başka uygulama, kitap veya soru bankasında kullanılamaz.",
   "kaliplar": [
     {"id":"dens","ad":"Dişler","ornek":"Dens incisivus medialis superior; Dens premolaris primus inferior","aciklama":"Ad, TA2'nin diş türü terimine (906 Dens incisivus, 907 Dens caninus, 909 Dens premolaris, 910 Dens molaris, 911 Dens molaris tertius) dişin sırası ve çenesi eklenerek kuruldu.","dogrulandi":true},
     {"id":"vertebra-cervicalis","ad":"Boyun omurları","ornek":"Vertebra cervicalis III (C3)","aciklama":"Ad, TA2'deki 1055 Vertebra cervicalis VI (eş anlamlısı Vertebra C6) örneğine göre kuruldu.","dogrulandi":true},
