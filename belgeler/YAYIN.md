@@ -2,7 +2,7 @@
 
 ## Karar
 
-Platform bu depodan, GitHub Pages ile `https://turcica.mertocak.com` adresinde yayınlanır. Sitedeki `mertocak.com/araclar/3b-atlas/` adresi oraya yönlendirir.
+Platform bu depodan, GitHub Pages ile `https://turcica.mertocak.com` adresinde yayınlanır. Sitedeki `mertocak.com/araclar/3b-atlas/` adresi oraya yönlendirir; ağızdan yazımı kolaylaştırmak için `https://anatomi.mertocak.com` alt alan adı da kalıcı (`301`) olarak `https://turcica.mertocak.com` adresine yönlendirilir (`KARARLAR.md`, 518).
 
 Baş-Boyun Anatomi Atlası aynı yöntemle `atlas.mertocak.com` adresinde yayınlanıyor. Bir fark var: o depoda sayfa depo kökündedir, burada `site/` klasöründedir. Bu yüzden yayın bir iş akışıyla (GitHub Actions) yapılır; depodaki belgeler ve betikler yayına çıkmaz.
 
@@ -64,14 +64,18 @@ gh api -X PUT repos/mertuil/Anatomia-Turcica/pages -F https_enforced=true
     ```bash
     dig turcica.mertocak.com +noall +answer
     ```
-5. **Alan adını hesapta doğrulama (isteğe bağlı).** GitHub'da kişisel **Settings → Pages → Add a domain** ile `mertocak.com` eklenir ve GitHub'ın verdiği TXT kaydı DNS paneline yazılır. Böylece `mertocak.com`'un hiçbir alt alan adı başka bir GitHub hesabınca kullanılamaz. Atlas için daha önce yapıldıysa bu adım atlanır.
-6. **Yayın.** Sahibi "yayınla" der; iş akışı main'de başlatılır:
+5. **`anatomi.mertocak.com` yönlendirmesi (518. karar).** GitHub Pages bir depoda yalnız tek özel alan adına (`turcica.mertocak.com`) izin verdiği için, `mertocak.com` alan adının DNS sağlayıcısı olan **Porkbun** panelindeki **URL Forwarding** bölümünden `anatomi` alt alan adı `https://turcica.mertocak.com` adresine kalıcı (`301 Permanent Redirect`, HTTPS ve yol/karma korunarak) yönlendirilir:
+    ```bash
+    curl -IL https://anatomi.mertocak.com
+    ```
+6. **Alan adını hesapta doğrulama (isteğe bağlı).** GitHub'da kişisel **Settings → Pages → Add a domain** ile `mertocak.com` eklenir ve GitHub'ın verdiği TXT kaydı DNS paneline yazılır. Böylece `mertocak.com`'un hiçbir alt alan adı başka bir GitHub hesabınca kullanılamaz. Atlas için daha önce yapıldıysa bu adım atlanır.
+7. **Yayın.** Sahibi "yayınla" der; iş akışı main'de başlatılır:
     - GitHub'da **Actions → Yayın → Run workflow**, dal olarak `main` seçilir, **Run workflow** düğmesine basılır;
     - ya da terminalde: `gh workflow run yayin.yml --ref main`, sonra izlemek için `gh run watch`.
 
     İş akışı birkaç dakika sürer. Bitince sayfa özel alan adında açılır.
-7. **HTTPS.** GitHub alan adı için sertifikayı birkaç dakika ile birkaç saat içinde kurar. Sertifika hazır olunca Pages sayfasındaki **Enforce HTTPS** kutusu işaretlenir; işaretlenemiyorsa sertifika henüz hazır değildir.
-8. **Yönlendirme ve araç kartı.** Site deposunda (`mertuil/mertocak.com`) `araclar/3b-atlas/index.html` adlı küçük bir sayfa alt alan adına yönlendirir. Ana sayfadaki `TOOLS` dizisine kart, `sitemap.xml` dosyasına satır eklenir. Site deposundaki her değişiklik sahibinin onayıyla yapılır.
+8. **HTTPS.** GitHub alan adı için sertifikayı birkaç dakika ile birkaç saat içinde kurar. Sertifika hazır olunca Pages sayfasındaki **Enforce HTTPS** kutusu işaretlenir; işaretlenemiyorsa sertifika henüz hazır değildir.
+9. **Yönlendirme ve araç kartı.** Site deposunda (`mertuil/mertocak.com`) `araclar/3b-atlas/index.html` adlı küçük bir sayfa alt alan adına yönlendirir. Ana sayfadaki `TOOLS` dizisine kart, `sitemap.xml` dosyasına satır eklenir. Site deposundaki her değişiklik sahibinin onayıyla yapılır.
 
 ## Her yayında
 
