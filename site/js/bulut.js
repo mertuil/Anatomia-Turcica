@@ -46,6 +46,19 @@ const DEPO_ILERLEME = 'quiz';
 
 /** @type {Promise<BulutOturum | null> | null} */
 let yenilemeSozu = null;
+/** @type {Promise<AuthSonucu | null> | null} */
+let oauthSozu = null;
+/** @type {AuthSonucu | null} */
+let sonAuthSonucu = null;
+
+/**
+ * @typedef {{
+ *   oturum: BulutOturum | null,
+ *   tur: string,
+ *   hata: string | null,
+ *   hataKodu: string | null
+ * }} AuthSonucu
+ */
 
 /** @param {Uint8Array} baytlar */
 function base64Url(baytlar) {
@@ -105,9 +118,148 @@ function oturumKaydet(ham) {
   return oturum;
 }
 
+/**
+ * Doğrulama, OAuth ve şifre sıfırlama dönüş adresini kurar; çift eğik çizgiyi
+ * önler ve arayüz dili (?dil=en) bilgisini korur.
+ * @returns {string | undefined}
+ */
+export function hesapDonusAdresi() {
+  if (typeof location === 'undefined') return undefined;
+  const yol = (location.pathname || '/').replace(/\/{2,}/g, '/');
+  const arama = new URLSearchParams(location.search);
+  const dil = arama.get('dil');
+  const sorgu = dil === 'en' || dil === 'tr' ? `?dil=${encodeURIComponent(dil)}` : '';
+  return `${location.origin}${yol}${sorgu}#/hesap`;
+}
+
+const AUTH_PARAM_ANAHTARLARI = ['code', 'state', 'error', 'error_code', 'error_description', 'type', 'token_hash'];
+
+function temizHesapAdresi() {
+  if (typeof location === 'undefined') return '#/hesap';
+  const yol = (location.pathname || '/').replace(/\/{2,}/g, '/');
+  const arama = new URLSearchParams(location.search);
+  for (const k of AUTH_PARAM_ANAHTARLARI) arama.delete(k);
+  const s = arama.toString();
+  return `${yol}${s ? `?${s}` : ''}#/hesap`;
+}
+
+/** @param {string} [karma] */
+function karmaParametreleri(karma = '') {
+  const p = new URLSearchParams();
+  if (!karma) return p;
+  const temiz = karma.startsWith('#') ? karma.slice(1) : karma;
+  for (const parca of temiz.split(/[?#]/)) {
+    if (!parca.includes('=')) continue;
+    for (const [k, v] of new URLSearchParams(parca)) p.set(k, v);
+  }
+  return p;
+}
+
+/**
+ * URL arama veya karma kısmında Supabase Auth dönüş parametresi olup olmadığını bildirir.
+ * @param {string} [arama]
+ * @param {string} [karma]
+ */
+export function authGeriDonusuVarMi(
+  arama = typeof location !== 'undefined' ? location.search : '',
+  karma = typeof location !== 'undefined' ? location.hash : '',
+) {
+  const s = new URLSearchParams(arama);
+  if (s.has('code') || s.has('error') || s.has('error_code')) return true;
+  const h = karmaParametreleri(karma);
+  return h.has('code') || h.has('access_token') || h.has('error') || h.has('error_code');
+}
+
+/**
+ * Son işlenen OAuth / e-posta onay / şifre sıfırlama dönüş sonucunu döndürür.
+ * @param {boolean} [temizle]
+ * @returns {AuthSonucu | null}
+ */
+export function sonAuthSonucuAl(temizle = false) {
+  const mevcut = sonAuthSonucu;
+  if (temizle) sonAuthSonucu = null;
+  return mevcut;
+}
+
 /** @param {string} yol */
 function apiAdresi(yol) {
   return AYAR.supabaseAdresi.replace(/\/+$/, '') + yol;
+}
+
+const HATA_METINLERI = /** @type {const} */ ({
+  email_not_confirmed: {
+    tr: 'E-posta adresiniz henüz doğrulanmamış. Lütfen gelen kutunuzdaki (veya gereksiz/spam klasöründeki) doğrulama bağlantısına tıklayın; dilerseniz aşağıdan yeni bağlantı isteyebilirsiniz.',
+    en: 'Your email address is not confirmed yet. Please click the verification link in your inbox (or spam folder), or request a new link below.',
+  },
+  invalid_credentials: {
+    tr: 'E-posta veya şifre hatalı. Google ile üye olduysanız "Google ile devam et" düğmesini kullanabilirsiniz.',
+    en: 'Invalid email or password. If you signed up with Google, please use "Continue with Google".',
+  },
+  user_already_exists: {
+    tr: 'Bu e-posta adresi zaten kayıtlı. Giriş yapabilir veya şifrenizi sıfırlayabilirsiniz.',
+    en: 'An account with this email already exists. Please sign in or reset your password.',
+  },
+  otp_expired: {
+    tr: 'Doğrulama veya şifre sıfırlama bağlantısının süresi dolmuş (ya da e-posta güvenlik tarayıcısı tarafından önceden tüketilmiş). Aşağıdan yeni bir bağlantı isteyebilirsiniz.',
+    en: 'This confirmation or reset link has expired (or was already consumed). Please request a new link below.',
+  },
+  over_email_send_rate_limit: {
+    tr: 'Kısa süre içinde çok fazla e-posta istendi. Lütfen birkaç dakika bekleyip yeniden deneyin.',
+    en: 'Too many email requests in a short time. Please wait a few minutes and try again.',
+  },
+  weak_password: {
+    tr: 'Şifre güvenlik ölçütlerini karşılamıyor. En az 8 karakterli daha güçlü bir şifre belirleyin.',
+    en: 'Password is too weak. Please choose a stronger password of at least 8 characters.',
+  },
+  same_password: {
+    tr: 'Yeni şifreniz mevcut şifrenizle aynı olamaz.',
+    en: 'New password must be different from your current password.',
+  },
+  bad_oauth_state: {
+    tr: 'Google oturum doğrulaması zaman aşımına uğradı. Lütfen "Google ile devam et" düğmesine yeniden tıklayın.',
+    en: 'Google sign-in state expired. Please click "Continue with Google" again.',
+  },
+  flow_state_expired: {
+    tr: 'Oturum akışı zaman aşımına uğradı. Lütfen Google ile yeniden giriş yapın.',
+    en: 'Sign-in flow expired. Please try signing in again.',
+  },
+  flow_state_not_found: {
+    tr: 'Oturum akışı bulunamadı veya başka sekmede tamamlandı. Lütfen yeniden giriş yapın.',
+    en: 'Sign-in flow not found or already completed in another tab. Please sign in again.',
+  },
+  pkce_missing: {
+    tr: 'Google giriş doğrulama kodu bulunamadı (farklı tarayıcı/gizli sekme veya çifte yönlendirme olabilir). Lütfen "Google ile devam et" ile yeniden deneyin.',
+    en: 'PKCE verification state is missing (possibly different browser context or stale callback). Please try "Continue with Google" again.',
+  },
+});
+
+/**
+ * Supabase Auth hatalarını anlaşılır Türkçe/İngilizce metne çevirir.
+ * @param {unknown} err
+ * @param {'tr' | 'en'} [dil]
+ */
+export function hataMetni(err, dil = 'tr') {
+  const sec = dil === 'en' ? 'en' : 'tr';
+  const raw = err instanceof Error ? err.message : (err && typeof err === 'object' && 'message' in err ? String(/** @type {any} */ (err).message) : String(err ?? ''));
+  const kod = err && typeof err === 'object' ? String(/** @type {any} */ (err).kod || /** @type {any} */ (err).error_code || '') : '';
+  const kucuk = `${kod} ${raw}`.toLowerCase();
+
+  /** @type {keyof typeof HATA_METINLERI | null} */
+  let eslesen = null;
+  if (kod === 'email_not_confirmed' || kucuk.includes('email not confirmed')) eslesen = 'email_not_confirmed';
+  else if (kod === 'invalid_credentials' || kucuk.includes('invalid login credentials')) eslesen = 'invalid_credentials';
+  else if (kod === 'user_already_exists' || kucuk.includes('already registered') || kucuk.includes('user_already_exists')) eslesen = 'user_already_exists';
+  else if (kod === 'otp_expired' || kucuk.includes('email link is invalid or has expired') || kucuk.includes('token has expired') || kucuk.includes('otp_expired')) eslesen = 'otp_expired';
+  else if (kod === 'over_email_send_rate_limit' || kucuk.includes('rate limit')) eslesen = 'over_email_send_rate_limit';
+  else if (kod === 'weak_password' || kucuk.includes('weak_password')) eslesen = 'weak_password';
+  else if (kod === 'same_password' || kucuk.includes('different from the old password')) eslesen = 'same_password';
+  else if (kod === 'bad_oauth_state' || kucuk.includes('bad_oauth_state')) eslesen = 'bad_oauth_state';
+  else if (kod === 'flow_state_expired' || kucuk.includes('flow state') && kucuk.includes('expired')) eslesen = 'flow_state_expired';
+  else if (kod === 'flow_state_not_found' || kucuk.includes('flow state not found')) eslesen = 'flow_state_not_found';
+  else if (kod === 'pkce_missing' || kucuk.includes('pkce')) eslesen = 'pkce_missing';
+
+  if (eslesen) return HATA_METINLERI[eslesen][sec];
+  return raw || (sec === 'en' ? 'An unexpected error occurred.' : 'Beklenmeyen bir hata oluştu.');
 }
 
 /**
@@ -141,35 +293,98 @@ async function istekAt(yol, secenek = {}) {
   if (!yanit.ok) {
     const mesaj = (veri && typeof veri === 'object' && (veri.msg || veri.error_description || veri.message || veri.error))
       || `HTTP ${yanit.status}`;
-    const err = /** @type {Error & { status?: number, veri?: any }} */ (new Error(String(mesaj)));
+    const err = /** @type {Error & { status?: number, veri?: any, kod?: string }} */ (new Error(String(mesaj)));
     err.status = yanit.status;
     err.veri = veri;
+    err.kod = veri && typeof veri === 'object' ? String(veri.error_code || veri.code || veri.error || '') : '';
     throw err;
   }
   return veri;
 }
 
-/** @returns {Promise<BulutOturum | null>} */
-export async function gecerliOturumGetir() {
+/**
+ * @param {BulutOturum} mevcut
+ * @returns {Promise<BulutOturum | null>}
+ */
+async function oturumYenileIc(mevcut) {
+  const guncel = oturumOku();
+  if (!guncel) return null;
+  const simdiSn = Math.floor(Date.now() / 1000);
+  if (guncel.refresh_token && guncel.refresh_token !== mevcut.refresh_token && (!guncel.expires_at || guncel.expires_at - simdiSn > 60)) {
+    return guncel;
+  }
+  if (!guncel.refresh_token) return guncel;
+
+  try {
+    const veri = await istekAt('/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      body: { refresh_token: guncel.refresh_token },
+    });
+    return oturumKaydet(veri);
+  } catch (err) {
+    if (err && (/** @type {any} */ (err).status === 400 || /** @type {any} */ (err).status === 401)) {
+      const simdiki = oturumOku();
+      if (simdiki && simdiki.refresh_token && simdiki.refresh_token !== guncel.refresh_token) {
+        return simdiki;
+      }
+      depoSil(OTURUM_ANAHTARI);
+    }
+    return null;
+  }
+}
+
+/**
+ * Geçerli oturumu döndürür; gerekirse tarayıcı sekmeleri arasında kilitli token yenilemesi yapar.
+ * @param {boolean} [zorlaYenile]
+ * @returns {Promise<BulutOturum | null>}
+ */
+export async function gecerliOturumGetir(zorlaYenile = false) {
   const mevcut = oturumOku();
   if (!mevcut) return null;
   const simdiSn = Math.floor(Date.now() / 1000);
-  if (!mevcut.expires_at || mevcut.expires_at - simdiSn > 60) return mevcut;
+  if (!zorlaYenile && (!mevcut.expires_at || mevcut.expires_at - simdiSn > 60)) return mevcut;
   if (!mevcut.refresh_token) return mevcut;
 
   if (!yenilemeSozu) {
-    yenilemeSozu = istekAt('/auth/v1/token?grant_type=refresh_token', {
-      method: 'POST',
-      body: { refresh_token: mevcut.refresh_token },
-    })
-      .then((veri) => oturumKaydet(veri))
-      .catch((err) => {
-        if (err && (err.status === 400 || err.status === 401)) depoSil(OTURUM_ANAHTARI);
-        return null;
-      })
-      .finally(() => { yenilemeSozu = null; });
+    const calistir = async () => {
+      const kilit = typeof navigator !== 'undefined' && navigator.locks && typeof navigator.locks.request === 'function'
+        ? navigator.locks
+        : null;
+      if (kilit) {
+        return kilit.request('at-bulut-refresh', async () => {
+          const ic = oturumOku();
+          if (!ic) return null;
+          const sn = Math.floor(Date.now() / 1000);
+          if (!zorlaYenile && (!ic.expires_at || ic.expires_at - sn > 60)) return ic;
+          return oturumYenileIc(ic);
+        });
+      }
+      return oturumYenileIc(mevcut);
+    };
+    yenilemeSozu = calistir().finally(() => { yenilemeSozu = null; });
   }
   return yenilemeSozu;
+}
+
+/**
+ * Oturumlu API isteği yapar; sunucu 401 dönerse oturumu bir kez yenileyip yeniden dener.
+ * @param {string} yol
+ * @param {{ method?: string, body?: unknown, headers?: Record<string, string> }} [secenek]
+ */
+async function yetkiliIstekAt(yol, secenek = {}) {
+  const oturum = await gecerliOturumGetir();
+  if (!oturum?.access_token) throw new Error('Oturum yok');
+  try {
+    return await istekAt(yol, { ...secenek, token: oturum.access_token });
+  } catch (err) {
+    if (/** @type {any} */ (err)?.status === 401 && oturum.refresh_token) {
+      const taze = await gecerliOturumGetir(true);
+      if (taze?.access_token && taze.access_token !== oturum.access_token) {
+        return istekAt(yol, { ...secenek, token: taze.access_token });
+      }
+    }
+    throw err;
+  }
 }
 
 /** @param {string} email @param {string} password */
@@ -187,9 +402,7 @@ export async function girisYap(email, password) {
  * @param {ProfilKaydi & { sifre: string }} b
  */
 export async function kayitOl(b) {
-  const yonlendirme = typeof location !== 'undefined'
-    ? `${location.origin}${location.pathname}#/hesap`
-    : undefined;
+  const yonlendirme = hesapDonusAdresi();
   const profilTaslagi = {
     email: b.email.trim(),
     ad_soyad: b.ad_soyad.trim(),
@@ -219,6 +432,13 @@ export async function kayitOl(b) {
         universite: profilTaslagi.universite,
         bolum: profilTaslagi.bolum,
         sinif_unvan: profilTaslagi.sinif_unvan,
+        telefon: profilTaslagi.telefon,
+        instagram: profilTaslagi.instagram,
+        twitter_x: profilTaslagi.twitter_x,
+        linkedin: profilTaslagi.linkedin,
+        davet_eden_kod: profilTaslagi.davet_eden_kod,
+        iletisim_izni: profilTaslagi.iletisim_izni,
+        kvkk_onay: true,
       },
     },
   });
@@ -237,7 +457,7 @@ export async function kayitOl(b) {
  */
 export async function googleGirisBaslat() {
   const { verifier, challenge } = await pkceHazirla();
-  const redirectTo = `${location.origin}${location.pathname}#/hesap`;
+  const redirectTo = hesapDonusAdresi() ?? '#/hesap';
   depoYaz(PKCE_ANAHTARI, { verifier, tarih: Date.now() });
   const params = new URLSearchParams({
     provider: 'google',
@@ -249,39 +469,145 @@ export async function googleGirisBaslat() {
 }
 
 /**
- * URL üzerindeki ?code= PKCE kodunu ya da bekleyen e-posta doğrulama oturumunu işler.
- * @returns {Promise<BulutOturum | null>}
+ * URL üzerindeki ?code= PKCE kodunu, #access_token= doğrulama/şifre sıfırlama
+ * jetonunu veya auth hata parametrelerini tekil biçimde çözümler ve URL'yi temizler.
+ * @returns {Promise<AuthSonucu | null>}
  */
 export async function oauthKodunuCoz() {
-  const arama = new URLSearchParams(location.search);
-  let code = arama.get('code');
-  const hashQ = location.hash.includes('?') ? location.hash.slice(location.hash.indexOf('?') + 1) : '';
-  const hashArama = new URLSearchParams(hashQ);
-  if (!code) code = hashArama.get('code');
-  if (!code) return null;
+  if (typeof location === 'undefined') return null;
+  if (!authGeriDonusuVarMi(location.search, location.hash)) return null;
+  if (oauthSozu) return oauthSozu;
 
-  const pkce = /** @type {{ verifier?: string } | null} */ (depoOku(PKCE_ANAHTARI, null));
-  depoSil(PKCE_ANAHTARI);
-  if (!pkce?.verifier) return null;
+  oauthSozu = (async () => {
+    const arama = new URLSearchParams(location.search);
+    const karma = karmaParametreleri(location.hash);
+    const p = (/** @type {string} */ ad) => arama.get(ad) || karma.get(ad);
+    const temizle = () => {
+      if (typeof history !== 'undefined' && typeof history.replaceState === 'function') {
+        history.replaceState(null, '', temizHesapAdresi());
+      }
+    };
 
-  const veri = await istekAt('/auth/v1/token?grant_type=pkce', {
+    const hata = p('error');
+    const hataKodu = p('error_code');
+    const hataAciklama = p('error_description');
+    if (hata || hataKodu) {
+      temizle();
+      sonAuthSonucu = {
+        oturum: null,
+        tur: 'hata',
+        hataKodu: hataKodu || hata || 'auth_error',
+        hata: hataAciklama || hata || 'Authentication error',
+      };
+      return sonAuthSonucu;
+    }
+
+    const code = p('code');
+    if (code) {
+      const pkce = /** @type {{ verifier?: string } | null} */ (depoOku(PKCE_ANAHTARI, null));
+      if (!pkce?.verifier) {
+        temizle();
+        const mevcut = oturumOku();
+        if (mevcut) {
+          sonAuthSonucu = { oturum: mevcut, tur: 'pkce', hata: null, hataKodu: null };
+        } else {
+          sonAuthSonucu = {
+            oturum: null,
+            tur: 'hata',
+            hataKodu: 'pkce_missing',
+            hata: 'PKCE verifier missing',
+          };
+        }
+        return sonAuthSonucu;
+      }
+      try {
+        const veri = await istekAt('/auth/v1/token?grant_type=pkce', {
+          method: 'POST',
+          body: { auth_code: code, code_verifier: pkce.verifier },
+        });
+        const oturum = oturumKaydet(veri);
+        sonAuthSonucu = { oturum, tur: 'pkce', hata: null, hataKodu: null };
+      } catch (err) {
+        const kod = /** @type {any} */ (err)?.kod || 'pkce_failed';
+        sonAuthSonucu = {
+          oturum: null,
+          tur: 'hata',
+          hataKodu: kod,
+          hata: err instanceof Error ? err.message : String(err),
+        };
+      } finally {
+        depoSil(PKCE_ANAHTARI);
+        temizle();
+      }
+      return sonAuthSonucu;
+    }
+
+    const accessToken = karma.get('access_token');
+    if (accessToken) {
+      const tip = karma.get('type') || 'hash';
+      try {
+        const user = await istekAt('/auth/v1/user', { token: accessToken });
+        const oturum = oturumKaydet({
+          access_token: accessToken,
+          refresh_token: karma.get('refresh_token') || undefined,
+          expires_in: Number(karma.get('expires_in')) || 3600,
+          expires_at: karma.get('expires_at') ? Number(karma.get('expires_at')) : undefined,
+          user,
+        });
+        sonAuthSonucu = { oturum, tur: tip, hata: null, hataKodu: null };
+      } catch (err) {
+        sonAuthSonucu = {
+          oturum: null,
+          tur: 'hata',
+          hataKodu: /** @type {any} */ (err)?.kod || 'token_invalid',
+          hata: err instanceof Error ? err.message : String(err),
+        };
+      } finally {
+        temizle();
+      }
+      return sonAuthSonucu;
+    }
+
+    return null;
+  })().finally(() => { oauthSozu = null; });
+
+  return oauthSozu;
+}
+
+/** @param {string} email */
+export async function dogrulamaYenidenGonder(email) {
+  const redirectTo = hesapDonusAdresi();
+  const adres = redirectTo
+    ? `/auth/v1/resend?redirect_to=${encodeURIComponent(redirectTo)}`
+    : '/auth/v1/resend';
+  await istekAt(adres, {
     method: 'POST',
-    body: { auth_code: code, code_verifier: pkce.verifier },
+    body: { type: 'signup', email: email.trim() },
   });
-  const oturum = oturumKaydet(veri);
-  arama.delete('code');
-  const temizSorgu = arama.toString();
-  history.replaceState(null, '', `${location.pathname}${temizSorgu ? `?${temizSorgu}` : ''}#/hesap`);
-  return oturum;
 }
 
 /** @param {string} email */
 export async function sifreSifirla(email) {
-  const redirectTo = `${location.origin}${location.pathname}#/hesap`;
-  await istekAt(`/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`, {
+  const redirectTo = hesapDonusAdresi();
+  const adres = redirectTo
+    ? `/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`
+    : '/auth/v1/recover';
+  await istekAt(adres, {
     method: 'POST',
     body: { email: email.trim() },
   });
+}
+
+/** @param {string} yeniSifre */
+export async function sifreGuncelle(yeniSifre) {
+  const veri = await yetkiliIstekAt('/auth/v1/user', {
+    method: 'PUT',
+    body: { password: yeniSifre },
+  });
+  const mevcut = oturumOku();
+  if (mevcut && veri && typeof veri === 'object' && veri.id) {
+    oturumKaydet({ ...mevcut, user: veri });
+  }
 }
 
 export async function cikisYap() {
@@ -301,9 +627,7 @@ export async function cikisYap() {
 export async function profilOku() {
   const oturum = await gecerliOturumGetir();
   if (!oturum?.user?.id) return null;
-  const rows = await istekAt(`/rest/v1/profiles?user_id=eq.${encodeURIComponent(oturum.user.id)}&select=*`, {
-    token: oturum.access_token,
-  });
+  const rows = await yetkiliIstekAt(`/rest/v1/profiles?user_id=eq.${encodeURIComponent(oturum.user.id)}&select=*`);
   if (Array.isArray(rows) && rows.length > 0) return rows[0];
 
   const bekleyen = /** @type {ProfilKaydi | null} */ (depoOku(BEKLEYEN_PROFIL_ANAHTARI, null));
@@ -311,6 +635,29 @@ export async function profilOku() {
     const kaydedilen = await profilKaydet({ ...bekleyen, email: oturum.user.email ?? bekleyen.email });
     depoSil(BEKLEYEN_PROFIL_ANAHTARI);
     return kaydedilen;
+  }
+
+  const meta = oturum.user.user_metadata;
+  if (meta && typeof meta === 'object') {
+    const adSoyad = String(meta.ad_soyad ?? '').trim();
+    const universite = String(meta.universite ?? '').trim();
+    const bolum = String(meta.bolum ?? '').trim();
+    const sinifUnvan = String(meta.sinif_unvan ?? '').trim();
+    if (adSoyad && universite && bolum && sinifUnvan) {
+      return profilKaydet({
+        email: oturum.user.email ?? String(meta.email ?? ''),
+        ad_soyad: adSoyad,
+        universite,
+        bolum,
+        sinif_unvan: sinifUnvan,
+        telefon: typeof meta.telefon === 'string' ? meta.telefon : null,
+        instagram: typeof meta.instagram === 'string' ? meta.instagram : null,
+        twitter_x: typeof meta.twitter_x === 'string' ? meta.twitter_x : null,
+        linkedin: typeof meta.linkedin === 'string' ? meta.linkedin : null,
+        davet_eden_kod: typeof meta.davet_eden_kod === 'string' ? meta.davet_eden_kod : null,
+        iletisim_izni: Boolean(meta.iletisim_izni),
+      });
+    }
   }
   return null;
 }
@@ -336,9 +683,8 @@ export async function profilKaydet(b) {
     davet_eden_kod: b.davet_eden_kod?.trim().toUpperCase() || null,
     iletisim_izni: Boolean(b.iletisim_izni),
   };
-  const sonuc = await istekAt('/rest/v1/profiles?on_conflict=user_id', {
+  const sonuc = await yetkiliIstekAt('/rest/v1/profiles?on_conflict=user_id', {
     method: 'POST',
-    token: oturum.access_token,
     headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
     body: satir,
   });
@@ -351,9 +697,8 @@ export async function yoneticiMi() {
   if (!oturum?.access_token) return false;
   if (oturum.user?.app_metadata?.role === 'admin') return true;
   try {
-    const sonuc = await istekAt('/rest/v1/rpc/hesabim_yetkili_mi', {
+    const sonuc = await yetkiliIstekAt('/rest/v1/rpc/hesabim_yetkili_mi', {
       method: 'POST',
-      token: oturum.access_token,
       body: {},
     });
     return sonuc === true;
@@ -486,9 +831,7 @@ export async function ilerlemeEsitle() {
   if (!oturum?.user?.id) return null;
 
   const yerel = yerelIlerlemeyiTopla();
-  const rows = await istekAt(`/rest/v1/user_progress?user_id=eq.${encodeURIComponent(oturum.user.id)}&select=*`, {
-    token: oturum.access_token,
-  });
+  const rows = await yetkiliIstekAt(`/rest/v1/user_progress?user_id=eq.${encodeURIComponent(oturum.user.id)}&select=*`);
   const bulut = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
   const birlesik = ilerlemeBirlestir(yerel, bulut);
   const guncellendi = JSON.stringify(birlesik.oyun) !== JSON.stringify(yerel.oyun)
@@ -502,9 +845,8 @@ export async function ilerlemeEsitle() {
   }
 
   const ozet = ozetMetrikler(birlesik.oyun);
-  await istekAt('/rest/v1/user_progress?on_conflict=user_id', {
+  await yetkiliIstekAt('/rest/v1/user_progress?on_conflict=user_id', {
     method: 'POST',
-    token: oturum.access_token,
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
     body: {
       user_id: oturum.user.id,
@@ -522,9 +864,8 @@ export async function ilerlemeEsitle() {
 export async function paylasimEkle(platform, paylasim_url) {
   const oturum = await gecerliOturumGetir();
   if (!oturum?.user?.id) throw new Error('Oturum yok');
-  const sonuc = await istekAt('/rest/v1/social_shares', {
+  const sonuc = await yetkiliIstekAt('/rest/v1/social_shares', {
     method: 'POST',
-    token: oturum.access_token,
     headers: { Prefer: 'return=representation' },
     body: {
       user_id: oturum.user.id,
@@ -539,9 +880,7 @@ export async function paylasimEkle(platform, paylasim_url) {
 export async function paylasimlariOku() {
   const oturum = await gecerliOturumGetir();
   if (!oturum?.user?.id) return [];
-  const rows = await istekAt(`/rest/v1/social_shares?user_id=eq.${encodeURIComponent(oturum.user.id)}&order=created_at.desc`, {
-    token: oturum.access_token,
-  });
+  const rows = await yetkiliIstekAt(`/rest/v1/social_shares?user_id=eq.${encodeURIComponent(oturum.user.id)}&order=created_at.desc`);
   return Array.isArray(rows) ? rows : [];
 }
 
@@ -549,9 +888,7 @@ export async function paylasimlariOku() {
 export async function yoneticiUyeleriOku() {
   const oturum = await gecerliOturumGetir();
   if (!oturum?.access_token) return [];
-  const rows = await istekAt('/rest/v1/admin_member_summary?order=created_at.desc', {
-    token: oturum.access_token,
-  });
+  const rows = await yetkiliIstekAt('/rest/v1/admin_member_summary?order=created_at.desc');
   return Array.isArray(rows) ? rows : [];
 }
 
@@ -559,9 +896,7 @@ export async function yoneticiUyeleriOku() {
 export async function yoneticiPaylasimlariOku() {
   const oturum = await gecerliOturumGetir();
   if (!oturum?.access_token) return [];
-  const rows = await istekAt('/rest/v1/social_shares?order=created_at.desc&limit=200', {
-    token: oturum.access_token,
-  });
+  const rows = await yetkiliIstekAt('/rest/v1/social_shares?order=created_at.desc&limit=200');
   return Array.isArray(rows) ? rows : [];
 }
 
@@ -572,11 +907,8 @@ export async function yoneticiPaylasimlariOku() {
  * @param {string} [odul_notu]
  */
 export async function yoneticiPaylasimGuncelle(id, durum, odul_notu = '') {
-  const oturum = await gecerliOturumGetir();
-  if (!oturum?.access_token) throw new Error('Oturum yok');
-  await istekAt(`/rest/v1/social_shares?id=eq.${Number(id)}`, {
+  await yetkiliIstekAt(`/rest/v1/social_shares?id=eq.${Number(id)}`, {
     method: 'PATCH',
-    token: oturum.access_token,
     headers: { Prefer: 'return=minimal' },
     body: { durum, odul_notu: odul_notu.trim() || null },
   });
@@ -588,11 +920,8 @@ export async function yoneticiPaylasimGuncelle(id, durum, odul_notu = '') {
  * @param {number} odulPuani
  */
 export async function yoneticiOdulPuaniGuncelle(userId, odulPuani) {
-  const oturum = await gecerliOturumGetir();
-  if (!oturum?.access_token) throw new Error('Oturum yok');
-  await istekAt(`/rest/v1/profiles?user_id=eq.${encodeURIComponent(userId)}`, {
+  await yetkiliIstekAt(`/rest/v1/profiles?user_id=eq.${encodeURIComponent(userId)}`, {
     method: 'PATCH',
-    token: oturum.access_token,
     headers: { Prefer: 'return=minimal' },
     body: { odul_puani: Math.max(0, Math.floor(odulPuani)) },
   });
@@ -600,11 +929,8 @@ export async function yoneticiOdulPuaniGuncelle(userId, odulPuani) {
 
 /** KVKK kapsamında kullanıcının hesabını ve tüm ilişkili verilerini Edge Function üzerinden siler. */
 export async function hesabiKaliciSil() {
-  const oturum = await gecerliOturumGetir();
-  if (!oturum?.access_token) throw new Error('Oturum yok');
-  await istekAt('/functions/v1/hesap-sil', {
+  await yetkiliIstekAt('/functions/v1/hesap-sil', {
     method: 'POST',
-    token: oturum.access_token,
     body: {},
   });
   depoSil(OTURUM_ANAHTARI);

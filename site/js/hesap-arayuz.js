@@ -6,9 +6,11 @@ import {
   csvOlustur,
   davetKoduYakala,
   DAVET_ANAHTARI,
+  dogrulamaYenidenGonder,
   gecerliOturumGetir,
   girisYap,
   googleGirisBaslat,
+  hataMetni,
   hesabiKaliciSil,
   ilerlemeEsitle,
   kayitOl,
@@ -19,7 +21,9 @@ import {
   paylasimlariOku,
   profilKaydet,
   profilOku,
+  sifreGuncelle,
   sifreSifirla,
+  sonAuthSonucuAl,
   SON_ESITLEME_ANAHTARI,
   yerelIlerlemeyiTopla,
   yoneticiMi,
@@ -115,6 +119,16 @@ const METIN = {
     uyeYok: 'Kriterlere uyan üye yok.',
     hataDoldur: 'Lütfen tüm zorunlu alanları doldurun ve KVKK onayını işaretleyin.',
     hataSifre: 'Şifre en az 8 karakter olmalıdır.',
+    dogrulamaTekrar: 'Doğrulama e-postasını tekrar gönder',
+    dogrulamaGonderildi: 'Yeni doğrulama bağlantısı e-posta adresinize gönderildi.',
+    epostaOnaylandi: 'E-posta adresiniz doğrulandı ve oturumunuz açıldı.',
+    sifreYenileBaslik: 'Yeni şifre belirle',
+    sifreYenileAciklama: 'Şifre sıfırlama bağlantınız doğrulandı. Hesabınız için yeni bir şifre belirleyin.',
+    yeniSifre: 'Yeni şifre',
+    yeniSifreTekrar: 'Yeni şifre (tekrar)',
+    sifreUyusmuyor: 'Girilen iki şifre eşleşmiyor.',
+    sifreKaydet: 'Şifreyi güncelle',
+    sifreGuncellendi: 'Şifreniz başarıyla güncellendi.',
   },
   en: {
     baslik: 'Account & Progress',
@@ -196,6 +210,16 @@ const METIN = {
     uyeYok: 'No matching members found.',
     hataDoldur: 'Please fill in all required fields and accept the privacy notice.',
     hataSifre: 'Password must be at least 8 characters.',
+    dogrulamaTekrar: 'Resend verification email',
+    dogrulamaGonderildi: 'A new verification link has been sent to your email address.',
+    epostaOnaylandi: 'Your email address has been verified and you are signed in.',
+    sifreYenileBaslik: 'Set a new password',
+    sifreYenileAciklama: 'Your password reset link is verified. Choose a new password for your account.',
+    yeniSifre: 'New password',
+    yeniSifreTekrar: 'Confirm new password',
+    sifreUyusmuyor: 'The two passwords do not match.',
+    sifreKaydet: 'Update password',
+    sifreGuncellendi: 'Your password has been updated.',
   },
 };
 
@@ -233,7 +257,7 @@ export function hesapSayfasi(dil, t, olay = {}) {
   const m = METIN[dil] ?? METIN.tr;
   const kok = el('article', { sinif: 'sayfaIc hesapSayfa' });
 
-  /** @type {{ sekme: 'giris' | 'kayit', uyeSekme: 'gelisim' | 'profil' | 'yonetici', mesaj: string, hata: string, silOnay: boolean, admin: boolean, arama: string }} */
+  /** @type {{ sekme: 'giris' | 'kayit', uyeSekme: 'gelisim' | 'profil' | 'yonetici', mesaj: string, hata: string, silOnay: boolean, admin: boolean, arama: string, onayYenidenGoster: boolean, onayYenidenEmail: string, sifreYenileme: boolean }} */
   const durum = {
     sekme: 'giris',
     uyeSekme: 'gelisim',
@@ -242,6 +266,9 @@ export function hesapSayfasi(dil, t, olay = {}) {
     silOnay: false,
     admin: false,
     arama: '',
+    onayYenidenGoster: false,
+    onayYenidenEmail: '',
+    sifreYenileme: false,
   };
 
   /** @type {import('./bulut.js').ProfilKaydi | null} */
@@ -334,7 +361,7 @@ export function hesapSayfasi(dil, t, olay = {}) {
               iletisim_izni: /** @type {HTMLInputElement} */ (izinCheck).checked,
             });
           } catch (err) {
-            durum.hata = err instanceof Error ? err.message : String(err);
+            durum.hata = hataMetni(err, dil);
             if (gonderBtn) gonderBtn.disabled = false;
             ciz();
           }
@@ -377,7 +404,7 @@ export function hesapSayfasi(dil, t, olay = {}) {
   }
 
   function misafirEkrani() {
-    const emailGiris = el('input', { id: 'gEmail', type: 'email', required: true, autocomplete: 'email' });
+    const emailGiris = el('input', { id: 'gEmail', type: 'email', required: true, autocomplete: 'email', value: durum.onayYenidenEmail });
     const sifreGiris = el('input', { id: 'gSifre', type: 'password', required: true, autocomplete: 'current-password' });
     const girisFormu = el(
       'form',
@@ -387,12 +414,18 @@ export function hesapSayfasi(dil, t, olay = {}) {
           e.preventDefault();
           durum.hata = '';
           durum.mesaj = '';
+          const eposta = /** @type {HTMLInputElement} */ (emailGiris).value.trim();
           try {
-            await girisYap(/** @type {HTMLInputElement} */ (emailGiris).value, /** @type {HTMLInputElement} */ (sifreGiris).value);
+            await girisYap(eposta, /** @type {HTMLInputElement} */ (sifreGiris).value);
+            durum.onayYenidenGoster = false;
             await durumYenile();
             olay.onOturumDegisti?.();
           } catch (err) {
-            durum.hata = err instanceof Error ? err.message : String(err);
+            durum.hata = hataMetni(err, dil);
+            if (/** @type {any} */ (err)?.kod === 'email_not_confirmed' || String(/** @type {any} */ (err)?.message ?? '').toLowerCase().includes('email not confirmed')) {
+              durum.onayYenidenGoster = true;
+              durum.onayYenidenEmail = eposta;
+            }
             ciz();
           }
         },
@@ -410,11 +443,12 @@ export function hesapSayfasi(dil, t, olay = {}) {
             const addr = /** @type {HTMLInputElement} */ (emailGiris).value.trim();
             if (!addr) { durum.hata = m.email; ciz(); return; }
             durum.hata = '';
+            durum.mesaj = '';
             try {
               await sifreSifirla(addr);
               durum.mesaj = m.sifreMailGonderildi;
             } catch (err) {
-              durum.hata = err instanceof Error ? err.message : String(err);
+              durum.hata = hataMetni(err, dil);
             }
             ciz();
           },
@@ -422,11 +456,42 @@ export function hesapSayfasi(dil, t, olay = {}) {
       ),
     );
 
+    const onayYenidenKutusu = durum.onayYenidenGoster
+      ? (() => {
+        const onayInput = el('input', { id: 'oEmail', type: 'email', required: true, placeholder: m.email, value: durum.onayYenidenEmail });
+        return el('div', { sinif: 'hesapAltKart' },
+          el('div', { sinif: 'hesapEylem' },
+            onayInput,
+            el('button', {
+              type: 'button',
+              sinif: 'dugme',
+              onclick: async () => {
+                const addr = /** @type {HTMLInputElement} */ (onayInput).value.trim() || /** @type {HTMLInputElement} */ (emailGiris).value.trim();
+                if (!addr) { durum.hata = m.email; ciz(); return; }
+                durum.hata = '';
+                durum.mesaj = '';
+                try {
+                  await dogrulamaYenidenGonder(addr);
+                  durum.mesaj = m.dogrulamaGonderildi;
+                  durum.onayYenidenGoster = false;
+                } catch (err) {
+                  durum.hata = hataMetni(err, dil);
+                }
+                ciz();
+              },
+            }, m.dogrulamaTekrar),
+          ),
+        );
+      })()
+      : null;
+
     const kayitFormu = profilFormu(null, false, true, async (veri) => {
       const sonuc = await kayitOl(veri);
       if (sonuc.onayBekliyor) {
         durum.mesaj = m.onayMail;
         durum.sekme = 'giris';
+        durum.onayYenidenGoster = true;
+        durum.onayYenidenEmail = veri.email;
         ciz();
       } else {
         await ilerlemeEsitle();
@@ -436,6 +501,22 @@ export function hesapSayfasi(dil, t, olay = {}) {
       }
     }, m.kayitDugme, true);
 
+    const googleDugme = el('button', {
+      type: 'button',
+      sinif: 'dugme',
+      onclick: async () => {
+        /** @type {HTMLButtonElement} */ (googleDugme).disabled = true;
+        durum.hata = '';
+        try {
+          await googleGirisBaslat();
+        } catch (err) {
+          durum.hata = hataMetni(err, dil);
+          /** @type {HTMLButtonElement} */ (googleDugme).disabled = false;
+          ciz();
+        }
+      },
+    }, m.google);
+
     return el(
       'div',
       { sinif: 'hesapKart' },
@@ -444,28 +525,67 @@ export function hesapSayfasi(dil, t, olay = {}) {
         el('button', { type: 'button', role: 'tab', 'aria-selected': String(durum.sekme === 'kayit'), onclick: () => { durum.sekme = 'kayit'; durum.hata = ''; ciz(); } }, m.kayitSekme),
       ),
       el('div', { sinif: 'hesapGoogleSatir' },
-        el('button', {
-          type: 'button',
-          sinif: 'dugme',
-          onclick: () => { void googleGirisBaslat(); },
-        }, m.google),
+        googleDugme,
         el('span', { sinif: 'soluk kucuk' }, m.veya),
       ),
       uyariKutusu(durum.hata, true),
       uyariKutusu(durum.mesaj, false),
+      onayYenidenKutusu,
       durum.sekme === 'giris' ? girisFormu : kayitFormu,
+    );
+  }
+
+  function sifreYenilemeKutusu() {
+    if (!durum.sifreYenileme) return null;
+    const s1 = el('input', { id: 'ySifre', type: 'password', required: true, minlength: '8', autocomplete: 'new-password', placeholder: m.sifreIpucu });
+    const s2 = el('input', { id: 'ySifre2', type: 'password', required: true, minlength: '8', autocomplete: 'new-password', placeholder: m.sifreIpucu });
+    return el(
+      'form',
+      {
+        sinif: 'hesapAltKart hesapForm',
+        onsubmit: async (/** @type {SubmitEvent} */ e) => {
+          e.preventDefault();
+          durum.hata = '';
+          durum.mesaj = '';
+          const v1 = /** @type {HTMLInputElement} */ (s1).value;
+          const v2 = /** @type {HTMLInputElement} */ (s2).value;
+          if (v1.length < 8) { durum.hata = m.hataSifre; ciz(); return; }
+          if (v1 !== v2) { durum.hata = m.sifreUyusmuyor; ciz(); return; }
+          try {
+            await sifreGuncelle(v1);
+            durum.sifreYenileme = false;
+            durum.mesaj = m.sifreGuncellendi;
+          } catch (err) {
+            durum.hata = hataMetni(err, dil);
+          }
+          ciz();
+        },
+      },
+      el('h3', {}, m.sifreYenileBaslik),
+      el('p', { sinif: 'soluk' }, m.sifreYenileAciklama),
+      el('div', { sinif: 'hesapIzgara' },
+        el('label', { sinif: 'hesapAlan', for: 'ySifre' }, el('span', { sinif: 'hesapEtiket' }, m.yeniSifre), s1),
+        el('label', { sinif: 'hesapAlan', for: 'ySifre2' }, el('span', { sinif: 'hesapEtiket' }, m.yeniSifreTekrar), s2),
+      ),
+      el('div', { sinif: 'hesapEylem' }, el('button', { type: 'submit', sinif: 'dugme birincil' }, m.sifreKaydet)),
     );
   }
 
   /** @param {import('./bulut.js').BulutOturum} oturum */
   function profilTamamlamaEkrani(oturum) {
+    const meta = oturum.user?.user_metadata ?? {};
     const baslangic = {
       email: oturum.user?.email ?? '',
-      ad_soyad: String(oturum.user?.user_metadata?.full_name || oturum.user?.user_metadata?.name || ''),
-      universite: '',
-      bolum: '',
-      sinif_unvan: '',
-      iletisim_izni: false,
+      ad_soyad: String(meta.ad_soyad || meta.full_name || meta.name || ''),
+      universite: String(meta.universite || ''),
+      bolum: String(meta.bolum || ''),
+      sinif_unvan: String(meta.sinif_unvan || ''),
+      telefon: typeof meta.telefon === 'string' ? meta.telefon : null,
+      instagram: typeof meta.instagram === 'string' ? meta.instagram : null,
+      twitter_x: typeof meta.twitter_x === 'string' ? meta.twitter_x : null,
+      linkedin: typeof meta.linkedin === 'string' ? meta.linkedin : null,
+      davet_eden_kod: typeof meta.davet_eden_kod === 'string' ? meta.davet_eden_kod : null,
+      iletisim_izni: Boolean(meta.iletisim_izni),
     };
     const form = profilFormu(baslangic, Boolean(oturum.user?.email), false, async (veri) => {
       await profilKaydet(veri);
@@ -478,6 +598,7 @@ export function hesapSayfasi(dil, t, olay = {}) {
     return el(
       'div',
       { sinif: 'hesapKart' },
+      sifreYenilemeKutusu(),
       uyariKutusu(m.profilTamamla, false),
       uyariKutusu(durum.hata, true),
       form,
@@ -537,7 +658,7 @@ export function hesapSayfasi(dil, t, olay = {}) {
             paylasimlar = await paylasimlariOku();
             ciz();
           } catch (err) {
-            durum.hata = err instanceof Error ? err.message : String(err);
+            durum.hata = hataMetni(err, dil);
             ciz();
           }
         },
@@ -568,13 +689,15 @@ export function hesapSayfasi(dil, t, olay = {}) {
           disabled: esitleniyor,
           onclick: async () => {
             esitleniyor = true;
+            durum.hata = '';
+            durum.mesaj = '';
             ciz();
             try {
               const res = await ilerlemeEsitle();
               durum.mesaj = t('hesap.esitlendi');
               if (res?.guncellendi) olay.onIlerlemeDegisti?.();
             } catch (err) {
-              durum.hata = err instanceof Error ? err.message : String(err);
+              durum.hata = hataMetni(err, dil);
             } finally {
               esitleniyor = false;
               ciz();
@@ -626,7 +749,7 @@ export function hesapSayfasi(dil, t, olay = {}) {
             sinif: 'dugme',
             onclick: async () => {
               if (!profil?.email) return;
-              try { await sifreSifirla(profil.email); durum.mesaj = m.sifreMailGonderildi; } catch (err) { durum.hata = err instanceof Error ? err.message : String(err); }
+              try { await sifreSifirla(profil.email); durum.mesaj = m.sifreMailGonderildi; } catch (err) { durum.hata = hataMetni(err, dil); }
               ciz();
             },
           }, m.sifreUnut),
@@ -648,7 +771,7 @@ export function hesapSayfasi(dil, t, olay = {}) {
                 olay.onOturumDegisti?.();
                 ciz();
               } catch (err) {
-                durum.hata = err instanceof Error ? err.message : String(err);
+                durum.hata = hataMetni(err, dil);
                 durum.silOnay = false;
                 ciz();
               }
@@ -703,10 +826,19 @@ export function hesapSayfasi(dil, t, olay = {}) {
     const yenileBtn = el('button', {
       type: 'button',
       sinif: 'dugme',
-      onclick: async () => {
-        uyeler = await yoneticiUyeleriOku();
-        tumPaylasimlar = await yoneticiPaylasimlariOku();
-        ciz();
+      onclick: async (/** @type {MouseEvent} */ e) => {
+        const btn = /** @type {HTMLButtonElement} */ (e.currentTarget);
+        btn.disabled = true;
+        durum.hata = '';
+        try {
+          uyeler = await yoneticiUyeleriOku();
+          tumPaylasimlar = await yoneticiPaylasimlariOku();
+        } catch (err) {
+          durum.hata = hataMetni(err, dil);
+        } finally {
+          btn.disabled = false;
+          ciz();
+        }
       },
     }, m.yenile);
 
@@ -768,21 +900,39 @@ export function hesapSayfasi(dil, t, olay = {}) {
                 el('button', {
                   type: 'button',
                   sinif: 'dugme birincil',
-                  onclick: async () => {
-                    await yoneticiPaylasimGuncelle(p.id, 'onaylandi', '+50 puan');
-                    if (uye) await yoneticiOdulPuaniGuncelle(uye.user_id, (Number(uye.odul_puani) || 0) + 50);
-                    uyeler = await yoneticiUyeleriOku();
-                    tumPaylasimlar = await yoneticiPaylasimlariOku();
-                    ciz();
+                  onclick: async (/** @type {MouseEvent} */ e) => {
+                    const btn = /** @type {HTMLButtonElement} */ (e.currentTarget);
+                    btn.disabled = true;
+                    durum.hata = '';
+                    try {
+                      await yoneticiPaylasimGuncelle(p.id, 'onaylandi', '+50 puan');
+                      if (uye) await yoneticiOdulPuaniGuncelle(uye.user_id, (Number(uye.odul_puani) || 0) + 50);
+                      uyeler = await yoneticiUyeleriOku();
+                      tumPaylasimlar = await yoneticiPaylasimlariOku();
+                    } catch (err) {
+                      durum.hata = hataMetni(err, dil);
+                    } finally {
+                      btn.disabled = false;
+                      ciz();
+                    }
                   },
                 }, m.onayla50),
                 el('button', {
                   type: 'button',
                   sinif: 'dugme',
-                  onclick: async () => {
-                    await yoneticiPaylasimGuncelle(p.id, 'reddedildi');
-                    tumPaylasimlar = await yoneticiPaylasimlariOku();
-                    ciz();
+                  onclick: async (/** @type {MouseEvent} */ e) => {
+                    const btn = /** @type {HTMLButtonElement} */ (e.currentTarget);
+                    btn.disabled = true;
+                    durum.hata = '';
+                    try {
+                      await yoneticiPaylasimGuncelle(p.id, 'reddedildi');
+                      tumPaylasimlar = await yoneticiPaylasimlariOku();
+                    } catch (err) {
+                      durum.hata = hataMetni(err, dil);
+                    } finally {
+                      btn.disabled = false;
+                      ciz();
+                    }
                   },
                 }, m.reddet),
               ),
@@ -835,6 +985,7 @@ export function hesapSayfasi(dil, t, olay = {}) {
         sekmeler,
         uyariKutusu(durum.hata, true),
         uyariKutusu(durum.mesaj, false),
+        sifreYenilemeKutusu(),
         govde,
       );
     }
@@ -852,7 +1003,18 @@ export function hesapSayfasi(dil, t, olay = {}) {
     yukleniyor = true;
     ciz();
     try {
-      await oauthKodunuCoz();
+      const authSonuc = await oauthKodunuCoz();
+      const oncekiSonuc = authSonuc ?? sonAuthSonucuAl(true);
+      if (authSonuc) sonAuthSonucuAl(true);
+      if (oncekiSonuc?.tur === 'hata') {
+        durum.hata = hataMetni({ kod: oncekiSonuc.hataKodu, message: oncekiSonuc.hata }, dil);
+        if (oncekiSonuc.hataKodu === 'otp_expired') durum.onayYenidenGoster = true;
+      } else if (oncekiSonuc?.tur === 'recovery') {
+        durum.sifreYenileme = true;
+      } else if (oncekiSonuc?.tur === 'signup') {
+        durum.mesaj = m.epostaOnaylandi;
+      }
+
       const oturum = await gecerliOturumGetir();
       if (!oturum) {
         profil = null;
@@ -863,16 +1025,22 @@ export function hesapSayfasi(dil, t, olay = {}) {
       } else {
         profil = await profilOku();
         if (profil) {
-          const [pList, adminMi] = await Promise.all([paylasimlariOku(), yoneticiMi()]);
+          const [esitSonuc, pList, adminMi] = await Promise.all([
+            ilerlemeEsitle().catch(() => null),
+            paylasimlariOku(),
+            yoneticiMi(),
+          ]);
           paylasimlar = pList;
           durum.admin = adminMi;
           if (adminMi) {
             [uyeler, tumPaylasimlar] = await Promise.all([yoneticiUyeleriOku(), yoneticiPaylasimlariOku()]);
           }
+          olay.onOturumDegisti?.();
+          if (esitSonuc?.guncellendi) olay.onIlerlemeDegisti?.();
         }
       }
     } catch (err) {
-      durum.hata = err instanceof Error ? err.message : String(err);
+      durum.hata = hataMetni(err, dil);
     } finally {
       yukleniyor = false;
       ciz();

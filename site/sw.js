@@ -3,7 +3,7 @@
 // açılış dosyalarını önbelleğe alır, ziyaret edilen modelleri, veriyi ve görüntüleri
 // kapsama özel önbelleklerde saklar.
 
-const ONBELLEK_SURUMU = 'v5';
+const ONBELLEK_SURUMU = 'v6';
 const ONBELLEK_ONEKI = 'anatomia-turcica-';
 const CEKIRDEK_ONBELLEK = `${ONBELLEK_ONEKI}cekirdek-${ONBELLEK_SURUMU}`;
 const GORUNTU_ONBELLEK = `${ONBELLEK_ONEKI}goruntu-${ONBELLEK_SURUMU}`;

@@ -727,6 +727,13 @@ async function basla() {
     }
   });
 
+  window.addEventListener('storage', (e) => {
+    if (e.key !== AYAR.depoOneki + 'bulut-oturum') return;
+    kabuk.ciz({ kip, kesit: kesitPaneli.acik() });
+    quiz.yenile();
+    if (kip === 'hesap') hesapSayfasiAc();
+  });
+
   function hesapSayfasiAc() {
     import('./hesap-arayuz.js').then(
       ({ hesapSayfasi }) => {
@@ -2701,22 +2708,33 @@ async function basla() {
   sahne.ondenBak(gorunum.kutu(gorunum.gorunenler()), 0);
 
   araclariGuncelle();
-  yonlendir();
-  yukleme.hidden = true;
-  void cevrimdisiKur({ bildir, t });
   const refKodu = sorgu.get('ref')?.trim();
   if (refKodu && /^AT-[A-Z0-9]{4,12}$/i.test(refKodu)) depoYaz('davet-kodu', refKodu.toUpperCase());
-  if (sorgu.has('code') || location.hash.includes('code=')) {
-    import('./bulut.js')
-      .then(async (b) => {
-        await b.oauthKodunuCoz();
-        await bulutEsitleVeTazele();
-        kabuk.ciz({ kip, kesit: kesitPaneli.acik() });
-        yonlendir();
-      })
-      .catch(() => {});
-  } else if (oturumVarMi()) {
-    void bulutEsitleVeTazele();
+  const authGeriDonusu = sorgu.has('code')
+    || sorgu.has('error')
+    || sorgu.has('error_code')
+    || /(?:^|[#&?])(?:code|access_token|error|error_code)=/.test(location.hash);
+
+  if (authGeriDonusu) {
+    try {
+      const b = await import('./bulut.js');
+      await b.oauthKodunuCoz();
+      await bulutEsitleVeTazele();
+    } catch {
+      // Hata durumu hesap ekranında kullanıcıya gösterilir.
+    }
+    if (!location.hash.startsWith('#/hesap')) {
+      history.replaceState(null, '', `${location.pathname.replace(/\/{2,}/g, '/')}${location.search}#/hesap`);
+    }
+    kabuk.ciz({ kip, kesit: kesitPaneli.acik() });
+    yonlendir();
+    yukleme.hidden = true;
+    void cevrimdisiKur({ bildir, t });
+  } else {
+    yonlendir();
+    yukleme.hidden = true;
+    void cevrimdisiKur({ bildir, t });
+    if (oturumVarMi()) void bulutEsitleVeTazele();
   }
   // Geliştirme: "?gelistirme=1" ile sahne ve görünüm tarayıcı konsolundan (window.AT) incelenebilir.
   if (sorgu.get('gelistirme') === '1') /** @type {any} */ (window).AT = { gorunum, sahne, dizin, quizDisi, katmanlar, agKatmani, quiz };

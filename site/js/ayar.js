@@ -4,7 +4,7 @@
 // modelTabani değişir.
 
 export const AYAR = Object.freeze({
-  surum: '0.2.1',
+  surum: '0.2.2',
   supabaseAdresi: 'https://griujllywplokwbgprjk.supabase.co',
   supabaseAnahtari: 'sb_publishable_pTMEuDsWlMZYaO3n__By2g_MBaPxsRP',
   /** Veri dosyalarının klasörü: sayfaya göreli yol ya da tam adres. */
