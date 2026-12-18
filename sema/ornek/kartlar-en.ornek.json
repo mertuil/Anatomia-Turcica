@@ -1,0 +1,10 @@
+{
+  "surum": 1,
+  "haklar": "Örnek dosya. Buradaki metinler yalnız biçimi göstermek içindir.",
+  "kartlar": {
+    "femur": {
+      "kisaca": "Sample English summary for the femur.",
+      "konum": "Located in the thigh."
+    }
+  }
+}

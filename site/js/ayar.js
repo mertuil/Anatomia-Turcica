@@ -4,7 +4,7 @@
 // modelTabani değişir.
 
 export const AYAR = Object.freeze({
-  surum: '0.2.0',
+  surum: '0.2.1',
   supabaseAdresi: 'https://griujllywplokwbgprjk.supabase.co',
   supabaseAnahtari: 'sb_publishable_pTMEuDsWlMZYaO3n__By2g_MBaPxsRP',
   /** Veri dosyalarının klasörü: sayfaya göreli yol ya da tam adres. */
@@ -90,8 +90,12 @@ export const AYAR = Object.freeze({
    * (belgeler/KARARLAR.md, 245).
    */
   kartlar: 'kartlar.json',
+  /** İngilizce kart metinleri: yalnızca İngilizce arayüzde (?dil=en) indirilir. */
+  kartlarEn: 'kartlar-en.json',
   /** Baş-Boyun Anatomi Atlası'ndan gelen kartlar (site/veri/ altında; kart dosyası gibi ilk kart açılınca iner; 274). */
   atlasKartlari: 'atlas-kartlari.json',
+  /** Baş-Boyun Anatomi Atlası İngilizce metinleri: yalnızca İngilizce arayüzde (?dil=en) indirilir. */
+  atlasKartlariEn: 'atlas-kartlari-en.json',
   /** Bir quiz turundaki soru sayısı. */
   quizSoruSayisi: 10,
   /**

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mertuil/Anatomia-Turcica/blob/main/sema/kartlar-en.schema.json",
+  "title": "Anatomia Turcica İngilizce kart metinleri",
+  "description": "İngilizce arayüzde (?dil=en) sonradan indirilen yapı kartı metinleri. Türkçe kartlarla aynı hak ve doğrulama kurallarına bağlıdır.",
+  "type": "object",
+  "required": ["surum", "haklar", "kartlar"],
+  "additionalProperties": false,
+  "properties": {
+    "surum": { "type": "integer", "minimum": 1 },
+    "haklar": { "type": "string", "minLength": 1 },
+    "kartlar": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/kimlik" },
+      "additionalProperties": { "$ref": "#/$defs/kartMetni" }
+    }
+  },
+  "$defs": {
+    "kimlik": { "type": "string", "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
+    "metin": { "type": "string", "minLength": 1 },
+    "kartMetni": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kisaca": { "$ref": "#/$defs/metin" },
+        "konum": { "$ref": "#/$defs/metin" },
+        "komsuluk": { "$ref": "#/$defs/metin" },
+        "sinirDamar": { "$ref": "#/$defs/metin" },
+        "gorev": { "$ref": "#/$defs/metin" },
+        "kemiklesme": { "$ref": "#/$defs/metin" },
+        "kesitte": { "$ref": "#/$defs/metin" },
+        "klinik": { "$ref": "#/$defs/metin" },
+        "kanca": { "$ref": "#/$defs/metin" },
+        "farklar": { "$ref": "#/$defs/metin" },
+        "onemliYapilar": { "$ref": "#/$defs/metin" },
+        "yapisi": { "$ref": "#/$defs/metin" },
+        "bolumleri": { "$ref": "#/$defs/metin" },
+        "bolumleriYapisi": { "$ref": "#/$defs/metin" },
+        "sinirlari": { "$ref": "#/$defs/metin" },
+        "icerigi": { "$ref": "#/$defs/metin" },
+        "kron": { "$ref": "#/$defs/metin" },
+        "kokKanal": { "$ref": "#/$defs/metin" },
+        "gelisimSurme": { "$ref": "#/$defs/metin" },
+        "origo": { "$ref": "#/$defs/metin" },
+        "insersiyo": { "$ref": "#/$defs/metin" },
+        "innervasyon": { "$ref": "#/$defs/metin" },
+        "kokenLif": { "$ref": "#/$defs/metin" },
+        "dallari": { "$ref": "#/$defs/metin" },
+        "besledigiAlan": { "$ref": "#/$defs/metin" },
+        "seyirAcildigi": { "$ref": "#/$defs/metin" },
+        "kanalAcildigi": { "$ref": "#/$defs/metin" },
+        "salgiTipi": { "$ref": "#/$defs/metin" },
+        "akisYonu": { "$ref": "#/$defs/metin" },
+        "drenaj": { "$ref": "#/$defs/metin" },
+        "drenajAlani": { "$ref": "#/$defs/metin" },
+        "baglantilar": { "$ref": "#/$defs/metin" },
+        "beslenme": { "$ref": "#/$defs/metin" },
+        "beslenmeLenf": { "$ref": "#/$defs/metin" },
+        "varyasyonlar": { "$ref": "#/$defs/metin" },
+        "kibt": { "$ref": "#/$defs/metin" }
+      }
+    }
+  }
+}

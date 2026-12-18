@@ -33,7 +33,7 @@ import { sistemPaneliKur } from './sahneler-arayuz.js';
 import { sahneCubuguKur } from './cubuk-arayuz.js';
 import { gecerliTema, temaSec } from './tema.js';
 import { rehberKur } from './rehber-arayuz.js';
-import { adinDili, agTarafi, atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, kartlariBagla, quizAdaylari, veriYukle, yandaMi, yapiAdi, yapiAglari } from './veri.js';
+import { adinDili, agTarafi, atlasEnBagla, atlasKartDizini, cocukDizini, dizinKur, jsonIndir, kapsananAglar, kapsananYapilar, kartlarEnBagla, kartlariBagla, quizAdaylari, veriYukle, yandaMi, yapiAdi, yapiAglari } from './veri.js';
 import { gosterilecekAlanlar, yapismaAdayi, yapismaDizini, yapismaOzeti } from './yapisma.js';
 import { ALAN_RENGI, YapismaGorunumu } from './yapisma-arayuz.js';
 import { cevrimdisiKur } from './cevrimdisi.js';
@@ -289,9 +289,11 @@ async function basla() {
   /** Kart dosyası inemediğinde açık olan kartın kimliği (aynı kartta yeniden denenmez). */
   let kartHatasi = /** @type {string | null} */ (null);
   const kartlariIste = () => {
-    kartSozu ??= jsonIndir(veriAdresi(AYAR.kartlar)).then(
-      (dosya) => {
+    const enIste = arayuzDili === 'en' ? jsonIndir(veriAdresi(AYAR.kartlarEn)).catch(() => null) : Promise.resolve(null);
+    kartSozu ??= Promise.all([jsonIndir(veriAdresi(AYAR.kartlar)), enIste]).then(
+      ([dosya, enDosya]) => {
         tablolar = kartlariBagla(dizin.gorunur, dosya, taslak);
+        if (enDosya) kartlarEnBagla(dizin.gorunur, enDosya);
         kartHatasi = null;
         panelCiz();
         return tablolar;
@@ -317,9 +319,11 @@ async function basla() {
   /** @type {Promise<Map<string, import('./veri.js').AtlasKarti>> | null} */
   let atlasSozu = null;
   const atlasKartlariIste = () => {
-    atlasSozu ??= jsonIndir(veriAdresi(AYAR.atlasKartlari)).then(
-      (dosya) => {
+    const enIste = arayuzDili === 'en' ? jsonIndir(veriAdresi(AYAR.atlasKartlariEn)).catch(() => null) : Promise.resolve(null);
+    atlasSozu ??= Promise.all([jsonIndir(veriAdresi(AYAR.atlasKartlari)), enIste]).then(
+      ([dosya, enDosya]) => {
         const dizi = atlasKartDizini(dosya, taslak);
+        if (enDosya) atlasEnBagla(dizi, enDosya);
         atlasKartlari = dizi;
         panelCiz();
         return dizi;

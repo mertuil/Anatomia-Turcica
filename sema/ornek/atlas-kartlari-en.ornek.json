@@ -1,0 +1,12 @@
+{
+  "surum": 1,
+  "lisans": "CC BY-SA 4.0",
+  "atif": "Örnek dosya. Buradaki metinler yalnız biçimi göstermek içindir.",
+  "kartlar": {
+    "mandibula": {
+      "kisaca": "Sample English summary.",
+      "bolumler": ["Sample location text.", "Sample key structures text."],
+      "ekler": ["Sample appended function text."]
+    }
+  }
+}

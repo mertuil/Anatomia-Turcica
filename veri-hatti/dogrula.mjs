@@ -77,17 +77,19 @@ export const VERI_DOSYALARI = /** @type {const} */ ([
   { ad: 'yapilar', yol: YAPI_DOSYASI, sema: 'sema/yapilar.schema.json', ornek: 'sema/ornek/yapilar.ornek.json' },
   { ad: 'adlar', yol: 'site/veri/adlar.json', sema: 'sema/adlar.schema.json', ornek: 'sema/ornek/adlar.ornek.json' },
   { ad: 'kartlar', yol: `site/veri/${AYAR.kartlar}`, sema: 'sema/kartlar.schema.json', ornek: 'sema/ornek/kartlar.ornek.json' },
+  { ad: 'kartlarEn', yol: `site/veri/${AYAR.kartlarEn}`, sema: 'sema/kartlar-en.schema.json', ornek: 'sema/ornek/kartlar-en.ornek.json' },
   { ad: 'yapisma', yol: YAPISMA_DOSYASI, sema: 'sema/yapisma.schema.json', ornek: 'sema/ornek/yapisma.ornek.json' },
   { ad: 'isaretler', yol: ISARET_DOSYASI, sema: 'sema/isaretler.schema.json', ornek: 'sema/ornek/isaretler.ornek.json' },
   { ad: 'quizYolu', yol: `site/veri/${AYAR.quizYolu}`, sema: 'sema/quiz-yolu.schema.json', ornek: 'sema/ornek/quiz-yolu.ornek.json' },
   { ad: 'hareketler', yol: `site/veri/${AYAR.hareket.veri}`, sema: 'sema/hareketler.schema.json', ornek: 'sema/ornek/hareketler.ornek.json' },
   { ad: 'atlasKartlari', yol: `site/veri/${AYAR.atlasKartlari}`, sema: 'sema/atlas-kartlari.schema.json', ornek: 'sema/ornek/atlas-kartlari.ornek.json' },
+  { ad: 'atlasKartlariEn', yol: `site/veri/${AYAR.atlasKartlariEn}`, sema: 'sema/atlas-kartlari-en.schema.json', ornek: 'sema/ornek/atlas-kartlari-en.ornek.json' },
   { ad: 'goruntuleme', yol: `site/veri/${AYAR.goruntu.veri}`, sema: 'sema/goruntuleme.schema.json', ornek: 'sema/ornek/goruntuleme.ornek.json' },
   { ad: 'levhalar', yol: `site/veri/${AYAR.levhalar}`, sema: 'sema/levhalar.schema.json', ornek: 'sema/ornek/levhalar.ornek.json' },
 ]);
 
 /** İlk açılışta inmeyen veri dosyaları (site/ klasörüne göre): ilk gerektiğinde indirilir; ilk açılış listesinde olmadıkları sınanır. */
-export const SONRADAN_INEN_VERI = [`veri/${AYAR.kartlar}`, `veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`, `veri/${AYAR.atlasKartlari}`, `veri/${AYAR.goruntu.veri}`, `veri/${AYAR.levhalar}`];
+export const SONRADAN_INEN_VERI = [`veri/${AYAR.kartlar}`, `veri/${AYAR.kartlarEn}`, `veri/${AYAR.yapisma.veri}`, `veri/${AYAR.isaret.veri}`, `veri/${AYAR.quizYolu}`, `veri/${AYAR.hareket.veri}`, `veri/${AYAR.atlasKartlari}`, `veri/${AYAR.atlasKartlariEn}`, `veri/${AYAR.goruntu.veri}`, `veri/${AYAR.levhalar}`];
 
 /** Görüntüleme dosyalarının sınırları (bayt): tek blok dosyası ve bütün görüntüler (6. faz; belgeler/YAYIN.md). */
 export const GORUNTU_DOSYA_SINIRI = 25e6;
@@ -775,6 +777,63 @@ export function tumDenetimler() {
       if (k.dogrulandi === true && !k.kaynak?.length) hatalar.push(`${ad}: "${k.id}" onaylı ama kaynak yazılmamış`);
     }
     for (const s of esleme) if (!gorulen.has(s.yapi_id)) hatalar.push(`${ATLAS_ESLEME}: "${s.atlas_kimlik}" kartı (${s.yapi_id}) atlas kart dosyasında yok`);
+  }
+
+  // 15b. İngilizce kart ekleri
+  {
+    const enAd = `site/veri/${AYAR.kartlarEn}`;
+    /** @type {Record<string, Record<string, string>>} */
+    const kartlarEnMap = dosya.kartlarEn?.kartlar ?? {};
+    const metinliIdler = new Set();
+    for (const k of kartlar) {
+      const gerekenBolumler = KART_BOLUMLERI.filter((b) => (k[b]?.tr ?? '').trim());
+      if (!gerekenBolumler.length) continue;
+      metinliIdler.add(k.id);
+      const enKart = kartlarEnMap[k.id];
+      if (!enKart) {
+        hatalar.push(`${enAd}: "${k.id}" kartı için İngilizce çeviri yok`);
+        continue;
+      }
+      for (const b of gerekenBolumler) {
+        if (!String(enKart[b] ?? '').trim()) hatalar.push(`${enAd}: "${k.id}.${b}" boş veya eksik`);
+      }
+      for (const b of Object.keys(enKart)) {
+        if (!gerekenBolumler.includes(/** @type {any} */ (b))) hatalar.push(`${enAd}: "${k.id}.${b}" Türkçe kartta yok`);
+      }
+    }
+    for (const id of Object.keys(kartlarEnMap)) {
+      if (!metinliIdler.has(id)) hatalar.push(`${enAd}: "${id}" için metinli Türkçe kart yok`);
+    }
+
+    const atlasEnAd = `site/veri/${AYAR.atlasKartlariEn}`;
+    const atlas = Array.isArray(dosya.atlasKartlari?.kartlar) ? dosya.atlasKartlari.kartlar : [];
+    /** @type {Record<string, { kisaca?: string, bolumler?: string[], ekler?: string[] }>} */
+    const atlasEnMap = dosya.atlasKartlariEn?.kartlar ?? {};
+    const atlasIdler = new Set();
+    for (const a of atlas) {
+      atlasIdler.add(a.id);
+      const enAtlas = atlasEnMap[a.id];
+      if (!enAtlas) {
+        hatalar.push(`${atlasEnAd}: "${a.id}" atlas kartı için İngilizce çeviri yok`);
+        continue;
+      }
+      if (Boolean(a.kisaca?.tr?.trim()) !== Boolean(enAtlas.kisaca?.trim())) {
+        hatalar.push(`${atlasEnAd}: "${a.id}" kisaca alanı Türkçe kartla eşleşmiyor`);
+      }
+      if ((enAtlas.bolumler?.length ?? -1) !== (a.bolumler?.length ?? 0)) {
+        hatalar.push(`${atlasEnAd}: "${a.id}" bolumler uzunluğu Türkçe kartla eşleşmiyor`);
+      } else if (enAtlas.bolumler?.some((m) => !String(m ?? '').trim())) {
+        hatalar.push(`${atlasEnAd}: "${a.id}" bolumler içinde boş madde var`);
+      }
+      if ((enAtlas.ekler?.length ?? 0) !== (a.ekler?.length ?? 0)) {
+        hatalar.push(`${atlasEnAd}: "${a.id}" ekler uzunluğu Türkçe kartla eşleşmiyor`);
+      } else if (enAtlas.ekler?.some((m) => !String(m ?? '').trim())) {
+        hatalar.push(`${atlasEnAd}: "${a.id}" ekler içinde boş madde var`);
+      }
+    }
+    for (const id of Object.keys(atlasEnMap)) {
+      if (!atlasIdler.has(id)) hatalar.push(`${atlasEnAd}: "${id}" için atlas kartı yok`);
+    }
   }
 
   // 16. Görüntüleme setleri (6. faz)

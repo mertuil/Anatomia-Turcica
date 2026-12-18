@@ -38,13 +38,27 @@ export const SUZULEN_DOSYALAR = [
   'veri/yapilar.json',
   'veri/adlar.json',
   'veri/kartlar.json',
+  `veri/${AYAR.kartlarEn}`,
   `veri/${AYAR.atlasKartlari}`,
+  `veri/${AYAR.atlasKartlariEn}`,
   `veri/${AYAR.hareket.veri}`,
   `veri/${AYAR.yapisma.veri}`,
   `veri/${AYAR.isaret.veri}`,
   `veri/${AYAR.levhalar}`,
   `veri/${AYAR.quizYolu}`,
 ];
+
+/**
+ * İngilizce kart eklerini yalnızca yayına çıkan kimliklerle süzer.
+ * @param {{ kartlar: Record<string, unknown> }} dosya
+ * @param {Set<string>} onayliKimlikler
+ */
+function yayinKartEkiSuz(dosya, onayliKimlikler) {
+  return {
+    ...dosya,
+    kartlar: Object.fromEntries(Object.entries(dosya.kartlar).filter(([id]) => onayliKimlikler.has(id))),
+  };
+}
 
 /**
  * @param {string} hedef Yayın kopyasının yazılacağı klasör
@@ -65,11 +79,15 @@ export function yayinKopyasi(hedef) {
   const oku = (/** @type {string} */ yol) => JSON.parse(readFileSync(path.join(kok, yol), 'utf8'));
   const yapiDosyasi = oku('site/veri/yapilar.json');
   const yayinYapi = yayinYapilari(yapiDosyasi.yapilar);
+  const yayinKart = yayinKartlari(oku('site/veri/kartlar.json'));
+  const yayinAtlas = yayinAtlasKartlari(oku(`site/veri/${AYAR.atlasKartlari}`));
   const cikti = {
     'veri/yapilar.json': { ...yapiDosyasi, yapilar: yayinYapi },
     'veri/adlar.json': yayinAdlari(oku('site/veri/adlar.json')),
-    'veri/kartlar.json': yayinKartlari(oku('site/veri/kartlar.json')),
-    [`veri/${AYAR.atlasKartlari}`]: yayinAtlasKartlari(oku(`site/veri/${AYAR.atlasKartlari}`)),
+    'veri/kartlar.json': yayinKart,
+    [`veri/${AYAR.kartlarEn}`]: yayinKartEkiSuz(oku(`site/veri/${AYAR.kartlarEn}`), new Set(yayinKart.kartlar.map((k) => k.id))),
+    [`veri/${AYAR.atlasKartlari}`]: yayinAtlas,
+    [`veri/${AYAR.atlasKartlariEn}`]: yayinKartEkiSuz(oku(`site/veri/${AYAR.atlasKartlariEn}`), new Set(yayinAtlas.kartlar.map((k) => k.id))),
     [`veri/${AYAR.hareket.veri}`]: yayinHareketleri(oku(`site/veri/${AYAR.hareket.veri}`)),
     [`veri/${AYAR.yapisma.veri}`]: yayinYapismalari(oku(`site/veri/${AYAR.yapisma.veri}`)),
     [`veri/${AYAR.isaret.veri}`]: yayinIsaretleri(oku(`site/veri/${AYAR.isaret.veri}`)),
@@ -80,7 +98,9 @@ export function yayinKopyasi(hedef) {
     'veri/yapilar.json': 'sema/yapilar.schema.json',
     'veri/adlar.json': 'sema/adlar.schema.json',
     'veri/kartlar.json': 'sema/kartlar.schema.json',
+    [`veri/${AYAR.kartlarEn}`]: 'sema/kartlar-en.schema.json',
     [`veri/${AYAR.atlasKartlari}`]: 'sema/atlas-kartlari.schema.json',
+    [`veri/${AYAR.atlasKartlariEn}`]: 'sema/atlas-kartlari-en.schema.json',
     [`veri/${AYAR.hareket.veri}`]: 'sema/hareketler.schema.json',
     [`veri/${AYAR.yapisma.veri}`]: 'sema/yapisma.schema.json',
     [`veri/${AYAR.isaret.veri}`]: 'sema/isaretler.schema.json',

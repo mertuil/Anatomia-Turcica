@@ -630,6 +630,58 @@ export function kartlariBagla(yapilar, dosya, taslak) {
   return { kasTerimleri: dosya.kasTerimleri, sinirler: dosya.sinirler };
 }
 
+/**
+ * İngilizce kart metinlerini (kartlar-en.json) yapılar üzerindeki kartlara bağlar.
+ * @param {Iterable<Yapi>} yapilar
+ * @param {{ kartlar?: Record<string, Record<string, string>> } | null | undefined} enDosya
+ */
+export function kartlarEnBagla(yapilar, enDosya) {
+  const sozluk = enDosya?.kartlar;
+  if (!sozluk || typeof sozluk !== 'object') return;
+  for (const y of yapilar) {
+    if (!y.kart) continue;
+    const metinler = sozluk[y.id];
+    if (!metinler) continue;
+    for (const bolum of KART_BOLUMLERI) {
+      const en = metinler[bolum];
+      if (typeof en !== 'string' || !en.trim()) continue;
+      const mevcut = y.kart[bolum];
+      y.kart[bolum] = mevcut ? { ...mevcut, en } : { en };
+    }
+  }
+}
+
+/**
+ * Baş-Boyun Atlası İngilizce kart metinlerini (atlas-kartlari-en.json) dizindeki kartlara bağlar.
+ * @param {Map<string, AtlasKarti>} atlasMap
+ * @param {{ kartlar?: Record<string, { kisaca?: string, bolumler?: string[], ekler?: string[] }> } | null | undefined} enDosya
+ */
+export function atlasEnBagla(atlasMap, enDosya) {
+  const sozluk = enDosya?.kartlar;
+  if (!sozluk || typeof sozluk !== 'object') return;
+  for (const [id, k] of atlasMap) {
+    const enK = sozluk[id];
+    if (!enK) continue;
+    if (typeof enK.kisaca === 'string' && enK.kisaca.trim()) {
+      k.kisaca = { ...(k.kisaca ?? {}), en: enK.kisaca };
+    }
+    if (Array.isArray(enK.bolumler)) {
+      k.bolumler = k.bolumler.map((b, i) => (
+        typeof enK.bolumler?.[i] === 'string' && enK.bolumler[i].trim()
+          ? { ...b, en: enK.bolumler[i] }
+          : b
+      ));
+    }
+    if (Array.isArray(k.ekler) && Array.isArray(enK.ekler)) {
+      k.ekler = k.ekler.map((b, i) => (
+        typeof enK.ekler?.[i] === 'string' && enK.ekler[i].trim()
+          ? { ...b, en: enK.ekler[i] }
+          : b
+      ));
+    }
+  }
+}
+
 const KISALTMA_SONU = /\b(?:M|Mm|N|Nn|A|Aa|V|Vv|R|Rr|Lig|Ligg|Art|Artt|Proc|For|Gl|Gll|Gangl|Fasc|Tr|Sulc|Can|Inc|Tub|vb|ör|bkz|yakl|ort|s|p|fig|no|[A-ZÇĞİÖŞÜ]|\d+)\.$/i;
 
 /**

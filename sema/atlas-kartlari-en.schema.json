@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mertuil/Anatomia-Turcica/blob/main/sema/atlas-kartlari-en.schema.json",
+  "title": "Anatomia Turcica baş-boyun atlası İngilizce kart metinleri",
+  "description": "İngilizce arayüzde (?dil=en) sonradan indirilen Baş-Boyun Anatomi Atlası metinleri (CC BY-SA 4.0).",
+  "type": "object",
+  "required": ["surum", "lisans", "atif", "kartlar"],
+  "additionalProperties": false,
+  "properties": {
+    "surum": { "type": "integer", "minimum": 1 },
+    "lisans": { "const": "CC BY-SA 4.0" },
+    "atif": { "type": "string", "minLength": 1 },
+    "kartlar": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/kimlik" },
+      "additionalProperties": { "$ref": "#/$defs/atlasEnKarti" }
+    }
+  },
+  "$defs": {
+    "kimlik": { "type": "string", "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
+    "metin": { "type": "string", "minLength": 1 },
+    "atlasEnKarti": {
+      "type": "object",
+      "required": ["bolumler"],
+      "additionalProperties": false,
+      "properties": {
+        "kisaca": { "$ref": "#/$defs/metin" },
+        "bolumler": { "type": "array", "items": { "$ref": "#/$defs/metin" } },
+        "ekler": { "type": "array", "items": { "$ref": "#/$defs/metin" } }
+      }
+    }
+  }
+}
